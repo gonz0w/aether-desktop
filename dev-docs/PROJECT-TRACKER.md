@@ -59,6 +59,24 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 foundation and drawing accepted for development — #209 and #210
+
+Cam accepts the four measured variations for continued development
+on December 13. The lead closes the finite handoff and native drawing
+work on verified integration of the [decision and evidence map](decisions/R1-FOUNDATION-HANDOFF-2026-12-13.md).
+This supersedes the earlier instructions to keep #209/#210 open
+for final qualification. Keep the measurements and original limits.
+No new runtime, mandatory dependency, service default or release
+approval. Require contract and receipt checks, links, local gates,
+separate review, signed integration and GitHub reconciliation.
+
+At the combined release checkpoint, #29 owns the four comparisons
+and missing counters, #226 the installed profiles and complete costs,
+#5 the affected native and support matrix and #79 the release decision.
+Keep #222 flagged, AMD64 deferred to finishing checks and #43/#80
+parked. Next start #182 with the Meson compatibility manifest and
+bounded backend comparison. Then #46, followed by #70 and #72.
+
 ## R1 release cost attribution — #209 and #210
 
 Cam owns the handoff. The lead isolates PR449's 6392 KiB Buttons
@@ -517,7 +535,10 @@ links, repository checks, separate review and signed integration. Mirror
 the order and completed states in GitHub. No runtime or release acceptance
 changes. Reconsider the Power of Ten proposal only after a complete release.
 
-At audit time 36 R1, 23 R2 and four R3 issues remain open. Follow the
+The initial audit counted 36 R1, 23 R2 and four R3 issues. The
+[accepted handoff](decisions/R1-FOUNDATION-HANDOFF-2026-12-13.md)
+transfers final qualification from #209 and #210 to release testing.
+Follow the
 [execution order](#execution-order) and use the first applicable row below.
 Unavailable checks block dependent acceptance. Continue independent work
 in the suggested pickup order within each row.
@@ -525,7 +546,6 @@ Partial work on several issues does not select concurrent batches.
 
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
-| R1 handoff and drawing | #209, #210 | Check the existing profile and budget handoff for concrete gaps. Use the accepted subset to continue Form and Buttons lifecycle and resource coverage. |
 | Early evaluations | #182, #46 | Decide the build and SVG options before freezing affected profiles. |
 | Session and clipboard | #70, #72, #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
@@ -535,10 +555,8 @@ Partial work on several issues does not select concurrent batches.
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
 | R3 tooling and deferred work | #55, #257, #258, #260 | Keep the two parked proposals subject to their existing review routes. |
 
-The December 13 batch covers the paired lifecycle cases. Reuse PR429–433 for core font
-fallback, request counts, pending Colorset, wire and [reply timing](verification/VERIFICATION-2026-12-01-DRAWING-WAIT-TIMING.md).
-Run only uncovered cases at the shared checkpoint. Keep visual, cost and
-support evidence open where the retained results do not cover the contract.
+Reuse PR429–450 at their recorded scopes. Repeat affected comparisons
+on the frozen candidate and carry missing evidence to the release decision.
 
 
 ## STORAGE-01 — QEMU job admission for local verification
@@ -11672,7 +11690,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
-| R1 foundation | Roadmap/PR256 merged; #208 closed. Reference profiles, repeat observations and empirical envelope proposals are prepared under #209/#29/#226; complete only their named handoff/metric gaps. Start bounded evaluations early. No all-audits gate. |
+| R1 foundation | #208, #209 and #210 accepted. Start bounded evaluations with #182 and #46. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
@@ -12088,8 +12106,8 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | ID | Priority / status | Work and acceptance |
 | --- | --- | --- |
 | MODERNIZE-01 | P2 / Backlog; Future features | [#208](https://github.com/gonz0w/fvwm-x/issues/208). Track the approved lightweight X11 modernization program without duplicating existing owners. This is an index and sequencing owner, not runtime implementation or a new release prerequisite. |
-| FOUNDATION-READY-01 | P1 / Backlog; O1 Measured optimization | [#209](https://github.com/gonz0w/fvwm-x/issues/209). Turn the user's cleanup/optimization-first priority into a finite, reviewable scheduling gate. Existing qualified components stay accepted; planning does not reopen them. |
-| GRAPHICS-01 | P2 / Backlog; F2 Native UI | [#210](https://github.com/gonz0w/fvwm-x/issues/210). Implement the already approved native graphics baseline using existing X11 drawing/resource owners, before adding another direct renderer. |
+| FOUNDATION-READY-01 | P1 / Accepted | [#209](https://github.com/gonz0w/fvwm-x/issues/209). Finite R1 handoff complete. #29 and #226 retain final costs and budget enforcement. |
+| GRAPHICS-01 | P2 / Accepted | [#210](https://github.com/gonz0w/fvwm-x/issues/210). Shared clipping and representative native consumers accepted. Release testing retains the four cost comparisons and remaining support checks. |
 | GRAPHICS-02 | P2 / Done; merged PR367; F2 Native UI | [#211](https://github.com/gonz0w/fvwm-x/issues/211). R1 Cairo reject decision and available comparison complete; closed with PR367. Remaining rejected-prototype research is R2 #366; production release checks stay R1. |
 | LAYOUT-01 | P2 / Done; merged PR367; F2 Native UI | [#212](https://github.com/gonz0w/fvwm-x/issues/212). Native panel/browser layout, scale/state and G16 paint fixes complete; closed with PR367. Clay research is R2 #366; production release checks stay R1. |
 | BIND-01 | Done / #213 closed by merged PR269 | [#213](https://github.com/gonz0w/fvwm-x/issues/213). Extend accepted CFG/IPC/provider observation into reusable native model/view bindings; reuse existing transport, state and revision authority. |

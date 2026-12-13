@@ -62,7 +62,8 @@
         "Execute required native Linux ASan/UBSan and real-X coverage; distinguish native CPU, emulated, physical hardware/toolkit/compositor and unsupported results per row.",
         "Retain original failed/skipped/omitted results and give every required gap a repaired owner result or explicit release disposition; never count a retry as erasing its original failure.",
         "Compose accepted unchanged evidence and affected completions into one release register; verify identities before reusing results.",
-        "Link #235 installed protection evidence and #29 budget outcomes; keep optional #227 fuzzing and #236 allocator expansion outside this finite R1 blocker set."
+        "Link #235 installed protection evidence and #29 budget outcomes; keep optional #227 fuzzing and #236 allocator expansion outside this finite R1 blocker set.",
+        "Run the remaining drawing and session support, install, native and sanitizer checks on the frozen candidate. Identify emulated and physical gaps separately, including #222."
       ],
       "non_goals": [
         "No hosted runners, status publishers, automatic full matrix per story, unbounded audit, publication or claim that emulation establishes native execution."
@@ -271,7 +272,8 @@
         "Populate and accept measurable numeric caps for steady/peak RSS, idle wakeups/CPU, startup, input/geometry latency, redraw/X requests, installed code/data and dependency costs from recorded baseline evidence; do not invent measurements, dates or arbitrary caps in planning.",
         "Measure the same frozen minimal, desktop and each opt-in-extra workload at baseline and the R1 feature/release checkpoints; publish distributions/raw receipts and per-feature incremental plus complete cost.",
         "Assign each exceeded cap a bounded owning fix, explicit accepted budget revision with rationale, or release-blocking disposition; complete the finite budget table before release acceptance.",
-        "Reuse the existing periodic comparison cadence and accepted optimizations; reserve optional cache/state/style/X-query hypotheses for R2 unless a measured R1 cap violation selects a specific fix."
+        "Reuse the existing periodic comparison cadence and accepted optimizations; reserve optional cache/state/style/X-query hypotheses for R2 unless a measured R1 cap violation selects a specific fix.",
+        "At release testing, complete missing desktop counters and latency coverage. Revisit PR437 Buttons peak and 1× redraw and PR449 Buttons peak and Form 1.25× median with the original limits, per-mapping RSS and matched read controls."
       ],
       "non_goals": [
         "No endless optimization programme, timing-ratio acceptance test, mandatory library/backend replacement or assumption a time budget preempts a blocking handler."
@@ -1023,7 +1025,8 @@
         "Check identity/attribution, real README/demo, contributor/community/security files, owned reporting/support channels, licenses and provenance against the candidate.",
         "Exercise documented installed trial/upgrade/onboarding and customization examples, retaining exact results and unresolved defects with owning issues.",
         "Publish a reviewable accept/block decision with performance/cost results, optional diagnostic disposition, physical/toolkit/compositor/native gaps and public roadmap.",
-        "Return new code defects to their owner and repeat only affected release checks after repair; publication remains a separately owned action."
+        "Return new code defects to their owner and repeat only affected release checks after repair; publication remains a separately owned action.",
+        "Require the #29, #226 and #5 results or an explicit release decision on each remaining exception. Development acceptance of PR437 and PR449 variability expires at release testing."
       ],
       "non_goals": [
         "No release publishing, credential work, upstream notification or automatic assertion that issue closure equals public-launch approval."
@@ -1149,7 +1152,7 @@
       "acceptance": [
         "After PR256 is accepted, record its exact source/evidence and accepted M1/M2/M3/settings/IPC/browser subsets; freeze only concrete R1 foundation gaps that directly block named feature contracts.",
         "Freeze minimal, shipped-desktop and opt-in reference profiles, workloads, source/artifact baseline IDs and numeric regression envelopes before accepting a new default resident service or mandatory dependency; #29 verifies the final RC against the frozen budgets. Do not invent passing measurements in this planning task.",
-        "Publish the finite R1 scope and numeric budget manifest before the first RC: representative core/enabled-module startup, idle wakeups/CPU, latency, RSS, redraw and installed dependency bytes, measurement workloads and allowed thresholds/variance.",
+        "Publish the finite R1 scope, source-bound budget manifest and variance rules. Assign incomplete session counters, final numeric coverage and installed costs to #29/#226 for release testing.",
         "Use existing qualified binaries/evidence for a bounded baseline and required comparison; resolve any specifically selected release-blocking regression or record an explicit accepted scoped disposition.",
         "Record the accepted feature handoff and remaining R2/R3 maintenance risks, then unblock feature waves on their actual contracts; no requirement to finish all audits, experiments or later cleanup.",
         "Keep focused checks per coherent batch and one required combined release checkpoint, with native/emulated/physical gaps distinct; this handoff does not itself claim release qualification."
@@ -1159,7 +1162,8 @@
       ],
       "accepted_work": "Preserve all accepted component evidence in the historical issue record; this release contract covers only the listed remaining deliverables.",
       "coordination": [
-        "The current owner completes and accepts PR256 before handoff. Existing #29/#34/#226 measurements supply bounded evidence only where named; broad owner closure is not a blocker."
+        "The current owner completes and accepts PR256 before handoff. Existing #29/#34/#226 measurements supply bounded evidence only where named; broad owner closure is not a blocker.",
+        "Cam accepted the PR437 and PR449 variations for development on December 13. See R1-FOUNDATION-HANDOFF-2026-12-13.md. Final qualification remains with #29, #226, #5 and #79."
       ],
       "wave": "R1-W0 foundation handoff",
       "original_body_sha256": "add707e64d9944313d0c14fcf571d3f27cabfe2bb00a3f6365d1371b2c3d54c7"
@@ -1176,14 +1180,15 @@
         "Implement the shared drawing contract preserving DRAW ordering, IMAGE/CACHE generations and deferred resource teardown; retain XRender-disabled native fallback.",
         "Qualify two representative native consumers for resize/unmap/destroy, mixed scale, clipping and pending-resource users in real X.",
         "Measure matching redraw/input latency, X requests/round trips, idle work, CPU and memory against the accepted baseline; no idle repaint loop.",
-        "Retain source-bound focused policy/real-X evidence and inspect screenshots in 2–3 materially different theme/configurations, including enlarged text; qualify affected support profiles at the combined checkpoint."
+        "Retain source-bound policy, real-X and focused support evidence and inspect representative themes including enlarged text. Assign the remaining combined support matrix to #5 at release testing."
       ],
       "non_goals": [
         "No core renderer replacement, built-in compositor, mandatory GPU/toolkit or removal of X ordering/error barriers by cleanup. Future drawing operations need proof of reuse."
       ],
       "accepted_work": "Preserve all accepted component evidence in the historical issue record; this release contract covers only the listed remaining deliverables.",
       "coordination": [
-        "Use #209 accepted handoff and #183 qualified target-owned image/linkage subset; #25/#29/#33/#39 supply relevant contracts/measurements without blanket owner completion."
+        "Use #209 accepted handoff and #183 qualified target-owned image/linkage subset; #25/#29/#33/#39 supply relevant contracts/measurements without blanket owner completion.",
+        "Cam accepted the PR437 and PR449 variations for development on December 13. See R1-FOUNDATION-HANDOFF-2026-12-13.md. Final qualification remains with #29, #226, #5 and #79."
       ],
       "wave": "R1-W2 native graphics",
       "original_body_sha256": "ce670c4bc950d6d541a8eba198a8ee9f44d966d25cd90ba40911051c5d3a8fe0"
@@ -1588,7 +1593,8 @@
         "Report enabled/disabled/unavailable features with direct/runtime/transitive/build dependency, installed code/data and process/resource costs; include per-feature increments and complete profile totals.",
         "Qualify clean source-archive configure/build/test/staged install, incremental reuse and offline no-download behavior for the affected profiles.",
         "Bind cost/profile results to #29 measurable release caps and exact source/toolchain/platform identities; publish reproducible commands and limitations.",
-        "Keep optional LTO/PGO as measured adopt/defer/no-change experiments before any default change; update provenance and manuals together."
+        "Keep optional LTO/PGO as measured adopt/defer/no-change experiments before any default change; update provenance and manuals together.",
+        "At release testing, bind installed minimal, desktop and optional profiles to the candidate. Reconcile dependencies, installed bytes and complete and incremental costs, including the restored background and the release layout."
       ],
       "non_goals": [
         "No alternate backend prerequisite, invented measurements/caps, automatic LTO/PGO default or mandatory extra dependency."

@@ -5,8 +5,7 @@ AMD64/ARM64.
 
 Preserves FVWM configurations. No compositor or Wayland.
 
-**Status:** R1 development: configurable, fast, low-memory desktop
-lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
+**Status:** R1 development. Configurable, low-memory desktop. Builds require Go.
 
 - Session controls, services and scaling.
 - [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md),
@@ -49,8 +48,9 @@ lite. Builds require Go. [Build/upgrade notes](INSTALL.md).
 OpenBSD baseline: 8.0.
 [Native rendering; prototype research deferred](dev-docs/decisions/REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md).
 
-[R1 resource profiles](dev-docs/decisions/R1-REFERENCE-PROFILES-2026-10-26.md)
-and [release scope](dev-docs/decisions/RELEASE-PLAN-2026-10-26.md).
+[Foundation and drawing accepted](dev-docs/decisions/R1-FOUNDATION-HANDOFF-2026-12-13.md)
+· [Profiles](dev-docs/decisions/R1-REFERENCE-PROFILES-2026-10-26.md)
+· [Release scope](dev-docs/decisions/RELEASE-PLAN-2026-10-26.md).
 
 - [Install and build](INSTALL.md)
 - [Priorities and evidence](dev-docs/PROJECT-TRACKER.md)

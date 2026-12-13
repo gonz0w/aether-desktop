@@ -1,6 +1,45 @@
 # FVWM-X project tracker
 
 
+## Human and agent collaboration
+
+Cam approved the product direction and backlog intake on 2026-12-13.
+The roadmap lead owns this documentation and Project mirror on
+`codex/desktop-direction`. Keep the BSD packaging work and R1 order intact.
+Accept this planning batch after reconciling the issue index, board fields,
+order and dependencies, checking links and `make check`, independent review
+and signed integration. No runtime, release or provider adoption is included.
+
+These are **R2 intake** items in Future features, P2 Backlog, Major. At
+the R1 handoff, review them in the order below. The next thread should
+finish the selected R1 work first. Start with the shared cover task when
+this intake is selected. Do not launch all the experiments in parallel.
+
+[DESKTOP-02 #455](https://github.com/gonz0w/fvwm-x/issues/455) compares the
+[four interactions](decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md) against the
+same manual task. Cam decides what to adopt, revise or defer. Read the
+parent first and finish its comparison after the child trials. Numbers
+below express preference among eligible items. Only the Requires column
+sets direct prerequisites.
+
+| Order | Owner | Requires | Result |
+| --- | --- | --- | --- |
+| 1 | ACTIONS-02 [#456](https://github.com/gonz0w/fvwm-x/issues/456) | None | Freeze one manual cover task, selection identity and preview/apply results. Start here. |
+| 2 | AGENT-01 [#457](https://github.com/gonz0w/fvwm-x/issues/457) | #456 | Constrain a simulated provider to a revocable grant. Check refusal and partial outcomes. |
+| 3 | COOP-01 [#458](https://github.com/gonz0w/fvwm-x/issues/458) | #457 | Try review, takeover, handback and independent job controls without stealing focus. |
+| 4 | SPACES-01 [#459](https://github.com/gonz0w/fvwm-x/issues/459) | #456 | Link sources to a cover. Reopen the project in map, list and focused views. |
+| 5 | TOUCH-01 [#460](https://github.com/gonz0w/fvwm-x/issues/460) | #456 | Check touch selection, cancellation, scale and keyboard parity. |
+| 6 | VOICE-01 [#461](https://github.com/gonz0w/fvwm-x/issues/461) | #456 | Bind a typed or simulated spoken request to a selection. Combine with touch when available. |
+| 7 | TEACH-01 [#462](https://github.com/gonz0w/fvwm-x/issues/462) | #456 | Inspect, edit, pin and rerun a cover tool on a different image offline. |
+
+Use each issue's acceptance checklist. Reuse the existing action palette,
+settings, session and workspace contracts. Compare correction and resumption,
+keyboard access, resource costs and disabled operation before proposing
+adoption. Record physical touch and actual speech separately from simulations.
+The [board](https://github.com/users/gonz0w/projects/6) groups this intake
+after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
+delivery scope through the release manifest and gate at selection.
+
 ## Maintenance — Temper 94c09a9
 
 Cam selected this guidance refresh on 2026-12-13. The Temper adoption agent
@@ -11784,6 +11823,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
 | R1 manuals and localization | After implementation, finish installed manuals and examples (#43) and stage-09 language review and release checks (#80) against the stable code and interfaces. |
+| R2 intake review | After #79, review [DESKTOP-02](#human-and-agent-collaboration) with Cam. #456 is the first proposed trial. Preserve the existing release gates. |
 | R2 | Finish its finite source/runtime/tool-adoption/Perl retirement, measured optimization and worker-hardening manifests, then its release gate. |
 | R3 | Finish #55 developer-tool language retirement and eligible explicitly parked checkpoints, then its release gate. |
 
@@ -12488,6 +12528,10 @@ and native Linux sanitizer/security-review gates; theme prototypes do not qualif
 the runtime. This record creates no chat or implemented capability.
 
 ## Shared desktop contracts and later exploration
+
+The [December 13 direction](#human-and-agent-collaboration) gives the
+four interaction trials a separate intake owner. Other candidates retain
+their existing placement.
 
 Approved at the user's request on 2026-10-06. The
 [desktop exploration decision](decisions/DESKTOP-EXPLORATION-2026-10-06.md)

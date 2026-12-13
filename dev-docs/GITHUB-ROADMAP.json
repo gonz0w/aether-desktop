@@ -644,6 +644,54 @@
       "number": 236,
       "url": "https://github.com/gonz0w/fvwm-x/issues/236",
       "stage": 1
+    },
+    {
+      "tracker_id": "DESKTOP-02",
+      "number": 455,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/455",
+      "stage": 6
+    },
+    {
+      "tracker_id": "ACTIONS-02",
+      "number": 456,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/456",
+      "stage": 6
+    },
+    {
+      "tracker_id": "AGENT-01",
+      "number": 457,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/457",
+      "stage": 7
+    },
+    {
+      "tracker_id": "COOP-01",
+      "number": 458,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/458",
+      "stage": 7
+    },
+    {
+      "tracker_id": "SPACES-01",
+      "number": 459,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/459",
+      "stage": 6
+    },
+    {
+      "tracker_id": "TOUCH-01",
+      "number": 460,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/460",
+      "stage": 6
+    },
+    {
+      "tracker_id": "VOICE-01",
+      "number": 461,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/461",
+      "stage": 7
+    },
+    {
+      "tracker_id": "TEACH-01",
+      "number": 462,
+      "url": "https://github.com/gonz0w/fvwm-x/issues/462",
+      "stage": 6
     }
   ],
   "subissues": [

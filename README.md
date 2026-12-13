@@ -1,41 +1,38 @@
 # FVWM-X
 
-FVWM-X derives from FVWM3: X11 on Linux, FreeBSD Xorg and OpenBSD Xenocara,
-AMD64/ARM64.
+FVWM-X is a lightweight, programmable X11 desktop derived from FVWM3.
+It preserves FVWM 3.x configurations on Linux, FreeBSD Xorg and OpenBSD
+Xenocara (AMD64/ARM64). No built-in compositor or native Wayland backend.
 
-Preserves FVWM configurations. No compositor or Wayland.
+**Status:** R1 development. Builds require Go.
 
-**Status:** R1 development. Configurable, low-memory desktop. Builds require Go.
+Our [future direction](dev-docs/decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
+explores project spaces, optional agents, voice, touch and tools you
+can create from repeated actions. Everyday work stays usable offline.
 
-- Session controls, services and scaling.
+- Session controls, scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).
 - [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md),
-  [graphemes](INSTALL.md#optional-grapheme-editing),
+  [graphemes](INSTALL.md#optional-grapheme-editing) and
   [AT-SPI](dev-docs/verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md).
-- Opt-in notifications, actions, keyboard center and bounded history;
-  [scope and theme screenshots](doc/development-preview.md#native-notifications).
-- Atomic buttons, layout and [component editors](doc/development-preview.md#independent-component-settings-in-progress);
-  [opt-in application font/icon/cursor preferences](doc/FvwmDesktop.adoc#_application_preferences).
-- Source-aware reports, ancestry, [theme-color reload](doc/development-preview.md#live-theme-color-reload-in-progress)
-  and [theme definition provenance](doc/development-preview.md#theme-definition-provenance-in-progress).
-- Structured IPC and eight-setting preview/recovery; optional
-  [read-only reduced-motion portal bridge](doc/fvwm-settings-portal.adoc).
+- [Optional notifications and history](doc/development-preview.md#native-notifications).
+- [Component editors](doc/development-preview.md#independent-component-settings-in-progress)
+  and [application preferences](doc/FvwmDesktop.adoc#_application_preferences).
+- [Theme reload](doc/development-preview.md#live-theme-color-reload-in-progress)
+  and [source inspection](doc/development-preview.md#theme-definition-provenance-in-progress).
+- Structured IPC, preview and recovery, optional
+  [reduced-motion portal](doc/fvwm-settings-portal.adoc).
 - [Localized application actions](dev-docs/verification/VERIFICATION-2026-10-29-XDG-INSTALLED.md),
   palette and startup activity.
-- In progress: [named scratchpads and workspace overview](doc/FvwmDesktop.adoc#_named_scratchpads).
-- Optional browser: list/grid, watching, Files handoff, app choosers
-  and live updates; [opt-in FileManager1](doc/fvwm-file-browser.adoc#filemanager1-service).
+- Optional file browser with list/grid views, watching, choosers and
+  [FileManager1](doc/fvwm-file-browser.adoc#filemanager1-service).
   [SQLite/FTS5 deferred](dev-docs/decisions/DIRECTORY-BACKEND-EVALUATION-2026-11-02.md).
-- Script selection metadata and bounded INCR paste;
-  [preview](doc/development-preview.md#script-selection-and-paste-in-progress).
-- Opt-in file Copy/Cut/Paste and XDND;
-  [preview](doc/development-preview.md#file-clipboard-and-drag-work-in-progress).
-- File jobs: folders, rename, copy/move, links, trash/restore, delete;
-  progress, conflicts and cancellation.
-- Native tray: XEmbed, opt-in StatusNotifier, bar popup and optional
-  Buttons slot; [usage](doc/FvwmTray.adoc) and [current captures](doc/development-preview.md#native-tray-completion-work-in-progress).
-- Optional Lucide glyphs; [theme examples](doc/development-preview.md#optional-lucide-menu-glyphs-in-progress).
-- Optional pinboard: shaped cells;
-  unpin preserves targets.
+- [Script selection and paste](doc/development-preview.md#script-selection-and-paste-in-progress).
+- [Opt-in file clipboard and XDND](doc/development-preview.md#file-clipboard-and-drag-work-in-progress).
+- File jobs with progress, conflicts and cancellation.
+- [Native tray](doc/FvwmTray.adoc) with XEmbed and optional
+  [StatusNotifier](doc/development-preview.md#native-tray-completion-work-in-progress).
+- [Optional Lucide glyphs](doc/development-preview.md#optional-lucide-menu-glyphs-in-progress)
+  and desktop pinboard.
 
 
 ![Slate dark desktop pinboard manager](doc/screenshots/pinboard-acceptance-slate-dark.png)

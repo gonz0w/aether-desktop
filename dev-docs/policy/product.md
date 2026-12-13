@@ -8,6 +8,12 @@ their existing scope. The owner changes required policy through the existing pro
 
 ## Product constraints
 
+- Cam approved [human and agent collaboration](../decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
+  for future exploration on 2026-12-13. Preserve manual offline use, personal
+  configuration and a low idle cost. Agents, speech and touch remain optional.
+  Track the shared task and four concepts under DESKTOP-02. This direction
+  leaves existing release scope and the rest of DESKTOP-EXPLORE-01 intact.
+
 - User direction, 2026-10-26: target a highly configurable, fast, low-memory
   desktop lite. All currently planned features target R1; finite remaining
   maintenance moves to R2/R3. Existing evaluations finish in R1 and implement

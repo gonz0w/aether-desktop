@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'live_x'))
 import desktop_session_live as session
@@ -44,31 +44,79 @@ class ObservationOwnershipTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             session.resident_costs(*args)
 
+    def test_broker_requires_driver_parent_and_exact_pid(self):
+        names = ['fvwm3', 'FvwmBacker', 'FvwmDesktop', 'FvwmButtons',
+                 'FvwmEvent', 'FvwmEvent', 'FvwmMFL', 'dbus-daemon']
+        samples = [dict(phase='idle', processes=[
+            dict(pid=i, ppid=session.os.getpid() if i == 17 else 10,
+                 start_ticks=i, executable='/bin/' + name,
+                 rss_kib=20, pss_kib=10, cpu_ticks=n)
+            for i, name in enumerate(names, 10)]) for n in (1, 2)]
+        args = (dict(snapshots=samples, root_pid=10, error=None,
+                     limits_reached=[], lifecycle='stopped'),
+                Path('/bin/fvwm3'), Path('/bin'), 'broker',
+                {'/bin/dbus-daemon': 17})
+        self.assertEqual(session.resident_costs(*args)['rss_peak_kib'], 160)
+        for field, value in [('pid', 18), ('ppid', -1)]:
+            with patch.dict(samples[0]['processes'][-1], {field: value}):
+                with self.assertRaises(ValueError):
+                    session.resident_costs(*args)
+
+    def test_private_bus_checks_disabled_and_enabled_services(self):
+        probe = Mock(backend=None)
+        probe.call.return_value = ['boolean', 'false']
+        modules = Path('/fixture/modules')
+        self.assertEqual(session.service_state(probe, 'broker', modules), {})
+        self.assertEqual(probe.call.call_count, 2)
+        probe.wait_owner.assert_not_called()
+        probe.call.return_value = ['boolean', 'true']
+        with self.assertRaises(RuntimeError):
+            session.service_state(probe, 'broker', modules)
+        probe.wait_owner.return_value = {'executable': '/other/FvwmNotify'}
+        with self.assertRaisesRegex(RuntimeError, 'executable'):
+            session.service_state(probe, 'notify', modules)
+
+    def test_wait_totals_without_private_services(self):
+        core = session.wait_usage(self.usage(.25, .125, 3))
+        with patch.object(session.os, 'wait4', side_effect=ChildProcessError):
+            result = session.finish_costs(core)
+        self.assertEqual(result['totals'], core)
+        self.assertIsNone(result['services'])
+        self.assertEqual(result['adopted'], [])
+
     @staticmethod
-    def usage(user, system):
-        return SimpleNamespace(ru_utime=user, ru_stime=system)
+    def usage(user, system, count=0):
+        return SimpleNamespace(ru_utime=user, ru_stime=system,
+            ru_nvcsw=count, ru_nivcsw=count, ru_minflt=count,
+            ru_majflt=count, ru_inblock=count, ru_oublock=count)
 
     def test_core_wait_excludes_earlier_helpers_and_collects_orphans(self):
-        core = session.waited_cpu(self.usage(1.0, .25), self.usage(1.5, .375))
+        core = session.wait_usage(self.usage(1.5, .375, 13),
+                                  self.usage(1.0, .25, 10))
+        services = session.wait_usage(self.usage(.25, 0, 5))
         with patch.object(session.os, 'wait4', side_effect=[
-                (20, 0, self.usage(.125, .25)), ChildProcessError()]):
-            result = session.finish_costs(core)
+                (20, 0, self.usage(.125, .25, 7)), ChildProcessError()]):
+            result = session.finish_costs(core, services)
         self.assertEqual(result['core_wait_us'], 625000)
-        self.assertEqual(result['adopted'], [
-            {'pid': 20, 'exit': 0, 'cpu_us': 375000}])
-        self.assertEqual(result['total_wait_us'], 1000000)
+        self.assertEqual(result['adopted'][0]['cpu_us'], 375000)
+        self.assertEqual(result['total_wait_us'], 1250000)
+        for key in ('voluntary', 'involuntary', 'minor_faults', 'major_faults',
+                    'in_blocks', 'out_blocks'):
+            self.assertEqual(result['totals'][key], 15)
 
     def test_costs_refuse_negative_deltas_and_incomplete_collection(self):
         with self.assertRaises(ValueError):
-            session.waited_cpu(self.usage(2, 1), self.usage(1, 4))
+            session.wait_usage(self.usage(1, 4), self.usage(2, 1))
+        with self.assertRaises(ValueError):
+            session.wait_usage(self.usage(1, 1, 2), self.usage(1, 1, 3))
         with patch.object(session.os, 'wait4', return_value=(0, 0, None)), \
                 patch.object(session.time, 'monotonic', side_effect=[1., 5.]):
             with self.assertRaises(TimeoutError):
-                session.finish_costs(0)
+                session.finish_costs(session.wait_usage(self.usage(0, 0)))
         with patch.object(session.os, 'wait4',
                           return_value=(99, 0, self.usage(0, 0))):
             with self.assertRaises(RuntimeError):
-                session.finish_costs(0)
+                session.finish_costs(session.wait_usage(self.usage(0, 0)))
 
     def test_cost_profile_requires_exclusive_child_ownership(self):
         with patch.object(session, 'os') as system:

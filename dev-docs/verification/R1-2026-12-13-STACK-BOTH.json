@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "optional-extra/por",
+    "workload": "desktop-services-both",
+    "workload_version": "2026-12-13.1",
+    "config": "1440x900x24 Xvfb, 500 ms settle, 12 s idle, three editors, eight menu rounds, logout, three launches, both",
+    "source_scope": "PR443 production plus PR444 probe links",
+    "artifact_scope": "PR444 por staged prefix, retained libraries and session tools",
+    "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb",
+    "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+    "instrumentation": "sha256:6e8b20390cdce66ad622a948983caa092589aecadaaa2908a643173948b57a49",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "enabled",
+      "settings-portal": "enabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "sha256:ff495fb11d1e96ef454617f57e239dc94d5629cf8400c0d7000676eeb294ba09",
+  "metrics": {
+    "idle_rss_kib": {
+      "unit": "KiB",
+      "scope": "maximum idle poll sum of resident RSS",
+      "quantum": 4,
+      "coverage": "complete"
+    },
+    "idle_pss_kib": {
+      "unit": "KiB",
+      "scope": "maximum idle poll sum of resident PSS",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "idle_cpu_ms": {
+      "unit": "ms",
+      "scope": "resident process tick deltas between first and last idle polls",
+      "quantum": 10,
+      "coverage": "complete"
+    },
+    "stack_ready_ms": {
+      "unit": "ms",
+      "scope": "launch including bus setup through settings reply, bar title and service checks",
+      "quantum": 0.001,
+      "coverage": "complete"
+    },
+    "key_median_ms": {
+      "unit": "ms",
+      "scope": "median of twelve F12 to Echo samples",
+      "quantum": 0.001,
+      "coverage": "complete"
+    },
+    "cpu_us": {
+      "unit": "us",
+      "scope": "accumulated child waits through teardown, cpu_us",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "voluntary": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, voluntary",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "involuntary": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, involuntary",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "minor_faults": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, minor_faults",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "major_faults": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, major_faults",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "in_blocks": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, in_blocks",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "out_blocks": {
+      "unit": "count",
+      "scope": "accumulated child waits through teardown, out_blocks",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "charged_peak_bytes": {
+      "unit": "bytes",
+      "scope": "dedicated cgroup memory.peak",
+      "quantum": 4096,
+      "coverage": "unavailable"
+    },
+    "scheduler_wakeups": {
+      "unit": "count",
+      "scope": "attributed scheduler wakeup events",
+      "quantum": 1,
+      "coverage": "unavailable"
+    }
+  },
+  "runs": [
+    {
+      "id": "1-both",
+      "metrics": {
+        "idle_rss_kib": 50224,
+        "idle_pss_kib": 26105,
+        "idle_cpu_ms": 10,
+        "stack_ready_ms": 445.32820797758177,
+        "key_median_ms": 0.22504152730107307,
+        "cpu_us": 528159,
+        "voluntary": 19431,
+        "involuntary": 2,
+        "minor_faults": 15952,
+        "major_faults": 0,
+        "in_blocks": 0,
+        "out_blocks": 24,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    {
+      "id": "2-both",
+      "metrics": {
+        "idle_rss_kib": 50076,
+        "idle_pss_kib": 26015,
+        "idle_cpu_ms": 10,
+        "stack_ready_ms": 404.45412503322586,
+        "key_median_ms": 0.23662549210712314,
+        "cpu_us": 491258,
+        "voluntary": 19370,
+        "involuntary": 0,
+        "minor_faults": 15611,
+        "major_faults": 0,
+        "in_blocks": 0,
+        "out_blocks": 32,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    {
+      "id": "3-both",
+      "metrics": {
+        "idle_rss_kib": 50124,
+        "idle_pss_kib": 25985,
+        "idle_cpu_ms": 10,
+        "stack_ready_ms": 457.2710000211373,
+        "key_median_ms": 0.2073954965453595,
+        "cpu_us": 510121,
+        "voluntary": 19412,
+        "involuntary": 0,
+        "minor_faults": 15379,
+        "major_faults": 0,
+        "in_blocks": 0,
+        "out_blocks": 32,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    }
+  ]
+}

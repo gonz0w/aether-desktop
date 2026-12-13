@@ -1,0 +1,1840 @@
+{
+  "reused_build": "VERIFICATION-2026-12-13-REDUCED-COSTS.json",
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "measured_changes_sha256": {
+    "modules/FvwmForm/meson.build": "51db76848fc5922c5f4575bf62c392c1c03d506059bf561c8837700dee2f413b",
+    "tests/meson.build": "288b915928093e797ace5cb7eacb5e4aa9c327a8160ee77b875d497d3d0950e2"
+  },
+  "manifest_sha256": "8992c2cedf467ec1131f6ad1eb6cca7bb57fee477c657386ddea9bac15ab4c99",
+  "script_sha256": {
+    "notify_cost_live": "6ea46f05e95fbb4adf9ae9c42225bab1c9c7d04f22b327c06c2350d2aa0e5e04",
+    "settings_portal_cost_live": "588d6ca426c18c6dbd5241f931c6bbfe7774a2bd557c0c86e5cc687968f6f620",
+    "viewport_scale_live": "814e32b5207693ccd3880764cb8b83801f5194fdfa127043f537de2fcc5c7c94",
+    "settings_portal_live": "5b0d3d94b1a29eac242af9306540dbb611d7523d8389516cdbfddd56ee29e351",
+    "notify_live": "b9f3a3fdf62857699c7c349b099b588d443fa656188c02d794c6137a6f9badd8",
+    "notify_lifecycle_live": "c1cce5775028baa3bf3656383a15c04aac7d20003ed1252e57c8281017b8cedf",
+    "session_bus_lifetime_live": "a2164e9ae6932b26a17c667b41c8f3097cb644d91fac7e61e49f2f36a20ccff7",
+    "native_settings_live": "02c220badf19023b6a1d20434b22d54ccb1b944d69f206ee4d3c66af447c51ff",
+    "live_x_harness": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "session_recovery_live": "5e0eca50958a2b1e61b3336749d109a68848d75672f7b2757b72738b52b81982",
+    "session_x_errors": "eb01b22c4e57fb64b1d2cf63c49f21939066a7c39be6e39ff91c91a15bcbd9df",
+    "geometry_transition_live": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357"
+  },
+  "sequence": [
+    "1-notify",
+    "1-portal",
+    "2-portal",
+    "2-notify",
+    "3-notify",
+    "3-portal"
+  ],
+  "placement": {
+    "PR444": {
+      "evidence_sha256": "4e3fffda732dcc6e4c91fca550625f0f085c5be2c1398dda9dca3394d6e31b2c",
+      "alias": "FvwmFiles-c20cf61ef5b8dc35bb3df70e3e7a5adf-2-ready",
+      "module_log_sha256": "fc3775bdd5a66d7583118c755e78b77919afb35aa19074ee277c3ad4007215b4",
+      "form_moves": [
+        "Silent Move w-1597p w+0p ewmhiwa"
+      ],
+      "ready_replies": 185
+    },
+    "x1100": {
+      "evidence_sha256": "a4f62bbe6f3cf997bfccb3446c26a55bd2c6685302abbe89b1ff2419cca264b3",
+      "status": "observed",
+      "fixture_sha256": "1dea9a7121c89eefea3f9bfcf3edb65dc6ed10792cb6303cde41ab3f776197f8",
+      "pointer": [
+        1100,
+        900
+      ],
+      "root_rect": [
+        1940,
+        720,
+        614,
+        636
+      ],
+      "core": [
+        "placed new window 0xc00007 'File browser':",
+        "  initial size 622x819",
+        "  desk 0 (current desk)",
+        "  current page",
+        "  screen: DUMMY1: 2560 0 2560x2160 (specified by style)",
+        "  position 3533 688  (used user specified position)"
+      ],
+      "form_moves": [
+        "Silent Move w-1597p w+0p ewmhiwa"
+      ],
+      "quarters": 4,
+      "atom": 230
+    },
+    "x3660": {
+      "evidence_sha256": "ffd2e6f26ed2119bc1ef66ab7d684b1e8add934cb5cf377fb44b0e52b878adee",
+      "status": "observed",
+      "fixture_sha256": "1dea9a7121c89eefea3f9bfcf3edb65dc6ed10792cb6303cde41ab3f776197f8",
+      "pointer": [
+        3660,
+        900
+      ],
+      "root_rect": [
+        3538,
+        728,
+        776,
+        994
+      ],
+      "core": [
+        "placed new window 0xc00007 'File browser':",
+        "  initial size 622x819",
+        "  desk 0 (current desk)",
+        "  current page",
+        "  screen: DUMMY1: 2560 0 2560x2160 (specified by style)",
+        "  position 3533 688  (used user specified position)"
+      ],
+      "form_moves": [],
+      "quarters": 5,
+      "atom": 231
+    },
+    "viewport": {
+      "evidence_sha256": "5bb67ce2f8b81066a429409ec8ff56a91f9ddcd02ad78b56725aeac1f01facc8",
+      "status": "failed",
+      "fixture_sha256": "9c8bd3cae313f902997b299dec743e2c41c7a383145d43941fb91edf0f0832d5",
+      "failure": "(12582921, [624, 2097265, 2097266, 8388615])",
+      "modules": [
+        "8",
+        "SlateNoticeForm",
+        "ScaleWatched"
+      ]
+    },
+    "viewport-notice": {
+      "evidence_sha256": "5dd9a9ad15559a60de77f020ef966240a5181496e5b0193d9ee8d31180093b60",
+      "status": "passed",
+      "fixture_sha256": "814e32b5207693ccd3880764cb8b83801f5194fdfa127043f537de2fcc5c7c94",
+      "startup_notice": 8388615,
+      "launches": [
+        {
+          "monitor": "DUMMY1",
+          "before": [
+            122,
+            170,
+            0
+          ],
+          "actual": [
+            3660,
+            900,
+            0
+          ]
+        },
+        {
+          "monitor": "DUMMY0",
+          "before": [
+            2559,
+            646,
+            0
+          ],
+          "actual": [
+            1100,
+            900,
+            0
+          ]
+        }
+      ],
+      "first": {
+        "alias": "FvwmFiles-d28255cae3171dcccb46b84842e80740-2-ready",
+        "raw": "FVWM_FORM_UI_SCALE s1354f3078857246b 1 ready 5 5 000000000000000e 000000000000000e 231 231 1 776 805 776 805",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 5,
+        "desired_q": 5,
+        "current_epoch": "000000000000000e",
+        "desired_epoch": "000000000000000e",
+        "current_atom": 231,
+        "desired_atom": 231,
+        "resource_gen": 1,
+        "min_w": 776,
+        "min_h": 805,
+        "required_w": 776,
+        "required_h": 805,
+        "root_rect": [
+          3538,
+          728,
+          776,
+          994
+        ]
+      },
+      "successor": {
+        "alias": "FvwmFiles-b92e2536898e67c484873dc900d6f2e4-2-ready",
+        "raw": "FVWM_FORM_UI_SCALE sfa17e0cf50b3bac0 1 ready 4 4 0000000000000013 0000000000000013 230 230 1 614 636 614 636",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 4,
+        "desired_q": 4,
+        "current_epoch": "0000000000000013",
+        "desired_epoch": "0000000000000013",
+        "current_atom": 230,
+        "desired_atom": 230,
+        "resource_gen": 1,
+        "min_w": 614,
+        "min_h": 636,
+        "required_w": 614,
+        "required_h": 636,
+        "root_rect": [
+          977,
+          720,
+          614,
+          783
+        ]
+      },
+      "old_form_wait": {
+        "child": 464,
+        "returncode": 0
+      },
+      "pointer_hits": 41,
+      "move_quarters": [
+        5,
+        6,
+        8,
+        5,
+        8
+      ],
+      "binary_sha256": {
+        "fvwm3": "b8efb45f2308343cefd429c3782b160d47a787a16a6778bbfb33b6b6e1be7f71",
+        "modules/FvwmForm/FvwmForm": "54949ac51d77c3aa93673aef7b9df3cd8255fbb219c599d50d2ef8a75d60f5f9",
+        "bin/FvwmPrompt/fvwm-file-browser": "672590fef6e31f718e7bc76ffa04cd04f1e5e36d582c8b5cc6f224fca3031f18"
+      },
+      "fault_sha256": "4f959e4a89884a85a6c97c4f718d7711473075e0e7d08a7c8493905c6fabe32e",
+      "x_errors": [],
+      "cleanup_failures": []
+    }
+  },
+  "services": {
+    "notify": {
+      "blocks": [
+        {
+          "result_sha256": "54a493b3c60b14a079c229c803df749d4f48c4ed28b341a68f9758e3fb1619da",
+          "block": 1,
+          "processes": {
+            "module": {
+              "pid_birth_ppid": [
+                811,
+                "38531150",
+                805
+              ],
+              "samples": [
+                [
+                  5548,
+                  2158,
+                  1128,
+                  5548,
+                  0,
+                  0
+                ],
+                [
+                  5548,
+                  2158,
+                  1128,
+                  5548,
+                  0,
+                  0
+                ],
+                [
+                  5800,
+                  2374,
+                  1308,
+                  5800,
+                  131,
+                  0
+                ],
+                [
+                  5800,
+                  2374,
+                  1308,
+                  5800,
+                  131,
+                  0
+                ],
+                [
+                  5804,
+                  2378,
+                  1312,
+                  5804,
+                  131,
+                  0
+                ],
+                [
+                  5804,
+                  2378,
+                  1312,
+                  5804,
+                  131,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 1310
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                804,
+                "38531138",
+                800
+              ],
+              "samples": [
+                [
+                  4228,
+                  1895,
+                  1340,
+                  4228,
+                  0,
+                  0
+                ],
+                [
+                  4228,
+                  1895,
+                  1340,
+                  4228,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1903,
+                  1348,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1903,
+                  1348,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1903,
+                  1348,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1903,
+                  1348,
+                  4236,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4236,
+                1973,
+                1348,
+                4236,
+                0,
+                0
+              ]
+            },
+            "core": {
+              "pid_birth_ppid": [
+                805,
+                "38531144",
+                800
+              ],
+              "samples": [
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                6092,
+                3873,
+                3180,
+                6092,
+                0,
+                1
+              ]
+            }
+          },
+          "states": [
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              32,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              16,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "payload_sha256": "4ef0e02d835fffc3c7814b88ab841942e62e63e0c4cc160c47838f74344f19cb",
+          "verbs": [
+            {
+              "owner": 3,
+              "notify": 33,
+              "close": 1,
+              "signals": 1
+            },
+            {}
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 811,
+              "state": "S",
+              "ppid": 805,
+              "birth": "38531150"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false
+          },
+          "ready_ms": 193.19825002457947,
+          "elapsed_ns": [
+            394125,
+            25662875,
+            48979500,
+            39610041,
+            38549333,
+            41590166,
+            39653917,
+            39100000,
+            41339750,
+            41263083,
+            40258958,
+            43941459,
+            40033167,
+            40717292,
+            42250583,
+            40405875,
+            39394208,
+            43093167,
+            43296666,
+            41790209,
+            44286958,
+            43870166,
+            41426125,
+            40580666,
+            41301333,
+            41059208,
+            42343917,
+            42144875,
+            38628292,
+            41983917,
+            41796166,
+            41808583
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 41.320541500000004,
+            "p95_ms": 43.941459,
+            "max_ms": 48.9795,
+            "mean_ms": 39.767330625
+          },
+          "idle_seconds": [
+            1.0019730419735424,
+            1.0017845000256784
+          ]
+        },
+        {
+          "result_sha256": "66452ff129ce2bc2a2c0b58f6fd3f4cf4978d5874735bd30315c1b98a2e01bb8",
+          "block": 2,
+          "processes": {
+            "module": {
+              "pid_birth_ppid": [
+                921,
+                "38532079",
+                915
+              ],
+              "samples": [
+                [
+                  5536,
+                  2157,
+                  1128,
+                  5536,
+                  0,
+                  0
+                ],
+                [
+                  5536,
+                  2157,
+                  1128,
+                  5536,
+                  0,
+                  0
+                ],
+                [
+                  5784,
+                  2369,
+                  1304,
+                  5784,
+                  150,
+                  0
+                ],
+                [
+                  5784,
+                  2369,
+                  1304,
+                  5784,
+                  150,
+                  0
+                ],
+                [
+                  5788,
+                  2373,
+                  1308,
+                  5788,
+                  150,
+                  0
+                ],
+                [
+                  5788,
+                  2373,
+                  1308,
+                  5788,
+                  150,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 1500
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                914,
+                "38532068",
+                910
+              ],
+              "samples": [
+                [
+                  4236,
+                  1900,
+                  1344,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1900,
+                  1344,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1908,
+                  1352,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1908,
+                  1352,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1908,
+                  1352,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1908,
+                  1352,
+                  4244,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4244,
+                1978,
+                1352,
+                4244,
+                0,
+                0
+              ]
+            },
+            "core": {
+              "pid_birth_ppid": [
+                915,
+                "38532073",
+                910
+              ],
+              "samples": [
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  1
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                6092,
+                3873,
+                3180,
+                6092,
+                0,
+                1
+              ]
+            }
+          },
+          "states": [
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              32,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              16,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "payload_sha256": "4ef0e02d835fffc3c7814b88ab841942e62e63e0c4cc160c47838f74344f19cb",
+          "verbs": [
+            {
+              "owner": 3,
+              "notify": 33,
+              "close": 1,
+              "signals": 1
+            },
+            {}
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 921,
+              "state": "S",
+              "ppid": 915,
+              "birth": "38532079"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false
+          },
+          "ready_ms": 194.9494169675745,
+          "elapsed_ns": [
+            374250,
+            32655500,
+            61886709,
+            47051333,
+            41357917,
+            41183333,
+            44037667,
+            49584166,
+            49103791,
+            46430291,
+            46367625,
+            44039583,
+            43530917,
+            43648875,
+            55561208,
+            57341584,
+            46185042,
+            49892125,
+            45943125,
+            43165625,
+            46683541,
+            46958291,
+            53246916,
+            47138375,
+            51095417,
+            53594209,
+            44840541,
+            43829917,
+            47867667,
+            42926208,
+            49368000,
+            44896833
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 46.39895799999999,
+            "p95_ms": 55.561208,
+            "max_ms": 61.886709,
+            "mean_ms": 45.68083065625
+          },
+          "idle_seconds": [
+            1.0013241250417195,
+            1.002063249994535
+          ]
+        },
+        {
+          "result_sha256": "17eae3aecd4f04c0af005e49a06ea78ade493e76f7f5391bd68e335022b2ad1a",
+          "block": 3,
+          "processes": {
+            "module": {
+              "pid_birth_ppid": [
+                935,
+                "38532547",
+                929
+              ],
+              "samples": [
+                [
+                  5548,
+                  2161,
+                  1132,
+                  5548,
+                  0,
+                  0
+                ],
+                [
+                  5548,
+                  2161,
+                  1132,
+                  5548,
+                  0,
+                  0
+                ],
+                [
+                  5796,
+                  2373,
+                  1308,
+                  5796,
+                  151,
+                  0
+                ],
+                [
+                  5796,
+                  2373,
+                  1308,
+                  5796,
+                  151,
+                  0
+                ],
+                [
+                  5804,
+                  2381,
+                  1316,
+                  5804,
+                  152,
+                  1
+                ],
+                [
+                  5804,
+                  2381,
+                  1316,
+                  5804,
+                  152,
+                  1
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 1510
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                928,
+                "38532536",
+                924
+              ],
+              "samples": [
+                [
+                  4236,
+                  1896,
+                  1340,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  1896,
+                  1340,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1904,
+                  1348,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1904,
+                  1348,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1904,
+                  1348,
+                  4244,
+                  0,
+                  0
+                ],
+                [
+                  4244,
+                  1904,
+                  1348,
+                  4244,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4244,
+                1974,
+                1348,
+                4244,
+                0,
+                0
+              ]
+            },
+            "core": {
+              "pid_birth_ppid": [
+                929,
+                "38532541",
+                924
+              ],
+              "samples": [
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  0
+                ],
+                [
+                  6092,
+                  3374,
+                  2528,
+                  6092,
+                  0,
+                  0
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  0
+                ],
+                [
+                  6092,
+                  3338,
+                  2456,
+                  6092,
+                  0,
+                  0
+                ],
+                [
+                  6096,
+                  3342,
+                  2460,
+                  6096,
+                  0,
+                  0
+                ],
+                [
+                  6096,
+                  3342,
+                  2460,
+                  6096,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                6096,
+                3876,
+                3184,
+                6096,
+                0,
+                0
+              ]
+            }
+          },
+          "states": [
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              32,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              16,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "payload_sha256": "4ef0e02d835fffc3c7814b88ab841942e62e63e0c4cc160c47838f74344f19cb",
+          "verbs": [
+            {
+              "owner": 3,
+              "notify": 33,
+              "close": 1,
+              "signals": 1
+            },
+            {}
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 935,
+              "state": "S",
+              "ppid": 929,
+              "birth": "38532547"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false
+          },
+          "ready_ms": 187.44037504075095,
+          "elapsed_ns": [
+            445208,
+            30460708,
+            55339167,
+            43608541,
+            45385750,
+            41486042,
+            42922709,
+            45307125,
+            52760584,
+            50452541,
+            49184709,
+            48239959,
+            50185667,
+            48887125,
+            53269375,
+            50214459,
+            46346709,
+            45448042,
+            48186334,
+            50493625,
+            47605334,
+            54086209,
+            48224083,
+            48427500,
+            47805791,
+            46046292,
+            47464041,
+            50971209,
+            49529251,
+            46302833,
+            43959875,
+            47926375
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 48.0563545,
+            "p95_ms": 53.269375,
+            "max_ms": 55.339167,
+            "mean_ms": 46.155411625
+          },
+          "idle_seconds": [
+            1.0011711670085788,
+            1.0022951670107432
+          ]
+        }
+      ],
+      "binary_sha256": {
+        "fvwm": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+        "notify": "dbe51dda37e10327e6d2e6735a378892b19886735c514d08b59741ebbf006266",
+        "mfl": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+        "client": "a8e114d73d4fb4555594b8484f921cecd3458b088efc0242a45fef4eb43c1ca6",
+        "broker": "42f32cef025bf558013890bd28062932c253710c083e8428fc79ae34d7ccf7c2",
+        "Xvfb": "b41ff22341d3d9e9093261164295cfbddfe10225a94f9b6c45851f5f3de9c525"
+      },
+      "phases": [
+        "first-ready",
+        "settled-idle",
+        "32-maximal-records-four-actions",
+        "16-history-after-dismissal",
+        "post-clear-and-recovery",
+        "post-recovery-idle"
+      ],
+      "proposed_limits": {
+        "ready": 202.45845889439806,
+        "latency_p95": 67.180957,
+        "idle_cpu": 10,
+        "load_cpu": 1710,
+        "rss_peak": 5820,
+        "pss_peak": 2389,
+        "private_peak": 1324,
+        "hwm_peak": 5820,
+        "broker_rss_peak": 4252
+      }
+    },
+    "portal": {
+      "blocks": [
+        {
+          "result_sha256": "c0384eccb10ab801f1b797def8e9835e5fc1d1ba9fdd89119d12ba38098ea326",
+          "block": 1,
+          "processes": {
+            "backend": {
+              "pid_birth_ppid": [
+                820,
+                "38531595",
+                814
+              ],
+              "samples": [
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  0
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                819,
+                "38531590",
+                814
+              ],
+              "samples": [
+                [
+                  4232,
+                  2098,
+                  1300,
+                  4232,
+                  0,
+                  0
+                ],
+                [
+                  4232,
+                  2098,
+                  1300,
+                  4232,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  2102,
+                  1304,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  2102,
+                  1304,
+                  4236,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4236,
+                2370,
+                1624,
+                4236,
+                0,
+                0
+              ]
+            }
+          },
+          "broker_before": [
+            3524,
+            1701,
+            976,
+            3524,
+            0,
+            0
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 820,
+              "state": "S",
+              "ppid": 814,
+              "birth": "38531595"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false,
+            "wait_status": -15
+          },
+          "values": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "broker_wait": {
+            "returncode": 0
+          },
+          "owner": ":1.1",
+          "ready_ms": 63.108667,
+          "elapsed_ns": [
+            1890750,
+            1481958,
+            1560917,
+            1629042,
+            1313125,
+            1424917,
+            1301250,
+            1367125,
+            1642459,
+            1843291,
+            1772208,
+            1629791,
+            1560791,
+            1369167,
+            1505333,
+            1438416,
+            1435375,
+            1453667,
+            1471083,
+            1826875,
+            1467625,
+            1391917,
+            1538375,
+            1401917,
+            1417083,
+            1350458,
+            1407750,
+            1472792,
+            1475625,
+            1584375,
+            1646625,
+            1459333
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 1.4719375000000001,
+            "p95_ms": 1.826875,
+            "max_ms": 1.89075,
+            "mean_ms": 1.51660671875
+          },
+          "idle_seconds": [
+            1.0032777500455268,
+            1.002954541996587
+          ]
+        },
+        {
+          "result_sha256": "24b4813725c4526a1ff8f3ffbf762a6400f8f5101e1ccb2083f284e695147941",
+          "block": 2,
+          "processes": {
+            "backend": {
+              "pid_birth_ppid": [
+                868,
+                "38531836",
+                862
+              ],
+              "samples": [
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  1
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  1
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 10
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                867,
+                "38531831",
+                862
+              ],
+              "samples": [
+                [
+                  4232,
+                  2098,
+                  1300,
+                  4232,
+                  0,
+                  0
+                ],
+                [
+                  4232,
+                  2098,
+                  1300,
+                  4232,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  2102,
+                  1304,
+                  4236,
+                  0,
+                  0
+                ],
+                [
+                  4236,
+                  2102,
+                  1304,
+                  4236,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4236,
+                2371,
+                1624,
+                4236,
+                0,
+                0
+              ]
+            }
+          },
+          "broker_before": [
+            3520,
+            1697,
+            972,
+            3520,
+            0,
+            0
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 868,
+              "state": "S",
+              "ppid": 862,
+              "birth": "38531836"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false,
+            "wait_status": -15
+          },
+          "values": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "broker_wait": {
+            "returncode": 0
+          },
+          "owner": ":1.1",
+          "ready_ms": 60.66925,
+          "elapsed_ns": [
+            1719958,
+            1384833,
+            1304916,
+            1658166,
+            1728750,
+            2165875,
+            2251292,
+            2112750,
+            2015917,
+            2395084,
+            2196542,
+            1765416,
+            2017875,
+            2353250,
+            1935625,
+            2026625,
+            2089833,
+            2161625,
+            1976292,
+            2078417,
+            1952916,
+            2058125,
+            1925042,
+            1812667,
+            1772666,
+            1770625,
+            1986333,
+            1664209,
+            1830125,
+            1915708,
+            2064542,
+            1832291
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 1.964604,
+            "p95_ms": 2.251292,
+            "max_ms": 2.395084,
+            "mean_ms": 1.9351340625
+          },
+          "idle_seconds": [
+            1.0036432500346564,
+            1.0030745419790037
+          ]
+        },
+        {
+          "result_sha256": "742246b8e7789527ee63b2ea388a528852d9e2d038d7c4bae77e82c073a6f7da",
+          "block": 3,
+          "processes": {
+            "backend": {
+              "pid_birth_ppid": [
+                944,
+                "38533015",
+                938
+              ],
+              "samples": [
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3424,
+                  1215,
+                  412,
+                  3424,
+                  0,
+                  0
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  0
+                ],
+                [
+                  3432,
+                  1223,
+                  420,
+                  3432,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0
+            },
+            "private_broker": {
+              "pid_birth_ppid": [
+                943,
+                "38533009",
+                938
+              ],
+              "samples": [
+                [
+                  4220,
+                  2097,
+                  1300,
+                  4220,
+                  0,
+                  0
+                ],
+                [
+                  4220,
+                  2097,
+                  1300,
+                  4220,
+                  0,
+                  0
+                ],
+                [
+                  4224,
+                  2101,
+                  1304,
+                  4224,
+                  0,
+                  0
+                ],
+                [
+                  4224,
+                  2101,
+                  1304,
+                  4224,
+                  0,
+                  0
+                ]
+              ],
+              "idle_cpu_ms": [
+                0,
+                0
+              ],
+              "load_cpu_ms": 0,
+              "after_retirement": [
+                4224,
+                2369,
+                1624,
+                4224,
+                0,
+                0
+              ]
+            }
+          },
+          "broker_before": [
+            3508,
+            1695,
+            972,
+            3508,
+            0,
+            0
+          ],
+          "retirement": {
+            "identity": {
+              "pid": 944,
+              "state": "S",
+              "ppid": 938,
+              "birth": "38533015"
+            },
+            "pidfd_exit_observed": true,
+            "reaping_attested_by_observer": false,
+            "wait_status": -15
+          },
+          "values": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "broker_wait": {
+            "returncode": 0
+          },
+          "owner": ":1.1",
+          "ready_ms": 62.365,
+          "elapsed_ns": [
+            2105792,
+            1846167,
+            1632333,
+            1570000,
+            2035500,
+            1805584,
+            1451292,
+            1762667,
+            1491000,
+            1751958,
+            1581417,
+            1973541,
+            1544875,
+            1728916,
+            2010875,
+            1837375,
+            1710125,
+            1619709,
+            1739375,
+            1571708,
+            1801875,
+            1792250,
+            1612291,
+            1287750,
+            1885292,
+            1699417,
+            1456125,
+            1667375,
+            1713875,
+            1758542,
+            1643542,
+            1537625
+          ],
+          "latency": {
+            "samples": 32,
+            "median_ms": 1.712,
+            "p95_ms": 2.010875,
+            "max_ms": 2.105792,
+            "mean_ms": 1.70706775
+          },
+          "idle_seconds": [
+            1.0017884589615278,
+            1.0016575010376982
+          ]
+        }
+      ],
+      "binary_sha256": {
+        "helper": "bc7e4b89c4a66bda1c710cab2fbb67b1342d883419dfd5826e39781ee35d9ae5",
+        "broker": "42f32cef025bf558013890bd28062932c253710c083e8428fc79ae34d7ccf7c2",
+        "reader": "01465ee4b342baf957bc32c7f3999834604ea438952701f61dda13b63c0b010d"
+      },
+      "phases": [
+        "first-ready",
+        "settled-idle",
+        "32-changes",
+        "post-change-idle"
+      ],
+      "proposed_limits": {
+        "ready": 65.54808399999999,
+        "latency_p95": 2.6757089999999994,
+        "idle_cpu": 10,
+        "load_cpu": 20,
+        "rss_peak": 3436,
+        "pss_peak": 1224,
+        "private_peak": 424,
+        "hwm_peak": 3436,
+        "broker_rss_peak": 4248
+      }
+    }
+  },
+  "columns": [
+    "RSS_KiB",
+    "PSS_KiB",
+    "private_KiB",
+    "VmHWM_KiB",
+    "user_ticks",
+    "system_ticks"
+  ]
+}

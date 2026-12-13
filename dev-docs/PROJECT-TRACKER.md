@@ -1,6 +1,19 @@
 # FVWM-X project tracker
 
 
+## Maintenance — Temper 38582d6
+
+Cam selected this policy refresh on 2026-12-13. The Temper lead owns the
+candidate on `codex/temper-38582d6`. [GitHub #438](https://github.com/gonz0w/fvwm-x/issues/438)
+mirrors this item. Keep R1 work, UI guidance and all delivery requirements intact.
+
+Update the offline method, workflow, documentation and verification references
+and provenance together. Require matching source bytes, manifest and offline
+links, a startup and handoff walkthrough, `make check`, normal hooks, signed
+history with author sign-off, independent review and specific merge authorization.
+The update stays in review until these pass and main contains the approved source.
+No native validation, deployment or additional release authority is implied.
+
 ## Active R1 priority — finish product code before late polish
 
 Maintainer direction: finish the accepted R1 product implementation and

@@ -1,5 +1,22 @@
 # GitHub roadmap index
 
+## Human and agent collaboration
+
+The [tracker](PROJECT-TRACKER.md#human-and-agent-collaboration) owns the
+R2 intake decision and sequence. These issue links extend the stable index
+without changing the frozen release manifest.
+
+- [DESKTOP-02 #455](https://github.com/gonz0w/fvwm-x/issues/455) — Compare four ways to work with agents in FVWM-X
+- [ACTIONS-02 #456](https://github.com/gonz0w/fvwm-x/issues/456) — Use one selection and action model for the cover task
+- [AGENT-01 #457](https://github.com/gonz0w/fvwm-x/issues/457) — Limit delegated work to explicit resources and actions
+- [COOP-01 #458](https://github.com/gonz0w/fvwm-x/issues/458) — Review, pause and take over work from a desktop agent
+- [SPACES-01 #459](https://github.com/gonz0w/fvwm-x/issues/459) — Resume a project from a spatial workspace
+- [TOUCH-01 #460](https://github.com/gonz0w/fvwm-x/issues/460) — Select and manipulate desktop objects by touch
+- [VOICE-01 #461](https://github.com/gonz0w/fvwm-x/issues/461) — Combine pointing with an optional spoken or typed command
+- [TEACH-01 #462](https://github.com/gonz0w/fvwm-x/issues/462) — Turn a demonstrated cover workflow into a reusable native tool
+
+## Existing roadmap
+
 Library evaluations approved 2026-10-25 reuse #48/#54/#211/#46/#212/#81/#66/
 #74/#77, with cost/profile coordination in #226. No duplicate issue or stable ID
 is created. Existing status, priority, stage, milestone, Work batch and native

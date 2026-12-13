@@ -4,6 +4,12 @@ FVWM-X modernizes FVWM3 into a responsive, dependable X11 desktop on Linux,
 FreeBSD and OpenBSD. Keep FVWM's efficient single-threaded window-manager core,
 process-isolated modules and compatibility with existing configuration files.
 
+The [long-term desktop direction](decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
+explores how people can delegate work, take it back and reuse their own tools.
+Keep ordinary offline operation independent of AI. The
+[four interaction trials](PROJECT-TRACKER.md#human-and-agent-collaboration)
+are future intake. R1 and its acceptance criteria remain unchanged.
+
 Current work, status and execution order belong to
 [PROJECT-TRACKER.md](PROJECT-TRACKER.md). This document records scope and the
 requirements migration; it is not another backlog.

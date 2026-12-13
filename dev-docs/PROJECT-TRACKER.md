@@ -59,6 +59,39 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 whole-session service costs and kernel accounting — #209 and #210
+
+Cam owns the handoff. The lead uses PR444's retained portal stage
+for three alternating blocks of desktop, broker, Notify, direct
+portal and both services. Require the same installed workload,
+verified bus owners, stable idle residents, exclusive wait accounting,
+bounded cleanup, before/after hashes and separate proposed limits.
+Reuse PR443–445 at their measured scopes. Check ARM64 delegation and
+private tracing availability. Collect additive kernel wait counters.
+Keep missing coverage explicit. No privilege, global tracing, build,
+production or budget changes. Retain the Buttons exceptions, physical
+flag, AMD64 deferral and parked #43/#80.
+
+Use the stopped offline two-CPU, 3 GiB lab for up to 600 seconds
+of session runs, 45 seconds each and one diagnosed correction per
+failing gate. Stop on repeated unexplained failure. Allow 512 MiB
+each in `builddir/r1-whole-session-20261213` and its guest /tmp
+counterpart within 384 GiB aggregate and 200 GiB free reserve.
+Keep evidence through review and unresolved holds, retain the #29
+baseline, verify export and stop the lab. Require focused tests,
+local checks, independent review, signed integration and issue sync.
+
+[Whole-session results](verification/VERIFICATION-2026-12-13-WHOLE-SESSION.md)
+cover 15 successful workloads and logouts in 262 seconds. The broker
+and both services added median paired RSS of 13,620 KiB and PSS of
+3,719 KiB. All 3,258 idle polls retained the expected residents.
+Keep the two partial tree polls and common SVG background failure
+visible. Kernel waits reconciled CPU, faults, switches and block
+counts. The lab is stopped and the export verified. Reuse the 60
+proposals only in matching contexts. Continue with charged peak and
+true wakeups where delegated, reviewed #29/#226 limits and #210's
+release-layout peak and uninstrumented redraw. No release acceptance.
+
 ## R1 active services and browser placement — #209 and #210
 
 Cam owns the handoff. The lead reuses PR444's offline Linux ARM64

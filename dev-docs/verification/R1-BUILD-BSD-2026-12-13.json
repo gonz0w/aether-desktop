@@ -1,0 +1,634 @@
+{
+  "issue": 182,
+  "inputs": {
+    "source": "5627c153ac976252bc098a4b907a15030cc94cf3",
+    "archive": "cb5a86d58a1e92e51dfc06e45800f053f423bec40237af14f2074caedb72dce7",
+    "excluded": [
+      ".clang-format",
+      ".disabled-travis.yml",
+      ".editorconfig",
+      ".git",
+      ".github",
+      ".gitignore",
+      ".mailmap",
+      "dev-docs"
+    ],
+    "regular": 2742,
+    "pins": "115dd685eac180f2188a4dcc0868cf6f7a095b8bc52732fe1ee4bb6b9c8d081d",
+    "inputs": {
+      "openbsd.tgz": "79bf7ac5743b77700028de480e6293506feb7499fdac641be3bb1eeed30fb510",
+      "filtered.tgz": "7e2316ec99a5d92b10bdc128a8b7ffc6f9568055b92a26799f27296e9a2a3ee2",
+      "qualify.sh": "97199ba0a20629e35380cc28a2eae7060ed0f5194e77974657dc8bf9903715d1",
+      "measure.py": "b612ff7f84fbc41a929c115d97fcb584056a339c81586bdeca478f4aa8b87eeb"
+    },
+    "sdk": "befd66f13c7bd83fa3fa794a3deec5a1d6b5bf64817afbedaf258b10257f875c",
+    "linux_control_sha256": "f3c8924b817acca1b235361d7e6a868758c681e84eec4f2dda5002ae5042125b",
+    "linux_prototypes_sha256": "764b79a090e905ae733107787ed5e690571b80ec962b62fb753b4a7786fc3414",
+    "freebsd_quarterly": {
+      "url": "https://pkg.freebsd.org/FreeBSD:15:aarch64/quarterly/packagesite.pkg",
+      "sha256": "211c0501a7303d1afe4e6d062660f2d9edb90baa709a5cf21016a99cd2e9c94c",
+      "payload_sha256": "8634da71cbfa11c5acf9414a3d0c18ff80f0c4b9f27221477ac290ce16915e87",
+      "entries": 37235,
+      "packages": {
+        "muon": {
+          "origin": "devel/muon",
+          "version": "0.6.0",
+          "sum": "2$xuiho9ihis3hfcqtcod6zfx44o8ukgkinm83qe3gaso7unr6cwtm1fz151gzshj4quusezpzi4wkwgyfzkkwxuxtx1gj38x3ywsiwzy",
+          "flatsize": 1254476,
+          "pkgsize": 447022,
+          "abi": "FreeBSD:15:aarch64",
+          "licenses": [
+            "GPLv3"
+          ],
+          "direct_packages": [],
+          "closure_count": 1,
+          "closure_flat_bytes": 1254476,
+          "closure_download_bytes": 447022,
+          "closure": [
+            "muon"
+          ]
+        },
+        "ninja": {
+          "origin": "devel/ninja",
+          "version": "1.13.2,4",
+          "sum": "2$sq9h9q5zu4fyocorp9gj6hfc7qrkkyku8wi9kafehke95esi1f6iez8w6s6p3o4bh5xh3o8wwsh9s3k55cg6m6uc1tz5n8qamrf8i5d",
+          "flatsize": 346301,
+          "pkgsize": 132103,
+          "abi": "FreeBSD:15:aarch64",
+          "licenses": [
+            "APACHE20"
+          ],
+          "direct_packages": [
+            "python312"
+          ],
+          "closure_count": 8,
+          "closure_flat_bytes": 236964065,
+          "closure_download_bytes": 39446707,
+          "closure": [
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "libffi",
+            "mpdecimal",
+            "ninja",
+            "python312",
+            "readline"
+          ]
+        },
+        "meson": {
+          "origin": "devel/meson",
+          "version": "1.12.0,1",
+          "sum": "2$117picuq16snbbpostmpjuqmeyz6tdyrhf3upokmtfzpasrxwr5t8zu6smk86kgbys5dezf9qkf69bn1thcqc3nqppeofwb7c5bkcwd",
+          "flatsize": 14717091,
+          "pkgsize": 2376832,
+          "abi": "FreeBSD:15:*",
+          "licenses": [
+            "APACHE20"
+          ],
+          "direct_packages": [
+            "ninja",
+            "python312"
+          ],
+          "closure_count": 9,
+          "closure_flat_bytes": 251681156,
+          "closure_download_bytes": 41823539,
+          "closure": [
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "libffi",
+            "meson",
+            "mpdecimal",
+            "ninja",
+            "python312",
+            "readline"
+          ]
+        },
+        "cmake": {
+          "origin": "devel/cmake",
+          "version": "3.31.12",
+          "sum": "2$uugutj1rmeerfydkgzb4kq3jrrekyzhs1rtnzzzpggboznm8sz3ow174z7dzrwax6kfb4chru3absceoz8em84wa5ps3fu388cy6aey",
+          "flatsize": 0,
+          "pkgsize": 872,
+          "abi": "FreeBSD:15:*",
+          "licenses": [
+            "NA"
+          ],
+          "direct_packages": [
+            "cmake-core",
+            "cmake-doc",
+            "cmake-man"
+          ],
+          "closure_count": 13,
+          "closure_flat_bytes": 122717359,
+          "closure_download_bytes": 28977848,
+          "closure": [
+            "cmake",
+            "cmake-core",
+            "cmake-doc",
+            "cmake-man",
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "jsoncpp",
+            "libidn2",
+            "libunistring",
+            "libuv",
+            "pkg",
+            "rhash"
+          ]
+        },
+        "cmake-core": {
+          "origin": "devel/cmake-core",
+          "version": "3.31.12_4",
+          "sum": "2$em8mcn8kzkqexpp445acuk3i7edxnk9fc7aggb599n6jyjtmxafhpej8w35pn33cyoq3rn4q5zm7qj7kzjcn4tywbc5dqyx5yr6mhhn",
+          "flatsize": 51298222,
+          "pkgsize": 14073672,
+          "abi": "FreeBSD:15:aarch64",
+          "licenses": [
+            "BSD3CLAUSE"
+          ],
+          "direct_packages": [
+            "expat",
+            "jsoncpp",
+            "libidn2",
+            "libuv",
+            "pkg",
+            "rhash"
+          ],
+          "closure_count": 10,
+          "closure_flat_bytes": 82860118,
+          "closure_download_bytes": 21452151,
+          "closure": [
+            "cmake-core",
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "jsoncpp",
+            "libidn2",
+            "libunistring",
+            "libuv",
+            "pkg",
+            "rhash"
+          ]
+        }
+      },
+      "scope": "HTTPS catalog snapshot only. No signature verification or installation from this copy.",
+      "with_ninja": {
+        "meson": {
+          "packages": [
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "libffi",
+            "meson",
+            "mpdecimal",
+            "ninja",
+            "python312",
+            "readline"
+          ],
+          "download_bytes": 41823539,
+          "flat_bytes": 251681156,
+          "above_ninja_flat_bytes": 14717091
+        },
+        "muon": {
+          "packages": [
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "libffi",
+            "mpdecimal",
+            "muon",
+            "ninja",
+            "python312",
+            "readline"
+          ],
+          "download_bytes": 39893729,
+          "flat_bytes": 238218541,
+          "above_ninja_flat_bytes": 1254476
+        },
+        "cmake-core": {
+          "packages": [
+            "cmake-core",
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "jsoncpp",
+            "libffi",
+            "libidn2",
+            "libunistring",
+            "libuv",
+            "mpdecimal",
+            "ninja",
+            "pkg",
+            "python312",
+            "readline",
+            "rhash"
+          ],
+          "download_bytes": 60474548,
+          "flat_bytes": 317465758,
+          "above_ninja_flat_bytes": 80501693
+        },
+        "cmake": {
+          "packages": [
+            "cmake",
+            "cmake-core",
+            "cmake-doc",
+            "cmake-man",
+            "expat",
+            "gettext-runtime",
+            "indexinfo",
+            "jsoncpp",
+            "libffi",
+            "libidn2",
+            "libunistring",
+            "libuv",
+            "mpdecimal",
+            "ninja",
+            "pkg",
+            "python312",
+            "readline",
+            "rhash"
+          ],
+          "download_bytes": 68000245,
+          "flat_bytes": 357322999,
+          "above_ninja_flat_bytes": 120358934
+        }
+      }
+    },
+    "prepared_only": {
+      "source.tgz": "320b13daa36cfd7df009db7978b7100ebb79a29f6d2783ea302bb330a9565cbd",
+      "freebsd-qualify.sh": "1f9fcac6977222451b57b5027222cb294cde3527073f5c6d169eda25d94adbd5",
+      "freebsd.tgz": "d2c216de1f62e88b3d795f0f90ed4ce71ea5111f1e77681078ecf34b5eee8fd9",
+      "freebsd-measure.py": "d154810dbb1f569ab6cb95f683a93c5767dada56e4e204bc2c78a2d1ff6a6c97",
+      "openbsd-fix.tgz": "8b3f0f62275fbd9de33fb445bcc327c2dffd2768cbc391ce4bca530fdcfdae23",
+      "openbsd-fix.sh": "f01596b9ebe6b09bbd4cd7547fe3a826ccbaf879a438de062d72e17c4f9f5004"
+    }
+  },
+  "profiles": {
+    "freebsd_prior": {
+      "previous_source": "d20a5644d446ae944e63c6c1cfec4df2f6f155a4",
+      "previous_guest_evidence": "13956a1c20637e0c1ef9e1b7cfc3b2b94c75a0fbb8b89a569b4196fca292bb0f",
+      "previous_tools": [
+        "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC arm64",
+        "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+        "go version go1.27.2 freebsd/arm64",
+        "Version: 1.10.2",
+        "Found ninja-1.13.2 at /usr/local/bin/ninja"
+      ],
+      "november_6_inventory": "6285518935cb85307d51e6538b7e62767936a71b229c9d732bef287d964c0eef",
+      "inventory_count": 596,
+      "installed": {
+        "cmake": null,
+        "cmake-core": null,
+        "meson": "1.10.2_1,1",
+        "muon": null,
+        "ninja": "1.13.2,4"
+      },
+      "scope": "Reused compiler and package observations. No new FreeBSD execution in this record."
+    },
+    "openbsd": {
+      "profile": "openbsd-arm64",
+      "release": "OpenBSD openbsd.my.domain 8.0 GENERIC.MP#1 arm64",
+      "status_sha256": "bdbd6b194596ca4f6e374a6610183a5499df0c37933da254d85a9510ac08ceeb",
+      "bundle_sha256": "0c1b7364a34aefd6e608ec82573522afb9d8b03a9c27405ccdd33570c9afda23",
+      "receipt_files": 42,
+      "bootstrap": [
+        "libevent-2.1.13     event notification library",
+        "librsvg-2.63.2v0    SAX-based render library for SVG files",
+        "meson-1.12.1v0      next-generation build system",
+        "ninja-1.11.1p1v1    small build system with a focus on speed",
+        "png-1.6.59          library for manipulating PNG images"
+      ],
+      "sdk": [
+        "source=https://dl.google.com/go/go1.27.2.openbsd-arm64.tar.gz",
+        "sha256=befd66f13c7bd83fa3fa794a3deec5a1d6b5bf64817afbedaf258b10257f875c",
+        "bytes=66522918",
+        "SHA256 (builddir-bsd-go-sdk/go/bin/go) = f99b830b964c9486ec0c52eedbfa5db227369b06874af8e2eaca8d36d64ae376",
+        "SHA256 (builddir-bsd-go-sdk/go/LICENSE) = 911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad"
+      ],
+      "package_inventory_sha256": "11b67b26065a3e7b36241286c92e102cccebedcf05b264714fc93200ccff3964",
+      "tools": {
+        "meson": {
+          "path": "/usr/local/bin/meson",
+          "sha256": "634695a40e99ed02eaac50c3455e624492d2dfb0b55d36a159e4a5a6988f94aa",
+          "bytes": 228,
+          "version": [
+            "1.12.1"
+          ]
+        },
+        "ninja": {
+          "path": "/usr/local/bin/ninja",
+          "sha256": "93006d50ecf35cba01ba52105b1fb3c24c4e467978bad78cae82aa1d9fc33461",
+          "bytes": 263800,
+          "version": [
+            "1.11.1"
+          ]
+        },
+        "pkg-config": {
+          "path": "/usr/bin/pkg-config",
+          "sha256": "7ecacc304481c611205035e6e321af103710751711f769d88d94843a782f476a",
+          "bytes": 118720,
+          "version": [
+            "3.0.7"
+          ]
+        },
+        "cc": {
+          "path": "/usr/bin/cc",
+          "sha256": "8725e31360b9c6a38907307569c97e69c2402b6d569aef14c8a2973a8174a9d9",
+          "bytes": 125362240,
+          "version": [
+            "OpenBSD clang version 22.1.6",
+            "Target: aarch64-unknown-openbsd8.0"
+          ]
+        },
+        "go": {
+          "path": "/root/fvwm-ci/source/builddir-bsd-go-sdk/go/bin/go",
+          "sha256": "f99b830b964c9486ec0c52eedbfa5db227369b06874af8e2eaca8d36d64ae376",
+          "bytes": 15791960,
+          "version": [
+            "go version go1.27.2 openbsd/arm64"
+          ]
+        },
+        "python3": {
+          "path": "/usr/local/bin/python3",
+          "sha256": "0f006d283f1130c06d54877770f3b0738c84ce324006b2fc4c07b31c7db3f26b",
+          "bytes": 7072,
+          "version": [
+            "Python 3.14.7"
+          ]
+        },
+        "perl": {
+          "path": "/usr/bin/perl",
+          "sha256": "8eabb83c4aa773ebf1270a562a62f56374a739345c293f15e16273c0ddd873b4",
+          "bytes": 7536,
+          "version": [
+            "This is perl 5, version 42, subversion 3 (v5.42.3) built for aarch64-openbsd",
+            ""
+          ]
+        },
+        "cmake": {
+          "path": "/usr/local/bin/cmake",
+          "sha256": "9539b00fa086428137ec6f7d175d376670ee05ef34e8bd37a73e9f3ca7ad9faf",
+          "bytes": 19564304,
+          "version": [
+            "cmake version 4.3.5",
+            ""
+          ]
+        },
+        "ctest": {
+          "path": "/usr/local/bin/ctest",
+          "sha256": "4b7c41f48a7e4075801acaf704f3683bca245acc8a128e3e8e619375db7eca47",
+          "bytes": 21473632,
+          "version": [
+            "ctest version 4.3.5",
+            ""
+          ]
+        }
+      },
+      "configure": [
+        "meson",
+        "setup",
+        "b",
+        "src",
+        "--prefix=/usr/local",
+        "--buildtype=debugoptimized",
+        "--wrap-mode=nodownload",
+        "-Db_lto=false",
+        "-Dsession-dbus=disabled",
+        "-Dnls=disabled",
+        "-Dmandoc=false",
+        "-Dhtmldoc=false",
+        "-Dlive-x-tests=false",
+        "-Dpng=enabled",
+        "-Dsvg=enabled",
+        "-Dxcursor=enabled",
+        "-Dxrender=enabled"
+      ],
+      "steps": {
+        "configure": {
+          "status": 0,
+          "ms": 9879.88,
+          "sha256": "0b156a13e62d2a0734e2286bcf67de9653cfd12beb1c43d60b61e5f4caae5521"
+        },
+        "compile": {
+          "status": 0,
+          "ms": 101888.18,
+          "sha256": "bedd7a711b0389c396e54c2c3abbb84a7f53dabd28520d4059ad328b6ccef50c"
+        },
+        "noop": {
+          "status": 0,
+          "ms": 77.23,
+          "sha256": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010"
+        },
+        "tests": {
+          "status": 0,
+          "ms": 6457.96,
+          "sha256": "b30d9973c7ee74d3e017f64aa56dd5ce0f035f59af1e3070a7733b1fed4bfe3a"
+        },
+        "install": {
+          "status": 0,
+          "ms": 697.9,
+          "sha256": "eb4ca3d1e2ccfaef0924e3f81223dc405d1a72d7654791f4a41c458d6c59ddc9"
+        },
+        "version": {
+          "status": 0,
+          "ms": 23.11,
+          "sha256": "f0351b3f9c05b7f3101d39f3d74b90af767713a239aec7067204fa41a8dfd3db"
+        },
+        "client": {
+          "status": 0,
+          "ms": 5798.23,
+          "sha256": "a0157d2910dedbe94487ebc0462a913713d30c48917e92a858bc86fc30d1940d"
+        },
+        "ldd-FvwmCommand": {
+          "status": 0,
+          "ms": 20.29,
+          "sha256": "aeff79bd1e2df46ce2871500168527a3ef4718c41344f10d476e76b6361bd5c8"
+        },
+        "ldd-fvwm3": {
+          "status": 0,
+          "ms": 17.57,
+          "sha256": "c7c9f248bf61168e6062f54297d0acfacd27252393320423ea6dd3ba6f7fa282"
+        },
+        "ldd-FvwmButtons": {
+          "status": 0,
+          "ms": 20.0,
+          "sha256": "bf62568ae4e30755012711fa0e059e998f622fbff2cef1cd7ea34fc0ddddf237"
+        },
+        "tag-install": {
+          "status": 0,
+          "ms": 347.82,
+          "sha256": "cbbb089f900c22d0243f79cc7eb147127ec09a5548e3b37f46b11dbb391a740f"
+        },
+        "archive": {
+          "status": 0,
+          "ms": 3282.56,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "extract": {
+          "status": 0,
+          "ms": 516.41,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "cmake-0": {
+          "status": 0,
+          "ms": 641.67,
+          "sha256": "6b31bcccf34c8abee79d2497606ac112f0e904b0a1511adaa9eb3bf096ef3087"
+        },
+        "cmake-1": {
+          "status": 1,
+          "ms": 109.58,
+          "sha256": "0835d6ce2cacbc4659fcf4ae16b31d9636699449a3bc4fcb3cc26d4c902ffada"
+        }
+      },
+      "tests": [
+        "command-client",
+        "graphics-eval-policy"
+      ],
+      "client_checks": 27,
+      "stage": {
+        "regular": 100,
+        "bytes": 86864072,
+        "mode_counts": {
+          "0o755": 39,
+          "0o644": 61
+        },
+        "elf": 36,
+        "dynamic_inspected": 36,
+        "rpaths": {},
+        "stage_sha256": "9e7efdc0bec673dc81abeeedbb864c85d6a7e197a7ee26dae375d7d524bc820a",
+        "sample": {
+          "usr/local/bin/FvwmCommand": {
+            "sha256": "f95b2a9e5a9086318d20338165ff3f97ab5ac64dc1f30e7037706224f319a25a",
+            "bytes": 4750225,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          },
+          "usr/local/bin/fvwm3": {
+            "sha256": "255c24d0f3a0e942b9c6d4f8e942329f5f1ad89bd335bd72d8556b15831fb97f",
+            "bytes": 5584200,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          },
+          "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+            "sha256": "eb790835b4e0892f2fe07c09f95b4048c1da38ff0dbe0313f36e9af63dfa9e71",
+            "bytes": 1786904,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          }
+        },
+        "missing_vs_control": [
+          "share/locale/ar/LC_MESSAGES/fvwm3.mo",
+          "share/locale/da/LC_MESSAGES/fvwm3.mo",
+          "share/locale/de/LC_MESSAGES/fvwm3.mo",
+          "share/locale/es/LC_MESSAGES/fvwm3.mo",
+          "share/locale/fr/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ka/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ru/LC_MESSAGES/fvwm3.mo",
+          "share/locale/sv_SE/LC_MESSAGES/fvwm3.mo",
+          "share/locale/uk/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_CN/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_TW/LC_MESSAGES/fvwm3.mo"
+        ],
+        "added_vs_control": [],
+        "mode_deltas": {},
+        "archive": {
+          "sha256": "1d667eee667b1cc052e4bf4080f6f7e19e9c7b8de016cf6ae4c2975a5a262283",
+          "bytes": 44000575
+        }
+      },
+      "config_sha256": "1d28dd1886afca79d4fd0bc86986ffabc8da520aab99e8c8d78f9190b01ec187",
+      "version": [
+        "fvwm3 1.1.6 (released)",
+        "with support for:  XPM, PNG, SVG, Shape, XShm, SM, Bidi text, XRandR, XRender, XCursor, XFT, XFixes"
+      ],
+      "guest_release": [
+        "OpenBSD",
+        "8.0",
+        "arm64",
+        "OpenBSD 8.0 (GENERIC.MP) #1: Mon Oct 19 12:58:44 MDT 2026"
+      ],
+      "png_receipt_sha256": "581615274810df395bbf1c447ce9be1c3a34655d0f9dfe9d501fdd296a843837",
+      "queries": {
+        "meson": [
+          "meson-1.12.1v0 (installed)",
+          "meson-python-0.22.0p0"
+        ],
+        "ninja": [
+          "ninja-1.11.1p1v1 (installed)"
+        ],
+        "cmake": [
+          "cmake-4.3.5v1",
+          "cmake-core-4.3.5",
+          "cmake-help-4.3.5",
+          "cmake-man-4.3.5",
+          "kf6-extra-cmake-modules-6.30.0",
+          "sanitizers-cmake-2024.07.24"
+        ],
+        "muon": []
+      },
+      "package_additions": [
+        "cmake-4.3.5v1       CMake build system (meta package)",
+        "cmake-core-4.3.5    portable build system",
+        "cmake-man-4.3.5     manuals for CMake",
+        "curl-8.22.0         transfer files with FTP, HTTP, HTTPS, etc.",
+        "jsoncpp-1.9.8       JSON parsing C++ API",
+        "libarchive-3.8.9    multi-format archive and compression library",
+        "libb2-0.98.1v0      library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp",
+        "libuv-1.52.1p0      multi-platform library for asynchronous I/O",
+        "nghttp2-1.70.0      library for HTTP/2",
+        "nghttp3-1.18.0      implementation of HTTP/3",
+        "ngtcp2-1.25.0       implementation of the RFC 9000 QUIC protocol",
+        "rhash-1.4.6         utility and library for computing hash sums"
+      ],
+      "cmake_probe": {
+        "fixture": [
+          "cmake_minimum_required(VERSION 3.20)",
+          "project(package_probe C)",
+          "enable_testing()",
+          "add_executable(policy tests/test_graphics_eval_policy.c libs/graphics_eval_policy.c)",
+          "target_include_directories(policy PRIVATE .)",
+          "target_compile_options(policy PRIVATE -UNDEBUG)",
+          "add_test(NAME policy COMMAND policy)",
+          "install(PROGRAMS FvwmCommand DESTINATION bin)"
+        ],
+        "commands": [
+          [
+            "cmake",
+            "-S",
+            "probe",
+            "-B",
+            "build-cmake",
+            "-G",
+            "Ninja",
+            "-DCMAKE_INSTALL_PREFIX=/usr/local"
+          ],
+          [
+            "ninja",
+            "-C",
+            "build-cmake",
+            "-j2"
+          ]
+        ],
+        "tag": null,
+        "failure": "config.h:267:13: fatal error: 'libs/strlcat.h' file not found"
+      },
+      "probe_followup": {
+        "required_headers": [
+          "libs/strlcat.h",
+          "libs/strlcpy.h"
+        ],
+        "local_dependencies": "c0fafed1d02992e9fd07c6654197723352cd65d439d199de243dc3e55ee25b1b",
+        "macos_compile_failure": "490a83b8c754b31efca1b1e177649a4ab1f3b6c28f0d8a9191c850b0dab58255",
+        "result": "Local header resolution verified. macOS compile conflicts with Apple macros. Corrected OpenBSD execution pending."
+      }
+    }
+  }
+}

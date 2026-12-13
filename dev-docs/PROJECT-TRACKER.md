@@ -59,6 +59,42 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 BSD bootstrap and packaging — #182
+
+Cam owns the decision. The lead compares FreeBSD 15.1 and OpenBSD
+8.0 ARM64 tool availability and bootstrap, then checks archive
+configuration, the production build, two focused tests, no-op,
+DESTDIR and packaged files. Use PR452 inputs and PR453 Linux
+results. Probe alternative tools where available. Keep catalog
+listings, installed capabilities and measured results separate.
+No migration, production change, AMD64, physical or #43/#80 work.
+
+Use builddir/r1-backend-bsd-20261213 for the lead's job controls,
+receipts, private FreeBSD overlay and disposable pinned OpenBSD
+job. Serialize the guests. OpenBSD admission reserved 96.44 GiB
+including pinned inputs, above the initial 90 GiB estimate. FreeBSD
+uses an 80 GiB allowance. Both remain under the 384 GiB aggregate
+cap with a 200 GiB free reserve. Keep compact evidence through
+the decision and review disposable guest artifacts
+after verified export and shutdown. Use only guest-local package
+preparation and existing trusted inputs. Bound each run to 1200
+seconds of guest work and one diagnosed correction per failed
+gate. Stop on repeated unknown failure. Preserve gaps and proceed
+with the other guest. Require verified inputs, staged manifests,
+local checks, separate review and signed integration.
+
+The [BSD packaging comparison](verification/VERIFICATION-2026-12-13-BUILD-BSD.md)
+records a passing OpenBSD Meson build, two tests, 27 staged client
+checks and a 100-file package round trip. The separate CMake probe
+omitted two headers. A local dependency scan found both after adding
+them. Apple macros prevented a local compile of the OpenBSD header.
+FreeBSD admission stopped before launch and the queue found no slot
+in 600 seconds. The report uses prior FreeBSD bootstrap evidence
+and a quarterly catalog calculation. It separates prepared inputs
+from executed checks. When capacity changes, run the corrected
+OpenBSD CMake probe and the FreeBSD package job. Preserve other
+owners' VMs and reuse the passing OpenBSD and Linux results.
+
 ## R1 backend prototypes — #182
 
 Cam owns the decision. The lead compares Muon and CMake/Ninja on
@@ -84,8 +120,8 @@ records a direct Muon configuration failure on option discovery and
 the empty Fontconfig version constraint. Both isolated builds passed
 the four-target sample, two tests, selective rebuilds and staged
 checks. Their templates freeze most feature choices. Keep Meson
-authoritative. Compare BSD availability, bootstrap and packaging
-next. Defer AMD64 to finishing checks. No migration decision yet.
+authoritative. The BSD comparison above continues this work.
+Defer AMD64 to finishing checks. No migration decision yet.
 
 ## R1 build evaluation — #182
 
@@ -12027,7 +12063,7 @@ All six children move to milestone 05 / P2, retaining stage 05 ownership.
 | [DEP-GO-01 #179](https://github.com/gonz0w/fvwm-x/issues/179) | RUNTIME-GO-01 #23: require the approved compiler and retire disabled-Go utility install branches. |
 | [DEP-XDG-01 #180](https://github.com/gonz0w/fvwm-x/issues/180) | COMPAT-02 #42: retire replaced PyXDG/Perl menu and obsolete PIL/Pillow converters after #179; preserve modern menus. |
 | [LEGACY-01 #181](https://github.com/gonz0w/fvwm-x/issues/181) | ARCHIVE-01 #40: retire verified pre-FVWM3-only installed entries, including fvwm-convert-2.6; coordinate DEAD-01 #35. |
-| [BUILD-EVAL-01 #182](https://github.com/gonz0w/fvwm-x/issues/182) | [Meson control](verification/VERIFICATION-2026-12-13-BUILD-CONTROL.md) and [isolated Linux ARM64 samples](verification/VERIFICATION-2026-12-13-BUILD-PROTOTYPES.md) measured. Platform, packaging and adoption decisions remain. Tool retirement stays with #55. |
+| [BUILD-EVAL-01 #182](https://github.com/gonz0w/fvwm-x/issues/182) | [Meson control](verification/VERIFICATION-2026-12-13-BUILD-CONTROL.md), [Linux samples](verification/VERIFICATION-2026-12-13-BUILD-PROTOTYPES.md) and [BSD packaging](verification/VERIFICATION-2026-12-13-BUILD-BSD.md). Finish the two guest checks and record the decision. Tool retirement stays with #55. |
 | [SVG-CONSOLIDATE-01 #183](https://github.com/gonz0w/fvwm-x/issues/183) | LIB-04 #46: remove obsolete SVG backend branches while retaining maintained rendering and SVG-disabled profiles. |
 | [LINK-TARGETS-01 #184](https://github.com/gonz0w/fvwm-x/issues/184) | LINK-01 #49: per-target linkage with measured symbol/transitive dependency evidence. |
 

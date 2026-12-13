@@ -17,11 +17,10 @@ instructions; retired GSD plans and graph data are historical references.
 
 - Track priorities, decisions, status and verification in
   `dev-docs/PROJECT-TRACKER.md`. Its execution order is authoritative.
-  Current user direction is cleanup and measured optimization first; new feature
-  pickup stays queued behind the finite handoff in
-  `dev-docs/decisions/MODERNIZATION-ORDER-2026-10-25.md`;
-  use `dev-docs/decisions/MAINTENANCE-FIRST-BATCHES-2026-10-23.md` for the
-  cleanup/dependency queue and approved retirement boundaries.
+  Follow the [three-release plan](dev-docs/decisions/RELEASE-PLAN-2026-10-26.md).
+  It supersedes the October 23 and 25 cleanup-first schedules. Complete the
+  finite R1 prerequisites and desktop work before deferred R2/R3 maintenance.
+  Preserve approved retirement boundaries and required release checks.
 - Use `dev-docs/PROJECT.md` for scope, `dev-docs/ARCHITECTURE.md` for source
   navigation, and `dev-docs/DEVELOPERS.md` for conventions and change contracts.
 - `dev-docs/WORKFLOW.md` defines upkeep. GSD commands, phases, plugins and graph

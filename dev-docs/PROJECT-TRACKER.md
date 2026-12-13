@@ -23,10 +23,9 @@ direction after PR426: defer the remaining #54 AMD64 checks to finishing
 qualification and move to other R1 work. Keep #54 open and reuse its Linux
 ARM64 and FreeBSD ARM64/AMD64 evidence at the recorded scope.
 
-Owner direction: work on clipboard first, then resume the R1 queue.
-Qualify the pending C2 configured-session and metadata paths from PR345.
-Track secure locker readiness as a separate prerequisite for installed
-capture. Hardware #79/#222 and late #43/#80 retain their existing scope.
+PR427 qualified the C2 configured-session and metadata fixture on Linux
+ARM64. PR428 verified the locker startup hook only. Installed capture stays
+off pending secure provider readiness and authenticated unlock under #225.
 
 Fix measured release-blocking speed, memory and reliability regressions as
 they arise. Run the #29 performance budgets and profile costs at the combined
@@ -34,6 +33,40 @@ candidate checkpoint. Keep discretionary optimization and unrelated
 modernization in their existing R2/R3 scope. R1 evaluations retain their accepted
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
+
+## Release queue audit — 2026-12-13
+
+Cam owns release scope. The current lead reconciles #79 and its open
+prerequisites against merged PR433, the [release contracts](decisions/RELEASE-CONTRACTS-2026-10-26.json)
+and the [R2 research transfer](decisions/REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md).
+Accept this scheduling update after checking issue coverage, dependencies,
+links, repository checks, separate review and signed integration. Mirror
+the order and completed states in GitHub. No runtime or release acceptance
+changes. Reconsider the Power of Ten proposal only after a complete release.
+
+At audit time 36 R1, 23 R2 and four R3 issues remain open. Follow the
+[execution order](#execution-order) and use the first applicable row below.
+Unavailable checks block dependent acceptance. Continue independent work
+in the suggested pickup order within each row.
+Partial work on several issues does not select concurrent batches.
+
+| Window | Open issues in order | Next outcome |
+| --- | --- | --- |
+| R1 handoff and drawing | #209, #210 | Check the existing profile and budget handoff for concrete gaps. Use the accepted subset to continue Form and Buttons lifecycle and resource coverage. |
+| Early evaluations | #182, #46 | Decide the build and SVG options before freezing affected profiles. |
+| Session and clipboard | #70, #72, #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
+| Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
+| Finishing checks | #54, #222 | Reuse the shaping passes. Linux AMD64 and both OpenBSD architectures remain. Keep AMD64 deferred and physical docking explicitly outstanding. |
+| Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
+| Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
+| R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
+| R3 tooling and deferred work | #55, #257, #258, #260 | Keep the two parked proposals subject to their existing review routes. |
+
+For the next #210 batch, map the remaining resize, unmap, destroy and
+pending-resource cases to the two consumers. Reuse PR429–433 for core font
+fallback, request counts, pending Colorset, wire and [reply timing](verification/VERIFICATION-2026-12-01-DRAWING-WAIT-TIMING.md).
+Run only uncovered cases at the shared checkpoint. Keep visual, cost and
+support evidence open where the retained results do not cover the contract.
 
 
 ## R1 X reply waits and timing — #210
@@ -10734,7 +10767,7 @@ resource-budget qualification retain their separate contracts. The earlier
 maintenance-first scheduling below is historical.
 
 Current release scheduling is the [three-release plan](decisions/RELEASE-PLAN-2026-10-26.md)
-and Execution order above. The table below preserves accepted source/evidence
+and [Execution order](#execution-order). The table below preserves accepted source/evidence
 components; it does not restore the superseded maintenance-first queue.
 
 This table is the current summary for this thread. The dated entries below
@@ -10742,9 +10775,8 @@ retain earlier development states; a historical "pending" entry does not
 supersede a later accepted result. Counts describe each frozen checkpoint,
 not the changing shared checkout or another thread's desktop/runtime work.
 
-Current priority, 2026-10-25: **cleanup and measured optimization first; new feature pickup queued behind #209**.
-The October 23 maintenance register and accepted component evidence below remain
-valid; the new priority supersedes performance-only deferral.
+The October 26 release plan superseded the October 25 cleanup-first order.
+The October 23 maintenance register and accepted component evidence remain valid.
 Merged [PR189](https://github.com/gonz0w/fvwm-x/pull/189) completes M1;
 #179/#180/#181 are Done. [PR190](https://github.com/gonz0w/fvwm-x/pull/190)
 merges M2.1's bounded desktop acquisition/actions worker with focused Linux and
@@ -11323,11 +11355,10 @@ merged implementation PRs (PR155/156); the current core-state batch becomes
 Keep the [five-checkpoint cadence](WORKFLOW.md#periodic-performance-comparisons)
 without new benchmark builds or performance-only tuning.
 
-This is the authoritative sequence. Priority describes risk/importance;
-the table below describes dependencies and what to take next. Detailed
-roadmaps and the history do not create competing queues. No new open P0
-reproducer is recorded; a reproduced serious security or availability failure
-jumps ahead of this sequence.
+The following historical sequence preserves component dependencies and
+evidence. Follow the [release queue](#release-queue-audit--2026-12-13)
+for pickup. A reproduced serious security or availability failure takes
+precedence over planned work.
 
 | Order | Work | Why it goes here |
 | --- | --- | --- |

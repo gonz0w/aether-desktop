@@ -1,0 +1,1281 @@
+{
+  "previous_build": "VERIFICATION-2026-12-13-REDUCED-COSTS.json",
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "measured_changes_sha256": {
+    "modules/FvwmForm/meson.build": "51db76848fc5922c5f4575bf62c392c1c03d506059bf561c8837700dee2f413b",
+    "tests/meson.build": "288b915928093e797ace5cb7eacb5e4aa9c327a8160ee77b875d497d3d0950e2"
+  },
+  "inventory_sha256": "8985eacf0260c5bf7f826e6467e84171537352b893103fc9671e6270573f662a",
+  "manifest_sha256": "c561efe82a811a0dea14577c2d4e0ccc0ccb785442c389d5b74d4a739ca35ddc",
+  "verified_files": 376,
+  "inputs": {
+    "src/tests/live_x/xorg-dummy.conf": "af9d9ff9259ae0fd043489fe9f469077709a2034abbf53174440f6d705d849b9",
+    "/tmp/r1-drawing-final/tests/fvwm-image-colorset-fixture": "145bb950690f5291525d6b4eec36715d852c0a015506cf1705a940c25cfa5a52",
+    "/tmp/r1-drawing-final/modules/FvwmMFL/FvwmMFL": "9d88e38826f1220f053b3d63eab183ede60cfe0dd24fe33efcc32b7209b8c38e",
+    "/usr/bin/Xorg": "bca1ceb412614f4e0cb13a68b5d78e86b32ac25f7f2f66b40de73517c8f239eb",
+    "/usr/lib/xorg/Xorg": "f81528faf1a7beffce403f9ccdb4e6578b8d1edf7e4fad562cd9bf07fd79d9d9"
+  },
+  "helpers": {
+    "tests/live_x/drawing_repaint_live.py": "2ee9a1b5936fab4d13e7f11471feb0ebb5bc5d22bbfc63d33efba68b680854ea",
+    "tests/live_x/geometry_transition_live.py": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+    "tests/live_x/inspector_live.py": "1a16ae267e409c1c3e8002d653316fb5c1d84d472dbb3233a270d388ca93424e",
+    "tests/live_x/live_x_harness.py": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "tests/live_x/mfl_stream_live.py": "2a8d45b6bc9a79cc78a35f2150169a101730042892c4a925d3f56698022e80ef",
+    "tests/live_x/native_layout_live.py": "0818585ca96f06505200a0cecc9672ff71c7864ccb06e2d31d48353c08855292",
+    "tests/live_x/session_x_errors.py": "eb01b22c4e57fb64b1d2cf63c49f21939066a7c39be6e39ff91c91a15bcbd9df",
+    "tests/live_x/settings_preview_live.py": "9416579489a084403e338f4b6e0a6c6f60591eb7a43efa8a12977362abe6ad8f",
+    "tests/live_x/workspace_placement_mixed_live.py": "f8bfefe2cde3feeca4e94a7cec65db7d08b8d967ae46c33e16df2cef831a54fc"
+  },
+  "platform": [
+    "6.12.76-linuxkit aarch64",
+    "200000 100000",
+    "3221225472",
+    "/tmp/docking-source/builddir/ci-png/native/prefix/lib:/usr/local/lib"
+  ],
+  "observer_sha256": {
+    "desktop_session_live.py": "669d5d8ecba8b5782fd6ce8031030c2753a9acef83b391e11ef70fc3f261e1fb",
+    "session_observer.py": "ea2ab1a80f5c78f0a493b525f8828d81681894cf3acc30b863f4e56244183de1",
+    "ab.py": "6c1e6ad4f718ce784f0fa58008c5326cf1985c7f279dfcced7a9ba087d3ca186",
+    "mapping.py": "6ee85231d6cb0a1468be8f5306e42a10eb3884164aafda3c811203b37fc67f79",
+    "probe.py": "b64f3f6d426c98ddf1a0be3ad4ac42aa40387ce82b86e12bb64b5854ac9e4ac8"
+  },
+  "build": {
+    "release_options": {
+      "buildtype": "release",
+      "b_lto": false,
+      "b_pgo": "off",
+      "b_sanitize": "none",
+      "mandoc": false,
+      "htmldoc": false,
+      "bidi": "auto",
+      "freetype": "auto",
+      "iconv": "auto",
+      "nls": "auto",
+      "png": "enabled",
+      "sm": "auto",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "auto",
+      "xpm": "auto",
+      "xrender": "enabled",
+      "live-x-tests": false,
+      "session-dbus": "disabled",
+      "text-graphemes": "disabled",
+      "lucide-menu-icons": false,
+      "settings-portal": false
+    },
+    "variants": {
+      "release": {
+        "candidate": {
+          "FvwmButtons": "2420140f2d46f75d6974238acd96d0de7a103eb6d1cc7041ef3eef90037ef56f",
+          "FvwmForm": "8b871d96465e3c59cbde43f1d1d296cb9afdd0b8a48bf7b562eb159f4276de3c"
+        },
+        "control": {
+          "FvwmButtons": "ed5106a04626c34a34366f98c33238a8c86d6a71a7cefebd26ac1b943b6106e3",
+          "FvwmForm": "4f8dd5516bc1991fc3ac0c2fae8ccfda81320f4e3997005016935024f004bf90"
+        },
+        "restored": {
+          "FvwmButtons": "2420140f2d46f75d6974238acd96d0de7a103eb6d1cc7041ef3eef90037ef56f",
+          "FvwmForm": "8b871d96465e3c59cbde43f1d1d296cb9afdd0b8a48bf7b562eb159f4276de3c"
+        }
+      },
+      "desktop": {
+        "candidate": {
+          "FvwmButtons": "02727cab5bba9d5b1154c9914a4bab7548183dc69b18ea4b2f0750c522010a50",
+          "FvwmForm": "54949ac51d77c3aa93673aef7b9df3cd8255fbb219c599d50d2ef8a75d60f5f9"
+        },
+        "control": {
+          "FvwmButtons": "2d14fa2c72f099361a721000081683a03da05ed1d3beda4879dd3da0f1244142",
+          "FvwmForm": "06ebe759aa6d06fb4ed40190e2adfe1bffaed4827eaa5a7ac0dfaf70dff92748"
+        },
+        "restored": {
+          "FvwmButtons": "02727cab5bba9d5b1154c9914a4bab7548183dc69b18ea4b2f0750c522010a50",
+          "FvwmForm": "54949ac51d77c3aa93673aef7b9df3cd8255fbb219c599d50d2ef8a75d60f5f9"
+        }
+      }
+    },
+    "source": {
+      "candidate": {
+        "FvwmButtons": "d82773288586710f475513ae79d9b7a3af1410b39cfd78b72a6cf8d77831edd7",
+        "FvwmForm": "8f4df4c9ab7be45747b639be22a1adb99a8ed446110a8cc3752b65310e7c0ab8"
+      },
+      "control": {
+        "FvwmButtons": "9396c937c531d88b68a33105df817161bc24c2c6ab21ccc8c99dd72c06105132",
+        "FvwmForm": "03434dc5eec15e6724f5313ae0208a5dbd928225c36abc5cdae5840288d784f9"
+      },
+      "restored": {
+        "FvwmButtons": "d82773288586710f475513ae79d9b7a3af1410b39cfd78b72a6cf8d77831edd7",
+        "FvwmForm": "8f4df4c9ab7be45747b639be22a1adb99a8ed446110a8cc3752b65310e7c0ab8"
+      }
+    },
+    "patch": "401d6ea48ad987e4973ce4d71463e103da6314cc648ea1ca2474018fe17ca4af"
+  },
+  "session": {
+    "worker": {
+      "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": "4cf42c3870a7a975a56e1d09359572df99a179919d3a7ed8b6890ec3cf59b422"
+    },
+    "runs": {
+      "default": {
+        "evidence_sha256": "5479d2f0c51b7df4d85a1e5c87206f8bc26038903a941753b063da30e3f9260e",
+        "core_log_sha256": "aff2a9a75686d17d1faf35aa137b994e63b18a8bc464f689c6721e3ed7a57dbb",
+        "preparation_failed": true,
+        "root_before": null,
+        "root_after": null,
+        "workload": {
+          "idle_seconds_requested": 12,
+          "settings_editor_open_close": 3,
+          "settings_queries": 12,
+          "gc_trace_separate_run": false
+        },
+        "rounds": 8,
+        "keys": 12,
+        "idle_samples": 217,
+        "partial_intervals": 0,
+        "partial_samples": 0,
+        "residents": 7,
+        "adopted_exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "core_exit": 0
+      },
+      "staged": {
+        "evidence_sha256": "6d20b9838441ed94df482be1dc2fb0bf387276d8a35c58bbc19a279dcb12ba0a",
+        "core_log_sha256": "1fd2e18c1a2c267b7b633ac057bf846db12718269a7da8cad6d67a8eccfe3c4b",
+        "preparation_failed": false,
+        "root_before": {
+          "properties": {
+            "_XROOTPMAP_ID": 2097260,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 2097260,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "root_after": {
+          "properties": {
+            "_XROOTPMAP_ID": 2097260,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 2097260,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "workload": {
+          "idle_seconds_requested": 12,
+          "settings_editor_open_close": 3,
+          "settings_queries": 12,
+          "gc_trace_separate_run": false
+        },
+        "rounds": 8,
+        "keys": 12,
+        "idle_samples": 216,
+        "partial_intervals": 1,
+        "partial_samples": 0,
+        "residents": 7,
+        "adopted_exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "core_exit": 0
+      },
+      "fixed-parent": {
+        "evidence_sha256": "eb950924908575be9ca2d0a8e3a7d7c85fa4a002c9baa296371b5740eab113f5",
+        "core_log_sha256": "339819c1852c66342b0875ec047c2f52a3fb3ecb3ad583bcbd9c8a7ac9c84ec6",
+        "preparation_failed": false,
+        "root_before": {
+          "properties": {
+            "_XROOTPMAP_ID": 2097260,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 2097260,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "root_after": {
+          "properties": {
+            "_XROOTPMAP_ID": 2097260,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 2097260,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "workload": {
+          "idle_seconds_requested": 12,
+          "settings_editor_open_close": 3,
+          "settings_queries": 12,
+          "gc_trace_separate_run": false
+        },
+        "rounds": 8,
+        "keys": 12,
+        "idle_samples": 213,
+        "partial_intervals": 0,
+        "partial_samples": 0,
+        "residents": 7,
+        "adopted_exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "core_exit": 0
+      },
+      "fixed-both": {
+        "evidence_sha256": "27fc1310c6081ce00d0725a3e6411d197c211c01500cddfb4d59634d19c5bcdd",
+        "core_log_sha256": "0197743bca8cf877a882c805a31ff51ba3c2145eac2b250ac8222d8f546360c7",
+        "preparation_failed": false,
+        "root_before": {
+          "properties": {
+            "_XROOTPMAP_ID": 4194412,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 4194412,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "root_after": {
+          "properties": {
+            "_XROOTPMAP_ID": 4194412,
+            "ESETROOT_PMAP_ID": null,
+            "_XSETROOT_ID": null
+          },
+          "image": {
+            "pixmap": 4194412,
+            "width": 1440,
+            "height": 900,
+            "depth": 24,
+            "bytes_per_line": 5760,
+            "bits_per_pixel": 32,
+            "byte_order": 0,
+            "pixels_sha256": "4b44deff3ad799622652122e7a5226195ccba6a5eca8258fd8e68673b039911b",
+            "corner_pixels": [
+              14214374,
+              13885667,
+              14214374,
+              13885667
+            ]
+          }
+        },
+        "workload": {
+          "idle_seconds_requested": 12,
+          "settings_editor_open_close": 3,
+          "settings_queries": 12,
+          "gc_trace_separate_run": false
+        },
+        "rounds": 8,
+        "keys": 12,
+        "idle_samples": 207,
+        "partial_intervals": 0,
+        "partial_samples": 0,
+        "residents": 10,
+        "adopted_exits": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "core_exit": 0
+      }
+    }
+  },
+  "drawing": {
+    "desktop": {
+      "stats": {
+        "control": {
+          "text": 456755,
+          "data": 13872,
+          "bss": 16952
+        },
+        "candidate": {
+          "text": 460835,
+          "data": 13872,
+          "bss": 16952
+        }
+      },
+      "repaints": [
+        {
+          "id": "1-control",
+          "sha256": "deba233e5a1cd584a57ac18d14e934331afc52768289c7f8b602ba6d32574003",
+          "buttons_q4_ns": [
+            202084,
+            293625,
+            164833,
+            175625,
+            230250,
+            174542,
+            203334,
+            176542,
+            340875,
+            253375,
+            283250
+          ],
+          "buttons_hwm_kib": [
+            6396,
+            6396,
+            6396,
+            6396,
+            6396,
+            6396,
+            6396,
+            6396,
+            6396
+          ]
+        },
+        {
+          "id": "2-candidate",
+          "sha256": "8cb1c25a9532758ab68ce82cb56b734bf3e4b063f041d74e6eff9e05e518da70",
+          "buttons_q4_ns": [
+            208667,
+            210958,
+            248542,
+            244625,
+            260375,
+            191875,
+            233625,
+            203833,
+            207291,
+            210208,
+            213375
+          ],
+          "buttons_hwm_kib": [
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380
+          ]
+        },
+        {
+          "id": "3-candidate",
+          "sha256": "ccabac49462e5a9a266561612c2ba59ccce1a736823d3571102a8fd27d71b567",
+          "buttons_q4_ns": [
+            198792,
+            173666,
+            162833,
+            156541,
+            85000,
+            110166,
+            87292,
+            86750,
+            87583,
+            84125,
+            100625
+          ],
+          "buttons_hwm_kib": [
+            6400,
+            6400,
+            6400,
+            6400,
+            6400,
+            6400,
+            6400,
+            6400,
+            6400
+          ]
+        },
+        {
+          "id": "4-control",
+          "sha256": "c94f6ded4390bb13d3f30239f9b8fd6c82b497eeaa4b4a99e8da21f43427c92c",
+          "buttons_q4_ns": [
+            189083,
+            122708,
+            110250,
+            196500,
+            163792,
+            184458,
+            167292,
+            195459,
+            158500,
+            159542,
+            143500
+          ],
+          "buttons_hwm_kib": [
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388
+          ]
+        },
+        {
+          "id": "5-control",
+          "sha256": "55fc7cc2eb7bf008c794449cc7d55a6acafe0a7940ed68d7817b8025efbedb74",
+          "buttons_q4_ns": [
+            216500,
+            199917,
+            200666,
+            177083,
+            156834,
+            160958,
+            144042,
+            159584,
+            159000,
+            141750,
+            166834
+          ],
+          "buttons_hwm_kib": [
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388,
+            6388
+          ]
+        },
+        {
+          "id": "6-candidate",
+          "sha256": "d14645707ab469236f4bce2caf02edb30347271265ccf8fe3d22c851442e3d6b",
+          "buttons_q4_ns": [
+            205375,
+            193500,
+            136333,
+            153917,
+            150500,
+            173458,
+            190625,
+            174417,
+            140416,
+            163625,
+            145834
+          ],
+          "buttons_hwm_kib": [
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392
+          ]
+        }
+      ],
+      "startup": [
+        {
+          "id": "1-control",
+          "sha256": "b9cfa24b538c20f48284ef26822ac7145cd968921109472e56872d19f2a07b44",
+          "mapped": {
+            "VmHWM": 6368,
+            "VmRSS": 6368,
+            "RssAnon": 1088,
+            "RssFile": 5280,
+            "RssShmem": 0,
+            "text_Size": 448,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 740,
+            "heap_Rss": 604,
+            "heap_Anonymous": 604,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5116,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "2-candidate",
+          "sha256": "32c7334c4476a8a94553dbff5f71bb6c6afd3dc2495e63e355b5e8296a2af509",
+          "mapped": {
+            "VmHWM": 6400,
+            "VmRSS": 6400,
+            "RssAnon": 1104,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 452,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 188,
+            "other_Anonymous": 184,
+            "heap_Size": 744,
+            "heap_Rss": 616,
+            "heap_Anonymous": 616,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "3-candidate",
+          "sha256": "c08cf0f1a631150faa492acfe4bf3895957372ac5e492b8f5c93479bae5bc0d6",
+          "mapped": {
+            "VmHWM": 6384,
+            "VmRSS": 6384,
+            "RssAnon": 1088,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 452,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 188,
+            "other_Anonymous": 184,
+            "heap_Size": 736,
+            "heap_Rss": 600,
+            "heap_Anonymous": 600,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "4-control",
+          "sha256": "5102c7b4360c5034ebe0d5f39af8aef81263563f426d181fdde70bac1f364d1d",
+          "mapped": {
+            "VmHWM": 6388,
+            "VmRSS": 6388,
+            "RssAnon": 1092,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 448,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 740,
+            "heap_Rss": 608,
+            "heap_Anonymous": 608,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "5-control",
+          "sha256": "5294fac462ca940e7e4f49cd3c2bf91d52cbf701027b9983d65695f2c296e84f",
+          "mapped": {
+            "VmHWM": 6396,
+            "VmRSS": 6396,
+            "RssAnon": 1100,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 448,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 188,
+            "other_Anonymous": 184,
+            "heap_Size": 740,
+            "heap_Rss": 612,
+            "heap_Anonymous": 612,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "6-candidate",
+          "sha256": "9ba6470cf7351232a529240f4bd243f12a45b990d310c3751b4adeb287091ea5",
+          "mapped": {
+            "VmHWM": 6372,
+            "VmRSS": 6372,
+            "RssAnon": 1092,
+            "RssFile": 5280,
+            "RssShmem": 0,
+            "text_Size": 452,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 608,
+            "heap_Anonymous": 608,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5116,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        }
+      ],
+      "comparison": {
+        "form_q4_median_ns": {
+          "control_envelope": 329667,
+          "candidate_max": 237292,
+          "status": "within_proposed_envelope"
+        },
+        "form_q4_max_ns": {
+          "control_envelope": 1054501,
+          "candidate_max": 491625,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q4_median_ns": {
+          "control_envelope": 245710,
+          "candidate_max": 210958,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q4_max_ns": {
+          "control_envelope": 485250,
+          "candidate_max": 260375,
+          "status": "within_proposed_envelope"
+        },
+        "form_q8_median_ns": {
+          "control_envelope": 322332,
+          "candidate_max": 274834,
+          "status": "within_proposed_envelope"
+        },
+        "form_q8_max_ns": {
+          "control_envelope": 517626,
+          "candidate_max": 373166,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q8_median_ns": {
+          "control_envelope": 312875,
+          "candidate_max": 258542,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q8_max_ns": {
+          "control_envelope": 505501,
+          "candidate_max": 359708,
+          "status": "within_proposed_envelope"
+        },
+        "form_q5_median_ns": {
+          "control_envelope": 394998,
+          "candidate_max": 231333,
+          "status": "within_proposed_envelope"
+        },
+        "form_q5_max_ns": {
+          "control_envelope": 535916,
+          "candidate_max": 358000,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q5_median_ns": {
+          "control_envelope": 319250,
+          "candidate_max": 315125,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q5_max_ns": {
+          "control_envelope": 875168,
+          "candidate_max": 477500,
+          "status": "within_proposed_envelope"
+        },
+        "core_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "core_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "core_hwm_kib": {
+          "control_envelope": 6508,
+          "candidate_max": 6500,
+          "status": "within_proposed_envelope"
+        },
+        "form_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "form_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "form_hwm_kib": {
+          "control_envelope": 6756,
+          "candidate_max": 6748,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_hwm_kib": {
+          "control_envelope": 6404,
+          "candidate_max": 6400,
+          "status": "within_proposed_envelope"
+        }
+      }
+    },
+    "release": {
+      "stats": {
+        "control": {
+          "text": 491619,
+          "data": 13872,
+          "bss": 16952
+        },
+        "candidate": {
+          "text": 491603,
+          "data": 13872,
+          "bss": 16952
+        }
+      },
+      "repaints": [
+        {
+          "id": "1-control",
+          "sha256": "6892390ba08c4d010b584fb40fbba471482966237bc89a96d37c1731c1fa9ffc",
+          "buttons_q4_ns": [
+            268250,
+            219417,
+            188209,
+            163792,
+            153916,
+            182708,
+            197584,
+            158333,
+            152792,
+            229042,
+            360458
+          ],
+          "buttons_hwm_kib": [
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380
+          ]
+        },
+        {
+          "id": "2-candidate",
+          "sha256": "c94f73765d3bd1bcf6bc507dca598ae9a7fe2a86613f08212618964a1ef98629",
+          "buttons_q4_ns": [
+            213709,
+            166125,
+            157958,
+            172250,
+            183083,
+            185125,
+            178083,
+            133500,
+            98416,
+            91417,
+            105667
+          ],
+          "buttons_hwm_kib": [
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392,
+            6392
+          ]
+        },
+        {
+          "id": "3-candidate",
+          "sha256": "5689b1630bc98fc25ca85c0a303e4687fec1f5a0c69ad30ace68e7efc7c9a5fe",
+          "buttons_q4_ns": [
+            206958,
+            177208,
+            162833,
+            180500,
+            161209,
+            155291,
+            155750,
+            161875,
+            135083,
+            137500,
+            183542
+          ],
+          "buttons_hwm_kib": [
+            6372,
+            6372,
+            6372,
+            6372,
+            6372,
+            6372,
+            6372,
+            6372,
+            6372
+          ]
+        },
+        {
+          "id": "4-control",
+          "sha256": "b4bffabda5c3e4d226099a47c9965bbe8e3833bec9fbe3cdff37d9293efedd21",
+          "buttons_q4_ns": [
+            218417,
+            201917,
+            194542,
+            173042,
+            200459,
+            151042,
+            174875,
+            189542,
+            172041,
+            174917,
+            141500
+          ],
+          "buttons_hwm_kib": [
+            6376,
+            6376,
+            6376,
+            6376,
+            6376,
+            6376,
+            6376,
+            6376,
+            6376
+          ]
+        },
+        {
+          "id": "5-control",
+          "sha256": "1fa954c78aeb091b1e1e8d551995ba1155489a4def4db99fe3b409030a67432d",
+          "buttons_q4_ns": [
+            148125,
+            83583,
+            95417,
+            95042,
+            86542,
+            90334,
+            82500,
+            81584,
+            80708,
+            82083,
+            110209
+          ],
+          "buttons_hwm_kib": [
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380
+          ]
+        },
+        {
+          "id": "6-candidate",
+          "sha256": "6086b46d28ac358b21d0e6393d8b93dd0f6636f0c04e81b7de4f00420c9f7d89",
+          "buttons_q4_ns": [
+            262750,
+            151500,
+            137209,
+            147833,
+            153584,
+            103833,
+            117917,
+            141583,
+            152250,
+            139375,
+            132916
+          ],
+          "buttons_hwm_kib": [
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380,
+            6380
+          ]
+        }
+      ],
+      "startup": [
+        {
+          "id": "1-control",
+          "sha256": "b3f8180e07a2cb33bedc6e627844a0f2f32013dca242c6edc6684b27ed8a74ef",
+          "mapped": {
+            "VmHWM": 6384,
+            "VmRSS": 6384,
+            "RssAnon": 1088,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 604,
+            "heap_Anonymous": 604,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "2-candidate",
+          "sha256": "e44f2e85886e7666f8788094efbc39483654aff8925d3c920092092870f5c284",
+          "mapped": {
+            "VmHWM": 6380,
+            "VmRSS": 6380,
+            "RssAnon": 1084,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 600,
+            "heap_Anonymous": 600,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "3-candidate",
+          "sha256": "ea11d6c38185609da007a80dbef00fad2a62d5c65ef7793647ca3dfeeabd0fb5",
+          "mapped": {
+            "VmHWM": 6392,
+            "VmRSS": 6392,
+            "RssAnon": 1096,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 740,
+            "heap_Rss": 612,
+            "heap_Anonymous": 612,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "4-control",
+          "sha256": "65deb3e6d9ccc86659340f2cd786e13d73805c675be518c0615736df7ba0050e",
+          "mapped": {
+            "VmHWM": 6388,
+            "VmRSS": 6388,
+            "RssAnon": 1092,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 608,
+            "heap_Anonymous": 608,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "5-control",
+          "sha256": "4c381ab51accb1ec192499126c82fd45c8e25beb720360c2abf98162f9027cf8",
+          "mapped": {
+            "VmHWM": 6380,
+            "VmRSS": 6380,
+            "RssAnon": 1084,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 600,
+            "heap_Anonymous": 600,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        },
+        {
+          "id": "6-candidate",
+          "sha256": "a25c1faef0f476bd52b9807e5647dc1357d0595653fd2da3e4d5f677e3d99cf3",
+          "mapped": {
+            "VmHWM": 6380,
+            "VmRSS": 6380,
+            "RssAnon": 1084,
+            "RssFile": 5296,
+            "RssShmem": 0,
+            "text_Size": 484,
+            "text_Rss": 448,
+            "text_Anonymous": 0,
+            "data_Size": 16,
+            "data_Rss": 16,
+            "data_Anonymous": 16,
+            "other_Size": 288,
+            "other_Rss": 184,
+            "other_Anonymous": 180,
+            "heap_Size": 736,
+            "heap_Rss": 600,
+            "heap_Anonymous": 600,
+            "other_files_Size": 10152,
+            "other_files_Rss": 5132,
+            "other_files_Anonymous": 288
+          },
+          "settled_and_after_identical": true
+        }
+      ],
+      "comparison": {
+        "form_q4_median_ns": {
+          "control_envelope": 215459,
+          "candidate_max": 197583,
+          "status": "within_proposed_envelope"
+        },
+        "form_q4_max_ns": {
+          "control_envelope": 1248709,
+          "candidate_max": 334875,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q4_median_ns": {
+          "control_envelope": 289876,
+          "candidate_max": 166125,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q4_max_ns": {
+          "control_envelope": 572791,
+          "candidate_max": 262750,
+          "status": "within_proposed_envelope"
+        },
+        "form_q8_median_ns": {
+          "control_envelope": 477543,
+          "candidate_max": 336292,
+          "status": "within_proposed_envelope"
+        },
+        "form_q8_max_ns": {
+          "control_envelope": 1013291,
+          "candidate_max": 521000,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q8_median_ns": {
+          "control_envelope": 294835,
+          "candidate_max": 248666,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q8_max_ns": {
+          "control_envelope": 908500,
+          "candidate_max": 369250,
+          "status": "within_proposed_envelope"
+        },
+        "form_q5_median_ns": {
+          "control_envelope": 253876,
+          "candidate_max": 280042,
+          "status": "above_proposed_envelope"
+        },
+        "form_q5_max_ns": {
+          "control_envelope": 687543,
+          "candidate_max": 513583,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q5_median_ns": {
+          "control_envelope": 354957,
+          "candidate_max": 265916,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_q5_max_ns": {
+          "control_envelope": 633876,
+          "candidate_max": 612750,
+          "status": "within_proposed_envelope"
+        },
+        "core_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "core_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "core_hwm_kib": {
+          "control_envelope": 6512,
+          "candidate_max": 6500,
+          "status": "within_proposed_envelope"
+        },
+        "form_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "form_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "form_hwm_kib": {
+          "control_envelope": 6772,
+          "candidate_max": 6744,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_idle_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_redraw_ticks": {
+          "control_envelope": 1,
+          "candidate_max": 0,
+          "status": "within_proposed_envelope"
+        },
+        "buttons_hwm_kib": {
+          "control_envelope": 6384,
+          "candidate_max": 6392,
+          "status": "above_proposed_envelope"
+        }
+      }
+    }
+  }
+}

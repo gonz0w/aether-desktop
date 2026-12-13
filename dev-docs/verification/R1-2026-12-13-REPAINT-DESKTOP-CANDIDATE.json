@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "desktop/desktop-buttons",
+    "workload": "drawing-repaint-xorg-mixed",
+    "workload_version": "2026-12-13.1",
+    "config": "fixture-sha256:2ee9a1b5936fab4d13e7f11471feb0ebb5bc5d22bbfc63d33efba68b680854ea xorg-dummy.conf-sha256:af9d9ff9259ae0fd043489fe9f469077709a2034abbf53174440f6d705d849b9",
+    "source_scope": "PR444 desktop feature set, paired G1 Form and Buttons callers with PR437 shared core and MFL",
+    "artifact_scope": "FvwmForm and FvwmButtons with shared fvwm-image-colorset-fixture and FvwmMFL",
+    "platform": "Linux 6.12.76-linuxkit aarch64, Ubuntu 24.04, 2 CPUs, 3 GiB, Xorg dummy 3200x1080x24, Sans 12",
+    "compiler": "GCC 13.3.0, GNU ld.bfd 2.42, debugoptimized -O2 -g, PIE, no LTO/PGO/sanitizer",
+    "instrumentation": "Direct Xlib clear, sync and raster comparison. Linux procfs at 100 ticks/s. Three 500 ms idle windows and 11 Expose observations per module at each of 4, 8, 5 quarters.",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "disabled",
+      "settings-portal": "disabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "FvwmButtons-sha256:02727cab5bba9d5b1154c9914a4bab7548183dc69b18ea4b2f0750c522010a50 FvwmForm-sha256:54949ac51d77c3aa93673aef7b9df3cd8255fbb219c599d50d2ef8a75d60f5f9",
+  "metrics": {
+    "form_q4_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 4/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_q4_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 4/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q4_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 4/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q4_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 4/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_q8_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 8/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_q8_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 8/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q8_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 8/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q8_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 8/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_q5_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 5/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_q5_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmForm clear to matching raster at 5/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q5_median_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 5/4, median of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_q5_max_ns": {
+      "unit": "ns",
+      "scope": "FvwmButtons clear to matching raster at 5/4, max of 11",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "core_idle_ticks": {
+      "unit": "ticks",
+      "scope": "core summed CPU tick deltas across three idle intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "core_redraw_ticks": {
+      "unit": "ticks",
+      "scope": "core summed CPU tick deltas across three redraw intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "core_hwm_kib": {
+      "unit": "KiB",
+      "scope": "core largest VmHWM through last redraw sample",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "form_idle_ticks": {
+      "unit": "ticks",
+      "scope": "FvwmForm summed CPU tick deltas across three idle intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_redraw_ticks": {
+      "unit": "ticks",
+      "scope": "FvwmForm summed CPU tick deltas across three redraw intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_hwm_kib": {
+      "unit": "KiB",
+      "scope": "FvwmForm largest VmHWM through last redraw sample",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "buttons_idle_ticks": {
+      "unit": "ticks",
+      "scope": "FvwmButtons summed CPU tick deltas across three idle intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_redraw_ticks": {
+      "unit": "ticks",
+      "scope": "FvwmButtons summed CPU tick deltas across three redraw intervals",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_hwm_kib": {
+      "unit": "KiB",
+      "scope": "FvwmButtons largest VmHWM through last redraw sample",
+      "coverage": "complete",
+      "quantum": 4
+    }
+  },
+  "runs": [
+    {
+      "id": "2-candidate-sha256:8cb1c25a9532758ab68ce82cb56b734bf3e4b063f041d74e6eff9e05e518da70",
+      "metrics": {
+        "form_q4_max_ns": 307625,
+        "form_q4_median_ns": 208250,
+        "buttons_q4_max_ns": 260375,
+        "buttons_q4_median_ns": 210958,
+        "form_q8_max_ns": 285292,
+        "form_q8_median_ns": 166583,
+        "buttons_q8_max_ns": 322667,
+        "buttons_q8_median_ns": 238666,
+        "form_q5_max_ns": 271375,
+        "form_q5_median_ns": 218916,
+        "buttons_q5_max_ns": 293166,
+        "buttons_q5_median_ns": 246708,
+        "core_idle_ticks": 0,
+        "core_redraw_ticks": 0,
+        "core_hwm_kib": 6492,
+        "form_idle_ticks": 0,
+        "form_redraw_ticks": 0,
+        "form_hwm_kib": 6740,
+        "buttons_idle_ticks": 0,
+        "buttons_redraw_ticks": 0,
+        "buttons_hwm_kib": 6380
+      }
+    },
+    {
+      "id": "3-candidate-sha256:ccabac49462e5a9a266561612c2ba59ccce1a736823d3571102a8fd27d71b567",
+      "metrics": {
+        "form_q4_max_ns": 491625,
+        "form_q4_median_ns": 204584,
+        "buttons_q4_max_ns": 198792,
+        "buttons_q4_median_ns": 100625,
+        "form_q8_max_ns": 334208,
+        "form_q8_median_ns": 242875,
+        "buttons_q8_max_ns": 359708,
+        "buttons_q8_median_ns": 229167,
+        "form_q5_max_ns": 299500,
+        "form_q5_median_ns": 162250,
+        "buttons_q5_max_ns": 477500,
+        "buttons_q5_median_ns": 315125,
+        "core_idle_ticks": 0,
+        "core_redraw_ticks": 0,
+        "core_hwm_kib": 6500,
+        "form_idle_ticks": 0,
+        "form_redraw_ticks": 0,
+        "form_hwm_kib": 6748,
+        "buttons_idle_ticks": 0,
+        "buttons_redraw_ticks": 0,
+        "buttons_hwm_kib": 6400
+      }
+    },
+    {
+      "id": "6-candidate-sha256:d14645707ab469236f4bce2caf02edb30347271265ccf8fe3d22c851442e3d6b",
+      "metrics": {
+        "form_q4_max_ns": 346042,
+        "form_q4_median_ns": 237292,
+        "buttons_q4_max_ns": 205375,
+        "buttons_q4_median_ns": 163625,
+        "form_q8_max_ns": 373166,
+        "form_q8_median_ns": 274834,
+        "buttons_q8_max_ns": 328167,
+        "buttons_q8_median_ns": 258542,
+        "form_q5_max_ns": 358000,
+        "form_q5_median_ns": 231333,
+        "buttons_q5_max_ns": 292250,
+        "buttons_q5_median_ns": 248792,
+        "core_idle_ticks": 0,
+        "core_redraw_ticks": 0,
+        "core_hwm_kib": 6496,
+        "form_idle_ticks": 0,
+        "form_redraw_ticks": 0,
+        "form_hwm_kib": 6740,
+        "buttons_idle_ticks": 0,
+        "buttons_redraw_ticks": 0,
+        "buttons_hwm_kib": 6392
+      }
+    }
+  ]
+}

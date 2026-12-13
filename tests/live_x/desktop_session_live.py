@@ -30,12 +30,34 @@ from session_kernel import KernelObservation
 from session_gc import parse_gc
 from session_x_errors import SessionXErrors
 from session_workload import prepare_workload, run_workload
+from settings_preview_live import PreviewWitness
 
 
 BUS_PROFILES = {'broker': '', 'notify': 'FvwmNotify',
                 'portal': '', 'both': 'FvwmNotify'}
 COST_MODULES = {'parent': '', 'pager': 'FvwmPager 0 3',
                 'iconman': 'FvwmIconMan', **BUS_PROFILES}
+
+
+def select_image_worker(env, modules, chroot):
+    # A DESTDIR stage has no worker at the compiled installation path.
+    # In the installed namespace exercise that path without host overrides.
+    env.pop('FVWM_IMAGE_SVG_WORKER', None)
+    if not chroot:
+        worker = (modules / 'fvwm-image-svg-worker').absolute()
+        if not worker.is_file() or not os.access(worker, os.X_OK):
+            raise RuntimeError(f'missing executable image worker: {worker}')
+        env['FVWM_IMAGE_SVG_WORKER'] = str(worker)
+
+
+def session_background(witness, previous=None):
+    state = witness.root_state()
+    image = state['image']
+    if (image['width'], image['height'], image['depth']) != (1440, 900, 24):
+        raise RuntimeError('unexpected session background geometry')
+    if previous and image['pixels_sha256'] != previous['image']['pixels_sha256']:
+        raise RuntimeError('session background pixels changed during workload')
+    return state
 
 
 def require_no_children():
@@ -380,6 +402,7 @@ def run(options):
             'PATH': str(tools) + ':' + str(prefix / 'bin') + ':/usr/bin:/bin', 'SESSION_MANAGER': ''})
         for name in ('FVWM_DESKTOP_WORKER', 'FVWM_DESKTOP_CAPTURE'):
             env.pop(name, None)
+        select_image_worker(env, modules, options.root)
         if options.cost_profile:
             for name in ('DBUS_SESSION_BUS_ADDRESS', 'DBUS_STARTER_ADDRESS',
                          'DBUS_STARTER_BUS_TYPE'):
@@ -481,6 +504,11 @@ def run(options):
                         probe, options.cost_profile, modules)
                 evidence['stack_ready_ms'] = (time.monotonic() - stack_start) * 1000
                 time.sleep(.5)
+                witness = PreviewWitness(client)
+                wait_for_predicate('published session background',
+                    lambda: witness.property('_XROOTPMAP_ID'),
+                    time.monotonic() + 8, process=process)
+                evidence['background_before'] = session_background(witness)
             if options.observe_only:
                 captures = {}
                 def capture_menu(label):
@@ -590,6 +618,9 @@ def run(options):
                 assert locker_identity() == identity
                 evidence['controller_restart_without_power_replay'] = 'passed'
                 evidence['same_locker_survives_controller_restart'] = retained_locker
+            if options.cost_profile:
+                evidence['background_after'] = session_background(
+                    witness, evidence['background_before'])
             if probe:
                 if service_state(probe, options.cost_profile, modules) != evidence['services']:
                     raise RuntimeError('service identity or setting changed')

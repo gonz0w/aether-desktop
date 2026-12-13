@@ -59,6 +59,48 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 release cost attribution — #209 and #210
+
+Cam owns the handoff. The lead isolates PR449's 6392 KiB Buttons
+peak and 280042 ns Form median using its release executables, core,
+MFL and offline Linux ARM64 Xorg lab. Cross the two callers in four
+balanced blocks. Track Buttons mappings from first map through the
+last redraw. Split Form's 1.25× restoration into clear/sync, reads,
+observer work and process CPU. Pair with the same number of reads
+without Expose. Require matching PR449 pixels, scale, identities,
+bounded collection and reconciled counters. Reuse prior independent
+checks. Preserve PR437 and PR449 costs, budgets and release holds.
+No production or build changes. Keep #222 flagged, AMD64 deferred
+and #43/#80 parked.
+
+Allow 180 seconds for 16 launches on the two-CPU, 3 GiB lab and one
+diagnosed fixture correction. Stop on repeated unexplained failure.
+Reserve 64 MiB each in `builddir/r1-release-attribution-20261213`
+and the matching guest /tmp directory within 384 GiB aggregate and
+200 GiB free reserve. Retain owned inputs and receipts through review
+and open holds. Verify export, stop the lab and require local checks,
+separate review, signed integration and issue reconciliation.
+
+The first 16 runs linked the high Buttons observation to LC_CTYPE
+pages. Form's matched no-Expose medians varied from 107000 to
+203250 ns across servers. To isolate server and launch variation,
+compare both retained Form builds side by side on each of four
+fresh Xorg servers. Swap sides and first painter, alternate order
+within each run and require the same scale and label pixels. Bound
+this distinct control to 90 seconds and one diagnosed setup repair
+within the same storage and review limits. Do not repeat Buttons.
+
+[Release attribution](verification/VERIFICATION-2026-12-13-RELEASE-ATTRIBUTION.md)
+found 36 KiB more LC_CTYPE pages in the highest Buttons run than
+another launch of the same binaries. The second high candidate had
+16 KiB more heap. No observed growth followed first map. In 44
+same-server Form turns the median paired elapsed change was +2375.5 ns
+and Form CPU changed by −2082.5 ns. The direction depended on order.
+Keep the matched mapping and screen-read controls for the next
+release comparison. Retain PR437 and PR449 exceptions pending a
+measured correction or reviewed cost decision. No change to budgets
+or installed code. Both exports verified and the lab is stopped.
+
 ## R1 staged background and Buttons costs — #209 and #210
 
 Cam owns the handoff. The lead isolates PR447's private background

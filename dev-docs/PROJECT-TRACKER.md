@@ -98,6 +98,34 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 BSD SVG comparison — #46
+
+Cam owns the renderer decision. The lead compares PR466's exact
+15 inputs and separate-directory control on FreeBSD 15.1 and
+OpenBSD 8.0 ARM64. Reuse the pinned PR454/464 dependencies and
+source, building only the Meson worker and private sample. Compare
+outcomes, latency, CPU, peak memory, tools and dependencies. No
+new production code, defaults, Linux reruns or release acceptance.
+Keep AMD64 deferred, #222 flagged and #43/#80 parked.
+
+Use the lead's `builddir/r1-svg-bsd-20261213` with a 256 MiB
+input and receipt limit plus the private FreeBSD overlay and
+disposable OpenBSD job. Retain the 80 and 96.44 GiB allowances,
+384 GiB aggregate cap and 200 GiB free reserve. Serialize guests
+after checking capacity. Limit each to 1,200 seconds of guest
+work and one diagnosed correction per gate. Stop on an unexplained
+repeat. Review disposable images after export and shutdown. Keep
+compact receipts through decision and review. Require matching
+inputs, explicit gaps, repository checks, separate review and
+signed integration.
+
+Both [BSD comparisons](verification/VERIFICATION-2026-12-13-SVG-BSD.md)
+completed. The isolated candidate produced blank text on both
+systems and repeated the Linux filter and relative image gaps.
+The [technical recommendation](decisions/R1-SVG-RENDERER-2026-12-13.md)
+is to defer LunaSVG. Keep #46 in validation for Cam's decision and
+remaining platform costs. Continue independent #70 and #72 work.
+
 ## R1 SVG comparison — #46
 
 Cam owns the renderer decision. The lead compares the unchanged
@@ -125,8 +153,8 @@ The [Linux ARM64 comparison](verification/VERIFICATION-2026-12-13-SVG-COMPARISON
 covered 15 paired inputs. The sample used less memory on solid
 and text controls but lost the offset filter and a relative PNG
 when launched outside the image directory. It refused compressed
-SVG. Preserve librsvg/Cairo and the SVG-off profile. Continue #46
-with the same inputs on BSD ARM64, keeping AMD64 deferred.
+SVG. Preserve librsvg/Cairo and the SVG-off profile. The BSD
+comparison above reused the same inputs.
 
 ## R1 build backend decision — #182
 
@@ -747,10 +775,10 @@ Partial work on several issues does not select concurrent batches.
 
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
-| Early evaluations | #46 | Compare LunaSVG with the maintained worker. Keep Meson for R1. |
+| Early evaluations | See finishing checks | Keep Meson for R1. Retain librsvg/Cairo pending the #46 decision. |
 | Session and clipboard | #70, #72, #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
-| Finishing checks | #182, #54, #222 | Finish the deferred AMD64 build comparison. Reuse the shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
+| Finishing checks | #182, #46, #54, #222 | Finish deferred build and renderer comparisons and record Cam's SVG decision. Reuse shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
@@ -11891,7 +11919,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
-| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md) with #182 in finishing validation. Continue #46. Final profile and cost checks stay under #29/#226 with #5/#79. |
+| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Keep #182 and [#46](decisions/R1-SVG-RENDERER-2026-12-13.md) in validation. Continue #70 and #72. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
@@ -12249,7 +12277,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | BOX-01 | P2 / queued | Sandbox narrow helpers/modules first with OpenBSD pledge/unveil and FreeBSD Capsicum where appropriate; evaluate Linux helper restrictions. Preserve reload/spawn/font/theme access. Whole-core sandbox policy requires an explicit compatibility review. |
 | LIB-05 | Done / PR207 | PR144 removes unused xkbcommon. M3.4 completes actual target/dependency/interpreter-floor inventory, separating declared/exercised minima and unqualified legacy guards. Xt/Xtrans headers and real Xlib/libevent/Xft remain. #47 closed completed; M4/M6/M7 retirements remain separate. [Floors](verification/DEPENDENCY-FLOORS-2026-10-25.md), [combined report](verification/VERIFICATION-2026-10-25-M3-CLOSURE.md). |
 | LINK-01 | Done / PR207 | Production ownership merged in PR204–206. M3.4 validates default/reduced on six targets, both Linux Clang profiles and cairo-svg, full offline installs/staged identities, affected X and static archive/transitive/package-license-size records. No all-static ELF, package removal or speed claim. #184/#49 closed completed. [Report](verification/VERIFICATION-2026-10-25-M3-CLOSURE.md). |
-| LIB-04 | P2 / #46 in progress | Reuse [#183 consolidation](verification/VERIFICATION-2026-10-25-M4-SVG.md). The [Linux ARM64 LunaSVG sample](verification/VERIFICATION-2026-12-13-SVG-COMPARISON.md) has fidelity gaps. Preserve the current worker. BSD and deferred AMD64 comparisons remain open. |
+| LIB-04 | P2 / #46 in validation | Reuse [#183 consolidation](verification/VERIFICATION-2026-10-25-M4-SVG.md). The [Linux](verification/VERIFICATION-2026-12-13-SVG-COMPARISON.md) and [BSD](verification/VERIFICATION-2026-12-13-SVG-BSD.md) ARM64 comparisons support [deferral](decisions/R1-SVG-RENDERER-2026-12-13.md). Preserve the current worker. Decision and remaining costs stay open. |
 | LIB-06 | Done; retain cJSON/defer integration, PR332 | Retain patched cJSON for R1; defer yyjson integration with finite later conditions. Six comparison profiles and actual MFL/status component evidence are retained. Compare cJSON and yyjson on actual bounded serialization, numeric/UTF-8/failure behavior, memory, latency, maintenance and pinned/transitive licenses. Record adopt/defer/reject; no automatic replacement. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md) and the [shared six-target comparison](decisions/LIBRARY-EVALUATIONS-2026-10-25.md). |
 | COMPAT-02 | P2 / full Perl retirement approved; Later #180 and #179/#50 handoffs; implementation queued | User explicitly requests Perl out of the future runtime install, superseding optional default-preserving packaging. Inventory and retire FvwmPerl/perllib/Perl-only tooling with precise compatibility/migration notices, updated install/manifests/references and qualified Go utility/Lua selected-use-case handoffs. No transparent translation of arbitrary Perl or deletion of user configs; preserve unrelated FVWM/Script configuration and update native producers/consumers together. Stage 5 retirement gate; see [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | UTIL-01 | P2 / utility-family port milestone locally qualified | [Xlock checkpoint](verification/VERIFICATION-2026-10-12-XLOCK-PORT.md), [directory checkpoint](verification/VERIFICATION-2026-10-12-DIRECTORY-PORT.md) and [converter checkpoint](verification/VERIFICATION-2026-10-12-CONVERTER-PORT.md) install Go when enabled and retain disabled-Go Perl. The converter preserves ordinary heuristic bytes with finite input/reference work and atomic private outputs. [Consumer classification](verification/RECONCILIATION-2026-10-12-UTILITY-CONSUMERS.md) separates the installed Script FIFO example, development cursor generator, optional status recipes and full XDG provider/frontend. The [Script example checkpoint](verification/VERIFICATION-2026-10-12-SCRIPT-COM-PORT.md) qualifies stdlib Go/paired selection, bounded owned FIFOs, staged and actual native widget checks. Copied explicit Perl invocations remain usable. The [full XDG provider/frontend fixture checkpoint](verification/VERIFICATION-2026-10-12-XDG-FIXTURES.md) now passes across six targets; its [inactive input-policy foundation](verification/VERIFICATION-2026-10-12-XDG-POLICY.md) is qualified at `d33f`, with [discovery/preference policy](verification/VERIFICATION-2026-10-12-XDG-DISCOVERY.md) qualified at `9337` and [ordered allocation](verification/VERIFICATION-2026-10-12-XDG-ALLOCATION.md) at `be8e`; the [full coordinated Go provider/native Form port](verification/VERIFICATION-2026-10-12-XDG-PORT.md) is now locally qualified and adopted at `04c1`. COMPAT-02 retirement remains a separate stage5 gate. This supersedes earlier Python port recommendations. Preserve applicable configured behavior. See [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |

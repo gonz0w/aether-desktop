@@ -1,0 +1,247 @@
+{
+  "issue": 46,
+  "linux_record": "5f94cea1f20cb019e458880f7d8fa15423ddecfc4a1f1f7163650702eed2d173",
+  "source": "5627c153ac976252bc098a4b907a15030cc94cf3",
+  "lunasvg": "83c58df8103dc7dca423dfd824992af94d49bed6",
+  "inputs": {
+    "trial.py": "9707b0b833d39938774fa8f0acb254033f9e6a14c43b9378c1844f43a7a4ceb6",
+    "peak.c": "58cb92f15973a2068c5804a8a225cea93664dcdae75c467dce9dfccea5c8b627",
+    "cases/cases.json": "28d79cfac4238c747175e6d46ee0999f7599be462d34e8d2eb3fea4b42436ab9"
+  },
+  "metrics": ["elapsed_us", "cpu_us", "ru_maxrss_raw"],
+  "notice": "Do not use zero or intermittently zero peak readings as a memory result. Zero CPU observations are unresolved. Each repeat row gives min, median and max of five calls after the first.",
+  "initial_attempts": {
+    "freebsd": {
+      "bundle": "db2331516b1d86f665399d08081d1364fb41c288d346f8891ad18a859cde8777",
+      "status": "2c18912a10c954caca08c92a42475b2ef9c3cf98217ab7af7f464ef157493e94",
+      "phase": "sample 1",
+      "errors": ["ld: error: undefined symbol: mtx_init", "ld: error: undefined symbol: mtx_lock", "ld: error: undefined symbol: mtx_unlock", "ld: error: undefined symbol: mtx_destroy"]
+    },
+    "openbsd": {
+      "bundle": "29919e2059a4f772874ed2b512b737e637f6bf47fa87d28613f9758aa29e21f0",
+      "status": "453b2fedbde774272d847e2495b62b71ab395cce99e046aa2b3572cd3caec726",
+      "phase": "dependencies 1",
+      "errors": ["CI PNG bootstrap failed: [Errno 2] No such file or directory: '/root/fvwm-ci/png-source.tar'"]
+    }
+  },
+  "profiles": {
+    "FreeBSD": {
+      "system": "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC arm64",
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "versions": ["1.6.59", "2.62.3", "1.18.2"],
+      "uid": 65534,
+      "limit": ["RLIMIT_AS", 1073741824],
+      "source": "321d56756c2598b1d27fd68f13c836d825293e29d2c42c1a634a1ac3d1da6d18",
+      "script": "d67b5e7e669687c4c2b80dc22339e9e0437fe3c8d512c75e4a7757d4547bacbd",
+      "status": "deaf01e88e35e09381a4bba3ba8f839fc976166c53d70facbd0d33c8b310331e",
+      "evidence": "4ac91a39c4dfa49de35d6272747c92e7a9db4230a1de9664e9f9ea5d962c6818",
+      "config": "0d8e30b8f083e78f1f49dfc1147768b43d4a28597f6a25aeb417b14763b24aa1",
+      "packages": "6a317cd3aefba50e685947e57c9e33812675a16e435498b6701b482c650dee0e",
+      "records": "d2e570017d7d5df79d520428dae46be7c69b28769aa5b46c233856ed495b86c8",
+      "binaries": {
+        "candidate": {
+          "sha256": "b138a724d751df7875d947cf6b2aa1ee16dac127e74d20715216ee72699f7b34",
+          "bytes": 4519688,
+          "needed": ["libstdthreads.so.0", "libm.so.5", "libc++.so.1", "libcxxrt.so.1", "libgcc_s.so.1", "libthr.so.3", "libc.so.7"],
+          "ldd_exit": 0,
+          "resolved_bytes": 3728544,
+          "files": {"libc++.so.1": [995656, "d844087ec51b386ad894d0531b22cb76dc190ef6d9cfdeef9c6e3139f50015b7"], "libc.so.7": [1997896, "587ddbd645a07e88c519200f7ecb3bf5254910876ce040d0ebdc12dacda005d9"], "libcxxrt.so.1": [100488, "7551f798da1b250d71d7510e9d6a1ea43be690350f99cfda9f7933bf9680b063"], "libgcc_s.so.1": [128232, "3dc0fc2a65dc7e82aa7a8bedb856eda52ce4490d218820430656516f56681517"], "libm.so.5": [261672, "49ad53863fd79f24d9f5e72b8ac49c40ffc7e69852974c96d0cc5d7d1fb9da9f"], "libstdthreads.so.0": [10976, "2894fe589304dc39009e8cbe7a3e215de02e033a106b6e6944fedc8d705f1bd6"], "libsys.so.7": [97568, "412b060ceb93c954bf14d8b1afd1ec65ee7df3dead88a35506108b9ca99f0b4a"], "libthr.so.3": [136056, "b5109aa99ef50c389beced18b6413052fed7852f34670371cda2274ae1116558"]}
+        },
+        "reference": {
+          "sha256": "6033ef7c9255273c946f71b987018c6f22fb1abc55d3a28c3150f3129e04077c",
+          "bytes": 147048,
+          "needed": ["libm.so.5", "librsvg-2.so.2", "libgio-2.0.so.0", "libcairo.so.2", "libgobject-2.0.so.0", "libglib-2.0.so.0", "libpng16.so.16", "libX11.so.6", "libc.so.7"],
+          "ldd_exit": 0,
+          "resolved_bytes": 24398216,
+          "files": {"libX11.so.6.4.0": [1294336, "df7ccfef9088e3f79124e07f910cad47c39aaa317cb57c9180d09d7b7f76e3ed"], "libXau.so.6.0.0": [10552, "d60c4ac351d9aab55850dd183199edb8ffe0d70c7430806cf32e3ffb077ac56e"], "libXdmcp.so.6.0.0": [27320, "bd38ce45b379763d70365a24b77b5b39d306dcd35c1c58d7c84bc4aa36ff449b"], "libXext.so.6.4.0": [74968, "4fee774c2361fc3bfc41b14ff14d443119b82363613dc31f79ad765980f52cff"], "libXrender.so.1.3.0": [38320, "b899f637166dec70c4ac22d67414403883aee316a44897c4b5edb3df48baa1f6"], "libbrotlicommon.so.1.2.0": [132928, "1dfc4de07ba320a6625370563be272ae30fea965d687df18c67dabe6ad1d55cc"], "libbrotlidec.so.1.2.0": [43960, "4d0de7293077b0a9c1be7fa0505483d5c7935660997937ef31e52d5e9832ba1f"], "libbz2.so.4": [70112, "f425f15e1b0049e37663a2ddbe9e3115a94e89dfb83ebe06eace6f980206d496"], "libc++.so.1": [995656, "d844087ec51b386ad894d0531b22cb76dc190ef6d9cfdeef9c6e3139f50015b7"], "libc.so.7": [1997896, "587ddbd645a07e88c519200f7ecb3bf5254910876ce040d0ebdc12dacda005d9"], "libcairo.so.2.11802.2": [1190528, "3f1d96810942bc4a6af8f3efd61e12b89319c5ad783842bcaf6b2d33655dee99"], "libcxxrt.so.1": [100488, "7551f798da1b250d71d7510e9d6a1ea43be690350f99cfda9f7933bf9680b063"], "libdatrie.so.1.4.1": [29384, "97d92b2e56f000f87242f372cd5dd887505230529a466cbe118a4d1f40790129"], "libdav1d.so.7.0.0": [761240, "764643cb6dcc181b18c4d18dc6d1f051f1c060bbf3e2732abe275ad65c3bf489"], "libexpat.so.1.12.2": [165288, "c3cfb6ce49bcb102a7143ad8de2da7614218280a747a69ce5f34027e6f4b2b1c"], "libffi.so.8.3.1": [37512, "bc9283b3d188769eb64fd5b04980c7e932ad671b17db83fd2e5ef8947a397785"], "libfontconfig.so.1.16.0": [309528, "38e6cab26986bac9c3c8cc53d3026ed34b39b3650126b05a9e326a8aa8afe33f"], "libfreetype.so.6.20.6": [755280, "a53c958738e02cefb1c1e72eb33cd95ac22d9e05b2c629bb07193bc243d9f276"], "libfribidi.so.0.4.0": [117688, "de8988d7032257f6cdd0859c8eee6b8c5eb441a557bcd1e65ce8940e35116248"], "libgcc_s.so.1": [128232, "3dc0fc2a65dc7e82aa7a8bedb856eda52ce4490d218820430656516f56681517"], "libgdk_pixbuf-2.0.so.0.4400.1": [142448, "d9a935fde662e6c50cb31d11e2f6c765813e2d6e998ae8405c0fae97239d462b"], "libgio-2.0.so.0.8600.4": [2093072, "ab5c59504654b2fe093f9b861cd29a1fe63dd01f90e7b0ad461b9fbe60ce184b"], "libglib-2.0.so.0.8600.4": [1385400, "8ac58f866550dfe618044c247bfe7a39723399e1bb240dec0204e7629fb5ae36"], "libgmodule-2.0.so.0.8600.4": [13152, "1fbf86bb77a0d4d8db4c0514903d5f14ab212086ee80cc58b82a7da7e75f4827"], "libgobject-2.0.so.0.8600.4": [405664, "0928bd328f6d464c09953ceaced26dde50835e8347502f159357f64aa5e766e1"], "libgraphite2.so.3.3.1": [148248, "8f23b1687f586a116bf266b804f4511747c6dd86579441dca1167d440fdbe657"], "libharfbuzz.so.0.61421.0": [1203160, "f2044833e4f74284297c661f7f2f34d6fc792d6be47f35d6585d0ff8534e830b"], "libiconv.so.2.7.0": [1158208, "0214757540a91489f09f3657f8bf78bf29911cb6fcf2b3922435fa237f212268"], "libintl.so.8.4.6": [178352, "49d39a3c2bcdb5fccb4043ee6b4a50f5ff2a84e0e8217fbe5204b6cbb1f1d389"], "libm.so.5": [261672, "49ad53863fd79f24d9f5e72b8ac49c40ffc7e69852974c96d0cc5d7d1fb9da9f"], "libpango-1.0.so.0.5701.0": [465192, "83846f10c75c3c289d4c52e8cb17b9486c0a58dec103f2a4583dc9173e19e8bd"], "libpangocairo-1.0.so.0.5701.0": [62520, "8d554cf63f24072349e94f2c6fc72c8e0c3f5ba750da628f03bc544ba77ca713"], "libpangoft2-1.0.so.0.5701.0": [103992, "7b71b1cc6fd123b007aea8f6d16a99bb7feadc748fa18b497c624faab3e9183d"], "libpcre2-8.so.0.15.0": [735632, "a067e991f8772b3eb2f5e28d350e3eeb0d0fe6a7929096d120b1d0fc44750584"], "libpixman-1.so.0.46.4": [699704, "b4a14a6732b085422a8a9e3e319b4159679dbf47f2e2eff4730a039b3d29ab8a"], "libpng16.so.16": [890776, "fc54885dbeaa1721fb31ad3b19b40ace504c0a7a561f1d807d99fb04c8811648"], "librsvg-2.so.2.62.3": [4188512, "b2621dc412acf4ec8343b98f6ca358a1f6fc2b6d2b15e6f975e36e7af7b00083"], "libsys.so.7": [97568, "412b060ceb93c954bf14d8b1afd1ec65ee7df3dead88a35506108b9ca99f0b4a"], "libthai.so.0.3.2": [36816, "df1567e204f8a0a1873d5850eb4b919de8438b63cc412af6852c7695aad211e4"], "libthr.so.3": [136056, "b5109aa99ef50c389beced18b6413052fed7852f34670371cda2274ae1116558"], "libutil.so.10": [87488, "ce3db894fa5393cef82d07bac577aee139da90236395f97172981e55e32773c4"], "libxcb-render.so.0.0.0": [50192, "2f94744fe3b0ab1af410d0cc227229095669e321f0dc859af847d365d64f18d0"], "libxcb-shm.so.0.0.0": [10112, "c7d8a3fb58a5b0b713d83020045ac76d786f9166765665556c7af74a9f281e13"], "libxcb.so.1.1.0": [160496, "1846861de398ad792e49bb99a43e7d1add72febdd8df96a48c26d2f8c3ec85b0"], "libxml2.so.16.1.3": [1304024, "13a780109f10b626588d437adc166ac09d031ba699610f240f461a51b49eeda8"], "libz.so.6": [98544, "22674b0a449a761880a1a2901d8691131fc7bfb4ea4d1679a9f66086b793db42"]}
+        }
+      },
+      "cases": {
+        "alpha": {
+          "candidate": {"exit": 0, "sha256": "1b47d8d51133a5e881fb4dcaabab2901dba259748f453b1390d7f079930c0016", "size": [64, 32], "visible": 1024, "first": [879, 828, 0], "repeat": [[867, 878, 946], [827, 830, 903], [0, 0, 4736]]},
+          "reference": {"exit": 0, "sha256": "f2ae798dee23c1483b1c0cf1cb8a7090e68182515d5353ccfc836ca27809c36e", "size": [64, 32], "visible": 1024, "first": [3850, 3703, 25308], "repeat": [[3394, 3602, 4264], [3298, 3496, 4140], [0, 0, 24288]]},
+          "different_pixels": 1024
+        },
+        "filter": {
+          "candidate": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [870, 814, 0], "repeat": [[774, 925, 1099], [737, 866, 1024], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "6dd812708f6707848ee83bc2ab86da6d62b6f2c2857eb75e080c3a06c7f5e7fe", "size": [64, 32], "visible": 768, "first": [3756, 3635, 0], "repeat": [[3626, 3741, 4105], [3505, 3637, 3990], [0, 24244, 25044]]},
+          "different_pixels": 512
+        },
+        "gradient": {
+          "candidate": {"exit": 0, "sha256": "be476fdc39f19153bd54a31149ad25d0a01b677eac1ae4a19341681633f5f6bf", "size": [64, 32], "visible": 2048, "first": [966, 861, 0], "repeat": [[827, 914, 1049], [784, 855, 984], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "85a2575fe9ed6ea1cece07e0e85b8b334bc3b9d9d45b9d8fd3e640615cf35c57", "size": [64, 32], "visible": 2048, "first": [3747, 3597, 22288], "repeat": [[3468, 3734, 3762], [3362, 3551, 3645], [0, 0, 24640]]},
+          "different_pixels": 1024
+        },
+        "malformed": {
+          "candidate": {"exit": 1, "first": [784, 744, 0], "repeat": [[738, 760, 960], [702, 722, 905], [0, 0, 4824]]},
+          "reference": {"exit": 1, "first": [3193, 3146, 0], "repeat": [[2968, 3219, 3286], [2927, 3172, 3245], [0, 0, 24964]]}
+        },
+        "mirror": {
+          "candidate": {"exit": 2, "first": [847, 765, 0], "repeat": [[749, 812, 924], [709, 759, 873], [0, 0, 4584]]},
+          "reference": {"exit": 0, "sha256": "b472b6ff1a82e9edf0abef00e66ca33295029f0884f71e91a9988cf175166bcd", "size": [64, 32], "visible": 1024, "first": [4421, 4290, 24940], "repeat": [[3448, 3577, 3686], [3359, 3463, 3589], [0, 10676, 24636]]}
+        },
+        "missing": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [819, 777, 0], "repeat": [[779, 831, 879], [739, 780, 829], [0, 0, 608]]},
+          "reference": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [3550, 3446, 25048], "repeat": [[3425, 3481, 3643], [3325, 3355, 3541], [0, 0, 25004]]},
+          "different_pixels": 0
+        },
+        "outside": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [818, 775, 0], "repeat": [[777, 834, 868], [738, 790, 826], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [3477, 3365, 0], "repeat": [[3402, 3458, 3632], [3314, 3364, 3539], [0, 0, 24668]]},
+          "different_pixels": 1024
+        },
+        "oversize": {
+          "candidate": {"exit": 1, "first": [768, 725, 0], "repeat": [[736, 768, 774], [697, 721, 733], [0, 0, 4472]]},
+          "reference": {"exit": 1, "first": [3259, 3215, 25092], "repeat": [[3092, 3306, 3396], [3053, 3260, 3349], [0, 24640, 24976]]}
+        },
+        "relative": {
+          "candidate": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [877, 832, 0], "repeat": [[844, 888, 961], [803, 851, 920], [0, 0, 4964]]},
+          "reference": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [4087, 3946, 25032], "repeat": [[3390, 3574, 3849], [3298, 3439, 3735], [0, 2568, 24672]]},
+          "different_pixels": 0
+        },
+        "rotate": {
+          "candidate": {"exit": 2, "first": [771, 730, 0], "repeat": [[742, 760, 779], [700, 719, 739], [0, 0, 4404]]},
+          "reference": {"exit": 0, "sha256": "c20a0eb17e1709cf92cd49925a0ed951e9d6f3913440a45faedde83a8f471405", "size": [64, 32], "visible": 512, "first": [3397, 3302, 0], "repeat": [[3346, 3494, 3649], [3255, 3401, 3487], [0, 0, 24664]]}
+        },
+        "scale125": {
+          "candidate": {"exit": 0, "sha256": "2026e65ba1b5786d647ada71ce338d47020c1ba716ae5cb912ec6f408a1a3a70", "size": [80, 40], "visible": 1600, "first": [818, 774, 0], "repeat": [[820, 851, 929], [778, 811, 875], [0, 0, 4916]]},
+          "reference": {"exit": 0, "sha256": "2026e65ba1b5786d647ada71ce338d47020c1ba716ae5cb912ec6f408a1a3a70", "size": [80, 40], "visible": 1600, "first": [3255, 3164, 0], "repeat": [[3324, 3439, 3598], [3214, 3360, 3493], [0, 0, 24656]]},
+          "different_pixels": 0
+        },
+        "scale200": {
+          "candidate": {"exit": 0, "sha256": "ab110739f7e05549618305d0eb2758dc179d92ff21f164739dd3d34336a8e019", "size": [128, 64], "visible": 4096, "first": [841, 800, 0], "repeat": [[871, 947, 1050], [831, 902, 982], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "ab110739f7e05549618305d0eb2758dc179d92ff21f164739dd3d34336a8e019", "size": [128, 64], "visible": 4096, "first": [3284, 3200, 0], "repeat": [[3581, 3645, 3844], [3465, 3540, 3741], [0, 7044, 24652]]},
+          "different_pixels": 0
+        },
+        "solid": {
+          "candidate": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [884, 837, 0], "repeat": [[803, 839, 961], [768, 786, 919], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [4039, 3608, 0], "repeat": [[3401, 3484, 3557], [3309, 3385, 3477], [0, 15472, 24524]]},
+          "different_pixels": 0
+        },
+        "square": {
+          "candidate": {"exit": 0, "sha256": "60c5c4405b5843e5eafea409c7753ef9679443c721a6481c7cd4ee87f6c31077", "size": [64, 64], "visible": 2048, "first": [948, 868, 0], "repeat": [[826, 835, 944], [786, 797, 875], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "6b87f2395397019784358857dbc4ad70b880e1788d11095ff73c508074ca5d33", "size": [64, 64], "visible": 1024, "first": [3645, 3537, 6024], "repeat": [[3428, 3566, 3618], [3335, 3463, 3521], [0, 22536, 24964]]},
+          "different_pixels": 1024
+        },
+        "svgz": {
+          "candidate": {"exit": 1, "first": [772, 732, 0], "repeat": [[793, 832, 878], [750, 793, 812], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [4063, 3960, 24660], "repeat": [[3336, 3553, 4015], [3212, 3458, 3888], [0, 6732, 24660]]}
+        },
+        "text": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [919, 870, 0], "repeat": [[809, 859, 1002], [777, 809, 950], [0, 0, 0]]},
+          "reference": {"exit": 0, "sha256": "79a93c3dc9d13fd2ef0a76a5ab072f761998aa6d4b50a2b924ec9c82c72bdba1", "size": [64, 32], "visible": 375, "first": [15497, 7772, 25336], "repeat": [[6193, 6628, 7546], [6100, 6550, 7470], [0, 25452, 26612]]},
+          "different_pixels": 375
+        }
+      }
+    },
+    "OpenBSD": {
+      "system": "OpenBSD openbsd.my.domain 8.0 GENERIC.MP#1 arm64",
+      "compiler": "OpenBSD clang version 22.1.6",
+      "versions": ["1.6.59", "2.63.2", "1.18.6"],
+      "uid": 32767,
+      "limit": ["RLIMIT_DATA", 1073741824],
+      "source": "66d1807c9fd64c984f20d96aad06312c2804dcf559c1bde650f097e55b9ef8cd",
+      "script": "95391357e7e586dae2efa84843b8db05e3d0fee1cbaead9830d0b239dd67d9ef",
+      "status": "71e2b9fb17e98b92c7e973c9c003208527916c0976a738ffa5637dd52265a885",
+      "evidence": "ea6f56b2f85aaffcced5d99b224ff0a8b062eeb4dfdc933ec2d464ba35e5d60a",
+      "config": "1d28dd1886afca79d4fd0bc86986ffabc8da520aab99e8c8d78f9190b01ec187",
+      "packages": "11b67b26065a3e7b36241286c92e102cccebedcf05b264714fc93200ccff3964",
+      "records": "8c27d4d2325a7b36399b5218ec3def3165d1a8abcf20be5fca5330f76cb78279",
+      "binaries": {
+        "candidate": {
+          "sha256": "db8f41d4dca3a6bf11c137adcf9a6c82610f44b97f1a54ddc35c44d8925eff26",
+          "bytes": 4055208,
+          "needed": ["libm.so.10.1", "libc++.so.13.0", "libc++abi.so.10.0", "libpthread.so.28.1", "libc.so.104.0"],
+          "ldd_exit": 0,
+          "resolved_bytes": 15890808,
+          "files": {"ld.so": [446200, "d3bebbae87eb0ef4d047ed00858a4753db9996d45e5e752d06a5eed310a94c90"], "libc++.so.13.0": [7802192, "1f76c8083ba8ddc07ad889102caf262e7ba04753f29a01424e4fb6e2dafc1c15"], "libc++abi.so.10.0": [1765672, "1fdfce4ee59bebbebd27e7bb132e95b1f8ecae8d18c8b5e8a7af203ba4dd0aa8"], "libc.so.104.0": [4834496, "9da77808addfc318376af78493e1ef08a50c83732ea5f76a2d31d50033814a12"], "libm.so.10.1": [893136, "cabc41f0367d46bc2af9f55caddc9cf186b53d1b1fdb83c5e03e162fade230ce"], "libpthread.so.28.1": [149112, "8c30944eba3af5d05f4f20713dfd4c0f3296c6c88858645565365b3bac06b1d5"]}
+        },
+        "reference": {
+          "sha256": "842ef07eb5df3497be3cdd3ce056ffe5d6ead49fc339a27a6c94db6449a0ed07",
+          "bytes": 132984,
+          "needed": ["librsvg-2.so.41.1", "libgio-2.0.so.4200.23", "libcairo.so.13.6", "libgobject-2.0.so.4200.23", "libglib-2.0.so.4201.16", "libpng16.so.18.2", "/usr/X11R6/lib/libX11.so.19.0", "libc.so.104.0"],
+          "ldd_exit": 0,
+          "resolved_bytes": 49338600,
+          "files": {"ld.so": [446200, "d3bebbae87eb0ef4d047ed00858a4753db9996d45e5e752d06a5eed310a94c90"], "libX11.so.19.0": [1694656, "f418776aeaa4b0a4d2cf95eafb36135afdbfcfdd0c7ad4a97e4e3ea4c97e8049"], "libXau.so.10.0": [15832, "6b9f11f162e008c75d1333e72dd8e91191ef8e42f312cbb515bbfa988ddfa413"], "libXdmcp.so.11.0": [32400, "67d694beb35f069ad69cdc87f80362c27105afa9612eb4f55e0e427e1bd98487"], "libXext.so.13.0": [114432, "40a1cf60ca426d09690a0c48900e8a50afcc8acee4695164d7eb223106e5ac3e"], "libXrender.so.6.0": [51744, "70315ef85bd3527a7bf3ca377993ee130d20aa324c29604e373f7be7e4d44db5"], "libc++.so.13.0": [7802192, "1f76c8083ba8ddc07ad889102caf262e7ba04753f29a01424e4fb6e2dafc1c15"], "libc++abi.so.10.0": [1765672, "1fdfce4ee59bebbebd27e7bb132e95b1f8ecae8d18c8b5e8a7af203ba4dd0aa8"], "libc.so.104.0": [4834496, "9da77808addfc318376af78493e1ef08a50c83732ea5f76a2d31d50033814a12"], "libcairo.so.13.6": [1346632, "1fb6fb9b3724e363a699b35dff56d2f70cf3656d49c53f6fd81fe004cc28fb34"], "libdav1d.so.3.0": [1027632, "452f5d280ff4a04da25fa8f5ae53eb051add7eeeee5142504b8dcb154b99753b"], "libexpat.so.17.1": [607344, "331f6d4ccd0ee6e0f696267ca6ed6c5aa930097a7d7d54c9470d5dfb39e967ac"], "libffi.so.2.7": [58512, "4e6bde39080ff4f0149b89a3b16b3cf3a208475f46b6b1dd8ab008e601a1a7ff"], "libfontconfig.so.14.1": [1138776, "5f2530bb51ca3894400629aceabf2670ed7275836bf4a9edc1e8e36acae4c615"], "libfreetype.so.31.1": [1296272, "396861f0926c48cc968535e42c476bb7f07fc450f9e67ede21622efc1b6a0869"], "libfribidi.so.3.1": [140344, "400246dd63d1bce2aacfda35eba0a97b9aa19590cf750d0807f280878f77a5ad"], "libgdk_pixbuf-2.0.so.3200.3": [248680, "e24a176e33681c74838091f58810d19e2a023b44ffb08a18fe269a5aeea4e133"], "libgio-2.0.so.4200.23": [3065064, "f75db0b633bb12cdc018d7c107aba688b58a218a4e8eb22259acaff42b43e53d"], "libglib-2.0.so.4201.16": [1782896, "d095794679fceb2b5cced679823e9dd7086004ca20ded5481084db5274268e45"], "libgmodule-2.0.so.4200.23": [19768, "22e638a69967276e9b49c65e83ea7174fa9ce45588000da470cc82c94e21e2f1"], "libgobject-2.0.so.4200.23": [583208, "019d6c29973d28741a1e2f6959d8e9ae56992139020bced2d4531db255ed77c1"], "libgraphite2.so.2.0": [236088, "134c156c1d3066973bbc9288cbc12e5d2373fa6171d00c04189f37640ba6050f"], "libharfbuzz.so.19.2": [1865792, "d1753229afdfe3d6338abd594f84faff82349b8ea6e20c6c48dc353d18d37d8b"], "libiconv.so.7.2": [1229000, "b0fe1ebed41fcb71e2de43c76e84fc319507098f70dec634c7faa99fac65f13d"], "libintl.so.8.2": [245384, "cf3edf3cd6b4b0ed5efd472a32230ed27dfdc79b4c010fead3e86058a4a8c113"], "libjpeg.so.72.0": [864536, "973284e8e6ac44e731fadff4d91e5fd9117087ccdeb8ee3671bed84d27014352"], "libm.so.10.1": [893136, "cabc41f0367d46bc2af9f55caddc9cf186b53d1b1fdb83c5e03e162fade230ce"], "libpango-1.0.so.3801.8": [648344, "3334bad59d5a542479bc83824bb2d45540aad412916bbfe0b3e59019f42d4418"], "libpangocairo-1.0.so.3801.4": [97360, "fb062cfc136f998b4fc43a29074143a79d3d9e80f403c3cd1763b797c5b1ec27"], "libpangoft2-1.0.so.3801.4": [172440, "f5b45355679a3ac8c3ccf1fceb521f7b56593856720365afc016b09af8a24578"], "libpcre2-8.so.0.9": [441344, "6a17f276bcd2951d7a93ff690a3d3b183d7398713a76b5fed10ded9219bcec67"], "libpixman-1.so.46.4": [2766408, "eb1c1c4b937a4e157d56cb5ca8c5dd383c0a3c3045d4eacc23f48585533d9a76"], "libpng.so.18.2": [342720, "594f3b0e58e811e026f7b10694019cf30ece42155630774b9dee945e22e94ab2"], "libpng16.so.18.2": [962048, "64a00e82b769f5ee6a325bd257e6be6188561997d9c37c1ee9b9a68bdf356dd4"], "libpthread.so.28.1": [149112, "8c30944eba3af5d05f4f20713dfd4c0f3296c6c88858645565365b3bac06b1d5"], "librsvg-2.so.41.1": [7328992, "c4510c603afca0d17f6e0e28c03a3a4f14a39b67392153af9923abaacda7077b"], "libxcb-render.so.1.1": [226048, "6d764f84c4db683bba4c1ad46bf40fee91ff37a8b07cf45db85ff0d31b88c6f7"], "libxcb-shm.so.1.1": [34464, "57d561b5419764904794b7cbab1ea77d8281383bdc6897eef4085bba7865e456"], "libxcb.so.4.1": [735416, "64f53503a53a99dae62cd93b23f1053cc116543736438bbc3663d26e34063548"], "libxml2.so.22.1": [1712240, "360097aaead5a2415ce2829d0e47a811ea35e0853078167c8231f8463053d513"], "libz.so.7.2": [314976, "f28f19dfd3efadfc833db2f029e8b886f9e9dde71a319682b4729062da68136b"]}
+        }
+      },
+      "cases": {
+        "alpha": {
+          "candidate": {"exit": 0, "sha256": "1b47d8d51133a5e881fb4dcaabab2901dba259748f453b1390d7f079930c0016", "size": [64, 32], "visible": 1024, "first": [3765, 0, 2216], "repeat": [[3292, 3586, 4116], [0, 0, 10000], [2212, 2228, 2240]]},
+          "reference": {"exit": 0, "sha256": "f2ae798dee23c1483b1c0cf1cb8a7090e68182515d5353ccfc836ca27809c36e", "size": [64, 32], "visible": 1024, "first": [15526, 10000, 8900], "repeat": [[14133, 15009, 16721], [10000, 10000, 20000], [8872, 8896, 8916]]},
+          "different_pixels": 1024
+        },
+        "filter": {
+          "candidate": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [3310, 0, 2224], "repeat": [[3174, 3652, 4032], [0, 0, 10000], [2208, 2224, 2224]]},
+          "reference": {"exit": 0, "sha256": "6dd812708f6707848ee83bc2ab86da6d62b6f2c2857eb75e080c3a06c7f5e7fe", "size": [64, 32], "visible": 768, "first": [15358, 10000, 9072], "repeat": [[14140, 14586, 16168], [10000, 20000, 20000], [9064, 9072, 9084]]},
+          "different_pixels": 512
+        },
+        "gradient": {
+          "candidate": {"exit": 0, "sha256": "be476fdc39f19153bd54a31149ad25d0a01b677eac1ae4a19341681633f5f6bf", "size": [64, 32], "visible": 2048, "first": [3254, 0, 2232], "repeat": [[3394, 3663, 3873], [0, 0, 0], [2232, 2248, 2252]]},
+          "reference": {"exit": 0, "sha256": "85a2575fe9ed6ea1cece07e0e85b8b334bc3b9d9d45b9d8fd3e640615cf35c57", "size": [64, 32], "visible": 2048, "first": [15309, 20000, 8968], "repeat": [[14663, 15128, 16257], [10000, 10000, 10000], [8948, 8972, 8980]]},
+          "different_pixels": 1024
+        },
+        "malformed": {
+          "candidate": {"exit": 1, "first": [2341, 0, 1960], "repeat": [[2449, 2591, 2803], [0, 0, 0], [1948, 1956, 1968]]},
+          "reference": {"exit": 1, "first": [11391, 10000, 8384], "repeat": [[11747, 13197, 13679], [10000, 10000, 20000], [8372, 8380, 8384]]}
+        },
+        "mirror": {
+          "candidate": {"exit": 2, "first": [2803, 0, 1896], "repeat": [[2523, 2886, 3157], [0, 0, 10000], [1880, 1888, 1892]]},
+          "reference": {"exit": 0, "sha256": "b472b6ff1a82e9edf0abef00e66ca33295029f0884f71e91a9988cf175166bcd", "size": [64, 32], "visible": 1024, "first": [13941, 10000, 9468], "repeat": [[13575, 13799, 14894], [10000, 10000, 20000], [9408, 9448, 9468]]}
+        },
+        "missing": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [3773, 0, 2188], "repeat": [[2721, 3141, 3620], [0, 0, 10000], [2184, 2192, 2196]]},
+          "reference": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [13957, 10000, 9380], "repeat": [[13300, 13757, 14702], [10000, 10000, 10000], [9352, 9392, 9392]]},
+          "different_pixels": 0
+        },
+        "outside": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [3808, 10000, 2200], "repeat": [[2745, 3561, 4422], [0, 10000, 10000], [2196, 2200, 2208]]},
+          "reference": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [13648, 10000, 9692], "repeat": [[12854, 14246, 16190], [10000, 10000, 20000], [9672, 9696, 9716]]},
+          "different_pixels": 1024
+        },
+        "oversize": {
+          "candidate": {"exit": 1, "first": [2517, 0, 1880], "repeat": [[2299, 2782, 3136], [0, 0, 10000], [1888, 1896, 1900]]},
+          "reference": {"exit": 1, "first": [12289, 10000, 9116], "repeat": [[12117, 12515, 14439], [10000, 10000, 10000], [9080, 9084, 9096]]}
+        },
+        "relative": {
+          "candidate": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [3781, 0, 2312], "repeat": [[3175, 3299, 3547], [0, 0, 0], [2292, 2296, 2304]]},
+          "reference": {"exit": 0, "sha256": "fb412c097c248741e6e090e66aaf8bedd8b879b834f1c3bae95f73e718fd358f", "size": [64, 32], "visible": 1024, "first": [15837, 10000, 9604], "repeat": [[13418, 14963, 15516], [10000, 10000, 10000], [9608, 9624, 9640]]},
+          "different_pixels": 0
+        },
+        "rotate": {
+          "candidate": {"exit": 2, "first": [3202, 0, 1888], "repeat": [[2720, 2866, 3483], [0, 0, 10000], [1880, 1892, 1900]]},
+          "reference": {"exit": 0, "sha256": "c20a0eb17e1709cf92cd49925a0ed951e9d6f3913440a45faedde83a8f471405", "size": [64, 32], "visible": 512, "first": [14215, 10000, 9552], "repeat": [[13807, 14183, 15681], [10000, 10000, 20000], [9512, 9524, 9536]]}
+        },
+        "scale125": {
+          "candidate": {"exit": 0, "sha256": "2026e65ba1b5786d647ada71ce338d47020c1ba716ae5cb912ec6f408a1a3a70", "size": [80, 40], "visible": 1600, "first": [3311, 10000, 2256], "repeat": [[3134, 3364, 3433], [0, 0, 10000], [2248, 2252, 2264]]},
+          "reference": {"exit": 0, "sha256": "2026e65ba1b5786d647ada71ce338d47020c1ba716ae5cb912ec6f408a1a3a70", "size": [80, 40], "visible": 1600, "first": [13794, 10000, 9452], "repeat": [[14461, 14841, 15708], [10000, 10000, 20000], [9452, 9472, 9476]]},
+          "different_pixels": 0
+        },
+        "scale200": {
+          "candidate": {"exit": 0, "sha256": "ab110739f7e05549618305d0eb2758dc179d92ff21f164739dd3d34336a8e019", "size": [128, 64], "visible": 4096, "first": [3664, 0, 2284], "repeat": [[3720, 4184, 4479], [0, 0, 10000], [2264, 2264, 2280]]},
+          "reference": {"exit": 0, "sha256": "ab110739f7e05549618305d0eb2758dc179d92ff21f164739dd3d34336a8e019", "size": [128, 64], "visible": 4096, "first": [14599, 10000, 9488], "repeat": [[15133, 16393, 16770], [10000, 10000, 10000], [9480, 9496, 9512]]},
+          "different_pixels": 0
+        },
+        "solid": {
+          "candidate": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [3638, 0, 2204], "repeat": [[3439, 3781, 3872], [0, 0, 10000], [2196, 2204, 2204]]},
+          "reference": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [16984, 10000, 8752], "repeat": [[14375, 14740, 17101], [10000, 10000, 20000], [8788, 8800, 8804]]},
+          "different_pixels": 0
+        },
+        "square": {
+          "candidate": {"exit": 0, "sha256": "60c5c4405b5843e5eafea409c7753ef9679443c721a6481c7cd4ee87f6c31077", "size": [64, 64], "visible": 2048, "first": [3603, 0, 2260], "repeat": [[3476, 3867, 4065], [0, 0, 10000], [2248, 2260, 2264]]},
+          "reference": {"exit": 0, "sha256": "6b87f2395397019784358857dbc4ad70b880e1788d11095ff73c508074ca5d33", "size": [64, 64], "visible": 1024, "first": [15927, 20000, 9448], "repeat": [[13598, 15142, 15250], [10000, 10000, 20000], [9448, 9468, 9480]]},
+          "different_pixels": 1024
+        },
+        "svgz": {
+          "candidate": {"exit": 1, "first": [2965, 0, 1956], "repeat": [[2488, 2920, 3689], [0, 0, 0], [1948, 1956, 1960]]},
+          "reference": {"exit": 0, "sha256": "43d39805bf31fd412b0e07a0ca2d8bfef7c499065354adab7ba79366dbbfb274", "size": [64, 32], "visible": 1024, "first": [15051, 10000, 9528], "repeat": [[14245, 14366, 15708], [10000, 10000, 20000], [9532, 9536, 9560]]}
+        },
+        "text": {
+          "candidate": {"exit": 0, "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47", "size": [64, 32], "visible": 0, "first": [3776, 0, 2232], "repeat": [[3132, 3402, 3494], [0, 0, 10000], [2236, 2244, 2248]]},
+          "reference": {"exit": 0, "sha256": "79a93c3dc9d13fd2ef0a76a5ab072f761998aa6d4b50a2b924ec9c82c72bdba1", "size": [64, 32], "visible": 375, "first": [52088, 40000, 13864], "repeat": [[27905, 29522, 30903], [10000, 30000, 30000], [13484, 13864, 13884]]},
+          "different_pixels": 375
+        }
+      }
+    }
+  }
+}

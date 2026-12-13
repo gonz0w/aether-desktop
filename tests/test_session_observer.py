@@ -100,6 +100,20 @@ class ObserverFixtures(unittest.TestCase):
                                12000 / os.sysconf('SC_CLK_TCK'))
         json.dumps(self.observer.report(), allow_nan=False)
 
+    def test_owned_siblings_require_exact_distinct_identities(self):
+        for roots in ([(10, 1)], [(20, None)], [(20, 1), (20, 2)],
+                      [(20, 1), (21, 1), (22, 1)]):
+            with self.assertRaises(ValueError):
+                SessionObserver(10, 9.9, owned_roots=roots)
+        self.observer = SessionObserver(10, 9.9, proc_root=self.root,
+            clock=self.clock, owned_roots=[(20, 200), (30, 300)])
+        process(self.root)
+        for pid, start in ((20, 200), (30, 301)):
+            process(self.root, pid=pid, start=start, tasks=((pid, start, 0),))
+        self.assertEqual([p['pid'] for p in self.sample()['processes']], [10, 20])
+        process(self.root, pid=20, start=201, tasks=((20, 201, 0),))
+        self.assertEqual([p['pid'] for p in self.sample(1)['processes']], [10])
+
     def test_descendant_survives_reparenting_and_pid_reuse_is_not_adopted(self):
         process(self.root)
         process(self.root, pid=20, parent=10, start=200, tasks=((20, 200, 0),))

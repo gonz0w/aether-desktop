@@ -1,0 +1,4327 @@
+{
+  "reused_build": "VERIFICATION-2026-12-13-REDUCED-COSTS.json",
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "measured_changes_sha256": {
+    "modules/FvwmForm/meson.build": "51db76848fc5922c5f4575bf62c392c1c03d506059bf561c8837700dee2f413b",
+    "tests/meson.build": "288b915928093e797ace5cb7eacb5e4aa9c327a8160ee77b875d497d3d0950e2"
+  },
+  "inventory_sha256": "8985eacf0260c5bf7f826e6467e84171537352b893103fc9671e6270573f662a",
+  "manifest_sha256": "16efa89fbf8c65a92d4a65e646dc0c007cf6c5a6347882817b1b1f341858385a",
+  "driver_sha256": {
+    "tests/live_x/desktop_session_live.py": "beef1386c91135f1f16785510f4afe79daed70951526cb29bc5f999b2c1c43ce",
+    "tests/live_x/session_observer.py": "ea2ab1a80f5c78f0a493b525f8828d81681894cf3acc30b863f4e56244183de1",
+    "tests/live_x/session_kernel.py": "487594c9ef6c7ea453b8ddbcdb645e8a2f73419fe907c09b4963e7910b70adc5",
+    "tests/live_x/desktop_live.py": "75a2e3322d7cf436f7a81ea0a9667e0359bc16e3f4b5e6e2eb5fef9b09a5e428",
+    "tests/live_x/geometry_transition_live.py": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+    "tests/live_x/mfl_request_live.py": "c5c3a562dd1343751c117c1dfe0971cdf8c41b913ce8fe4dbcec9fd2c897460e",
+    "tests/live_x/mfl_stream_live.py": "2a8d45b6bc9a79cc78a35f2150169a101730042892c4a925d3f56698022e80ef",
+    "tests/live_x/live_x_harness.py": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "tests/live_x/session_x_errors.py": "eb01b22c4e57fb64b1d2cf63c49f21939066a7c39be6e39ff91c91a15bcbd9df",
+    "tests/live_x/session_workload.py": "b7cccec866bc521af4d26229c4eeaf926f15725475bd77e28e2ef63bb8ea6749",
+    "tests/live_x/session_gc.py": "353b731d5c89dc7203ecdeb29ef7833832d3297118d49129771b2af7d5ca58bf",
+    "tests/live_x/settings_snapshot.py": "942f79cf18effc4d5eb356d90b0b24b8bec5e67e1bee0e00a3585734bdb44e22",
+    "tests/live_x/settings_portal_live.py": "5b0d3d94b1a29eac242af9306540dbb611d7523d8389516cdbfddd56ee29e351",
+    "tests/live_x/browser_handoff_live.py": "afcb47c8b82202b8de5ff30512983eeaa3e92ed8caaa34131819dad3715269bc",
+    "tests/live_x/native_settings_live.py": "02c220badf19023b6a1d20434b22d54ccb1b944d69f206ee4d3c66af447c51ff",
+    "tests/live_x/inspector_live.py": "1a16ae267e409c1c3e8002d653316fb5c1d84d472dbb3233a270d388ca93424e"
+  },
+  "tools": {
+    "/usr/bin/Xvfb": "b41ff22341d3d9e9093261164295cfbddfe10225a94f9b6c45851f5f3de9c525",
+    "/usr/bin/dbus-daemon": "42f32cef025bf558013890bd28062932c253710c083e8428fc79ae34d7ccf7c2",
+    "/usr/bin/dbus-send": "01465ee4b342baf957bc32c7f3999834604ea438952701f61dda13b63c0b010d",
+    "/usr/bin/python3.12": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+  },
+  "kernel_preflight": [
+    "6.12.76-linuxkit aarch64",
+    "Filesystem      Size  Used Avail Use% Mounted on",
+    "overlay         1.8T   25G  1.7T   2% /",
+    "/sys/fs/cgroup unavailable",
+    "/sys/kernel/tracing/instances unavailable",
+    "/sys/kernel/debug/tracing/instances unavailable",
+    "200 199 0:39 / /sys/fs/cgroup ro,nosuid,nodev,noexec,relatime - cgroup2 cgroup rw",
+    "/tmp/meson-env/bin/python3",
+    "/usr/bin/dbus-daemon",
+    "set -eu",
+    "umask 022",
+    "ulimit -c 0",
+    "export PATH=\"/tmp/meson-env/bin:/tmp/docking-source/builddir/go-sdk/go/bin:$PATH\"",
+    "export PKG_CONFIG_PATH=/tmp/docking-source/builddir/ci-png/native/prefix/lib/pkgconfig:/usr/local/lib/pkgconfig",
+    "export LD_LIBRARY_PATH=/tmp/docking-source/builddir/ci-png/native/prefix/lib:/usr/local/lib"
+  ],
+  "plan": [
+    [
+      "parent",
+      "broker",
+      "notify",
+      "portal",
+      "both"
+    ],
+    [
+      "both",
+      "portal",
+      "notify",
+      "broker",
+      "parent"
+    ],
+    [
+      "parent",
+      "broker",
+      "notify",
+      "portal",
+      "both"
+    ]
+  ],
+  "profiles": {
+    "parent": {
+      "residents": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL"
+      ],
+      "runs": [
+        {
+          "id": "1-parent",
+          "evidence_sha256": "44e78c7685bbf0ece5fd8c6164e31a23c17d615e6b61227fd29843eed5b0e2e2",
+          "seconds": 17.063938716019038,
+          "desktop_ready_ms": 140.01779101090506,
+          "key_ms": [
+            0.3320830292068422,
+            0.1680839923210442,
+            0.1355419517494738,
+            0.14558399561792612,
+            0.15091599198058248,
+            0.1343329786323011,
+            0.15166698722168803,
+            0.16987498383969069,
+            0.15470903599634767,
+            0.162874988745898,
+            0.12858299305662513,
+            0.1372499973513186
+          ],
+          "idle": {
+            "duration_seconds": 12.003441088018008,
+            "sample_count": 221,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 36552,
+            "sampled_pss_peak_kib": 22328,
+            "retained_rss_kib": 36552,
+            "retained_pss_kib": 22328,
+            "observed_cpu_seconds": 11.9754298379994,
+            "cpu_ms": 0.0,
+            "cpu_percent": 0.0,
+            "context_switches": 269,
+            "partial_intervals": 1,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06018504104577005,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "fvwm3",
+              37,
+              38609968,
+              8304,
+              4798,
+              0
+            ],
+            [
+              "FvwmBacker",
+              39,
+              38609972,
+              3168,
+              987,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              40,
+              38609972,
+              13044,
+              11905,
+              0
+            ],
+            [
+              "FvwmButtons",
+              46,
+              38609973,
+              7236,
+              3516,
+              0
+            ],
+            [
+              "FvwmEvent",
+              47,
+              38609973,
+              1428,
+              221,
+              0
+            ],
+            [
+              "FvwmEvent",
+              48,
+              38609973,
+              1436,
+              218,
+              0
+            ],
+            [
+              "FvwmMFL",
+              49,
+              38609973,
+              1936,
+              683,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 244629,
+            "adopted": [
+              {
+                "pid": 39,
+                "exit": 0,
+                "user_us": 2226,
+                "system_us": 0,
+                "voluntary": 109,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2226
+              },
+              {
+                "pid": 40,
+                "exit": 0,
+                "user_us": 88842,
+                "system_us": 57004,
+                "voluntary": 2995,
+                "involuntary": 1,
+                "minor_faults": 6380,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 145846
+              },
+              {
+                "pid": 46,
+                "exit": 0,
+                "user_us": 7480,
+                "system_us": 5610,
+                "voluntary": 433,
+                "involuntary": 0,
+                "minor_faults": 526,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 13090
+              },
+              {
+                "pid": 48,
+                "exit": 0,
+                "user_us": 442,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 104,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 442
+              },
+              {
+                "pid": 49,
+                "exit": 0,
+                "user_us": 3524,
+                "system_us": 3524,
+                "voluntary": 306,
+                "involuntary": 0,
+                "minor_faults": 130,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 7048
+              },
+              {
+                "pid": 168,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 1640,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 367,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 1640
+              }
+            ],
+            "total_wait_us": 414921,
+            "core": {
+              "user_us": 100932,
+              "system_us": 143697,
+              "voluntary": 14634,
+              "involuntary": 0,
+              "minor_faults": 6787,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 244629
+            },
+            "services": null,
+            "totals": {
+              "user_us": 203446,
+              "system_us": 211475,
+              "voluntary": 18513,
+              "involuntary": 1,
+              "minor_faults": 14503,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 414921
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "2-parent",
+          "evidence_sha256": "6c8008be1f1da8bbcf5a7956834ff4190cb879aa0c51741c9c5b569775a5acf6",
+          "seconds": 17.224544882017653,
+          "desktop_ready_ms": 161.93579201353714,
+          "key_ms": [
+            0.3009590436704457,
+            0.17195800319314003,
+            0.14249997911974788,
+            0.1937500201165676,
+            0.1307500060647726,
+            0.15587499365210533,
+            0.1557079958729446,
+            0.13866700464859605,
+            0.14954200014472008,
+            0.23674999829381704,
+            0.11641695164144039,
+            0.09045802289620042
+          ],
+          "idle": {
+            "duration_seconds": 12.003787171968725,
+            "sample_count": 214,
+            "partial_samples": 1,
+            "sampled_rss_peak_kib": 38696,
+            "sampled_pss_peak_kib": 24458,
+            "retained_rss_kib": 38696,
+            "retained_pss_kib": 24458,
+            "observed_cpu_seconds": 11.953135837975424,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08366005486384367,
+            "context_switches": 312,
+            "partial_intervals": 2,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.061597166990395635,
+          "partial_issues": [
+            [
+              "1449/exe: [Errno 2] No such file or directory: '/proc/1449/exe'",
+              "1449/status: [Errno 2] No such file or directory: '/proc/1449/status'",
+              "1449/smaps_rollup: [Errno 2] No such file or directory: '/proc/1449/smaps_rollup'",
+              "1449/task: [Errno 2] No such file or directory: '/proc/1449/task'",
+              "1449/stat final: [Errno 2] No such file or directory: '/proc/1449/stat'"
+            ]
+          ],
+          "last_poll": [
+            [
+              "fvwm3",
+              1422,
+              38627363,
+              8304,
+              4794,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1424,
+              38627368,
+              3168,
+              987,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1425,
+              38627368,
+              15180,
+              14041,
+              1
+            ],
+            [
+              "FvwmButtons",
+              1431,
+              38627368,
+              7236,
+              3515,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1432,
+              38627368,
+              1440,
+              222,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1433,
+              38627368,
+              1436,
+              221,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1434,
+              38627368,
+              1932,
+              678,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 259523,
+            "adopted": [
+              {
+                "pid": 1424,
+                "exit": 0,
+                "user_us": 801,
+                "system_us": 1826,
+                "voluntary": 109,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2627
+              },
+              {
+                "pid": 1425,
+                "exit": 0,
+                "user_us": 80863,
+                "system_us": 74663,
+                "voluntary": 3058,
+                "involuntary": 1,
+                "minor_faults": 6610,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 155526
+              },
+              {
+                "pid": 1431,
+                "exit": 0,
+                "user_us": 11841,
+                "system_us": 3643,
+                "voluntary": 438,
+                "involuntary": 0,
+                "minor_faults": 526,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 15484
+              },
+              {
+                "pid": 1432,
+                "exit": 0,
+                "user_us": 692,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 112,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 692
+              },
+              {
+                "pid": 1433,
+                "exit": 0,
+                "user_us": 609,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 109,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 609
+              },
+              {
+                "pid": 1434,
+                "exit": 0,
+                "user_us": 3182,
+                "system_us": 4519,
+                "voluntary": 308,
+                "involuntary": 0,
+                "minor_faults": 131,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 7701
+              },
+              {
+                "pid": 1552,
+                "exit": 0,
+                "user_us": 2811,
+                "system_us": 0,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 372,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2811
+              }
+            ],
+            "total_wait_us": 444973,
+            "core": {
+              "user_us": 119102,
+              "system_us": 140421,
+              "voluntary": 14539,
+              "involuntary": 0,
+              "minor_faults": 6706,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 259523
+            },
+            "services": null,
+            "totals": {
+              "user_us": 219901,
+              "system_us": 225072,
+              "voluntary": 18493,
+              "involuntary": 1,
+              "minor_faults": 14775,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 444973
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "3-parent",
+          "evidence_sha256": "12e0657af07304bbfb6fe56bdf6e50496b3f425351f25b87333abd0959ea3fe6",
+          "seconds": 17.504035382997245,
+          "desktop_ready_ms": 287.0510420179926,
+          "key_ms": [
+            0.42262504575774074,
+            0.2348329871892929,
+            0.19708299078047276,
+            0.2335829776711762,
+            0.43129100231453776,
+            0.3141670022159815,
+            0.21670799469575286,
+            0.18933298997581005,
+            0.1668750192038715,
+            0.15662499936297536,
+            0.1335840206593275,
+            0.19575003534555435
+          ],
+          "idle": {
+            "duration_seconds": 12.007099671987817,
+            "sample_count": 214,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 36504,
+            "sampled_pss_peak_kib": 22266,
+            "retained_rss_kib": 36504,
+            "retained_pss_kib": 22266,
+            "observed_cpu_seconds": 11.998607088986319,
+            "cpu_ms": 0.0,
+            "cpu_percent": 0.0,
+            "context_switches": 311,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.060200750012882054,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "fvwm3",
+              1557,
+              38629088,
+              8300,
+              4790,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1559,
+              38629094,
+              3168,
+              987,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1560,
+              38629094,
+              13000,
+              11864,
+              0
+            ],
+            [
+              "FvwmButtons",
+              1566,
+              38629094,
+              7232,
+              3511,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1567,
+              38629094,
+              1436,
+              218,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1568,
+              38629094,
+              1436,
+              218,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1569,
+              38629094,
+              1932,
+              678,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 298897,
+            "adopted": [
+              {
+                "pid": 1559,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 2589,
+                "voluntary": 110,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2589
+              },
+              {
+                "pid": 1560,
+                "exit": 0,
+                "user_us": 107138,
+                "system_us": 71999,
+                "voluntary": 3074,
+                "involuntary": 0,
+                "minor_faults": 6298,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 179137
+              },
+              {
+                "pid": 1566,
+                "exit": 0,
+                "user_us": 10691,
+                "system_us": 6515,
+                "voluntary": 431,
+                "involuntary": 0,
+                "minor_faults": 524,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 17206
+              },
+              {
+                "pid": 1567,
+                "exit": 0,
+                "user_us": 756,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 106,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 756
+              },
+              {
+                "pid": 1568,
+                "exit": 0,
+                "user_us": 774,
+                "system_us": 0,
+                "voluntary": 6,
+                "involuntary": 0,
+                "minor_faults": 108,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 774
+              },
+              {
+                "pid": 1569,
+                "exit": 0,
+                "user_us": 4969,
+                "system_us": 3727,
+                "voluntary": 311,
+                "involuntary": 0,
+                "minor_faults": 131,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8696
+              },
+              {
+                "pid": 1694,
+                "exit": 0,
+                "user_us": 1332,
+                "system_us": 666,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 365,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 1998
+              }
+            ],
+            "total_wait_us": 510053,
+            "core": {
+              "user_us": 144633,
+              "system_us": 154264,
+              "voluntary": 14618,
+              "involuntary": 0,
+              "minor_faults": 6688,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 298897
+            },
+            "services": null,
+            "totals": {
+              "user_us": 270293,
+              "system_us": 239760,
+              "voluntary": 18586,
+              "involuntary": 0,
+              "minor_faults": 14429,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 510053
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        }
+      ],
+      "proposed_limits": {
+        "idle_rss_kib": 40888,
+        "idle_pss_kib": 26650,
+        "idle_cpu_ms": 20,
+        "stack_ready_ms": 434.0875840280205,
+        "key_median_ms": 0.26249949587509036,
+        "cpu_us": 605185,
+        "voluntary": 18679,
+        "involuntary": 2,
+        "minor_faults": 15121,
+        "major_faults": 1,
+        "in_blocks": 1,
+        "out_blocks": 32,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    "broker": {
+      "residents": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "dbus-daemon"
+      ],
+      "runs": [
+        {
+          "id": "1-broker",
+          "evidence_sha256": "883ef349654d4bcb388e265689945ee12239cefce6dd4dba04b288abed2ab938",
+          "seconds": 17.21058842499042,
+          "desktop_ready_ms": 168.3013330330141,
+          "key_ms": [
+            0.4094169707968831,
+            0.20704098278656602,
+            0.19816705025732517,
+            0.18787500448524952,
+            0.17950002802535892,
+            0.1503750099800527,
+            0.15533302212134004,
+            0.18137501319870353,
+            0.15841698041185737,
+            0.17095799557864666,
+            0.15724997501820326,
+            0.18112501129508018
+          ],
+          "idle": {
+            "duration_seconds": 12.00373346399283,
+            "sample_count": 220,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 43332,
+            "sampled_pss_peak_kib": 26346,
+            "retained_rss_kib": 43332,
+            "retained_pss_kib": 26346,
+            "observed_cpu_seconds": 11.955762589001097,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08364167426007327,
+            "context_switches": 269,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.05948654201347381,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              173,
+              38611678,
+              4224,
+              1928,
+              0
+            ],
+            [
+              "fvwm3",
+              174,
+              38611683,
+              8300,
+              4754,
+              0
+            ],
+            [
+              "FvwmBacker",
+              176,
+              38611688,
+              3168,
+              975,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              177,
+              38611688,
+              15192,
+              14044,
+              1
+            ],
+            [
+              "FvwmButtons",
+              183,
+              38611688,
+              7640,
+              3553,
+              0
+            ],
+            [
+              "FvwmEvent",
+              184,
+              38611688,
+              1436,
+              212,
+              0
+            ],
+            [
+              "FvwmEvent",
+              185,
+              38611688,
+              1440,
+              213,
+              0
+            ],
+            [
+              "FvwmMFL",
+              186,
+              38611688,
+              1932,
+              667,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 253494,
+            "adopted": [
+              {
+                "pid": 176,
+                "exit": 0,
+                "user_us": 582,
+                "system_us": 1748,
+                "voluntary": 109,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2330
+              },
+              {
+                "pid": 177,
+                "exit": 0,
+                "user_us": 90102,
+                "system_us": 63901,
+                "voluntary": 2998,
+                "involuntary": 0,
+                "minor_faults": 6607,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 154003
+              },
+              {
+                "pid": 183,
+                "exit": 0,
+                "user_us": 7397,
+                "system_us": 7397,
+                "voluntary": 418,
+                "involuntary": 0,
+                "minor_faults": 537,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 14794
+              },
+              {
+                "pid": 185,
+                "exit": 0,
+                "user_us": 484,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 107,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 484
+              },
+              {
+                "pid": 186,
+                "exit": 0,
+                "user_us": 2737,
+                "system_us": 4632,
+                "voluntary": 306,
+                "involuntary": 0,
+                "minor_faults": 129,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 7369
+              },
+              {
+                "pid": 313,
+                "exit": 0,
+                "user_us": 1161,
+                "system_us": 1161,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 381,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2322
+              }
+            ],
+            "total_wait_us": 437844,
+            "core": {
+              "user_us": 117548,
+              "system_us": 135946,
+              "voluntary": 14643,
+              "involuntary": 0,
+              "minor_faults": 6852,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 253494
+            },
+            "services": {
+              "user_us": 44,
+              "system_us": 3004,
+              "voluntary": 43,
+              "involuntary": 0,
+              "minor_faults": 197,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 3048
+            },
+            "totals": {
+              "user_us": 220055,
+              "system_us": 217789,
+              "voluntary": 18553,
+              "involuntary": 0,
+              "minor_faults": 15019,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 437844
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "2-broker",
+          "evidence_sha256": "3722f167b62e54deebff4e6b71260956daab9acd5173f8df6b5d3278df342394",
+          "seconds": 17.3763638829696,
+          "desktop_ready_ms": 251.67645799228922,
+          "key_ms": [
+            0.38729095831513405,
+            0.22650003666058183,
+            0.16783399041742086,
+            0.1639170222915709,
+            0.13470795238390565,
+            0.16579200746491551,
+            0.17591594951227307,
+            0.10874995496124029,
+            0.10250002378597856,
+            0.1746250200085342,
+            0.14429097063839436,
+            0.14224997721612453
+          ],
+          "idle": {
+            "duration_seconds": 12.004991131019779,
+            "sample_count": 218,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 43276,
+            "sampled_pss_peak_kib": 26309,
+            "retained_rss_kib": 43276,
+            "retained_pss_kib": 26309,
+            "observed_cpu_seconds": 11.993449296976905,
+            "cpu_ms": 0.0,
+            "cpu_percent": 0.0,
+            "context_switches": 275,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.05996266700094566,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              1275,
+              38625629,
+              4224,
+              1928,
+              0
+            ],
+            [
+              "fvwm3",
+              1276,
+              38625634,
+              8304,
+              4758,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1278,
+              38625639,
+              3156,
+              974,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1279,
+              38625639,
+              15144,
+              13996,
+              0
+            ],
+            [
+              "FvwmButtons",
+              1285,
+              38625640,
+              7644,
+              3557,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1286,
+              38625640,
+              1440,
+              213,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1287,
+              38625640,
+              1440,
+              213,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1288,
+              38625640,
+              1924,
+              670,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 299874,
+            "adopted": [
+              {
+                "pid": 1278,
+                "exit": 0,
+                "user_us": 881,
+                "system_us": 1763,
+                "voluntary": 110,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2644
+              },
+              {
+                "pid": 1279,
+                "exit": 0,
+                "user_us": 90004,
+                "system_us": 61859,
+                "voluntary": 2963,
+                "involuntary": 1,
+                "minor_faults": 6430,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 151863
+              },
+              {
+                "pid": 1285,
+                "exit": 0,
+                "user_us": 8445,
+                "system_us": 6963,
+                "voluntary": 413,
+                "involuntary": 0,
+                "minor_faults": 539,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 15408
+              },
+              {
+                "pid": 1286,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 546,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 109,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 546
+              },
+              {
+                "pid": 1287,
+                "exit": 0,
+                "user_us": 549,
+                "system_us": 0,
+                "voluntary": 6,
+                "involuntary": 0,
+                "minor_faults": 108,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 549
+              },
+              {
+                "pid": 1288,
+                "exit": 0,
+                "user_us": 3434,
+                "system_us": 5151,
+                "voluntary": 309,
+                "involuntary": 0,
+                "minor_faults": 130,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8585
+              },
+              {
+                "pid": 1416,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 2394,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 376,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2394
+              }
+            ],
+            "total_wait_us": 485019,
+            "core": {
+              "user_us": 135458,
+              "system_us": 164416,
+              "voluntary": 14645,
+              "involuntary": 1,
+              "minor_faults": 6737,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 299874
+            },
+            "services": {
+              "user_us": 3156,
+              "system_us": 0,
+              "voluntary": 43,
+              "involuntary": 0,
+              "minor_faults": 197,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 3156
+            },
+            "totals": {
+              "user_us": 241927,
+              "system_us": 243092,
+              "voluntary": 18525,
+              "involuntary": 2,
+              "minor_faults": 14835,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 485019
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "3-broker",
+          "evidence_sha256": "2a7ae7affe297a06d3d9e74086dcdb2d588e8b10a32d059805140ffe1bcebbb1",
+          "seconds": 17.553494924970437,
+          "desktop_ready_ms": 298.6671250546351,
+          "key_ms": [
+            0.35270798252895474,
+            0.1474579912610352,
+            0.10633299825713038,
+            0.09316700743511319,
+            0.10175001807510853,
+            0.1276669790968299,
+            0.0855830148793757,
+            0.09462499292567372,
+            0.09787501767277718,
+            0.08679198799654841,
+            0.0754999928176403,
+            0.06745802238583565
+          ],
+          "idle": {
+            "duration_seconds": 12.007998879998922,
+            "sample_count": 216,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 41160,
+            "sampled_pss_peak_kib": 24189,
+            "retained_rss_kib": 41160,
+            "retained_pss_kib": 24189,
+            "observed_cpu_seconds": 12.004003464011475,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08330554077213019,
+            "context_switches": 272,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.0601859160233289,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              1699,
+              38630843,
+              4224,
+              1928,
+              0
+            ],
+            [
+              "fvwm3",
+              1700,
+              38630849,
+              8300,
+              4754,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1702,
+              38630853,
+              3164,
+              971,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1703,
+              38630853,
+              13016,
+              11879,
+              1
+            ],
+            [
+              "FvwmButtons",
+              1709,
+              38630854,
+              7648,
+              3561,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1710,
+              38630854,
+              1432,
+              212,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1711,
+              38630854,
+              1440,
+              213,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1712,
+              38630854,
+              1936,
+              671,
+              0
+            ]
+          ],
+          "bus_owners": {},
+          "waits": {
+            "core_wait_us": 303137,
+            "adopted": [
+              {
+                "pid": 1702,
+                "exit": 0,
+                "user_us": 1097,
+                "system_us": 1321,
+                "voluntary": 110,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2418
+              },
+              {
+                "pid": 1703,
+                "exit": 0,
+                "user_us": 90336,
+                "system_us": 64240,
+                "voluntary": 3032,
+                "involuntary": 0,
+                "minor_faults": 6325,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 154576
+              },
+              {
+                "pid": 1709,
+                "exit": 0,
+                "user_us": 10307,
+                "system_us": 6729,
+                "voluntary": 433,
+                "involuntary": 0,
+                "minor_faults": 540,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 17036
+              },
+              {
+                "pid": 1710,
+                "exit": 0,
+                "user_us": 502,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 110,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 502
+              },
+              {
+                "pid": 1711,
+                "exit": 0,
+                "user_us": 485,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 109,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 485
+              },
+              {
+                "pid": 1712,
+                "exit": 0,
+                "user_us": 3751,
+                "system_us": 4381,
+                "voluntary": 307,
+                "involuntary": 0,
+                "minor_faults": 131,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8132
+              },
+              {
+                "pid": 1838,
+                "exit": 0,
+                "user_us": 981,
+                "system_us": 1962,
+                "voluntary": 30,
+                "involuntary": 0,
+                "minor_faults": 380,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2943
+              }
+            ],
+            "total_wait_us": 492675,
+            "core": {
+              "user_us": 126225,
+              "system_us": 176912,
+              "voluntary": 14615,
+              "involuntary": 0,
+              "minor_faults": 6744,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 303137
+            },
+            "services": {
+              "user_us": 1268,
+              "system_us": 2178,
+              "voluntary": 44,
+              "involuntary": 0,
+              "minor_faults": 197,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 3446
+            },
+            "totals": {
+              "user_us": 234952,
+              "system_us": 257723,
+              "voluntary": 18581,
+              "involuntary": 0,
+              "minor_faults": 14745,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 492675
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        }
+      ],
+      "proposed_limits": {
+        "idle_rss_kib": 45504,
+        "idle_pss_kib": 28503,
+        "idle_cpu_ms": 20,
+        "stack_ready_ms": 547.0106669818051,
+        "key_median_ms": 0.26437503402121365,
+        "cpu_us": 547506,
+        "voluntary": 18637,
+        "involuntary": 4,
+        "minor_faults": 15293,
+        "major_faults": 1,
+        "in_blocks": 1,
+        "out_blocks": 40,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    "notify": {
+      "residents": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "dbus-daemon",
+        "FvwmNotify"
+      ],
+      "runs": [
+        {
+          "id": "1-notify",
+          "evidence_sha256": "f5d22da0125b766820cc7809cee02b9eced99efaa089e05927fe6ea6a8caa25e",
+          "seconds": 17.437338799005374,
+          "desktop_ready_ms": 156.64891700726002,
+          "key_ms": [
+            0.36533299135044217,
+            0.21891697542741895,
+            0.23674999829381704,
+            0.17054099589586258,
+            0.1872910070233047,
+            0.17779204063117504,
+            0.1580829848535359,
+            0.17912499606609344,
+            0.17820904031395912,
+            0.1776670105755329,
+            0.15691702719777822,
+            0.15304202679544687
+          ],
+          "idle": {
+            "duration_seconds": 12.00803808902856,
+            "sample_count": 217,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 46732,
+            "sampled_pss_peak_kib": 25521,
+            "retained_rss_kib": 46732,
+            "retained_pss_kib": 25521,
+            "observed_cpu_seconds": 11.969275630021002,
+            "cpu_ms": 0.0,
+            "cpu_percent": 0.0,
+            "context_switches": 274,
+            "partial_intervals": 1,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.059405915962997824,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              319,
+              38613401,
+              4236,
+              1831,
+              0
+            ],
+            [
+              "fvwm3",
+              320,
+              38613406,
+              8300,
+              4587,
+              0
+            ],
+            [
+              "FvwmBacker",
+              322,
+              38613410,
+              3168,
+              908,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              323,
+              38613410,
+              13096,
+              11940,
+              0
+            ],
+            [
+              "FvwmButtons",
+              329,
+              38613411,
+              7640,
+              3289,
+              0
+            ],
+            [
+              "FvwmEvent",
+              330,
+              38613411,
+              1436,
+              205,
+              0
+            ],
+            [
+              "FvwmEvent",
+              331,
+              38613411,
+              1428,
+              204,
+              0
+            ],
+            [
+              "FvwmMFL",
+              332,
+              38613411,
+              1932,
+              658,
+              0
+            ],
+            [
+              "FvwmNotify",
+              333,
+              38613411,
+              5496,
+              1899,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              333,
+              ":1.0"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 272450,
+            "adopted": [
+              {
+                "pid": 322,
+                "exit": 0,
+                "user_us": 390,
+                "system_us": 1608,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 210,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 1998
+              },
+              {
+                "pid": 323,
+                "exit": 0,
+                "user_us": 95140,
+                "system_us": 68042,
+                "voluntary": 3063,
+                "involuntary": 0,
+                "minor_faults": 6446,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 163182
+              },
+              {
+                "pid": 329,
+                "exit": 0,
+                "user_us": 11099,
+                "system_us": 4036,
+                "voluntary": 413,
+                "involuntary": 0,
+                "minor_faults": 537,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 15135
+              },
+              {
+                "pid": 330,
+                "exit": 0,
+                "user_us": 401,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 112,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 401
+              },
+              {
+                "pid": 331,
+                "exit": 0,
+                "user_us": 391,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 108,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 391
+              },
+              {
+                "pid": 332,
+                "exit": 0,
+                "user_us": 4854,
+                "system_us": 3383,
+                "voluntary": 316,
+                "involuntary": 0,
+                "minor_faults": 130,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8237
+              },
+              {
+                "pid": 333,
+                "exit": 0,
+                "user_us": 2850,
+                "system_us": 2850,
+                "voluntary": 193,
+                "involuntary": 0,
+                "minor_faults": 415,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 5700
+              },
+              {
+                "pid": 463,
+                "exit": 0,
+                "user_us": 1385,
+                "system_us": 1385,
+                "voluntary": 30,
+                "involuntary": 0,
+                "minor_faults": 382,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2770
+              }
+            ],
+            "total_wait_us": 473719,
+            "core": {
+              "user_us": 117755,
+              "system_us": 154695,
+              "voluntary": 14729,
+              "involuntary": 0,
+              "minor_faults": 6776,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 272450
+            },
+            "services": {
+              "user_us": 3455,
+              "system_us": 0,
+              "voluntary": 58,
+              "involuntary": 0,
+              "minor_faults": 201,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 3455
+            },
+            "totals": {
+              "user_us": 237720,
+              "system_us": 235999,
+              "voluntary": 18930,
+              "involuntary": 0,
+              "minor_faults": 15317,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 473719
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "2-notify",
+          "evidence_sha256": "581727731879278474c5a50bfc01dbc7af9930bc856e724084f8687790e18648",
+          "seconds": 17.574567133036908,
+          "desktop_ready_ms": 362.60279099224135,
+          "key_ms": [
+            0.3375830128788948,
+            0.14112499775364995,
+            0.12066698400303721,
+            0.18787500448524952,
+            0.1858340110629797,
+            0.14899997040629387,
+            0.18633296713232994,
+            0.15516701387241483,
+            0.18904200987890363,
+            0.17733301501721144,
+            0.17716700676828623,
+            0.1682079746387899
+          ],
+          "idle": {
+            "duration_seconds": 12.00339058903046,
+            "sample_count": 219,
+            "partial_samples": 1,
+            "sampled_rss_peak_kib": 46740,
+            "sampled_pss_peak_kib": 25557,
+            "retained_rss_kib": 46740,
+            "retained_pss_kib": 25557,
+            "observed_cpu_seconds": 11.969582921999972,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.0835450998181407,
+            "context_switches": 290,
+            "partial_intervals": 2,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06042016699211672,
+          "partial_issues": [
+            [
+              "1164/stat: [Errno 2] No such file or directory: '/proc/1164/stat'"
+            ]
+          ],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              1126,
+              38623874,
+              4220,
+              1830,
+              0
+            ],
+            [
+              "fvwm3",
+              1127,
+              38623879,
+              8300,
+              4587,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1129,
+              38623886,
+              3164,
+              908,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1130,
+              38623886,
+              13124,
+              11968,
+              1
+            ],
+            [
+              "FvwmButtons",
+              1136,
+              38623887,
+              7644,
+              3293,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1137,
+              38623887,
+              1436,
+              202,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1138,
+              38623887,
+              1424,
+              204,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1139,
+              38623887,
+              1928,
+              662,
+              0
+            ],
+            [
+              "FvwmNotify",
+              1140,
+              38623887,
+              5500,
+              1903,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              1140,
+              ":1.0"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 360155,
+            "adopted": [
+              {
+                "pid": 1129,
+                "exit": 0,
+                "user_us": 1778,
+                "system_us": 640,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2418
+              },
+              {
+                "pid": 1130,
+                "exit": 0,
+                "user_us": 90609,
+                "system_us": 75178,
+                "voluntary": 3058,
+                "involuntary": 0,
+                "minor_faults": 6615,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 165787
+              },
+              {
+                "pid": 1136,
+                "exit": 0,
+                "user_us": 6568,
+                "system_us": 11260,
+                "voluntary": 437,
+                "involuntary": 0,
+                "minor_faults": 541,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 17828
+              },
+              {
+                "pid": 1137,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 627,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 627
+              },
+              {
+                "pid": 1138,
+                "exit": 0,
+                "user_us": 689,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 106,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 689
+              },
+              {
+                "pid": 1139,
+                "exit": 0,
+                "user_us": 2493,
+                "system_us": 6234,
+                "voluntary": 313,
+                "involuntary": 0,
+                "minor_faults": 134,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8727
+              },
+              {
+                "pid": 1140,
+                "exit": 0,
+                "user_us": 3452,
+                "system_us": 2589,
+                "voluntary": 199,
+                "involuntary": 0,
+                "minor_faults": 418,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 6041
+              },
+              {
+                "pid": 1269,
+                "exit": 0,
+                "user_us": 686,
+                "system_us": 2060,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 385,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2746
+              }
+            ],
+            "total_wait_us": 569141,
+            "core": {
+              "user_us": 147394,
+              "system_us": 212761,
+              "voluntary": 14694,
+              "involuntary": 0,
+              "minor_faults": 6784,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 360155
+            },
+            "services": {
+              "user_us": 4123,
+              "system_us": 0,
+              "voluntary": 58,
+              "involuntary": 0,
+              "minor_faults": 200,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 4123
+            },
+            "totals": {
+              "user_us": 257792,
+              "system_us": 311349,
+              "voluntary": 18918,
+              "involuntary": 0,
+              "minor_faults": 15497,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 569141
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "3-notify",
+          "evidence_sha256": "6654a31cbf8fc789e8c6d030062f5a4136db5d575c5c4c4ad07a504cb74a620c",
+          "seconds": 17.532536300015636,
+          "desktop_ready_ms": 285.6185840209946,
+          "key_ms": [
+            0.33545895712450147,
+            0.1448339899070561,
+            0.13354100519791245,
+            0.15437498223036528,
+            0.10404200293123722,
+            0.10662502609193325,
+            0.08083297871053219,
+            0.09699998190626502,
+            0.09412498911842704,
+            0.17841701628640294,
+            0.09849999332800508,
+            0.09458302520215511
+          ],
+          "idle": {
+            "duration_seconds": 12.007138714019675,
+            "sample_count": 219,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 46696,
+            "sampled_pss_peak_kib": 25498,
+            "retained_rss_kib": 46696,
+            "retained_pss_kib": 25498,
+            "observed_cpu_seconds": 11.97345371398842,
+            "cpu_ms": 0.0,
+            "cpu_percent": 0.0,
+            "context_switches": 311,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06006675004027784,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              1844,
+              38632599,
+              4236,
+              1831,
+              0
+            ],
+            [
+              "fvwm3",
+              1845,
+              38632605,
+              8304,
+              4591,
+              0
+            ],
+            [
+              "FvwmBacker",
+              1847,
+              38632610,
+              3160,
+              908,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              1848,
+              38632610,
+              13024,
+              11872,
+              0
+            ],
+            [
+              "FvwmButtons",
+              1854,
+              38632611,
+              7664,
+              3328,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1855,
+              38632611,
+              1440,
+              205,
+              0
+            ],
+            [
+              "FvwmEvent",
+              1856,
+              38632611,
+              1440,
+              205,
+              0
+            ],
+            [
+              "FvwmMFL",
+              1857,
+              38632611,
+              1932,
+              659,
+              0
+            ],
+            [
+              "FvwmNotify",
+              1858,
+              38632611,
+              5496,
+              1899,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              1858,
+              ":1.0"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 289517,
+            "adopted": [
+              {
+                "pid": 1847,
+                "exit": 0,
+                "user_us": 1114,
+                "system_us": 1114,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2228
+              },
+              {
+                "pid": 1848,
+                "exit": 0,
+                "user_us": 78773,
+                "system_us": 57315,
+                "voluntary": 3041,
+                "involuntary": 0,
+                "minor_faults": 6357,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 136088
+              },
+              {
+                "pid": 1854,
+                "exit": 0,
+                "user_us": 8603,
+                "system_us": 5735,
+                "voluntary": 446,
+                "involuntary": 0,
+                "minor_faults": 539,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 14338
+              },
+              {
+                "pid": 1855,
+                "exit": 0,
+                "user_us": 590,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 590
+              },
+              {
+                "pid": 1856,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 628,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 628
+              },
+              {
+                "pid": 1857,
+                "exit": 0,
+                "user_us": 5137,
+                "system_us": 2124,
+                "voluntary": 317,
+                "involuntary": 0,
+                "minor_faults": 132,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 7261
+              },
+              {
+                "pid": 1858,
+                "exit": 0,
+                "user_us": 705,
+                "system_us": 4939,
+                "voluntary": 199,
+                "involuntary": 0,
+                "minor_faults": 417,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 5644
+              },
+              {
+                "pid": 1987,
+                "exit": 0,
+                "user_us": 1029,
+                "system_us": 2059,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 385,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 3088
+              }
+            ],
+            "total_wait_us": 463627,
+            "core": {
+              "user_us": 134171,
+              "system_us": 155346,
+              "voluntary": 14721,
+              "involuntary": 0,
+              "minor_faults": 6783,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 289517
+            },
+            "services": {
+              "user_us": 83,
+              "system_us": 4162,
+              "voluntary": 59,
+              "involuntary": 0,
+              "minor_faults": 200,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 4245
+            },
+            "totals": {
+              "user_us": 230205,
+              "system_us": 233422,
+              "voluntary": 18942,
+              "involuntary": 0,
+              "minor_faults": 15232,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 463627
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        }
+      ],
+      "proposed_limits": {
+        "idle_rss_kib": 46784,
+        "idle_pss_kib": 25616,
+        "idle_cpu_ms": 20,
+        "stack_ready_ms": 692.0869569876231,
+        "key_median_ms": 0.2506675664335489,
+        "cpu_us": 674655,
+        "voluntary": 18966,
+        "involuntary": 1,
+        "minor_faults": 15762,
+        "major_faults": 1,
+        "in_blocks": 1,
+        "out_blocks": 40,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    "portal": {
+      "residents": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "dbus-daemon",
+        "fvwm-settings-portal"
+      ],
+      "runs": [
+        {
+          "id": "1-portal",
+          "evidence_sha256": "cae3e8c371a00477480400eaefe4c46a2d1cec36bc8a396e1a1fecb8af34fe3d",
+          "seconds": 17.474063175031915,
+          "desktop_ready_ms": 143.90295796329156,
+          "key_ms": [
+            0.3471249947324395,
+            0.4598330124281347,
+            0.2767919795587659,
+            0.19295798847451806,
+            0.2037500380538404,
+            0.16220897668972611,
+            0.21758303046226501,
+            0.15358399832621217,
+            0.20108401076868176,
+            0.21279201610013843,
+            0.15533302212134004,
+            0.1741250162012875
+          ],
+          "idle": {
+            "duration_seconds": 12.005130213976372,
+            "sample_count": 219,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 44700,
+            "sampled_pss_peak_kib": 24863,
+            "retained_rss_kib": 44700,
+            "retained_pss_kib": 24863,
+            "observed_cpu_seconds": 11.96058512997115,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08360794970591978,
+            "context_switches": 556,
+            "partial_intervals": 1,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.060003167018294334,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              469,
+              38615146,
+              4244,
+              1843,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              470,
+              38615151,
+              3420,
+              888,
+              0
+            ],
+            [
+              "fvwm3",
+              474,
+              38615157,
+              8296,
+              4719,
+              0
+            ],
+            [
+              "FvwmBacker",
+              476,
+              38615161,
+              3168,
+              938,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              477,
+              38615161,
+              13120,
+              11980,
+              1
+            ],
+            [
+              "FvwmButtons",
+              483,
+              38615161,
+              7644,
+              3422,
+              0
+            ],
+            [
+              "FvwmEvent",
+              484,
+              38615161,
+              1440,
+              206,
+              0
+            ],
+            [
+              "FvwmEvent",
+              485,
+              38615161,
+              1436,
+              205,
+              0
+            ],
+            [
+              "FvwmMFL",
+              486,
+              38615161,
+              1932,
+              662,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "fvwm-settings-portal": [
+              470,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 274150,
+            "adopted": [
+              {
+                "pid": 476,
+                "exit": 0,
+                "user_us": 1991,
+                "system_us": 0,
+                "voluntary": 109,
+                "involuntary": 0,
+                "minor_faults": 207,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 1991
+              },
+              {
+                "pid": 477,
+                "exit": 0,
+                "user_us": 95605,
+                "system_us": 63548,
+                "voluntary": 2916,
+                "involuntary": 0,
+                "minor_faults": 6469,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 159153
+              },
+              {
+                "pid": 483,
+                "exit": 0,
+                "user_us": 8857,
+                "system_us": 5707,
+                "voluntary": 428,
+                "involuntary": 0,
+                "minor_faults": 538,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 14564
+              },
+              {
+                "pid": 484,
+                "exit": 0,
+                "user_us": 363,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 363
+              },
+              {
+                "pid": 485,
+                "exit": 0,
+                "user_us": 410,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 410
+              },
+              {
+                "pid": 486,
+                "exit": 0,
+                "user_us": 7225,
+                "system_us": 858,
+                "voluntary": 307,
+                "involuntary": 0,
+                "minor_faults": 133,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8083
+              },
+              {
+                "pid": 617,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 1830,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 381,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 1830
+              }
+            ],
+            "total_wait_us": 480902,
+            "core": {
+              "user_us": 125614,
+              "system_us": 148536,
+              "voluntary": 14627,
+              "involuntary": 0,
+              "minor_faults": 6744,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 274150
+            },
+            "services": {
+              "user_us": 4606,
+              "system_us": 15752,
+              "voluntary": 491,
+              "involuntary": 0,
+              "minor_faults": 365,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 20358
+            },
+            "totals": {
+              "user_us": 244671,
+              "system_us": 236231,
+              "voluntary": 18919,
+              "involuntary": 0,
+              "minor_faults": 15047,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 480902
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "2-portal",
+          "evidence_sha256": "12a59d7bb600351da25352d4b77c23c2b0986895371ea6c10e180e1cd11ce0d1",
+          "seconds": 17.626069507969078,
+          "desktop_ready_ms": 275.785583013203,
+          "key_ms": [
+            0.2584580215625465,
+            0.10429200483486056,
+            0.1005829544737935,
+            0.09945803321897984,
+            0.10458298493176699,
+            0.10158400982618332,
+            0.08554098894819617,
+            0.1342500327154994,
+            0.10529201244935393,
+            0.24916604161262512,
+            0.16262504504993558,
+            0.09712501196190715
+          ],
+          "idle": {
+            "duration_seconds": 12.00672858901089,
+            "sample_count": 219,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 46732,
+            "sampled_pss_peak_kib": 26893,
+            "retained_rss_kib": 46732,
+            "retained_pss_kib": 26893,
+            "observed_cpu_seconds": 11.961396921018604,
+            "cpu_ms": 20.0,
+            "cpu_percent": 0.1672045508736186,
+            "context_switches": 562,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.060078791982959956,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              954,
+              38622109,
+              4240,
+              1839,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              955,
+              38622114,
+              3424,
+              892,
+              1
+            ],
+            [
+              "fvwm3",
+              959,
+              38622120,
+              8300,
+              4719,
+              0
+            ],
+            [
+              "FvwmBacker",
+              961,
+              38622126,
+              3156,
+              936,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              962,
+              38622126,
+              15164,
+              14024,
+              1
+            ],
+            [
+              "FvwmButtons",
+              968,
+              38622126,
+              7640,
+              3418,
+              0
+            ],
+            [
+              "FvwmEvent",
+              969,
+              38622126,
+              1436,
+              201,
+              0
+            ],
+            [
+              "FvwmEvent",
+              970,
+              38622126,
+              1440,
+              205,
+              0
+            ],
+            [
+              "FvwmMFL",
+              971,
+              38622126,
+              1932,
+              659,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "fvwm-settings-portal": [
+              955,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 318894,
+            "adopted": [
+              {
+                "pid": 961,
+                "exit": 0,
+                "user_us": 2582,
+                "system_us": 0,
+                "voluntary": 110,
+                "involuntary": 0,
+                "minor_faults": 212,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2582
+              },
+              {
+                "pid": 962,
+                "exit": 0,
+                "user_us": 75274,
+                "system_us": 78774,
+                "voluntary": 3056,
+                "involuntary": 0,
+                "minor_faults": 6490,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 154048
+              },
+              {
+                "pid": 968,
+                "exit": 0,
+                "user_us": 5800,
+                "system_us": 9426,
+                "voluntary": 431,
+                "involuntary": 0,
+                "minor_faults": 537,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 15226
+              },
+              {
+                "pid": 969,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 483,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 109,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 483
+              },
+              {
+                "pid": 970,
+                "exit": 0,
+                "user_us": 405,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 107,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 405
+              },
+              {
+                "pid": 971,
+                "exit": 0,
+                "user_us": 5608,
+                "system_us": 2804,
+                "voluntary": 305,
+                "involuntary": 0,
+                "minor_faults": 134,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8412
+              },
+              {
+                "pid": 1120,
+                "exit": 0,
+                "user_us": 772,
+                "system_us": 2318,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 380,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 3090
+              }
+            ],
+            "total_wait_us": 524542,
+            "core": {
+              "user_us": 141753,
+              "system_us": 177141,
+              "voluntary": 14677,
+              "involuntary": 0,
+              "minor_faults": 6756,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 318894
+            },
+            "services": {
+              "user_us": 4022,
+              "system_us": 17380,
+              "voluntary": 498,
+              "involuntary": 0,
+              "minor_faults": 366,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 21402
+            },
+            "totals": {
+              "user_us": 236216,
+              "system_us": 288326,
+              "voluntary": 19118,
+              "involuntary": 0,
+              "minor_faults": 15091,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 524542
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "3-portal",
+          "evidence_sha256": "33cae285852aa29b4bf778955dc7f102ff4a123eb673817b415fa05ad0a896fa",
+          "seconds": 17.690802465949673,
+          "desktop_ready_ms": 370.5714999814518,
+          "key_ms": [
+            0.27083297027274966,
+            0.11987501056864858,
+            0.08337502367794514,
+            0.13816700084134936,
+            0.10991701856255531,
+            0.10158302029594779,
+            0.13237498933449388,
+            0.12562499614432454,
+            0.12070802040398121,
+            0.09841704741120338,
+            0.10870897676795721,
+            0.10137504432350397
+          ],
+          "idle": {
+            "duration_seconds": 12.00592508900445,
+            "sample_count": 219,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 44688,
+            "sampled_pss_peak_kib": 24830,
+            "retained_rss_kib": 44688,
+            "retained_pss_kib": 24830,
+            "observed_cpu_seconds": 11.960845547029749,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08360612935498789,
+            "context_switches": 593,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06051237497013062,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              1993,
+              38634356,
+              4244,
+              1843,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              1994,
+              38634361,
+              3424,
+              892,
+              0
+            ],
+            [
+              "fvwm3",
+              1998,
+              38634367,
+              8300,
+              4715,
+              0
+            ],
+            [
+              "FvwmBacker",
+              2000,
+              38634373,
+              3168,
+              937,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              2001,
+              38634373,
+              13092,
+              11948,
+              1
+            ],
+            [
+              "FvwmButtons",
+              2007,
+              38634374,
+              7648,
+              3426,
+              0
+            ],
+            [
+              "FvwmEvent",
+              2008,
+              38634374,
+              1440,
+              205,
+              0
+            ],
+            [
+              "FvwmEvent",
+              2009,
+              38634374,
+              1440,
+              205,
+              0
+            ],
+            [
+              "FvwmMFL",
+              2010,
+              38634374,
+              1932,
+              659,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "fvwm-settings-portal": [
+              1994,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 344788,
+            "adopted": [
+              {
+                "pid": 2000,
+                "exit": 0,
+                "user_us": 1479,
+                "system_us": 1326,
+                "voluntary": 110,
+                "involuntary": 0,
+                "minor_faults": 205,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2805
+              },
+              {
+                "pid": 2001,
+                "exit": 0,
+                "user_us": 81175,
+                "system_us": 73055,
+                "voluntary": 3131,
+                "involuntary": 1,
+                "minor_faults": 6490,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 154230
+              },
+              {
+                "pid": 2007,
+                "exit": 0,
+                "user_us": 8584,
+                "system_us": 9618,
+                "voluntary": 432,
+                "involuntary": 0,
+                "minor_faults": 538,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 18202
+              },
+              {
+                "pid": 2008,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 511,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 104,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 511
+              },
+              {
+                "pid": 2009,
+                "exit": 0,
+                "user_us": 499,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 105,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 499
+              },
+              {
+                "pid": 2010,
+                "exit": 0,
+                "user_us": 5296,
+                "system_us": 2648,
+                "voluntary": 307,
+                "involuntary": 0,
+                "minor_faults": 131,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 7944
+              },
+              {
+                "pid": 2141,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 3007,
+                "voluntary": 30,
+                "involuntary": 0,
+                "minor_faults": 378,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 3007
+              }
+            ],
+            "total_wait_us": 552631,
+            "core": {
+              "user_us": 160549,
+              "system_us": 184239,
+              "voluntary": 14645,
+              "involuntary": 1,
+              "minor_faults": 6738,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 344788
+            },
+            "services": {
+              "user_us": 12419,
+              "system_us": 8226,
+              "voluntary": 497,
+              "involuntary": 0,
+              "minor_faults": 366,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 20645
+            },
+            "totals": {
+              "user_us": 270001,
+              "system_us": 282630,
+              "voluntary": 19162,
+              "involuntary": 2,
+              "minor_faults": 15055,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 552631
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        }
+      ],
+      "proposed_limits": {
+        "idle_rss_kib": 48776,
+        "idle_pss_kib": 28956,
+        "idle_cpu_ms": 30,
+        "stack_ready_ms": 779.2542510433123,
+        "key_median_ms": 0.3003965539392084,
+        "cpu_us": 624360,
+        "voluntary": 19405,
+        "involuntary": 4,
+        "minor_faults": 15135,
+        "major_faults": 1,
+        "in_blocks": 1,
+        "out_blocks": 40,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    },
+    "both": {
+      "residents": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "dbus-daemon",
+        "FvwmNotify",
+        "fvwm-settings-portal"
+      ],
+      "runs": [
+        {
+          "id": "1-both",
+          "evidence_sha256": "93cd3b4d408e584d55486df4e610f17bb85867b1fe0dd9bae37abf23b9f2a8ee",
+          "seconds": 17.525390341004822,
+          "desktop_ready_ms": 289.2103330232203,
+          "key_ms": [
+            0.5159589927643538,
+            0.47087500570341945,
+            0.342792016454041,
+            0.242499983869493,
+            0.19683403661474586,
+            0.22962503135204315,
+            0.21820800611749291,
+            0.17941597616299987,
+            0.14970899792388082,
+            0.266374961938709,
+            0.220458023250103,
+            0.1717080012895167
+          ],
+          "idle": {
+            "duration_seconds": 12.004050838993862,
+            "sample_count": 216,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 50224,
+            "sampled_pss_peak_kib": 26105,
+            "retained_rss_kib": 50224,
+            "retained_pss_kib": 26105,
+            "observed_cpu_seconds": 11.958077838993631,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08362548006997737,
+            "context_switches": 610,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06041729199932888,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              623,
+              38616894,
+              4252,
+              1787,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              624,
+              38616899,
+              3416,
+              810,
+              0
+            ],
+            [
+              "fvwm3",
+              628,
+              38616905,
+              8308,
+              4567,
+              0
+            ],
+            [
+              "FvwmBacker",
+              630,
+              38616911,
+              3156,
+              880,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              631,
+              38616911,
+              13140,
+              11978,
+              1
+            ],
+            [
+              "FvwmButtons",
+              637,
+              38616911,
+              7640,
+              3212,
+              0
+            ],
+            [
+              "FvwmEvent",
+              638,
+              38616911,
+              1440,
+              199,
+              0
+            ],
+            [
+              "FvwmEvent",
+              639,
+              38616911,
+              1440,
+              199,
+              0
+            ],
+            [
+              "FvwmMFL",
+              640,
+              38616911,
+              1932,
+              651,
+              0
+            ],
+            [
+              "FvwmNotify",
+              641,
+              38616911,
+              5500,
+              1822,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              641,
+              ":1.4"
+            ],
+            "fvwm-settings-portal": [
+              624,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 294553,
+            "adopted": [
+              {
+                "pid": 630,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 2387,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2387
+              },
+              {
+                "pid": 631,
+                "exit": 0,
+                "user_us": 99803,
+                "system_us": 74896,
+                "voluntary": 3136,
+                "involuntary": 2,
+                "minor_faults": 6884,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 174699
+              },
+              {
+                "pid": 637,
+                "exit": 0,
+                "user_us": 7656,
+                "system_us": 8932,
+                "voluntary": 433,
+                "involuntary": 0,
+                "minor_faults": 537,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 16588
+              },
+              {
+                "pid": 638,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 569,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 106,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 569
+              },
+              {
+                "pid": 639,
+                "exit": 0,
+                "user_us": 382,
+                "system_us": 69,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 107,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 451
+              },
+              {
+                "pid": 640,
+                "exit": 0,
+                "user_us": 3803,
+                "system_us": 4754,
+                "voluntary": 314,
+                "involuntary": 0,
+                "minor_faults": 134,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8557
+              },
+              {
+                "pid": 641,
+                "exit": 0,
+                "user_us": 2000,
+                "system_us": 4001,
+                "voluntary": 189,
+                "involuntary": 0,
+                "minor_faults": 418,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 6001
+              },
+              {
+                "pid": 774,
+                "exit": 0,
+                "user_us": 1067,
+                "system_us": 1067,
+                "voluntary": 28,
+                "involuntary": 0,
+                "minor_faults": 385,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2134
+              }
+            ],
+            "total_wait_us": 528159,
+            "core": {
+              "user_us": 131414,
+              "system_us": 163139,
+              "voluntary": 14690,
+              "involuntary": 0,
+              "minor_faults": 6804,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 16,
+              "cpu_us": 294553
+            },
+            "services": {
+              "user_us": 8971,
+              "system_us": 13249,
+              "voluntary": 513,
+              "involuntary": 0,
+              "minor_faults": 368,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 22220
+            },
+            "totals": {
+              "user_us": 255096,
+              "system_us": 273063,
+              "voluntary": 19431,
+              "involuntary": 2,
+              "minor_faults": 15952,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 528159
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "2-both",
+          "evidence_sha256": "ea34fd1e7e4e4b31026d78e8858bc27b3226ba3c8a30c86f337a48c8ba97d04f",
+          "seconds": 17.431921092036646,
+          "desktop_ready_ms": 233.70099999010563,
+          "key_ms": [
+            0.40908396476879716,
+            0.2757919719442725,
+            0.2555829705670476,
+            0.245374976657331,
+            0.23691699607297778,
+            0.2162500168196857,
+            0.1984999980777502,
+            0.21412497153505683,
+            0.17683301120996475,
+            0.2363339881412685,
+            0.19616697682067752,
+            0.24520797887817025
+          ],
+          "idle": {
+            "duration_seconds": 12.004135172988754,
+            "sample_count": 215,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 50076,
+            "sampled_pss_peak_kib": 26015,
+            "retained_rss_kib": 50076,
+            "retained_pss_kib": 26015,
+            "observed_cpu_seconds": 11.957764422986656,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08362767191480035,
+            "context_switches": 605,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.06015987502178177,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              796,
+              38620366,
+              4252,
+              1788,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              797,
+              38620371,
+              3424,
+              811,
+              0
+            ],
+            [
+              "fvwm3",
+              801,
+              38620377,
+              8292,
+              4562,
+              0
+            ],
+            [
+              "FvwmBacker",
+              803,
+              38620382,
+              3152,
+              879,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              804,
+              38620382,
+              13052,
+              11898,
+              1
+            ],
+            [
+              "FvwmButtons",
+              810,
+              38620383,
+              7640,
+              3209,
+              0
+            ],
+            [
+              "FvwmEvent",
+              811,
+              38620383,
+              1424,
+              198,
+              0
+            ],
+            [
+              "FvwmEvent",
+              812,
+              38620383,
+              1424,
+              198,
+              0
+            ],
+            [
+              "FvwmMFL",
+              813,
+              38620383,
+              1920,
+              654,
+              0
+            ],
+            [
+              "FvwmNotify",
+              814,
+              38620383,
+              5496,
+              1818,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              814,
+              ":1.4"
+            ],
+            "fvwm-settings-portal": [
+              797,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 269091,
+            "adopted": [
+              {
+                "pid": 803,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 2400,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 209,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2400
+              },
+              {
+                "pid": 804,
+                "exit": 0,
+                "user_us": 77265,
+                "system_us": 87012,
+                "voluntary": 3006,
+                "involuntary": 0,
+                "minor_faults": 6568,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 164277
+              },
+              {
+                "pid": 810,
+                "exit": 0,
+                "user_us": 6966,
+                "system_us": 8359,
+                "voluntary": 417,
+                "involuntary": 0,
+                "minor_faults": 538,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 15325
+              },
+              {
+                "pid": 811,
+                "exit": 0,
+                "user_us": 494,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 110,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 494
+              },
+              {
+                "pid": 812,
+                "exit": 0,
+                "user_us": 466,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 107,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 466
+              },
+              {
+                "pid": 813,
+                "exit": 0,
+                "user_us": 4078,
+                "system_us": 4167,
+                "voluntary": 315,
+                "involuntary": 0,
+                "minor_faults": 130,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8245
+              },
+              {
+                "pid": 814,
+                "exit": 0,
+                "user_us": 3896,
+                "system_us": 1948,
+                "voluntary": 196,
+                "involuntary": 0,
+                "minor_faults": 414,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 5844
+              },
+              {
+                "pid": 948,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 2462,
+                "voluntary": 30,
+                "involuntary": 0,
+                "minor_faults": 381,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2462
+              }
+            ],
+            "total_wait_us": 491258,
+            "core": {
+              "user_us": 111236,
+              "system_us": 157855,
+              "voluntary": 14767,
+              "involuntary": 0,
+              "minor_faults": 6785,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 269091
+            },
+            "services": {
+              "user_us": 13476,
+              "system_us": 9178,
+              "voluntary": 511,
+              "involuntary": 0,
+              "minor_faults": 369,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 22654
+            },
+            "totals": {
+              "user_us": 217877,
+              "system_us": 273381,
+              "voluntary": 19370,
+              "involuntary": 0,
+              "minor_faults": 15611,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 491258
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        },
+        {
+          "id": "3-both",
+          "evidence_sha256": "2d0a4a9e4159013f3d765d05d8fe0ea670a014dff71a0818e6705a05107c28ed",
+          "seconds": 17.539639508002438,
+          "desktop_ready_ms": 296.0833749966696,
+          "key_ms": [
+            0.587416987400502,
+            0.3659999929368496,
+            0.39829197339713573,
+            0.31754199881106615,
+            0.20895799389109015,
+            0.20583299919962883,
+            0.186417018994689,
+            0.18174998695030808,
+            0.15129201347008348,
+            0.18820801051333547,
+            0.15954201808199286,
+            0.23204198805615306
+          ],
+          "idle": {
+            "duration_seconds": 12.006003963993862,
+            "sample_count": 212,
+            "partial_samples": 0,
+            "sampled_rss_peak_kib": 50124,
+            "sampled_pss_peak_kib": 25985,
+            "retained_rss_kib": 50124,
+            "retained_pss_kib": 25985,
+            "observed_cpu_seconds": 11.99948067299556,
+            "cpu_ms": 10.0,
+            "cpu_percent": 0.08333693992694763,
+            "context_switches": 591,
+            "partial_intervals": 0,
+            "invalid_time_intervals": 0
+          },
+          "max_gap_seconds": 0.0695092499954626,
+          "partial_issues": [],
+          "last_poll": [
+            [
+              "dbus-daemon",
+              2147,
+              38636123,
+              4248,
+              1783,
+              0
+            ],
+            [
+              "fvwm-settings-portal",
+              2148,
+              38636128,
+              3424,
+              811,
+              0
+            ],
+            [
+              "fvwm3",
+              2152,
+              38636133,
+              8300,
+              4558,
+              0
+            ],
+            [
+              "FvwmBacker",
+              2154,
+              38636139,
+              3168,
+              881,
+              0
+            ],
+            [
+              "FvwmDesktop",
+              2155,
+              38636139,
+              13036,
+              11874,
+              1
+            ],
+            [
+              "FvwmButtons",
+              2161,
+              38636139,
+              7648,
+              3216,
+              0
+            ],
+            [
+              "FvwmEvent",
+              2162,
+              38636139,
+              1436,
+              198,
+              0
+            ],
+            [
+              "FvwmEvent",
+              2163,
+              38636139,
+              1436,
+              195,
+              0
+            ],
+            [
+              "FvwmMFL",
+              2164,
+              38636139,
+              1932,
+              651,
+              0
+            ],
+            [
+              "FvwmNotify",
+              2165,
+              38636139,
+              5496,
+              1818,
+              0
+            ]
+          ],
+          "bus_owners": {
+            "FvwmNotify": [
+              2165,
+              ":1.4"
+            ],
+            "fvwm-settings-portal": [
+              2148,
+              ":1.1"
+            ]
+          },
+          "waits": {
+            "core_wait_us": 290715,
+            "adopted": [
+              {
+                "pid": 2154,
+                "exit": 0,
+                "user_us": 1022,
+                "system_us": 1338,
+                "voluntary": 118,
+                "involuntary": 0,
+                "minor_faults": 210,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2360
+              },
+              {
+                "pid": 2155,
+                "exit": 0,
+                "user_us": 83762,
+                "system_us": 76705,
+                "voluntary": 3069,
+                "involuntary": 0,
+                "minor_faults": 6312,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 160467
+              },
+              {
+                "pid": 2161,
+                "exit": 0,
+                "user_us": 9401,
+                "system_us": 7051,
+                "voluntary": 435,
+                "involuntary": 0,
+                "minor_faults": 540,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 16452
+              },
+              {
+                "pid": 2162,
+                "exit": 0,
+                "user_us": 497,
+                "system_us": 0,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 106,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 497
+              },
+              {
+                "pid": 2163,
+                "exit": 0,
+                "user_us": 0,
+                "system_us": 596,
+                "voluntary": 5,
+                "involuntary": 0,
+                "minor_faults": 106,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 596
+              },
+              {
+                "pid": 2164,
+                "exit": 0,
+                "user_us": 4786,
+                "system_us": 3451,
+                "voluntary": 315,
+                "involuntary": 0,
+                "minor_faults": 133,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 8237
+              },
+              {
+                "pid": 2165,
+                "exit": 0,
+                "user_us": 3237,
+                "system_us": 2642,
+                "voluntary": 205,
+                "involuntary": 0,
+                "minor_faults": 418,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 5879
+              },
+              {
+                "pid": 2298,
+                "exit": 0,
+                "user_us": 1121,
+                "system_us": 1121,
+                "voluntary": 31,
+                "involuntary": 0,
+                "minor_faults": 384,
+                "major_faults": 0,
+                "in_blocks": 0,
+                "out_blocks": 0,
+                "cpu_us": 2242
+              }
+            ],
+            "total_wait_us": 510121,
+            "core": {
+              "user_us": 145681,
+              "system_us": 145034,
+              "voluntary": 14720,
+              "involuntary": 0,
+              "minor_faults": 6801,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 24,
+              "cpu_us": 290715
+            },
+            "services": {
+              "user_us": 11327,
+              "system_us": 11349,
+              "voluntary": 509,
+              "involuntary": 0,
+              "minor_faults": 369,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 8,
+              "cpu_us": 22676
+            },
+            "totals": {
+              "user_us": 260834,
+              "system_us": 249287,
+              "voluntary": 19412,
+              "involuntary": 0,
+              "minor_faults": 15379,
+              "major_faults": 0,
+              "in_blocks": 0,
+              "out_blocks": 32,
+              "cpu_us": 510121
+            }
+          },
+          "warnings": [
+            "No such module 'FvwmMFL'",
+            "ConfigFvwmDefaults' not found",
+            "MonitorUI unavailable",
+            "SVG refused: private background",
+            "CoreOwnedPixmap preparation failed"
+          ]
+        }
+      ],
+      "proposed_limits": {
+        "idle_rss_kib": 50372,
+        "idle_pss_kib": 26225,
+        "idle_cpu_ms": 20,
+        "stack_ready_ms": 510.08787500904873,
+        "key_median_ms": 0.2658554876688868,
+        "cpu_us": 565060,
+        "voluntary": 19492,
+        "involuntary": 4,
+        "minor_faults": 16525,
+        "major_faults": 1,
+        "in_blocks": 1,
+        "out_blocks": 40,
+        "charged_peak_bytes": null,
+        "scheduler_wakeups": null
+      }
+    }
+  },
+  "paired": {
+    "broker_minus_parent": {
+      "idle_rss_kib": [
+        6780,
+        4580,
+        4656
+      ],
+      "idle_pss_kib": [
+        4018,
+        1851,
+        1923
+      ],
+      "idle_cpu_ms": [
+        10,
+        -10,
+        10
+      ],
+      "stack_ready_ms": [
+        118.92575101228431,
+        185.86704100016505,
+        115.92441698303446
+      ],
+      "key_median_ms": [
+        0.029021030059084296,
+        0.012229516869410872,
+        -0.11064548743888736
+      ],
+      "cpu_us": [
+        22923,
+        40046,
+        -17378
+      ],
+      "voluntary": [
+        40,
+        32,
+        -5
+      ],
+      "involuntary": [
+        -1,
+        1,
+        0
+      ],
+      "minor_faults": [
+        516,
+        60,
+        316
+      ],
+      "major_faults": [
+        0,
+        0,
+        0
+      ],
+      "in_blocks": [
+        0,
+        0,
+        0
+      ],
+      "out_blocks": [
+        0,
+        0,
+        16
+      ]
+    },
+    "notify_minus_broker": {
+      "idle_rss_kib": [
+        3400,
+        3464,
+        5536
+      ],
+      "idle_pss_kib": [
+        -825,
+        -752,
+        1309
+      ],
+      "idle_cpu_ms": [
+        -10,
+        10,
+        -10
+      ],
+      "stack_ready_ms": [
+        -4.852292011491954,
+        125.2852909383364,
+        -11.235500976908952
+      ],
+      "key_median_ms": [
+        -0.0023119791876524687,
+        0.012395496014505625,
+        0.009083509212359786
+      ],
+      "cpu_us": [
+        35875,
+        84122,
+        -29048
+      ],
+      "voluntary": [
+        377,
+        393,
+        361
+      ],
+      "involuntary": [
+        0,
+        -2,
+        0
+      ],
+      "minor_faults": [
+        298,
+        662,
+        487
+      ],
+      "major_faults": [
+        0,
+        0,
+        0
+      ],
+      "in_blocks": [
+        0,
+        0,
+        0
+      ],
+      "out_blocks": [
+        8,
+        0,
+        -8
+      ]
+    },
+    "portal_minus_broker": {
+      "idle_rss_kib": [
+        1368,
+        3456,
+        3528
+      ],
+      "idle_pss_kib": [
+        -1483,
+        584,
+        641
+      ],
+      "idle_cpu_ms": [
+        0,
+        20,
+        0
+      ],
+      "stack_ready_ms": [
+        38.60825003357604,
+        91.31249994970858,
+        135.4259170475416
+      ],
+      "key_median_ms": [
+        0.02210450475104153,
+        -0.06041701999492943,
+        0.018646009266376495
+      ],
+      "cpu_us": [
+        43058,
+        39523,
+        59956
+      ],
+      "voluntary": [
+        366,
+        593,
+        581
+      ],
+      "involuntary": [
+        0,
+        -2,
+        2
+      ],
+      "minor_faults": [
+        28,
+        256,
+        310
+      ],
+      "major_faults": [
+        0,
+        0,
+        0
+      ],
+      "in_blocks": [
+        0,
+        0,
+        0
+      ],
+      "out_blocks": [
+        0,
+        8,
+        0
+      ]
+    },
+    "both_minus_broker": {
+      "idle_rss_kib": [
+        6892,
+        6800,
+        8964
+      ],
+      "idle_pss_kib": [
+        -241,
+        -294,
+        1796
+      ],
+      "idle_cpu_ms": [
+        0,
+        10,
+        0
+      ],
+      "stack_ready_ms": [
+        186.38129101600498,
+        56.648625002708286,
+        54.292208049446344
+      ],
+      "key_median_ms": [
+        0.044729007640853524,
+        0.07177097722887993,
+        0.11114549124613404
+      ],
+      "cpu_us": [
+        90315,
+        6239,
+        17446
+      ],
+      "voluntary": [
+        878,
+        845,
+        831
+      ],
+      "involuntary": [
+        2,
+        -2,
+        0
+      ],
+      "minor_faults": [
+        933,
+        776,
+        634
+      ],
+      "major_faults": [
+        0,
+        0,
+        0
+      ],
+      "in_blocks": [
+        0,
+        0,
+        0
+      ],
+      "out_blocks": [
+        0,
+        8,
+        0
+      ]
+    },
+    "both_minus_parent": {
+      "idle_rss_kib": [
+        13672,
+        11380,
+        13620
+      ],
+      "idle_pss_kib": [
+        3777,
+        1557,
+        3719
+      ],
+      "idle_cpu_ms": [
+        10,
+        0,
+        10
+      ],
+      "stack_ready_ms": [
+        305.3070420282893,
+        242.51566600287333,
+        170.2166250324808
+      ],
+      "key_median_ms": [
+        0.07375003769993782,
+        0.0840004940982908,
+        0.000500003807246685
+      ],
+      "cpu_us": [
+        113238,
+        46285,
+        68
+      ],
+      "voluntary": [
+        918,
+        877,
+        826
+      ],
+      "involuntary": [
+        1,
+        -1,
+        0
+      ],
+      "minor_faults": [
+        1449,
+        836,
+        950
+      ],
+      "major_faults": [
+        0,
+        0,
+        0
+      ],
+      "in_blocks": [
+        0,
+        0,
+        0
+      ],
+      "out_blocks": [
+        0,
+        8,
+        16
+      ]
+    }
+  },
+  "last_poll_columns": [
+    "executable",
+    "pid",
+    "start_ticks",
+    "rss_kib",
+    "pss_kib",
+    "idle_cpu_ticks"
+  ]
+}

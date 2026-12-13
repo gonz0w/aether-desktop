@@ -18,6 +18,7 @@ import signal
 import sys
 import subprocess
 import time
+from types import SimpleNamespace
 
 from desktop_live import connect_client
 from geometry_transition_live import Pointer
@@ -31,8 +32,10 @@ from session_x_errors import SessionXErrors
 from session_workload import prepare_workload, run_workload
 
 
+BUS_PROFILES = {'broker': '', 'notify': 'FvwmNotify',
+                'portal': '', 'both': 'FvwmNotify'}
 COST_MODULES = {'parent': '', 'pager': 'FvwmPager 0 3',
-                'iconman': 'FvwmIconMan'}
+                'iconman': 'FvwmIconMan', **BUS_PROFILES}
 
 
 def require_no_children():
@@ -44,22 +47,78 @@ def require_no_children():
     raise RuntimeError('cost measurement requires a child-free driver')
 
 
-def waited_cpu(before, after):
-    user = round(after.ru_utime * 1e6) - round(before.ru_utime * 1e6)
-    system = round(after.ru_stime * 1e6) - round(before.ru_stime * 1e6)
-    if min(user, system) < 0:
-        raise ValueError('child CPU counter regressed')
-    return user + system
+def wait_usage(after, before=None):
+    # Only additive fields are meaningful across disjoint waits. In
+    # particular, ru_maxrss is a maximum for one process in the tree.
+    def counters(usage):
+        return dict(user_us=round(usage.ru_utime * 1e6),
+                    system_us=round(usage.ru_stime * 1e6),
+                    voluntary=usage.ru_nvcsw, involuntary=usage.ru_nivcsw,
+                    minor_faults=usage.ru_minflt, major_faults=usage.ru_majflt,
+                    in_blocks=usage.ru_inblock, out_blocks=usage.ru_oublock)
+
+    end = counters(after)
+    start = counters(before) if before is not None else {}
+    delta = {k: v - start.get(k, 0) for k, v in end.items()}
+    if min(delta.values()) < 0:
+        raise ValueError('child usage counter regressed')
+    delta['cpu_us'] = delta['user_us'] + delta['system_us']
+    return delta
 
 
-def resident_costs(observation, core, modules, profile):
+def start_services(profile, modules, runtime, env, artifact, evidence):
+    from settings_portal_live import PortalProbe
+
+    helper = modules / 'fvwm-settings-portal'
+    probe = PortalProbe(SimpleNamespace(portal_env=None, helper=helper),
+                        runtime, env, artifact, evidence)
+    env['DBUS_SESSION_BUS_ADDRESS'] = probe.address
+    owned = {str(Path(shutil.which('dbus-daemon', path=env['PATH'])).resolve()):
+             probe.bus.process.pid}
+    if profile in ('portal', 'both'):
+        probe.start_backend()
+        owned[str(helper.resolve())] = probe.backend.process.pid
+    return probe, owned
+
+
+def service_state(probe, profile, modules):
+    from settings_portal_live import BUS, BUS_PATH, NAME
+
+    state = {}
+    notify = 'org.freedesktop.Notifications'
+    for name, enabled in ((notify, bool(BUS_PROFILES[profile])),
+                          (NAME, probe.backend is not None)):
+        if not enabled:
+            reply = probe.call(BUS, BUS + '.NameHasOwner', ['string:' + name],
+                               path=BUS_PATH)
+            if reply != ['boolean', 'false']:
+                raise RuntimeError('unexpected bus owner for ' + name)
+            continue
+        owner = probe.wait_owner(name, probe.backend if name == NAME else None)
+        executable = probe.args.helper if name == NAME else modules / 'FvwmNotify'
+        if owner['executable'] != str(executable.resolve()):
+            raise RuntimeError('unexpected service executable')
+        state[name] = owner
+    if probe.backend:
+        state['reduced_motion'] = probe.read()
+    return state
+
+
+def resident_costs(observation, core, modules, profile, owned=None):
     """Require the same installed residents at every idle poll."""
     names = ['FvwmBacker', 'FvwmDesktop', 'FvwmButtons', 'FvwmEvent',
              'FvwmEvent', 'FvwmMFL']
     if COST_MODULES[profile]:
         names.append(COST_MODULES[profile].split()[0])
-    paths = [str(core)] + [str(modules / name) for name in names]
+    owned = owned or {}
+    paths = [str(core)] + [str(modules / name) for name in names] + list(owned)
     root = observation['root_pid']
+    def matches(p):
+        path = p['executable']
+        if path in owned:
+            return p['pid'] == owned[path] and p['ppid'] == os.getpid()
+        return p['pid'] == root if path == str(core) else p['ppid'] == root
+
     identities = previous = None
     rss, pss = [], []
     ticks = 0
@@ -70,8 +129,7 @@ def resident_costs(observation, core, modules, profile):
         records.sort(key=lambda p: p['pid'])
         keys = [(p['pid'], p['start_ticks'], p['executable']) for p in records]
         if (sorted(p['executable'] for p in records) != sorted(paths) or
-                any((p['pid'] != root if p['executable'] == str(core)
-                     else p['ppid'] != root) for p in records) or
+                not all(map(matches, records)) or
                 (identities is not None and keys != identities)):
             raise ValueError('missing or changed resident identity')
         identities = keys
@@ -93,7 +151,7 @@ def resident_costs(observation, core, modules, profile):
                 rss_last_kib=rss[-1], pss_last_kib=pss[-1])
 
 
-def finish_costs(core_us):
+def finish_costs(core, services=None):
     # The harness has already reaped Xvfb, the capture helpers and core.
     # Only adopted session children remain in this private driver.
     deadline = time.monotonic() + 2
@@ -102,14 +160,18 @@ def finish_costs(core_us):
         try:
             pid, status, usage = os.wait4(-1, os.WNOHANG)
         except ChildProcessError:
-            return dict(core_wait_us=core_us, adopted=adopted,
-                        total_wait_us=core_us + sum(p['cpu_us'] for p in adopted))
+            waits = [core, *adopted]
+            if services is not None:
+                waits.append(services)
+            totals = {k: sum(w[k] for w in waits) for k in core}
+            return dict(core_wait_us=core['cpu_us'], adopted=adopted,
+                        total_wait_us=totals['cpu_us'], core=core,
+                        services=services, totals=totals)
         if not pid:
             time.sleep(.01)
             continue
         adopted.append(dict(pid=pid, exit=os.waitstatus_to_exitcode(status),
-                            cpu_us=round(usage.ru_utime * 1e6) +
-                            round(usage.ru_stime * 1e6)))
+                            **wait_usage(usage)))
         if len(adopted) >= SessionObserver.MAX_PROCESSES:
             raise RuntimeError('adopted child collection limit')
     raise TimeoutError('session children still present after logout')
@@ -255,7 +317,8 @@ def run(options):
     libc.prctl.argtypes = [C.c_int, C.c_ulong, C.c_ulong, C.c_ulong, C.c_ulong]
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
         raise RuntimeError('Cannot own detached fixture children for cleanup')
-    observer = kernel = None
+    observer = kernel = probe = service_usage = None
+    owned = {}
     evidence = {'system': list(os.uname()), 'root': str(root), 'prefix': str(prefix), 'python_free_namespace': bool(options.root)}
     with session_runtime() as (runtime, owners):
         xserver, display = start_display_server(runtime, 'Xvfb',
@@ -317,6 +380,10 @@ def run(options):
             'PATH': str(tools) + ':' + str(prefix / 'bin') + ':/usr/bin:/bin', 'SESSION_MANAGER': ''})
         for name in ('FVWM_DESKTOP_WORKER', 'FVWM_DESKTOP_CAPTURE'):
             env.pop(name, None)
+        if options.cost_profile:
+            for name in ('DBUS_SESSION_BUS_ADDRESS', 'DBUS_STARTER_ADDRESS',
+                         'DBUS_STARTER_BUS_TYPE'):
+                env.pop(name, None)
         if options.gc_observe:
             env['GODEBUG'] = 'gctrace=1'
         if options.observe_only:
@@ -328,6 +395,10 @@ def run(options):
                 kernel.prepare()
                 kernel.mark_phase('startup')
             write_ownership(kernel, artifact, runtime, xserver)
+            stack_start = time.monotonic()
+            if options.cost_profile in BUS_PROFILES:
+                probe, owned = start_services(
+                    options.cost_profile, modules, runtime, env, artifact, evidence)
             began = time.monotonic()
             argv = execute([core, '-d', display, '-f', config,
                             '-v', '-o', inside / 'core.log'])
@@ -336,7 +407,10 @@ def run(options):
             write_ownership(kernel, artifact, runtime, xserver, process)
             if kernel:
                 kernel.attach(process.process.pid, os.getpid())
-                observer = SessionObserver(process.process.pid, began)
+                roots = [(pid, process_identity(pid)['start_ticks'])
+                         for pid in owned.values()]
+                observer = SessionObserver(process.process.pid, began,
+                                           owned_roots=roots)
                 owners.callback(observer.stop)
                 observer.start()
         except BaseException:
@@ -402,6 +476,10 @@ def run(options):
             evidence['startup_ready_ms'] = (time.monotonic() - began) * 1000
             if options.cost_profile:
                 evidence['cost_profile'] = options.cost_profile
+                if probe:
+                    evidence['services'] = service_state(
+                        probe, options.cost_profile, modules)
+                evidence['stack_ready_ms'] = (time.monotonic() - stack_start) * 1000
                 time.sleep(.5)
             if options.observe_only:
                 captures = {}
@@ -512,6 +590,9 @@ def run(options):
                 assert locker_identity() == identity
                 evidence['controller_restart_without_power_replay'] = 'passed'
                 evidence['same_locker_survives_controller_restart'] = retained_locker
+            if probe:
+                if service_state(probe, options.cost_profile, modules) != evidence['services']:
+                    raise RuntimeError('service identity or setting changed')
             if observer:
                 observer.mark_phase('shutdown')
                 kernel.mark_phase('shutdown')
@@ -526,7 +607,18 @@ def run(options):
                 raise RuntimeError('installed core failed during logout')
             if options.cost_profile:
                 after = resource.getrusage(resource.RUSAGE_CHILDREN)
-                core_us = waited_cpu(before, after)
+                core_usage = wait_usage(after, before)
+                if probe:
+                    # The private broker and backend are driver children.
+                    # Observe their waits only after all bus queries finish.
+                    if any(p.poll() is not None for p in probe.children):
+                        raise RuntimeError('service ended before cleanup')
+                    probe.close()
+                    service_usage = wait_usage(
+                        resource.getrusage(resource.RUSAGE_CHILDREN), after)
+                    if any(p.process.returncode not in (0, -signal.SIGTERM)
+                           for p in probe.children):
+                        raise RuntimeError('private service cleanup failed')
                 if xserver.poll() is not None:
                     raise RuntimeError('Xvfb ended during measured logout')
             evidence['existing_logout_core_quit'] = 'passed'
@@ -591,10 +683,10 @@ def run(options):
                                    '; '.join(cleanup_errors))
     assert not evidence.get('observer_unexpected_x_errors'), evidence
     if options.cost_profile:
-        evidence['waited_cpu'] = finish_costs(core_us)
+        evidence['waited_cpu'] = finish_costs(core_usage, service_usage)
         evidence['residents'] = resident_costs(
             evidence['observation'], core.resolve(), modules.resolve(),
-            options.cost_profile)
+            options.cost_profile, owned)
         (artifact / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
     print(json.dumps({key: value for key, value in evidence.items()
                       if key not in ('observation', 'kernel_observation')}))
@@ -617,8 +709,9 @@ if __name__ == '__main__':
                              'optionally combine with separate --gc-observe.')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--cost-profile', choices=COST_MODULES,
-                        help='Measure the desktop alone or with one optional '
-                             'module and collect CPU at logout.')
+                        help='Measure installed residents and logout usage. '
+                             'Broker profiles use a private bus. Kernel trace '
+                             'and cgroup options cover only the core tree.')
     options = parser.parse_args()
     if options.cost_profile and (not options.observe_only or
             not options.workload_observe or options.gc_observe or options.root):

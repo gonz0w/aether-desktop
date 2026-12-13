@@ -180,7 +180,8 @@ class SessionObserver:
     PHASES = ('startup', 'idle', 'activity', 'shutdown')
 
     def __init__(self, root_pid, launched_at, proc_root=Path('/proc'),
-                 interval=.05, max_samples=2048, clock=time.monotonic):
+                 interval=.05, max_samples=2048, clock=time.monotonic,
+                 owned_roots=()):
         if (not isinstance(root_pid, int) or root_pid <= 0 or
                 not math.isfinite(launched_at) or not math.isfinite(interval) or
                 interval <= 0 or not isinstance(max_samples, int) or
@@ -197,7 +198,16 @@ class SessionObserver:
         self._cancel = threading.Event()
         self._thread = None
         self._snapshots = []
-        self._known = set()
+        # The driver may also own a private broker and direct backend.
+        # Seed exact identities once. Never rediscover a recycled PID.
+        if (len(owned_roots) > 2 or
+                len({root_pid, *(pid for pid, _ in owned_roots)}) !=
+                len(owned_roots) + 1 or
+                any(type(pid) is not int or pid <= 0 or
+                    type(start) is not int or start < 0
+                    for pid, start in owned_roots)):
+            raise ValueError('invalid owned roots')
+        self._known = set(owned_roots)
         self._root_identity = None
         self._phase = 'startup'
         self._marks = [{'name': 'startup', 'at': launched_at}]

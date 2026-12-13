@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "development/PR431-drawing",
+    "workload": "drawing-colorset-lifecycle-xvfb",
+    "workload_version": "2026-12-13.1",
+    "config": "fixture-sha256:a1921d231ab08662c9245a07b5542134755a4a5a61162aff64de63d4793db7e7",
+    "source_scope": "PR431 with paired Form and Buttons callers; core and libraries shared",
+    "artifact_scope": "FvwmForm and FvwmButtons; shared fvwm-image-colorset-fixture, FvwmMFL, image-owner-probe and image-async-worker-fixture",
+    "platform": "Linux 6.12.76-linuxkit aarch64, Ubuntu 24.04, 2 CPUs, 3 GiB, Xvfb 800x600x24, fixed font",
+    "compiler": "GCC 13.3.0",
+    "instrumentation": "xtrace-sha256:b19338d06e5ff224c81821f52a6d7b8ca57758c7aeff1a39c2705417bdf709a6 driver-sha256:0ac6c12311bbd3fc95c1be2829fc480d46a0f8ba2a7640ae8c394453bc9f8a67",
+    "effective_features": {
+      "png": "enabled",
+      "svg": "enabled",
+      "xrender": "enabled"
+    }
+  },
+  "source_revision": "dfa63777f02d54696716939e64e84eb0289e7010",
+  "artifact_identity": "FvwmForm-sha256:dedb4c969662ef4140b1f9f397ba350b723eba0408038cb2397c3a35af01fe9e FvwmButtons-sha256:1cad97b3063c315308c96dfbe1ef5ece8a01859b22a294fd42620655b19909fd",
+  "metrics": {
+    "form_initial_requests": {
+      "unit": "requests",
+      "scope": "form_initial connection from startup to disconnect, requests",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_initial_polytext8": {
+      "unit": "requests",
+      "scope": "form_initial connection from startup to disconnect, polytext8",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_initial_response_bearing_requests": {
+      "unit": "requests",
+      "scope": "form_initial connection from startup to disconnect, response_bearing_requests",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_reopened_requests": {
+      "unit": "requests",
+      "scope": "form_reopened connection from startup to disconnect, requests",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_reopened_polytext8": {
+      "unit": "requests",
+      "scope": "form_reopened connection from startup to disconnect, polytext8",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "form_reopened_response_bearing_requests": {
+      "unit": "requests",
+      "scope": "form_reopened connection from startup to disconnect, response_bearing_requests",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_requests": {
+      "unit": "requests",
+      "scope": "buttons connection from startup to disconnect, requests",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_polytext8": {
+      "unit": "requests",
+      "scope": "buttons connection from startup to disconnect, polytext8",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "buttons_response_bearing_requests": {
+      "unit": "requests",
+      "scope": "buttons connection from startup to disconnect, response_bearing_requests",
+      "coverage": "complete",
+      "quantum": 1
+    }
+  },
+  "runs": [
+    {
+      "id": "2-candidate-sha256:28c3102444f03628637f0e803cc8661453877624a31464797a7e181a62fb7be5",
+      "metrics": {
+        "form_initial_requests": 218,
+        "form_initial_polytext8": 115,
+        "form_initial_response_bearing_requests": 70,
+        "form_reopened_requests": 120,
+        "form_reopened_polytext8": 23,
+        "form_reopened_response_bearing_requests": 68,
+        "buttons_requests": 272,
+        "buttons_polytext8": 150,
+        "buttons_response_bearing_requests": 64
+      }
+    },
+    {
+      "id": "3-candidate-sha256:a5532220e23bfeb31fae4f882d9d50013300a047458611820fff702378d622fb",
+      "metrics": {
+        "form_initial_requests": 218,
+        "form_initial_polytext8": 115,
+        "form_initial_response_bearing_requests": 70,
+        "form_reopened_requests": 120,
+        "form_reopened_polytext8": 23,
+        "form_reopened_response_bearing_requests": 68,
+        "buttons_requests": 272,
+        "buttons_polytext8": 150,
+        "buttons_response_bearing_requests": 64
+      }
+    },
+    {
+      "id": "6-candidate-sha256:a65530e700ed4b5132305c2d539faefedc129f0609c11af8c8a07683d7ab631f",
+      "metrics": {
+        "form_initial_requests": 218,
+        "form_initial_polytext8": 115,
+        "form_initial_response_bearing_requests": 70,
+        "form_reopened_requests": 120,
+        "form_reopened_polytext8": 23,
+        "form_reopened_response_bearing_requests": 68,
+        "buttons_requests": 272,
+        "buttons_polytext8": 150,
+        "buttons_response_bearing_requests": 64
+      }
+    }
+  ]
+}

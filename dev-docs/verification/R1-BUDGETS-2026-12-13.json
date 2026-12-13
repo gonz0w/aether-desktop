@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "owners": [
+    209,
+    29,
+    226,
+    210
+  ],
+  "status": "Reference envelopes for matching workloads only. Release acceptance pending.",
+  "policy": "baseline maximum + max(range, counter quantum); null means no envelope",
+  "profiles": {
+    "desktop-session-v1": {
+      "receipt": "R1-BASELINE-2026-10-26-DESKTOP.json",
+      "sha256": "49b6f3b5d1f1572cfaa5cc2cc758e8fbffffdd4c55a9d75306bc03cc48f1aa6d",
+      "limits": {
+        "startup_ready_ms": 128.2051370001227,
+        "synthetic_key_echo_median_ms": 0.4181889999017585,
+        "synthetic_key_echo_max_ms": 1.2951709999242667,
+        "idle_sampled_rss_peak_kib": null,
+        "idle_sampled_pss_peak_kib": null,
+        "idle_observed_cpu_ms": null,
+        "true_idle_wakeups": null,
+        "kernel_charged_peak_bytes": null
+      }
+    },
+    "minimal-instrumented-v1": {
+      "receipt": "R1-BASELINE-2026-10-26-MINIMAL.json",
+      "sha256": "2c80b2d8dff6056a75e6357fdc772ea273eccde17b19c0116dc001399dcc007c",
+      "limits": {
+        "idle_command_median_ms": 0.43641800000000003,
+        "idle_command_p95_ms": 0.46904399999999996,
+        "idle_scheduled_10ms_median_ms": 14.831341499999999,
+        "idle_core_cpu_seconds": 0.05,
+        "idle_core_hwm_kib": 7256,
+        "title_command_median_ms": 0.4080214999999999,
+        "title_command_p95_ms": 1.018128,
+        "title_scheduled_10ms_median_ms": 12.429728999999998,
+        "title_core_cpu_seconds": 0.1700000000000001,
+        "title_core_hwm_kib": 7256,
+        "resize_command_median_ms": 0.2843565,
+        "resize_command_p95_ms": 0.406377,
+        "resize_scheduled_10ms_median_ms": 12.613084,
+        "resize_core_cpu_seconds": 0.21000000000000005,
+        "resize_core_hwm_kib": 7256
+      }
+    },
+    "drawing-colorset-lifecycle-xvfb": {
+      "receipt": "R1-DRAWING-2026-12-13-CONTROL.json",
+      "sha256": "7b6a023e3810389d62b5973e7a45c4119ae5e12320b81fc74f7e54addd5df7f5",
+      "limits": {
+        "form_initial_requests": 219,
+        "form_initial_polytext8": 116,
+        "form_initial_response_bearing_requests": 71,
+        "form_reopened_requests": 121,
+        "form_reopened_polytext8": 24,
+        "form_reopened_response_bearing_requests": 69,
+        "buttons_requests": 273,
+        "buttons_polytext8": 151,
+        "buttons_response_bearing_requests": 65
+      }
+    }
+  }
+}

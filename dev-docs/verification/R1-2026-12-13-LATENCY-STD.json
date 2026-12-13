@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "desktop-feature-build",
+    "workload": "minimal-instrumented",
+    "workload_version": "v1",
+    "config": "Style * TileCascadePlacement, DefaultFont xft:DejaVu Sans:size=10, StartFunction module FvwmMFL, idle/title/resize, 10000 requests/s, 8 warmup + 128 Echo and Schedule 10 Echo pairs per case",
+    "source_scope": "installed production source at PR443 plus test link correction",
+    "artifact_scope": "staged fvwm3, FvwmMFL",
+    "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb 1280x720x24",
+    "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+    "instrumentation": "sha256:c2d45c78e9516dbc0db17c2fea09dc7307d8203baa0cd3bcb44d6f056e302dbc",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "disabled",
+      "settings-portal": "disabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "sha256:3ce8adc99618fbd9c57391d36c4f73e31c7df7717a8990b243c0228e86968403",
+  "metrics": {
+    "idle_command_p95": {
+      "unit": "ms",
+      "scope": "idle workload, commands to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "idle_timer_p95": {
+      "unit": "ms",
+      "scope": "idle workload, scheduled_10ms to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "title_command_p95": {
+      "unit": "ms",
+      "scope": "title workload, commands to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "title_timer_p95": {
+      "unit": "ms",
+      "scope": "title workload, scheduled_10ms to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "resize_command_p95": {
+      "unit": "ms",
+      "scope": "resize workload, commands to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "resize_timer_p95": {
+      "unit": "ms",
+      "scope": "resize workload, scheduled_10ms to MFL reply, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "wm_hwm": {
+      "unit": "KiB",
+      "scope": "core VmHWM through last workload sample, MFL excluded",
+      "coverage": "complete",
+      "quantum": 4
+    }
+  },
+  "runs": [
+    {
+      "id": "latency-std-1",
+      "metrics": {
+        "idle_command_p95": 0.442333,
+        "idle_timer_p95": 14.163417,
+        "title_command_p95": 0.727333,
+        "title_timer_p95": 13.273875,
+        "resize_command_p95": 0.416583,
+        "resize_timer_p95": 13.891625,
+        "wm_hwm": 7640
+      }
+    },
+    {
+      "id": "latency-std-2",
+      "metrics": {
+        "idle_command_p95": 0.447375,
+        "idle_timer_p95": 14.169875,
+        "title_command_p95": 0.907375,
+        "title_timer_p95": 13.334792,
+        "resize_command_p95": 0.367,
+        "resize_timer_p95": 13.850417,
+        "wm_hwm": 7636
+      }
+    },
+    {
+      "id": "latency-std-3",
+      "metrics": {
+        "idle_command_p95": 0.414333,
+        "idle_timer_p95": 14.003959,
+        "title_command_p95": 0.822333,
+        "title_timer_p95": 13.15925,
+        "resize_command_p95": 0.325833,
+        "resize_timer_p95": 13.89,
+        "wm_hwm": 7636
+      }
+    }
+  ]
+}

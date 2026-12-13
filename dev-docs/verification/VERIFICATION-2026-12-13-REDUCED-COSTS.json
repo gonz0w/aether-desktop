@@ -1,0 +1,4140 @@
+{
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "source_tgz_sha256": "9ff4fbedc9c98fa7eacd04d0e919e198c93b763e3e0a89a0d98252401351ba71",
+  "measured_changes_sha256": {
+    "modules/FvwmForm/meson.build": "51db76848fc5922c5f4575bf62c392c1c03d506059bf561c8837700dee2f413b",
+    "tests/meson.build": "288b915928093e797ace5cb7eacb5e4aa9c327a8160ee77b875d497d3d0950e2"
+  },
+  "observer_sha256": {
+    "core_cost_live": "2a861c2ddc6e82ebb3a88a205ff1e2b1fadcbaf712afc063b7703cb20751a7a0",
+    "session_observer": "c9fdac13a4769992bce2d254465be3e200736f1a53872287439845bfb4bd1750",
+    "responsiveness_profile": "205d2c9d190c772290e5e6bc22b6a8c7dda7bd0c2cd544a04b2f92f1e0834c6e",
+    "geometry_transition_live": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+    "live_x_harness": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c"
+  },
+  "raw_manifest_sha256": "c6e873e66d12d46670465a7d213d14acb76d507e480e9feda0bcf6f74ab8169b",
+  "inventory_sha256": "8985eacf0260c5bf7f826e6467e84171537352b893103fc9671e6270573f662a",
+  "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb 1280x720x24",
+  "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+  "profiles": {
+    "min": {
+      "parent": null,
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "disabled",
+        "freetype": "disabled",
+        "iconv": "disabled",
+        "nls": "disabled",
+        "png": "disabled",
+        "sm": "disabled",
+        "svg": "disabled",
+        "xcursor": "disabled",
+        "xfixes": "disabled",
+        "xpm": "disabled",
+        "xrender": "disabled",
+        "live-x-tests": false,
+        "session-dbus": "disabled",
+        "text-graphemes": "disabled",
+        "lucide-menu-icons": false,
+        "settings-portal": false
+      },
+      "effective": {
+        "bidi": "disabled",
+        "freetype": "disabled",
+        "iconv": "disabled",
+        "nls": "disabled",
+        "png": "disabled",
+        "sm": "disabled",
+        "svg": "disabled",
+        "xcursor": "disabled",
+        "xfixes": "disabled",
+        "xpm": "disabled",
+        "xrender": "disabled",
+        "text-graphemes": "disabled",
+        "session-dbus": "disabled",
+        "settings-portal": "disabled",
+        "lucide-menu-icons": "disabled"
+      },
+      "config_sha256": "da144db9343a21293f81f41f33d3b1213be4b6841d8ac67ae0fd025949428d18",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "libpng": "1.6.59",
+        "m": "unknown"
+      },
+      "passed": [
+        "image-safety",
+        "monitor-scale",
+        "flocale-font-ref",
+        "colorset-store",
+        "colorset-api",
+        "image-input",
+        "image-svg-client",
+        "module-ui-scale",
+        "form-scale",
+        "text-grapheme",
+        "resource-profile-report",
+        "form-accessibility"
+      ],
+      "totals": {
+        "bss": 238533856,
+        "bytes": 88330549,
+        "count": 100,
+        "data": 1493725,
+        "elfs": 36,
+        "libraries": 22,
+        "library_bytes": 8115160,
+        "links": 0,
+        "text": 45524137
+      },
+      "delta": null,
+      "added_libraries": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+        "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "inventory_digest": "d566c4028df00aaa30d4fc1926af5c088b845cc581a1419b562ba1a10d30a72d",
+      "executables": {
+        "fvwm3": {
+          "bss": 469888,
+          "bytes": 5980176,
+          "data": 36028,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "74060feaa7128302bc36154cb7ff1fd4b0745fe2e3cd5a5d73305a10d4e134c2",
+          "text": 1168315
+        },
+        "FvwmForm": {
+          "bss": 24528,
+          "bytes": 1787152,
+          "data": 67648,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "60c98f94e09ae67ca97a1993705dd66e5042d87bdae9f80e1ca930c65e5e6dfb",
+          "text": 413052
+        },
+        "FvwmButtons": {
+          "bss": 16696,
+          "bytes": 1666640,
+          "data": 11056,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "ee535c26085a2d9d9e6a58b498eb7eaa9fb61b519c9ccb7ed0a811570c05ba3e",
+          "text": 398614
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "21184b89e4702aac8ffc9c1bc7551a26816a4e9fa0847cffcd4f026f8b478822",
+          "text": 108929
+        }
+      },
+      "added": [
+        "usr/local/bin/FvwmCommand",
+        "usr/local/bin/FvwmPrompt",
+        "usr/local/bin/fvwm-clipboard",
+        "usr/local/bin/fvwm-file-browser",
+        "usr/local/bin/fvwm-menu-desktop",
+        "usr/local/bin/fvwm-menu-directory",
+        "usr/local/bin/fvwm-menu-xlock",
+        "usr/local/bin/fvwm-perllib",
+        "usr/local/bin/fvwm-pinboard",
+        "usr/local/bin/fvwm-root",
+        "usr/local/bin/fvwm-session",
+        "usr/local/bin/fvwm3",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAnimate",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAuto",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmBacker",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmDesktop",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmEvent",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIconMan",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIdent",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmMFL",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPager",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPerl",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPinboard",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmRearrange",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmScript",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTalk",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-worker",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-file-transfer",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-startup-launch",
+        "usr/local/share/applications/fvwm-file-browser.desktop",
+        "usr/local/share/fvwm3/ConfigFvwmBacker",
+        "usr/local/share/fvwm3/ConfigFvwmButtons",
+        "usr/local/share/fvwm3/ConfigFvwmDefaults",
+        "usr/local/share/fvwm3/ConfigFvwmIconMan",
+        "usr/local/share/fvwm3/ConfigFvwmIdent",
+        "usr/local/share/fvwm3/ConfigFvwmPager",
+        "usr/local/share/fvwm3/FvwmForm-Capture",
+        "usr/local/share/fvwm3/FvwmForm-Desktop",
+        "usr/local/share/fvwm3/FvwmForm-Form",
+        "usr/local/share/fvwm3/FvwmForm-QuitVerify",
+        "usr/local/share/fvwm3/FvwmForm-Rlogin",
+        "usr/local/share/fvwm3/FvwmForm-RootCursor",
+        "usr/local/share/fvwm3/FvwmForm-Talk",
+        "usr/local/share/fvwm3/FvwmForm-TalkHelp",
+        "usr/local/share/fvwm3/FvwmForm-XDGMenuHelp",
+        "usr/local/share/fvwm3/FvwmForm-XDGOptionsHelp",
+        "usr/local/share/fvwm3/FvwmScript-BaseConfig",
+        "usr/local/share/fvwm3/FvwmScript-BellSetup",
+        "usr/local/share/fvwm3/FvwmScript-Buttons",
+        "usr/local/share/fvwm3/FvwmScript-Colorset",
+        "usr/local/share/fvwm3/FvwmScript-ComExample",
+        "usr/local/share/fvwm3/FvwmScript-Date",
+        "usr/local/share/fvwm3/FvwmScript-FileBrowser",
+        "usr/local/share/fvwm3/FvwmScript-Find",
+        "usr/local/share/fvwm3/FvwmScript-KeyboardSetup",
+        "usr/local/share/fvwm3/FvwmScript-PointerSetup",
+        "usr/local/share/fvwm3/FvwmScript-Quit",
+        "usr/local/share/fvwm3/FvwmScript-ScreenDump",
+        "usr/local/share/fvwm3/FvwmScript-ScreenSetup",
+        "usr/local/share/fvwm3/FvwmScript-WidgetDemo",
+        "usr/local/share/fvwm3/default-config/config",
+        "usr/local/share/fvwm3/default-config/desktop.fvwm",
+        "usr/local/share/fvwm3/default-config/fvwm-x.png",
+        "usr/local/share/fvwm3/default-config/palettes.json",
+        "usr/local/share/fvwm3/default-config/wallpapers/dune-dark.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/dune-light.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/grove-dark.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/grove-light.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/ink-dark.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/ink-light.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/slate-dark.png",
+        "usr/local/share/fvwm3/default-config/wallpapers/slate-light.png",
+        "usr/local/share/fvwm3/fvwm-menu-desktop-config.fpl",
+        "usr/local/share/fvwm3/fvwm-script-ComExample",
+        "usr/local/share/fvwm3/perllib/FVWM/Commands.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Constants.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Event.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/EventNames.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Module.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Module/Terminal.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Module/Toolkit.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/Colorsets.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/GlobalConfig.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/ModuleConfig.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/PageInfo.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/Scheduler.pm",
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/WindowList.pm",
+        "usr/local/share/fvwm3/perllib/General/FileSystem.pm",
+        "usr/local/share/fvwm3/perllib/General/Parse.pm",
+        "usr/local/share/xsessions/fvwm3.desktop"
+      ],
+      "changed": [],
+      "byte_changes": {},
+      "file_pins": {
+        "usr/local/bin/FvwmCommand": [
+          4692208,
+          "4099f88f4d85b88445edebe3314d51c51ecba699cdb55bdc0f08af94309e006d"
+        ],
+        "usr/local/bin/FvwmPrompt": [
+          5072801,
+          "cb00931310d15bfa5bebfbc6eec98687a11f757599e4b2c1e7859160d03db8e1"
+        ],
+        "usr/local/bin/fvwm-clipboard": [
+          4943599,
+          "2738b1a97358d09d4894a991ad103005ade585d9838a6994b7b2b14bc05cf6b4"
+        ],
+        "usr/local/bin/fvwm-file-browser": [
+          6704512,
+          "672590fef6e31f718e7bc76ffa04cd04f1e5e36d582c8b5cc6f224fca3031f18"
+        ],
+        "usr/local/bin/fvwm-menu-desktop": [
+          5552284,
+          "0c329fe58cdd47cf1ee11bfd471baeb403cece9d97bfddaba698c5ba0bada823"
+        ],
+        "usr/local/bin/fvwm-menu-directory": [
+          5517835,
+          "ce1a5cc844e0f2c5fe2a9a28a9e28309c66a45556a07f53a6a4a2096ce027861"
+        ],
+        "usr/local/bin/fvwm-menu-xlock": [
+          3395454,
+          "c9aac20c7672585416436e1f602a5bbbddadf1775e8ae447a85a0f1a55f44525"
+        ],
+        "usr/local/bin/fvwm-perllib": [
+          15953,
+          "b0ecd4f57a5498ee90d4472c2d105c35ff72545a75f8eefc0a2dbd51f119b101"
+        ],
+        "usr/local/bin/fvwm-pinboard": [
+          6191158,
+          "2de33f49c6437170fa8919ec4c47dfef6d6337aec03cdfa772535957cf4b655c"
+        ],
+        "usr/local/bin/fvwm-root": [
+          918408,
+          "c026b9c0743ed7d4b43dd9ef9873531fe70a49b754b22470a99cfde7529916ac"
+        ],
+        "usr/local/bin/fvwm-session": [
+          5403044,
+          "c6b7f55666974d5054196e5df569b532262c9f71daf4aa6682680d5193bf1cc1"
+        ],
+        "usr/local/bin/fvwm3": [
+          5980176,
+          "74060feaa7128302bc36154cb7ff1fd4b0745fe2e3cd5a5d73305a10d4e134c2"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAnimate": [
+          749888,
+          "20ac8b28d4256f40d1c468b6a97934c4ae7c460a3a4db50ba8a52e14aeacc383"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAuto": [
+          167464,
+          "61dca8d474078dcc87475cbf71c8d810b5262f3bd2199ffff6ae68c5e174c44a"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmBacker": [
+          966656,
+          "a1397a964e4fa4f17a81a3a759e0d12129c961e9de34abf73559969caaa3ca09"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": [
+          1666640,
+          "ee535c26085a2d9d9e6a58b498eb7eaa9fb61b519c9ccb7ed0a811570c05ba3e"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmDesktop": [
+          7005026,
+          "75803904b5995b747cf88d716168e17367129636afe6efaeb627b917b35c5c41"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmEvent": [
+          170696,
+          "dee8009d7e38897168fb74c4cba8b280d2fb4e43bcce8a3b5c28c6e8ee9d92d9"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": [
+          1787152,
+          "60c98f94e09ae67ca97a1993705dd66e5042d87bdae9f80e1ca930c65e5e6dfb"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIconMan": [
+          1589400,
+          "55ad3acabf96004b5f1070c47a45fd44e4158b20a6fd25f981aff999b4e13b36"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIdent": [
+          1232768,
+          "b80e88c5c5854e76e0bd19f6f8348af406dbbcb2160c0f80e0311d70404dc3f5"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmMFL": [
+          464376,
+          "21184b89e4702aac8ffc9c1bc7551a26816a4e9fa0847cffcd4f026f8b478822"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPager": [
+          1445776,
+          "ba57ba4f13d4e5f5d3d2ea76f43572ef7f1c02c3a1a2ffc74444cb943984f6d2"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPerl": [
+          27741,
+          "1b944645e48e7fa435feb1eb3bab00b5a6a8c3aac13167e69513210e0cfdb226"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPinboard": [
+          1249720,
+          "4f11bdb8629d8d8121321f453cd6566d5aa7ad430bfcca4804c535df13bcc8ec"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmRearrange": [
+          472704,
+          "76fb7bc1145d2d45e56ec58666449cb6c293c86c081f2a44a2db170c80369eb6"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmScript": [
+          2073232,
+          "91aa30dcfc7b5baf678ae88a101b062f1838e6068e1bba9c2a9623a3525d964a"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTalk": [
+          154,
+          "0d0c831a216b809c8206f163d69c2ad2b6e183d560fb3d332ae4c1c28fa0ad91"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray": [
+          1567944,
+          "ae8d2c8b79057f07c95213ee88c83f451f3e3c869d78fcf12fb178638fe02e0e"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture": [
+          399488,
+          "441322e8ddabf2152e2decbb631c6bd81801c54bc0f4da2028f0d66901b3bbff"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture": [
+          81864,
+          "52ddaa2719650e67c187111eac06566de56e6ecae8648b9e0c9a7bf2b58c313c"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-worker": [
+          6634009,
+          "32ca10b5135f513bfcbbbc5815a9613eb546aea15d78a6e46efe22ffd1f3040a"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-file-transfer": [
+          375288,
+          "1b4138e7fb15efa81cdc6e6b25825b4c2b88e11e632a13c26330b95d4f6c5ac0"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": [
+          149552,
+          "ca510e1b82fc253e99c9298673062022d23e3e2b0f11133d199fb194ee2d41a8"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings": [
+          172248,
+          "9b2389dd342824c45ab8cc2d4a945e1f5f02b13af84cfc95b679ae6f99685b3f"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus": [
+          75656,
+          "480c39457bec0d1b3e39620e53b6a7a040e03e46d34dd552afb308fc9fabc663"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal": [
+          73424,
+          "e9ac76b5fa2de8ef688a90cb3421416b17a70f2ce470b2c255a273480b7166d0"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-startup-launch": [
+          120032,
+          "fafc41640a1cd57081cdfed2c0bd4b24930fb5bf5622b0afff9560b2add21fe3"
+        ],
+        "usr/local/share/applications/fvwm-file-browser.desktop": [
+          335,
+          "e78e61f7773a28a52ea353acb630de4f5d4b9ff4bd4b8f2882598aaca7d6818c"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmBacker": [
+          281,
+          "b8c8bc8a07f1f5b32ccfbe7290f1339fca21bfd091623f13c4c6239dc3a0412d"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmButtons": [
+          1873,
+          "24e20a6cb135d5e8005bab8f9ad8e1987789a4c2de043f112b40bf107d5491d1"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmDefaults": [
+          6141,
+          "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmIconMan": [
+          1056,
+          "c514a86b4c0156a2c3a5694323f677b428f3827fe0f64de92c9278f73281563d"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmIdent": [
+          259,
+          "af59f8df02a4d150e5aa65deb279c58ee4f30d026c94f5c1daf246669cd3232f"
+        ],
+        "usr/local/share/fvwm3/ConfigFvwmPager": [
+          772,
+          "450b0cd942d007040b805e48e32b3857fbaafd38a8d4749b2f07df0156b7ebcb"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-Capture": [
+          1690,
+          "44330abe13640f1e3cae083e2e9009e71c86c1cb7b77c54b9891165aaf754914"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-Desktop": [
+          2526,
+          "a12909ba5c27088da021ab50cdb4f60697ff04bfa5bc8618be245de23a5a9d94"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-Form": [
+          4772,
+          "da3cba4d2713a15d9a0012bf85b07f5e3e521c8aa0deb49a8ea8a2e47866273c"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-QuitVerify": [
+          757,
+          "aef9c9b0630cae725494ce0c7564b004c486fe35eb0508b7e22a888c441ab118"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-Rlogin": [
+          1868,
+          "f3997e356c2d01692a2173a67f9e0ed4bafc71e268ee81fc3a53f842b1a30643"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-RootCursor": [
+          10280,
+          "8293c74ab95be1ec7be44bbaddc47267185f1c8c04fb98e5a7cdcd46196b088f"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-Talk": [
+          1002,
+          "c1bc797fe12e5603d8099c119a2fc4948872f7a83d700d0788873d20f9edcd51"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-TalkHelp": [
+          1233,
+          "aa29075262343f5e97ddccc6c47e6b8793a3a306767180f66fd7995a1d3b0c28"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-XDGMenuHelp": [
+          4178,
+          "7c4ec35c5751fc46ddc66308cf9e8724057612563bcdcbf18d4ddf81b7ec6231"
+        ],
+        "usr/local/share/fvwm3/FvwmForm-XDGOptionsHelp": [
+          8544,
+          "41af4c236e52bb7360508e85abc0bb725b22dd7f89eaa4189989dd28e59dd1a6"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-BaseConfig": [
+          26943,
+          "13b46bd93eee8dd71aefa62b07a769e5d623a4be8076753c572087e2662d805d"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-BellSetup": [
+          3267,
+          "2215f3fad7670667560434a77d719994290f61288ba34a0d9046990badcbe622"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-Buttons": [
+          4911,
+          "ded19e25c9298a1e828b30a16d3b15adec93e1214b043cd1fe574b0ecffc2ee0"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-Colorset": [
+          6249,
+          "25659d8a915c58edbaead229fc51997c69f837f4fa811a9b1411c5825e6fb86d"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-ComExample": [
+          3392,
+          "7d10b58db134058c7c8a87f331e7dfcc1fcbe53fa847600049a4d74d9e661571"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-Date": [
+          6269,
+          "cdf93562c3ac36e912021a4250ea4399d13e466865e78eaee0a34afc60b8940e"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-FileBrowser": [
+          4269,
+          "2b3d10b39788898045d1643d5f19e4cb9debdb650680668eedd7975568c8cb3a"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-Find": [
+          3222,
+          "3efc4987e43b02d2e8193f7e43c629b5fd0c6746fc241fb170a1953fdb831bfd"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-KeyboardSetup": [
+          3233,
+          "720a0ac1b869310726bace64a9e8abdf27efeaceba271276986a76622f7d2752"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-PointerSetup": [
+          3258,
+          "c3810b0403161826305a40ebc783ab52ea4cd6ab03757cbf7d266ad1882a8c6a"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-Quit": [
+          3162,
+          "8d75ed624e625c8dfc619bc6c7b1a13c4b9c69dd1bffc8a7c44476681049c10e"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-ScreenDump": [
+          4131,
+          "8962dd291df5abeb315ed07311a964ab3c6bf9e17d505e51e00f8f793bd12939"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-ScreenSetup": [
+          12633,
+          "e11df9b6d1ea8ae1339007f0e3225ac504a7c9512f967b44a2bfc6986af5a351"
+        ],
+        "usr/local/share/fvwm3/FvwmScript-WidgetDemo": [
+          3908,
+          "7b67ad8f2d029ad883c525a7e03545ff16849e7baecb17393d1505a59cfcc410"
+        ],
+        "usr/local/share/fvwm3/default-config/config": [
+          2079,
+          "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d"
+        ],
+        "usr/local/share/fvwm3/default-config/desktop.fvwm": [
+          10391,
+          "134e5b5a5b5b7d72c92b93249b74c68a1627173873db5269bd78be4d09ea8c39"
+        ],
+        "usr/local/share/fvwm3/default-config/fvwm-x.png": [
+          277,
+          "3046077cb00db0a262ce3e3afd13559c4075bb52164dad7a296fb4288568a322"
+        ],
+        "usr/local/share/fvwm3/default-config/palettes.json": [
+          1504,
+          "aa6145894b04908768f6556b904e8d139de384d0935c15028d7853662a741d96"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/dune-dark.png": [
+          16845,
+          "731d2ff23975ec4f2eedb5d4c39b9549703782f1cd419f2ea238e0191eacbda1"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/dune-light.png": [
+          16847,
+          "3bdc776292b00122746304285ac11356866675dcccd787029aea6e30adb9163a"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/grove-dark.png": [
+          16880,
+          "d9ca2fa1c1589c4243a25b7f324f2f8e22e3dc0f91b551dc81c12dc04d11fa1b"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/grove-light.png": [
+          16881,
+          "b6971b15450a89c8ab4148784a039fd7471b9e2f73b37c7c1e5bfcd16470c4b2"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/ink-dark.png": [
+          16883,
+          "9b0820261bf4a04beeb35cf3aeee7688772db19da283d39c3d63b92411115f4b"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/ink-light.png": [
+          16882,
+          "ea82f72c1782e3f3ce36cc5f2f0a10e573a0ca00078c30d5163be0c17d8cea66"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/slate-dark.png": [
+          16880,
+          "662a472394348a9a0c717035e770109a784991d7149a03146a7e76aa2a59ff87"
+        ],
+        "usr/local/share/fvwm3/default-config/wallpapers/slate-light.png": [
+          16879,
+          "7760289ba08357ecfef329ca6fd5ebec56c2bcc826361be1af644bbdbfd8e9bf"
+        ],
+        "usr/local/share/fvwm3/fvwm-menu-desktop-config.fpl": [
+          481,
+          "663bb6cdf80b88557de738d193d094aeaf303c0b1697043ef87bbde81fba6f71"
+        ],
+        "usr/local/share/fvwm3/fvwm-script-ComExample": [
+          2759030,
+          "e38a630eb69b94330334ce836c18fbc3874dd11a5940888884e151d058ed98a0"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Commands.pm": [
+          21737,
+          "3440ac01ee5557c2380ebbee0f0a3b415267799f916be9372b5aa8cc09921790"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Constants.pm": [
+          4760,
+          "29a11aa52c4a50b0f595317a78fba974a2494577e9ada01ba97d04bcbd0c5b8e"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Event.pm": [
+          8101,
+          "972112e51a206aa8012e12d4f20aca7a0093af026eeb862c1eaef2ef7b74f090"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/EventNames.pm": [
+          19518,
+          "fde1a1febaf2a63b180203c7a42db58fc156b782c30e7814abf6ed3a8107c358"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Module.pm": [
+          35793,
+          "13781efbd0d24a38f5cb2b082c7588da218925d5bc6d2f959b57d56a42e7dd00"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Module/Terminal.pm": [
+          5876,
+          "3b9f869ada6154b44cd7cd527aa7f376ce0774f4093ddedc5526264975b788e9"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Module/Toolkit.pm": [
+          7843,
+          "8c766650d9f67dc8b282aa0af9f1027cadf7fd31e0fd3a59dafe7c1574fa738f"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker.pm": [
+          11587,
+          "af975b89d3f52e471c972f31a5c424092a3be2f9a3af7956563990636c6c73b1"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/Colorsets.pm": [
+          4859,
+          "e4f751c393a4db52eee4da79d08aec35ced7e7a68f79d42324e335cad9b1d05a"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/GlobalConfig.pm": [
+          3018,
+          "fbed356dc39eead66fdf32672ed7f43baeb6f49fdd72cee84ee555719b3673cd"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/ModuleConfig.pm": [
+          5341,
+          "33c3f2a8923b9a85c1edd6657f2a3d0f99fc4baaa7e13fb3c00b9973f3b6abd9"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/PageInfo.pm": [
+          3563,
+          "1d5af52fdd3887e5121654d105d5d54be5080c322e8359fdc1f85582728a4384"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/Scheduler.pm": [
+          7192,
+          "b54bf8a89faeea2109f6b8c71f1fe4fa3f7d21c000d15aa63b0003adde0d4e9c"
+        ],
+        "usr/local/share/fvwm3/perllib/FVWM/Tracker/WindowList.pm": [
+          9989,
+          "241dd4b1515fbb4c08ffc5738f1080d5dfce920ebe3c66896055aa520a98fc5f"
+        ],
+        "usr/local/share/fvwm3/perllib/General/FileSystem.pm": [
+          24370,
+          "ddce93c5fb8cd9183ecf869cd4b6f5eeddaf588286fc3e7cf90d9ecb6b1c4d1d"
+        ],
+        "usr/local/share/fvwm3/perllib/General/Parse.pm": [
+          5299,
+          "bd8654c8929cdb269ccd99cfc4fcfda2f561c336bc26d0cf3c8e9c847d8ae7f1"
+        ],
+        "usr/local/share/xsessions/fvwm3.desktop": [
+          220,
+          "302d2efc78d1c735acae051b1579e619e6b2ce13ceed1dd032791e17d705eb8e"
+        ]
+      }
+    },
+    "std": {
+      "parent": "min",
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "auto",
+        "freetype": "auto",
+        "iconv": "auto",
+        "nls": "auto",
+        "png": "enabled",
+        "sm": "auto",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "auto",
+        "xpm": "auto",
+        "xrender": "enabled",
+        "live-x-tests": false,
+        "session-dbus": "disabled",
+        "text-graphemes": "disabled",
+        "lucide-menu-icons": false,
+        "settings-portal": false
+      },
+      "effective": {
+        "bidi": "enabled",
+        "freetype": "enabled",
+        "iconv": "enabled",
+        "nls": "enabled",
+        "png": "enabled",
+        "sm": "enabled",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "enabled",
+        "xpm": "enabled",
+        "xrender": "enabled",
+        "text-graphemes": "disabled",
+        "session-dbus": "disabled",
+        "settings-portal": "disabled",
+        "lucide-menu-icons": "disabled"
+      },
+      "config_sha256": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "freetype2": "26.1.20",
+        "fribidi": "1.0.13",
+        "iconv": "unknown",
+        "intl": "unknown",
+        "libpng": "1.6.59",
+        "librsvg-2.0": "2.58.0",
+        "cairo": "1.18.0",
+        "sm": "1.2.3",
+        "xcursor": "1.2.1",
+        "xfixes": "6.0.0",
+        "xpm": "3.5.17",
+        "xrender": "0.9.10",
+        "m": "unknown"
+      },
+      "passed": [
+        "image-safety",
+        "monitor-scale",
+        "flocale-font-ref",
+        "colorset-store",
+        "colorset-api",
+        "png-setup-recovery",
+        "image-input",
+        "image-svg-render",
+        "image-svg-client",
+        "resource-profile-report",
+        "module-ui-scale",
+        "form-scale",
+        "text-grapheme",
+        "form-accessibility"
+      ],
+      "totals": {
+        "bss": 238536696,
+        "bytes": 90560636,
+        "count": 111,
+        "data": 1519469,
+        "elfs": 36,
+        "libraries": 59,
+        "library_bytes": 63666368,
+        "links": 0,
+        "text": 46108470
+      },
+      "delta": {
+        "bss": 2840,
+        "bytes": 2230087,
+        "count": 11,
+        "data": 25744,
+        "elfs": 0,
+        "libraries": 37,
+        "library_bytes": 55551208,
+        "links": 0,
+        "text": 584333
+      },
+      "added_libraries": [
+        "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+        "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libblkid.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2.11800.0",
+        "/usr/lib/aarch64-linux-gnu/libcairo.so.2.11800.0",
+        "/usr/lib/aarch64-linux-gnu/libdatrie.so.1.4.0",
+        "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4",
+        "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1",
+        "/usr/lib/aarch64-linux-gnu/libgdk_pixbuf-2.0.so.0.4200.10",
+        "/usr/lib/aarch64-linux-gnu/libgio-2.0.so.0.8000.0",
+        "/usr/lib/aarch64-linux-gnu/libglib-2.0.so.0.8000.0",
+        "/usr/lib/aarch64-linux-gnu/libgmodule-2.0.so.0.8000.0",
+        "/usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0.8000.0",
+        "/usr/lib/aarch64-linux-gnu/libgraphite2.so.3.2.1",
+        "/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0.60830.0",
+        "/usr/lib/aarch64-linux-gnu/libicudata.so.74.2",
+        "/usr/lib/aarch64-linux-gnu/libicuuc.so.74.2",
+        "/usr/lib/aarch64-linux-gnu/libjpeg.so.8.2.2",
+        "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+        "/usr/lib/aarch64-linux-gnu/libmount.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libpango-1.0.so.0.5200.1",
+        "/usr/lib/aarch64-linux-gnu/libpangocairo-1.0.so.0.5200.1",
+        "/usr/lib/aarch64-linux-gnu/libpangoft2-1.0.so.0.5200.1",
+        "/usr/lib/aarch64-linux-gnu/libpcre2-8.so.0.11.2",
+        "/usr/lib/aarch64-linux-gnu/libpixman-1.so.0.42.2",
+        "/usr/lib/aarch64-linux-gnu/librsvg-2.so.2.50.0",
+        "/usr/lib/aarch64-linux-gnu/libselinux.so.1",
+        "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33",
+        "/usr/lib/aarch64-linux-gnu/libthai.so.0.3.1",
+        "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb-render.so.0.0.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb-shm.so.0.0.0",
+        "/usr/lib/aarch64-linux-gnu/libxml2.so.2.9.14"
+      ],
+      "inventory_digest": "f87622b08bf851448b59660a1aed5a3b734c484dd01b66d010b5c9f17b8923ba",
+      "executables": {
+        "fvwm3": {
+          "bss": 470640,
+          "bytes": 6106424,
+          "data": 38628,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "text": 1218817
+        },
+        "FvwmForm": {
+          "bss": 24736,
+          "bytes": 2000640,
+          "data": 70240,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "bcbd028dd45687b85e85aed5502df654aed832e7391d2ec6f2b628b7526165ef",
+          "text": 469269
+        },
+        "FvwmButtons": {
+          "bss": 16952,
+          "bytes": 1896624,
+          "data": 13872,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "f2de769b2f349334a53307e44b432e84eacd2ef08ea9b41f90cd9c211cb0a73c",
+          "text": 460835
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+          "text": 108929
+        }
+      },
+      "added": [
+        "usr/local/share/locale/ar/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/da/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/de/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/es/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/fr/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/ka/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/ru/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/sv_SE/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/uk/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/zh_CN/LC_MESSAGES/fvwm3.mo",
+        "usr/local/share/locale/zh_TW/LC_MESSAGES/fvwm3.mo"
+      ],
+      "changed": [
+        "usr/local/bin/fvwm-menu-desktop",
+        "usr/local/bin/fvwm-menu-directory",
+        "usr/local/bin/fvwm-root",
+        "usr/local/bin/fvwm3",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAnimate",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmBacker",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmDesktop",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIconMan",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIdent",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmMFL",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPager",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPinboard",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmRearrange",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmScript",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings"
+      ],
+      "byte_changes": {
+        "usr/local/share/locale/ar/LC_MESSAGES/fvwm3.mo": 656,
+        "usr/local/share/locale/da/LC_MESSAGES/fvwm3.mo": 6321,
+        "usr/local/share/locale/de/LC_MESSAGES/fvwm3.mo": 6410,
+        "usr/local/share/locale/es/LC_MESSAGES/fvwm3.mo": 3937,
+        "usr/local/share/locale/fr/LC_MESSAGES/fvwm3.mo": 6749,
+        "usr/local/share/locale/ka/LC_MESSAGES/fvwm3.mo": 22722,
+        "usr/local/share/locale/ru/LC_MESSAGES/fvwm3.mo": 3258,
+        "usr/local/share/locale/sv_SE/LC_MESSAGES/fvwm3.mo": 2899,
+        "usr/local/share/locale/uk/LC_MESSAGES/fvwm3.mo": 17216,
+        "usr/local/share/locale/zh_CN/LC_MESSAGES/fvwm3.mo": 2720,
+        "usr/local/share/locale/zh_TW/LC_MESSAGES/fvwm3.mo": 13343,
+        "usr/local/bin/fvwm-menu-desktop": 0,
+        "usr/local/bin/fvwm-menu-directory": 0,
+        "usr/local/bin/fvwm-root": 89096,
+        "usr/local/bin/fvwm3": 126248,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAnimate": 148160,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmBacker": 83064,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": 229984,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmDesktop": 0,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": 213488,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIconMan": 196280,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIdent": 204024,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmMFL": 0,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPager": 203920,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPinboard": 196768,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmRearrange": 0,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmScript": 233080,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray": 170344,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture": 3776,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture": 16712,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": 27984,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings": 928
+      },
+      "file_pins": {
+        "usr/local/share/locale/ar/LC_MESSAGES/fvwm3.mo": [
+          656,
+          "3ce214bf10685640d0f97df99db042934203caf3ed0855c441a267af2175479c"
+        ],
+        "usr/local/share/locale/da/LC_MESSAGES/fvwm3.mo": [
+          6321,
+          "04bc0c6bd297a402747b2af24af3df0d6bf1261249dd14c8a2abc5597a77e6da"
+        ],
+        "usr/local/share/locale/de/LC_MESSAGES/fvwm3.mo": [
+          6410,
+          "7be21d6e02d704a018e12eb34b02a156ea625e97f8928b4d2f89d910c1936c8f"
+        ],
+        "usr/local/share/locale/es/LC_MESSAGES/fvwm3.mo": [
+          3937,
+          "0486ea5f14a13b109a61fb63a25493eb223e3810ee66e5f8ee6f3274ec04e91e"
+        ],
+        "usr/local/share/locale/fr/LC_MESSAGES/fvwm3.mo": [
+          6749,
+          "9189a2c0aadfb1c9b56452b830fdcbdab9190f4dabab0ab7ca1d8b20d355af6d"
+        ],
+        "usr/local/share/locale/ka/LC_MESSAGES/fvwm3.mo": [
+          22722,
+          "424fcdcee1f9af8dd0a7d0833198d4e0115a69f354e680c3eb77d82d75cb1adf"
+        ],
+        "usr/local/share/locale/ru/LC_MESSAGES/fvwm3.mo": [
+          3258,
+          "fafa996bb868cf7d634f9bd29c491bae72d590ffb34d753e0bc1fcd16c954030"
+        ],
+        "usr/local/share/locale/sv_SE/LC_MESSAGES/fvwm3.mo": [
+          2899,
+          "3a6e6cdc6c8ec4410f80e937866289547fc10d7838acce32344422d51515584f"
+        ],
+        "usr/local/share/locale/uk/LC_MESSAGES/fvwm3.mo": [
+          17216,
+          "aac1803c92bd064be5088607990b7ac1e0daf90e1678fb2d2b83a0583702ddf8"
+        ],
+        "usr/local/share/locale/zh_CN/LC_MESSAGES/fvwm3.mo": [
+          2720,
+          "5ff4ef36a6ee1c75573ebaa1ee849b039e31a51257839225756a00df7310d7ca"
+        ],
+        "usr/local/share/locale/zh_TW/LC_MESSAGES/fvwm3.mo": [
+          13343,
+          "09980ba87ca28b05c7c8d0ff5efbd0c598028bb49df1c79fd258c093cfab1d87"
+        ],
+        "usr/local/bin/fvwm-menu-desktop": [
+          5552284,
+          "54eaf0bc2da513892652ac93022d960ffde49b64335e61501079b1bdd6a88295"
+        ],
+        "usr/local/bin/fvwm-menu-directory": [
+          5517835,
+          "09472de490df5fe389d117b2bc1387193a6585acc1916bd509b76702456d3c80"
+        ],
+        "usr/local/bin/fvwm-root": [
+          1007504,
+          "39a939389b26fcc8ad3d448851da4420f6cb8244f88392af09c3b6870252bb5c"
+        ],
+        "usr/local/bin/fvwm3": [
+          6106424,
+          "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmAnimate": [
+          898048,
+          "2eb2b9fcde7e55fee63e78ee1c57d8764c094ebeec2b3f1a510e59903fe1cec7"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmBacker": [
+          1049720,
+          "cbbbe3f4c84f300334f92ae3496429c1ef509f442a239a1c85864628a7c643f1"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": [
+          1896624,
+          "f2de769b2f349334a53307e44b432e84eacd2ef08ea9b41f90cd9c211cb0a73c"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmDesktop": [
+          7005026,
+          "f4a7238dd7d1ac2c8ed09cc57a28fe7559dc9d1da3ae8076ceaf5ec165d74bec"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": [
+          2000640,
+          "bcbd028dd45687b85e85aed5502df654aed832e7391d2ec6f2b628b7526165ef"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIconMan": [
+          1785680,
+          "3aa3d5e4ccaa8b1dbbc3ed486d0841d6600e00b15be5339ecae4cbad6517cefd"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmIdent": [
+          1436792,
+          "5203822bb536b182772d636ca7a2d06bcc21d5666c4424624f01ac01bcff88d3"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmMFL": [
+          464376,
+          "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPager": [
+          1649696,
+          "af2f43c91644e07ab515a7d828f009bf5c6dcdf7274b44357f2b2efc9cc138c5"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmPinboard": [
+          1446488,
+          "68289444e4b230b53016c7922e099a2c579a9ba4c77899471301e871bc34cc5c"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmRearrange": [
+          472704,
+          "8b25daab008b2fc0ff4ac166782d19449ea85bab03fce907a130fb3d91b2ad89"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmScript": [
+          2306312,
+          "436fc32cb8cac90a95344dcc543fa4c2ec8f096f20c3febfdb09220bca603023"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray": [
+          1738288,
+          "2ff8a69f00ee9812c4d0f870d5e90b8aa1d8651f762610dc11a743e02c323ac2"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture": [
+          403264,
+          "0d2d378dd70a8b615325400bc4b3bb79e6d33d98bac4cc33c4a1edc2d3b161a7"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture": [
+          98576,
+          "da8dcd6d48039e8329bf89677cdc0dcf2bbc6830e509736fd73408e0b8ee71a4"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": [
+          177536,
+          "4cf42c3870a7a975a56e1d09359572df99a179919d3a7ed8b6890ec3cf59b422"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings": [
+          173176,
+          "628a57ce1c45fc60715a4d9aefcacdbf374f77c0bd5c057088f542078cc772e2"
+        ]
+      }
+    },
+    "txt": {
+      "parent": "std",
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "auto",
+        "freetype": "auto",
+        "iconv": "auto",
+        "nls": "auto",
+        "png": "enabled",
+        "sm": "auto",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "auto",
+        "xpm": "auto",
+        "xrender": "enabled",
+        "live-x-tests": false,
+        "session-dbus": "disabled",
+        "text-graphemes": "enabled",
+        "lucide-menu-icons": false,
+        "settings-portal": false
+      },
+      "effective": {
+        "bidi": "enabled",
+        "freetype": "enabled",
+        "iconv": "enabled",
+        "nls": "enabled",
+        "png": "enabled",
+        "sm": "enabled",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "enabled",
+        "xpm": "enabled",
+        "xrender": "enabled",
+        "text-graphemes": "enabled",
+        "session-dbus": "disabled",
+        "settings-portal": "disabled",
+        "lucide-menu-icons": "disabled"
+      },
+      "config_sha256": "9a939016d04074abaefb1c96e8ccf66cd08e1cba72731687ffbf765545c7585f",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "freetype2": "26.1.20",
+        "fribidi": "1.0.13",
+        "libgrapheme": "3.0.0",
+        "iconv": "unknown",
+        "intl": "unknown",
+        "libpng": "1.6.59",
+        "librsvg-2.0": "2.58.0",
+        "cairo": "1.18.0",
+        "sm": "1.2.3",
+        "xcursor": "1.2.1",
+        "xfixes": "6.0.0",
+        "xpm": "3.5.17",
+        "xrender": "0.9.10",
+        "m": "unknown"
+      },
+      "passed": [
+        "flocale-font-ref",
+        "form-scale",
+        "text-grapheme"
+      ],
+      "totals": {
+        "bss": 238536696,
+        "bytes": 90570460,
+        "count": 111,
+        "data": 1519493,
+        "elfs": 36,
+        "libraries": 60,
+        "library_bytes": 64128680,
+        "links": 0,
+        "text": 46118461
+      },
+      "delta": {
+        "bss": 0,
+        "bytes": 9824,
+        "count": 0,
+        "data": 24,
+        "elfs": 0,
+        "libraries": 1,
+        "library_bytes": 462312,
+        "links": 0,
+        "text": 9991
+      },
+      "added_libraries": [
+        "/usr/local/lib/libgrapheme.so.3.0.0"
+      ],
+      "inventory_digest": "cb186a317b654b83d40fa003227c5acca5bd0868fc04dc47a7a3538d773be3f5",
+      "executables": {
+        "fvwm3": {
+          "bss": 470640,
+          "bytes": 6106424,
+          "data": 38628,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "text": 1218817
+        },
+        "FvwmForm": {
+          "bss": 24736,
+          "bytes": 2010464,
+          "data": 70264,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+            "/usr/local/lib/libgrapheme.so.3.0.0"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libgrapheme.so.3.0",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "4fd4603896f1b0fc242b2cfd7990ee371baa92211575cef1cfb4d626fb67d7a2",
+          "text": 479260
+        },
+        "FvwmButtons": {
+          "bss": 16952,
+          "bytes": 1896624,
+          "data": 13872,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "f2de769b2f349334a53307e44b432e84eacd2ef08ea9b41f90cd9c211cb0a73c",
+          "text": 460835
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+          "text": 108929
+        }
+      },
+      "added": [],
+      "changed": [
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm"
+      ],
+      "byte_changes": {
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": 9824
+      },
+      "file_pins": {
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": [
+          2010464,
+          "4fd4603896f1b0fc242b2cfd7990ee371baa92211575cef1cfb4d626fb67d7a2"
+        ]
+      }
+    },
+    "bus": {
+      "parent": "std",
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "auto",
+        "freetype": "auto",
+        "iconv": "auto",
+        "nls": "auto",
+        "png": "enabled",
+        "sm": "auto",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "auto",
+        "xpm": "auto",
+        "xrender": "enabled",
+        "live-x-tests": false,
+        "session-dbus": "enabled",
+        "text-graphemes": "disabled",
+        "lucide-menu-icons": false,
+        "settings-portal": false
+      },
+      "effective": {
+        "bidi": "enabled",
+        "freetype": "enabled",
+        "iconv": "enabled",
+        "nls": "enabled",
+        "png": "enabled",
+        "sm": "enabled",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "enabled",
+        "xpm": "enabled",
+        "xrender": "enabled",
+        "text-graphemes": "disabled",
+        "session-dbus": "enabled",
+        "settings-portal": "disabled",
+        "lucide-menu-icons": "disabled"
+      },
+      "config_sha256": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "freetype2": "26.1.20",
+        "fribidi": "1.0.13",
+        "iconv": "unknown",
+        "intl": "unknown",
+        "libpng": "1.6.59",
+        "librsvg-2.0": "2.58.0",
+        "cairo": "1.18.0",
+        "sm": "1.2.3",
+        "xcursor": "1.2.1",
+        "xfixes": "6.0.0",
+        "xpm": "3.5.17",
+        "xrender": "0.9.10",
+        "dbus-1": "1.14.10",
+        "threads": "unknown",
+        "m": "unknown"
+      },
+      "passed": [
+        "session-ready",
+        "notify-model",
+        "notify-bus",
+        "tray-model",
+        "settings-portal-policy",
+        "tray-bus",
+        "session-bus-guardian"
+      ],
+      "totals": {
+        "bss": 238547616,
+        "bytes": 92543788,
+        "count": 112,
+        "data": 1534653,
+        "elfs": 37,
+        "libraries": 66,
+        "library_bytes": 67108624,
+        "links": 0,
+        "text": 46628055
+      },
+      "delta": {
+        "bss": 10920,
+        "bytes": 1983152,
+        "count": 1,
+        "data": 15184,
+        "elfs": 1,
+        "libraries": 7,
+        "library_bytes": 3442256,
+        "links": 0,
+        "text": 519585
+      },
+      "added_libraries": [
+        "/usr/lib/aarch64-linux-gnu/libcap.so.2.66",
+        "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4",
+        "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3",
+        "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0",
+        "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4",
+        "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0",
+        "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5"
+      ],
+      "inventory_digest": "d77a259a4cab982215122492000b73f84e82d301810e5dea4ac5b52db15168aa",
+      "executables": {
+        "fvwm3": {
+          "bss": 470640,
+          "bytes": 6106424,
+          "data": 38628,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "text": 1218817
+        },
+        "FvwmForm": {
+          "bss": 24752,
+          "bytes": 2079864,
+          "data": 70936,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libcap.so.2.66",
+            "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3",
+            "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0",
+            "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4",
+            "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+            "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libdbus-1.so.3",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "48994f6d01293a862440c918f9db3207d73517fc65c34715ebca0db765910d46",
+          "text": 501474
+        },
+        "FvwmButtons": {
+          "bss": 16968,
+          "bytes": 1975832,
+          "data": 14576,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libcap.so.2.66",
+            "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3",
+            "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0",
+            "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4",
+            "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+            "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libdbus-1.so.3",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "6ab529518ea7039a9d83d2836c44428523e56bca1b0fe52b05f9f3646a256994",
+          "text": 484976
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+          "text": 108929
+        }
+      },
+      "added": [
+        "usr/local/libexec/fvwm3/1.1.6/FvwmNotify"
+      ],
+      "changed": [
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm",
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray",
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus"
+      ],
+      "byte_changes": {
+        "usr/local/libexec/fvwm3/1.1.6/FvwmNotify": 1459384,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": 79208,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": 79224,
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray": 183400,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus": 181936
+      },
+      "file_pins": {
+        "usr/local/libexec/fvwm3/1.1.6/FvwmNotify": [
+          1459384,
+          "dbe51dda37e10327e6d2e6735a378892b19886735c514d08b59741ebbf006266"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": [
+          1975832,
+          "6ab529518ea7039a9d83d2836c44428523e56bca1b0fe52b05f9f3646a256994"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmForm": [
+          2079864,
+          "48994f6d01293a862440c918f9db3207d73517fc65c34715ebca0db765910d46"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/FvwmTray": [
+          1921688,
+          "893b469ce9bc29cd8a3ad460ef9732e69b1cc3ee7e70e003dafcf02e6a532ddc"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus": [
+          257592,
+          "5d90ebb9ffa440f642cd8ddc8d3b0116485f58fd875ef853537fbcb92a6966fe"
+        ]
+      }
+    },
+    "ico": {
+      "parent": "std",
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "auto",
+        "freetype": "auto",
+        "iconv": "auto",
+        "nls": "auto",
+        "png": "enabled",
+        "sm": "auto",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "auto",
+        "xpm": "auto",
+        "xrender": "enabled",
+        "live-x-tests": false,
+        "session-dbus": "disabled",
+        "text-graphemes": "disabled",
+        "lucide-menu-icons": true,
+        "settings-portal": false
+      },
+      "effective": {
+        "bidi": "enabled",
+        "freetype": "enabled",
+        "iconv": "enabled",
+        "nls": "enabled",
+        "png": "enabled",
+        "sm": "enabled",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "enabled",
+        "xpm": "enabled",
+        "xrender": "enabled",
+        "text-graphemes": "disabled",
+        "session-dbus": "disabled",
+        "settings-portal": "disabled",
+        "lucide-menu-icons": "enabled"
+      },
+      "config_sha256": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "freetype2": "26.1.20",
+        "fribidi": "1.0.13",
+        "iconv": "unknown",
+        "intl": "unknown",
+        "libpng": "1.6.59",
+        "librsvg-2.0": "2.58.0",
+        "cairo": "1.18.0",
+        "sm": "1.2.3",
+        "xcursor": "1.2.1",
+        "xfixes": "6.0.0",
+        "xpm": "3.5.17",
+        "xrender": "0.9.10",
+        "m": "unknown"
+      },
+      "passed": [],
+      "totals": {
+        "bss": 238536696,
+        "bytes": 90579797,
+        "count": 131,
+        "data": 1519469,
+        "elfs": 36,
+        "libraries": 59,
+        "library_bytes": 63666368,
+        "links": 0,
+        "text": 46108470
+      },
+      "delta": {
+        "bss": 0,
+        "bytes": 19161,
+        "count": 20,
+        "data": 0,
+        "elfs": 0,
+        "libraries": 0,
+        "library_bytes": 0,
+        "links": 0,
+        "text": 0
+      },
+      "added_libraries": [],
+      "inventory_digest": "1012e56a569ff7bfff07bfe70323b1b2e8c1a171760af50be4fc1dfc51b5364c",
+      "executables": {
+        "fvwm3": {
+          "bss": 470640,
+          "bytes": 6106424,
+          "data": 38628,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "text": 1218817
+        },
+        "FvwmForm": {
+          "bss": 24736,
+          "bytes": 2000640,
+          "data": 70240,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "bcbd028dd45687b85e85aed5502df654aed832e7391d2ec6f2b628b7526165ef",
+          "text": 469269
+        },
+        "FvwmButtons": {
+          "bss": 16952,
+          "bytes": 1896624,
+          "data": 13872,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "f2de769b2f349334a53307e44b432e84eacd2ef08ea9b41f90cd9c211cb0a73c",
+          "text": 460835
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+          "text": 108929
+        }
+      },
+      "added": [
+        "usr/local/share/fvwm3/default-config/lucide-menus.fvwm",
+        "usr/local/share/icons/FVWM-X-Lucide/LICENSE",
+        "usr/local/share/icons/FVWM-X-Lucide/index.theme",
+        "usr/local/share/icons/FVWM-X-Lucide/provenance.json",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-left.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-right.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-up.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard-paste.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/copy.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file-text.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder-open.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/image.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/refresh-cw.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/scissors.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/search.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/settings.svg",
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/trash.svg"
+      ],
+      "changed": [],
+      "byte_changes": {
+        "usr/local/share/fvwm3/default-config/lucide-menus.fvwm": 3092,
+        "usr/local/share/icons/FVWM-X-Lucide/LICENSE": 3208,
+        "usr/local/share/icons/FVWM-X-Lucide/index.theme": 189,
+        "usr/local/share/icons/FVWM-X-Lucide/provenance.json": 6909,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-left.svg": 257,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-right.svg": 256,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-up.svg": 256,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard-paste.svg": 430,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard.svg": 349,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/copy.svg": 334,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file-text.svg": 439,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file.svg": 368,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder-open.svg": 396,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder.svg": 337,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/image.svg": 353,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/refresh-cw.svg": 387,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/scissors.svg": 366,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/search.svg": 270,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/settings.svg": 581,
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/trash.svg": 384
+      },
+      "file_pins": {
+        "usr/local/share/fvwm3/default-config/lucide-menus.fvwm": [
+          3092,
+          "35ddeeddf8b06e23b4f928605ab3cb4559641ec471becaf1e91f4db09bfe4280"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/LICENSE": [
+          3208,
+          "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/index.theme": [
+          189,
+          "6c5ccc9c928f9d196a911955a861cbb0e9b94298847a111a0057421a12a6e418"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/provenance.json": [
+          6909,
+          "30d81a5d192896a0dfa523e19954f7e7bb2b19e78d76859fc08cdc38c43970ef"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-left.svg": [
+          257,
+          "c5a77346f5f34824f33b090cb504d62d3ece1565d8b68ca546a5aafa264781bf"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-right.svg": [
+          256,
+          "8e87ded2914f0cba17290416ad2f5cba31e39204daa9cdfcb8c172bc42ab6c4c"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/arrow-up.svg": [
+          256,
+          "d6e9c0f8b624a1cae13beff8d7a573fdab17290f87f7fbf6d34ba16df2e52104"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard-paste.svg": [
+          430,
+          "c5f5dc8712fd2745e911aada10d87d44191cb2879c41a403c6bdfc2f2322622f"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/clipboard.svg": [
+          349,
+          "84871f7abbc0662e6012996137021a8f28b27256064f0e601ed33858d2d2f114"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/copy.svg": [
+          334,
+          "99bcba143635ae7973c22a64e26643a6002bb284654a3938d6f4f2097115ced8"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file-text.svg": [
+          439,
+          "0cf5e0cff7fb56351bc3a65a1fb9a64555e0a366b32eb8cab0a13896e7eaa8bd"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/file.svg": [
+          368,
+          "49bf5c3d894851b37ed255ebf0a1e640f83a4e2e1e61c1b0a38c3e3353a25ea4"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder-open.svg": [
+          396,
+          "0e3824746e7aa8c822965fe3db59fbeefa16c4f6d317eafd3761683eb8fae306"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/folder.svg": [
+          337,
+          "f14551ba1f6de150cb5935634d852f7be092c33c958aa9d77b1bdae1b34174c8"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/image.svg": [
+          353,
+          "51bb8cefcbc7d61997f5509f7e9df225fba27ef08fc46c74ee0f759b261ec36e"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/refresh-cw.svg": [
+          387,
+          "1923e056b4c2498485cbbf79d533f6a3a389378115d637cace4be77ea512a300"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/scissors.svg": [
+          366,
+          "2bfe62a69216a0bb9cdb51e2d2af41d193b7156ecdf37fda76f8ba12fef0c52a"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/search.svg": [
+          270,
+          "5391ba1d20cb76946ad3b4fc3991c4d5e7980062754cb6258088fb9772ab19e3"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/settings.svg": [
+          581,
+          "e9d54e0b27a17fc93ceb8ad60cc26dc7d7952061238ff29b07bcc9cec01e96f8"
+        ],
+        "usr/local/share/icons/FVWM-X-Lucide/scalable/actions/trash.svg": [
+          384,
+          "733c4e33f13800464bad103c2462a34c0fb7cdf1b049d92a2dc2c3348119ffe5"
+        ]
+      }
+    },
+    "por": {
+      "parent": "bus",
+      "requested": {
+        "buildtype": "debugoptimized",
+        "b_lto": false,
+        "b_pgo": "off",
+        "b_sanitize": "none",
+        "mandoc": false,
+        "htmldoc": false,
+        "bidi": "auto",
+        "freetype": "auto",
+        "iconv": "auto",
+        "nls": "auto",
+        "png": "enabled",
+        "sm": "auto",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "auto",
+        "xpm": "auto",
+        "xrender": "enabled",
+        "live-x-tests": false,
+        "session-dbus": "enabled",
+        "text-graphemes": "disabled",
+        "lucide-menu-icons": false,
+        "settings-portal": true
+      },
+      "effective": {
+        "bidi": "enabled",
+        "freetype": "enabled",
+        "iconv": "enabled",
+        "nls": "enabled",
+        "png": "enabled",
+        "sm": "enabled",
+        "svg": "enabled",
+        "xcursor": "enabled",
+        "xfixes": "enabled",
+        "xpm": "enabled",
+        "xrender": "enabled",
+        "text-graphemes": "disabled",
+        "session-dbus": "enabled",
+        "settings-portal": "enabled",
+        "lucide-menu-icons": "disabled"
+      },
+      "config_sha256": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+      "dependency_versions": {
+        "fontconfig": "2.15.0",
+        "ice": "1.0.10",
+        "libevent": "2.1.12-stable",
+        "x11": "1.8.7",
+        "xft": "2.3.6",
+        "xrandr": "1.5.2",
+        "xt": "1.2.1",
+        "xtrans": "1.4.0",
+        "xext": "1.3.4",
+        "freetype2": "26.1.20",
+        "fribidi": "1.0.13",
+        "iconv": "unknown",
+        "intl": "unknown",
+        "libpng": "1.6.59",
+        "librsvg-2.0": "2.58.0",
+        "cairo": "1.18.0",
+        "sm": "1.2.3",
+        "xcursor": "1.2.1",
+        "xfixes": "6.0.0",
+        "xpm": "3.5.17",
+        "xrender": "0.9.10",
+        "dbus-1": "1.14.10",
+        "threads": "unknown",
+        "m": "unknown"
+      },
+      "passed": [
+        "settings-portal-policy"
+      ],
+      "totals": {
+        "bss": 238547736,
+        "bytes": 92644924,
+        "count": 114,
+        "data": 1536629,
+        "elfs": 37,
+        "libraries": 66,
+        "library_bytes": 67108624,
+        "links": 0,
+        "text": 46664899
+      },
+      "delta": {
+        "bss": 120,
+        "bytes": 101136,
+        "count": 2,
+        "data": 1976,
+        "elfs": 0,
+        "libraries": 0,
+        "library_bytes": 0,
+        "links": 0,
+        "text": 36844
+      },
+      "added_libraries": [],
+      "inventory_digest": "0d1baef4c3314c9d5b96fb2b67bea437e36b7b27e6ef3eec4247d1f078552d65",
+      "executables": {
+        "fvwm3": {
+          "bss": 470640,
+          "bytes": 6106424,
+          "data": 38628,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "text": 1218817
+        },
+        "FvwmForm": {
+          "bss": 24752,
+          "bytes": 2079864,
+          "data": 70936,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libcap.so.2.66",
+            "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3",
+            "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0",
+            "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4",
+            "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+            "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libdbus-1.so.3",
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "48994f6d01293a862440c918f9db3207d73517fc65c34715ebca0db765910d46",
+          "text": 501474
+        },
+        "FvwmButtons": {
+          "bss": 16968,
+          "bytes": 1975832,
+          "data": 14576,
+          "libraries": [
+            "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+            "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+            "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+            "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+            "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+            "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+            "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+            "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+            "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+            "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+            "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libcap.so.2.66",
+            "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4",
+            "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+            "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+            "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+            "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+            "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3",
+            "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0",
+            "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4",
+            "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5",
+            "/usr/lib/aarch64-linux-gnu/libm.so.6",
+            "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+            "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0",
+            "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+            "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+            "/usr/lib/aarch64-linux-gnu/libz.so.1.3",
+            "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5"
+          ],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libdbus-1.so.3",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "6ab529518ea7039a9d83d2836c44428523e56bca1b0fe52b05f9f3646a256994",
+          "text": 484976
+        },
+        "FvwmMFL": {
+          "bss": 3744,
+          "bytes": 464376,
+          "data": 2736,
+          "libraries": [
+            "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+            "/usr/lib/aarch64-linux-gnu/libc.so.6",
+            "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+          ],
+          "needed": [
+            "libevent-2.1.so.7",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ],
+          "sha256": "2e97473426af6e2f89f0efffcb1e7d2d0caf081f0269638bccf0319c4e946c20",
+          "text": 108929
+        }
+      },
+      "added": [
+        "usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.fvwm.service",
+        "usr/local/share/xdg-desktop-portal/portals/fvwm.portal"
+      ],
+      "changed": [
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal"
+      ],
+      "byte_changes": {
+        "usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.fvwm.service": 121,
+        "usr/local/share/xdg-desktop-portal/portals/fvwm.portal": 127,
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal": 100888
+      },
+      "file_pins": {
+        "usr/local/share/dbus-1/services/org.freedesktop.impl.portal.desktop.fvwm.service": [
+          121,
+          "6a867e30d07fa37da8d3a83cda1cad51426c5160b76cea4f6c63ea270713a815"
+        ],
+        "usr/local/share/xdg-desktop-portal/portals/fvwm.portal": [
+          127,
+          "7d6e877d44b605cfb1dbe262404720896c192f1197c5dd429d5c676e3f9ca3ae"
+        ],
+        "usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal": [
+          174312,
+          "bc7e4b89c4a66bda1c710cab2fbb67b1342d883419dfd5826e39781ee35d9ae5"
+        ]
+      }
+    }
+  },
+  "library_files": {
+    "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0": {
+      "bytes": 951344,
+      "sha256": "d8357a9decaaf56dc4864c28594aada83467689a5ed685cc767bafe65308a89d"
+    },
+    "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+      "bytes": 203968,
+      "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+    },
+    "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0": {
+      "bytes": 134536,
+      "sha256": "5f5f2a62a7be5f5868fe60e6e223b4348f49cfc4a4955fcf8d0a5f4d90596a7e"
+    },
+    "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1": {
+      "bytes": 67744,
+      "sha256": "62178daaeb4564067ca8dd7b65d8c522e226616d8b15de0c41b84cb56190dc0e"
+    },
+    "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0": {
+      "bytes": 1390984,
+      "sha256": "f26491f53363c4597d4e3928d780d2f16fd174c60e9fccb24f51b6b2e72acbe5"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0": {
+      "bytes": 67640,
+      "sha256": "6fff1a9d4b5bc4d91df752b12600f8aedcd8ac33ea01a48295326675243d68c0"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2": {
+      "bytes": 67840,
+      "sha256": "b6b7d3d4ef3783743131510469170957994d34bfe1c0b344107e5b29dbc68b91"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0": {
+      "bytes": 67528,
+      "sha256": "84b6623297efd8eb43f98af678acbb68ca31de7617dab042a1dcc7c6feb8a2ea"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0": {
+      "bytes": 134600,
+      "sha256": "9201e1e51d6dccd7934d4e74883e9c5fa8628c332ae79fbe163e40d73825bb6e"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0": {
+      "bytes": 67624,
+      "sha256": "9648a5d60429081376126a707a342ebf83c0df535aa99eb56e77327a071dbf0d"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6": {
+      "bytes": 134344,
+      "sha256": "36e080baabeeaa6304d1ef303af522350b658506f0ad66143e07f9e122c9e27d"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0": {
+      "bytes": 133648,
+      "sha256": "0b60dcdbd057b8f6b1239f75904b19fe40af93476cf24139c304e9a11dbd2017"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0": {
+      "bytes": 67752,
+      "sha256": "15d767d672acc63335db50327129668d858261f88773d6f4d630a2b3a55f8a4a"
+    },
+    "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0": {
+      "bytes": 67952,
+      "sha256": "ec225f2428e5759c5087c0b3fd7233256935da1c2a7dcc2a0e6c3f9b25a44979"
+    },
+    "/usr/lib/aarch64-linux-gnu/libblkid.so.1.1.0": {
+      "bytes": 265064,
+      "sha256": "4b0c0835eecf17b9b900f02f7ed76352b7746de7c63ca3e027cbb9df44868dfb"
+    },
+    "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0": {
+      "bytes": 198784,
+      "sha256": "71fdb0eb9f2c43c777ed0e7ab30f0741f76861739798a618ab030c12c792919c"
+    },
+    "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0": {
+      "bytes": 67688,
+      "sha256": "18ab766ad16cd9806ff65a9397e6c09c6bea15d7e8ef1b7614bb4b6134a25e58"
+    },
+    "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1": {
+      "bytes": 133944,
+      "sha256": "6c5348ee0e1777f13e148b7492fa311b6f65adb0dc21a001a67ebc18948e6b3e"
+    },
+    "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4": {
+      "bytes": 70504,
+      "sha256": "ac19913f44443f68f2e3ca29d79caaa785cd257bb424b028234bb4a2e8745c07"
+    },
+    "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+      "bytes": 1722920,
+      "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6"
+    },
+    "/usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2.11800.0": {
+      "bytes": 67272,
+      "sha256": "b7d71ef24618dc54d6885a940c61568e1f68c5d429388a37dfb99aaece19b965"
+    },
+    "/usr/lib/aarch64-linux-gnu/libcairo.so.2.11800.0": {
+      "bytes": 1382904,
+      "sha256": "32a3c098b31f6d579ce25c11a95c93e39b1f53732884626c700943c44ed0dbb4"
+    },
+    "/usr/lib/aarch64-linux-gnu/libcap.so.2.66": {
+      "bytes": 67704,
+      "sha256": "1b6d3932cf8b60b2f27f80cdd26d9a296b8a9608fc02b4eccb8fb2fdab73fea2"
+    },
+    "/usr/lib/aarch64-linux-gnu/libdatrie.so.1.4.0": {
+      "bytes": 67432,
+      "sha256": "50d72d9d48dc691fc4e1b0707991185304619a0c5f09801c0f2fcdf1abcb9aa8"
+    },
+    "/usr/lib/aarch64-linux-gnu/libdbus-1.so.3.32.4": {
+      "bytes": 395336,
+      "sha256": "9b8d0d8b10bdffc68f6699b03e7be99d4dc40552aca189be43b55c5f84753241"
+    },
+    "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1": {
+      "bytes": 395568,
+      "sha256": "930690b0f2a219ccf09574c0edcc1c2dbfcfb2775f0fb3184d07331277891a1d"
+    },
+    "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1": {
+      "bytes": 198712,
+      "sha256": "b4b445a092ad711e535cfa7241974f709b716194c58227abc75b05e3a3bec7f7"
+    },
+    "/usr/lib/aarch64-linux-gnu/libffi.so.8.1.4": {
+      "bytes": 67944,
+      "sha256": "9dd873a938c4d7df76912d01f6a28aa4aa73d583bd20485a0dbfe5aa9673a191"
+    },
+    "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1": {
+      "bytes": 395120,
+      "sha256": "82c60a33531ebcbc55bb09f6ceab408347c22298f4564d9412cbe0f883254ce7"
+    },
+    "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1": {
+      "bytes": 854104,
+      "sha256": "99245e15654c582d5f421034652fd8c2970a23774bc06b84e335b755de45338f"
+    },
+    "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0": {
+      "bytes": 133200,
+      "sha256": "f25617883b0c10df0f143174c49454ca61c571a1051b5480070341223f95fbdb"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgcc_s.so.1": {
+      "bytes": 133696,
+      "sha256": "f2d3ad2bf0b61f6bc944cc37d7b6ab7f88d2582b41ff989ca164803f56cc5f20"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgcrypt.so.20.4.3": {
+      "bytes": 1000536,
+      "sha256": "0021b10f8cf217477b73eb3721ed5711c02f77d9251a346552f6099928329151"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgdk_pixbuf-2.0.so.0.4200.10": {
+      "bytes": 198768,
+      "sha256": "364892c377f8d37bea42bc88147b6d1de88f48e09fccc59fe96f1dc2526d09a0"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgio-2.0.so.0.8000.0": {
+      "bytes": 2100760,
+      "sha256": "b77574415a9d131e0727b1922207184634b709ed56a6bfccc1a561861a215ac3"
+    },
+    "/usr/lib/aarch64-linux-gnu/libglib-2.0.so.0.8000.0": {
+      "bytes": 1445440,
+      "sha256": "1003d9edb8f9e860310b2c0ddaa1c29deb2fde3cf7268316fe655f4d44022187"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgmodule-2.0.so.0.8000.0": {
+      "bytes": 67584,
+      "sha256": "39c6275d3174b8b80ab5940babd9faa38e7429f01a34e06e0e773ab981f1dd17"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgobject-2.0.so.0.8000.0": {
+      "bytes": 462704,
+      "sha256": "f96292bbc0e05e2b7269350f987e88edc2be6f484d0a650e6aee985e0fbc70a8"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgpg-error.so.0.34.0": {
+      "bytes": 198648,
+      "sha256": "ff2dccba4993ef97775b70c1ed1144f70dfe8581ee48c1eb25c76878c6cdfdf7"
+    },
+    "/usr/lib/aarch64-linux-gnu/libgraphite2.so.3.2.1": {
+      "bytes": 133200,
+      "sha256": "26d512d2a2ca2a524def93057c46e2aa759d5e31990142ea8485e0cf167e87d8"
+    },
+    "/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0.60830.0": {
+      "bytes": 1117936,
+      "sha256": "a59db36b314e8b9d03c59c587fe6651c8b46bd4736091f9d6784f5e0166a5907"
+    },
+    "/usr/lib/aarch64-linux-gnu/libicudata.so.74.2": {
+      "bytes": 30803584,
+      "sha256": "96b1154b9ab94cfc908c0fe745edc128ee3f67e444c66e2d7a9cf06664df9255"
+    },
+    "/usr/lib/aarch64-linux-gnu/libicuuc.so.74.2": {
+      "bytes": 2230272,
+      "sha256": "9d58137df08c36a03417445cc39576b0a95b538bdf0733f5455d2255deb9b799"
+    },
+    "/usr/lib/aarch64-linux-gnu/libjpeg.so.8.2.2": {
+      "bytes": 395264,
+      "sha256": "d45014b67ae6df2f15c8fb3e86d37b78375deede47ef73b7c61e8b6b28c8223f"
+    },
+    "/usr/lib/aarch64-linux-gnu/liblz4.so.1.9.4": {
+      "bytes": 133136,
+      "sha256": "d1482a2f74152881d8b83708fedae7bca039f5608024f1178dc21a17df9887a7"
+    },
+    "/usr/lib/aarch64-linux-gnu/liblzma.so.5.4.5": {
+      "bytes": 198584,
+      "sha256": "50e9207a39bea9767f8ceaf464655953622ac3bac7ac5d24433f207f810cbd80"
+    },
+    "/usr/lib/aarch64-linux-gnu/libm.so.6": {
+      "bytes": 591800,
+      "sha256": "1bd8c762a2d70a2f6520469f5e014f3ac993bc0e924c7c6eb4cfdfd5e6acfc3b"
+    },
+    "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0": {
+      "bytes": 67584,
+      "sha256": "30d117046ce9405745e0d0d4722cff121f532913180bbb9425b38d076319ac08"
+    },
+    "/usr/lib/aarch64-linux-gnu/libmount.so.1.1.0": {
+      "bytes": 330272,
+      "sha256": "cfa453687fb8eee3c6f8e06de6ab2c1f9dfc59b94d05477593fae99fe7fe1e6d"
+    },
+    "/usr/lib/aarch64-linux-gnu/libpango-1.0.so.0.5200.1": {
+      "bytes": 462192,
+      "sha256": "0d415ac1755564b0d2faac683bc2d715b166aad96ed2b93d8dcdc42083545e0f"
+    },
+    "/usr/lib/aarch64-linux-gnu/libpangocairo-1.0.so.0.5200.1": {
+      "bytes": 67472,
+      "sha256": "e8323166521d5403e91ab9343b3f7866bc1ee619d1aaf6a3f8f879b74518fa6c"
+    },
+    "/usr/lib/aarch64-linux-gnu/libpangoft2-1.0.so.0.5200.1": {
+      "bytes": 132888,
+      "sha256": "3718f1e9f4711d681f4c3b90eb3be1b3c0ab1bb48fb1f7b12c59c4b9c4209e4a"
+    },
+    "/usr/lib/aarch64-linux-gnu/libpcre2-8.so.0.11.2": {
+      "bytes": 592328,
+      "sha256": "127de4a771344c3fe17cfe896007d618e1fd904dd322a364698fea2d79d363a8"
+    },
+    "/usr/lib/aarch64-linux-gnu/libpixman-1.so.0.42.2": {
+      "bytes": 657360,
+      "sha256": "363ba9156d08a0064be9445c0576ca920cc7c2cb9325a106285a03e20e64ff5b"
+    },
+    "/usr/lib/aarch64-linux-gnu/librsvg-2.so.2.50.0": {
+      "bytes": 6359304,
+      "sha256": "1cf428ecc44539f70cd5c0996b02ef950597230a54787bde01b843aebadfcb65"
+    },
+    "/usr/lib/aarch64-linux-gnu/libselinux.so.1": {
+      "bytes": 198800,
+      "sha256": "bc36fbbc9f066f882948ba3429f272cc75840a096e0a3e3461c3badaed18c5ba"
+    },
+    "/usr/lib/aarch64-linux-gnu/libstdc++.so.6.0.33": {
+      "bytes": 2633224,
+      "sha256": "6e3112d35cfc86db7ee85b27e1746f67408e2837ff8628b46386c3eabd5682a4"
+    },
+    "/usr/lib/aarch64-linux-gnu/libsystemd.so.0.38.0": {
+      "bytes": 989464,
+      "sha256": "3297b1be76c7dd642ab0224b8d894138ccc1a272649dc31a3f12e5159318cc1b"
+    },
+    "/usr/lib/aarch64-linux-gnu/libthai.so.0.3.1": {
+      "bytes": 69560,
+      "sha256": "9cf008340f19f4ac8007be768a0619d2c496ebee5afd8bbfd3eeabfe0821d41b"
+    },
+    "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0": {
+      "bytes": 67576,
+      "sha256": "c5e4db4464688e9fa7a67c7219a478927de65450bcb2815fec10cb3e1b5bfc0d"
+    },
+    "/usr/lib/aarch64-linux-gnu/libxcb-render.so.0.0.0": {
+      "bytes": 67592,
+      "sha256": "1b242446c7e12f5026ef2fa9d56494e476d6b33f673bb61ac1b18262634cf7a2"
+    },
+    "/usr/lib/aarch64-linux-gnu/libxcb-shm.so.0.0.0": {
+      "bytes": 67576,
+      "sha256": "340bbe21b876a3900cf9ba0687b070765c166ce23e1e57b08e13fb15ad46fdc7"
+    },
+    "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0": {
+      "bytes": 199048,
+      "sha256": "cc570b1aff9e2ffe32c1add5aa23cb65b041a3615810566bb32efcc0c3f83f28"
+    },
+    "/usr/lib/aarch64-linux-gnu/libxml2.so.2.9.14": {
+      "bytes": 2102064,
+      "sha256": "7740d5c135a38eb40877605dffbb0099c667ec7fdbf1f63346957fb7336712dd"
+    },
+    "/usr/lib/aarch64-linux-gnu/libz.so.1.3": {
+      "bytes": 133272,
+      "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+    },
+    "/usr/lib/aarch64-linux-gnu/libzstd.so.1.5.5": {
+      "bytes": 657432,
+      "sha256": "fe726238b170b83aa83bf1f8a79109b8b61b9eb45234304511d093bbe5f5fb20"
+    },
+    "/usr/local/lib/libgrapheme.so.3.0.0": {
+      "bytes": 462312,
+      "sha256": "448dfb01a838dd2a8316a3bd3c671026205bd22d31b95621215046307433973b"
+    }
+  },
+  "probe_links": {
+    "bus-FvwmButtons": {
+      "module": {
+        "bytes": 1975832,
+        "sha256": "d8707ca49877f71650ad73f3c71d879596b9f3c9f056e0486f16cb3264e5be5b"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libdbus-1.so.3",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 1984112,
+        "sha256": "7227a2066ee892b9be3316ee9d58f64f4f3ac60ae5a2c84e9e3130cc9eb921ec"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libdbus-1.so.3",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "bus-FvwmForm": {
+      "module": {
+        "bytes": 2079864,
+        "sha256": "08c136435ec6f4d83284060c6099e63e18c2414fa5272fd82faf6cb5dc58d5ed"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libdbus-1.so.3",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 2083568,
+        "sha256": "f5cd8e55facbc8e3b581e87bf890a8277ca35aae6141301dff880ac53db4b16c"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libdbus-1.so.3",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "min-FvwmButtons": {
+      "module": {
+        "bytes": 1666640,
+        "sha256": "ee535c26085a2d9d9e6a58b498eb7eaa9fb61b519c9ccb7ed0a811570c05ba3e"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 1674872,
+        "sha256": "f484026931b875f91c34f000ad7fdd64e874a75aa78cf69173ceed1f586b05f6"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "min-FvwmForm": {
+      "module": {
+        "bytes": 1787152,
+        "sha256": "60c98f94e09ae67ca97a1993705dd66e5042d87bdae9f80e1ca930c65e5e6dfb"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 1790864,
+        "sha256": "6d691faab5891e5c6a5864aabb01c50f7989e1e672338ddce2d2642e9c16b4d8"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "std-FvwmButtons": {
+      "module": {
+        "bytes": 1896624,
+        "sha256": "02727cab5bba9d5b1154c9914a4bab7548183dc69b18ea4b2f0750c522010a50"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 1904880,
+        "sha256": "1b1932d58d8a480461999723e2c3526231df3b2002ad422019e095bce1b726e1"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "std-FvwmForm": {
+      "module": {
+        "bytes": 2000640,
+        "sha256": "54949ac51d77c3aa93673aef7b9df3cd8255fbb219c599d50d2ef8a75d60f5f9"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 2004368,
+        "sha256": "4f959e4a89884a85a6c97c4f718d7711473075e0e7d08a7c8493905c6fabe32e"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "txt-FvwmButtons": {
+      "module": {
+        "bytes": 1896624,
+        "sha256": "02727cab5bba9d5b1154c9914a4bab7548183dc69b18ea4b2f0750c522010a50"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 1904880,
+        "sha256": "1b1932d58d8a480461999723e2c3526231df3b2002ad422019e095bce1b726e1"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libSM.so.6",
+        "libICE.so.6",
+        "libXfixes.so.3",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    },
+    "txt-FvwmForm": {
+      "module": {
+        "bytes": 2010464,
+        "sha256": "ae84e4ba76fbc0d1a4e0be94346cee1e66ab9dbd91e4b6dab76fa6e72e8de458"
+      },
+      "module_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libgrapheme.so.3.0",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ],
+      "probe": {
+        "bytes": 2014144,
+        "sha256": "634c1ae127f62323f1492e00d73b4ac8dabfc447464f4673332bca3c14e26b12"
+      },
+      "probe_needed": [
+        "libm.so.6",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libpng16.so.16",
+        "libXcursor.so.1",
+        "libXpm.so.4",
+        "libXrender.so.1",
+        "libXrandr.so.2",
+        "libfontconfig.so.1",
+        "libXft.so.2",
+        "libfribidi.so.0",
+        "libgrapheme.so.3.0",
+        "libevent-2.1.so.7",
+        "libc.so.6",
+        "ld-linux-aarch64.so.1"
+      ]
+    }
+  },
+  "buttons": {
+    "min": {
+      "buttons-distinct": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 0,
+        "unique_pictures": 7
+      },
+      "buttons-aliases": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 0,
+        "unique_pictures": 1
+      },
+      "buttons-distinct-actual": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 1,
+        "unique_pictures": 7
+      },
+      "buttons-aliases-actual": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 1,
+        "unique_pictures": 1
+      },
+      "buttons-missing-actual": {
+        "acquired": 6,
+        "released": 6,
+        "excess": 0,
+        "retained": 0,
+        "refused": 1,
+        "actual_release": 1,
+        "unique_pictures": 6
+      }
+    },
+    "bus": {
+      "buttons-distinct": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 0,
+        "unique_pictures": 7
+      },
+      "buttons-aliases": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 0,
+        "unique_pictures": 1
+      },
+      "buttons-distinct-actual": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 1,
+        "unique_pictures": 7
+      },
+      "buttons-aliases-actual": {
+        "acquired": 7,
+        "released": 7,
+        "excess": 0,
+        "retained": 0,
+        "refused": 0,
+        "actual_release": 1,
+        "unique_pictures": 1
+      },
+      "buttons-missing-actual": {
+        "acquired": 6,
+        "released": 6,
+        "excess": 0,
+        "retained": 0,
+        "refused": 1,
+        "actual_release": 1,
+        "unique_pictures": 6
+      }
+    }
+  },
+  "observations": {
+    "core-min": [
+      {
+        "block": 1,
+        "profile_sha256": "cbdec8345f7532a50788fa3be6e57903cd7c1675e9b4ffd54cf5a8275ad17fe6",
+        "reparent_ns": 19503167,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.35104199999999997,
+          "p95_ms": 0.509083,
+          "max_ms": 0.5695,
+          "mean_ms": 0.3544755703125
+        },
+        "idle": {
+          "duration_seconds": 2.004612584016286,
+          "sample_count": 40,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7248,
+          "sampled_pss_peak_kib": 5141,
+          "retained_rss_kib": 7248,
+          "retained_pss_kib": 5141,
+          "observed_cpu_seconds": 2.0036652930430137,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24344,
+        "start_ticks": 38436940
+      },
+      {
+        "block": 2,
+        "profile_sha256": "1fa91b855cbce46cdec1fba8885626de59e05dad3701ca113c860dc5d17be071",
+        "reparent_ns": 24155417,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.3102085,
+          "p95_ms": 0.511667,
+          "max_ms": 0.602958,
+          "mean_ms": 0.341907265625
+        },
+        "idle": {
+          "duration_seconds": 2.0042630009702407,
+          "sample_count": 39,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7252,
+          "sampled_pss_peak_kib": 5145,
+          "retained_rss_kib": 7252,
+          "retained_pss_kib": 5145,
+          "observed_cpu_seconds": 2.003109335026238,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24368,
+        "start_ticks": 38437746
+      },
+      {
+        "block": 3,
+        "profile_sha256": "e14d7b30acbda8d348879abd9d23e13581241ebae883ce269e17a6ae5972cc0e",
+        "reparent_ns": 19256000,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.251,
+          "p95_ms": 0.3935,
+          "max_ms": 0.504125,
+          "mean_ms": 0.27436203125
+        },
+        "idle": {
+          "duration_seconds": 2.002538043016102,
+          "sample_count": 40,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7248,
+          "sampled_pss_peak_kib": 5141,
+          "retained_rss_kib": 7248,
+          "retained_pss_kib": 5141,
+          "observed_cpu_seconds": 2.0015128340455703,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24376,
+        "start_ticks": 38438014
+      }
+    ],
+    "latency-min": [
+      {
+        "block": 1,
+        "profile_sha256": "1ef2fd70afbda6c255fa4675eb2b42863e905acd2a345f19dfc51912a4bc8712",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.317167,
+              "p95_ms": 0.449125,
+              "max_ms": 0.843542,
+              "mean_ms": 0.3175387890625
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.7482705,
+              "p95_ms": 14.277666,
+              "max_ms": 14.549334,
+              "mean_ms": 12.698845390625
+            },
+            "wm_cpu_percent": 2.399247894382674,
+            "wm_peak_rss_kib": 7256,
+            "elapsed_seconds": 1.6671891259611584
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.302771,
+              "p95_ms": 0.636917,
+              "max_ms": 0.980708,
+              "mean_ms": 0.3481477421875
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.0390835,
+              "p95_ms": 13.014709,
+              "max_ms": 13.876291,
+              "mean_ms": 12.0674423828125
+            },
+            "wm_cpu_percent": 6.917317041533641,
+            "wm_peak_rss_kib": 7256,
+            "elapsed_seconds": 1.5902119179954752,
+            "workload": {
+              "requests": 16064,
+              "elapsed_seconds": 1.607961791974958,
+              "requests_per_second": 9990.287132550335
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.257312,
+              "p95_ms": 1.781,
+              "max_ms": 2.627333,
+              "mean_ms": 0.391028953125
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.2950625,
+              "p95_ms": 13.726584,
+              "max_ms": 15.062375,
+              "mean_ms": 12.3804544140625
+            },
+            "wm_cpu_percent": 12.226103748021451,
+            "wm_peak_rss_kib": 7256,
+            "elapsed_seconds": 1.6358441259944811,
+            "workload": {
+              "requests": 16512,
+              "elapsed_seconds": 1.6530199169646949,
+              "requests_per_second": 9988.990350654476
+            }
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "profile_sha256": "f5be2ffae086640d838dbc378dd357e938af21bda2b632081c8390af3bb47c62",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.30656249999999996,
+              "p95_ms": 0.441792,
+              "max_ms": 0.579625,
+              "mean_ms": 0.31672759375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 13.2605835,
+              "p95_ms": 14.263,
+              "max_ms": 14.495417,
+              "mean_ms": 12.950726578125
+            },
+            "wm_cpu_percent": 1.7651629203827752,
+            "wm_peak_rss_kib": 7248,
+            "elapsed_seconds": 1.6995598340290599
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.33868750000000003,
+              "p95_ms": 0.714209,
+              "max_ms": 1.093584,
+              "mean_ms": 0.3820781640625
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.401145499999998,
+              "p95_ms": 13.475833,
+              "max_ms": 18.549417,
+              "mean_ms": 12.4239420703125
+            },
+            "wm_cpu_percent": 6.705644407503519,
+            "wm_peak_rss_kib": 7252,
+            "elapsed_seconds": 1.6404090839787386,
+            "workload": {
+              "requests": 16512,
+              "elapsed_seconds": 1.6521117929951288,
+              "requests_per_second": 9994.481045417177
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.232375,
+              "p95_ms": 0.306291,
+              "max_ms": 1.77075,
+              "mean_ms": 0.2909254765625
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.6308955,
+              "p95_ms": 13.707584,
+              "max_ms": 14.973333,
+              "mean_ms": 12.4816178515625
+            },
+            "wm_cpu_percent": 10.393113661333272,
+            "wm_peak_rss_kib": 7252,
+            "elapsed_seconds": 1.6356984589947388,
+            "workload": {
+              "requests": 16576,
+              "elapsed_seconds": 1.6597803760087118,
+              "requests_per_second": 9986.863466756036
+            }
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "profile_sha256": "6f086843fc00c1b3408a7b0da9145850fbb79100f0cc071f881b0d55d3ebe9a8",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.23225,
+              "p95_ms": 0.377917,
+              "max_ms": 0.432833,
+              "mean_ms": 0.243354796875
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.9727295,
+              "p95_ms": 14.004958,
+              "max_ms": 14.557209,
+              "mean_ms": 12.79247725
+            },
+            "wm_cpu_percent": 1.1979571232240391,
+            "wm_peak_rss_kib": 7244,
+            "elapsed_seconds": 1.6695088340202346
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.24162499999999998,
+              "p95_ms": 0.516917,
+              "max_ms": 7.191375,
+              "mean_ms": 0.3399905625
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 11.9929375,
+              "p95_ms": 12.90925,
+              "max_ms": 13.656625,
+              "mean_ms": 12.03192025
+            },
+            "wm_cpu_percent": 5.6799318922563655,
+            "wm_peak_rss_kib": 7244,
+            "elapsed_seconds": 1.5845260419882834,
+            "workload": {
+              "requests": 16000,
+              "elapsed_seconds": 1.6021312919910997,
+              "requests_per_second": 9986.69714522303
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.2427705,
+              "p95_ms": 0.393459,
+              "max_ms": 1.840625,
+              "mean_ms": 0.2815495234375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.3535625,
+              "p95_ms": 13.701375,
+              "max_ms": 14.636083,
+              "mean_ms": 12.351058609375
+            },
+            "wm_cpu_percent": 11.12429000937052,
+            "wm_peak_rss_kib": 7244,
+            "elapsed_seconds": 1.6180807930068113,
+            "workload": {
+              "requests": 16384,
+              "elapsed_seconds": 1.639112709031906,
+              "requests_per_second": 9995.651860741615
+            }
+          }
+        ]
+      }
+    ],
+    "core-std": [
+      {
+        "block": 1,
+        "profile_sha256": "efec89b48bfccf24b77f17f09ae96ff6d9110d485044c4039095e16891eb2e99",
+        "reparent_ns": 20132667,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.19414599999999999,
+          "p95_ms": 0.376708,
+          "max_ms": 0.5375,
+          "mean_ms": 0.222078140625
+        },
+        "idle": {
+          "duration_seconds": 2.0077688340097666,
+          "sample_count": 39,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7664,
+          "sampled_pss_peak_kib": 5555,
+          "retained_rss_kib": 7664,
+          "retained_pss_kib": 5555,
+          "observed_cpu_seconds": 2.006454208982177,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24352,
+        "start_ticks": 38437209
+      },
+      {
+        "block": 2,
+        "profile_sha256": "a77b7a8f875d02088ad576807367ac73534bef0089851f57942a3db1ff5ab633",
+        "reparent_ns": 23903875,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.3923535,
+          "p95_ms": 0.53975,
+          "max_ms": 0.666,
+          "mean_ms": 0.3799602421875
+        },
+        "idle": {
+          "duration_seconds": 2.0047080839867704,
+          "sample_count": 40,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7656,
+          "sampled_pss_peak_kib": 5546,
+          "retained_rss_kib": 7656,
+          "retained_pss_kib": 5546,
+          "observed_cpu_seconds": 2.003466625988949,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24360,
+        "start_ticks": 38437476
+      },
+      {
+        "block": 3,
+        "profile_sha256": "d7444dd22a40b5d7f8688b3bb20ee838ee465df2f778d4c5c3001fc8fce1f210",
+        "reparent_ns": 18357625,
+        "configure": {
+          "samples": 128,
+          "median_ms": 0.363167,
+          "p95_ms": 0.546125,
+          "max_ms": 0.651666,
+          "mean_ms": 0.366757484375
+        },
+        "idle": {
+          "duration_seconds": 2.003451459982898,
+          "sample_count": 39,
+          "partial_samples": 0,
+          "sampled_rss_peak_kib": 7656,
+          "sampled_pss_peak_kib": 5546,
+          "retained_rss_kib": 7656,
+          "retained_pss_kib": 5546,
+          "observed_cpu_seconds": 2.002924708998762,
+          "cpu_ms": 0.0,
+          "cpu_percent": 0.0,
+          "context_switches": 0,
+          "partial_intervals": 0,
+          "invalid_time_intervals": 0
+        },
+        "pid": 24384,
+        "start_ticks": 38438281
+      }
+    ],
+    "latency-std": [
+      {
+        "block": 1,
+        "profile_sha256": "28437c9f6644d2ee18b856efaa5de11a0d67550dc0e9b05527af68bfda0e0e0e",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.310375,
+              "p95_ms": 0.442333,
+              "max_ms": 0.499459,
+              "mean_ms": 0.3143187109375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 13.168521,
+              "p95_ms": 14.163417,
+              "max_ms": 14.58975,
+              "mean_ms": 12.83990525
+            },
+            "wm_cpu_percent": 2.3739595031501244,
+            "wm_peak_rss_kib": 7640,
+            "elapsed_seconds": 1.6849487089784816
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.3283745,
+              "p95_ms": 0.727333,
+              "max_ms": 1.037542,
+              "mean_ms": 0.354714796875
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.2823755,
+              "p95_ms": 13.273875,
+              "max_ms": 14.323125,
+              "mean_ms": 12.23478059375
+            },
+            "wm_cpu_percent": 7.441539918116873,
+            "wm_peak_rss_kib": 7640,
+            "elapsed_seconds": 1.6125694590155035,
+            "workload": {
+              "requests": 16256,
+              "elapsed_seconds": 1.6269782510353252,
+              "requests_per_second": 9991.528767920234
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.2310625,
+              "p95_ms": 0.416583,
+              "max_ms": 2.605125,
+              "mean_ms": 0.3113118359375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.264145500000001,
+              "p95_ms": 13.891625,
+              "max_ms": 15.032,
+              "mean_ms": 12.320681671875
+            },
+            "wm_cpu_percent": 11.743555353726201,
+            "wm_peak_rss_kib": 7640,
+            "elapsed_seconds": 1.617908668005839,
+            "workload": {
+              "requests": 16384,
+              "elapsed_seconds": 1.6397347089950927,
+              "requests_per_second": 9991.860213803056
+            }
+          }
+        ]
+      },
+      {
+        "block": 2,
+        "profile_sha256": "b29bd1ab5b10e82de49c4b7cdd6112609eda92fbecbb9a6e7c73cf7e05c9d18f",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.206896,
+              "p95_ms": 0.447375,
+              "max_ms": 0.573291,
+              "mean_ms": 0.2421181171875
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.4224585,
+              "p95_ms": 14.169875,
+              "max_ms": 14.5125,
+              "mean_ms": 12.492969046875
+            },
+            "wm_cpu_percent": 1.8390407195659895,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.6312852500122972
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.311813,
+              "p95_ms": 0.907375,
+              "max_ms": 1.09975,
+              "mean_ms": 0.3768346484375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.401583500000001,
+              "p95_ms": 13.334792,
+              "max_ms": 13.838791,
+              "mean_ms": 12.2795485078125
+            },
+            "wm_cpu_percent": 7.401868949713092,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.621212167025078,
+            "workload": {
+              "requests": 16320,
+              "elapsed_seconds": 1.6335113339591771,
+              "requests_per_second": 9990.747943232729
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.2480215,
+              "p95_ms": 0.367,
+              "max_ms": 1.953583,
+              "mean_ms": 0.296007765625
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.3990835,
+              "p95_ms": 13.850417,
+              "max_ms": 15.461875,
+              "mean_ms": 12.4346859609375
+            },
+            "wm_cpu_percent": 11.651812559606157,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.6306475840392523,
+            "workload": {
+              "requests": 16512,
+              "elapsed_seconds": 1.651747791969683,
+              "requests_per_second": 9996.683561665126
+            }
+          }
+        ]
+      },
+      {
+        "block": 3,
+        "profile_sha256": "fc049f521efdadf4d3becc131ba9443e7aef5974afc5f38b3e25506b15b60c18",
+        "cases": [
+          {
+            "mode": "idle",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.188396,
+              "p95_ms": 0.414333,
+              "max_ms": 0.558375,
+              "mean_ms": 0.2198479375
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.8702505,
+              "p95_ms": 14.003959,
+              "max_ms": 16.623583,
+              "mean_ms": 12.6490000625
+            },
+            "wm_cpu_percent": 1.819951444118134,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.6483956259908155
+          },
+          {
+            "mode": "title",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.3222705,
+              "p95_ms": 0.822333,
+              "max_ms": 1.100833,
+              "mean_ms": 0.365911125
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.346458,
+              "p95_ms": 13.15925,
+              "max_ms": 13.814917,
+              "mean_ms": 12.225263046875
+            },
+            "wm_cpu_percent": 7.4409433210782385,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.61269875097787,
+            "workload": {
+              "requests": 16256,
+              "elapsed_seconds": 1.6272586670238525,
+              "requests_per_second": 9989.80698608362
+            }
+          },
+          {
+            "mode": "resize",
+            "commands": {
+              "samples": 128,
+              "median_ms": 0.229792,
+              "p95_ms": 0.325833,
+              "max_ms": 2.011167,
+              "mean_ms": 0.2871461875
+            },
+            "scheduled_10ms": {
+              "samples": 128,
+              "median_ms": 12.5844585,
+              "p95_ms": 13.89,
+              "max_ms": 14.247083,
+              "mean_ms": 12.52697459375
+            },
+            "wm_cpu_percent": 10.967943898893887,
+            "wm_peak_rss_kib": 7636,
+            "elapsed_seconds": 1.6411462500109337,
+            "workload": {
+              "requests": 16640,
+              "elapsed_seconds": 1.6652292090002447,
+              "requests_per_second": 9992.618379538379
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "proposals": {
+    "core-min": {
+      "first_reparent": 29.054834,
+      "resize_p95": 0.629834,
+      "rss_peak": 7256,
+      "pss_peak": 5149,
+      "idle_cpu": 10.0,
+      "idle_switches": 1
+    },
+    "latency-min": {
+      "idle_command_p95": 0.5203329999999999,
+      "idle_timer_p95": 14.550374,
+      "title_command_p95": 0.911501,
+      "title_timer_p95": 14.042416,
+      "resize_command_p95": 3.2557089999999995,
+      "resize_timer_p95": 13.751793000000001,
+      "wm_hwm": 7268
+    },
+    "core-std": {
+      "first_reparent": 29.450125,
+      "resize_p95": 0.7155419999999999,
+      "rss_peak": 7672,
+      "pss_peak": 5564,
+      "idle_cpu": 10.0,
+      "idle_switches": 1
+    },
+    "latency-std": {
+      "idle_command_p95": 0.48041700000000004,
+      "idle_timer_p95": 14.335790999999999,
+      "title_command_p95": 1.087417,
+      "title_timer_p95": 13.510334,
+      "resize_command_p95": 0.507333,
+      "resize_timer_p95": 13.932832999999999,
+      "wm_hwm": 7644
+    }
+  },
+  "viewport": {
+    "receipt_sha256": "4e3fffda732dcc6e4c91fca550625f0f085c5be2c1398dda9dca3394d6e31b2c",
+    "status": "failed",
+    "failure": "deadline expired while waiting for actual ready scale 5",
+    "browser_status_samples": 185,
+    "last": {
+      "alias": "FvwmFiles-c20cf61ef5b8dc35bb3df70e3e7a5adf-2-ready",
+      "raw": "FVWM_FORM_UI_SCALE sfcba496e1ba62a41 1 ready 4 4 000000000000000e 000000000000000e 230 230 1 614 636 614 636",
+      "enabled": 1,
+      "state": "ready",
+      "current_q": 4,
+      "desired_q": 4,
+      "current_epoch": "000000000000000e",
+      "desired_epoch": "000000000000000e",
+      "current_atom": 230,
+      "desired_atom": 230,
+      "resource_gen": 1,
+      "min_w": 614,
+      "min_h": 636,
+      "required_w": 614,
+      "required_h": 636
+    },
+    "fault_sha256": "4f959e4a89884a85a6c97c4f718d7711473075e0e7d08a7c8493905c6fabe32e",
+    "injection": {
+      "pid": 26910,
+      "quarters": 5,
+      "attempt": 2
+    },
+    "before": {
+      "alias": "ScaleFontFault",
+      "raw": "FVWM_FORM_UI_SCALE s7c986543a7767b73 1 ready 4 4 000000000000000e 000000000000000e 230 230 1 490 103 490 103",
+      "enabled": 1,
+      "state": "ready",
+      "current_q": 4,
+      "desired_q": 4,
+      "current_epoch": "000000000000000e",
+      "desired_epoch": "000000000000000e",
+      "current_atom": 230,
+      "desired_atom": 230,
+      "resource_gen": 1,
+      "min_w": 490,
+      "min_h": 103,
+      "required_w": 490,
+      "required_h": 103,
+      "root_rect": [
+        104,
+        132,
+        632,
+        178
+      ]
+    },
+    "refused": {
+      "alias": "ScaleFontFault",
+      "raw": "FVWM_FORM_UI_SCALE sa4999cb90d5495e4 1 refused 4 5 000000000000000e 000000000000000e 230 231 1 490 103 0 0",
+      "enabled": 1,
+      "state": "refused",
+      "current_q": 4,
+      "desired_q": 5,
+      "current_epoch": "000000000000000e",
+      "desired_epoch": "000000000000000e",
+      "current_atom": 230,
+      "desired_atom": 231,
+      "resource_gen": 1,
+      "min_w": 490,
+      "min_h": 103,
+      "required_w": 0,
+      "required_h": 0
+    },
+    "recovered": {
+      "alias": "ScaleFontFault",
+      "raw": "FVWM_FORM_UI_SCALE s05e4bee904ec99ab 1 ready 5 5 000000000000000e 000000000000000e 231 231 1 632 130 632 130",
+      "enabled": 1,
+      "state": "ready",
+      "current_q": 5,
+      "desired_q": 5,
+      "current_epoch": "000000000000000e",
+      "desired_epoch": "000000000000000e",
+      "current_atom": 231,
+      "desired_atom": 231,
+      "resource_gen": 1,
+      "min_w": 632,
+      "min_h": 130,
+      "required_w": 632,
+      "required_h": 130,
+      "root_rect": [
+        2665,
+        140,
+        632,
+        178
+      ]
+    },
+    "cleanup_failures": []
+  }
+}

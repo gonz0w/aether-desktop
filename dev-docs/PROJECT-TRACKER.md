@@ -44,9 +44,10 @@ links, repository checks, separate review and signed integration. Mirror
 the order and completed states in GitHub. No runtime or release acceptance
 changes. Reconsider the Power of Ten proposal only after a complete release.
 
-At audit time 36 R1, 23 R2 and four R3 issues remain open. Use the first
-applicable row below and skip unavailable checks. The order within a row
-is the suggested pickup order. Only actual prerequisites block work.
+At audit time 36 R1, 23 R2 and four R3 issues remain open. Follow the
+[execution order](#execution-order) and use the first applicable row below.
+Unavailable checks block dependent acceptance. Continue independent work
+in the suggested pickup order within each row.
 Partial work on several issues does not select concurrent batches.
 
 | Window | Open issues in order | Next outcome |
@@ -10766,7 +10767,7 @@ resource-budget qualification retain their separate contracts. The earlier
 maintenance-first scheduling below is historical.
 
 Current release scheduling is the [three-release plan](decisions/RELEASE-PLAN-2026-10-26.md)
-and Execution order above. The table below preserves accepted source/evidence
+and [Execution order](#execution-order). The table below preserves accepted source/evidence
 components; it does not restore the superseded maintenance-first queue.
 
 This table is the current summary for this thread. The dated entries below
@@ -10774,9 +10775,8 @@ retain earlier development states; a historical "pending" entry does not
 supersede a later accepted result. Counts describe each frozen checkpoint,
 not the changing shared checkout or another thread's desktop/runtime work.
 
-Current priority, 2026-10-25: **cleanup and measured optimization first; new feature pickup queued behind #209**.
-The October 23 maintenance register and accepted component evidence below remain
-valid; the new priority supersedes performance-only deferral.
+The October 26 release plan superseded the October 25 cleanup-first order.
+The October 23 maintenance register and accepted component evidence remain valid.
 Merged [PR189](https://github.com/gonz0w/fvwm-x/pull/189) completes M1;
 #179/#180/#181 are Done. [PR190](https://github.com/gonz0w/fvwm-x/pull/190)
 merges M2.1's bounded desktop acquisition/actions worker with focused Linux and
@@ -11355,11 +11355,10 @@ merged implementation PRs (PR155/156); the current core-state batch becomes
 Keep the [five-checkpoint cadence](WORKFLOW.md#periodic-performance-comparisons)
 without new benchmark builds or performance-only tuning.
 
-This is the authoritative sequence. Priority describes risk/importance;
-the table below describes dependencies and what to take next. Detailed
-roadmaps and the history do not create competing queues. No new open P0
-reproducer is recorded; a reproduced serious security or availability failure
-jumps ahead of this sequence.
+The following historical sequence preserves component dependencies and
+evidence. Follow the [release queue](#release-queue-audit--2026-12-13)
+for pickup. A reproduced serious security or availability failure takes
+precedence over planned work.
 
 | Order | Work | Why it goes here |
 | --- | --- | --- |

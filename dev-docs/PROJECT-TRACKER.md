@@ -34,6 +34,35 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 mixed-output redraw and idle costs — #209 and #210
+
+Cam owns the handoff. The current lead compares Form labels and Buttons
+titles on private mixed-density Xorg dummy outputs. Reuse PR436's verified
+caller control and candidate, prior input and protocol results and the
+existing profile policy. Require placement, scale and pixel witnesses,
+bounded idle and repaint measurements, process counters, X error checks,
+separate review and verified signed integration. No runtime or default
+changes. Keep physical checks flagged, AMD64 deferred and #43/#80 parked.
+
+Use the retained offline Linux ARM64 drawing lab (2 CPUs, 3 GiB) for
+three alternating pairs within 120 seconds and at most one diagnosed
+fixture correction. Retain compact results and failures in
+`builddir/r1-drawing-repaint-20261213` and the matching guest directory
+under `/tmp`, up to 32 MiB each through review. Stop the lab after export.
+Keep wider release and visual acceptance separate.
+
+Result, December 13. Six complete runs restored all 396 crops and
+showed no spontaneous restoration in 18 idle intervals. The
+[measurements](verification/VERIFICATION-2026-12-13-DRAWING-REPAINT.md)
+record the initial placement correction and 19 of 21 costs within
+reference limits. **Keep release acceptance blocked** on Buttons
+1× maximum redraw (605458 ns against 511168) and VmHWM (7348 KiB
+against 7344). Both came from run 3. The high-water mark preceded
+timed redraw. Next isolate initial process memory and observer versus
+server latency under #209/#210 before accepting either cost. Retain
+the control limits. Theme review, support and full profile checks
+remain open. The lab is stopped.
+
 ## R1 drawing lifecycle and request budgets — #209 and #210
 
 Cam owns the handoff. The current lead batches Form and Buttons resize,

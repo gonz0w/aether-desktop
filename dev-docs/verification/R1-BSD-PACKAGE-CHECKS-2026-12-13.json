@@ -1,0 +1,343 @@
+{
+  "issue": 182,
+  "source": "5627c153ac976252bc098a4b907a15030cc94cf3",
+  "archive_sha256": "cb5a86d58a1e92e51dfc06e45800f053f423bec40237af14f2074caedb72dce7",
+  "filtered_sha256": "7e2316ec99a5d92b10bdc128a8b7ffc6f9568055b92a26799f27296e9a2a3ee2",
+  "source_files": 2742,
+  "source_inventory_sha256": "115dd685eac180f2188a4dcc0868cf6f7a095b8bc52732fe1ee4bb6b9c8d081d",
+  "previous_report_sha256": "d6e0ed20e6a55b37c536fd94e4c8f772d4c6246a84692d671fb220c6216b4ec6",
+  "freebsd_script_sha256": "1f9fcac6977222451b57b5027222cb294cde3527073f5c6d169eda25d94adbd5",
+  "freebsd_input_sha256": "d2c216de1f62e88b3d795f0f90ed4ce71ea5111f1e77681078ecf34b5eee8fd9",
+  "profiles": {
+    "openbsd": {
+      "guest_exit": 0,
+      "run_exit": 0,
+      "profile": "openbsd-arm64",
+      "release": [
+        "OpenBSD",
+        "8.0",
+        "arm64",
+        "OpenBSD 8.0 (GENERIC.MP) #1: Mon Oct 19 12:58:44 MDT 2026"
+      ],
+      "source_sha256": "8b3f0f62275fbd9de33fb445bcc327c2dffd2768cbc391ce4bca530fdcfdae23",
+      "run_script_sha256": "f01596b9ebe6b09bbd4cd7547fe3a826ccbaf879a438de062d72e17c4f9f5004",
+      "prior_evidence_sha256": "0c1b7364a34aefd6e608ec82573522afb9d8b03a9c27405ccdd33570c9afda23",
+      "prior_config_sha256": "1d28dd1886afca79d4fd0bc86986ffabc8da520aab99e8c8d78f9190b01ec187",
+      "cmake_unchanged": "8a5906ef96d94bb82577091becf2563e7a65d7c631dd365aee4db7d9b7cd67c7",
+      "cmake_version": "cmake version 4.3.5",
+      "bundle_sha256": "b9b9ad32a949e6444327a02d0c076ce4852c95c18c503619190760d0c148e16c",
+      "status_sha256": "e34aa3da454b7807975940ee753e58df9bc6cf4b850d4aedeecb62f93377fa66",
+      "inputs": [
+        "SHA256 (/usr/local/bin/cmake) = 9539b00fa086428137ec6f7d175d376670ee05ef34e8bd37a73e9f3ca7ad9faf",
+        "SHA256 (/usr/local/bin/ninja) = 93006d50ecf35cba01ba52105b1fb3c24c4e467978bad78cae82aa1d9fc33461",
+        "SHA256 (/usr/local/bin/ctest) = 4b7c41f48a7e4075801acaf704f3683bca245acc8a128e3e8e619375db7eca47",
+        "SHA256 (filtered.tgz) = 7e2316ec99a5d92b10bdc128a8b7ffc6f9568055b92a26799f27296e9a2a3ee2",
+        "SHA256 (probe/config.h) = 1d28dd1886afca79d4fd0bc86986ffabc8da520aab99e8c8d78f9190b01ec187",
+        "SHA256 (probe/CMakeLists.txt) = 8a5906ef96d94bb82577091becf2563e7a65d7c631dd365aee4db7d9b7cd67c7",
+        "SHA256 (probe/tests/test_graphics_eval_policy.c) = c122435cefc3f674a2c59c5a50788807feec3f47f4f5e50f7d9e712a1e6a9b3a",
+        "SHA256 (probe/libs/graphics_eval_policy.c) = 1520820a05f82407972c2134b4806a2cfb81476d236d70203ee4123dbc7d8d98",
+        "SHA256 (probe/libs/graphics_eval_policy.h) = 5f3e2da170b33147eef7e8b000f7d4bf91b6584028e30cebc4f5c0b05e21c55f",
+        "SHA256 (probe/libs/strlcat.h) = 7aaef52f964f08c0c33c2be295763f49e1189bc553f806abb321858e434aa3ef",
+        "SHA256 (probe/libs/strlcpy.h) = b52ea4d4e980c8f68dcae31de0fb5308d07d6356820df595283ea1a8a7b450b3",
+        "SHA256 (probe/FvwmCommand) = f95b2a9e5a9086318d20338165ff3f97ab5ac64dc1f30e7037706224f319a25a",
+        "SHA256 (stage-cmake/usr/local/bin/FvwmCommand) = f95b2a9e5a9086318d20338165ff3f97ab5ac64dc1f30e7037706224f319a25a"
+      ],
+      "log_sha256": "a88118b7782065b544292c33036d99434d4be6d3d2af0233ce5d9b0df72edeb1",
+      "mode": "755 4750225 stage-cmake/usr/local/bin/FvwmCommand",
+      "passed": [
+        "policy",
+        "no-op",
+        "single file",
+        "client digest"
+      ]
+    },
+    "freebsd": {
+      "profile": "freebsd-arm64",
+      "release": "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC arm64",
+      "status_sha256": "e74d469526326bddb9a891fe7167c89fa411a5a5115ef0cc2ba1ee48408b9bf8",
+      "bundle_sha256": "ba107dd660a37e6868820f11589bd17c80fd0389bdf4bb5c211bf3fcfb836636",
+      "receipt_files": 38,
+      "bootstrap": [
+        "libevent-2.1.13                API for executing callback functions on events or timeouts",
+        "meson-1.10.2_1,1               High performance build system",
+        "ninja-1.13.2,4                 Small build system closest in spirit to Make",
+        "pkgconf-2.4.3_1,1              Utility to help to configure compiler and linker flags",
+        "png-1.6.58                     Library for manipulating PNG images"
+      ],
+      "sdk": [
+        "SHA256 (/root/fvwm-go-baseline-20261014/sdk/go/bin/go) = ffdf9f966da8b37903ac1d1f95dd5aa8c8ff2212e693a797d5076f4a42b5a64a",
+        "SHA256 (/root/fvwm-deps/libpng-1.6.59/lib/libpng16.so) = fc54885dbeaa1721fb31ad3b19b40ace504c0a7a561f1d807d99fb04c8811648"
+      ],
+      "package_inventory_sha256": "6a317cd3aefba50e685947e57c9e33812675a16e435498b6701b482c650dee0e",
+      "tools": {
+        "meson": {
+          "path": "/usr/local/bin/meson",
+          "sha256": "3665a3b744cd0f742ac2b8a4ea04f2e96b59f049b39b2826fddbd7bcbf02021c",
+          "bytes": 228,
+          "version": [
+            "1.10.2"
+          ]
+        },
+        "ninja": {
+          "path": "/usr/local/bin/ninja",
+          "sha256": "9ca07eab70449df2d64ef8b750207f80ae6fee1a5a3db167bd372db7a7b2401a",
+          "bytes": 275536,
+          "version": [
+            "1.13.2"
+          ]
+        },
+        "pkg-config": {
+          "path": "/usr/local/bin/pkg-config",
+          "sha256": "9165d6549b5048113586bef7d88ba887712324112ab23de23ae06e3ceb32fa68",
+          "bytes": 37144,
+          "version": [
+            "2.4.3"
+          ]
+        },
+        "cc": {
+          "path": "/usr/bin/cc",
+          "sha256": "7d38bd5103a4d2f9e71d240fe4b832cd93ea7c9b50a7148bca8948058ba5fb61",
+          "bytes": 108104,
+          "version": [
+            "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+            "Target: aarch64-unknown-freebsd15.1"
+          ]
+        },
+        "go": {
+          "path": "/root/fvwm-go-baseline-20261014/sdk/go/bin/go",
+          "sha256": "ffdf9f966da8b37903ac1d1f95dd5aa8c8ff2212e693a797d5076f4a42b5a64a",
+          "bytes": 15722528,
+          "version": [
+            "go version go1.27.2 freebsd/arm64"
+          ]
+        },
+        "python3": {
+          "path": "/usr/local/bin/python3",
+          "sha256": "7dba8f0e104730454c29c41e8f3fbf8900ef9ff550ae2ab3543ccd25ad75dc1e",
+          "bytes": 3696,
+          "version": [
+            "Python 3.12.14"
+          ]
+        },
+        "perl": {
+          "path": "/usr/local/bin/perl",
+          "sha256": "24962f6e3872974c8863ffcb249aa1f9b9be5e1c0266916e34a6c41f27e2f368",
+          "bytes": 6168,
+          "version": [
+            "This is perl 5, version 42, subversion 3 (v5.42.3) built for aarch64-freebsd-thread-multi",
+            "(with 13 registered patches, see perl -V for more detail)"
+          ]
+        }
+      },
+      "configure": [
+        "meson",
+        "setup",
+        "b",
+        "src",
+        "--prefix=/usr/local",
+        "--buildtype=debugoptimized",
+        "--wrap-mode=nodownload",
+        "-Db_lto=false",
+        "-Dsession-dbus=disabled",
+        "-Dnls=disabled",
+        "-Dmandoc=false",
+        "-Dhtmldoc=false",
+        "-Dlive-x-tests=false",
+        "-Dpng=enabled",
+        "-Dsvg=enabled",
+        "-Dxcursor=enabled",
+        "-Dxrender=enabled"
+      ],
+      "steps": {
+        "configure": {
+          "status": 0,
+          "ms": 3495.51,
+          "sha256": "7b3fa2850c52d81812b20df6e2dd05229a720a659abbd1597866f7a2128f0f0f"
+        },
+        "compile": {
+          "status": 0,
+          "ms": 106505.91,
+          "sha256": "7a34fc0e2de162c8c5e70e94f36c352b94332e6219202fe688e46b7820437eb0"
+        },
+        "noop": {
+          "status": 0,
+          "ms": 19.7,
+          "sha256": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010"
+        },
+        "tests": {
+          "status": 0,
+          "ms": 5409.96,
+          "sha256": "4dbb3e78d73992630e8e65c5530092a583cd2456ca95fb58a2b6bc19df31ceb6"
+        },
+        "install": {
+          "status": 0,
+          "ms": 219.3,
+          "sha256": "3466c357f7f6ca601f1cde4b1048c87c7b63147fb6849a46660aca1ed0b3847c"
+        },
+        "version": {
+          "status": 0,
+          "ms": 17.04,
+          "sha256": "9fb594b9f9350d7682320cf1629e662a882e0bf918dccf7e8a2f48b1e70c56b8"
+        },
+        "client": {
+          "status": 0,
+          "ms": 5166.07,
+          "sha256": "a0157d2910dedbe94487ebc0462a913713d30c48917e92a858bc86fc30d1940d"
+        },
+        "ldd-FvwmCommand": {
+          "status": 0,
+          "ms": 2.98,
+          "sha256": "dd3a650164242e4dc20864db75ffb521cb58a7af9d6eec1f17853c42f293bd51"
+        },
+        "ldd-fvwm3": {
+          "status": 0,
+          "ms": 4.57,
+          "sha256": "b15ab03ee4b8e0df67378c69317f192e273c497b10c8144bb50ebae6938121ab"
+        },
+        "ldd-FvwmButtons": {
+          "status": 0,
+          "ms": 4.69,
+          "sha256": "ef4728d0095fb90a26e5ba5e0406832f6cfa4e7323b07e4dd1b2d94ffe096304"
+        },
+        "tag-install": {
+          "status": 0,
+          "ms": 178.14,
+          "sha256": "0abe4e5fc430ab0f09fd6bf078de9123fd70de351e06a73eac2be22905e9ed52"
+        },
+        "archive": {
+          "status": 0,
+          "ms": 3237.16,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "extract": {
+          "status": 0,
+          "ms": 371.05,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "tests": [
+        "command-client",
+        "graphics-eval-policy"
+      ],
+      "client_checks": 27,
+      "stage": {
+        "regular": 100,
+        "bytes": 87385068,
+        "mode_counts": {
+          "0o755": 39,
+          "0o644": 61
+        },
+        "elf": 36,
+        "dynamic_inspected": 36,
+        "rpaths": {},
+        "stage_sha256": "f546a950e01ebb9f2a0ee248b7186545b538fabfa6dcec2df790717e96ad7acb",
+        "sample": {
+          "usr/local/bin/FvwmCommand": {
+            "sha256": "c53b8f2fa5701057568cc7ba486249650213579107233d031ef65af68cb5f2b9",
+            "bytes": 4672887,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          },
+          "usr/local/bin/fvwm3": {
+            "sha256": "f2dd68e189edc60f6b9e4fb3e83110dbb7cfc4ddd55144655c712fa61c4d9369",
+            "bytes": 5752472,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          },
+          "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+            "sha256": "509c201c51d7d39935c9e7aa4073f320f0e10e30efc42f2a816738e7673c1b2b",
+            "bytes": 1856800,
+            "mode": "0o755",
+            "elf": true,
+            "reader_status": 0,
+            "rpaths": []
+          }
+        },
+        "missing_vs_control": [
+          "share/locale/ar/LC_MESSAGES/fvwm3.mo",
+          "share/locale/da/LC_MESSAGES/fvwm3.mo",
+          "share/locale/de/LC_MESSAGES/fvwm3.mo",
+          "share/locale/es/LC_MESSAGES/fvwm3.mo",
+          "share/locale/fr/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ka/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ru/LC_MESSAGES/fvwm3.mo",
+          "share/locale/sv_SE/LC_MESSAGES/fvwm3.mo",
+          "share/locale/uk/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_CN/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_TW/LC_MESSAGES/fvwm3.mo"
+        ],
+        "added_vs_control": [],
+        "mode_deltas": {},
+        "archive": {
+          "sha256": "f27de822e78065f57c6356935466b862b9b7c0c62d66739e05e09a403e217902",
+          "bytes": 44675564
+        }
+      },
+      "config_sha256": "0d8e30b8f083e78f1f49dfc1147768b43d4a28597f6a25aeb417b14763b24aa1",
+      "version": [
+        "fvwm3 1.1.6 (released)",
+        "with support for:  PNG, SVG, Shape, XShm, SM, Bidi text, XRandR, XRender, XCursor, XFT, XFixes"
+      ],
+      "parents_unchanged": true,
+      "catalog": [
+        "cmake|3.31.12|devel/cmake|0",
+        "cmake-core|3.31.12_3|devel/cmake-core|51298222",
+        "meson|1.12.0,1|devel/meson|14717091",
+        "muon|0.6.0|devel/muon|1254476",
+        "ninja|1.13.2,4|devel/ninja|346301",
+        "catalog-count 37931"
+      ],
+      "search": [
+        "cmake-3.31.12                  Meta-port to connect all CMake bits",
+        "cmake-core-3.31.12_3           Cross-platform Makefile generator",
+        "meson-1.12.0,1                 High performance build system",
+        "muon-0.6.0                     Build system compatible with meson",
+        "ninja-1.13.2,4                 Small build system closest in spirit to Make"
+      ],
+      "preview": {
+        "muon": [
+          "The following 1 package(s) will be affected (of 0 checked):",
+          "",
+          "New packages to be INSTALLED:",
+          "\tmuon: 0.6.0 [FreeBSD-ports]",
+          "",
+          "Number of packages to be installed: 1",
+          "",
+          "The process will require 1 MiB more space.",
+          "437 KiB to be downloaded."
+        ],
+        "cmake-core": [
+          "The following 5 package(s) will be affected (of 0 checked):",
+          "",
+          "New packages to be INSTALLED:",
+          "\tcmake-core: 3.31.12_3 [FreeBSD-ports]",
+          "\tjsoncpp: 1.9.8 [FreeBSD-ports]",
+          "\tlibidn2: 2.3.8 [FreeBSD-ports]",
+          "\tlibuv: 1.52.1 [FreeBSD-ports]",
+          "\trhash: 1.4.6 [FreeBSD-ports]",
+          "",
+          "Number of packages to be installed: 5",
+          "",
+          "The process will require 52 MiB more space.",
+          "14 MiB to be downloaded."
+        ]
+      },
+      "preview_status": {
+        "muon": 1,
+        "cmake-core": 1
+      },
+      "matching_catalog_queries": true,
+      "installed_packages": 596,
+      "build_actions": 928,
+      "png": "1.6.59",
+      "session_sha256": "06dddc47f9c50dcabd94ffc8536608a25ddc32fff354b194ed0dae1fd552e380",
+      "measure_sha256": "d154810dbb1f569ab6cb95f683a93c5767dada56e4e204bc2c78a2d1ff6a6c97",
+      "guest_exit": 0,
+      "package_inventory_unchanged": true
+    }
+  }
+}

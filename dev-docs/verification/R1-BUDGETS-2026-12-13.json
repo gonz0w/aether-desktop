@@ -58,6 +58,33 @@
         "buttons_polytext8": 151,
         "buttons_response_bearing_requests": 65
       }
+    },
+    "drawing-repaint-xorg-mixed": {
+      "receipt": "R1-REPAINT-2026-12-13-CONTROL.json",
+      "sha256": "6126bb56dcf90ba6b322887cbdff6d9d71aa7fea89eaad70221f3ecfc190d2a6",
+      "limits": {
+        "form_q4_median_ns": 309043,
+        "form_q4_max_ns": 2031293,
+        "buttons_q4_median_ns": 218334,
+        "buttons_q4_max_ns": 511168,
+        "form_q8_median_ns": 359251,
+        "form_q8_max_ns": 1072834,
+        "buttons_q8_median_ns": 371250,
+        "buttons_q8_max_ns": 633335,
+        "form_q5_median_ns": 287375,
+        "form_q5_max_ns": 515916,
+        "buttons_q5_median_ns": 302332,
+        "buttons_q5_max_ns": 602416,
+        "core_idle_ticks": 1,
+        "core_redraw_ticks": 1,
+        "core_hwm_kib": 6500,
+        "form_idle_ticks": 1,
+        "form_redraw_ticks": 1,
+        "form_hwm_kib": 7716,
+        "buttons_idle_ticks": 1,
+        "buttons_redraw_ticks": 1,
+        "buttons_hwm_kib": 7344
+      }
     }
   }
 }

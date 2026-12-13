@@ -1,0 +1,1137 @@
+{
+  "issue": 182,
+  "source": "5627c153ac976252bc098a4b907a15030cc94cf3",
+  "archive_sha256": "cb5a86d58a1e92e51dfc06e45800f053f423bec40237af14f2074caedb72dce7",
+  "regular_files": 3981,
+  "meson_inputs": {
+    "bin/FvwmPrompt/meson.build": "d6e6a790446ac378369ae6957bdb9b50250c8135b67d01600a3cf739f79b1c67",
+    "bin/meson.build": "09c453e037e3315ba4ada69a2d2c25a45c5cac9fe09bf0a22b57c106e15bf1da",
+    "default-config/meson.build": "0c33a72d64880ea205af9b071746c537571c8eb0cf4c2d2851d61ffd1fa16dcd",
+    "doc/meson.build": "8c9eb5ca6b5d6fbccd0bd1c9a40e5d4a094f85c263513d4fd32d2cc5200cfc2a",
+    "fvwm/meson.build": "8e0cc604e9469256e408318e93f1965a4b2c973059cec288e69050f2b47d3121",
+    "libs/meson.build": "e404f61381f149a9582774dfec8259909aa00f3808e0703f86651fb456b4fee7",
+    "meson.build": "6c91ff35edbe1877c65d1b20ae366d39223b2eddf362a86d187edb3036132ecc",
+    "meson.options": "407589f12114fc6449b8235d91e805935a252a049fce019d20c5b6f6585ad4b9",
+    "modules/FvwmAnimate/meson.build": "8304eebd073d56502027bfc5d899498b559c5d79203e83f6dda5c1185b6f5c17",
+    "modules/FvwmAuto/meson.build": "ce2fb778a6f51c4425cea69841bc24c0fbb0b63864c03b96d2e838530bb9ea20",
+    "modules/FvwmBacker/meson.build": "4c1e71e24271d6f87dcfe8a846776b0e3ad8016e3d956e44337333121b7cd284",
+    "modules/FvwmButtons/meson.build": "156a1bc4d4f2a34ce7c64754e7e2458e2ad5dd59afd42118b97d561ef2ba4268",
+    "modules/FvwmEvent/meson.build": "ceb023f60389613034c3e5d87c4ef87d2f893a30ca3eb14af85787d6a2aeacd5",
+    "modules/FvwmForm/meson.build": "51db76848fc5922c5f4575bf62c392c1c03d506059bf561c8837700dee2f413b",
+    "modules/FvwmIconMan/meson.build": "88333e6cdbe02b4542161d595debcda8dbabd5a01691831adc44d2ce40807462",
+    "modules/FvwmIdent/meson.build": "21b2fc301034c339e0c7d4897b2c9c826e688ddb6751ff087b78e7d09ba1e3d5",
+    "modules/FvwmMFL/meson.build": "9e4ab408ed3810a6f59b28715668d37a5c93ae71573ba0860fa1765e2ea19a1e",
+    "modules/FvwmNotify/meson.build": "2b8192fe26905a291ac95f880078f223c3451e75819a300517b032053724326e",
+    "modules/FvwmPager/meson.build": "580cbc8cdf7fd37f066683ed107b2e25d116a3e3199529b8cadc0b50f25152c7",
+    "modules/FvwmPerl/meson.build": "2e5246253c850aad435c6306dce87eedc9587af2faff1d4d8a2780893b627e83",
+    "modules/FvwmPinboard/meson.build": "6c908010100508e2b373d511e98371fbff43ef7feaed0b3cb1fee8917d8e6e8a",
+    "modules/FvwmRearrange/meson.build": "3aa985acdcef13fc88d2a7d69fcd519aa95049ee3681e7d06a385c83a123c61d",
+    "modules/FvwmScript/meson.build": "26561c3af142c6f98e9246163db666daaecf63dccab3843b7cc2ff0637516dce",
+    "modules/FvwmTray/meson.build": "68a65c4b36446ffbcad7a3dd2ae316fdd209d464a17371742854c46de3e343fb",
+    "perllib/meson.build": "98dd921a7811a2b026be7c67dd986ee840721bb5efbfe19a4e9ac0b69d21c8f2",
+    "po/meson.build": "0fdb1b1c54c090611fbcdea07dcb520d632cf1351b4e2a35d159736e261e714b",
+    "tests/meson.build": "288b915928093e797ace5cb7eacb5e4aa9c327a8160ee77b875d497d3d0950e2"
+  },
+  "definition_lines": 8024,
+  "options": {
+    "text-graphemes": {
+      "type": "feature",
+      "default": "disabled"
+    },
+    "bidi": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "freetype": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "docdir": {
+      "type": "string",
+      "default": ""
+    },
+    "htmldoc": {
+      "type": "boolean",
+      "default": false
+    },
+    "iconv": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "live-x-tests": {
+      "type": "boolean",
+      "default": false
+    },
+    "mandoc": {
+      "type": "boolean",
+      "default": false
+    },
+    "nls": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "png": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "python": {
+      "type": "string",
+      "default": ""
+    },
+    "session-dbus": {
+      "type": "feature",
+      "default": "disabled"
+    },
+    "settings-portal": {
+      "type": "boolean",
+      "default": false
+    },
+    "sm": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "svg": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "xcursor": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "xfixes": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "xrender": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "xpm": {
+      "type": "feature",
+      "default": "auto"
+    },
+    "colorset-limit": {
+      "type": "integer",
+      "default": 4096,
+      "range": [
+        1,
+        65536
+      ]
+    },
+    "png-security-backport": {
+      "type": "boolean",
+      "default": false
+    },
+    "image-input-limit": {
+      "type": "integer",
+      "default": 128,
+      "range": [
+        1,
+        1024
+      ]
+    },
+    "image-xpm-expanded-limit": {
+      "type": "integer",
+      "default": 128,
+      "range": [
+        1,
+        1024
+      ]
+    },
+    "image-decompress-timeout": {
+      "type": "integer",
+      "default": 5,
+      "range": [
+        1,
+        60
+      ]
+    },
+    "image-gzip": {
+      "type": "string",
+      "default": ""
+    },
+    "image-svg-timeout": {
+      "type": "integer",
+      "default": 5,
+      "range": [
+        1,
+        60
+      ]
+    },
+    "image-svg-memory-limit": {
+      "type": "integer",
+      "default": 1024,
+      "range": [
+        128,
+        4096
+      ]
+    },
+    "font-shadow-limit": {
+      "type": "integer",
+      "default": 4096,
+      "range": [
+        1,
+        65536
+      ]
+    },
+    "image-effect-timeout": {
+      "type": "integer",
+      "default": 5,
+      "range": [
+        1,
+        60
+      ]
+    },
+    "image-effect-memory-limit": {
+      "type": "integer",
+      "default": 1024,
+      "range": [
+        128,
+        4096
+      ]
+    },
+    "pager-max-desks": {
+      "type": "integer",
+      "default": 4096,
+      "range": [
+        1,
+        65536
+      ]
+    },
+    "lucide-menu-icons": {
+      "type": "boolean",
+      "default": false
+    },
+    "graphics-eval": {
+      "type": "feature",
+      "default": "disabled"
+    },
+    "layout-eval": {
+      "type": "feature",
+      "default": "disabled"
+    }
+  },
+  "desktop_install_tags": [
+    "clipboard-client",
+    "command-client",
+    "desktop-controller",
+    "desktop-menu",
+    "directory-menu",
+    "file-browser",
+    "i18n",
+    "pinboard",
+    "prompt-client",
+    "runtime",
+    "script-com-example",
+    "session-startup",
+    "settings-portal",
+    "tray",
+    "xlock-menu"
+  ],
+  "probes": {
+    "headers": [
+      "fcntl.h",
+      "float.h",
+      "getopt.h",
+      "inttypes.h",
+      "limits.h",
+      "malloc.h",
+      "memory.h",
+      "stdarg.h",
+      "stdint.h",
+      "stdlib.h",
+      "string.h",
+      "strings.h",
+      "sys/select.h",
+      "sys/stat.h",
+      "sys/systeminfo.h",
+      "sys/time.h",
+      "sys/wait.h",
+      "unistd.h"
+    ],
+    "functions": [
+      "div",
+      "getpwuid",
+      "gettimeofday",
+      "lstat",
+      "memcpy",
+      "memmove",
+      "mkfifo",
+      "putenv",
+      "setpgid",
+      "setpgrp",
+      "setvbuf",
+      "socket",
+      "strchr",
+      "strdup",
+      "strstr",
+      "strtol",
+      "sysconf",
+      "intl",
+      "wait3",
+      "waitpid"
+    ],
+    "all_req_deps": [
+      "fontconfig",
+      "ice",
+      "libevent",
+      "x11",
+      "xft",
+      "xrandr",
+      "xt",
+      "xtrans",
+      "xext"
+    ],
+    "non_configurable_ops": [
+      "FMiniIconsSupported",
+      "FORK_CREATES_CHILD",
+      "HAVE_SAFETY_MKSTEMP",
+      "HAVE_X11_FD",
+      "HAVE_XOUTPUT_METHOD",
+      "HAVE_XSHM"
+    ],
+    "generated_defines": [
+      "EXECUTABLE_EXTENSION NULL",
+      "FMiniIconsSupported 1",
+      "FORK_CREATES_CHILD 1",
+      "FVWM2RC \".fvwm2rc\"",
+      "FVWM_COLORSET_LIMIT 4096",
+      "FVWM_CONFDIR \"/usr/local/etc\"",
+      "FVWM_CONFIG \"config\"",
+      "FVWM_DATADIR \"/usr/local/share/fvwm3\"",
+      "FVWM_FONT_SHADOW_LIMIT 4096",
+      "FVWM_IMAGEPATH \"/usr/include/X11/bitmaps:/usr/include/X11/pixmaps\"",
+      "FVWM_IMAGE_DECOMPRESS_TIMEOUT_MS 5000",
+      "FVWM_IMAGE_EFFECT_MEMORY_LIMIT 1024ULL * 1048576ULL",
+      "FVWM_IMAGE_EFFECT_TIMEOUT_MS 5000",
+      "FVWM_IMAGE_GZIP \"/usr/bin/gzip\"",
+      "FVWM_IMAGE_INPUT_LIMIT 134217728",
+      "FVWM_IMAGE_SVG_MEMORY_LIMIT 1024ULL * 1048576ULL",
+      "FVWM_IMAGE_SVG_TIMEOUT_MS 5000",
+      "FVWM_IMAGE_SVG_WORKER \"/usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker\"",
+      "FVWM_IMAGE_XPM_EXPANDED_LIMIT 134217728",
+      "FVWM_MODULEDIR \"/usr/local/libexec/fvwm3/1.1.6\"",
+      "FVWM_PAGER_MAX_DESKS 4096",
+      "HAVE_BIDI 1",
+      "HAVE_CLOSEFROM 1",
+      "HAVE_CODESET 1",
+      "HAVE_DIV 1",
+      "HAVE_FCNTL_H 1",
+      "HAVE_FLOAT_H 1",
+      "HAVE_FONTCONFIG 1",
+      "HAVE_FORM_GRAPHEME_CODESET 0",
+      "HAVE_FREETYPE 1",
+      "HAVE_GETOPT_H 1",
+      "HAVE_GETPWUID 1",
+      "HAVE_GETTIMEOFDAY 1",
+      "HAVE_ICE 1",
+      "HAVE_ICONV 1",
+      "HAVE_INTTYPES_H 1",
+      "HAVE_LIBEVENT 1",
+      "HAVE_LIMITS_H 1",
+      "HAVE_LSTAT 1",
+      "HAVE_MALLOC_H 1",
+      "HAVE_MEMCPY 1",
+      "HAVE_MEMMOVE 1",
+      "HAVE_MEMORY_H 1",
+      "HAVE_MKFIFO 1",
+      "HAVE_NLS 1",
+      "HAVE_PNG 1",
+      "HAVE_PUTENV 1",
+      "HAVE_RSVG 1",
+      "HAVE_SAFETY_MKSTEMP 1",
+      "HAVE_SETPGID 1",
+      "HAVE_SETPGRP 1",
+      "HAVE_SETVBUF 1",
+      "HAVE_SOCKET 1",
+      "HAVE_STDARG_H 1",
+      "HAVE_STDINT_H 1",
+      "HAVE_STDLIB_H 1",
+      "HAVE_STRCHR 1",
+      "HAVE_STRDUP 1",
+      "HAVE_STRINGS_H 1",
+      "HAVE_STRING_H 1",
+      "HAVE_STRSTR 1",
+      "HAVE_STRTOL 1",
+      "HAVE_SYSCONF 1",
+      "HAVE_SYS_SELECT_H 1",
+      "HAVE_SYS_STAT_H 1",
+      "HAVE_SYS_TIME_H 1",
+      "HAVE_SYS_WAIT_H 1",
+      "HAVE_TEXT_GRAPHEMES 0",
+      "HAVE_UNISTD_H 1",
+      "HAVE_WAIT3 1",
+      "HAVE_WAITPID 1",
+      "HAVE_X11 1",
+      "HAVE_X11_FD 1",
+      "HAVE_X11_XKBLIB_H 1",
+      "HAVE_XCURSOR 1",
+      "HAVE_XFIXES 1",
+      "HAVE_XFT 1",
+      "HAVE_XOUTPUT_METHOD 1",
+      "HAVE_XRANDR 1",
+      "HAVE_XRENDER 1",
+      "HAVE_XSHM 1",
+      "HAVE_XT 1",
+      "HAVE_XTRANS 1",
+      "ICONV_ARG_CONST ",
+      "LOCALEDIR \"/usr/local/share/locale\"",
+      "PACKAGE \"fvwm3\"",
+      "RETSIGTYPE void",
+      "SESSION 1",
+      "SETPGRP_VOID 1",
+      "SHAPE 1",
+      "SIGNAL_RETURN return",
+      "VERSION \"1.1.6\"",
+      "VERSIONINFO \"released\"",
+      "XPM 1",
+      "_DEFAULT_SOURCE 1",
+      "fd_set_size_t int"
+    ]
+  },
+  "manuals": {
+    "pages": [
+      "fvwm-menu-desktop",
+      "fvwm-menu-directory",
+      "fvwm-menu-xlock",
+      "fvwm-session",
+      "fvwm-clipboard",
+      "fvwm-perllib",
+      "fvwm-root",
+      "fvwm-native-settings",
+      "fvwm-settings-portal",
+      "fvwm3",
+      "fvwm3all",
+      "FvwmAnimate",
+      "FvwmAuto",
+      "FvwmBacker",
+      "FvwmButtons",
+      "FvwmCommand",
+      "FvwmDesktop",
+      "FvwmEvent",
+      "FvwmForm",
+      "FvwmIconMan",
+      "FvwmIdent",
+      "FvwmMFL",
+      "FvwmNotify",
+      "FvwmPager",
+      "FvwmPerl",
+      "FvwmRearrange",
+      "FvwmScript",
+      "FvwmTray",
+      "FvwmPrompt",
+      "fvwm-file-browser",
+      "fvwm-pinboard"
+    ],
+    "split_pages": [
+      "fvwm3commands",
+      "fvwm3menus",
+      "fvwm3styles"
+    ],
+    "sections": [
+      "commands",
+      "menus",
+      "styles"
+    ]
+  },
+  "catalogs": [
+    "ar",
+    "da",
+    "de",
+    "es",
+    "fr",
+    "ka",
+    "ru",
+    "sv_SE",
+    "uk",
+    "zh_CN",
+    "zh_TW"
+  ],
+  "control": {
+    "platform": "Ubuntu 24.04 ARM64, LinuxKit, 2 CPUs, 3 GiB",
+    "tools": {
+      "Meson": "1.7.0",
+      "Ninja": "1.11.1",
+      "gcc": "13.3.0",
+      "Go": "1.27.2",
+      "pkg-config": "1.8.1"
+    },
+    "setup": [
+      "meson",
+      "setup",
+      "b",
+      "src",
+      "--prefix=/usr/local",
+      "--wrap-mode=nodownload",
+      "-Dbuildtype=debugoptimized",
+      "-Db_lto=false",
+      "-Db_pgo=off",
+      "-Db_sanitize=none",
+      "-Dmandoc=false",
+      "-Dhtmldoc=false",
+      "-Dbidi=auto",
+      "-Dfreetype=auto",
+      "-Diconv=auto",
+      "-Dnls=auto",
+      "-Dpng=enabled",
+      "-Dsm=auto",
+      "-Dsvg=enabled",
+      "-Dxcursor=enabled",
+      "-Dxfixes=auto",
+      "-Dxpm=auto",
+      "-Dxrender=enabled",
+      "-Dlive-x-tests=false",
+      "-Dsession-dbus=disabled",
+      "-Dtext-graphemes=disabled",
+      "-Dlucide-menu-icons=false",
+      "-Dsettings-portal=false"
+    ],
+    "directories": {
+      "bindir": "bin",
+      "datadir": "share",
+      "includedir": "include",
+      "infodir": "share/info",
+      "libdir": "lib/aarch64-linux-gnu",
+      "libexecdir": "libexec",
+      "licensedir": "",
+      "localedir": "share/locale",
+      "localstatedir": "/var/local",
+      "mandir": "share/man",
+      "prefix": "/usr/local",
+      "sbindir": "sbin",
+      "sharedstatedir": "/var/local/lib",
+      "sysconfdir": "etc"
+    },
+    "dependencies": {
+      "fontconfig": "2.15.0",
+      "ice": "1.0.10",
+      "libevent": "2.1.12-stable",
+      "x11": "1.8.7",
+      "xft": "2.3.6",
+      "xrandr": "1.5.2",
+      "xt": "1.2.1",
+      "xtrans": "1.4.0",
+      "xext": "1.3.4",
+      "freetype2": "26.1.20",
+      "fribidi": "1.0.13",
+      "iconv": "unknown",
+      "intl": "unknown",
+      "libpng": "1.6.59",
+      "librsvg-2.0": "2.58.0",
+      "cairo": "1.18.0",
+      "sm": "1.2.3",
+      "xcursor": "1.2.1",
+      "xfixes": "6.0.0",
+      "xpm": "3.5.17",
+      "xrender": "0.9.10",
+      "m": "unknown"
+    },
+    "config_sha256": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+    "target_counts": {
+      "run": 2,
+      "custom": 24,
+      "alias": 1,
+      "static library": 4,
+      "executable": 220
+    },
+    "sample": {
+      "fvwm3 static library": {
+        "inputs": 103,
+        "input_inventory_sha256": "6fb12e1b0e0771f52b01f76b20787146f6df18bfcba0003c61602acafe787bbe"
+      },
+      "fvwm3 executable": {
+        "inputs": 95,
+        "input_inventory_sha256": "0ddc1df9710cca53f8d28ab151a56a3b22ca0397e0c219c2ed048e3bc76436e9"
+      },
+      "module-accessibility static library": {
+        "inputs": 1,
+        "input_inventory_sha256": "bf050a91a0d58b4d7543bf5a4e2c5c235afe1d9dfdeb817694a43127c117df20"
+      },
+      "FvwmButtons executable": {
+        "inputs": 15,
+        "input_inventory_sha256": "3f1f032265fb687d7fe8b8f460453e9fc46711e4864a51ef074629136d0724c2"
+      },
+      "FvwmCommand custom": {
+        "inputs": 789,
+        "input_inventory_sha256": "12adfcb31726ede9431aed42fe8601543183d7705227159a186061e94d36ed05"
+      },
+      "test-graphics-eval-policy executable": {
+        "inputs": 2,
+        "input_inventory_sha256": "76ec0e95ab50a055dc6c3cc35d2cafdd52e3dcebdea46d3fb2e74ab6842d7eef"
+      }
+    },
+    "sample_build": [
+      "ninja",
+      "-C",
+      "b",
+      "-j2",
+      "fvwm3",
+      "modules/FvwmButtons/FvwmButtons",
+      "bin/FvwmPrompt/FvwmCommand",
+      "tests/test-graphics-eval-policy"
+    ],
+    "registered_tests": [
+      "action-palette-snapshots",
+      "atom-batch",
+      "auto-transport",
+      "bsd-default-x-contract",
+      "buttons-navigation",
+      "buttons-packet",
+      "buttons-startup",
+      "buttons-updates",
+      "capture-policy",
+      "ci-asset-contract",
+      "ci-png-contract",
+      "clipboard-policy",
+      "color-status",
+      "colorset-api",
+      "colorset-store",
+      "command-catalog-contract",
+      "command-client",
+      "config-line",
+      "config-origin",
+      "configure-merge",
+      "content-memory-control",
+      "content-payload",
+      "content-payload-control",
+      "content-policy",
+      "core-query-json",
+      "desktop-assets",
+      "desktop-menu",
+      "desktop-policy",
+      "desktop-worker-client",
+      "desktop-worker-policy",
+      "directory-menu",
+      "directory-menu-contracts",
+      "elf-hardening",
+      "event-action-owner",
+      "event-loop-policy",
+      "event-transport",
+      "ewmh-desktop-policy",
+      "ewmh-state-policy",
+      "ewmh-workarea-policy",
+      "execcontext-ownership",
+      "expose-queue",
+      "fd-failure",
+      "fd-safety",
+      "fd-select",
+      "fd-width",
+      "fevent-hints",
+      "file-browser-policy",
+      "file-manager-policy",
+      "file-transfer-policy",
+      "file-transfer-protocol",
+      "flocale-font-ref",
+      "font-shadow",
+      "font-text",
+      "form-accessibility",
+      "form-command",
+      "form-input",
+      "form-list",
+      "form-scale",
+      "fqueue",
+      "fscreen-topology-adapter",
+      "fvwmsignal",
+      "geometry-transition",
+      "go-sdk-recipe-contract",
+      "go-version-contract",
+      "graphics-eval-bsd-observation",
+      "graphics-eval-fixture-receipt",
+      "graphics-eval-observer",
+      "graphics-eval-policy",
+      "graphics-eval-records",
+      "icccm-size-hints",
+      "ice-error-policy",
+      "iconman-record-owner",
+      "image-async-wait",
+      "image-background",
+      "image-decompress",
+      "image-effect",
+      "image-effect-protocol",
+      "image-input",
+      "image-process",
+      "image-process-async",
+      "image-safety",
+      "image-svg-client",
+      "image-svg-protocol",
+      "image-svg-render",
+      "image-xbm",
+      "interaction-policy",
+      "json-serialization",
+      "layout-eval-records",
+      "linux-router-self-test",
+      "live-x-harness-self-test",
+      "live-x-harness-teardown",
+      "log-stream",
+      "lucide-asset-contract",
+      "manager-selection",
+      "menu-delay",
+      "mfl-event-flags",
+      "mfl-request",
+      "mfl-stream",
+      "module-action-expand",
+      "module-args",
+      "module-command-write",
+      "module-config-line",
+      "module-monitor",
+      "module-packet-read",
+      "module-packet-reader",
+      "module-queue-order",
+      "module-runtime",
+      "module-ui-scale",
+      "module-x-service",
+      "monitor-ownership",
+      "monitor-scale",
+      "monitor-scale-config",
+      "monitor-topology",
+      "native-gate-contract",
+      "native-settings-policy",
+      "notify-model",
+      "notify-startup",
+      "pager-desk-range",
+      "pager-geometry",
+      "pager-monitor",
+      "pager-packet",
+      "pager-shape",
+      "palette-policy",
+      "parent-chain-policy",
+      "parse-integer",
+      "parse-token",
+      "picture-average",
+      "picture-cache",
+      "picture-color",
+      "picture-visual",
+      "pinboard-observer-self-test",
+      "pinboard-owner-policy",
+      "pinboard-policy",
+      "png-setup-recovery",
+      "policy-origin",
+      "preview-policy",
+      "prompt-client",
+      "prompt-transport",
+      "property-policy",
+      "protocol-metadata",
+      "qemu-bsd-contract",
+      "queued-destroy",
+      "resize-merge-queue",
+      "resource-profile-report",
+      "responsiveness-profile-evidence",
+      "schedule-policy",
+      "script-base-owner",
+      "script-binding-owner",
+      "script-block-owner",
+      "script-com-example",
+      "script-command",
+      "script-delay",
+      "script-execution",
+      "script-fifo",
+      "script-file",
+      "script-geometry",
+      "script-icon-owner",
+      "script-index",
+      "script-message",
+      "script-message-owner",
+      "script-output",
+      "script-packet",
+      "script-parser",
+      "script-process",
+      "script-process-fault",
+      "script-property-owner",
+      "script-selection",
+      "script-selection-wait",
+      "script-storage",
+      "script-text",
+      "script-value",
+      "script-value-owner",
+      "script-widget-math",
+      "script-widget-owner",
+      "selection-source-policy",
+      "session-bus-guardian",
+      "session-clients-policy",
+      "session-ready",
+      "settings-portal-policy",
+      "settings-snapshot",
+      "stack-parent",
+      "stack-rank-policy",
+      "stack-restack",
+      "stack-sort",
+      "stack-subtree",
+      "stack-window-buffer",
+      "stack-window-list",
+      "startup-group-policy",
+      "startup-notification-policy",
+      "status-json",
+      "status-pipe",
+      "status-serializer-capture",
+      "string-copy",
+      "style-flags",
+      "style-flags-mutate",
+      "style-id-filter",
+      "style-match",
+      "supported-features",
+      "text-grapheme",
+      "theme-origin",
+      "topology-event-adapter",
+      "topology-refresh-policy",
+      "tray-container",
+      "tray-icons",
+      "tray-model",
+      "tray-sni-model",
+      "ui-layout",
+      "ui-packet",
+      "utility-contracts",
+      "verification-profile",
+      "wild",
+      "window-children",
+      "window-tree",
+      "wm-ui-metrics",
+      "workspace-docking-policy",
+      "workspace-layout-policy",
+      "workspace-tools-core",
+      "workspace-tools-policy",
+      "xlib-requirement-contract",
+      "xlock-menu",
+      "xlock-menu-contracts"
+    ],
+    "passed_tests": [
+      "command-client",
+      "graphics-eval-policy"
+    ],
+    "steps": {
+      "setup": {
+        "ms": 2400.61
+      },
+      "sample": {
+        "ms": 17660.83,
+        "actions": 222
+      },
+      "noop": {
+        "ms": 20.32,
+        "actions": 0
+      },
+      "tests": {
+        "ms": 5322.05
+      },
+      "remainder": {
+        "ms": 29434.17,
+        "actions": 720
+      },
+      "all-noop": {
+        "ms": 19.18,
+        "actions": 0
+      },
+      "stage": {
+        "ms": 181.55
+      },
+      "header": {
+        "ms": 490.49,
+        "actions": 3
+      },
+      "restore-header": {
+        "ms": 496.88,
+        "actions": 3
+      },
+      "go": {
+        "ms": 173.03,
+        "actions": 1
+      },
+      "restore-go": {
+        "ms": 178.29,
+        "actions": 1
+      },
+      "final": {
+        "ms": 20.92,
+        "actions": 0
+      }
+    },
+    "stage": {
+      "bytes": 90560468,
+      "elf_files": 36,
+      "elf_with_rpath_or_runpath": [],
+      "paths_by_mode": {
+        "0o644": [
+          "share/applications/fvwm-file-browser.desktop",
+          "share/fvwm3/ConfigFvwmBacker",
+          "share/fvwm3/ConfigFvwmButtons",
+          "share/fvwm3/ConfigFvwmDefaults",
+          "share/fvwm3/ConfigFvwmIconMan",
+          "share/fvwm3/ConfigFvwmIdent",
+          "share/fvwm3/ConfigFvwmPager",
+          "share/fvwm3/FvwmForm-Capture",
+          "share/fvwm3/FvwmForm-Desktop",
+          "share/fvwm3/FvwmForm-Form",
+          "share/fvwm3/FvwmForm-QuitVerify",
+          "share/fvwm3/FvwmForm-Rlogin",
+          "share/fvwm3/FvwmForm-RootCursor",
+          "share/fvwm3/FvwmForm-Talk",
+          "share/fvwm3/FvwmForm-TalkHelp",
+          "share/fvwm3/FvwmForm-XDGMenuHelp",
+          "share/fvwm3/FvwmForm-XDGOptionsHelp",
+          "share/fvwm3/FvwmScript-BaseConfig",
+          "share/fvwm3/FvwmScript-BellSetup",
+          "share/fvwm3/FvwmScript-Buttons",
+          "share/fvwm3/FvwmScript-Colorset",
+          "share/fvwm3/FvwmScript-ComExample",
+          "share/fvwm3/FvwmScript-Date",
+          "share/fvwm3/FvwmScript-FileBrowser",
+          "share/fvwm3/FvwmScript-Find",
+          "share/fvwm3/FvwmScript-KeyboardSetup",
+          "share/fvwm3/FvwmScript-PointerSetup",
+          "share/fvwm3/FvwmScript-Quit",
+          "share/fvwm3/FvwmScript-ScreenDump",
+          "share/fvwm3/FvwmScript-ScreenSetup",
+          "share/fvwm3/FvwmScript-WidgetDemo",
+          "share/fvwm3/default-config/config",
+          "share/fvwm3/default-config/desktop.fvwm",
+          "share/fvwm3/default-config/fvwm-x.png",
+          "share/fvwm3/default-config/palettes.json",
+          "share/fvwm3/default-config/wallpapers/dune-dark.png",
+          "share/fvwm3/default-config/wallpapers/dune-light.png",
+          "share/fvwm3/default-config/wallpapers/grove-dark.png",
+          "share/fvwm3/default-config/wallpapers/grove-light.png",
+          "share/fvwm3/default-config/wallpapers/ink-dark.png",
+          "share/fvwm3/default-config/wallpapers/ink-light.png",
+          "share/fvwm3/default-config/wallpapers/slate-dark.png",
+          "share/fvwm3/default-config/wallpapers/slate-light.png",
+          "share/fvwm3/fvwm-menu-desktop-config.fpl",
+          "share/fvwm3/perllib/FVWM/Commands.pm",
+          "share/fvwm3/perllib/FVWM/Constants.pm",
+          "share/fvwm3/perllib/FVWM/Event.pm",
+          "share/fvwm3/perllib/FVWM/EventNames.pm",
+          "share/fvwm3/perllib/FVWM/Module.pm",
+          "share/fvwm3/perllib/FVWM/Module/Terminal.pm",
+          "share/fvwm3/perllib/FVWM/Module/Toolkit.pm",
+          "share/fvwm3/perllib/FVWM/Tracker.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/Colorsets.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/GlobalConfig.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/ModuleConfig.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/PageInfo.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/Scheduler.pm",
+          "share/fvwm3/perllib/FVWM/Tracker/WindowList.pm",
+          "share/fvwm3/perllib/General/FileSystem.pm",
+          "share/fvwm3/perllib/General/Parse.pm",
+          "share/locale/ar/LC_MESSAGES/fvwm3.mo",
+          "share/locale/da/LC_MESSAGES/fvwm3.mo",
+          "share/locale/de/LC_MESSAGES/fvwm3.mo",
+          "share/locale/es/LC_MESSAGES/fvwm3.mo",
+          "share/locale/fr/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ka/LC_MESSAGES/fvwm3.mo",
+          "share/locale/ru/LC_MESSAGES/fvwm3.mo",
+          "share/locale/sv_SE/LC_MESSAGES/fvwm3.mo",
+          "share/locale/uk/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_CN/LC_MESSAGES/fvwm3.mo",
+          "share/locale/zh_TW/LC_MESSAGES/fvwm3.mo",
+          "share/xsessions/fvwm3.desktop"
+        ],
+        "0o755": [
+          "bin/FvwmCommand",
+          "bin/FvwmPrompt",
+          "bin/fvwm-clipboard",
+          "bin/fvwm-file-browser",
+          "bin/fvwm-menu-desktop",
+          "bin/fvwm-menu-directory",
+          "bin/fvwm-menu-xlock",
+          "bin/fvwm-perllib",
+          "bin/fvwm-pinboard",
+          "bin/fvwm-root",
+          "bin/fvwm-session",
+          "bin/fvwm3",
+          "libexec/fvwm3/1.1.6/FvwmAnimate",
+          "libexec/fvwm3/1.1.6/FvwmAuto",
+          "libexec/fvwm3/1.1.6/FvwmBacker",
+          "libexec/fvwm3/1.1.6/FvwmButtons",
+          "libexec/fvwm3/1.1.6/FvwmDesktop",
+          "libexec/fvwm3/1.1.6/FvwmEvent",
+          "libexec/fvwm3/1.1.6/FvwmForm",
+          "libexec/fvwm3/1.1.6/FvwmIconMan",
+          "libexec/fvwm3/1.1.6/FvwmIdent",
+          "libexec/fvwm3/1.1.6/FvwmMFL",
+          "libexec/fvwm3/1.1.6/FvwmPager",
+          "libexec/fvwm3/1.1.6/FvwmPerl",
+          "libexec/fvwm3/1.1.6/FvwmPinboard",
+          "libexec/fvwm3/1.1.6/FvwmRearrange",
+          "libexec/fvwm3/1.1.6/FvwmScript",
+          "libexec/fvwm3/1.1.6/FvwmTalk",
+          "libexec/fvwm3/1.1.6/FvwmTray",
+          "libexec/fvwm3/1.1.6/fvwm-clipboard-capture",
+          "libexec/fvwm3/1.1.6/fvwm-desktop-capture",
+          "libexec/fvwm3/1.1.6/fvwm-desktop-worker",
+          "libexec/fvwm3/1.1.6/fvwm-file-transfer",
+          "libexec/fvwm3/1.1.6/fvwm-image-svg-worker",
+          "libexec/fvwm3/1.1.6/fvwm-native-settings",
+          "libexec/fvwm3/1.1.6/fvwm-session-bus",
+          "libexec/fvwm3/1.1.6/fvwm-settings-portal",
+          "libexec/fvwm3/1.1.6/fvwm-startup-launch",
+          "share/fvwm3/fvwm-script-ComExample"
+        ]
+      },
+      "sample": {
+        "bin/FvwmCommand": {
+          "bytes": 4692048,
+          "sha256": "c641394cafdcb506262063a48c146afc69ab72e8d165851de10d8d3383f5bee6",
+          "mode": "0o755",
+          "paths": [],
+          "needed": [
+            "libc.so.6"
+          ]
+        },
+        "bin/fvwm3": {
+          "bytes": 6106424,
+          "sha256": "59d6475bbc6704eaf4a56c49dc608876bbf5577175ad95aceb812522e9e63859",
+          "mode": "0o755",
+          "paths": [],
+          "needed": [
+            "libm.so.6",
+            "libfontconfig.so.1",
+            "libX11.so.6",
+            "libXft.so.2",
+            "libXrandr.so.2",
+            "libXext.so.6",
+            "libfribidi.so.0",
+            "libpng16.so.16",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXcursor.so.1",
+            "libXfixes.so.3",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ]
+        },
+        "libexec/fvwm3/1.1.6/FvwmButtons": {
+          "bytes": 1896624,
+          "sha256": "f2de769b2f349334a53307e44b432e84eacd2ef08ea9b41f90cd9c211cb0a73c",
+          "mode": "0o755",
+          "paths": [],
+          "needed": [
+            "libm.so.6",
+            "libX11.so.6",
+            "libXext.so.6",
+            "libpng16.so.16",
+            "libXcursor.so.1",
+            "libXpm.so.4",
+            "libXrender.so.1",
+            "libXrandr.so.2",
+            "libfontconfig.so.1",
+            "libXft.so.2",
+            "libfribidi.so.0",
+            "libSM.so.6",
+            "libICE.so.6",
+            "libXfixes.so.3",
+            "libc.so.6",
+            "ld-linux-aarch64.so.1"
+          ]
+        }
+      },
+      "changed_since_PR444": [
+        "bin/FvwmCommand",
+        "bin/FvwmPrompt",
+        "bin/fvwm-clipboard",
+        "bin/fvwm-file-browser",
+        "bin/fvwm-menu-desktop",
+        "bin/fvwm-menu-directory",
+        "bin/fvwm-menu-xlock",
+        "bin/fvwm-pinboard",
+        "bin/fvwm-session",
+        "libexec/fvwm3/1.1.6/FvwmDesktop",
+        "libexec/fvwm3/1.1.6/fvwm-desktop-worker",
+        "share/fvwm3/fvwm-script-ComExample"
+      ]
+    },
+    "receipts_sha256": {
+      "after": "38ce028ed4cf8520f6b17cb1840b3a1e2aca9b8606224907fcf0289cba2c7a31",
+      "all-noop.log": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010",
+      "before": "38ce028ed4cf8520f6b17cb1840b3a1e2aca9b8606224907fcf0289cba2c7a31",
+      "cmake.pins": "f14dcab523a9ed12fcf3b82d07fc4e8d0ca5ed8b84187dea6cc2ba591aff0fab",
+      "cmake.plan": "02e564fc653a1dcfa87b09edc28344b7866c1b94fadfe2eac7ac0a1ceb656a00",
+      "config-noop.log": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010",
+      "config.h": "77f9e0236b9b6b9e54c4bb28f684a7ed77f212622b3acb119d010946aac24821",
+      "final.log": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010",
+      "go.log": "aac8188ca92717b35882ec3ba48954362125e1b884ce17cac0e78af0ff6561ab",
+      "header.log": "5e2480d2becdf4b30cfdc4875916cd0b5b43391b47fb2d823f0be4af62228c63",
+      "install.json": "44ab6b286d3d6fd683d57f80098011d9d89c769c613411f953b1518bcf9c251c",
+      "intro-benchmarks.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "intro-buildoptions.json": "9cea6cd8cad3a93b6ac66b98cce54fb8f99180382742a56ab7a669397360d098",
+      "intro-buildsystem_files.json": "fc8b134eb6f97244d1f1b654ceb922187ac303a833c145d83437fe8f93290669",
+      "intro-compilers.json": "8bed436072eb3f5dba59fa9dc2637b412af3edd1ad52bc722ba86efc29137df0",
+      "intro-dependencies.json": "ed8e63851b2170ec4a6c9cc7d65ef97ff596fe0df12435ff2a0edd6fc8f1385b",
+      "intro-install_plan.json": "5b1aeca0141f5faacf575d339641c98c947c62db644f09ccb4adaa41e22e8e9f",
+      "intro-installed.json": "b893f23bed7b0fc0580a81dc6e670d682d77597412b571e1f1f605448be871c6",
+      "intro-machines.json": "988c50080b5be124eff30aab006a9844149395fb07a65aea2c8bdda300dd5033",
+      "intro-projectinfo.json": "8851e00d0b40ec719b89d59580f695fced6b3e7424dd8e72a280a8c1e2598354",
+      "intro-targets.json": "bcbcedcd058c123b3c483e51068a44f58bf57a10bc6dfb69f5f1d0fd516572d8",
+      "intro-tests.json": "ee90fe5c5dd664618f0518131d6b0d04de6d193bbb627bc72a9a2946fb45d200",
+      "meson-log.txt": "d290c5b2ec981ecb3913c0cd67d50cbfabb16a01256724aa5c6f7560dbf0ad64",
+      "muon-meson.pins": "3661f7ff1cffc7a448354249930fb08ad051c63f55bd2ba37cf1915eecd8c4e6",
+      "muon-meson.plan": "4b209b0f06f924dc6d5a3c93a2f9d4cd5720f77a3124285c6b362fb542e280ad",
+      "noop.log": "aa640c02d8e5b1b328dbf7cabaad6daae225704016618ced56f5f3af7677f010",
+      "original.json": "4b940ec2a56c2147cd3b8b0656361ab1c120172a6cbed2dc491aefa2c310e4f2",
+      "reconfig.log": "f9f804d4daebaf05b21b7dff78df5f2cc4e001e917d861e4dd2d24a684d0fd41",
+      "remainder.log": "f38d3dae3ab62124584997e3e7ca6d41e3ed34a773ad0c6b5344c2ac1dfaeb5e",
+      "requested.json": "2a4c062e952a5b25fac4b281bd81f94c15049fe3de324a0dfacfa017208e53b3",
+      "restore-go.log": "aac8188ca92717b35882ec3ba48954362125e1b884ce17cac0e78af0ff6561ab",
+      "restore-header.log": "5e2480d2becdf4b30cfdc4875916cd0b5b43391b47fb2d823f0be4af62228c63",
+      "sample.log": "cab9b9c627a3bd4716cf3cd31c3a6c034a9eb6725d341524a3be99dd96c99e9f",
+      "setup.log": "083c781e2120a4ec008b033405e6882a49e6384e3fb385d199c6fc6814eb21f2",
+      "stage.log": "56df78b94cf8b088ef5efb17a97788febe6c1d39e769d0d47fbf5736d0b05869",
+      "steps.json": "cdae7698aa62125fbba96e1f91d425a9ea3543ea3f6a1c1e44991b3a3f8791f4",
+      "tests.log": "8a7b23043306607b0c2ef3b8e2a08000d8f8e8c1a471d350eff5629dbb4de390"
+    },
+    "go_comparison_sha256": "5f6344d4ab5c9f8814f5473b9ba7a8dcd12702b5c6c44f2a71f892b9f1042ebc"
+  },
+  "simulated_additions": {
+    "muon-meson": {
+      "download_bytes": 623502,
+      "installed_KiB": 1524,
+      "packages": {
+        "libarchive13t64": {
+          "version": "3.7.2-2ubuntu0.9",
+          "arch": "arm64",
+          "sha256": "957be45cc63f6c43e83be561c42bca9d41f11301376fa7b82279eca17935cc72"
+        },
+        "muon-meson": {
+          "version": "0.2.0-1build3",
+          "arch": "arm64",
+          "sha256": "d425329fed823e7f478c214b034997c696c1b422b0af7240300e13b84c51b93f"
+        }
+      }
+    },
+    "cmake": {
+      "download_bytes": 13137684,
+      "installed_KiB": 45159,
+      "packages": {
+        "libuv1t64": {
+          "version": "1.48.0-1.1build1",
+          "arch": "arm64",
+          "sha256": "28bd1e33e5ff44f1878e757c42951bfafd26e92a5865b72ad33622e1251f45c2"
+        },
+        "libarchive13t64": {
+          "version": "3.7.2-2ubuntu0.9",
+          "arch": "arm64",
+          "sha256": "957be45cc63f6c43e83be561c42bca9d41f11301376fa7b82279eca17935cc72"
+        },
+        "libjsoncpp25": {
+          "version": "1.9.5-6build1",
+          "arch": "arm64",
+          "sha256": "2ddcee633e150bd656b149bc687507bdc276080d91a2fe1f508898db20d130bc"
+        },
+        "librhash0": {
+          "version": "1.4.3-3build1",
+          "arch": "arm64",
+          "sha256": "5406df3423dc0ce53a4f6ff0b786a597c7b5ad3b8e3a51a04bec85d5fe1ab82f"
+        },
+        "cmake-data": {
+          "version": "3.28.3-1build7",
+          "arch": "all",
+          "sha256": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f"
+        },
+        "cmake": {
+          "version": "3.28.3-1build7",
+          "arch": "arm64",
+          "sha256": "0bf2a58f636ad286e7f4552e709dfd1209a4d70056548a6c0c4965d7067e95a5"
+        }
+      }
+    }
+  }
+}

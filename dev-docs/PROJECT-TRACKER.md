@@ -47,6 +47,50 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 drawing themes and ARM64 support — #209 and #210
+
+Cam owns the release handoff. The current lead verifies the three G1
+configuration and screenshot sets with Terra visual inspection, maps
+later clipping and enlarged-text evidence and checks missing ARM64
+font lifetime and clipping profiles. Build the two consumers alongside
+the probe where supported. Bind the evidence to the measured sources
+and reconcile #209's existing limits without repeating performance runs.
+Retain the two PR437 blockers. No hardware, AMD64, #43/#80, runtime
+defaults or release acceptance changes.
+
+Use the retained Linux lab and private BSD guests with the existing
+storage guard, 384 GiB aggregate allowance and 200 GiB free reserve.
+Use at most two guests at once and two CPUs each. Allow 15 minutes
+per profile plus boot, one diagnosed correction per affected gate,
+then record incomplete rows. Keep inputs, receipts and failures under
+`builddir/r1-drawing-support-20261213` through review. Limit Linux
+output to 1 GiB and retain the BSD runner caps. Stop owned labs after
+export. Require identity and screenshot checks, native test receipts,
+explicit remaining gaps, repository checks, separate review and
+verified signed integration.
+
+Clang sanitizer checkpoint. The first link lacked `__muloti4`. The
+reconfigure summary listed compiler-rt, but the effective Meson option
+was empty and Ninja omitted it. Stop that recipe and preserve both logs.
+For the remaining Clang row, admit one configuration with an explicit
+compiler runtime only after checking the generated link commands for all
+four targets. Keep ASan and UBSan active. Stop on any mismatch or new
+failure. Reuse the other results within the original time and space caps.
+
+[December 13 results](verification/VERIFICATION-2026-12-13-DRAWING-SUPPORT.md)
+confirm the Slate dark, Dune light and enlarged Classic drawing paths
+at G1. The resized Classic control and candidate both exceed the display.
+Five new ARM64 profiles passed font lifetime and Xvfb clipping checks
+across Linux, FreeBSD and OpenBSD. Reuse the ordinary Linux GCC result.
+The Clang sanitizer build passed with an explicit compiler runtime.
+The FreeBSD run passed after correcting the SSH readiness timeout.
+These focused checks leave 48 numeric limits and five missing desktop
+measurements unchanged. Both Buttons exceptions remain release blockers.
+Continue #209 session and feature costs with #29 and #226. Carry the
+release layout, uninstrumented comparison and remaining #210 support
+checks to the combined checkpoint. Keep physical docking with #222,
+AMD64 deferred and #43/#80 parked.
+
 ## R1 Buttons cost attribution — #209 and #210
 
 Cam owns the handoff. The current lead isolates PR437's two exceptions

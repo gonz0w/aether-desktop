@@ -13,8 +13,10 @@ supersede cleanup-first scheduling in the October 23/25 plans. Accepted M1-M4,
 settings/IPC/browser and other source-bound components remain accepted. PR256
 is merged as `b263edf8fdf744fe545fa9af6d9685cf2b705375`, followed by this
 roadmap in PR261 (`1748e2f41199d996c97f47f84e047249fdec3394`, closing #208).
-The next finite #209/#29/#226 checkpoint freezes
-[reference profiles](R1-REFERENCE-PROFILES-2026-10-26.md). These merges do not
+The [reference profiles](R1-REFERENCE-PROFILES-2026-10-26.md) are frozen.
+Cam's [December 13 decision](R1-FOUNDATION-HANDOFF-2026-12-13.md)
+accepts #209/#210 for development and assigns final measurements
+and support qualification to #29/#226 and #5/#79. These merges do not
 claim a whole-M5 audit. No release publication, tag, credential or upstream notification is
 selected by this roadmap.
 

@@ -47,6 +47,41 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 Buttons cost attribution — #209 and #210
+
+Cam owns the handoff. The current lead isolates PR437's two exceptions
+on the retained offline Linux ARM64 drawing lab (2 CPUs, 3 GiB).
+Compare the verified caller control, candidate and a diagnostic relink
+of unchanged candidate objects. Test whether executable placement
+accounts for startup RSS. Split 1× timing into clear/sync, image reads
+and observer work. Compare Xorg, Buttons and observer CPU against a
+no-Expose control. Reuse PR437's other checks and frozen limits.
+
+Use six balanced orders, fresh Xorg servers and 11 paired samples
+per launch. Bound measurement to 120 seconds and one diagnosed harness
+repair. The lead retains hashes, logs and receipts through review in
+`builddir/r1-buttons-attribution-20261213` and the matching guest
+directory under `/tmp`, up to 32 MiB each. Stop the lab after export.
+Require source and pixel checks, raw counter reconciliation, repository
+checks, separate review and signed integration. No shipped build,
+workaround or threshold changes. Keep unexplained costs blocking and
+record what a follow-up can establish. Physical checks stay flagged,
+AMD64 deferred and #43/#80 parked.
+
+Result, December 13. The [attribution report](verification/VERIFICATION-2026-12-13-BUTTONS-ATTRIBUTION.md)
+records 18 launches and 198 matched pairs. The ARM64 linker produced
+three extra resident pages in the candidate. Restoring offsets with a
+private relink removed all three. Do not ship the diagnostic padding.
+The 605458 ns redraw did not recur. The original elapsed sample cannot
+separate observer, server and module costs. The lab is stopped.
+
+Retain both PR437 exceptions as release blockers pending an attributed
+fix or reviewed disposition. Check the actual release layout and
+retain uninstrumented comparison at the combined candidate checkpoint.
+Keep the original limits. Next reconcile the remaining #210 theme and
+enlarged-text captures and support gaps. Continue #209's outstanding
+profile accounting with #29/#226. No release or platform acceptance.
+
 ## R1 mixed-output redraw and idle costs — #209 and #210
 
 Cam owns the handoff. The current lead compares Form labels and Buttons

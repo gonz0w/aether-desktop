@@ -34,6 +34,37 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 drawing lifecycle and request budgets — #209 and #210
+
+Cam owns the handoff. The current lead batches Form and Buttons resize,
+iconify, remap and Form destruction while a Colorset replacement is pending.
+Keep the PR431 case intact. Reuse its binaries, PR432 caller control,
+PR433 timings and PR262 profile receipts. Compare three new runs per side
+through the same private xtrace on Linux ARM64. Use the control alone to
+derive count envelopes under the existing profile policy. No production
+or default changes. Keep physical checks flagged, AMD64 deferred and
+#43/#80 parked.
+
+Use PR431's offline drawing lab (2 CPUs, 3 GiB), private Xvfb, no downloads
+or installs. Limit the campaign to 120 seconds and one diagnosed fixture
+correction. Keep compact results and failures under
+`builddir/r1-drawing-lifecycle-20261213` and its guest counterpart in
+`/tmp`, at most 32 MiB each through acceptance review. Stop after export.
+Require pixel, window-state and X error evidence, bound comparisons,
+repository checks, separate review and a verified signed tree. Missing
+profile and release evidence still blocks its dependent acceptance.
+
+Result, December 13. Both direct cases and six paired-workload runs
+passed on Linux ARM64 Xvfb. Both consumers resized and unmapped. Form
+retired while the tile was pending and Buttons remapped after publication.
+All nine request metrics matched the caller control. The
+[reference manifest](verification/R1-BUDGETS-2026-12-13.json) also
+reuses 18 complete PR262 rows. Five desktop limits remain unavailable.
+The [handoff and evidence](verification/VERIFICATION-2026-12-13-DRAWING-LIFECYCLE.md)
+identify missing #29/#226 profile coverage for #209. Next for #210,
+reconcile mixed-scale Form and Buttons drawing, redraw latency and idle
+repaint evidence before the remaining visual and support checkpoint.
+
 ## Release queue audit — 2026-12-13
 
 Cam owns release scope. The current lead reconciles #79 and its open
@@ -62,8 +93,7 @@ Partial work on several issues does not select concurrent batches.
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
 | R3 tooling and deferred work | #55, #257, #258, #260 | Keep the two parked proposals subject to their existing review routes. |
 
-For the next #210 batch, map the remaining resize, unmap, destroy and
-pending-resource cases to the two consumers. Reuse PR429–433 for core font
+The December 13 batch covers the paired lifecycle cases. Reuse PR429–433 for core font
 fallback, request counts, pending Colorset, wire and [reply timing](verification/VERIFICATION-2026-12-01-DRAWING-WAIT-TIMING.md).
 Run only uncovered cases at the shared checkpoint. Keep visual, cost and
 support evidence open where the retained results do not cover the contract.

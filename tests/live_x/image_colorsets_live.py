@@ -34,8 +34,36 @@ def records(path):
         if line.endswith('\n') and line.startswith('Colorset ')]
 
 
+def pending_lifecycle(view, command, windows, observed, paint, core):
+    for alias, window in windows.items():
+        before = view.attributes(window)
+        width, height = before.width + 48, before.height + 24
+        command(f'WindowId {window} Resize {width}p {height}p')
+
+        def resized():
+            current = view.attributes(window)
+            if current and current.width > before.width and current.height > before.height:
+                return current
+            return None
+
+        after = wait_for_predicate(alias + ' enlarged', resized,
+            time.monotonic() + 2, process=core)
+        row = observed[alias]
+        row['sizes'] = [[before.width, before.height], [after.width, after.height]]
+        row['held_red_after_resize'] = paint(window, 0xff0000)
+        command(f'WindowId {window} Iconify on')
+
+        def hidden():
+            current = view.attributes(window)
+            return current and current.map_state == 0
+
+        wait_for_predicate(alias + ' unmapped', hidden,
+            time.monotonic() + 2, process=core)
+        row['unmapped'] = True
+
+
 def consumer_colorset(runtime, view, command, snapshot, published_image,
-        await_change, core, image):
+        await_change, core, image, lifecycle):
     x, display = view.x, view.d
     x.XClearArea.argtypes = [
         C.c_void_p, C.c_ulong, C.c_int, C.c_int, C.c_uint, C.c_uint, C.c_int]
@@ -81,21 +109,38 @@ def consumer_colorset(runtime, view, command, snapshot, published_image,
         x.XSync(display, 0)
         observed[alias]['held_red_after_expose'] = paint(window, 0xff0000)
 
-    command(f'KillModule FvwmButtons {buttons}')
-    wait_for_predicate('Buttons window destroyed',
-        lambda: view.attributes(windows[buttons]) is None,
+    # Reverse the survivor in the lifecycle case. Keep Buttons unmapped
+    # through publication and retire Form only after it repaints the old tile.
+    retired, survivor = buttons, form
+    module = 'FvwmButtons'
+    if lifecycle:
+        pending_lifecycle(view, command, windows, observed, paint, core)
+        command(f'WindowId {windows[form]} Iconify off')
+        assert view.wait(form) == windows[form]
+        observed[form]['held_red_after_remap'] = paint(windows[form], 0xff0000)
+        retired, survivor = form, buttons
+        module = 'FvwmForm'
+
+    command(f'KillModule {module} {retired}')
+    wait_for_predicate(retired + ' window destroyed',
+        lambda: view.attributes(windows[retired]) is None,
         time.monotonic() + 2, process=core)
     assert snapshot(20)[8:17] == red[8:17]
     held.with_suffix('.svg.release').touch()
     await_change(20, red[8])
-    assert view.named(form) == windows[form]
-    observed[form]['blue_on_same_window'] = paint(windows[form], 0x0000ff)
-    command(f'Module FvwmButtons {buttons}')
-    replacement = view.wait(buttons)
+    if lifecycle:
+        assert view.attributes(windows[buttons]).map_state == 0
+        command(f'WindowId {windows[buttons]} Iconify off')
+        assert view.wait(buttons) == windows[buttons]
+    else:
+        assert view.named(form) == windows[form]
+    observed[survivor]['blue_on_same_window'] = paint(windows[survivor], 0x0000ff)
+    command(f'Module {module} {retired}')
+    replacement = view.wait(retired)
     # A new X client can reuse the destroyed client's numeric window ID.
-    observed[buttons]['old_window_destroyed'] = True
-    observed[buttons]['window_id_reused'] = replacement == windows[buttons]
-    observed[buttons]['blue_on_reopened_window'] = paint(replacement, 0x0000ff)
+    observed[retired]['old_window_destroyed'] = True
+    observed[retired]['window_id_reused'] = replacement == windows[retired]
+    observed[retired]['blue_on_reopened_window'] = paint(replacement, 0x0000ff)
     return observed
 
 
@@ -224,7 +269,7 @@ def run(args):
             if args.form:
                 view = NativeView(client, observer, core)
                 evidence['consumers'] = consumer_colorset(runtime, view, command,
-                    snapshot, published_image, await_change, core, image)
+                    snapshot, published_image, await_change, core, image, args.lifecycle)
                 assert not errors, errors
                 assert 'X error' not in (runtime.root / 'debug.log').read_text()
                 assert core.poll() is None
@@ -428,11 +473,14 @@ if __name__ == '__main__':
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--form', type=Path)
     parser.add_argument('--buttons', type=Path)
+    parser.add_argument('--lifecycle', action='store_true')
     parser.add_argument('--display')
     parser.add_argument('--depth', type=int, choices=(8, 24), default=24)
     options = parser.parse_args()
     if bool(options.form) != bool(options.buttons):
         parser.error('--form and --buttons must be supplied together')
+    if options.lifecycle and not options.form:
+        parser.error('--lifecycle requires both native consumers')
     if options.form and options.depth != 24:
         parser.error('native consumer pixel checks require a 24-bit display')
     for key, value in vars(options).items():

@@ -1,9 +1,9 @@
-# R1 SVG renderer recommendation
+# R1 SVG renderer decision
 
 December 13, 2026 · [#46](https://github.com/gonz0w/fvwm-x/issues/46)
 
-**Defer LunaSVG 3.5.0 and keep librsvg/Cairo.** This is the technical
-recommendation for Cam's decision. The isolated sample lost visible
+**Keep librsvg/Cairo and defer LunaSVG.** Cam accepted the recommendation
+on December 13, 2026. The isolated LunaSVG 3.5.0 sample lost visible
 content on all three ARM64 guests. No production switch is proposed.
 The current configuration syntax, worker limits, raster fallback
 and disabled profile stay in effect.
@@ -39,7 +39,8 @@ smaller desktop.
 
 ## Finishing checks and reconsideration
 
-Keep #46 open. At finishing validation, record the three deferred
+The choice is settled. Keep #46 open for cost evidence only.
+At finishing validation, record the three deferred
 targets and reconcile incremental and complete installed bytes,
 toolchains, dependency and license closure with #226. Keep BSD
 measurement gaps explicit. Preserve the MIT, FreeType and stb

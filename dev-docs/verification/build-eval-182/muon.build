@@ -1,0 +1,81 @@
+# GPL-2.0-or-later
+# Copy to meson.build in the isolated #182 workspace beside src/.
+project('fvwm-sample', 'c', default_options: ['c_std=c11', 'b_pie=true'])
+cc = meson.get_compiler('c')
+go = find_program('go')
+py = find_program('python3')
+x11 = dependency('x11')
+native = [
+    x11, dependency('libevent', version: '>=2.0'),
+    dependency('xrandr', version: '>=1.5'),
+    dependency('libpng', version: '>=1.6.59'),
+    dependency('librsvg-2.0', version: '>=2.52'),
+    cc.find_library('m'),
+]
+foreach name : ['fontconfig', 'ice', 'xft', 'xt', 'xtrans', 'xext',
+                'freetype2', 'fribidi', 'cairo', 'sm', 'xcursor',
+                'xfixes', 'xpm', 'xrender']
+    native += [dependency(name)]
+endforeach
+if not cc.links('''
+#include <X11/XKBlib.h>
+int main(void) {
+    return XkbKeycodeToKeysym((Display *)0, 0, 0, 0) == NoSymbol;
+}
+''', dependencies: x11)
+    error('Xlib XKB key translation is required')
+endif
+version = run_command('cat', 'src/.current-version', check: true).stdout().strip()
+conf = configuration_data()
+conf.set('PREFIX', get_option('prefix'))
+conf.set('VERSION', version)
+conf.set('XKB', 1)
+configure_file(input: 'config.h.in', output: 'config.h', configuration: conf)
+
+add_project_arguments(
+    '-O2', '-g', '-fno-common', '-fstack-protector-strong',
+    '-fstack-clash-protection', '-Werror=implicit-function-declaration',
+    '-Werror=incompatible-pointer-types', '-D_FORTIFY_SOURCE=3',
+    '-D_FILE_OFFSET_BITS=64', language: 'c',
+)
+add_project_link_arguments(
+    '-pie', '-Wl,-z,relro,-z,now,-z,noexecstack', '-Wl,--as-needed',
+    language: 'c',
+)
+inc = include_directories('.', 'src', 'src/fvwm')
+library = run_command('cat', 'library.txt', check: true).stdout().strip().split()
+core = run_command('cat', 'core.txt', check: true).stdout().strip().split()
+buttons = run_command('cat', 'buttons.txt', check: true).stdout().strip().split()
+common = static_library('common', library,
+    include_directories: [inc, include_directories('src/libs')],
+    dependencies: native)
+access = static_library('accessibility', 'src/libs/module_accessibility.c',
+    include_directories: inc, dependencies: native)
+executable('fvwm3', core, include_directories: inc,
+    link_with: common, dependencies: native, install: true)
+executable('FvwmButtons', buttons,
+    include_directories: [inc, include_directories('src/modules/FvwmButtons')],
+    link_with: [access, common], dependencies: native, install: true,
+    install_dir: 'libexec/fvwm3/' + version)
+
+prompt = 'src/bin/FvwmPrompt'
+inputs = run_command('sh', prompt + '/find-go-sources.sh', prompt,
+    check: true).stdout().strip().split()
+inputs += [prompt + '/go.mod', prompt + '/go.sum',
+           prompt + '/internal/commandmeta/commands.json']
+client = custom_target('client', output: 'FvwmCommand', input: inputs,
+    command: ['env', 'GOCACHE=' + meson.current_build_dir() + '/go-cache',
+              'GOTOOLCHAIN=local', 'GOPROXY=off', 'GOSUMDB=off',
+              go, 'build', '-C', meson.current_source_dir() + '/' + prompt,
+              '-mod=vendor', '-ldflags', '-X main.version=' + version + '-released',
+              '-o', meson.current_build_dir() + '/FvwmCommand', './cmd/fvwmcommand'],
+    build_by_default: true, install: true, install_dir: 'bin')
+policy = executable('test-graphics-eval-policy',
+    'src/tests/test_graphics_eval_policy.c', 'src/libs/graphics_eval_policy.c',
+    include_directories: [inc, include_directories('src/tests')],
+    c_args: ['-UNDEBUG'])
+test('graphics-eval-policy', policy)
+test('command-client', py, args: [
+    meson.current_source_dir() + '/src/tests/test_command_client.py',
+    '--command', meson.current_build_dir() + '/FvwmCommand',
+], timeout: 90, is_parallel: false)

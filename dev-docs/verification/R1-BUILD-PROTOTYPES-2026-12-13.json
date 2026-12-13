@@ -1,0 +1,434 @@
+{
+  "issue": 182,
+  "source": "5627c153ac976252bc098a4b907a15030cc94cf3",
+  "archive_sha256": "cb5a86d58a1e92e51dfc06e45800f053f423bec40237af14f2074caedb72dce7",
+  "control_sha256": "f3c8924b817acca1b235361d7e6a868758c681e84eec4f2dda5002ae5042125b",
+  "raw_index_sha256": "18f7cee8eee2feb1cd38a59f009679aea8569f46f41c6cb756add9e65ffda0fb",
+  "fixtures": {
+    "CMakeLists.txt": {
+      "sha256": "05a1720609993a0590c9f0383c6538c4f28fe5c889b1d8998cdc68a517e7ba08",
+      "lines": 80
+    },
+    "buttons.txt": {
+      "sha256": "ffdfb9ce9372bca54e96627252fd3c19c9d25a2da273c534dea48eae82fd0836",
+      "lines": 15
+    },
+    "config.h.in": {
+      "sha256": "a7a83fc3468a49610374f2455cf0be9ca307449dfdf820e4dd6d9a6a284b35f6",
+      "lines": 101
+    },
+    "core.txt": {
+      "sha256": "27203f868fa2af7143cc8ed8023d3eb388f6ed5dda18675dbac0421189c258bf",
+      "lines": 95
+    },
+    "library.txt": {
+      "sha256": "4cae022c9c2d387428db24d70034b7ab38457235ab110c33e14bf9f1d49e5857",
+      "lines": 103
+    },
+    "muon.build": {
+      "sha256": "a07e757adb98006ef8747c5e04a4c0afb3af42fc7f7133dcbe3f06b275ef3ddc",
+      "lines": 81
+    }
+  },
+  "tool_costs": {
+    "licenses": {
+      "cmake": {
+        "sha256": "ed2e72f679bea8d5e0897f785c3b90a7a105adfbf5e3757e9f278d5cdc22b0e5",
+        "first_license": "BSD-3-clause"
+      },
+      "cmake-data": {
+        "sha256": "ed2e72f679bea8d5e0897f785c3b90a7a105adfbf5e3757e9f278d5cdc22b0e5",
+        "first_license": "BSD-3-clause"
+      },
+      "libarchive13t64": {
+        "sha256": "21e7f99bb2808ddf4ac9cb7126a9af6e130d4342f2bcafdbe84fe9e4344cf4c0",
+        "first_license": "BSD-2-clause"
+      },
+      "libjsoncpp25": {
+        "sha256": "9304db2aec23318d436229b9268268db96829dc4117ac6cd10d2a59ecd95a6cf",
+        "first_license": "Expat_or_PublicDomain_or_DualExpatPD"
+      },
+      "librhash0": {
+        "sha256": "f0aaef8266168387d80f2b2ca8f69be2f0ea6a8c5161192abcd439f7672dd218",
+        "first_license": "0BSD"
+      },
+      "libuv1t64": {
+        "sha256": "27795634f1af1f3db5e8ebb51dc449fa8218f26bbf269eb7bea88997f74c6299",
+        "first_license": "Expat"
+      },
+      "muon-meson": {
+        "sha256": "70f67e88144fed56296d158f6e2d28258d466a555b2aeefba7be7732d67ecd37",
+        "first_license": "GPL-3.0"
+      }
+    },
+    "tools": {
+      "cmake": {
+        "sha256": "05e8a03ddf5a5075139760bcf4fc5bb73112246c5cd796dc85854589cfa502cb",
+        "bytes": 10489912,
+        "resolved_files": 46,
+        "resolved_bytes": 60368112
+      },
+      "ctest": {
+        "sha256": "d32e1ab5346b34f5671ed32bb09e87d7c361447825069c59f924651f2c6f1071",
+        "bytes": 11802184,
+        "resolved_files": 47,
+        "resolved_bytes": 60566824
+      },
+      "muon-meson": {
+        "sha256": "8233b99a07fb64e5282b7eb593aace8b19d6875d27fe1a2a938ab950a1ee78e1",
+        "bytes": 604000,
+        "resolved_files": 44,
+        "resolved_bytes": 59682144
+      }
+    },
+    "verified_debs": {
+      "cmake-data_3.28.3-1build7_all.deb": "20a3b644211ce82f35c24f1f5052199adeb0ac159978a8740fd6c0959611557f",
+      "cmake_3.28.3-1build7_arm64.deb": "0bf2a58f636ad286e7f4552e709dfd1209a4d70056548a6c0c4965d7067e95a5",
+      "libarchive13t64_3.7.2-2ubuntu0.9_arm64.deb": "957be45cc63f6c43e83be561c42bca9d41f11301376fa7b82279eca17935cc72",
+      "libjsoncpp25_1.9.5-6build1_arm64.deb": "2ddcee633e150bd656b149bc687507bdc276080d91a2fe1f508898db20d130bc",
+      "librhash0_1.4.3-3build1_arm64.deb": "5406df3423dc0ce53a4f6ff0b786a597c7b5ad3b8e3a51a04bec85d5fe1ab82f",
+      "libuv1t64_1.48.0-1.1build1_arm64.deb": "28bd1e33e5ff44f1878e757c42951bfafd26e92a5865b72ad33622e1251f45c2",
+      "muon-meson_0.2.0-1build3_arm64.deb": "d425329fed823e7f478c214b034997c696c1b422b0af7240300e13b84c51b93f"
+    },
+    "download_bytes": 13383352
+  },
+  "muon_original": {
+    "code": 1,
+    "ms": 5.44,
+    "argv": [
+      "muon-meson",
+      "-C",
+      "src",
+      "setup",
+      "-Dprefix=/usr/local",
+      "-Dwrap_mode=nodownload",
+      "-Dbuildtype=debugoptimized",
+      "-Db_lto=false",
+      "-Db_pgo=off",
+      "-Db_sanitize=none",
+      "-Dmandoc=false",
+      "-Dhtmldoc=false",
+      "-Dbidi=auto",
+      "-Dfreetype=auto",
+      "-Diconv=auto",
+      "-Dnls=auto",
+      "-Dpng=enabled",
+      "-Dsm=auto",
+      "-Dsvg=enabled",
+      "-Dxcursor=enabled",
+      "-Dxfixes=auto",
+      "-Dxpm=auto",
+      "-Dxrender=enabled",
+      "-Dlive-x-tests=false",
+      "-Dsession-dbus=disabled",
+      "-Dtext-graphemes=disabled",
+      "-Dlucide-menu-icons=false",
+      "-Dsettings-portal=false",
+      "../untouched"
+    ]
+  },
+  "muon_diagnostics": {
+    "untouched": "609ae73d899bd9b3cfdb988a5f820ea84fa9745486b719052f26a1ba762ecdbc",
+    "alias": "d4e619298183ddf8a04d8407c1e1f93602de4b0c0164abc4f119c0e5c3ed634c",
+    "alias-path": "e164b09748c9bf731fd623046140b1a084f85a86ced39c4be43a62c9339fdfa4"
+  },
+  "samples": {
+    "muon": {
+      "config_sha256": "2b08c7600ad801c42b17800c8f5cb3785ca51e5f290885b62d3afbe1ef622450",
+      "steps": {
+        "cold": {
+          "ms": 23096.6,
+          "exit": 0,
+          "log_sha256": "b519aaa8c3838ba4793d29743e75b105ef7046d0088e3044719dde5042a1a0f0",
+          "ninja_actions": 222
+        },
+        "final": {
+          "ms": 9.56,
+          "exit": 0,
+          "log_sha256": "2eda666f4496baaa55decd52b360738e6dcf39c6425a1fb1d8461f91f3db2adf",
+          "ninja_actions": 0
+        },
+        "go": {
+          "ms": 224.09,
+          "exit": 0,
+          "log_sha256": "4be95d673ec28e8b356906300fa87d5387d398e098c3990820e24eab54fc5f6a",
+          "ninja_actions": 1
+        },
+        "header": {
+          "ms": 545.15,
+          "exit": 0,
+          "log_sha256": "f9093dcc874658a0224a983a94ca5cbaa188ec154aee595e039063e2733e288b",
+          "ninja_actions": 3
+        },
+        "installed-command": {
+          "ms": 5081.66,
+          "exit": 0,
+          "log_sha256": "a0157d2910dedbe94487ebc0462a913713d30c48917e92a858bc86fc30d1940d"
+        },
+        "installed-policy": {
+          "ms": 1.66,
+          "exit": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-version": {
+          "ms": 5.39,
+          "exit": 0,
+          "log_sha256": "efc36d57120619ee4f68acd2f9fd0fdea31de05d0baa47b7464334cd7f956565"
+        },
+        "noop": {
+          "ms": 11.08,
+          "exit": 0,
+          "log_sha256": "2eda666f4496baaa55decd52b360738e6dcf39c6425a1fb1d8461f91f3db2adf",
+          "ninja_actions": 0
+        },
+        "restore-go": {
+          "ms": 171.6,
+          "exit": 0,
+          "log_sha256": "4be95d673ec28e8b356906300fa87d5387d398e098c3990820e24eab54fc5f6a",
+          "ninja_actions": 1
+        },
+        "restore-header": {
+          "ms": 541.07,
+          "exit": 0,
+          "log_sha256": "f9093dcc874658a0224a983a94ca5cbaa188ec154aee595e039063e2733e288b",
+          "ninja_actions": 3
+        },
+        "setup": {
+          "ms": 127.52,
+          "exit": 0,
+          "log_sha256": "2c697ea421cfa1f1b1cf288175290968c5d5f18a96456555e93d9f040233218a"
+        },
+        "stage": {
+          "ms": 19.91,
+          "exit": 0,
+          "log_sha256": "eb941f8763464d02adaf97f472e0c655bf5a1a7031cecbbf48bde81e68e4549d"
+        },
+        "test": {
+          "ms": 5166.69,
+          "exit": 0,
+          "log_sha256": "1f95d1c44035420beb1b08f804c17e423152daf4df16e2f5fc7f7352d2fe4c9d"
+        }
+      },
+      "staged": {
+        "usr/local/bin/FvwmCommand": {
+          "sha256": "bfaabe97fd4ef57a6fbe498cfa50d02c4d07ebd88224e32cc82f98cc2a22cf5b",
+          "bytes": 4692160,
+          "mode": "0o755",
+          "paths": []
+        },
+        "usr/local/bin/fvwm3": {
+          "sha256": "dd695f40a03079927d4f98d065a4a3abcf122d6880edac6d26d15b313526b95a",
+          "bytes": 6094776,
+          "mode": "0o755",
+          "paths": []
+        },
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+          "sha256": "255251fe0f1cabb9071244d9302f6e20c414c162ee841f254042624471c6d38c",
+          "bytes": 1894680,
+          "mode": "0o755",
+          "paths": []
+        }
+      },
+      "installed_command_checks": 27,
+      "audit": {
+        "programs": {
+          "usr/local/bin/FvwmCommand": {
+            "library_count": 2,
+            "same_libraries": true,
+            "added": [],
+            "removed": [],
+            "same_go_metadata": true
+          },
+          "usr/local/bin/fvwm3": {
+            "library_count": 28,
+            "same_libraries": true,
+            "added": [],
+            "removed": [],
+            "version": [
+              "fvwm3 1.1.6 (released)",
+              "with support for:  XPM, PNG, SVG, Shape, XShm, SM, Bidi text, XRandR, XRender, XCursor, XFT, XFixes, NLS"
+            ]
+          },
+          "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+            "library_count": 28,
+            "same_libraries": true,
+            "added": [],
+            "removed": []
+          }
+        },
+        "go_unique_inputs": 751,
+        "define_count": 96,
+        "regeneration_mentions": {
+          "library.txt": true,
+          "buttons.txt": true,
+          "core.txt": true,
+          "config.h.in": true,
+          ".current-version": true
+        }
+      }
+    },
+    "cmake": {
+      "config_sha256": "2b08c7600ad801c42b17800c8f5cb3785ca51e5f290885b62d3afbe1ef622450",
+      "steps": {
+        "clean-after-header": {
+          "ms": 20.02,
+          "exit": 0,
+          "log_sha256": "63b4aa12fbb06534c6ff71129473eff626225eddc270d6a9faaf33e4c7632071",
+          "ninja_actions": 0
+        },
+        "clean-before-header": {
+          "ms": 18.98,
+          "exit": 0,
+          "log_sha256": "63b4aa12fbb06534c6ff71129473eff626225eddc270d6a9faaf33e4c7632071",
+          "ninja_actions": 0
+        },
+        "clean-header": {
+          "ms": 595.64,
+          "exit": 0,
+          "log_sha256": "095d6e447dcab45471d661f8205668a6216a2d1c5bf0773eef9eee85e0cdc540",
+          "ninja_actions": 3
+        },
+        "cold": {
+          "ms": 21217.64,
+          "exit": 0,
+          "log_sha256": "d78f9663994fd5ed37f0c0c62b477fa58fb8c0d11b74e13728bbf614c68ace30",
+          "ninja_actions": 222
+        },
+        "final": {
+          "ms": 19.97,
+          "exit": 0,
+          "log_sha256": "63b4aa12fbb06534c6ff71129473eff626225eddc270d6a9faaf33e4c7632071",
+          "ninja_actions": 0
+        },
+        "fixed-stage": {
+          "ms": 22.35,
+          "exit": 0,
+          "log_sha256": "d3f9640f68926f61ccdd50ad6eb6b713c8051c0e6e96463cc68aa5792bba444b"
+        },
+        "go": {
+          "ms": 228.35,
+          "exit": 0,
+          "log_sha256": "27e48e60431cd0cf3b875fc510dc51fe559bd3ff66b1bfe5065aa38d1408022f",
+          "ninja_actions": 1
+        },
+        "header": {
+          "ms": 558.27,
+          "exit": 0,
+          "log_sha256": "f6b321784716742eb898b3ff110496b8dbeeecea65ea004b1bd31de16a292f2a",
+          "ninja_actions": 4
+        },
+        "installed-command": {
+          "ms": 5083.8,
+          "exit": 0,
+          "log_sha256": "a0157d2910dedbe94487ebc0462a913713d30c48917e92a858bc86fc30d1940d"
+        },
+        "installed-policy": {
+          "ms": 2.44,
+          "exit": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "installed-version": {
+          "ms": 2.77,
+          "exit": 0,
+          "log_sha256": "efc36d57120619ee4f68acd2f9fd0fdea31de05d0baa47b7464334cd7f956565"
+        },
+        "noop": {
+          "ms": 19.95,
+          "exit": 0,
+          "log_sha256": "63b4aa12fbb06534c6ff71129473eff626225eddc270d6a9faaf33e4c7632071",
+          "ninja_actions": 0
+        },
+        "restore-clean-header": {
+          "ms": 607.49,
+          "exit": 0,
+          "log_sha256": "095d6e447dcab45471d661f8205668a6216a2d1c5bf0773eef9eee85e0cdc540",
+          "ninja_actions": 3
+        },
+        "restore-go": {
+          "ms": 175.7,
+          "exit": 0,
+          "log_sha256": "27e48e60431cd0cf3b875fc510dc51fe559bd3ff66b1bfe5065aa38d1408022f",
+          "ninja_actions": 1
+        },
+        "restore-header": {
+          "ms": 552.41,
+          "exit": 0,
+          "log_sha256": "095d6e447dcab45471d661f8205668a6216a2d1c5bf0773eef9eee85e0cdc540",
+          "ninja_actions": 3
+        },
+        "setup": {
+          "ms": 337.64,
+          "exit": 0,
+          "log_sha256": "8ee320fda7b915af89cd8eaa949227763d23edbb7d06f1b47d51f9b0bc43bf01"
+        },
+        "stage": {
+          "ms": 20.5,
+          "exit": 1,
+          "log_sha256": "03644a831dbe7e46e8454ab3c1de63771eb3253f25a772798967401c06d218dc"
+        },
+        "test": {
+          "ms": 5093.74,
+          "exit": 0,
+          "log_sha256": "b87105d15f0ec1268577f1a09708e8b2ee8da2375b6386e850a0ff0d9e4b8132"
+        }
+      },
+      "staged": {
+        "usr/local/bin/FvwmCommand": {
+          "sha256": "bfaabe97fd4ef57a6fbe498cfa50d02c4d07ebd88224e32cc82f98cc2a22cf5b",
+          "bytes": 4692160,
+          "mode": "0o755",
+          "paths": []
+        },
+        "usr/local/bin/fvwm3": {
+          "sha256": "be00006f5bb53d7bfb8ec3fba037b65f267ab46101eb68dfdb27367e12814420",
+          "bytes": 6178184,
+          "mode": "0o755",
+          "paths": []
+        },
+        "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+          "sha256": "80999fd2c86bbb0601f122933b9c0a075c4f912f6b989a04df0550f2013688f9",
+          "bytes": 1899416,
+          "mode": "0o755",
+          "paths": []
+        }
+      },
+      "installed_command_checks": 27,
+      "audit": {
+        "programs": {
+          "usr/local/bin/FvwmCommand": {
+            "library_count": 2,
+            "same_libraries": true,
+            "added": [],
+            "removed": [],
+            "same_go_metadata": true
+          },
+          "usr/local/bin/fvwm3": {
+            "library_count": 28,
+            "same_libraries": true,
+            "added": [],
+            "removed": [],
+            "version": [
+              "fvwm3 1.1.6 (released)",
+              "with support for:  XPM, PNG, SVG, Shape, XShm, SM, Bidi text, XRandR, XRender, XCursor, XFT, XFixes, NLS"
+            ]
+          },
+          "usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+            "library_count": 28,
+            "same_libraries": true,
+            "added": [],
+            "removed": []
+          }
+        },
+        "go_unique_inputs": 751,
+        "define_count": 96,
+        "regeneration_mentions": {
+          "library.txt": true,
+          "buttons.txt": true,
+          "core.txt": true,
+          "config.h.in": true,
+          ".current-version": true
+        }
+      }
+    }
+  }
+}

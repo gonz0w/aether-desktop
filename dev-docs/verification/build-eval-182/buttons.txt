@@ -1,0 +1,15 @@
+src/modules/FvwmButtons/FvwmButtons.c
+src/modules/FvwmButtons/buttons_packet.c
+src/modules/FvwmButtons/tray_container.c
+src/modules/FvwmButtons/buttons_startup.c
+src/modules/FvwmButtons/buttons_navigation.c
+src/modules/FvwmButtons/buttons_updates.c
+src/modules/FvwmButtons/keyboard.c
+src/modules/FvwmButtons/buttons_accessibility.c
+src/modules/FvwmButtons/button.c
+src/modules/FvwmButtons/draw.c
+src/modules/FvwmButtons/dynamic.c
+src/modules/FvwmButtons/icons.c
+src/modules/FvwmButtons/misc.c
+src/modules/FvwmButtons/output.c
+src/modules/FvwmButtons/parse.c

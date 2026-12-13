@@ -6,6 +6,7 @@
 """Check profiling evidence ownership without an X server."""
 
 import json
+from copy import deepcopy
 from pathlib import Path
 import sys
 import tempfile
@@ -14,6 +15,41 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent / "live_x"))
 from live_x_harness import HarnessError, HarnessRuntime, wait_for_predicate
 from responsiveness_profile import finish_profile
+from core_cost_live import idle_costs
+
+
+class CoreCosts(unittest.TestCase):
+    def setUp(self):
+        self.core = Path('/stage/bin/fvwm3')
+        record = dict(pid=17, start_ticks=100, executable=str(self.core))
+        sample = dict(phase='idle', processes=[record])
+        self.report = dict(
+            lifecycle='stopped', error=None, limits_reached=[], root_pid=17,
+            snapshots=[sample, deepcopy(sample)],
+            phases={'idle': dict(partial_samples=0, partial_intervals=0,
+                                 invalid_time_intervals=0)})
+
+    def test_only_complete_idle_samples_are_admitted(self):
+        self.assertEqual(idle_costs(self.report, self.core),
+                         self.report['phases']['idle'])
+        for key in self.report['phases']['idle']:
+            report = deepcopy(self.report)
+            report['phases']['idle'][key] = 1
+            with self.subTest(key=key), self.assertRaises(HarnessError):
+                idle_costs(report, self.core)
+        self.report['limits_reached'] = ['sample_limit']
+        with self.assertRaises(HarnessError):
+            idle_costs(self.report, self.core)
+
+    def test_extra_process_and_changed_identity_are_rejected(self):
+        for key, value in [('pid', 42), ('start_ticks', 123), ('executable', None)]:
+            report = deepcopy(self.report)
+            report['snapshots'][1]['processes'][0][key] = value
+            with self.subTest(key=key), self.assertRaises(HarnessError):
+                idle_costs(report, self.core)
+        self.report['snapshots'][0]['processes'].append({})
+        with self.assertRaises(HarnessError):
+            idle_costs(self.report, self.core)
 
 
 class ProfilingEvidence(unittest.TestCase):

@@ -29,12 +29,13 @@ fvwmform_sources = [
     'ParseCommand.c',
 ]
 
+form_dependencies = all_compile_deps + localized_text_runtime_deps + [
+    module_accessibility_dep, text_grapheme_dep, summary_depvals['libevent'],
+]
 fvwm_form = executable(
     'FvwmForm',
     fvwmform_sources,
-    dependencies: all_compile_deps + localized_text_runtime_deps + [
-        module_accessibility_dep, text_grapheme_dep, summary_depvals['libevent'],
-    ],
+    dependencies: form_dependencies,
     include_directories: includedirs,
     install_dir: fvwm_moduledir,
     install: true,
@@ -46,9 +47,7 @@ if graphics_eval_enabled
         executable(
             'FvwmForm-' + backend + '-eval',
             fvwmform_sources + ['form_graphics_eval.c'],
-            dependencies: all_compile_deps + localized_text_runtime_deps +
-                [module_accessibility_dep, text_grapheme_dep] +
-                [summary_depvals['libevent']] +
+            dependencies: form_dependencies +
                 (backend == 'cairo' ? [graphics_eval_cairo] : []),
             include_directories: includedirs,
             c_args: ['-DFVWM_GRAPHICS_EVAL=1'],

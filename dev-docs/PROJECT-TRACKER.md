@@ -47,6 +47,57 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 reduced build and optional feature costs — #209 and #210
+
+Cam owns the handoff. The lead measures the #29/#226 reduced and
+desktop recipes at PR443 from one Git archive on the existing offline
+Linux ARM64 lab. Compare the complete staged files, ELF sections and
+resolved libraries. Isolate text graphemes, session D-Bus and Lucide
+icons against desktop, and the settings portal against D-Bus. Include
+Form and Buttons in each accounting. Exercise the reduced core against
+the desktop core on private X and retain matched build and test evidence.
+Reuse PR443's paired module launches and earlier functional results.
+No production or default changes, performance tuning or cross-profile
+acceptance. Preserve both Buttons exceptions, hardware flags, AMD64
+deferral and parked #43/#80.
+
+Use two CPUs and 3 GiB, no downloads. Allow 15 minutes per compiler
+profile and one diagnosed correction per failing gate. Bound core
+measurement to three alternating pairs within 180 seconds per workload.
+Stop and preserve evidence on repeated failures. Require verified source,
+effective options, focused tests, clean staging and incremental checks,
+counter and cost reconciliation, separate review and signed integration.
+Use `builddir/r1-reduced-costs-20261213` and the matching private guest
+directory under `/tmp`. Allow 512 MiB on host and 8 GiB in the guest,
+with a 384 GiB aggregate cap and 200 GiB reserve. Keep receipts and
+failures through review and the runnable baseline for #29. Stop the lab
+after export.
+
+Build checkpoint. Both extracted-object probes failed to link the
+accessibility adapter on the unchanged reduced build. Reuse the
+production dependency lists in the Buttons picture and Form scale
+fixtures, including Form's optional grapheme adapter. Keep installed
+link inputs unchanged. Require both links with the bus off and on,
+direct owner and scale coverage, and only the two affected Meson files
+changed in the measured source. Preserve the first logs and reuse
+unaffected objects in the reduced tree.
+
+[Reduced and optional costs](verification/VERIFICATION-2026-12-13-REDUCED-COSTS.md)
+cover six offline Linux ARM64 stages, 37 focused test passes, ten Buttons
+ownership cases and Form font refusal and recovery. All eight probes
+match their module's direct library set. The subsequent browser first
+map stayed at 1× on DUMMY0 through 185 samples. Preserve the failed
+viewport run for browser placement triage before claiming that scenario.
+The lab is stopped. Three pairs per workload put the reduced install
+2,230,087 bytes below desktop and its median paired core RSS peak
+408 KiB lower. Keep 26 proposals separate from the original limits.
+
+Continue #209/#29/#226 with active extra-service workloads, remaining
+target and release costs, kernel accounting and reviewed limits.
+Reuse the staged binaries and PR443 module pairs. Keep #210 blocked
+on the original Buttons peak and redraw dispositions. No release
+coverage or hardware status changes.
+
 ## R1 paired desktop costs — #209 with #29, #226 and #210
 
 Cam owns the handoff. The lead checks the existing ARM64 Linux labs

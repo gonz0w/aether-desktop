@@ -193,6 +193,21 @@ predecessor after verification.
 RSS is unavailable outside Linux `/proc`; CPU/memory and latency reflect the
 recorded environment. Physical hardware remains separate qualification.
 
+For the [core-only workload](verification/VERIFICATION-2026-12-13-REDUCED-COSTS.md),
+use a fresh artifact path in a Linux guest with readable process counters
+and Xvfb. Run each stage separately with its matching library path.
+
+```sh
+python3 -B tests/live_x/core_cost_live.py \
+    --fvwm /path/to/stage/usr/local/bin/fvwm3 \
+    --artifacts-dir /path/to/new-core-observation
+```
+
+Keep `profile.json` and the logs. The probe times the first reparent
+of a pre-existing client and 128 real resize notifications. During
+the two-second idle sample it requires a single stable core identity.
+Measure MFL commands and full desktop startup separately.
+
 The installed-session observer is a separate opt-in acceptance tool:
 
 ```sh

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "minimal-build",
+    "workload": "core-only",
+    "workload_version": "2026-12-13.1",
+    "config": "Style * TileCascadePlacement, DefaultFont xft:DejaVu Sans:size=10, pre-mapped 200x120, settle .5s, 2s idle, 8+128 alternating 240x144 and 200x120",
+    "source_scope": "installed production source at PR443 plus test link correction",
+    "artifact_scope": "staged fvwm3",
+    "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb 1280x720x24",
+    "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+    "instrumentation": "sha256:68710432883db47768dcc43c4ff66863c1c73fb8496643847d19e46d4fc627e5",
+    "effective_features": {
+      "bidi": "disabled",
+      "freetype": "disabled",
+      "iconv": "disabled",
+      "nls": "disabled",
+      "png": "disabled",
+      "sm": "disabled",
+      "svg": "disabled",
+      "xcursor": "disabled",
+      "xfixes": "disabled",
+      "xpm": "disabled",
+      "xrender": "disabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "disabled",
+      "settings-portal": "disabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "sha256:c9365ea71fdddb45acb42946f751ea89c93a4e9b514ebc760a783b908257930a",
+  "metrics": {
+    "first_reparent": {
+      "unit": "ms",
+      "scope": "launch through first observed client ReparentNotify",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "resize_p95": {
+      "unit": "ms",
+      "scope": "XResizeWindow to real matching ConfigureNotify, p95 of 128",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "rss_peak": {
+      "unit": "KiB",
+      "scope": "core only, peak idle poll",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "pss_peak": {
+      "unit": "KiB",
+      "scope": "core only, peak idle poll",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "idle_cpu": {
+      "unit": "ms",
+      "scope": "core only, CPU between sampled idle endpoints",
+      "coverage": "complete",
+      "quantum": 10
+    },
+    "idle_switches": {
+      "unit": "switches",
+      "scope": "core only, task context switches between sampled idle endpoints",
+      "coverage": "complete",
+      "quantum": 1
+    }
+  },
+  "runs": [
+    {
+      "id": "core-min-1",
+      "metrics": {
+        "first_reparent": 19.503167,
+        "resize_p95": 0.509083,
+        "rss_peak": 7248,
+        "pss_peak": 5141,
+        "idle_cpu": 0.0,
+        "idle_switches": 0
+      }
+    },
+    {
+      "id": "core-min-2",
+      "metrics": {
+        "first_reparent": 24.155417,
+        "resize_p95": 0.511667,
+        "rss_peak": 7252,
+        "pss_peak": 5145,
+        "idle_cpu": 0.0,
+        "idle_switches": 0
+      }
+    },
+    {
+      "id": "core-min-3",
+      "metrics": {
+        "first_reparent": 19.256,
+        "resize_p95": 0.3935,
+        "rss_peak": 7248,
+        "pss_peak": 5141,
+        "idle_cpu": 0.0,
+        "idle_switches": 0
+      }
+    }
+  ]
+}

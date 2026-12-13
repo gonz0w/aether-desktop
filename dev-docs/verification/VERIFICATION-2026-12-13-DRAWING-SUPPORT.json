@@ -1,0 +1,390 @@
+{
+  "revision": "d20a5644d446ae944e63c6c1cfec4df2f6f155a4",
+  "scope": "Focused ARM64 builds and Xvfb clipping checks. Historical G1 theme evidence has its own revision.",
+  "source_sha256": {
+    "tests/test_flocale_clip_x.c": "8d0fe002edad5b03283953d84386ca270e6a352983e4800396137297dd37bca7",
+    "tests/test_flocale_font_ref.c": "88d7db9380757e7ed45eca5adb88da0e28eb5f89f0ad17c0257f5895ed459538",
+    "tests/live_x/flocale_clip_live.py": "299f04495d82918715d598377f82d8713a66b3eb3f914a215859f41bb7b1a087",
+    "tests/live_x/live_x_harness.py": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "modules/FvwmForm/FvwmForm.c": "8f4df4c9ab7be45747b639be22a1adb99a8ed446110a8cc3752b65310e7c0ab8",
+    "modules/FvwmButtons/draw.c": "d82773288586710f475513ae79d9b7a3af1410b39cfd78b72a6cf8d77831edd7"
+  },
+  "linux_freebsd_source_sha256": "0dd3d8c7d834e196062250ee4367a8a4c526f3b105a0d92ebc92569dae53b9bc",
+  "openbsd_source_with_sdk_sha256": "f854591fb86882da809480d5260123c370a9685aace112506ed4ba6856c2f69e",
+  "command_sha256": {
+    "linux": "58bded4969020ceae1296c9b2101ac4f399eba836cd89b75e045b4bcd0ff9a42",
+    "linux_clang_runtime": "6c0f1db761dc287a59cfe849c476e5f480da8aedcd7857047e28d394fbc15821",
+    "bsd": "2c5c5a5002b944f11c1dec0cd69398b46c0dfcab25310db8e4e80c4db7484982"
+  },
+  "failed_clang_link_logs_sha256": [
+    "ec6c5a0103de2acba73ca0dfb8274569bb6b013eec5b7bbd60b4495b2e919ac8",
+    "fc7e92bd4e17144680bed35a1f2a04b78dfa66a2e439df6cb54319113deff678"
+  ],
+  "arm64": {
+    "ubuntu-arm64-clang": {
+      "compiler": "clang (clang 18.1.3 \"Ubuntu clang version 18.1.3 (1ubuntu1)\")",
+      "log_sha256": "e24f6e960929c460fa36743031fbd3d3015ea2ad1ca8e957ca9e48fb21541766",
+      "binaries_sha256": {
+        "test-flocale-clip-x": "70b28cde904b17a3e4c20e38c5e2bb5b74c3b5faea84a9f7eaa9135fc3f3932a",
+        "test-flocale-font-ref": "8b51c287acbbef7695f3adee96af3fac58b020f5054773348c6d6cc9af07d3bc",
+        "FvwmButtons": "6b776cfaa01cfe581ef446ceaa3fa05bde5e4b22221b86aabc56f17be9065185",
+        "FvwmForm": "ff126648ee05168de5d75715db8a6f67e3b6947ba703835da5c104dab01a307d"
+      },
+      "font_ref": "passed",
+      "clip_cases": {
+        "normal": {
+          "sha256": "c71c089b8f2a614685334bce0c740adc83337cdb5cbeceda8ce58ddfca6535a7",
+          "backends": [
+            "fontset",
+            "xft"
+          ],
+          "ink_pixels": [
+            71,
+            188
+          ],
+          "shared_requests": [
+            3,
+            7
+          ],
+          "x_errors": 0
+        },
+        "fallback": {
+          "sha256": "f5ad0d4fa1ba0b004bafccebf1498d9cca39382dfb23ac82ba6e16f2c3a16473",
+          "backends": [
+            "fontset"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        },
+        "core-font": {
+          "sha256": "17685c8fbc4044c6ae154afccac76f82a5b72a2caf783a00def2a748ad62950c",
+          "backends": [
+            "core-font"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        }
+      }
+    },
+    "ubuntu-arm64-gcc-san": {
+      "compiler": "gcc (gcc 13.3.0 \"gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\")",
+      "log_sha256": "85512bf21b378bae96888a91be63e4e531e872bbb38f544d8cf2e5b8a9d5a055",
+      "binaries_sha256": {
+        "test-flocale-clip-x": "a53ac6a901668c8a4e6fc054609971693eefb5b97ff8b1bcbad74e31783033ab",
+        "test-flocale-font-ref": "543070d5be8f81e3e4a0b64e904edd84fd50fcaecc64a39914c29ba33c4b4671",
+        "FvwmButtons": "c65a9f1f914822b1a67fb8ccc264066227bc6776902d934ae80968fc9af286b0",
+        "FvwmForm": "945020ece518ec35a1fdd5378fd70f28b9442a06d9acf2cd981ea2019eed57f3"
+      },
+      "font_ref": "passed",
+      "clip_cases": {
+        "normal": {
+          "sha256": "409629600ca6358c988e3ade42977a128a476cdae8fc8627fe94553566fe0ee6",
+          "backends": [
+            "fontset",
+            "xft"
+          ],
+          "ink_pixels": [
+            71,
+            188
+          ],
+          "shared_requests": [
+            3,
+            7
+          ],
+          "x_errors": 0
+        },
+        "fallback": {
+          "sha256": "3fcab4202f2b3b4ab22530f80b3d681489418e87bec522ed07023c084e667f48",
+          "backends": [
+            "fontset"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        },
+        "core-font": {
+          "sha256": "28ce26090b0ebf9007a5bae2617e9d6ac395e10a8766571d2d8f347db9e09432",
+          "backends": [
+            "core-font"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        }
+      }
+    },
+    "ubuntu-arm64-clang-rt": {
+      "compiler": "clang (clang 18.1.3 \"Ubuntu clang version 18.1.3 (1ubuntu1)\")",
+      "log_sha256": "d7981582764b96d02a67a1effee74da4b4d8be0bcfbcb1d24840591917b36aa0",
+      "binaries_sha256": {
+        "test-flocale-clip-x": "d012027ff09a7095d0a22ee2414f8c3caddf586af967dff671dc3ee593c1ea2a",
+        "test-flocale-font-ref": "8d96d1cdb89a0fb6a69a1721d1d3820b48867522427bee6d5a8cb64a4ab2bf28",
+        "FvwmButtons": "d8851f19e02e88caa7b916a1f8b0b6809538ce64f677be42f4327725f2ee4c04",
+        "FvwmForm": "b06c2a7f37bbe77eaed3bd2a1f3841507841caa1d0966eb9f2560e4c4cf465da"
+      },
+      "font_ref": "passed",
+      "clip_cases": {
+        "normal": {
+          "sha256": "7fa54f170d5be540bea5441d6b767fd6327b6a56dbd3998c6ec31760791b33c0",
+          "backends": [
+            "fontset",
+            "xft"
+          ],
+          "ink_pixels": [
+            71,
+            188
+          ],
+          "shared_requests": [
+            3,
+            7
+          ],
+          "x_errors": 0
+        },
+        "fallback": {
+          "sha256": "b186d10bfe6707b6344325ec006fccedba6cc7673c75d1af8e2e715549a7f7af",
+          "backends": [
+            "fontset"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        },
+        "core-font": {
+          "sha256": "65a72816c0acac3fe4ddda1874a02692ad711253c01bf0dfd0c3b2a73b6d8b27",
+          "backends": [
+            "core-font"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        }
+      }
+    },
+    "openbsd-arm64": {
+      "compiler": "cc (clang 22.1.6 \"OpenBSD clang version 22.1.6\")",
+      "log_sha256": "0f464a2ac9e925509ef3801f70fe2846d5ee3a4ddd1c57cd695f35d2b9d69fda",
+      "binaries_sha256": {
+        "FvwmButtons": "264d494200f9ce68b10110f202f6872961698bc020f790e90dc3b5209bd3d2ab",
+        "FvwmForm": "28703b8c25aa615afcfe4dcc2dff877a28ee336bfa02d09b8bf96f4951299b31",
+        "test-flocale-font-ref": "216d1dffeb3df854a81dbbfd533adf7ba3ea2d789809d8ad415276ffd7f78b62",
+        "test-flocale-clip-x": "86e607ecc49823ae7f3bfe2515fc5b50fafd200227826b1dd33db101dd9cf901"
+      },
+      "font_ref": "passed",
+      "clip_cases": {
+        "normal": {
+          "sha256": "ced4abb27208c300f180a51bed7a861ec47160c16490fbbd1044ee736f82473b",
+          "backends": [
+            "fontset",
+            "xft"
+          ],
+          "ink_pixels": [
+            71,
+            149
+          ],
+          "shared_requests": [
+            3,
+            7
+          ],
+          "x_errors": 0
+        },
+        "fallback": {
+          "sha256": "f96e57b55c1179a89c159ba80d1fbab0decf8eb1f78c394efbe55f0396ea121b",
+          "backends": [
+            "fontset"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        },
+        "core-font": {
+          "sha256": "4146b2da254c1f4d9947efae81db9dcbefbbba6502c471ee6b46f061bb531723",
+          "backends": [
+            "core-font"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        }
+      },
+      "archive_sha256": "ae9a2a5763278009688e148e463bc282bbbac700e0f64a313425081b66b9f8f0"
+    },
+    "freebsd-arm64": {
+      "compiler": "cc (clang 19.1.7 \"FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)\")",
+      "log_sha256": "ad5c3288d948a109293290c35744f9ec6ab087b18e5f30250462e138e1ba4264",
+      "binaries_sha256": {
+        "FvwmButtons": "c47b472f998c6f0a44c06485d82c33e170ffe97424dee7a9aca36ae4b71895a8",
+        "FvwmForm": "b22f205cc640f0d986b566630618cadafafa6c4735aa633d9f1d17973e652414",
+        "test-flocale-font-ref": "5485b97b42f706606ab16ff488e1497baa74030cb8c416afc57766030f8250e6",
+        "test-flocale-clip-x": "12a2c5235d550e7e5600a965734446f40f532e765b8825c31e7273aa20aa076a"
+      },
+      "font_ref": "passed",
+      "clip_cases": {
+        "normal": {
+          "sha256": "5d424632a2eb1079dd74267361cd372c4e4f2c6433e783ae53d1d4a5855101c9",
+          "backends": [
+            "fontset",
+            "xft"
+          ],
+          "ink_pixels": [
+            71,
+            149
+          ],
+          "shared_requests": [
+            3,
+            7
+          ],
+          "x_errors": 0
+        },
+        "fallback": {
+          "sha256": "2b3bc66865892f82d488266ee58c5a9747fe41cbd0d87ff33377d163c3f74abd",
+          "backends": [
+            "fontset"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        },
+        "core-font": {
+          "sha256": "11fc47d4e4378b65272958f6a7df6030389bdab2d1aaf0d9bd621283d0b5f9a8",
+          "backends": [
+            "core-font"
+          ],
+          "ink_pixels": [
+            71
+          ],
+          "shared_requests": [
+            3
+          ],
+          "x_errors": 0
+        }
+      },
+      "archive_sha256": "13956a1c20637e0c1ef9e1b7cfc3b2b94c75a0fbb8b89a569b4196fca292bb0f"
+    }
+  },
+  "themes": {
+    "revision": "0e6fd93ccf55d795392beb1ad722f7c2cbfd6298",
+    "fixture": "tests/live_x/native_layout_live.py",
+    "fixture_sha256": "249184e82447f83e33f2437645591fbca8ab2b93e6f0b7731fc70857b535eceb",
+    "unchanged_function_sha256": {
+      "RedrawText": "e865d53d1decfc09ca233cbf72cfe316e457f0f2b147d491946bb0bfc7efd815",
+      "DrawTitle": "bc753efb5d626815ee13661f37227dd94b63088fba8f0a0610795b599686c287"
+    },
+    "shared_source_sha256": {
+      "libs/Flocale.c": "60e8fe192567336d0a2d6ca695c6f89df7bcf162ed708d552fbf3509003e0153",
+      "libs/Flocale.h": "e3614164e9e01632ce15519dad7ef77723aebe945c65b3fee6ab85ea117b03ab"
+    },
+    "server": "Xvfb 1440x1200x24",
+    "profiles": {
+      "slate-dark": {
+        "file": "slate-dark.png",
+        "sha256": "37a38c81db298e335b89c8a2847fc164a94062595f9811f9aca6d9ad85cb9e8b",
+        "original": "native-browser-4096.png",
+        "generated_config_sha256": "14b8442cd809566bd703f2e94fe31650f67ba46960028bd98ec1d9e06cda8494",
+        "settings": {
+          "palette": "slate",
+          "appearance": "dark",
+          "transparency": false
+        },
+        "font": "xft:Sans:size=10:antialias=True",
+        "review_set_sha256": {
+          "native-bar.png": "02664fba5844839c8f2e158dc41770b30450e0aca430239abfd5a5b1e64ae14d",
+          "native-browser-4096.png": "37a38c81db298e335b89c8a2847fc164a94062595f9811f9aca6d9ad85cb9e8b",
+          "native-browser-resized.png": "af18d7cddd7fc4cdb15921c3c7f7166a090332784125c351102f17c63f374379",
+          "native-collection-choice-resized.png": "b000b44902f451b41875f3a1e19bf13b3ce98afea79437eddc496734f7baf3c3"
+        }
+      },
+      "dune-light": {
+        "file": "dune-light.png",
+        "sha256": "cc01c23aee1794171c510609309da7da700c74d94ef5bfc8f6f4782d26f75402",
+        "original": "native-browser-4096.png",
+        "generated_config_sha256": "520e206e84a9974812418dc0d1f83af47a1fd150788b42152af2096d55379ed8",
+        "settings": {
+          "palette": "dune",
+          "appearance": "light",
+          "transparency": false
+        },
+        "font": "xft:Sans:size=10:antialias=True",
+        "review_set_sha256": {
+          "native-bar.png": "83d1ba08bbd82923cc65e34288c73d73d52c3c658319fd2c8d3eee5c67199b4f",
+          "native-browser-4096.png": "cc01c23aee1794171c510609309da7da700c74d94ef5bfc8f6f4782d26f75402",
+          "native-browser-resized.png": "e44aca85691322e09766e1630363ca75d15e3f1b004c94147e1be21f37f57026",
+          "native-collection-choice-resized.png": "ef0750a2288cf5305edf475e5946a87454b56bf2a2d18f349d46dab9f58f2098"
+        }
+      },
+      "classic-large": {
+        "file": "classic-large.png",
+        "sha256": "0dd81d8c8a2ce24799c7c865564d7795be39dbe6abde8b7ae075a040e3bd91d7",
+        "original": "native-browser-4096.png",
+        "generated_config_sha256": "bba535021687ac922b3a4c2c2463836f90aba4c9a4fbd6a9c3ddfb8d139a17a6",
+        "settings": {
+          "palette": "slate",
+          "appearance": "dark",
+          "transparency": false
+        },
+        "font": "xft:DejaVu Sans Mono:size=18:antialias=True",
+        "review_set_sha256": {
+          "native-bar.png": "8c8fd9da26af6a38d83950e0422577f275f802bfcf798c6192e6e23ef2b59e3c",
+          "native-browser-4096.png": "0dd81d8c8a2ce24799c7c865564d7795be39dbe6abde8b7ae075a040e3bd91d7",
+          "native-browser-resized.png": "b69caf27f7532831071729ff87a08dfad8d405ed0a0aa06f16e8509a7b521b7d",
+          "native-collection-choice-resized.png": "af99be6f1686b9336455a2d24dde66fa4ca586f0c1477fe727033487ecc8e62d"
+        }
+      }
+    },
+    "shipped_input_sha256": {
+      "config": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+      "desktop.fvwm": "890253e3dbece89fa54a50245b8cc0e4d15fc0066b039b08a763bdbe00c94f3b",
+      "palettes.json": "aa6145894b04908768f6556b904e8d139de384d0935c15028d7853662a741d96"
+    },
+    "classic_baseline_comparison_sha256": {
+      "native-browser-resized.png": "0b6702128183d2c5460da6eeae065920fc2df01e09e1d8511fbf3f5ef8119d82",
+      "native-collection-choice-resized.png": "af99be6f1686b9336455a2d24dde66fa4ca586f0c1477fe727033487ecc8e62d"
+    }
+  },
+  "reference_manifest": {
+    "sha256": "9d76b4edd5542548dbb40a51ad56d168095227c573f9c768fcfda6731eb24b62",
+    "numeric": 48,
+    "unavailable": 5,
+    "above_reference": [
+      "buttons_q4_max_ns",
+      "buttons_hwm_kib"
+    ]
+  }
+}

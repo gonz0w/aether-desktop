@@ -98,7 +98,21 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
-## R1 BSD package checks — #182
+## R1 build backend decision — #182
+
+Cam selected Meson for R1 on December 13. The lead records the
+decision and its limits on `codex/r1-retain-meson`. Reuse PR452–454
+and PR464 at their original scopes. Check the pinned source and
+fixture hashes, platform results, costs, links and repository
+checks. Require separate review and verified signed integration.
+No migration, helper removal, new lab runs or release acceptance.
+Keep AMD64 deferred, hardware flagged under #222 and #43/#80 parked.
+
+The [decision](decisions/R1-BUILD-BACKEND-2026-12-13.md) defers
+Muon and CMake. Keep #182 open for finishing validation. Continue
+with the isolated SVG comparison under #46, then #70 and #72.
+
+## R1 BSD package checks — #182 at PR464
 
 Cam requested completion when a VM slot opens after PR454's
 admission timeout. The lead serializes the guests. Counting all
@@ -125,8 +139,8 @@ and reproduced 100 staged files and modes after extraction.
 Both package previews returned 1 with estimates only. OpenBSD
 passed the corrected CMake compile, no-op, CTest and byte-identical
 client install. Both guests shut down and the FreeBSD backing
-chain retained its file identities. Record the backend decision
-next. Keep #182 open for the remaining acceptance.
+chain retained its file identities. The decision above retains
+the original limits of both comparisons.
 
 ## R1 BSD bootstrap and packaging — #182 at PR454
 
@@ -703,10 +717,10 @@ Partial work on several issues does not select concurrent batches.
 
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
-| Early evaluations | #182, #46 | Decide the build and SVG options before freezing affected profiles. |
+| Early evaluations | #46 | Compare LunaSVG with the maintained worker. Keep Meson for R1. |
 | Session and clipboard | #70, #72, #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
-| Finishing checks | #54, #222 | Reuse the shaping passes. Linux AMD64 and both OpenBSD architectures remain. Keep AMD64 deferred and physical docking explicitly outstanding. |
+| Finishing checks | #182, #54, #222 | Finish the deferred AMD64 build comparison. Reuse the shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
@@ -11847,7 +11861,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
-| R1 foundation | #208, #209 and #210 accepted. #182 in progress, then #46. Final profile and cost checks stay under #29/#226 with #5/#79. |
+| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md) with #182 in finishing validation. Continue #46. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
@@ -12132,7 +12146,7 @@ All six children move to milestone 05 / P2, retaining stage 05 ownership.
 | [DEP-GO-01 #179](https://github.com/gonz0w/fvwm-x/issues/179) | RUNTIME-GO-01 #23: require the approved compiler and retire disabled-Go utility install branches. |
 | [DEP-XDG-01 #180](https://github.com/gonz0w/fvwm-x/issues/180) | COMPAT-02 #42: retire replaced PyXDG/Perl menu and obsolete PIL/Pillow converters after #179; preserve modern menus. |
 | [LEGACY-01 #181](https://github.com/gonz0w/fvwm-x/issues/181) | ARCHIVE-01 #40: retire verified pre-FVWM3-only installed entries, including fvwm-convert-2.6; coordinate DEAD-01 #35. |
-| [BUILD-EVAL-01 #182](https://github.com/gonz0w/fvwm-x/issues/182) | [Meson control](verification/VERIFICATION-2026-12-13-BUILD-CONTROL.md), [Linux samples](verification/VERIFICATION-2026-12-13-BUILD-PROTOTYPES.md), [BSD comparison](verification/VERIFICATION-2026-12-13-BUILD-BSD.md) and [completed ARM64 guest checks](verification/VERIFICATION-2026-12-13-BSD-PACKAGE-CHECKS.md). Record the decision. AMD64 remains deferred. Tool retirement stays with #55. |
+| [BUILD-EVAL-01 #182](https://github.com/gonz0w/fvwm-x/issues/182) | [Keep Meson for R1](decisions/R1-BUILD-BACKEND-2026-12-13.md). Reuse the [Meson control](verification/VERIFICATION-2026-12-13-BUILD-CONTROL.md), [Linux samples](verification/VERIFICATION-2026-12-13-BUILD-PROTOTYPES.md), [BSD comparison](verification/VERIFICATION-2026-12-13-BUILD-BSD.md) and [completed ARM64 guest checks](verification/VERIFICATION-2026-12-13-BSD-PACKAGE-CHECKS.md). AMD64 remains deferred. Tool retirement stays with #55. |
 | [SVG-CONSOLIDATE-01 #183](https://github.com/gonz0w/fvwm-x/issues/183) | LIB-04 #46: remove obsolete SVG backend branches while retaining maintained rendering and SVG-disabled profiles. |
 | [LINK-TARGETS-01 #184](https://github.com/gonz0w/fvwm-x/issues/184) | LINK-01 #49: per-target linkage with measured symbol/transitive dependency evidence. |
 
@@ -12211,7 +12225,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | UTIL-01 | P2 / utility-family port milestone locally qualified | [Xlock checkpoint](verification/VERIFICATION-2026-10-12-XLOCK-PORT.md), [directory checkpoint](verification/VERIFICATION-2026-10-12-DIRECTORY-PORT.md) and [converter checkpoint](verification/VERIFICATION-2026-10-12-CONVERTER-PORT.md) install Go when enabled and retain disabled-Go Perl. The converter preserves ordinary heuristic bytes with finite input/reference work and atomic private outputs. [Consumer classification](verification/RECONCILIATION-2026-10-12-UTILITY-CONSUMERS.md) separates the installed Script FIFO example, development cursor generator, optional status recipes and full XDG provider/frontend. The [Script example checkpoint](verification/VERIFICATION-2026-10-12-SCRIPT-COM-PORT.md) qualifies stdlib Go/paired selection, bounded owned FIFOs, staged and actual native widget checks. Copied explicit Perl invocations remain usable. The [full XDG provider/frontend fixture checkpoint](verification/VERIFICATION-2026-10-12-XDG-FIXTURES.md) now passes across six targets; its [inactive input-policy foundation](verification/VERIFICATION-2026-10-12-XDG-POLICY.md) is qualified at `d33f`, with [discovery/preference policy](verification/VERIFICATION-2026-10-12-XDG-DISCOVERY.md) qualified at `9337` and [ordered allocation](verification/VERIFICATION-2026-10-12-XDG-ALLOCATION.md) at `be8e`; the [full coordinated Go provider/native Form port](verification/VERIFICATION-2026-10-12-XDG-PORT.md) is now locally qualified and adopted at `04c1`. COMPAT-02 retirement remains a separate stage5 gate. This supersedes earlier Python port recommendations. Preserve applicable configured behavior. See [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | RUNTIME-GO-01 | P2 / M2 handoff accepted; broader release gates separate | M2.1–M2.10 merged through PR203; Cam explicitly accepts the accumulated M2 session evidence and documented limits on 2026-10-25 and authorizes M3. M2.8 refreshes current interpreter-free installed execution, adds identity/all-thread/PSS startup sampling and complete private kernel CPU/charged-peak/wakeup observations for one Linux profile. Higher Go wakeups and overlapping CPU ranges remain visible; no tuning follows. M2.9 adds eight fixed discovery/search/files rounds and observes eight natural resident GC cycles (largest first+final clock sum 2.7 ms in TCG); no worst-case/worker/native-CPU pause claim. M2.10 adds selected native ARM64 instruction execution proof and three installed session passes on AppleHV Linux; owner acceptance is now complete and broader native/hardware/release gates stay separate. GitHub #23 retains its closure. [Native acceptance subset](verification/VERIFICATION-2026-10-25-M2-NATIVE-ACCEPTANCE.md), [acceptance handoff](verification/VERIFICATION-2026-10-24-M2-SESSION-WORKLOAD.md), [session observations](verification/VERIFICATION-2026-10-24-M2-SESSION-ACCEPTANCE.md), [platform handoff](verification/VERIFICATION-2026-10-24-M2-PLATFORM-HANDOFF.md), [utility baseline](verification/VERIFICATION-2026-10-23-M1-RUNTIME-BASELINE.md), [scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | LUA-01 | P2 / Later; engine selection open | Deliver isolated Lua policies and Perl migration examples over shared typed primitives. Compare preferred Shopify/go-lua with official native Lua; decide version/coroutines, exact IDs, reload/shutdown and resource limits before adoption. No VM/blocking work in the C core; preserve FvwmScript. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
-| TOOLING-GO-01 | P2 / Later; child #182 in progress | Remove all owned Python/Perl build/docs/metadata/artwork/test/maintenance tools in bounded parity groups after runtime qualification. Keep coverage and provenance. Compare Muon/CMake before separate adoption; distinguish installed runtime, owned tooling and whole-build/test interpreter closure. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
+| TOOLING-GO-01 | P2 / Later, child #182 in validation | Remove owned Python/Perl build/docs/metadata/artwork/test/maintenance tools in bounded parity groups after runtime qualification. Keep coverage and provenance. [R1 retains Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Distinguish installed runtime, owned tooling and whole-build/test interpreter closure. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
 | GEN-01 | P2 / modern runtime and developer wrapper locally adopted | Four related stories preserve grammar/token rules and normal generator-free builds. Frozen2514 passes eight clean compiler profiles/1816 standard entries,120 staged code identities,48 affected installed-module fixtures on four default BSD servers, optional232/212 suites and15 scoped sanitizer checks. All24 affected developer-tool checks pass; ten wider inventory errors from absent Git are retained separately. The original candidate Clang colorset timeout remains unexplained; unchanged control/retry and fresh full production suite pass at original deadlines. No configuration migration. [Report](verification/VERIFICATION-2026-10-11-PARSER-ADOPTION.md). |
 | PORT-01 | P2 / queued | Prove active orphaned code and obsolete portability branches through compiled/conditional configurations; classify legacy public tools/examples before optional packaging or archival. Preserve BSD/theme behavior. See cleanup roadmap. |
 | I18N-01 | P2 / maintenance locally adopted; broader UI coverage remains | Shared LINGUAS discovery, complete candidate publication, four approved Language-header corrections and honest NLS dependency/catalog selection pass the whole-source2663 checkpoint:1743 entries/six standard plus two feature profiles,120 staged code identities,77 catalogs,30 native NLS fixtures,30 retained translation units and138-key extraction parity per target. Twelve final source/install/metadata archives validate; deterministic clean-fixture export and reference checks pass. Ten unused GMO binaries and the old shell helper are retired with exact backup. New UI coverage/font/input and language polish retain their owners; native release CI/public release remain separate. [Adoption report](verification/VERIFICATION-2026-10-11-I18N-ADOPTION.md), [original maintenance](verification/VERIFICATION-2026-10-08-I18N-MAINTENANCE.md), [AMD64 focused evidence](verification/VERIFICATION-2026-10-11-I18N-AMD64.md). |

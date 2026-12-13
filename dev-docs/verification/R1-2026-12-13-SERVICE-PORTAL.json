@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "optional-extra/por",
+    "workload": "portal-service",
+    "workload_version": "2026-12-13.1",
+    "config": "800x600x24 Xvfb, direct backend, 32 alternating animation changes, dbus-send typed reads, two one-second idle intervals, 3 independent launches",
+    "source_scope": "PR443 production plus PR444 probe links",
+    "artifact_scope": "staged fvwm-settings-portal, broker and dbus-send",
+    "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb",
+    "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+    "instrumentation": "sha256:1d4450cf0ae8a6997b746d5b55b5bd1d4b26b9f9224d48601aa80a9c0c113626",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "enabled",
+      "settings-portal": "enabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "sha256:43f8d4ef90adacccb94f6b8e8f3eb3cf6f09b5712ca88a7bfd47e687dc0061b3",
+  "metrics": {
+    "ready": {
+      "scope": "backend launch to verified typed read, including owner check",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "latency_p95": {
+      "scope": "32 injected XSETTINGS changes to matching dbus-send reads",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "idle_cpu": {
+      "scope": "backend maximum over two one-second idle windows",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 10
+    },
+    "load_cpu": {
+      "scope": "backend settled idle endpoint through workload sample",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 10
+    },
+    "rss_peak": {
+      "scope": "backend maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "pss_peak": {
+      "scope": "backend maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "private_peak": {
+      "scope": "backend maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "hwm_peak": {
+      "scope": "backend maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "broker_rss_peak": {
+      "scope": "private broker with active service, maximum sampled RSS",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    }
+  },
+  "runs": [
+    {
+      "id": "1-portal",
+      "metrics": {
+        "ready": 63.108667,
+        "latency_p95": 1.826875,
+        "idle_cpu": 0,
+        "load_cpu": 0,
+        "rss_peak": 3432,
+        "pss_peak": 1223,
+        "private_peak": 420,
+        "hwm_peak": 3432,
+        "broker_rss_peak": 4236
+      }
+    },
+    {
+      "id": "2-portal",
+      "metrics": {
+        "ready": 60.66925,
+        "latency_p95": 2.251292,
+        "idle_cpu": 0,
+        "load_cpu": 10,
+        "rss_peak": 3432,
+        "pss_peak": 1223,
+        "private_peak": 420,
+        "hwm_peak": 3432,
+        "broker_rss_peak": 4236
+      }
+    },
+    {
+      "id": "3-portal",
+      "metrics": {
+        "ready": 62.365,
+        "latency_p95": 2.010875,
+        "idle_cpu": 0,
+        "load_cpu": 0,
+        "rss_peak": 3432,
+        "pss_peak": 1223,
+        "private_peak": 420,
+        "hwm_peak": 3432,
+        "broker_rss_peak": 4224
+      }
+    }
+  ]
+}

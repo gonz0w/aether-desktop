@@ -210,6 +210,12 @@ def run(args, profile, destination):
 
             evidence['theme_settings']=wait_for_predicate('actual requested desktop theme',configured_theme,
                 time.monotonic()+12,process=core)
+            # A startup diagnostic can cover the first Form even after Focus.
+            # Retire only the fixture desktop's notice before pointer probes.
+            evidence['startup_notice'] = view.named('FVWM-X')
+            command('KillModule FvwmForm SlateNoticeForm')
+            wait_for_predicate('startup notice withdrawn',
+                lambda: not view.named('FVWM-X'), time.monotonic()+5, process=core)
 
             def scale(alias):
                 token = 's'+os.urandom(8).hex()
@@ -909,6 +915,19 @@ def run(args, profile, destination):
                 assert reply['status']=='ok',reply
                 return reply['result']
 
+            def browser_origin(monitor):
+                # Automatically centered Forms capture FSCREEN_CURRENT before
+                # mapping. Prior clicks can leave it on either output despite
+                # StartsOnScreen. Establish the input before spawning the client.
+                point = {'DUMMY0': (1100, 900), 'DUMMY1': (3660, 900)}[monitor]
+                before = pointer.position()
+                pointer.motion(*point)
+                actual = pointer.position()
+                assert actual[:2] == point, (monitor, actual)
+                evidence.setdefault('browser_launches', []).append(
+                    dict(monitor=monitor, before=before, actual=actual))
+
+            browser_origin('DUMMY1')
             browser=runtime.start('browser',[str(build/'bin/FvwmPrompt/fvwm-file-browser'),
                 '--socket',str(endpoint),'--dir',str(folder),'--view','list','--watch','off',
                 '--opener','/bin/true','--terminal','/bin/true'],'browser.log',env)
@@ -1370,6 +1389,7 @@ def run(args, profile, destination):
             old_wait=json.loads(old_wait_path.read_text())
             assert old_wait['child']==old_owners[0]['child'] and old_wait['returncode']==0,old_wait
             command('Style FvwmFiles-* PositionPlacement screen DUMMY0 100p 100p, StartsOnScreen DUMMY0')
+            browser_origin('DUMMY0')
             browser=runtime.start('browser-successor',[str(build/'bin/FvwmPrompt/fvwm-file-browser'),
                 '--socket',str(endpoint),'--dir',str(folder),'--watch','off'],'browser-successor.log',env)
             successor_provider=wait_for_predicate('new browser provider',lambda:

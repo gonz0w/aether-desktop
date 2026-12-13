@@ -47,6 +47,53 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 active services and browser placement — #209 and #210
+
+Cam owns the handoff. The lead reuses PR444's offline Linux ARM64
+stages for #29/#226. Measure three launches each of FvwmNotify and
+the direct settings portal on private buses and Xvfb. Alternate
+order by block. Retain the broker separately, one-second idle samples,
+32 notifications, history and recovery, and 32 typed settings changes
+and reads. Require exact process and artifact identities, verified
+replies, teardown, counter reconciliation and separate limits per scope.
+Keep existing costs, unresolved Buttons exceptions, kernel and full
+session gaps. No production, service activation default or budget changes.
+
+Isolate the PR444 browser timeout on the retained Xorg dummy build.
+Compare startup monitor choice with the pointer on each output.
+If placement depends on prior input, own the fixture's starting state
+for both launches. Keep the scaled first map, original scale and
+interaction checks, clean restart and actual successor on DUMMY0.
+Require the complete slate-dark scenario with the font fault probe.
+Reuse other theme and prior support checks at their recorded scope.
+Keep hardware flagged, AMD64 deferred and #43/#80 parked.
+
+Use the existing two-CPU, 3 GiB lab. Allow 240 seconds for each
+service group and each viewport pass, one controlled placement pair
+and one diagnosed correction per failing gate. Stop on repeated
+unexplained failure. No downloads or new VM. Reserve 512 MiB each
+in `builddir/r1-active-services-20261213` and its guest /tmp counterpart
+within 384 GiB aggregate and 200 GiB free reserve. Keep owned evidence
+through review or resolution of failures, retain the #29 baseline,
+verify export and stop the lab. Require local checks, separate review,
+signed integration and issue reconciliation for the completed scope.
+
+[Active service and placement results](verification/VERIFICATION-2026-12-13-ACTIVE-SERVICES.md)
+resolve the PR444 browser timeout. The retained Form sent the same
+−1,597 px startup move as the DUMMY0 control. With explicit pointer
+origins and the startup notice retired, the full slate-dark scenario
+passed first readiness at 1.25× and successor readiness at 1×. No
+desktop behavior changed. Six private-bus runs completed. Keep the 18
+new proposals scoped to their workloads. The 32 maximal notifications
+used 1.31–1.51 CPU seconds per batch. Keep this observation with #29
+for release comparison. The lab is stopped.
+
+Reuse these results for #209/#29/#226. Continue with remaining
+session-wide service increments, kernel accounting where delegated
+and release cost dispositions. Keep #210 open for the uninstrumented
+Buttons redraw and release-layout peak. Prior hardware and platform
+gaps retain their owners.
+
 ## R1 reduced build and optional feature costs — #209 and #210
 
 Cam owns the handoff. The lead measures the #29/#226 reduced and

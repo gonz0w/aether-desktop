@@ -208,6 +208,16 @@ of a pre-existing client and 128 real resize notifications. During
 the two-second idle sample it requires a single stable core identity.
 Measure MFL commands and full desktop startup separately.
 
+For [active service costs](verification/VERIFICATION-2026-12-13-ACTIVE-SERVICES.md),
+run `tests/live_x/notify_cost_live.py` and
+`tests/live_x/settings_portal_cost_live.py` separately under Python on
+Linux with pidfds, readable process counters, Xvfb and a private bus.
+Both launch their own brokers. Use the matching notification client
+and the enabled settings backend. Keep each fresh `result.json`,
+the notification wire records and the executable identities. Portal
+timings include the external reader. Measure whole-session costs and
+public frontend behavior separately.
+
 The installed-session observer is a separate opt-in acceptance tool:
 
 ```sh

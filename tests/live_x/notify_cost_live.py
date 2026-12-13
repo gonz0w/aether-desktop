@@ -179,8 +179,11 @@ def observe(native, lifecycle, handles, evidence):
         'dismiss_all_commands': 1, 'history_limit_changes': [0],
         'automatic_expiration': False,
         'owner_field': 'bus-assigned unique name; not a caller-sized field'}
+    timings = evidence['workload']['notify_reply_ns'] = []
     for request in requests:
+        started = time.monotonic_ns()
         identifiers.append(native.first.notice(**request))
+        timings.append(time.monotonic_ns() - started)
     assert len(set(identifiers)) == ACTIVE_COUNT, identifiers
     current = state(native, ACTIVE_COUNT, 0, HISTORY_COUNT)
     native.popup(identifiers[0])
@@ -210,6 +213,7 @@ def observe(native, lifecycle, handles, evidence):
     evidence['workload']['recovered_id'] = recovered
     evidence['observation_seconds_excluding_startup'] = time.monotonic() - origin
     assert lifecycle.module.alive()
+    return origin
 
 
 def run(options):
@@ -268,8 +272,13 @@ def run(options):
             'independent_wire_peer_count': len(native.peers),
             'excluded': ['X server', 'wire peers', 'MFL', 'fixture Python',
                 'other desktop/session processes']}
-        observe(native, lifecycle, handles, evidence)
+        origin = observe(native, lifecycle, handles, evidence)
         evidence['module_retirement'] = lifecycle.stop()
+        # Both wire peers remain connected. Keep this off-state endpoint
+        # separate from the six observations with an active module.
+        evidence['after_retirement'] = {
+            name: process_sample(handle, origin)
+            for name, handle in handles.items() if name != 'module'}
         evidence['status'] = 'passed'
     except BaseException as failure:
         evidence.update(status='failed', error=str(failure),

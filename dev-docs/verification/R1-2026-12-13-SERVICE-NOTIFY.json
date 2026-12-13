@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "optional-extra/bus",
+    "workload": "notify-service",
+    "workload_version": "2026-12-13.1",
+    "config": "1440x1000x24 Xvfb, two peers, 32 maximal notices, dismiss, history 16 to 0, recovery, two one-second idle intervals, 3 independent launches",
+    "source_scope": "PR443 production plus PR444 probe links",
+    "artifact_scope": "staged FvwmNotify, core, MFL, test peer, broker and Xvfb",
+    "platform": "Ubuntu 24.04.5 Linux 6.12.76-linuxkit aarch64 glibc 2.39, 2 CPUs, 3 GiB, 100 Hz, 4096 B pages, private Xvfb",
+    "compiler": "GCC 13.3.0-6ubuntu2~24.04.1, ld.bfd, Go 1.27.2, Meson 1.7.0 debugoptimized PIE unstripped, no LTO/PGO/sanitizer",
+    "instrumentation": "sha256:01932767e2ebdd069d69e2c3d3fb40c817f6baa7f88b29014cb68190ef45b79a",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled",
+      "text-graphemes": "disabled",
+      "session-dbus": "enabled",
+      "settings-portal": "disabled",
+      "lucide-menu-icons": "disabled"
+    }
+  },
+  "source_revision": "5292cdd8f6aecfe2c0b2ac879f42c70dd10f87a7",
+  "artifact_identity": "sha256:d34a0f8e59c3c2e29f6882eb361dcabe2f2c38054788afe2880224e455158ae8",
+  "metrics": {
+    "ready": {
+      "scope": "fixture start including Xvfb through native readiness",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "latency_p95": {
+      "scope": "32 persistent peer Notify requests to replies",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 0.001
+    },
+    "idle_cpu": {
+      "scope": "module maximum over two one-second idle windows",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 10
+    },
+    "load_cpu": {
+      "scope": "module settled idle endpoint through workload sample",
+      "unit": "ms",
+      "coverage": "complete",
+      "quantum": 10
+    },
+    "rss_peak": {
+      "scope": "module maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "pss_peak": {
+      "scope": "module maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "private_peak": {
+      "scope": "module maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "hwm_peak": {
+      "scope": "module maximum observed across sampled phases",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "broker_rss_peak": {
+      "scope": "private broker with active service, maximum sampled RSS",
+      "unit": "KiB",
+      "coverage": "complete",
+      "quantum": 4
+    }
+  },
+  "runs": [
+    {
+      "id": "1-notify",
+      "metrics": {
+        "ready": 193.19825002457947,
+        "latency_p95": 43.941459,
+        "idle_cpu": 0,
+        "load_cpu": 1310,
+        "rss_peak": 5804,
+        "pss_peak": 2378,
+        "private_peak": 1312,
+        "hwm_peak": 5804,
+        "broker_rss_peak": 4236
+      }
+    },
+    {
+      "id": "2-notify",
+      "metrics": {
+        "ready": 194.9494169675745,
+        "latency_p95": 55.561208,
+        "idle_cpu": 0,
+        "load_cpu": 1500,
+        "rss_peak": 5788,
+        "pss_peak": 2373,
+        "private_peak": 1308,
+        "hwm_peak": 5788,
+        "broker_rss_peak": 4244
+      }
+    },
+    {
+      "id": "3-notify",
+      "metrics": {
+        "ready": 187.44037504075095,
+        "latency_p95": 53.269375,
+        "idle_cpu": 0,
+        "load_cpu": 1510,
+        "rss_peak": 5804,
+        "pss_peak": 2381,
+        "private_peak": 1316,
+        "hwm_peak": 5804,
+        "broker_rss_peak": 4244
+      }
+    }
+  ]
+}

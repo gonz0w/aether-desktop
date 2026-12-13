@@ -47,6 +47,58 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 paired desktop costs — #209 with #29, #226 and #210
+
+Cam owns the handoff. The lead checks the existing ARM64 Linux labs
+for delegated cgroup and private trace access, then measures the
+PR262 desktop alone and with one optional module at a time. Reuse
+PR442's verified payload and observer. Keep its original measurements
+separate. Preserve the Form and Buttons passes and both #210 exceptions.
+No kernel, privilege, release, installed default or product changes.
+Keep hardware flagged, AMD64 deferred and #43/#80 parked.
+
+Freeze three blocks, parent / Pager / IconMan, IconMan / Pager / parent,
+then parent / Pager / IconMan. Use FvwmPager 0 3 or FvwmIconMan with
+the existing staged configuration, 1440×900 Xvfb, twelve seconds idle,
+the fixed editor, search, files and key workload and normal logout.
+Verify executable identity and stable resident membership at each poll,
+measure paired sampled totals and increments, retain tree gaps and
+report install and dependency costs separately. Use a fresh private
+kernel resource only where already delegated. Otherwise leave those
+metrics unavailable. Require input and counter reconciliation, cleanup
+checks, affected tests, repository checks, separate review and signed
+integration. No cross-context limit or closure by inference.
+
+Use one guest at a time. Check the existing AppleHV FVWM lab first,
+then the offline drawing lab if needed. Bound inspection to five minutes
+and nine runs to 360 seconds plus one diagnosed fixture correction.
+Stop on unsafe ownership, changed inputs or repeated failure. Preserve
+compact evidence and failures in `builddir/r1-session-features-20261213`
+and the matching private guest path under `/tmp` through review, up to
+512 MiB each with the 384 GiB cap and 200 GiB free reserve. Restore
+owned labs to their initial state after export.
+
+The Podman and Docker labs expose neither a writable cgroup parent
+nor private tracing. Keep true wakeups and charged peak null. Within
+the same nine runs, use the Linux fixture's existing child subreaper
+to account for CPU returned on core wait and orphan collection.
+Require a dedicated child-free driver, live core before normal logout,
+bounded child collection after Xvfb is reaped and an empty child set
+before reporting. Keep this separate from cgroup and idle measures.
+Allow the same half-second startup settling period on each side and
+record the original bar-ready time separately. Restore pinned libpng
+1.6.59 for all nine launches. Test success, failure and bound handling.
+
+[December 13 paired results](verification/VERIFICATION-2026-12-13-SESSION-FEATURES.md)
+cover nine successful desktop sessions, 1,924 resident polls and 59
+adopted children reaped with zero exit status. Median paired RSS sums
+rose by 6,296 KiB with Pager and 4,260 KiB with IconMan. Neither added
+a resolved library. Preserve the 24 separate empirical proposals and
+the original limits. Real tree gaps, unavailable wakeups and charged
+peak keep #209 open with #29/#226. Both labs are stopped. Reuse these
+two extra comparisons and continue with the reduced build and remaining
+feature pairs. Keep #210's release-layout and redraw costs blocking.
+
 ## R1 desktop idle accounting — #209 with #29 and #226
 
 Cam owns the handoff. The lead isolates the partial PR262 desktop

@@ -252,6 +252,22 @@ outside scope. Menu captures show existing UI with the private dataset, not new
 theme qualification. The M2 acceptance handoff records existing qualified
 subsets and the remaining native-CPU/owner acceptance separately.
 
+For a separate staged Linux cost comparison, combine `--observe-only`
+and `--workload-observe` with `--cost-profile parent`, `pager` or
+`iconman`. Run each in a fresh standalone driver with no existing
+children. Omit `--root` and `--gc-observe`. Keep the same binaries and
+environment within each block. The [paired session report](verification/VERIFICATION-2026-12-13-SESSION-FEATURES.md)
+gives the ordering and reference population.
+
+After bar readiness, allow 500 ms before idle. Each poll must retain
+the core and all expected module executable paths and start identities.
+The driver records process CPU ticks and sampled memory for those
+residents. It also collects user and system CPU reported on waiting for
+the core and adopted children at logout. The latter includes work
+outside idle and excludes the observer, capture helpers and Xvfb.
+Unwaited work can escape exit accounting. Keep partial tree results,
+kernel counters and wait results separate.
+
 The [native ARM64 session checkpoint](verification/VERIFICATION-2026-10-25-M2-NATIVE-ACCEPTANCE.md)
 adds actual AArch64 ELF/process evidence and the existing installed session checks
 under Apple hardware virtualization. It qualifies the exercised instruction paths,

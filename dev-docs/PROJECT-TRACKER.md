@@ -69,6 +69,24 @@ Run only uncovered cases at the shared checkpoint. Keep visual, cost and
 support evidence open where the retained results do not cover the contract.
 
 
+## STORAGE-01 — QEMU job admission for local verification
+
+Cam owns the November 12 safeguard request. The audit lead is integrating
+the previously reviewed local candidate on PR434's tree. Before producing
+job output, count allocated blocks once across the canonical build directory
+and declared external roots. Check the estimated additional peak against
+one aggregate budget and a 200 GiB free reserve on each filesystem.
+Refuse missing capacity or unsafe paths before starting producers. See
+[runner instructions](ci/README.md#qemu-storage-preflight).
+
+Keep the pinned helper and license, runner and seven policy fixtures from
+the retained candidate. Update the later R1 recipe and navigation. Require
+the host fixtures, existing runner controls, helper hashes, repository and
+whitespace checks, separate review and verified signed integration. Use
+owned temporary fixtures only. No VM, download, deletion of retained data,
+new automation or native qualification. A preflight cannot reserve capacity
+against concurrent writers.
+
 ## R1 X reply waits and timing — #210
 
 Owner Cam, lead current chat. Base merged PR432. Reuse its exact candidate

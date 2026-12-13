@@ -802,7 +802,10 @@ download deadline. Cache bytes are opened relative to a pinned private directory
 and hashed from the descriptor copied to output. This helper does not execute downloaded inputs. The approved
 `tools/maintenance/qemu_bsd.py` owns four fixed BSD profiles, bounded private
 source/script snapshots, fresh disk expansion, loopback SSH, job-key rotation,
-scoped evidence and process/cancellation cleanup. Validated archive modes are
+scoped evidence and process/cancellation cleanup. Before job publication,
+[`qemu_storage.py`](../tools/maintenance/qemu_storage.py) checks the
+[aggregate budget and filesystem reserves](ci/README.md#qemu-storage-preflight).
+Validated archive modes are
 preserved under the private workspace; live phase and final failure/cleanup
 status snapshots publish atomically. `BOOT-PINS-2026-10-13.json`
 adds independently verified published bootstrap keys and ARM firmware. OpenBSD

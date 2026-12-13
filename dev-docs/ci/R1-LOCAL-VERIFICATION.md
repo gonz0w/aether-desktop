@@ -63,7 +63,12 @@ on the required native CPU. Keep native sanitizer results distinct from
 VM-enabled or emulated profiles.
 
 For each of the four BSD OS and architecture profiles, use the existing
-runner and the matching preparation/command pair. For example:
+runner and the matching preparation/command pair. Follow the
+[storage preflight](README.md#qemu-storage-preflight). The example assumes
+`run` and `asset_cache` are under the main checkout's `builddir` and a
+reviewed 256 GiB aggregate allowance. Choose a budget that covers retained
+data and the estimated peak. For external paths, add `--storage-root` for
+each owned job and cache root, including retained external outputs.
 
 ```sh
 python3 tools/maintenance/qemu_bsd.py --profile freebsd-arm64 \
@@ -71,7 +76,7 @@ python3 tools/maintenance/qemu_bsd.py --profile freebsd-arm64 \
     --prepare-script dev-docs/ci/bsd-prepare-core.sh \
     --run-script dev-docs/ci/bsd-run-core.sh \
     --cache "$asset_cache" --offline --png-bootstrap \
-    --accel hvf --output "$run/freebsd-arm64-core"
+    --accel hvf --output "$run/freebsd-arm64-core" --image-budget-gib 256
 ```
 
 This example uses an ARM64 macOS host. Select the applicable acceleration and

@@ -82,8 +82,62 @@ python3 tools/maintenance/qemu_bsd.py --profile freebsd-arm64 \
     --source-archive /tmp/reviewed-source.tgz \
     --prepare-script dev-docs/ci/bsd-prepare-go.sh \
     --run-script dev-docs/ci/bsd-run-go.sh \
-    --cache builddir/ci-assets/cache --png-bootstrap --output builddir/ci-job
+    --cache builddir/ci-assets/cache --png-bootstrap --output builddir/ci-job \
+    --image-budget-gib 256
 ```
+
+### QEMU storage preflight
+
+STORAGE-01 adds a read-only admission check before a job directory is published,
+source is parsed, fixed assets are acquired, an image is decompressed or a VM is
+launched. The exact [pinned Temper helper](../../tools/temper/STORAGE-GUARD.md)
+measures allocated blocks across the selected generated roots, deduplicating hard
+links. The default combined budget is 20 GiB. A VM-sized job must explicitly select
+an adequate `--image-budget-gib` value, such as the 256 GiB example above. This is
+a capacity allowance, not authorization for a native/operational job. Preserve the
+existing source, image, virtual geometry, evidence and per-sink limits.
+
+The canonical main checkout's `builddir` is always measured. Paths beneath the
+current linked worktree's `builddir` are routed to the same relative canonical
+path for both output and cache, rather than acquiring a fresh budget per worktree.
+Other output/cache locations require repeatable `--storage-root PATH` arguments
+covering their complete owned generated roots, not just a fresh job directory.
+Roots must not contain source checkouts; generated roots within either current
+or canonical source must be under `builddir`. Job/cache paths must not traverse
+symlinks. Existing output still refuses publication without overwriting evidence.
+
+For external storage, name every retained external job/cache root each time.
+For example, add `--storage-root /owned-volume/fvwm-jobs` when `--output` points
+to `/owned-volume/fvwm-jobs/job-N`. The canonical root remains included, and all
+selected roots share the same aggregate budget. There is no host-wide registry:
+unlisted arbitrary external output is not discoverable by this narrow runner.
+Moving or relabeling output does not authorize omitting it from the storage set.
+No path or budget option authorizes deleting or changing an old image/backing chain.
+
+Each distinct selected filesystem must retain 200 GiB free after its own estimated
+additional peak; spare capacity on another filesystem cannot cover a shortfall.
+Existing roots must be real directories. A nested mount within a measured root
+fails closed; use separately declared non-overlapping roots for distinct filesystems.
+Missing roots use their nearest existing directory for free-space measurement,
+without first creating a directory to perform the check.
+
+The conservative output peak includes the 64 GiB image cap, 2 GiB evidence cap,
+4 GiB source margin, all selected pinned asset bytes, the largest acquisition
+private copy and 64 MiB for each possible timed boot/reboot log plus 64 fixed
+command/diagnostic sinks. The cache peak allows another complete pinned-asset set,
+even on cache hits. Peaks are assigned to the output and cache filesystems before
+checking aggregate budget and each reserve. This intentionally overestimates
+ordinary runs; longer boot limits and extra reboot paths need larger budgets.
+Preflight is point-in-time, not a lock, reservation, concurrent aggregate quota
+or guarantee against later exhaustion. Existing runtime caps/cleanup stay in force.
+
+A capacity, path or measurement failure raises a diagnostic before producer work.
+Inspect roots and current holds read-only, reduce the authorized workload or obtain
+an explicit adequate image-budget choice. Do not bypass missing capacity or lower
+the reserve. The gate does not delete, prune, archive or modify old artifacts.
+Keep compact source/profile/command/result receipts and unique necessary inputs;
+apply the [existing retention rule](../WORKFLOW.md#current-artifacts-and-retention)
+under separate cleanup authority, not as an automatic recovery action.
 
 For a gate that produces its own evidence archive, `--inline-evidence` receives
 that gzip stream on the authenticated run connection. Its script must reserve
@@ -177,7 +231,8 @@ python3 tools/maintenance/qemu_bsd.py --profile openbsd-amd64 \
     --prepare-script dev-docs/ci/bsd-prepare-x-startup.sh \
     --run-script dev-docs/ci/bsd-run-x-startup.sh \
     --reboot-after-prepare --openbsd-vga-test \
-    --cache builddir/ci-assets/cache --output builddir/x-startup-job
+    --cache builddir/ci-assets/cache --output builddir/x-startup-job \
+    --image-budget-gib 256
 ```
 
 The archive must include the startup/QEMU tests, their helpers and asset pin

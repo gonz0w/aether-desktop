@@ -282,6 +282,10 @@ superseded owned artifacts needs no new exception or per-directory approval;
 actual access controls and other-resource permissions still apply. This rule
 changes storage retention, not test coverage, result history or release gates.
 
+The QEMU runner's [storage preflight](ci/README.md#qemu-storage-preflight)
+implements the owner's 2026-11-12 prevention request before new VM-sized output.
+It does not perform retention deletion or restart paused product work.
+
 ## Periodic performance comparisons
 
 During safety closeout, retain the existing five-checkpoint observations as

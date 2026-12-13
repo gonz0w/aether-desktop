@@ -24,6 +24,7 @@ import time
 import ci_assets
 import ci_png
 from common import ROOT, fresh_output
+from qemu_storage import preflight as preflight_storage
 
 MAX_IMAGE = 64 * 1024**3
 MAX_VIRTUAL_DISK = 256 * 1024**3
@@ -397,17 +398,35 @@ def run(args):
     vga_test = getattr(args, 'openbsd_vga_test', False)
     if vga_test and args.profile != 'openbsd-amd64':
         raise ValueError('legacy VESA fixture requires OpenBSD AMD64')
-    source = validate_source(args.source_archive)
+    if args.output.exists() or args.output.is_symlink():
+        raise ValueError('output already exists: ' + str(args.output))
     for script in (args.prepare_script, args.run_script):
         if script and (not script.is_file() or script.stat().st_size > 65536):
             raise ValueError('job scripts must be regular files below 64 KiB')
+    assets, asset_lock = ci_assets.load_assets(ci_assets.PINS, args.profile)
+    assets = [item for item in assets if item['name'].endswith(
+              ('.qcow2.zst', '.profile.json'))]
+    boot, boot_lock = ci_assets.load_boot_assets(ci_assets.BOOT_PINS, args.profile)
+    if getattr(args, 'png_bootstrap', False):
+        boot += [ci_assets.PNG_SOURCE]
+    selected = assets + boot
+    asset_bytes = sum(item['size'] for item in selected)
+    # Every boot/reboot loop sleeps between attempts. Reserve every possible
+    # capped log plus fixed command/stderr sinks, not just the expanded disk.
+    boot_loops = 1 + int(vga_test) + int(getattr(args, 'reboot_after_prepare', False))
+    log_peak = ((args.boot_timeout + 1) * boot_loops + 64) * MAX_LOG
+    output_peak = (MAX_IMAGE + MAX_EVIDENCE + MAX_SOURCE + asset_bytes +
+                   max(item['size'] for item in selected) + log_peak)
+    output, cache, storage = preflight_storage(args, ROOT, output_peak, asset_bytes)
+    source = validate_source(args.source_archive)
     # Publish a new private job directory immediately so failed jobs retain
     # evidence. Existing output is refused by the shared publication owner.
-    with fresh_output(args.output, ROOT) as stage:
+    with fresh_output(output, ROOT) as stage:
         write_status(stage, {'status': 'prepared'})
-    job = args.output.absolute()
+    job = output.absolute()
     result = {'profile': args.profile, 'source': source, 'status': 'running',
-              'phase': 'acquisition', 'acceleration': args.accel}
+              'phase': 'acquisition', 'acceleration': args.accel,
+              'storage_preflight': storage}
     write_status(job, result, 'acquisition')
     vm = None
     key = job / 'job-key'
@@ -432,15 +451,8 @@ def run(args):
                 'sha256': source['sha256']})
         if validate_source(job / 'source.tgz') != source:
             raise ValueError('source snapshot changed during preparation')
-        assets, asset_lock = ci_assets.load_assets(ci_assets.PINS, args.profile)
-        assets = [item for item in assets if item['name'].endswith(
-                  ('.qcow2.zst', '.profile.json'))]
-        boot, boot_lock = ci_assets.load_boot_assets(ci_assets.BOOT_PINS,
-                                                   args.profile)
-        if getattr(args, 'png_bootstrap', False):
-            boot += [ci_assets.PNG_SOURCE]
-        ci_assets.materialize(assets + boot, asset_lock + ':' + boot_lock,
-            args.profile, args.cache, job / 'inputs', args.offline)
+        ci_assets.materialize(selected, asset_lock + ':' + boot_lock,
+            args.profile, cache, job / 'inputs', args.offline)
         result['input_manifest'] = json.loads(
             (job / 'inputs/manifest.json').read_text())
         if getattr(args, 'png_bootstrap', False):
@@ -613,6 +625,10 @@ def main():
         help='Reboot the owned guest after preparation; require a new boot identity')
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--storage-root', type=Path, action='append', default=[],
+        help='Additional owned generated root; include all retained external jobs/caches')
+    parser.add_argument('--image-budget-gib', type=int, default=20,
+        help='Aggregate allocated output/cache budget in GiB (default 20; VM needs explicit override)')
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--png-bootstrap', action='store_true',
                         help='consume the approved fixed upstream PNG input')

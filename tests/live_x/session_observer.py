@@ -308,6 +308,7 @@ class SessionObserver:
                 ids = preferred[:self.MAX_PROCESSES]
                 issues.append('proc_directory: ' + str(error))
             candidates = {}
+            exited = set()
             for pid in ids:
                 try:
                     record = parse_stat(_read(self.proc_root / str(pid) / 'stat'))
@@ -316,6 +317,22 @@ class SessionObserver:
                     candidates[pid] = record
                 except (OSError, ValueError, UnicodeError) as error:
                     issues.append(f'{pid}/stat: {error}')
+                    if isinstance(error, FileNotFoundError):
+                        try:
+                            (self.proc_root / str(pid)).lstat()
+                        except FileNotFoundError:
+                            exited.add(pid)
+                        except OSError:
+                            pass
+            # Keep the failed poll and transition partial. Only retire a
+            # descendant on directory disappearance or proven PID reuse.
+            # A missing stat alone must not orphan a reparented process.
+            self._known = {
+                (pid, start) for pid, start in self._known
+                if pid == self.root_pid or
+                (pid not in exited and
+                 (pid not in candidates or candidates[pid]['start_ticks'] == start))
+            }
             root = candidates.get(self.root_pid)
             if self._root_identity is None and root is not None:
                 self._root_identity = _process_key(root)
@@ -339,6 +356,15 @@ class SessionObserver:
                 record = dict(candidates[pid])
                 folder = self.proc_root / str(pid)
                 record.update(rss_kib=None, hwm_kib=None, pss_kib=None, tasks=[])
+                if self._phase == 'idle':
+                    # Exec can replace a program without changing its PID
+                    # or start ticks. Bracket the idle counters with the
+                    # kernel's link target, without opening that target.
+                    try:
+                        record['executable'] = os.readlink(folder / 'exe')
+                    except OSError as error:
+                        record['executable'] = None
+                        issues.append(f'{pid}/exe: {error}')
                 try:
                     fields = _status(folder / 'status')
                     record['rss_kib'] = _counter(fields, 'VmRSS', 'kB')
@@ -395,6 +421,14 @@ class SessionObserver:
             stable, final_parents = {}, {}
             for record in records:
                 pid = record['pid']
+                if record.get('executable') is not None:
+                    try:
+                        target = os.readlink(self.proc_root / str(pid) / 'exe')
+                        if target != record['executable']:
+                            raise ValueError('executable changed during sample')
+                    except (OSError, ValueError) as error:
+                        record['executable'] = None
+                        issues.append(f'{pid}/exe final: {error}')
                 try:
                     end = parse_stat(_read(self.proc_root / str(pid) / 'stat'))
                     if _process_key(end) != _process_key(record):

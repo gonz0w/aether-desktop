@@ -36,6 +36,8 @@ def process(root, pid=10, parent=1, start=100, cpu=0, rss=50, hwm=80,
             pss=30, tasks=((10, 100, 3),)):
     folder = root / str(pid)
     folder.mkdir(exist_ok=True)
+    if not (folder / 'exe').is_symlink():
+        (folder / 'exe').symlink_to(f'/fixture/{pid}')
     (folder / 'stat').write_text(stat(pid, parent, start, cpu))
     (folder / 'status').write_text(
         f'Name:\tfixture\nVmRSS:\t{rss} kB\nVmHWM:\t{hwm} kB\n'
@@ -108,6 +110,70 @@ class ObserverFixtures(unittest.TestCase):
         self.assertEqual(len(self.sample(1)['processes']), 1)
         interval = self.observer.report()['intervals'][-1]
         self.assertEqual(interval['vanished_processes'], 1)
+
+    def test_exited_startup_child_does_not_spoil_idle_observations(self):
+        process(self.root)
+        process(self.root, pid=20, parent=10, start=200, tasks=((20, 200, 0),))
+        self.sample()
+        shutil.rmtree(self.root / '20')
+        self.assertEqual(self.sample(1)['status'], 'partial')
+        interval = self.observer.report()['intervals'][-1]
+        self.assertEqual(interval['vanished_processes'], 1)
+        self.assertEqual(interval['status'], 'partial')
+        self.observer.mark_phase('idle')
+        self.sample(1)
+        idle = self.observer.report()['phases']['idle']
+        self.assertEqual(idle['sample_count'], 2)
+        self.assertEqual(idle['partial_samples'], 0)
+        self.assertEqual(idle['partial_intervals'], 0)
+        self.assertEqual(idle['sampled_rss_peak_kib'], 50)
+        self.assertEqual(idle['sampled_pss_peak_kib'], 30)
+
+    def test_missing_stat_alone_does_not_drop_reparented_child(self):
+        process(self.root)
+        process(self.root, pid=20, parent=10, start=200, tasks=((20, 200, 0),))
+        self.sample()
+        (self.root / '20/stat').unlink()
+        for _ in range(2):
+            self.assertEqual(self.sample(1)['status'], 'partial')
+        process(self.root, pid=20, parent=1, start=200, tasks=((20, 200, 0),))
+        self.assertEqual(len(self.sample(1)['processes']), 2)
+
+    def test_idle_executable_belongs_to_selected_identity(self):
+        process(self.root)
+        process(self.root, pid=20, parent=1, start=200)
+        self.observer.mark_phase('idle')
+        sample = self.sample(1)
+        self.assertEqual([p['executable'] for p in sample['processes']],
+                         ['/fixture/10'])
+        (self.root / '10/exe').unlink()
+        sample = self.sample(1)
+        self.assertIsNone(sample['processes'][0]['executable'])
+        self.assertEqual(sample['status'], 'partial')
+        self.assertTrue(any('10/exe' in issue for issue in sample['issues']))
+
+    def test_idle_exec_during_collection_invalidates_attribution(self):
+        process(self.root)
+        self.observer.mark_phase('idle')
+        with patch('session_observer.os.readlink',
+                   side_effect=['/fixture/10', '/fixture/other']):
+            sample = self.sample(1)
+        self.assertIsNone(sample['processes'][0]['executable'])
+        self.assertEqual(sample['status'], 'partial')
+
+    def test_replaced_identity_releases_its_slot(self):
+        self.observer.MAX_PROCESSES = 2
+        process(self.root)
+        for start in (200, 300, 400):
+            process(self.root, pid=20, parent=10, start=start,
+                    tasks=((20, start, 0),))
+            sample = self.sample(1)
+            self.assertEqual(sample['status'], 'complete')
+            self.assertEqual(sample['processes'][1]['start_ticks'], start)
+        interval = self.observer.report()['intervals'][-1]
+        self.assertEqual(interval['status'], 'partial')
+        self.assertEqual(interval['vanished_processes'], 1)
+        self.assertEqual(interval['fresh_processes'], 1)
 
     def test_root_reuse_cannot_adopt_unrelated_process_or_children(self):
         process(self.root)

@@ -47,6 +47,53 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 desktop idle accounting — #209 with #29 and #226
+
+Cam owns the handoff. The lead isolates the partial PR262 desktop
+samples, repairs the test observer and repeats only the desktop workload
+with the verified PR262 installed files. Require a failing regression,
+focused tests, explicit handling of missing and reused identities,
+three independent runs with complete idle samples and intervals before
+proposing any sampled limits, signed integration and separate review.
+Keep the original profiles, #210 evidence and cost exceptions intact.
+No production changes, kernel policy changes or whole-session claims.
+Keep physical checks flagged, AMD64 deferred and #43/#80 parked.
+
+Use the offline drawing lab on Linux ARM64 with two CPUs and 3 GiB.
+Allow 180 seconds for three sessions and one diagnosed fixture correction.
+Stop on a repeated failure, mismatched inputs or missing dependencies.
+Retain commands, identities, results and failures through review under
+`builddir/r1-session-idle-20261213` and the matching private guest
+directory under `/tmp`, up to 256 MiB each. Stop the lab after export.
+Keep the 384 GiB workspace cap and 200 GiB reserve.
+
+Checkpoint and remaining acceptance. The original 415 partial polls
+repeated two stale startup PIDs. After repair, two idle runs were
+complete. Run one lost a real child during collection and gained four
+tasks. Preserve all three runs and the incomplete tree. No tree limit.
+
+For a separate resident measurement, bind each idle record to the
+installed executable. Freeze the PR262 StartFunction population before
+collection. Require the core, Backer, Desktop, Buttons, two Event
+instances and MFL with stable PID/start and executable throughout
+every sample. Require actual RSS/PSS counters and nondecreasing CPU
+ticks across every interval. Retain other descendants and task churn
+in the full observer result. Exclude them only from this separately
+named resident calculation. The lead may run one set of three sessions
+on the same lab within another 180 seconds and the existing space limits.
+No retries or pooling. Missing resident data means no corresponding
+limit. Verify executable links, raw sums and deltas, cleanup and limits
+before review.
+
+[December 13 results](verification/VERIFICATION-2026-12-13-SESSION-IDLE.md)
+record two complete idle runs in each series and the partial tree
+observations. The seven named residents were present throughout 641
+idle samples in the second series. Five proposed resident limits apply
+only to that LinuxKit context. The lab was stopped. Retain the original
+48 numeric and five null rows and both #210 exceptions. Next select
+whole-session counters on a suitable existing executor and matched
+feature costs with #29/#226. No release or supported-build acceptance.
+
 ## R1 drawing themes and ARM64 support — #209 and #210
 
 Cam owns the release handoff. The current lead verifies the three G1

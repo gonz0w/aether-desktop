@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "development/desktop-feature-build",
+    "workload": "desktop-idle-residents-linuxkit",
+    "workload_version": "2026-12-13.1",
+    "config": "sha256:f67936222d88be43201a8ddeb7979dfc58d8fd8e22bbfd02dd288f64b31be611",
+    "source_scope": "accepted production core/modules/Go runtime; developer tooling excluded",
+    "artifact_scope": "identity-bound measurement prefix; normal debugoptimized binaries",
+    "platform": "sha256:e031ecce9a117ac6eb2434855fca087faaeaf0a7e4efa8f39ee1bbbbc21df513",
+    "compiler": "sha256:5d73c35c06d7bb696877012842ceaaec6c197b8cdb643de048ed3c0324d11dc3",
+    "instrumentation": "sha256:15efe1491d3e5529871934f03c1487fc6cc64eba072ebdd3a3a0582cb265b7d3",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled"
+    }
+  },
+  "source_revision": "1748e2f41199d996c97f47f84e047249fdec3394",
+  "artifact_identity": "sha256:e426bb0b24cdb559691f58c1030286df8658a54652a8cf43f2321456007eb756",
+  "metrics": {
+    "rss_peak_kib": {
+      "unit": "KiB",
+      "scope": "seven fixed PR262 residents, maximum sampled RSS sum",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "pss_peak_kib": {
+      "unit": "KiB",
+      "scope": "seven fixed PR262 residents, maximum sampled PSS sum",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "rss_last_kib": {
+      "unit": "KiB",
+      "scope": "seven fixed PR262 residents, last sampled RSS sum",
+      "coverage": "complete",
+      "quantum": 4
+    },
+    "pss_last_kib": {
+      "unit": "KiB",
+      "scope": "seven fixed PR262 residents, last sampled PSS sum",
+      "coverage": "complete",
+      "quantum": 1
+    },
+    "cpu_ms": {
+      "unit": "ms",
+      "scope": "seven fixed PR262 residents, sum of process tick deltas between first and last idle samples",
+      "coverage": "complete",
+      "quantum": 10
+    }
+  },
+  "runs": [
+    {
+      "id": "resident-1",
+      "metrics": {
+        "rss_peak_kib": 31740,
+        "pss_peak_kib": 19023,
+        "rss_last_kib": 31740,
+        "pss_last_kib": 19023,
+        "cpu_ms": 20
+      }
+    },
+    {
+      "id": "resident-2",
+      "metrics": {
+        "rss_peak_kib": 32216,
+        "pss_peak_kib": 19489,
+        "rss_last_kib": 32216,
+        "pss_last_kib": 19489,
+        "cpu_ms": 10
+      }
+    },
+    {
+      "id": "resident-3",
+      "metrics": {
+        "rss_peak_kib": 32244,
+        "pss_peak_kib": 19507,
+        "rss_last_kib": 32244,
+        "pss_last_kib": 19507,
+        "cpu_ms": 0
+      }
+    }
+  ]
+}

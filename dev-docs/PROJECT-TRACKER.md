@@ -1,6 +1,18 @@
 # FVWM-X project tracker
 
 
+## Maintenance — Temper 94c09a9
+
+Cam selected this guidance refresh on 2026-12-13. The Temper adoption agent
+owns `codex/temper-94c09a9`. [GitHub #446](https://github.com/gonz0w/fvwm-x/issues/446)
+mirrors this item. Update the pinned workflow, verification and extension
+references together. Preserve current R1 work, UI guidance and approval limits.
+
+Check the source inventory, manifest, links and handoff. Require `make check`,
+normal hooks, a signed commit with author sign-off, separate review and specific
+merge approval. Finish when main contains the verified source. No native or
+release qualification is implied.
+
 ## Maintenance — Temper 38582d6
 
 Cam selected this policy refresh on 2026-12-13. The Temper lead owns the

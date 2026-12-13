@@ -1,0 +1,1847 @@
+{
+  "scope": "PR262 ARM64 desktop, paired module launches. Runtime accounting only. No release disposition.",
+  "input_sha256": "c4cadbadeec020d8a1bbdb68c9884b5ade601a6bb24f57f27d5bfe71d2bb42d0",
+  "export_sha256": "5cf212aa7c138b73589cafe21a94126717c3a3a85441167dff7c46bc38e70081",
+  "metadata_sha256": "3ecfa8a80d1a33bdcdd4266387c572344b46aad7761b8f52134255bdffe3a8b5",
+  "platform": {
+    "system": [
+      "Linux",
+      "6.12.76-linuxkit",
+      "#1 SMP Wed May 13 14:27:18 UTC 2026",
+      "aarch64"
+    ],
+    "distro": "Ubuntu 24.04.5 LTS",
+    "python": "3.12.3",
+    "xvfb": "b41ff22341d3d9e9093261164295cfbddfe10225a94f9b6c45851f5f3de9c525",
+    "page_bytes": 4096,
+    "ticks": 100,
+    "lib": "/tmp/docking-source/builddir/ci-png/native/prefix/lib",
+    "cpu": "200000 100000",
+    "memory": "3221225472",
+    "libraries": {
+      "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0": {
+        "bytes": 951344,
+        "sha256": "d8357a9decaaf56dc4864c28594aada83467689a5ed685cc767bafe65308a89d"
+      },
+      "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1": {
+        "bytes": 203968,
+        "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+      },
+      "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0": {
+        "bytes": 134536,
+        "sha256": "5f5f2a62a7be5f5868fe60e6e223b4348f49cfc4a4955fcf8d0a5f4d90596a7e"
+      },
+      "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1": {
+        "bytes": 67744,
+        "sha256": "62178daaeb4564067ca8dd7b65d8c522e226616d8b15de0c41b84cb56190dc0e"
+      },
+      "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0": {
+        "bytes": 1390984,
+        "sha256": "f26491f53363c4597d4e3928d780d2f16fd174c60e9fccb24f51b6b2e72acbe5"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0": {
+        "bytes": 67640,
+        "sha256": "6fff1a9d4b5bc4d91df752b12600f8aedcd8ac33ea01a48295326675243d68c0"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2": {
+        "bytes": 67840,
+        "sha256": "b6b7d3d4ef3783743131510469170957994d34bfe1c0b344107e5b29dbc68b91"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0": {
+        "bytes": 67528,
+        "sha256": "84b6623297efd8eb43f98af678acbb68ca31de7617dab042a1dcc7c6feb8a2ea"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0": {
+        "bytes": 134600,
+        "sha256": "9201e1e51d6dccd7934d4e74883e9c5fa8628c332ae79fbe163e40d73825bb6e"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0": {
+        "bytes": 67624,
+        "sha256": "9648a5d60429081376126a707a342ebf83c0df535aa99eb56e77327a071dbf0d"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6": {
+        "bytes": 134344,
+        "sha256": "36e080baabeeaa6304d1ef303af522350b658506f0ad66143e07f9e122c9e27d"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0": {
+        "bytes": 133648,
+        "sha256": "0b60dcdbd057b8f6b1239f75904b19fe40af93476cf24139c304e9a11dbd2017"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0": {
+        "bytes": 67752,
+        "sha256": "15d767d672acc63335db50327129668d858261f88773d6f4d630a2b3a55f8a4a"
+      },
+      "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0": {
+        "bytes": 67952,
+        "sha256": "ec225f2428e5759c5087c0b3fd7233256935da1c2a7dcc2a0e6c3f9b25a44979"
+      },
+      "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0": {
+        "bytes": 198784,
+        "sha256": "71fdb0eb9f2c43c777ed0e7ab30f0741f76861739798a618ab030c12c792919c"
+      },
+      "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0": {
+        "bytes": 67688,
+        "sha256": "18ab766ad16cd9806ff65a9397e6c09c6bea15d7e8ef1b7614bb4b6134a25e58"
+      },
+      "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1": {
+        "bytes": 133944,
+        "sha256": "6c5348ee0e1777f13e148b7492fa311b6f65adb0dc21a001a67ebc18948e6b3e"
+      },
+      "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4": {
+        "bytes": 70504,
+        "sha256": "ac19913f44443f68f2e3ca29d79caaa785cd257bb424b028234bb4a2e8745c07"
+      },
+      "/usr/lib/aarch64-linux-gnu/libc.so.6": {
+        "bytes": 1722920,
+        "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6"
+      },
+      "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1": {
+        "bytes": 198712,
+        "sha256": "b4b445a092ad711e535cfa7241974f709b716194c58227abc75b05e3a3bec7f7"
+      },
+      "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1": {
+        "bytes": 395120,
+        "sha256": "82c60a33531ebcbc55bb09f6ceab408347c22298f4564d9412cbe0f883254ce7"
+      },
+      "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1": {
+        "bytes": 854104,
+        "sha256": "99245e15654c582d5f421034652fd8c2970a23774bc06b84e335b755de45338f"
+      },
+      "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0": {
+        "bytes": 133200,
+        "sha256": "f25617883b0c10df0f143174c49454ca61c571a1051b5480070341223f95fbdb"
+      },
+      "/usr/lib/aarch64-linux-gnu/libm.so.6": {
+        "bytes": 591800,
+        "sha256": "1bd8c762a2d70a2f6520469f5e014f3ac993bc0e924c7c6eb4cfdfd5e6acfc3b"
+      },
+      "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0": {
+        "bytes": 67584,
+        "sha256": "30d117046ce9405745e0d0d4722cff121f532913180bbb9425b38d076319ac08"
+      },
+      "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0": {
+        "bytes": 67576,
+        "sha256": "c5e4db4464688e9fa7a67c7219a478927de65450bcb2815fec10cb3e1b5bfc0d"
+      },
+      "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0": {
+        "bytes": 199048,
+        "sha256": "cc570b1aff9e2ffe32c1add5aa23cb65b041a3615810566bb32efcc0c3f83f28"
+      },
+      "/usr/lib/aarch64-linux-gnu/libz.so.1.3": {
+        "bytes": 133272,
+        "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+      },
+      "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1": {
+        "bytes": 395568,
+        "sha256": "930690b0f2a219ccf09574c0edcc1c2dbfcfb2775f0fb3184d07331277891a1d"
+      }
+    }
+  },
+  "instrumentation": {
+    "drivers": {
+      "tests/live_x/desktop_session_live.py": "88c3eec30e5cf58b7e5244e4889047028bfcc33fc0f49c5edae6f068b93497d4",
+      "tests/live_x/colorset_live.py": "6a7653c9a20de1513b0ba2cf4f41712caca3c76755d9fd9d6981a979ce8a665c",
+      "tests/live_x/mfl_stream_live.py": "216d70660ee42a840da133f5c457a30b6a0f1413693a5dddcb2912cd84c3104e",
+      "tests/live_x/live_x_harness.py": "bd7394064346c8806d72248bb4a013e9d2e4c7133db0bcbdb53907b05f55555e",
+      "tests/live_x/geometry_transition_live.py": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+      "tests/live_x/session_workload.py": "b7cccec866bc521af4d26229c4eeaf926f15725475bd77e28e2ef63bb8ea6749",
+      "tests/live_x/mfl_request_live.py": "c5c3a562dd1343751c117c1dfe0971cdf8c41b913ce8fe4dbcec9fd2c897460e",
+      "tests/live_x/session_x_errors.py": "eb01b22c4e57fb64b1d2cf63c49f21939066a7c39be6e39ff91c91a15bcbd9df",
+      "tests/live_x/session_gc.py": "353b731d5c89dc7203ecdeb29ef7833832d3297118d49129771b2af7d5ca58bf",
+      "tests/live_x/session_kernel.py": "487594c9ef6c7ea453b8ddbcdb645e8a2f73419fe907c09b4963e7910b70adc5",
+      "tests/live_x/session_observer.py": "c9fdac13a4769992bce2d254465be3e200736f1a53872287439845bfb4bd1750",
+      "tests/live_x/desktop_live.py": "efe2220797fab2f32b53c9ce6a2451542724ccd9c44a6736a8413d3f537bd994",
+      "tests/live_x/selection_live.py": "96e1a93ee362ffee6f7cb7b61bee09483dd24f9e5b1db3fdc8f13297de87ee32",
+      "tests/live_x/native_capture.py": "becd0d78f7356a7ab2b7bda5c4598f1c3e2a365552e57c3a360a39ab3817b8e7",
+      "tests/live_x/settings_snapshot.py": "942f79cf18effc4d5eb356d90b0b24b8bec5e67e1bee0e00a3585734bdb44e22"
+    },
+    "order": [
+      [
+        "parent",
+        "pager",
+        "iconman"
+      ],
+      [
+        "iconman",
+        "pager",
+        "parent"
+      ],
+      [
+        "parent",
+        "pager",
+        "iconman"
+      ]
+    ],
+    "display": "1440x900x24 Xvfb",
+    "idle_seconds": 12,
+    "interval_ms": 50,
+    "settle_ms": 500,
+    "options": [
+      "--observe-only",
+      "--workload-observe",
+      "--cost-profile"
+    ],
+    "extra_commands": {
+      "parent": "",
+      "pager": "FvwmPager 0 3",
+      "iconman": "FvwmIconMan"
+    }
+  },
+  "programs": {
+    "fvwm3": {
+      "sha256": "57031a77f8be3048aa44f3524b6b1bfc6df243ab39931438d8d7e01ac886673f",
+      "bytes": 5387608,
+      "deps": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+        "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "text_bytes": 1090473,
+      "data_bytes": 27340,
+      "bss_bytes": 39824
+    },
+    "FvwmBacker": {
+      "sha256": "34174d4319a7ba4f8293c2f5dfb1f87068465e99b70bb5a4cfa7be2a416f3ec7",
+      "bytes": 1044344,
+      "deps": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "text_bytes": 253141,
+      "data_bytes": 5760,
+      "bss_bytes": 9608
+    },
+    "FvwmDesktop": {
+      "sha256": "8a39b2776652aa0cfaa4fa1f74548eff85bde1682784aea0ac63a1bba5801487",
+      "bytes": 5289833,
+      "deps": [],
+      "text_bytes": 3279832,
+      "data_bytes": 138659,
+      "bss_bytes": 33804616
+    },
+    "FvwmButtons": {
+      "sha256": "99179338b12c610784747e4d36ca0324019efdc8336c806966884ac898988e82",
+      "bytes": 1724208,
+      "deps": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libICE.so.6.3.0",
+        "/usr/lib/aarch64-linux-gnu/libSM.so.6.0.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libuuid.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "text_bytes": 427203,
+      "data_bytes": 13624,
+      "bss_bytes": 13512
+    },
+    "FvwmEvent": {
+      "sha256": "ac963b11b2fe7d253ec24f71037314078571398ac85c991409cc80be73a0933b",
+      "bytes": 170400,
+      "deps": [
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6"
+      ],
+      "text_bytes": 32413,
+      "data_bytes": 2584,
+      "bss_bytes": 3592
+    },
+    "FvwmMFL": {
+      "sha256": "c2c67060b11d59413402b6fd6ebe3919cd7c38d471ab8eb85039b0ab042878b8",
+      "bytes": 444120,
+      "deps": [
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7.0.1"
+      ],
+      "text_bytes": 99961,
+      "data_bytes": 2552,
+      "bss_bytes": 3736
+    },
+    "FvwmPager": {
+      "sha256": "d9000a8220bb5ff2689389452d8ae632795a252fceece7e52dbeab054c9a1c9b",
+      "bytes": 1637768,
+      "deps": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "text_bytes": 390027,
+      "data_bytes": 12192,
+      "bss_bytes": 13448
+    },
+    "FvwmIconMan": {
+      "sha256": "4363ea49c729f6b187b66bc22a005da9e3ce6a46fc95ed430f0f940251aae076",
+      "bytes": 1773312,
+      "deps": [
+        "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16.59.0",
+        "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+        "/usr/lib/aarch64-linux-gnu/libX11.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXau.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXcursor.so.1.0.2",
+        "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6.0.0",
+        "/usr/lib/aarch64-linux-gnu/libXext.so.6.4.0",
+        "/usr/lib/aarch64-linux-gnu/libXfixes.so.3.1.0",
+        "/usr/lib/aarch64-linux-gnu/libXft.so.2.3.6",
+        "/usr/lib/aarch64-linux-gnu/libXpm.so.4.11.0",
+        "/usr/lib/aarch64-linux-gnu/libXrandr.so.2.2.0",
+        "/usr/lib/aarch64-linux-gnu/libXrender.so.1.3.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libbsd.so.0.12.1",
+        "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0.4",
+        "/usr/lib/aarch64-linux-gnu/libc.so.6",
+        "/usr/lib/aarch64-linux-gnu/libexpat.so.1.9.1",
+        "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.1",
+        "/usr/lib/aarch64-linux-gnu/libfreetype.so.6.20.1",
+        "/usr/lib/aarch64-linux-gnu/libfribidi.so.0.4.0",
+        "/usr/lib/aarch64-linux-gnu/libm.so.6",
+        "/usr/lib/aarch64-linux-gnu/libmd.so.0.1.0",
+        "/usr/lib/aarch64-linux-gnu/libxcb.so.1.1.0",
+        "/usr/lib/aarch64-linux-gnu/libz.so.1.3"
+      ],
+      "text_bytes": 424275,
+      "data_bytes": 12936,
+      "bss_bytes": 18640
+    }
+  },
+  "common_install_bytes": 61114438,
+  "profiles": {
+    "parent": {
+      "population": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL"
+      ],
+      "costs": {
+        "executable_bytes": 14060513,
+        "resolved_library_count": 29,
+        "resolved_library_bytes": 8787328,
+        "added_libraries": []
+      },
+      "runs": [
+        {
+          "id": "1-parent",
+          "sha256": "84fcf2353038fc37ea5d8c041c82eea65380b2c26b6645232addd2e61118e39d",
+          "seconds": 17.566351923975162,
+          "samples": 212,
+          "max_gap_seconds": 0.06108583300374448,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 1,
+          "final_poll": {
+            "159": {
+              "name": "fvwm3",
+              "rss_kib": 7616,
+              "pss_kib": 4130
+            },
+            "161": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1395
+            },
+            "162": {
+              "name": "FvwmDesktop",
+              "rss_kib": 10208,
+              "pss_kib": 10204
+            },
+            "169": {
+              "name": "FvwmButtons",
+              "rss_kib": 6304,
+              "pss_kib": 2939
+            },
+            "170": {
+              "name": "FvwmEvent",
+              "rss_kib": 1436,
+              "pss_kib": 232
+            },
+            "171": {
+              "name": "FvwmEvent",
+              "rss_kib": 1436,
+              "pss_kib": 229
+            },
+            "172": {
+              "name": "FvwmMFL",
+              "rss_kib": 1920,
+              "pss_kib": 676
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 1,
+          "resident_ids": [
+            [
+              159,
+              38294520,
+              "fvwm3"
+            ],
+            [
+              161,
+              38294524,
+              "FvwmBacker"
+            ],
+            [
+              162,
+              38294524,
+              "FvwmDesktop"
+            ],
+            [
+              169,
+              38294524,
+              "FvwmButtons"
+            ],
+            [
+              170,
+              38294524,
+              "FvwmEvent"
+            ],
+            [
+              171,
+              38294524,
+              "FvwmEvent"
+            ],
+            [
+              172,
+              38294524,
+              "FvwmMFL"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 498087,
+            "adopted": [
+              {
+                "pid": 161,
+                "exit": 0,
+                "cpu_us": 5817
+              },
+              {
+                "pid": 162,
+                "exit": 0,
+                "cpu_us": 151491
+              },
+              {
+                "pid": 169,
+                "exit": 0,
+                "cpu_us": 7775
+              },
+              {
+                "pid": 170,
+                "exit": 0,
+                "cpu_us": 454
+              },
+              {
+                "pid": 171,
+                "exit": 0,
+                "cpu_us": 491
+              },
+              {
+                "pid": 172,
+                "exit": 0,
+                "cpu_us": 8789
+              }
+            ],
+            "total_wait_us": 672904
+          },
+          "metrics": {
+            "rss_peak_kib": 32516,
+            "pss_peak_kib": 19805,
+            "rss_last_kib": 32516,
+            "pss_last_kib": 19805,
+            "cpu_ms": 0,
+            "waited_us": 672904,
+            "ready_ms": 170.83474999526516,
+            "key_median_ms": 0.25595849729143083
+          }
+        },
+        {
+          "id": "2-parent",
+          "sha256": "559917c9300c7a33a471599d0c71c5c0004c20925e8c9eaf5a586c64b6fdce52",
+          "seconds": 17.971593924041372,
+          "samples": 217,
+          "max_gap_seconds": 0.06080604199087247,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "848": {
+              "name": "fvwm3",
+              "rss_kib": 7628,
+              "pss_kib": 4136
+            },
+            "850": {
+              "name": "FvwmBacker",
+              "rss_kib": 3588,
+              "pss_kib": 1394
+            },
+            "851": {
+              "name": "FvwmDesktop",
+              "rss_kib": 11956,
+              "pss_kib": 11952
+            },
+            "858": {
+              "name": "FvwmButtons",
+              "rss_kib": 6316,
+              "pss_kib": 2938
+            },
+            "859": {
+              "name": "FvwmEvent",
+              "rss_kib": 1432,
+              "pss_kib": 232
+            },
+            "860": {
+              "name": "FvwmEvent",
+              "rss_kib": 1432,
+              "pss_kib": 232
+            },
+            "861": {
+              "name": "FvwmMFL",
+              "rss_kib": 1912,
+              "pss_kib": 675
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              848,
+              38303399,
+              "fvwm3"
+            ],
+            [
+              850,
+              38303404,
+              "FvwmBacker"
+            ],
+            [
+              851,
+              38303404,
+              "FvwmDesktop"
+            ],
+            [
+              858,
+              38303404,
+              "FvwmButtons"
+            ],
+            [
+              859,
+              38303404,
+              "FvwmEvent"
+            ],
+            [
+              860,
+              38303404,
+              "FvwmEvent"
+            ],
+            [
+              861,
+              38303404,
+              "FvwmMFL"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 596710,
+            "adopted": [
+              {
+                "pid": 850,
+                "exit": 0,
+                "cpu_us": 6679
+              },
+              {
+                "pid": 851,
+                "exit": 0,
+                "cpu_us": 134200
+              },
+              {
+                "pid": 858,
+                "exit": 0,
+                "cpu_us": 8771
+              },
+              {
+                "pid": 859,
+                "exit": 0,
+                "cpu_us": 435
+              },
+              {
+                "pid": 860,
+                "exit": 0,
+                "cpu_us": 413
+              },
+              {
+                "pid": 861,
+                "exit": 0,
+                "cpu_us": 8224
+              }
+            ],
+            "total_wait_us": 755432
+          },
+          "metrics": {
+            "rss_peak_kib": 34264,
+            "pss_peak_kib": 21559,
+            "rss_last_kib": 34264,
+            "pss_last_kib": 21559,
+            "cpu_ms": 0,
+            "waited_us": 755432,
+            "ready_ms": 195.591791998595,
+            "key_median_ms": 0.1702080189716071
+          }
+        },
+        {
+          "id": "3-parent",
+          "sha256": "4b46079b5f3db7cb6af7351d93ca77887c94318dc7021ef379ccb1bb6cc6da09",
+          "seconds": 17.8948924249853,
+          "samples": 216,
+          "max_gap_seconds": 0.0601243749842979,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "985": {
+              "name": "fvwm3",
+              "rss_kib": 7624,
+              "pss_kib": 4135
+            },
+            "987": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1395
+            },
+            "988": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9900,
+              "pss_kib": 9896
+            },
+            "995": {
+              "name": "FvwmButtons",
+              "rss_kib": 6308,
+              "pss_kib": 2936
+            },
+            "996": {
+              "name": "FvwmEvent",
+              "rss_kib": 1424,
+              "pss_kib": 227
+            },
+            "997": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 233
+            },
+            "998": {
+              "name": "FvwmMFL",
+              "rss_kib": 1912,
+              "pss_kib": 675
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              985,
+              38305198,
+              "fvwm3"
+            ],
+            [
+              987,
+              38305203,
+              "FvwmBacker"
+            ],
+            [
+              988,
+              38305203,
+              "FvwmDesktop"
+            ],
+            [
+              995,
+              38305203,
+              "FvwmButtons"
+            ],
+            [
+              996,
+              38305203,
+              "FvwmEvent"
+            ],
+            [
+              997,
+              38305203,
+              "FvwmEvent"
+            ],
+            [
+              998,
+              38305203,
+              "FvwmMFL"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 556076,
+            "adopted": [
+              {
+                "pid": 987,
+                "exit": 0,
+                "cpu_us": 6289
+              },
+              {
+                "pid": 988,
+                "exit": 0,
+                "cpu_us": 148982
+              },
+              {
+                "pid": 995,
+                "exit": 0,
+                "cpu_us": 9256
+              },
+              {
+                "pid": 996,
+                "exit": 0,
+                "cpu_us": 422
+              },
+              {
+                "pid": 997,
+                "exit": 0,
+                "cpu_us": 379
+              },
+              {
+                "pid": 998,
+                "exit": 0,
+                "cpu_us": 7644
+              }
+            ],
+            "total_wait_us": 729048
+          },
+          "metrics": {
+            "rss_peak_kib": 32204,
+            "pss_peak_kib": 19497,
+            "rss_last_kib": 32204,
+            "pss_last_kib": 19497,
+            "cpu_ms": 0,
+            "waited_us": 729048,
+            "ready_ms": 205.39066597120836,
+            "key_median_ms": 0.17122950521297753
+          }
+        }
+      ],
+      "receipt": "R1-SESSION-2026-12-13-PARENT.json",
+      "sha256": "f3ddbfabd0cfe67ae9b2f7286a25030600a19dc409e9c931b05ba74385b8a05e",
+      "proposals": {
+        "rss_peak_kib": 36324,
+        "pss_peak_kib": 23621,
+        "rss_last_kib": 36324,
+        "pss_last_kib": 23621,
+        "cpu_ms": 10,
+        "waited_us": 837960,
+        "ready_ms": 239.94658194715157,
+        "key_median_ms": 0.3417089756112546
+      }
+    },
+    "pager": {
+      "population": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "FvwmPager"
+      ],
+      "costs": {
+        "executable_bytes": 15698281,
+        "resolved_library_count": 29,
+        "resolved_library_bytes": 8787328,
+        "added_libraries": []
+      },
+      "runs": [
+        {
+          "id": "1-pager",
+          "sha256": "e783510f18d0a8dea91eaea93fe2c513be67619b715435b661cc14891231eb49",
+          "seconds": 17.657920716970693,
+          "samples": 214,
+          "max_gap_seconds": 0.06054999999469146,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "294": {
+              "name": "fvwm3",
+              "rss_kib": 7620,
+              "pss_kib": 3734
+            },
+            "296": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1324
+            },
+            "297": {
+              "name": "FvwmDesktop",
+              "rss_kib": 11928,
+              "pss_kib": 11924
+            },
+            "304": {
+              "name": "FvwmButtons",
+              "rss_kib": 6316,
+              "pss_kib": 2550
+            },
+            "305": {
+              "name": "FvwmEvent",
+              "rss_kib": 1436,
+              "pss_kib": 218
+            },
+            "306": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "307": {
+              "name": "FvwmMFL",
+              "rss_kib": 1924,
+              "pss_kib": 669
+            },
+            "308": {
+              "name": "FvwmPager",
+              "rss_kib": 6264,
+              "pss_kib": 2523
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              294,
+              38296277,
+              "fvwm3"
+            ],
+            [
+              296,
+              38296281,
+              "FvwmBacker"
+            ],
+            [
+              297,
+              38296281,
+              "FvwmDesktop"
+            ],
+            [
+              304,
+              38296281,
+              "FvwmButtons"
+            ],
+            [
+              305,
+              38296281,
+              "FvwmEvent"
+            ],
+            [
+              306,
+              38296281,
+              "FvwmEvent"
+            ],
+            [
+              307,
+              38296281,
+              "FvwmMFL"
+            ],
+            [
+              308,
+              38296281,
+              "FvwmPager"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 505382,
+            "adopted": [
+              {
+                "pid": 296,
+                "exit": 0,
+                "cpu_us": 5017
+              },
+              {
+                "pid": 297,
+                "exit": 0,
+                "cpu_us": 140705
+              },
+              {
+                "pid": 304,
+                "exit": 0,
+                "cpu_us": 7197
+              },
+              {
+                "pid": 306,
+                "exit": 0,
+                "cpu_us": 343
+              },
+              {
+                "pid": 307,
+                "exit": 0,
+                "cpu_us": 7897
+              },
+              {
+                "pid": 308,
+                "exit": 0,
+                "cpu_us": 8900
+              }
+            ],
+            "total_wait_us": 675441
+          },
+          "metrics": {
+            "rss_peak_kib": 40524,
+            "pss_peak_kib": 23164,
+            "rss_last_kib": 40524,
+            "pss_last_kib": 23164,
+            "cpu_ms": 0,
+            "waited_us": 675441,
+            "ready_ms": 165.88700003921986,
+            "key_median_ms": 0.19058352336287498
+          }
+        },
+        {
+          "id": "2-pager",
+          "sha256": "9ab392e2c3700a247d4800a783b441f08c305541fe925ea6e1d81ca1e6cc9775",
+          "seconds": 17.898900925007183,
+          "samples": 211,
+          "max_gap_seconds": 0.06130566698266193,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "711": {
+              "name": "fvwm3",
+              "rss_kib": 7632,
+              "pss_kib": 3735
+            },
+            "713": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1324
+            },
+            "714": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9884,
+              "pss_kib": 9880
+            },
+            "721": {
+              "name": "FvwmButtons",
+              "rss_kib": 6320,
+              "pss_kib": 2551
+            },
+            "722": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "723": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "724": {
+              "name": "FvwmMFL",
+              "rss_kib": 1920,
+              "pss_kib": 665
+            },
+            "725": {
+              "name": "FvwmPager",
+              "rss_kib": 6272,
+              "pss_kib": 2531
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              711,
+              38301610,
+              "fvwm3"
+            ],
+            [
+              713,
+              38301615,
+              "FvwmBacker"
+            ],
+            [
+              714,
+              38301615,
+              "FvwmDesktop"
+            ],
+            [
+              721,
+              38301615,
+              "FvwmButtons"
+            ],
+            [
+              722,
+              38301615,
+              "FvwmEvent"
+            ],
+            [
+              723,
+              38301616,
+              "FvwmEvent"
+            ],
+            [
+              724,
+              38301616,
+              "FvwmMFL"
+            ],
+            [
+              725,
+              38301616,
+              "FvwmPager"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 514902,
+            "adopted": [
+              {
+                "pid": 713,
+                "exit": 0,
+                "cpu_us": 6992
+              },
+              {
+                "pid": 714,
+                "exit": 0,
+                "cpu_us": 136867
+              },
+              {
+                "pid": 721,
+                "exit": 0,
+                "cpu_us": 9340
+              },
+              {
+                "pid": 722,
+                "exit": 0,
+                "cpu_us": 600
+              },
+              {
+                "pid": 723,
+                "exit": 0,
+                "cpu_us": 532
+              },
+              {
+                "pid": 724,
+                "exit": 0,
+                "cpu_us": 8134
+              },
+              {
+                "pid": 725,
+                "exit": 0,
+                "cpu_us": 11035
+              }
+            ],
+            "total_wait_us": 688402
+          },
+          "metrics": {
+            "rss_peak_kib": 38504,
+            "pss_peak_kib": 21130,
+            "rss_last_kib": 38504,
+            "pss_last_kib": 21130,
+            "cpu_ms": 10,
+            "waited_us": 688402,
+            "ready_ms": 190.15216699335724,
+            "key_median_ms": 0.28408298385329545
+          }
+        },
+        {
+          "id": "3-pager",
+          "sha256": "a6b7a2cbaf4b114280ba7da3ae04282d4994abee83e128ac4c0668ad8b373ea1",
+          "seconds": 17.764889466983732,
+          "samples": 214,
+          "max_gap_seconds": 0.06057095801224932,
+          "tree_partial_samples": 1,
+          "tree_partial_intervals": 2,
+          "final_poll": {
+            "1122": {
+              "name": "fvwm3",
+              "rss_kib": 7632,
+              "pss_kib": 3739
+            },
+            "1124": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1324
+            },
+            "1125": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9888,
+              "pss_kib": 9884
+            },
+            "1132": {
+              "name": "FvwmButtons",
+              "rss_kib": 6328,
+              "pss_kib": 2559
+            },
+            "1133": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "1134": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "1135": {
+              "name": "FvwmMFL",
+              "rss_kib": 1916,
+              "pss_kib": 665
+            },
+            "1136": {
+              "name": "FvwmPager",
+              "rss_kib": 6260,
+              "pss_kib": 2533
+            }
+          },
+          "tree_idle_issues": [
+            [
+              "1151/exe: [Errno 2] No such file or directory: '/proc/1151/exe'",
+              "1151/status: [Errno 2] No such file or directory: '/proc/1151/status'",
+              "1151/smaps_rollup: [Errno 2] No such file or directory: '/proc/1151/smaps_rollup'",
+              "1151/task: [Errno 2] No such file or directory: '/proc/1151/task'",
+              "1151/stat final: [Errno 2] No such file or directory: '/proc/1151/stat'"
+            ]
+          ],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              1122,
+              38306989,
+              "fvwm3"
+            ],
+            [
+              1124,
+              38306994,
+              "FvwmBacker"
+            ],
+            [
+              1125,
+              38306994,
+              "FvwmDesktop"
+            ],
+            [
+              1132,
+              38306995,
+              "FvwmButtons"
+            ],
+            [
+              1133,
+              38306995,
+              "FvwmEvent"
+            ],
+            [
+              1134,
+              38306995,
+              "FvwmEvent"
+            ],
+            [
+              1135,
+              38306995,
+              "FvwmMFL"
+            ],
+            [
+              1136,
+              38306995,
+              "FvwmPager"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 530339,
+            "adopted": [
+              {
+                "pid": 1124,
+                "exit": 0,
+                "cpu_us": 5991
+              },
+              {
+                "pid": 1125,
+                "exit": 0,
+                "cpu_us": 143624
+              },
+              {
+                "pid": 1132,
+                "exit": 0,
+                "cpu_us": 8593
+              },
+              {
+                "pid": 1133,
+                "exit": 0,
+                "cpu_us": 437
+              },
+              {
+                "pid": 1134,
+                "exit": 0,
+                "cpu_us": 435
+              },
+              {
+                "pid": 1135,
+                "exit": 0,
+                "cpu_us": 7699
+              },
+              {
+                "pid": 1136,
+                "exit": 0,
+                "cpu_us": 10138
+              }
+            ],
+            "total_wait_us": 707256
+          },
+          "metrics": {
+            "rss_peak_kib": 38500,
+            "pss_peak_kib": 21148,
+            "rss_last_kib": 38500,
+            "pss_last_kib": 21148,
+            "cpu_ms": 0,
+            "waited_us": 707256,
+            "ready_ms": 235.2387910359539,
+            "key_median_ms": 0.22895849542692304
+          }
+        }
+      ],
+      "receipt": "R1-SESSION-2026-12-13-PAGER.json",
+      "sha256": "226e0af57c1309ef8af3d1918bd2e5d237fd7a441d5ff3cd5fe11736e211d79f",
+      "proposals": {
+        "rss_peak_kib": 42548,
+        "pss_peak_kib": 25198,
+        "rss_last_kib": 42548,
+        "pss_last_kib": 25198,
+        "cpu_ms": 20,
+        "waited_us": 739071,
+        "ready_ms": 304.59058203268796,
+        "key_median_ms": 0.3775824443437159
+      },
+      "paired_changes": {
+        "rss_peak_kib": [
+          8008,
+          4240,
+          6296
+        ],
+        "pss_peak_kib": [
+          3359,
+          -429,
+          1651
+        ],
+        "rss_last_kib": [
+          8008,
+          4240,
+          6296
+        ],
+        "pss_last_kib": [
+          3359,
+          -429,
+          1651
+        ],
+        "cpu_ms": [
+          0,
+          10,
+          0
+        ],
+        "waited_us": [
+          2537,
+          -67030,
+          -21792
+        ],
+        "ready_ms": [
+          -4.9477499560453,
+          -5.439625005237758,
+          29.848125064745545
+        ],
+        "key_median_ms": [
+          -0.06537497392855585,
+          0.11387496488168836,
+          0.05772899021394551
+        ]
+      }
+    },
+    "iconman": {
+      "population": [
+        "fvwm3",
+        "FvwmBacker",
+        "FvwmDesktop",
+        "FvwmButtons",
+        "FvwmEvent",
+        "FvwmEvent",
+        "FvwmMFL",
+        "FvwmIconMan"
+      ],
+      "costs": {
+        "executable_bytes": 15833825,
+        "resolved_library_count": 29,
+        "resolved_library_bytes": 8787328,
+        "added_libraries": []
+      },
+      "runs": [
+        {
+          "id": "1-iconman",
+          "sha256": "c5516b33e190459af9a63beea00a5df8ac0398c81861cfbb220e781731e8b932",
+          "seconds": 18.00871525896946,
+          "samples": 216,
+          "max_gap_seconds": 0.06014687503920868,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "433": {
+              "name": "fvwm3",
+              "rss_kib": 7632,
+              "pss_kib": 3930
+            },
+            "435": {
+              "name": "FvwmBacker",
+              "rss_kib": 3592,
+              "pss_kib": 1320
+            },
+            "436": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9900,
+              "pss_kib": 9896
+            },
+            "443": {
+              "name": "FvwmButtons",
+              "rss_kib": 6316,
+              "pss_kib": 2764
+            },
+            "444": {
+              "name": "FvwmEvent",
+              "rss_kib": 1436,
+              "pss_kib": 218
+            },
+            "445": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "446": {
+              "name": "FvwmMFL",
+              "rss_kib": 1924,
+              "pss_kib": 669
+            },
+            "447": {
+              "name": "FvwmIconMan",
+              "rss_kib": 4536,
+              "pss_kib": 1617
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              433,
+              38298047,
+              "fvwm3"
+            ],
+            [
+              435,
+              38298052,
+              "FvwmBacker"
+            ],
+            [
+              436,
+              38298052,
+              "FvwmDesktop"
+            ],
+            [
+              443,
+              38298052,
+              "FvwmButtons"
+            ],
+            [
+              444,
+              38298052,
+              "FvwmEvent"
+            ],
+            [
+              445,
+              38298052,
+              "FvwmEvent"
+            ],
+            [
+              446,
+              38298052,
+              "FvwmMFL"
+            ],
+            [
+              447,
+              38298052,
+              "FvwmIconMan"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 597524,
+            "adopted": [
+              {
+                "pid": 435,
+                "exit": 0,
+                "cpu_us": 7716
+              },
+              {
+                "pid": 436,
+                "exit": 0,
+                "cpu_us": 151912
+              },
+              {
+                "pid": 443,
+                "exit": 0,
+                "cpu_us": 9160
+              },
+              {
+                "pid": 444,
+                "exit": 0,
+                "cpu_us": 756
+              },
+              {
+                "pid": 445,
+                "exit": 0,
+                "cpu_us": 675
+              },
+              {
+                "pid": 446,
+                "exit": 0,
+                "cpu_us": 8577
+              },
+              {
+                "pid": 447,
+                "exit": 0,
+                "cpu_us": 6412
+              }
+            ],
+            "total_wait_us": 782732
+          },
+          "metrics": {
+            "rss_peak_kib": 36776,
+            "pss_peak_kib": 20636,
+            "rss_last_kib": 36776,
+            "pss_last_kib": 20636,
+            "cpu_ms": 0,
+            "waited_us": 782732,
+            "ready_ms": 230.0595419947058,
+            "key_median_ms": 0.26924998383037746
+          }
+        },
+        {
+          "id": "2-iconman",
+          "sha256": "10e8d7632926614376b8ec964b7835fbe42be1ec88d472994d0d95017ae13c1f",
+          "seconds": 17.62262571597239,
+          "samples": 209,
+          "max_gap_seconds": 0.06606254202779382,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "572": {
+              "name": "fvwm3",
+              "rss_kib": 7612,
+              "pss_kib": 3925
+            },
+            "574": {
+              "name": "FvwmBacker",
+              "rss_kib": 3592,
+              "pss_kib": 1320
+            },
+            "575": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9908,
+              "pss_kib": 9904
+            },
+            "582": {
+              "name": "FvwmButtons",
+              "rss_kib": 6320,
+              "pss_kib": 2768
+            },
+            "583": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "584": {
+              "name": "FvwmEvent",
+              "rss_kib": 1432,
+              "pss_kib": 221
+            },
+            "585": {
+              "name": "FvwmMFL",
+              "rss_kib": 1924,
+              "pss_kib": 669
+            },
+            "586": {
+              "name": "FvwmIconMan",
+              "rss_kib": 4532,
+              "pss_kib": 1616
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              572,
+              38299846,
+              "fvwm3"
+            ],
+            [
+              574,
+              38299849,
+              "FvwmBacker"
+            ],
+            [
+              575,
+              38299850,
+              "FvwmDesktop"
+            ],
+            [
+              582,
+              38299850,
+              "FvwmButtons"
+            ],
+            [
+              583,
+              38299850,
+              "FvwmEvent"
+            ],
+            [
+              584,
+              38299850,
+              "FvwmEvent"
+            ],
+            [
+              585,
+              38299850,
+              "FvwmMFL"
+            ],
+            [
+              586,
+              38299850,
+              "FvwmIconMan"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 475077,
+            "adopted": [
+              {
+                "pid": 574,
+                "exit": 0,
+                "cpu_us": 6196
+              },
+              {
+                "pid": 575,
+                "exit": 0,
+                "cpu_us": 151894
+              },
+              {
+                "pid": 582,
+                "exit": 0,
+                "cpu_us": 8702
+              },
+              {
+                "pid": 583,
+                "exit": 0,
+                "cpu_us": 527
+              },
+              {
+                "pid": 584,
+                "exit": 0,
+                "cpu_us": 611
+              },
+              {
+                "pid": 585,
+                "exit": 0,
+                "cpu_us": 8263
+              },
+              {
+                "pid": 586,
+                "exit": 0,
+                "cpu_us": 5266
+              }
+            ],
+            "total_wait_us": 656536
+          },
+          "metrics": {
+            "rss_peak_kib": 36760,
+            "pss_peak_kib": 20645,
+            "rss_last_kib": 36760,
+            "pss_last_kib": 20645,
+            "cpu_ms": 0,
+            "waited_us": 656536,
+            "ready_ms": 143.5283340397291,
+            "key_median_ms": 0.3498334845062345
+          }
+        },
+        {
+          "id": "3-iconman",
+          "sha256": "3be4bd1cb3015d32ecaf2f1e8479e2a960f217e3ad8be916e97211ed64470522",
+          "seconds": 17.696966631978285,
+          "samples": 215,
+          "max_gap_seconds": 0.06055558298248798,
+          "tree_partial_samples": 0,
+          "tree_partial_intervals": 0,
+          "final_poll": {
+            "1260": {
+              "name": "fvwm3",
+              "rss_kib": 7620,
+              "pss_kib": 3922
+            },
+            "1262": {
+              "name": "FvwmBacker",
+              "rss_kib": 3596,
+              "pss_kib": 1324
+            },
+            "1263": {
+              "name": "FvwmDesktop",
+              "rss_kib": 9984,
+              "pss_kib": 9980
+            },
+            "1270": {
+              "name": "FvwmButtons",
+              "rss_kib": 6316,
+              "pss_kib": 2764
+            },
+            "1271": {
+              "name": "FvwmEvent",
+              "rss_kib": 1440,
+              "pss_kib": 222
+            },
+            "1272": {
+              "name": "FvwmEvent",
+              "rss_kib": 1428,
+              "pss_kib": 221
+            },
+            "1273": {
+              "name": "FvwmMFL",
+              "rss_kib": 1920,
+              "pss_kib": 665
+            },
+            "1274": {
+              "name": "FvwmIconMan",
+              "rss_kib": 4540,
+              "pss_kib": 1610
+            }
+          },
+          "tree_idle_issues": [],
+          "fresh_idle_tasks": 0,
+          "resident_ids": [
+            [
+              1260,
+              38308765,
+              "fvwm3"
+            ],
+            [
+              1262,
+              38308769,
+              "FvwmBacker"
+            ],
+            [
+              1263,
+              38308769,
+              "FvwmDesktop"
+            ],
+            [
+              1270,
+              38308769,
+              "FvwmButtons"
+            ],
+            [
+              1271,
+              38308770,
+              "FvwmEvent"
+            ],
+            [
+              1272,
+              38308770,
+              "FvwmEvent"
+            ],
+            [
+              1273,
+              38308770,
+              "FvwmMFL"
+            ],
+            [
+              1274,
+              38308770,
+              "FvwmIconMan"
+            ]
+          ],
+          "waited_cpu": {
+            "core_wait_us": 535994,
+            "adopted": [
+              {
+                "pid": 1262,
+                "exit": 0,
+                "cpu_us": 6631
+              },
+              {
+                "pid": 1263,
+                "exit": 0,
+                "cpu_us": 152303
+              },
+              {
+                "pid": 1270,
+                "exit": 0,
+                "cpu_us": 8906
+              },
+              {
+                "pid": 1271,
+                "exit": 0,
+                "cpu_us": 526
+              },
+              {
+                "pid": 1272,
+                "exit": 0,
+                "cpu_us": 472
+              },
+              {
+                "pid": 1273,
+                "exit": 0,
+                "cpu_us": 8263
+              },
+              {
+                "pid": 1274,
+                "exit": 0,
+                "cpu_us": 6059
+              }
+            ],
+            "total_wait_us": 719154
+          },
+          "metrics": {
+            "rss_peak_kib": 36844,
+            "pss_peak_kib": 20708,
+            "rss_last_kib": 36844,
+            "pss_last_kib": 20708,
+            "cpu_ms": 0,
+            "waited_us": 719154,
+            "ready_ms": 142.97658298164606,
+            "key_median_ms": 0.22500002523884177
+          }
+        }
+      ],
+      "receipt": "R1-SESSION-2026-12-13-ICONMAN.json",
+      "sha256": "d9763c79ade883b90a1099e276a197b3befa9ea78ff25e68de5f517acb0e4dce",
+      "proposals": {
+        "rss_peak_kib": 36928,
+        "pss_peak_kib": 20780,
+        "rss_last_kib": 36928,
+        "pss_last_kib": 20780,
+        "cpu_ms": 10,
+        "waited_us": 908928,
+        "ready_ms": 317.14250100776553,
+        "key_median_ms": 0.4746669437736273
+      },
+      "paired_changes": {
+        "rss_peak_kib": [
+          4260,
+          2496,
+          4640
+        ],
+        "pss_peak_kib": [
+          831,
+          -914,
+          1211
+        ],
+        "rss_last_kib": [
+          4260,
+          2496,
+          4640
+        ],
+        "pss_last_kib": [
+          831,
+          -914,
+          1211
+        ],
+        "cpu_ms": [
+          0,
+          0,
+          0
+        ],
+        "waited_us": [
+          109828,
+          -98896,
+          -9894
+        ],
+        "ready_ms": [
+          59.22479199944064,
+          -52.06345795886591,
+          -62.4140829895623
+        ],
+        "key_median_ms": [
+          0.013291486538946629,
+          0.17962546553462744,
+          0.053770520025864244
+        ]
+      }
+    }
+  },
+  "true_idle_wakeups": null,
+  "kernel_charged_peak_bytes": null
+}

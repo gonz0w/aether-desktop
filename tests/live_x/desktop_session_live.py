@@ -11,6 +11,7 @@ from contextlib import ExitStack, contextmanager
 import json
 import os
 from pathlib import Path
+import resource
 from settings_snapshot import expanded_settings
 import shutil
 import signal
@@ -28,6 +29,90 @@ from session_kernel import KernelObservation
 from session_gc import parse_gc
 from session_x_errors import SessionXErrors
 from session_workload import prepare_workload, run_workload
+
+
+COST_MODULES = {'parent': '', 'pager': 'FvwmPager 0 3',
+                'iconman': 'FvwmIconMan'}
+
+
+def require_no_children():
+    # This standalone driver must own every child before subreaping.
+    try:
+        os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+    except ChildProcessError:
+        return
+    raise RuntimeError('cost measurement requires a child-free driver')
+
+
+def waited_cpu(before, after):
+    user = round(after.ru_utime * 1e6) - round(before.ru_utime * 1e6)
+    system = round(after.ru_stime * 1e6) - round(before.ru_stime * 1e6)
+    if min(user, system) < 0:
+        raise ValueError('child CPU counter regressed')
+    return user + system
+
+
+def resident_costs(observation, core, modules, profile):
+    """Require the same installed residents at every idle poll."""
+    names = ['FvwmBacker', 'FvwmDesktop', 'FvwmButtons', 'FvwmEvent',
+             'FvwmEvent', 'FvwmMFL']
+    if COST_MODULES[profile]:
+        names.append(COST_MODULES[profile].split()[0])
+    paths = [str(core)] + [str(modules / name) for name in names]
+    root = observation['root_pid']
+    identities = previous = None
+    rss, pss = [], []
+    ticks = 0
+    for sample in observation['snapshots']:
+        if sample['phase'] != 'idle':
+            continue
+        records = [p for p in sample['processes'] if p['executable'] in paths]
+        records.sort(key=lambda p: p['pid'])
+        keys = [(p['pid'], p['start_ticks'], p['executable']) for p in records]
+        if (sorted(p['executable'] for p in records) != sorted(paths) or
+                any((p['pid'] != root if p['executable'] == str(core)
+                     else p['ppid'] != root) for p in records) or
+                (identities is not None and keys != identities)):
+            raise ValueError('missing or changed resident identity')
+        identities = keys
+        if any(p[k] is None for p in records for k in ('rss_kib', 'pss_kib')):
+            raise ValueError('missing resident memory counter')
+        rss.append(sum(p['rss_kib'] for p in records))
+        pss.append(sum(p['pss_kib'] for p in records))
+        current = [p['cpu_ticks'] for p in records]
+        if previous is not None:
+            if any(a > b for a, b in zip(previous, current)):
+                raise ValueError('resident CPU counter regressed')
+            ticks += sum(current) - sum(previous)
+        previous = current
+    if (len(rss) < 2 or observation['error'] or observation['limits_reached']
+            or observation['lifecycle'] != 'stopped'):
+        raise ValueError('incomplete resident observation')
+    return dict(identities=identities, samples=len(rss), cpu_ticks=ticks,
+                rss_peak_kib=max(rss), pss_peak_kib=max(pss),
+                rss_last_kib=rss[-1], pss_last_kib=pss[-1])
+
+
+def finish_costs(core_us):
+    # The harness has already reaped Xvfb, the capture helpers and core.
+    # Only adopted session children remain in this private driver.
+    deadline = time.monotonic() + 2
+    adopted = []
+    while time.monotonic() < deadline:
+        try:
+            pid, status, usage = os.wait4(-1, os.WNOHANG)
+        except ChildProcessError:
+            return dict(core_wait_us=core_us, adopted=adopted,
+                        total_wait_us=core_us + sum(p['cpu_us'] for p in adopted))
+        if not pid:
+            time.sleep(.01)
+            continue
+        adopted.append(dict(pid=pid, exit=os.waitstatus_to_exitcode(status),
+                            cpu_us=round(usage.ru_utime * 1e6) +
+                            round(usage.ru_stime * 1e6)))
+        if len(adopted) >= SessionObserver.MAX_PROCESSES:
+            raise RuntimeError('adopted child collection limit')
+    raise TimeoutError('session children still present after logout')
 
 
 @contextmanager
@@ -164,6 +249,8 @@ def run(options):
     capture = modules / 'fvwm-desktop-capture'
     if not sys.platform.startswith('linux'):
         raise RuntimeError('This installed-namespace/process observation needs Linux /proc and subreaping')
+    if options.cost_profile:
+        require_no_children()
     libc = C.CDLL(None, use_errno=True)
     libc.prctl.argtypes = [C.c_int, C.c_ulong, C.c_ulong, C.c_ulong, C.c_ulong]
     if libc.prctl(36, 1, 0, 0, 0) != 0:  # PR_SET_CHILD_SUBREAPER
@@ -215,9 +302,11 @@ def run(options):
             '</AppDir><Include><All/></Include></Menu>')
         (path(user) / 'local.config').write_text('*FvwmDesktop: motion false\n')
         config = inside / 'config'
+        extra = COST_MODULES.get(options.cost_profile, '')
         path(config).write_text('ModulePath ' + str(modules) + '\n' +
             path(data / 'default-config/config').read_text().replace('$[FVWM_DATADIR]/default-config', str(data / 'default-config')) +
             ('\nAddToFunc StartFunction I Module FvwmMFL\n' if not options.root else '\n') +
+            ('AddToFunc StartFunction I Module ' + extra + '\n' if extra else '') +
             'Key F12 A N Echo session-key-response\n')
         env = runtime.environment({'DISPLAY': display, 'HOME': str(inside), 'FVWM_USERDIR': str(user),
             'FVWMMFL_SOCKET_PATH': str(inside), 'FVWM_DESKTOP_ROOT': str(data / 'default-config'),
@@ -311,6 +400,9 @@ def run(options):
             wait_for_predicate('installed bar', lambda: windows().get('SlateBar'),
                 time.monotonic() + 10, process=process)
             evidence['startup_ready_ms'] = (time.monotonic() - began) * 1000
+            if options.cost_profile:
+                evidence['cost_profile'] = options.cost_profile
+                time.sleep(.5)
             if options.observe_only:
                 captures = {}
                 def capture_menu(label):
@@ -423,8 +515,20 @@ def run(options):
             if observer:
                 observer.mark_phase('shutdown')
                 kernel.mark_phase('shutdown')
+            if options.cost_profile:
+                # Take the delta only across the core wait. Screenshot
+                # helpers have finished and Xvfb remains owned and live.
+                if process.poll() is not None or xserver.poll() is not None:
+                    raise RuntimeError('session ended before measured logout')
+                before = resource.getrusage(resource.RUSAGE_CHILDREN)
             connection.send(b'SendToModule FvwmDesktop session logout\n')
-            assert process.wait_until_exit(time.monotonic() + 10) == 0
+            if process.wait_until_exit(time.monotonic() + 10) != 0:
+                raise RuntimeError('installed core failed during logout')
+            if options.cost_profile:
+                after = resource.getrusage(resource.RUSAGE_CHILDREN)
+                core_us = waited_cpu(before, after)
+                if xserver.poll() is not None:
+                    raise RuntimeError('Xvfb ended during measured logout')
             evidence['existing_logout_core_quit'] = 'passed'
             if retained_locker:
                 assert locker_identity() == identity
@@ -486,6 +590,12 @@ def run(options):
                 raise RuntimeError('Observation cleanup failed: ' +
                                    '; '.join(cleanup_errors))
     assert not evidence.get('observer_unexpected_x_errors'), evidence
+    if options.cost_profile:
+        evidence['waited_cpu'] = finish_costs(core_us)
+        evidence['residents'] = resident_costs(
+            evidence['observation'], core.resolve(), modules.resolve(),
+            options.cost_profile)
+        (artifact / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
     print(json.dumps({key: value for key, value in evidence.items()
                       if key not in ('observation', 'kernel_observation')}))
 
@@ -506,7 +616,14 @@ if __name__ == '__main__':
                         help='Fixed application/search/directory activity; '
                              'optionally combine with separate --gc-observe.')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--cost-profile', choices=COST_MODULES,
+                        help='Measure the desktop alone or with one optional '
+                             'module and collect CPU at logout.')
     options = parser.parse_args()
+    if options.cost_profile and (not options.observe_only or
+            not options.workload_observe or options.gc_observe or options.root):
+        parser.error('Cost profiles require a plain staged --observe-only '
+                     '--workload-observe session')
     if not options.observe_only and any((options.gc_observe, options.workload_observe,
             options.cgroup_parent, options.trace_parent)):
         parser.error('Kernel/GC observation options require --observe-only')

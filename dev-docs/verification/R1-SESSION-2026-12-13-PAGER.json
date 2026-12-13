@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "context": {
+    "profile": "development/desktop-feature-build",
+    "workload": "desktop-cost-pager",
+    "workload_version": "2026-12-13.1",
+    "config": "sha256:f67936222d88be43201a8ddeb7979dfc58d8fd8e22bbfd02dd288f64b31be611",
+    "source_scope": "accepted production core/modules/Go runtime; developer tooling excluded",
+    "artifact_scope": "identity-bound measurement prefix; normal debugoptimized binaries",
+    "platform": "sha256:1b9d28b61c10cad8dfdab673ad517e39b9add115f48f16dc9dc32e2647015dbd",
+    "compiler": "sha256:5d73c35c06d7bb696877012842ceaaec6c197b8cdb643de048ed3c0324d11dc3",
+    "instrumentation": "sha256:53912eda535370dd6b8f52e344ab97543df9e30a49709c95c6ffc06a8315f584",
+    "effective_features": {
+      "bidi": "enabled",
+      "freetype": "enabled",
+      "iconv": "enabled",
+      "nls": "enabled",
+      "png": "enabled",
+      "sm": "enabled",
+      "svg": "enabled",
+      "xcursor": "enabled",
+      "xfixes": "enabled",
+      "xpm": "enabled",
+      "xrender": "enabled"
+    }
+  },
+  "source_revision": "1748e2f41199d996c97f47f84e047249fdec3394",
+  "artifact_identity": "sha256:e426bb0b24cdb559691f58c1030286df8658a54652a8cf43f2321456007eb756",
+  "metrics": {
+    "rss_peak_kib": {
+      "unit": "KiB",
+      "scope": "8 named pager residents, highest per-poll RSS sum",
+      "quantum": 4,
+      "coverage": "complete"
+    },
+    "pss_peak_kib": {
+      "unit": "KiB",
+      "scope": "8 named pager residents, highest per-poll PSS sum",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "rss_last_kib": {
+      "unit": "KiB",
+      "scope": "8 named pager residents, last idle RSS sum",
+      "quantum": 4,
+      "coverage": "complete"
+    },
+    "pss_last_kib": {
+      "unit": "KiB",
+      "scope": "8 named pager residents, last idle PSS sum",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "cpu_ms": {
+      "unit": "ms",
+      "scope": "8 named pager residents, process tick deltas across idle polls",
+      "quantum": 10,
+      "coverage": "complete"
+    },
+    "waited_us": {
+      "unit": "us",
+      "scope": "user + system CPU reported at core and adopted child waits, launch through logout",
+      "quantum": 1,
+      "coverage": "complete"
+    },
+    "ready_ms": {
+      "unit": "ms",
+      "scope": "launch to settings reply and SlateBar title before settling",
+      "quantum": 0,
+      "coverage": "complete"
+    },
+    "key_median_ms": {
+      "unit": "ms",
+      "scope": "median 12 synthetic key to Echo samples",
+      "quantum": 0,
+      "coverage": "complete"
+    }
+  },
+  "runs": [
+    {
+      "id": "1-pager",
+      "metrics": {
+        "rss_peak_kib": 40524,
+        "pss_peak_kib": 23164,
+        "rss_last_kib": 40524,
+        "pss_last_kib": 23164,
+        "cpu_ms": 0,
+        "waited_us": 675441,
+        "ready_ms": 165.88700003921986,
+        "key_median_ms": 0.19058352336287498
+      }
+    },
+    {
+      "id": "2-pager",
+      "metrics": {
+        "rss_peak_kib": 38504,
+        "pss_peak_kib": 21130,
+        "rss_last_kib": 38504,
+        "pss_last_kib": 21130,
+        "cpu_ms": 10,
+        "waited_us": 688402,
+        "ready_ms": 190.15216699335724,
+        "key_median_ms": 0.28408298385329545
+      }
+    },
+    {
+      "id": "3-pager",
+      "metrics": {
+        "rss_peak_kib": 38500,
+        "pss_peak_kib": 21148,
+        "rss_last_kib": 38500,
+        "pss_last_kib": 21148,
+        "cpu_ms": 0,
+        "waited_us": 707256,
+        "ready_ms": 235.2387910359539,
+        "key_median_ms": 0.22895849542692304
+      }
+    }
+  ]
+}

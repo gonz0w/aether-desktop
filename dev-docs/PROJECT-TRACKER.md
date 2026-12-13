@@ -59,6 +59,43 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 staged background and Buttons costs — #209 and #210
+
+Cam owns the handoff. The lead isolates PR447's private background
+failure on the same PR444 portal stage. Compare worker selection on
+fresh displays, verify root pixels and exercise the affected desktop
+and combined service paths. Reuse prior costs at their original scope.
+Check PR437's 1× redraw and high-water exceptions with the unchanged
+mixed-output driver on matched caller builds. Use the desktop feature
+set with Meson release optimization, and inspect startup mappings in
+separate launches. Compare the retained current debugoptimized desktop
+where inputs permit. Keep frozen limits, original failures and release
+dispositions explicit. No production flags, budget changes, full RC,
+hardware or AMD64 qualification. Keep #222 flagged and #43/#80 parked.
+
+Lead runs only in the retained offline Linux ARM64 lab, two CPUs
+and 3 GiB. Allow 600 seconds for targeted builds, 180 seconds for
+each matched six-launch series and 60 seconds per session. Allow
+one diagnosed correction per gate. Stop on repeated unexplained
+failure. Keep owned artifacts in `builddir/r1-background-buttons-20261213`
+and guest /tmp counterpart, 512 MiB host and 2 GiB guest, within
+384 GiB aggregate and 200 GiB free reserve. Retain through review
+and open holds, verify export and stop the lab. Require identities,
+paired raster and counter checks, focused tests, local gates,
+separate review, signed integration and issue sync.
+
+[Background and Buttons results](verification/VERIFICATION-2026-12-13-BACKGROUND-BUTTONS.md)
+isolate PR447's failure to the missing compiled worker path. The
+staged worker restored identical root pixels on desktop and combined
+service runs. Preserve prior measurements at their original scope.
+Desktop passed 21 of 21 paired comparisons. Meson release passed 19.
+Both 1× Buttons redraw comparisons passed. Keep the 6392 KiB Buttons
+peak against 6384 KiB and the 280042 ns Form 1.25× median against
+253876 ns open for attribution or reviewed disposition. Separate
+mapping runs found equal resident executable pages. Neither new
+profile supersedes PR437's exceptions. Retain frozen budgets and
+kernel gaps. The export verified and the lab is stopped.
+
 ## R1 whole-session service costs and kernel accounting — #209 and #210
 
 Cam owns the handoff. The lead uses PR444's retained portal stage

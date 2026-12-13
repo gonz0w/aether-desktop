@@ -16,6 +16,35 @@ from live_x_harness import HarnessCancelled
 
 
 class ObservationOwnershipTests(unittest.TestCase):
+    def test_worker_uses_staged_prefix_or_installed_namespace(self):
+        key = 'FVWM_IMAGE_SVG_WORKER'
+        with tempfile.TemporaryDirectory() as directory:
+            modules = Path(directory)
+            worker = modules / 'fvwm-image-svg-worker'
+            env = {key: '/other/worker'}
+            with self.assertRaises(RuntimeError):
+                session.select_image_worker(env, modules, None)
+            worker.touch(mode=0o600)
+            with self.assertRaises(RuntimeError):
+                session.select_image_worker(env, modules, None)
+            worker.chmod(0o700)
+            env[key] = '/other/worker'
+            session.select_image_worker(env, modules, None)
+            self.assertEqual(env[key], str(worker))
+            session.select_image_worker(env, modules, Path('/namespace'))
+            self.assertNotIn(key, env)
+
+    def test_background_checks_full_display_and_stable_pixels(self):
+        witness = Mock()
+        image = dict(width=1440, height=900, depth=24, pixels_sha256='first')
+        witness.root_state.return_value = dict(image=image)
+        before = session.session_background(witness)
+        for key, changed in [('width', 1), ('height', 1), ('depth', 8),
+                             ('pixels_sha256', 'second')]:
+            witness.root_state.return_value = dict(image={**image, key: changed})
+            with self.subTest(key=key), self.assertRaises(RuntimeError):
+                session.session_background(witness, before)
+
     def test_resident_totals_exclude_transients_and_require_stable_set(self):
         names = ['fvwm3', 'FvwmBacker', 'FvwmDesktop', 'FvwmButtons',
                  'FvwmEvent', 'FvwmEvent', 'FvwmMFL', 'FvwmPager']

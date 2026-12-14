@@ -20,6 +20,14 @@ import (
 func identityReply() sessionservice.Reply {
 	return sessionservice.Reply{Generation: strings.Repeat("a", 32), Operation: strings.Repeat("b", 32)}
 }
+func metadataReply(request sessionservice.RequestMessage) sessionservice.Reply {
+	r := identityReply()
+	r.Operation = strings.Repeat("c", 32)
+	if request.Operation == r.Operation {
+		r.Operation = strings.Repeat("d", 32)
+	}
+	return r
+}
 func readyCapabilities() clipboard.Capabilities {
 	limits, _ := clipboard.DefaultTextLimits(4096)
 	return clipboard.Capabilities{Version: 1, State: "ready", Reason: "ready", Epoch: 19, Mode: clipboard.Unlocked, Limits: &limits, SupportedActions: clipboard.MetadataActions, ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: "UTF8_STRING", XlibReplyMax: 32768}
@@ -52,7 +60,9 @@ func TestDisabledStatusIsAnObservationWithoutStartingAnything(t *testing.T) {
 			t.Fatalf("unexpected %+v", request)
 		}
 		caps := clipboard.DisabledCapabilities()
-		return sessionservice.Reply{ClipboardCapabilities: &caps}, nil
+		r := metadataReply(request)
+		r.ClipboardCapabilities = &caps
+		return r, nil
 	})
 	var caps clipboard.Capabilities
 	if code != 0 || requests != 2 || diag.Len() != 0 || json.Unmarshal(out.Bytes(), &caps) != nil || caps.State != "disabled" {
@@ -70,20 +80,27 @@ func TestListUsesCurrentEpochAndOneBoundedPage(t *testing.T) {
 			return identityReply(), nil
 		case "clipboard-status":
 			caps := readyCapabilities()
-			return sessionservice.Reply{ClipboardCapabilities: &caps}, nil
+			r := metadataReply(request)
+			r.ClipboardCapabilities = &caps
+			return r, nil
 		case "clipboard-list":
+			if request.Generation != strings.Repeat("a", 32) || request.Operation != strings.Repeat("c", 32) {
+				t.Fatal("page rebound instead of following capability observation", request)
+			}
 			if request.Validate() != nil || request.ClipboardPage == nil || request.ClipboardPage.Epoch != 19 || request.ClipboardPage.Offset != 1 || request.ClipboardPage.Limit != 16 {
 				t.Fatalf("bad page %+v", request)
 			}
 			page := clipboard.Page{Version: 1, Epoch: 19, Offset: 1, Next: 17, Slots: 32, Items: []clipboard.Descriptor{{Slot: 1, Ref: clipboard.Ref{Epoch: 19, Item: 7, Generation: 2}, Representation: 1, Length: 5, Deadline: 10000}}}
-			return sessionservice.Reply{ClipboardPage: &page}, nil
+			r := metadataReply(request)
+			r.ClipboardPage = &page
+			return r, nil
 		default:
 			t.Fatalf("unexpected %s", request.Verb)
 			return sessionservice.Reply{}, nil
 		}
 	})
 	var page clipboard.Page
-	if code != 0 || requests != 4 || diag.Len() != 0 || json.Unmarshal(out.Bytes(), &page) != nil || len(page.Items) != 1 || page.Next != 17 {
+	if code != 0 || requests != 3 || diag.Len() != 0 || json.Unmarshal(out.Bytes(), &page) != nil || len(page.Items) != 1 || page.Next != 17 {
 		t.Fatalf("code%d requests%d out%q err%q", code, requests, out.String(), diag.String())
 	}
 	if strings.Contains(out.String(), "capability") || strings.Contains(out.String(), "operation") {
@@ -104,7 +121,9 @@ func TestStaleActionIsNotRetriedOrReplaced(t *testing.T) {
 			t.Fatalf("changed action %+v", request)
 		}
 		result := clipboard.Reply{Sequence: 1, Result: clipboard.Stale, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}
-		return sessionservice.Reply{Clipboard: &result}, nil
+		r := metadataReply(request)
+		r.Clipboard = &result
+		return r, nil
 	})
 	if code != 1 || requests != 2 || diag.Len() != 0 || !strings.Contains(out.String(), `"result":3`) {
 		t.Fatalf("code%d requests%d out%q err%q", code, requests, out.String(), diag.String())
@@ -118,5 +137,75 @@ func TestTransportFailurePrintsNoPartialMetadata(t *testing.T) {
 	})
 	if code != 1 || out.Len() != 0 || !strings.Contains(diag.String(), "session control request failed") {
 		t.Fatalf("code%d %q %q", code, out.String(), diag.String())
+	}
+}
+
+func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
+	for _, failure := range []string{"capability-token", "capability-owner", "page-loss", "page-token", "page-owner"} {
+		t.Run(failure, func(t *testing.T) {
+			var out, diag bytes.Buffer
+			var verbs []string
+			code := run([]string{"list"}, &out, &diag, func(_ context.Context, request sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				verbs = append(verbs, request.Verb)
+				if request.Verb == "status" {
+					return identityReply(), nil
+				}
+				r := metadataReply(request)
+				if request.Verb == "clipboard-status" {
+					caps := readyCapabilities()
+					r.ClipboardCapabilities = &caps
+					if failure == "capability-token" {
+						r.Operation = request.Operation
+					}
+					if failure == "capability-owner" {
+						r.Generation = strings.Repeat("e", 32)
+					}
+					return r, nil
+				}
+				if request.Verb != "clipboard-list" || request.Generation != strings.Repeat("a", 32) || request.Operation != strings.Repeat("c", 32) {
+					t.Fatal("unexpected continuation", request)
+				}
+				page := clipboard.Page{Version: 1, Epoch: 19, Next: 16, Slots: 32}
+				r.ClipboardPage = &page
+				switch failure {
+				case "page-loss":
+					return r, errors.New("private endpoint lost")
+				case "page-token":
+					r.Operation = request.Operation
+				case "page-owner":
+					r.Generation = strings.Repeat("e", 32)
+				}
+				return r, nil
+			})
+			want := "status,clipboard-status,clipboard-list"
+			if strings.HasPrefix(failure, "capability-") {
+				want = "status,clipboard-status"
+			}
+			if code != 1 || out.Len() != 0 || diag.Len() == 0 || strings.Contains(diag.String(), "private endpoint") || strings.Join(verbs, ",") != want {
+				t.Fatalf("code%d verbs%v out%q err%q", code, verbs, out.String(), diag.String())
+			}
+		})
+	}
+}
+
+func TestUncertainMutationKeepsExactReferenceAndNeverReplays(t *testing.T) {
+	var out, diag bytes.Buffer
+	var verbs []string
+	code := run([]string{"remove", "--epoch", "19", "--item", "7", "--generation", "2"}, &out, &diag, func(_ context.Context, request sessionservice.RequestMessage) (sessionservice.Reply, error) {
+		verbs = append(verbs, request.Verb)
+		if request.Verb == "status" {
+			return identityReply(), nil
+		}
+		want := clipboard.Ref{Epoch: 19, Item: 7, Generation: 2}
+		if request.Verb != "clipboard" || request.Clipboard == nil || request.Clipboard.Ref != want || request.Clipboard.Verb != clipboard.Remove {
+			t.Fatal("mutation reference changed", request)
+		}
+		result := clipboard.Reply{Sequence: 1, Result: clipboard.OK, Ref: want, Mode: clipboard.Unlocked}
+		r := metadataReply(request)
+		r.Clipboard = &result
+		return r, errors.New("private endpoint lost after mutation")
+	})
+	if code != 1 || out.Len() != 0 || strings.Join(verbs, ",") != "status,clipboard" || !strings.Contains(diag.String(), "session control request failed") || strings.Contains(diag.String(), "private endpoint") {
+		t.Fatalf("code%d verbs%v out%q err%q", code, verbs, out.String(), diag.String())
 	}
 }

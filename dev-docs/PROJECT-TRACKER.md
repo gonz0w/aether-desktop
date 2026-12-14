@@ -98,6 +98,59 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 session reply handling — #70 and #72
+
+The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and
+[#72](https://github.com/gonz0w/fvwm-x/issues/72) on
+`codex/r1-session-replies` from PR468. Check the existing private v2
+reply against its verb, owner and snapshot before using it. Distinguish
+explicit refusals from lost replies, confirm the saved session settings
+against the returned policy, and carry each newly issued operation token
+through clipboard metadata reads and one exact action. Exercise the real
+owner's rotating identity contract in the fixture. Keep the five-second
+limit, one mutation, no automatic action retry and public reply budget.
+Reuse the existing transport and domain validators. No new protocol,
+image preview, autostart policy, capture, secure locker or other UI work.
+Keep #222 flagged, AMD64 deferred and #43/#80 parked.
+
+Require focused negative and positive tests, affected Go builds, race
+and vet checks, manuals, repository gates, separate review and signed
+integration. Retain source-bound passes for unaffected bus lifetime,
+settings and theme behavior. Queue actual-X session, clipboard and
+provider regression, including stale and denied results, for the shared
+session checkpoint after four to six related changes. Full installed
+profiles and native qualification remain separate.
+
+The lead uses `builddir/r1-session-replies-20261213` (2 GiB including
+Go cache) and the offline Linux ARM64 lab if needed (2 GiB under
+`/tmp/r1-session-replies-20261213`, two CPUs, no new disks). Keep
+compact logs through checkpoint review. Review disposable outputs after
+verification. Allow 15 minutes of execution and one diagnosed correction
+per failed gate. Stop on an unexplained repeat.
+
+The reproduced clipboard failure requires one focused Slate private-X
+run now. Reuse PR452's ARM64 core, Form, worker and capture helpers.
+The CLI consumes a token, so inspect intermediate metadata through the
+fixture's C owner while retaining CLI discovery, stale and clear checks.
+Verify keyboard actions, AT-SPI rows, refusal, lock and lost-owner
+recovery. Inspect the capture. Preserve the wider shared checkpoint.
+
+The first discovery gate needed the retained D-Bus-enabled Form from
+the reduced-cost comparison. That correction passed discovery, paging,
+pin, replay refusal, unpin and removal. At the later refresh gate the
+driver pressed F5 on the retired pending Form. Wait for AT-SPI to
+observe the empty list and active clear button after removal before
+the next CLI control. Keep all action assertions and timeouts unchanged.
+Stop if this correction fails to pass the refresh gate.
+
+The [focused checks](verification/VERIFICATION-2026-12-13-SESSION-REPLIES.md)
+passed, including the corrected Slate workflow and the separate
+unconfirmed provider outcome. Keep both issues open. Next reconcile
+settings confirmation and owned image snapshots with the operation
+contract, then session readiness and recovery. Check real provider
+feedback with the accumulated session tests. Reuse the existing bus
+lifetime and theme evidence at its recorded scope.
+
 ## R1 BSD SVG comparison — #46
 
 Cam accepted the [renderer decision](decisions/R1-SVG-RENDERER-2026-12-13.md)
@@ -12303,8 +12356,8 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | BUTTON-02 | P2 / merged PR150; locally qualified atomic groups | Complete bounded dynamic button updates, including enabled/selected/focus and hover/pressed colorset assignments. Validate a whole per-module update before applying it and repaint once; reject invalid updates without partial mutation. See the configuration/module backlog below. |
 | CFG-01 | Done / #60 closed by merged PR321 | Typed desktop settings registry and a configuration-center consumer using existing modules/runtime. Define defaults, ranges, choices, descriptions, capabilities and reset behavior; keep persisted preferences data-only, private and atomic. See the configuration/module backlog below. |
 | CFG-02 | Done / #61 closed by merged PR268 | Source-aware configuration diagnostics and non-executing validation of supported declarative syntax. Owned runtime source/span/include diagnostics and selected Desktop errors, frozen literal checking and complete paged reports pass the affected six-target/eight-profile closeout. Explicit dynamic/enclosing-origin limits remain. [Results](verification/VERIFICATION-2026-10-26-CONFIGURATION-DIAGNOSTICS.md). |
-| IPC-02 | P2 / PR154–161 merged; appearance inspection/copy repair focused checks passed, integration pending | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
-| SESSION-01 | P2 / In progress; startup/control/services/providers/recovery merged; owned-bus lifetime candidate, broader acceptance open | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
+| IPC-02 | P2 / In progress. [Session reply checks](verification/VERIFICATION-2026-12-13-SESSION-REPLIES.md) passed. Other domains remain open. | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
+| SESSION-01 | P2 / In progress. Owned bus lifetime merged in PR308. [Session reply checks](verification/VERIFICATION-2026-12-13-SESSION-REPLIES.md) passed. Broader acceptance open. | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | SESSION-02 | P2 / In progress; optional client/power merged; owned-bus lifetime candidate, broader adapters/qualification open | Comprehensive D-Bus extension of SESSION-01 using the same settings/actions/UI and one documented opt-in: reuse or explicitly create an owned session bus before child startup, honest no-bus fallback, available login1/elogind/inhibitor adapters, native notification/tray integration and configurations for already installed selected agents/portal backends. Select the shared optional dependency contract before NOTIFY/TRAY protocol adoption; qualify enabled/disabled installs, ownership, restart/logout and OS-specific capabilities. No system-bus startup, separate settings store or implicit package installation. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | NOTIFY-01 | Done / #76 closed by merged PR311; frozen component acceptance complete | Native process-isolated notifications with the freedesktop interface, bounded popups/history/actions, do-not-disturb and live palette/settings updates. Reuse shared primitives/CFG-01/IPC-02; define optional D-Bus feature/dependency policy before adoption, preserve the minimal baseline and respect existing servers. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |
 | TRAY-01 | P2 / Done; completion merged in PR314 | Native tray host: XEmbed checkpoint followed by StatusNotifier/application-menu checkpoint; dynamic icon/layout/visibility settings and adaptive bar integration. Bound foreign-client data/lifetimes and respect existing owners. Follow NOTIFY-01 and shared desktop primitives; modern D-Bus support retains its dependency gate. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |

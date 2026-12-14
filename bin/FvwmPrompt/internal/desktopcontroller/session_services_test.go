@@ -25,6 +25,43 @@ func sessionSnapshot() sessionservice.Snapshot {
 	}
 	return s
 }
+func TestSessionOperationRefusalAndLoss(t *testing.T) {
+	for _, outcome := range []string{"denied", "stale", "busy", "unavailable", "outcome-unconfirmed", "lost"} {
+		t.Run(outcome, func(t *testing.T) {
+			d, _ := observedPowerFixture(t)
+			s := *d.session.snapshot
+			r := &operation{id: newID(16), generation: newID(16), target: "poweroff"}
+			d.session.work = &sessionWork{verb: "poweroff", record: r}
+			result := job{err: errors.New("private diagnostic")}
+			if outcome == "outcome-unconfirmed" {
+				s.Power.State = outcome
+			}
+			if outcome != "lost" {
+				result.result = sessionservice.Reply{Version: sessionservice.Version, Status: s,
+					Generation: s.Generation, Operation: s.Operation, Outcome: outcome, Error: result.err.Error()}
+			}
+			d.finishSessionRequest(result)
+			record := d.operationSnapshot(r, false)
+			data, err := json.Marshal(record)
+			if err != nil || len(data) > 8192 || strings.Contains(string(data), "private diagnostic") ||
+				r.state != "failed" || r.finished.IsZero() || d.session.work != nil || len(d.queue) != 0 {
+				t.Fatal("invalid terminal record or replay", record, err)
+			}
+			if outcome == "lost" || outcome == "outcome-unconfirmed" {
+				if r.application != "unknown" || r.err != "session_unavailable" || d.session.snapshot.Power.State != "outcome-unconfirmed" {
+					t.Fatal("uncertain request treated as refusal", record)
+				}
+				return
+			}
+			payload := r.result.(values)
+			if r.application != "owner-observed" || r.err != "session_request_refused" ||
+				payload["outcome"] != outcome || payload["power"] == nil || !strings.Contains(d.session.message, outcome) {
+				t.Fatal("explicit owner refusal lost", record)
+			}
+		})
+	}
+}
+
 func TestSessionCommitPreservesThemeHeldValuesAndAppearancePreviewDraft(t *testing.T) {
 	t.Setenv(sessionservice.SocketEnvironment, "")
 	d, commands := colorFixture(t, "normal")

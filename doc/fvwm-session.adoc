@@ -195,8 +195,11 @@ unavailable without preventing login.
 This internal channel admits eight connections/queued requests, one active
 mutation, 16 KiB frames/status and five-second request deadlines. Disconnect
 cancels a request, not the desktop or an already started locker. Session
-generation and current-operation tokens reject stale mutation controls. Private
-messages use version 2, and power mutations require a separate current provider-generation token. The
+generation and current-operation tokens reject stale controls. Each admitted
+non-status request, including a clipboard metadata read, consumes the current
+operation token. A subsequent request uses the returned token for the same
+session. Private messages use version 2, and power mutations require a separate
+current provider-generation token. The
 optional native client retains JSON version 1 with kind power; public Session
 queries use schema 2. These are separate internal/public contracts. Session
 generation belongs to the parent lifetime; it is not a detector for each

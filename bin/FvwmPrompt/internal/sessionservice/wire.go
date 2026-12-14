@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"github.com/fvwmorg/FvwmPrompt/internal/clipboard"
 	"golang.org/x/sys/unix"
 )
 
@@ -136,36 +137,78 @@ func RequestTo(ctx context.Context, path, capability string, message RequestMess
 		return reply, err
 	}
 	if err = readFrame(connection, &reply); err != nil {
-		return reply, err
+		// Decode may have populated the inventory before a trailing error.
+		return Reply{}, err
 	}
-	if reply.Version != Version || !Plain(reply.Error, 512) {
+	return checkedReply(message, reply)
+}
+
+// Only a coherent owner observation may travel alongside an error. A refusal
+// before admission can retain the old token. Successful controls consume it.
+func checkedReply(message RequestMessage, reply Reply) (Reply, error) {
+	if reply.Version != Version || !Plain(reply.Error, 512) || reply.Status.Validate() != nil ||
+		reply.Generation != reply.Status.Generation || reply.Operation != reply.Status.Operation ||
+		message.Verb != "status" && reply.Generation != message.Generation {
 		return Reply{}, errors.New("invalid session reply")
+	}
+	if reply.Error != "" {
+		if reply.NotificationID != 0 || reply.Clipboard != nil || reply.ClipboardCapabilities != nil || reply.ClipboardPage != nil {
+			return Reply{}, errors.New("unexpected session error payload")
+		}
+		switch reply.Outcome {
+		case "busy", "cancelled", "failed", "rejected", "stale", "unavailable":
+			return reply, errors.New(reply.Error)
+		case "denied", "authentication-required", "inhibited", "outcome-unconfirmed":
+			if IsPowerVerb(message.Verb) {
+				return reply, errors.New(reply.Error)
+			}
+		}
+		return Reply{}, errors.New("invalid session error outcome")
+	}
+	if message.Verb != "status" && reply.Operation == message.Operation {
+		return Reply{}, errors.New("session operation token was not consumed")
 	}
 	if reply.Clipboard != nil && message.Verb != "clipboard" || reply.ClipboardCapabilities != nil && message.Verb != "clipboard-status" || reply.ClipboardPage != nil && message.Verb != "clipboard-list" {
 		return Reply{}, errors.New("unsolicited clipboard metadata")
 	}
-	if reply.Error != "" {
-		return reply, errors.New(reply.Error)
-	}
-	switch message.Verb {
-	case "clipboard":
-		if reply.Clipboard == nil || message.Clipboard == nil || reply.Clipboard.ValidateFor(*message.Clipboard) != nil {
-			return Reply{}, errors.New("invalid clipboard action result")
-		}
-	case "clipboard-status":
-		if reply.ClipboardCapabilities == nil || reply.ClipboardCapabilities.Validate() != nil {
-			return Reply{}, errors.New("invalid clipboard capability result")
-		}
-	case "clipboard-list":
-		if reply.ClipboardPage == nil || message.ClipboardPage == nil || reply.ClipboardPage.Validate(*message.ClipboardPage) != nil {
-			return Reply{}, errors.New("invalid clipboard page result")
-		}
-	}
-	if err = reply.Status.Validate(); err != nil {
-		return Reply{}, err
-	}
-	if reply.Generation != reply.Status.Generation || reply.Operation != reply.Status.Operation {
-		return Reply{}, errors.New("inconsistent session reply identity")
+	if reply.NotificationID != 0 && message.Verb != "notify" && message.Verb != "close" || !reply.matchesResult(message) {
+		return Reply{}, errors.New("session result does not match request")
 	}
 	return reply, nil
+}
+
+func (r Reply) matchesResult(m RequestMessage) bool {
+	switch m.Verb {
+	case "status", "reprobe":
+		return r.Outcome == "ready"
+	case "configure":
+		// ActiveBusPolicy remains the login-time choice until the next login.
+		return r.Outcome == "applied" && m.Config != nil && r.Status.Config == *m.Config
+	case "notify":
+		return r.Outcome == "sent" && r.NotificationID != 0 ||
+			r.Outcome == "suppressed" && r.NotificationID == 0 && r.Status.Config.DND
+	case "close":
+		return r.Outcome == "closed" && r.NotificationID == m.NotificationID
+	case "lock":
+		return r.Outcome == "started" && r.Status.Locker.State == "running"
+	case "power-probe":
+		return r.Outcome == r.Status.Power.State && (r.Outcome == "ready" || r.Outcome == "unavailable" || r.Outcome == "failed")
+	case "poweroff", "reboot":
+		switch r.Outcome {
+		case "requested", "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
+			return r.Outcome == r.Status.Power.State && r.Status.Power.Generation == m.ProviderGeneration
+		}
+	case "clipboard-status":
+		c := r.ClipboardCapabilities
+		return c != nil && c.Validate() == nil && r.Outcome == c.State
+	case "clipboard-list":
+		p := r.ClipboardPage
+		return p != nil && m.ClipboardPage != nil && p.Validate(*m.ClipboardPage) == nil &&
+			(p.Result == clipboard.OK && r.Outcome == "ready" || p.Result != clipboard.OK && r.Outcome == "rejected")
+	case "clipboard":
+		c := r.Clipboard
+		return c != nil && m.Clipboard != nil && c.ValidateFor(*m.Clipboard) == nil &&
+			(c.Result == clipboard.OK && r.Outcome == "applied" || c.Result != clipboard.OK && r.Outcome == "rejected")
+	}
+	return false
 }

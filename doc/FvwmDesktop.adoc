@@ -1022,9 +1022,10 @@ clearing. Escape in the main window closes the manager. F5 refreshes metadata.
 Unavailable actions are omitted from the window. Disabled, locked,
 unknown-lock and unavailable owners remain explicit; Refresh and Close still
 work. A page can be empty even when later configured slots contain items.
-Metadata is a point-in-time observation. A stale reference or changed owner is
-refused and requires Refresh. Closing or replacing a page retires its callbacks;
-no failed or uncertain mutation is retried automatically. A submitted mutation
+Metadata is a point-in-time observation. A stale reference, stale session or
+changed owner is refused. Press F5 to refresh before another action. Closing or
+replacing a page retires its callbacks. Failed or uncertain mutations are not
+retried automatically. A submitted mutation
 may finish after the window closes. An unconfirmed outcome must be inspected
 with Refresh before another action. No protected payload enters the Form or the
 desktop controller. See *fvwm-clipboard*(1) for the underlying metadata contract.
@@ -1048,7 +1049,8 @@ are bounded and use an ellipsis; identical observations retain one panel and
 its callback identity.
 
 * *Refresh* (F5) obtains owner status, or reprobes the existing address when an
-  owner is already known. It does not create a replacement bus.
+  owner is already known. Use it after a stale session request. It does not
+  create a replacement bus or automatically retry an action.
 * *Settings* (F2) opens the four-key saved session editor. Apply (F3) saves;
   Defaults (F2) changes only its draft; Cancel leaves preferences unchanged.
 * *Test notification* (F6) sends fixed plain text to an existing server when
@@ -1075,8 +1077,10 @@ not prevent login. The panel shows saved/requested versus active bus policy;
 running applications never silently move to a new bus address.
 
 session_power, session_notifications=external and notification_dnd apply after a
-successful live owner handshake. A successful file save with an unavailable owner is
-reported as saved with live application unavailable; Refresh can retry it.
+successful live owner handshake. Live application is confirmed when the owner
+acknowledges the matching saved policy. A successful file save with an unavailable
+owner is reported as saved with live application unavailable; Refresh can retry
+the policy. The active bus policy remains in effect until the next login.
 The same private desktop-state.json file is used; no separate service preference
 store exists. The default notification policy is off. Outbound messages are
 plain bounded text, use an existing server, and retain at most 32 IDs per actual

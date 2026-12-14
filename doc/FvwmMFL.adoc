@@ -1314,6 +1314,15 @@ its observed outcome, such as ready, sent, suppressed or closed; it does not
 attest that a user saw a popup. Unavailable adapters/providers return an explicit
 failure. Bus policy changes remain next-login preferences.
 
+An explicit owner refusal produces a failed operation with
+`session_request_refused` and application `owner-observed`. Its bounded outcome
+and applicable provider observations remain available in the operation result.
+A lost or invalid reply, a provider error with uncertain effects or an
+`outcome-unconfirmed` result produces `session_unavailable` with application
+`unknown`. Refresh the session observation before another request. The
+controller does not automatically retry a mutation or infer power completion or
+secure locker readiness.
+
 These operations share the bounded operation records and retention described
 below. Cancelling a reply wait does not cancel domain work. Session status,
 reprobe, power, locker and notification operations return

@@ -38,7 +38,25 @@ func clipboardViewPage() clipboard.Page {
 
 func clipboardViewReply() sessionservice.Reply {
 	s := sessionSnapshot()
-	return sessionservice.Reply{Version: sessionservice.Version, Generation: s.Generation, Operation: s.Operation, Status: s}
+	return sessionservice.Reply{Version: sessionservice.Version, Generation: s.Generation, Operation: s.Operation, Outcome: "ready", Status: s}
+}
+
+// Model the real owner's compare-and-swap token, consumed by every admitted
+// clipboard request, including capability and page observations.
+func clipboardReplySequence(t *testing.T) func(sessionservice.RequestMessage) sessionservice.Reply {
+	t.Helper()
+	current := clipboardViewReply()
+	return func(message sessionservice.RequestMessage) sessionservice.Reply {
+		t.Helper()
+		if message.Verb != "status" {
+			if message.Generation != current.Generation || message.Operation != current.Operation {
+				t.Fatalf("clipboard call reused a consumed owner token: %+v", message)
+			}
+			current.Operation = newID(16)
+			current.Status.Operation = current.Operation
+		}
+		return current
+	}
 }
 
 func clipboardFocusPacket(rows, focus int) string {
@@ -70,15 +88,51 @@ func finishClipboardQueued(t *testing.T, d *Controller) {
 	d.finishClipboardView(job{key: clipboardViewJob, result: value, err: err})
 }
 
+func TestClipboardReadAdvancesOnlyMatchingSessionObservation(t *testing.T) {
+	for _, concurrent := range []bool{false, true} {
+		d, _ := observedPowerFixture(t)
+		next := clipboardReplySequence(t)
+		var issued string
+		d.clipboardView.request = func(_ context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
+			r := next(message)
+			if message.Verb == "clipboard-status" {
+				caps := clipboard.DisabledCapabilities()
+				r.ClipboardCapabilities = &caps
+				issued = r.Operation
+			}
+			return r, nil
+		}
+		if err := d.openClipboardHistory(); err != nil {
+			t.Fatal(err)
+		}
+		if concurrent {
+			d.session.snapshot.Operation = newID(16)
+		}
+		before := d.session.snapshot.Operation
+		finishClipboardQueued(t, d)
+		if issued == "" || d.clipboardView.view.operation != issued {
+			t.Fatal("no validated clipboard observation")
+		}
+		want := issued
+		if concurrent {
+			want = before
+		}
+		if d.session.snapshot.Operation != want {
+			t.Fatal("metadata read left a consumed token or replaced a newer observation")
+		}
+	}
+}
+
 func TestClipboardMetadataReadUsesOnlyValidatedPrivateMetadata(t *testing.T) {
 	caps, page := clipboardViewCapabilities(t), clipboardViewPage()
 	var calls []sessionservice.RequestMessage
+	next := clipboardReplySequence(t)
 	request := func(ctx context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
 		if _, ok := ctx.Deadline(); !ok {
 			t.Fatal("unbounded clipboard request")
 		}
 		calls = append(calls, message)
-		reply := clipboardViewReply()
+		reply := next(message)
 		switch message.Verb {
 		case "status":
 		case "clipboard-status":
@@ -97,9 +151,12 @@ func TestClipboardMetadataReadUsesOnlyValidatedPrivateMetadata(t *testing.T) {
 		t.Fatal("metadata read failed", result, err, calls)
 	}
 	for _, call := range calls[1:] {
-		if call.Generation != result.generation || call.Operation != result.operation || call.Validate() != nil {
+		if call.Generation != result.generation || call.Validate() != nil {
 			t.Fatal("request lost current session identity", call)
 		}
+	}
+	if calls[1].Operation != clipboardViewReply().Operation || calls[2].Operation == calls[1].Operation || result.operation == calls[2].Operation {
+		t.Fatal("consumed tokens were not advanced", calls, result)
 	}
 	if *calls[2].ClipboardPage != (clipboard.PageRequest{Epoch: 19, Offset: 0, Limit: 16}) {
 		t.Fatal("page not bounded to configured slots", calls[2])
@@ -113,14 +170,19 @@ func TestClipboardMetadataReadUsesOnlyValidatedPrivateMetadata(t *testing.T) {
 func TestClipboardMetadataMutationFencesAndNoRetry(t *testing.T) {
 	caps, page, status := clipboardViewCapabilities(t), clipboardViewPage(), clipboardViewReply()
 	ref := page.Items[1].Ref
-	for _, mode := range []string{"success", "changed-session", "changed-owner", "blocked", "uncertain", "refused"} {
+	for _, mode := range []string{"success", "changed-session", "changed-operation", "changed-owner", "blocked", "uncertain", "refused"} {
 		t.Run(mode, func(t *testing.T) {
 			var verbs []string
+			next := clipboardReplySequence(t)
 			request := func(_ context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
 				verbs = append(verbs, message.Verb)
-				reply, current := clipboardViewReply(), caps
+				reply, current := next(message), caps
 				if mode == "changed-session" {
 					reply.Generation, reply.Status.Generation = strings.Repeat("e", 32), strings.Repeat("e", 32)
+				}
+				if mode == "changed-operation" && message.Verb == "status" {
+					reply.Operation = newID(16)
+					reply.Status.Operation = reply.Operation
 				}
 				if mode == "changed-owner" {
 					current.Epoch++
@@ -131,6 +193,7 @@ func TestClipboardMetadataMutationFencesAndNoRetry(t *testing.T) {
 				switch message.Verb {
 				case "clipboard-status":
 					reply.ClipboardCapabilities = &current
+					reply.Outcome = current.State
 				case "clipboard-list":
 					reply.ClipboardPage = &page
 				case "clipboard":
@@ -145,6 +208,10 @@ func TestClipboardMetadataMutationFencesAndNoRetry(t *testing.T) {
 						ack.Result = clipboard.Stale
 					}
 					reply.Clipboard = &ack
+					reply.Outcome = "applied"
+					if ack.Result != clipboard.OK {
+						reply.Outcome = "rejected"
+					}
 				}
 				return reply, nil
 			}
@@ -334,11 +401,13 @@ func TestClipboardViewViewportHasDedicatedFormLine(t *testing.T) {
 
 func TestClipboardViewReadOnlyLifecycleAndBoundedAdmission(t *testing.T) {
 	d, commands := fixture(t)
+	next := clipboardReplySequence(t)
 	d.clipboardView.request = func(_ context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
-		reply := clipboardViewReply()
+		reply := next(message)
 		if message.Verb == "clipboard-status" {
 			caps := clipboard.DisabledCapabilities()
 			reply.ClipboardCapabilities = &caps
+			reply.Outcome = caps.State
 		}
 		return reply, nil
 	}
@@ -380,9 +449,10 @@ func TestClipboardMetadataRejectsMalformedRepliesAndCancelledRead(t *testing.T) 
 	for _, malformed := range []string{"session", "capabilities", "page-epoch", "page-size"} {
 		t.Run(malformed, func(t *testing.T) {
 			calls := 0
+			next := clipboardReplySequence(t)
 			request := func(_ context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
 				calls++
-				reply := clipboardViewReply()
+				reply := next(message)
 				if malformed == "session" {
 					reply.Generation = "bad"
 				}
@@ -462,5 +532,60 @@ func TestClipboardClearCapturesDisplayedEpochAndRetiresConfirmation(t *testing.T
 	}
 	if err := d.clipboardControl(confirmation + " confirm-clear"); err == nil {
 		t.Fatal("duplicate confirmation retained authority")
+	}
+}
+
+func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) {
+	for _, mode := range []string{"unchanged-token", "changed-session", "inconsistent-token", "refresh-failed"} {
+		t.Run(mode, func(t *testing.T) {
+			next := clipboardReplySequence(t)
+			calls, mutations := 0, 0
+			status := clipboardViewReply()
+			request := func(_ context.Context, message sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				calls++
+				reply := next(message)
+				switch message.Verb {
+				case "clipboard-status":
+					caps := clipboardViewCapabilities(t)
+					reply.ClipboardCapabilities = &caps
+					if calls == 2 {
+						switch mode {
+						case "unchanged-token":
+							reply.Operation = message.Operation
+							reply.Status.Operation = message.Operation
+						case "changed-session":
+							reply.Generation = newID(16)
+							reply.Status.Generation = reply.Generation
+						case "inconsistent-token":
+							reply.Operation = newID(16)
+						}
+					} else if mode == "refresh-failed" {
+						return sessionservice.Reply{}, errors.New("lost refresh")
+					}
+				case "clipboard":
+					mutations++
+					reply.Outcome = "applied"
+					reply.Clipboard = &clipboard.Reply{Sequence: 7, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}
+				default:
+					if message.Verb != "status" {
+						t.Fatal("unexpected follow-up", message)
+					}
+				}
+				return reply, nil
+			}
+			result, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{
+				generation: status.Generation, operation: status.Operation, epoch: 19,
+				action: &clipboard.Request{Verb: clipboard.Pin, Ref: clipboardViewPage().Items[0].Ref, Value: 1}})
+			if err == nil || result.page != nil {
+				t.Fatal("invalid reply accepted", result, err)
+			}
+			if mode == "refresh-failed" {
+				if mutations != 1 || calls != 4 || result.action == nil || result.action.Result != clipboard.OK {
+					t.Fatal("lost applied result or replayed mutation", result, calls, mutations)
+				}
+			} else if mutations != 0 || calls != 2 {
+				t.Fatal("invalid observation admitted mutation", calls, mutations)
+			}
+		})
 	}
 }

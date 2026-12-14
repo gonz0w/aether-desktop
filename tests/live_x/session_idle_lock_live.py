@@ -13,8 +13,10 @@ import hashlib
 from pathlib import Path
 import time
 
+from legacy_property_live import Event
 from live_x_harness import wait_for_predicate
 from session_providers_live import operation, outcome, reprobe, run_group
+from session_services_live import dismiss_panel
 
 
 class SaverInfo(C.Structure):
@@ -94,6 +96,78 @@ def observe_idle(s, tools):
         time.monotonic() + 5, process=s.process)
     assert len(tools.starts('xlock', 'slock')) == 1 and not tools.powers()
     samples['manual'] = child
+    observe_retry(s, tools, child)
+
+
+def observe_retry(s, tools, child):
+    # The fixture has already recorded its start. Move both names out of
+    # the private PATH while that same foreground child waits for release.
+    for name in ('xlock', 'slock'):
+        (tools.bin / name).rename(tools.root / name)
+    assert reprobe(s)['locker'] == child
+    assert outcome(operation(s, 'lock')) == 'busy'
+    tools.release_and_observe_exit()
+
+    def observed_exit():
+        assert operation(s, 'power-status')['operation']['state'] == 'completed'
+        locker = s.status()['locker']
+        assert locker['generation'] == child['generation'], locker
+        return locker if locker['state'] == 'exited' else None
+
+    exited = wait_for_predicate('last child exit without replacement',
+        observed_exit, time.monotonic() + 6, process=s.process)
+    assert exited['provider'] == 'xlock' and exited.get('retry_unavailable'), exited
+    assert not exited['secure_ready'] and not exited.get('startup_acknowledged')
+    refused = operation(s, 'lock')
+    assert outcome(refused) == 'unavailable', refused
+    assert refused['operation']['result']['locker'] == exited
+    assert len(tools.starts('xlock', 'slock')) == 1
+
+    def current_panel():
+        window = s.form('Session and services')
+        s.x.XSelectInput(s.d, window, 1 << 17)  # StructureNotifyMask
+        s.x.XSync(s.d, 0)
+        return window
+
+    def replacement(previous):
+        s.barrier()
+        wait_for_predicate('previous panel retired',
+            lambda: s.x.XCheckTypedWindowEvent(s.d, previous, 17, C.byref(Event())),
+            time.monotonic() + 5, process=s.process)
+        return current_panel()
+
+    # Opening the panel publishes a pending frame first. Force a complete
+    # status cycle and observe the old frame retire before sending F8.
+    s.command('SendToModule FvwmDesktop session-panel')
+    previous = current_panel()
+    assert observed_exit() == exited
+    panel = replacement(previous)
+    s.capture('no-replacement.png')
+    (tools.root / 'slock').rename(tools.bin / 'slock')
+    s.key(panel, 'F8')
+
+    def rediscovered():
+        locker = s.status()['locker']
+        s.evidence['after_f8'] = locker
+        return locker if locker['state'] == 'installed' else None
+
+    ready = wait_for_predicate('Probe power discovers slock',
+        rediscovered, time.monotonic() + 8, process=s.process)
+    assert ready['provider'] == 'slock' and not ready.get('retry_unavailable')
+    assert not tools.starts('slock')
+    replacement(panel)
+    s.capture('replacement.png')
+    dismiss_panel(s)
+    retry = operation(s, 'lock')
+    assert outcome(retry) == 'started', retry
+    started = retry['operation']['result']['locker']
+    assert started['provider'] == 'slock' and started['generation'] != exited['generation']
+    assert not started['secure_ready'] and not started.get('retry_unavailable')
+    wait_for_predicate('replacement fixture launch', lambda: tools.starts('slock'),
+        time.monotonic() + 5, process=s.process)
+    assert len(tools.starts('xlock', 'slock')) == 2 and not tools.powers()
+    s.evidence['cases']['retry'] = dict(exited=exited, refusal=outcome(refused),
+        rediscovered=ready, started=started)
 
 
 if __name__ == '__main__':
@@ -108,6 +182,7 @@ if __name__ == '__main__':
     args.mfl = args.modules_dir / 'FvwmMFL'
     args.desktop = args.modules_dir / 'FvwmDesktop'
     args.form = args.modules_dir / 'FvwmForm'
+    args.capture = args.modules_dir / 'fvwm-desktop-capture'
     out = args.artifacts_dir.resolve()
     out.mkdir(parents=True, exist_ok=False)
     result = run_group(args, out, 'idle-lock', observe_idle)

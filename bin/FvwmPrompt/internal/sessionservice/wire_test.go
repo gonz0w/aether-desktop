@@ -103,6 +103,21 @@ func TestProviderFieldsAndSecureReadinessAreBounded(t *testing.T) {
 	}
 }
 
+func TestLockerRetryOnlyOnExit(t *testing.T) {
+	locker := LockerObservation{Generation: strings.Repeat("b", 32), State: "exited"}
+	data, err := json.Marshal(locker)
+	if err != nil || strings.Contains(string(data), "retry_unavailable") || locker.Validate() != nil {
+		t.Fatal("unexpected change to ordinary exit", string(data), err)
+	}
+	locker.RetryUnavailable = true
+	for _, state := range []string{"installed", "starting", "running", "unavailable", "exited", "failed"} {
+		locker.State = state
+		if err := locker.Validate(); (err == nil) != (state == "exited") {
+			t.Fatalf("retry flag on %s: %v", state, err)
+		}
+	}
+}
+
 func TestLockerProviderIdentityAndOlderObservations(t *testing.T) {
 	identity := strings.Repeat("b", 32)
 	for _, provider := range []string{"", "xlock", "slock", "xsecurelock"} {

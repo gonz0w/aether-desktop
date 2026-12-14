@@ -270,6 +270,8 @@ type LockerObservation struct {
 	Detail              string `json:"detail,omitempty"`
 	SecureReady         bool   `json:"secure_ready"`
 	StartupAcknowledged bool   `json:"startup_acknowledged,omitempty"`
+	// The exited provider identifies the last attempt, not the next plan.
+	RetryUnavailable bool `json:"retry_unavailable,omitempty"`
 }
 
 func (l LockerObservation) Validate() error {
@@ -278,6 +280,9 @@ func (l LockerObservation) Validate() error {
 	}
 	if l.StartupAcknowledged && (l.State != "running" || l.Provider != "" && l.Provider != "xsecurelock") {
 		return errors.New("invalid locker startup acknowledgment")
+	}
+	if l.RetryUnavailable && l.State != "exited" {
+		return errors.New("invalid locker retry observation")
 	}
 	switch l.Provider {
 	case "", "xlock", "slock", "xsecurelock":

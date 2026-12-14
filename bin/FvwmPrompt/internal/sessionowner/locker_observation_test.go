@@ -94,6 +94,52 @@ func TestLockerProviderSurvivesRediscoveryExitAndRetry(t *testing.T) {
 	}
 }
 
+func TestLockerRetryWithoutProvider(t *testing.T) {
+	state := providerState(t)
+	state.plans.Locker = []string{"/fixture/xlock"}
+	request := providerRequest(state, "lock")
+	if start, reply := state.admit(request, Config{}, false); !start {
+		t.Fatal(reply)
+	}
+	done := make(chan error, 1)
+	running := state.complete(serviceJob{request: request, outcome: "started", locker: &ownedLocker{done: done}}).Status.Locker
+	probe := func(plan []string) {
+		t.Helper()
+		request := providerRequest(state, "power-probe")
+		if start, reply := state.admit(request, Config{}, false); !start {
+			t.Fatal(reply)
+		}
+		plans := state.plans
+		plans.Locker = plan
+		state.complete(serviceJob{request: request, power: state.snapshot.Power, plans: plans, outcome: "ready"})
+	}
+	probe(nil)
+	if start, reply := state.admit(providerRequest(state, "lock"), Config{}, false); start || reply.Outcome != "busy" || reply.Status.Locker != running {
+		t.Fatal("empty probe displaced the running locker", reply)
+	}
+	done <- nil
+	token := state.snapshot.Operation
+	start, reply := state.admit(providerRequest(state, "lock"), Config{}, false)
+	if start || reply.Outcome != "unavailable" || state.snapshot.Operation != token {
+		t.Fatalf("no plan: admitted=%t outcome=%q token changed=%t", start, reply.Outcome, state.snapshot.Operation != token)
+	}
+	exited := reply.Status.Locker
+	if exited.State != "exited" || exited.Provider != "xlock" || exited.Generation != running.Generation || !exited.RetryUnavailable || exited.SecureReady || exited.Validate() != nil {
+		t.Fatal("refusal lost the exited attempt", exited)
+	}
+	probe(nil)
+	if got := state.snapshot.Locker; got.State != "unavailable" || got.RetryUnavailable || got.Validate() != nil {
+		t.Fatal("new discovery retained an old exit", got)
+	}
+	if start, reply := state.admit(providerRequest(state, "lock"), Config{}, false); start || reply.Outcome != "unavailable" {
+		t.Fatal("unavailable locker admitted", reply)
+	}
+	probe([]string{"/fixture/slock"})
+	if start, reply := state.admit(providerRequest(state, "lock"), Config{}, false); !start || state.snapshot.Locker.Provider != "slock" || state.snapshot.Locker.Validate() != nil {
+		t.Fatal("explicit retry after rediscovery failed", reply)
+	}
+}
+
 func TestLockerFailureReasonsRemainDistinct(t *testing.T) {
 	for _, failure := range []struct {
 		name   string

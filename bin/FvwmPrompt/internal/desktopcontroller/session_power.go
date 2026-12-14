@@ -86,6 +86,9 @@ func (d *Controller) sessionAction(action string) sessionActionView {
 		return sessionActionView{detail: "unavailable: session owner unobserved"}
 	}
 	if action == "lock" {
+		if s.Locker.RetryUnavailable {
+			return sessionActionView{detail: "Probe power; protection unconfirmed"}
+		}
 		switch s.Locker.State {
 		case "starting", "running":
 			return sessionActionView{detail: s.Locker.State + "; protection unconfirmed"}

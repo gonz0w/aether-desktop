@@ -995,6 +995,8 @@ Lock looks for xlock, then slock. An owned Linux session also checks for
 xsecurelock if both are absent. If no supported locker is available,
 the Session menu disables Lock and a keyboard request reports unavailable
 protection. No decorative lock window is presented as a security boundary.
+FVWM does not start a locker when the desktop is idle. Display blanking does
+not establish protection, and an explicit Lock request cannot confirm it.
 A portable bundled authentication locker remains separate work. Session-menu
 power off and reboot require confirmation; denied requests are reported.
 Log out requests cooperative application shutdown as described below. Restart FVWM reloads it without closing

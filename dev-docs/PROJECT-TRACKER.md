@@ -98,6 +98,47 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 selection transfer checkpoint — #22
+
+Cam selected [#22](https://github.com/gonz0w/fvwm-x/issues/22) after
+PR483. The lead owns `codex/r1-selection-transfer-checkpoint`.
+Reconcile S01–S16 against current sources and qualify the accumulated
+manager, Script, Form, file and configured clipboard transfer work on
+Linux ARM64. Check independent negotiation, timestamps, INCR, failure
+and flood limits and document each adopted role. Preserve earlier
+results at their original scope. Link S15 and file actions to their
+feature owners. No new manager, capture enablement, UI, persistence,
+locker work, external Xvfb absence retry or release matrix.
+
+Reuse the offline drawing lab and incremental profile, two CPUs,
+3 GiB RAM, 1 GiB incremental guest output and 64 MiB local receipts
+under `builddir/r1-selection-20261214`. Lead retains compact results
+through review and stops the lab after export. Allow ten minutes per
+build or group and one diagnosed correction per failure. Stop on an
+unexplained repeat. Require applicable policy and private-X results,
+source and link checks, separate review and signed integration.
+
+One additional server check addresses the retained PR339 gap. The old
+fixture establishes a selection before probing capability. The installed
+child checks capability before any ownership mutation. Use an explicit
+negative mode on the lab's separate Xorg dummy server with XFIXES off.
+Require independent extension absence, enabled observer refusal, zero
+token, no observer window, orderly close and a responsive server. Keep
+the positive fixture distinct. One 30-second server run only. Retain
+both Xvfb failures and stop if this server cannot supply the profile.
+
+[Current transfer results](verification/VERIFICATION-2026-12-14-SELECTION.md)
+complete the [adopted role register](verification/SELECTION-2026-12-14-ROLES.md)
+for #22. Nine policy and linked tests, twelve private-X runs and nine
+installed file groups with seven jobs passed. Xorg confirmed runtime
+refusal without XFixes. No production change. Keep S15 with #62 and
+installed capture off pending #225 and the clipboard contracts. Keep
+release qualification with the existing support gates.
+
+Codex CLI 0.177.4 was available. Requested product (Terra medium),
+analysis (Astra high) and separate review (Sol high) roles. Backend
+settings were not independently verified.
+
 ## R1 session locker startup — #225
 
 The lead owns [#225](https://github.com/gonz0w/fvwm-x/issues/225) on
@@ -1107,7 +1148,7 @@ Partial work on several issues does not select concurrent batches.
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
 | Early evaluations | See finishing checks | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
-| Session and clipboard | #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
+| Session and clipboard | #225, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Retain the #22 transfer results. Qualify real locker readiness, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
 | Finishing checks | #182, #46, #54, #222 | Finish deferred build and renderer cost comparisons. Reuse shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
@@ -12645,7 +12686,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | DESKTOP-EXPLORE-01 | Deferred exploration / after existing stages 1–8 | Explore additional desktop consumers, display/input controls, network/Bluetooth, full audio/media, devices/power, search/advanced files, choosers/portals, credentials, printing/calendar/capture and richer native layouts after current work. Reuse FILE-ADVANCED/SESSION and other existing owners; no feature implementation, dependency/default selection or release blocker implied. Cross-functional contracts are scoped now under existing CFG/IPC/SESSION/FILE owners; see [shared scope and candidate inventory](decisions/DESKTOP-EXPLORATION-2026-10-06.md). |
 | STANDARDS-01 | P1 / fixed protocol inventory complete; wider audit open | A first-icon WM_STATE zero-XID defect is reproduced and corrected in the atom/expose batch; real first/reused title XID checks and combined 1291-file qualification pass. Maintain requirement-level specification/revision/owner/test/profile/evidence coverage using [STANDARDS.md](STANDARDS.md). The [forty-row protocol register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md) completes root/window/selection requirement inventory and owner handoffs, retaining historical evidence boundaries; other standards areas remain queued. Continue bounded inventories in stage 2; map independent fixtures and CI with VERIFY/COMPAT, reuse passing scoped evidence and assign real gaps to their owners. Required adopted clauses and accurate advertised capabilities are release gates; no blanket compliance badge or endless audit restart. See acceptance below. |
 | EWMH-01 | P1 / bounded desktop publication qualified; broader geometry/roles open | Reconcile ICCCM 2.0/EWMH 1.5 implementation, advertised atoms and independent-client evidence. Classify required vs optional hints, then implement bounded agreed gaps such as partial struts/multi-monitor fullscreen and protocol responsiveness with MONITOR/INPUT/DRAW/DATA owners. No speculative defect claim or parallel geometry authority. The [stage3 audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) independently checks63 advertised atoms, identity/client order/extents and records the reproduced initial empty-work-area gap. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), R01–R12/W01–W12, now separates exact historical checks from unqualified semantics and defines desktop/viewport/work-area acceptance. The bounded [desktop-publication checkpoint](verification/VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) qualifies pager admission, count adoption/refusal and matching dependent arrays. Reserved-edge/dock geometry, multi-monitor root authority and broader clauses remain open; stage5 follows interaction/publication contracts. |
-| SELECTION-01 | P1 manager handoff locally qualified; broader roles/transfer open | Qualify adopted ICCCM clipboard/selection roles and define participating native XDND targets. Reuse bounded DATA-01 transport and INPUT/PROC ownership; test chunks, timestamps, cancellation, owner death, malformed/flood input and independent clients. CLIPBOARD-01 separately scopes a configurable manager consumer, asynchronous text/image roles and CLIPBOARD_MANAGER/SAVE_TARGETS adoption; this audit alone implies no daemon, generic WM drag interception or dropped-file autorun. The [stage3 role audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) separates core WM_Sn, Script PRIMARY/private messages, Form cut buffers and future desktop roles. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), S01–S16, records owner/target/requestor checks and the source-found missing MANAGER owner-window field. Required Script owner targets, INCR and broader manager ownership/target coverage remain open; the startup handoff subset is locally qualified in [PR145](verification/VERIFICATION-2026-10-21-MANAGER-HANDOFF.md). Remaining bounded role/transfer adoption follows stage5; later desktop services retain their own stages. |
+| SELECTION-01 | P1 / adopted R1 roles qualified | [S01–S16](verification/SELECTION-2026-12-14-ROLES.md) and [source-bound transfer results](verification/VERIFICATION-2026-12-14-SELECTION.md) cover the core, Script, Form, file-only clipboard/XDND and configured capture. S15 is conditional under #62. File actions remain with #65/#67/#68. Release and hardware gates remain separate. |
 | XDG-01 | Done / #56 closed by merged PR301; all four frozen criteria qualified | Exact adopted Desktop Entry Exec/field-code parsing, lookup/visibility/localization/actions, startup notification, base-directory rules, MIME application roles and inherited icon lookup. Reuse launcher/UTIL/PROC/parser contracts and existing providers; preserve legacy FVWM paths. Native independent fixtures, safe literal arguments, absent providers and installed-platform acceptance. Stage 5 after underlying parser/process work; autostart remains SESSION-01-owned. |
 | TEXT-01 | In progress / grapheme and IME subsets qualified; retained shaping candidate qualified, production adoption open | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
 | SETTINGS-01 | P2 / complete; closed on merged PR319 | Publish supported CFG-01 preferences through native XSETTINGS/X resources and, when enabled, the selected settings portal path. Single ownership, typed bounded updates, serials, restart and actual toolkit/browser observations; do not claim every toolkit obeys every key. Native bridge in stage 6 after CFG/session contracts; optional bridge in stage 7 with SESSION-02. GTK/Qt theme creation remains deferred. |

@@ -123,6 +123,11 @@ W03 is project-wide input validation, not a fabricated single EWMH clause.
 
 ## Selection owners, requestors and consumers
 
+The [December role map](SELECTION-2026-12-14-ROLES.md) and
+[current results](VERIFICATION-2026-12-14-SELECTION.md) close the
+adopted R1 rows for #22. The table preserves earlier observations
+and broader conformance limits at their original scope.
+
 Owner: SELECTION-01 / DATA-01, with INPUT-01 for bounded servicing and
 CLIPBOARD-01 / FILE-VIEW-01 for later services. Sources:
 [icccm2.c](../../fvwm/icccm2.c),
@@ -161,12 +166,11 @@ three runtime repairs. This is not an exploit claim. The inventory receipt
 above remains the historical inspected source; the manager report records the
 later runtime inputs, peer cases and explicit remaining coverage.
 
-The [current frozen role/source record](SELECTION-2026-11-01-ROLES.json) composes
-adopted participants without turning S15 into an implicit clipboard-manager
-adoption. S16 retains its file-only participants and original source/profile
-boundaries. Q67's two service checks and the Script sanitizer clean-exit failure
-remain explicit separate gaps. New core continuations are compiled, not yet
-runtime-qualified.
+The [frozen role/source record](SELECTION-2026-11-01-ROLES.json)
+retains the original hashes. S15 stays with the clipboard feature.
+S16 covers only file transfers. The [shared continuation](VERIFICATION-2026-11-01-CONTENT-SHARED.md)
+records the subsequent core and Script runtime results and links
+the completed Q67 service checks.
 
 ## Bounded handoff and acceptance
 

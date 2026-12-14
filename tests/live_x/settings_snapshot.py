@@ -3,6 +3,21 @@
 # the Free Software Foundation; either version 2, or any later version.
 """Resolve documented public settings metadata; standalone records need no merge."""
 
+# Independent public schema shared by the MFL and real session consumers.
+EXPECTED_SETTINGS = frozenset({'palette', 'appearance', 'day', 'night',
+    'transparency', 'motion', 'keep_wallpaper', 'launcher_opacity',
+    'wallpaper_palette', 'wallpaper_appearance', 'contrast',
+    'session_bus', 'session_notifications', 'notification_dnd',
+    'session_power', 'tray_enabled', 'tray_gap', 'tray_padding',
+    'tray_orientation', 'tray_modern', 'tray_icon_size',
+    'native_settings_enabled', 'application_font', 'icon_theme',
+    'cursor_theme', 'cursor_size', 'desktop_font', 'desktop_density',
+    'desktop_border', 'desktop_icon_theme', 'desktop_style',
+    'launcher_font', 'launcher_title_font', 'form_font',
+    'form_input_font', 'form_button_font', 'launcher_density',
+    'form_density'})
+
+
 def expanded_settings(snapshot):
     result = dict(snapshot)
     if 'settings' not in result:

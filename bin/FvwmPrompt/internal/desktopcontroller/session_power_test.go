@@ -218,3 +218,28 @@ func TestObservedOwnerLossCannotSelectDirectNativeFallback(t *testing.T) {
 		t.Fatal("observed owner loss selected direct native fallback")
 	}
 }
+
+func TestPowerPanelShowsFullOutcomeAndReprobeHint(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	for _, verb := range []string{"poweroff", "reboot"} {
+		for outcome, want := range map[string]string{
+			"denied":                  "denied",
+			"authentication-required": "requires authentication",
+			"outcome-unconfirmed":     "outcome unknown. No retry.",
+			"requested":               "requested. Completion unconfirmed.",
+		} {
+			msg := sessionOutcomeMessage(verb, outcome)
+			if sessionPanelText(msg) != msg || !strings.Contains(msg, title(verb)+" "+want) {
+				t.Fatal(outcome, msg)
+			}
+			d.session.snapshot.Power.State = outcome
+			for _, action := range []string{"poweroff", "reboot"} {
+				view := d.sessionAction(action)
+				row := title(action) + ": " + view.detail
+				if view.allowed || sessionPanelText(row) != row || view.detail != "probe power to check permission" {
+					t.Fatal(verb, outcome, row)
+				}
+			}
+		}
+	}
+}

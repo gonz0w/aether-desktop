@@ -57,7 +57,19 @@ func sessionOutcomeMessage(verb, outcome string) string {
 		return "Suspend unavailable: secure readiness unconfirmed."
 	}
 	if verb == "power-probe" {
-		return "Power provider observed; permission is per action."
+		return "Power probe complete. Check each action."
+	}
+	if verb == "poweroff" || verb == "reboot" {
+		switch outcome {
+		case "denied":
+			return title(verb) + " denied."
+		case "authentication-required":
+			return title(verb) + " requires authentication."
+		case "outcome-unconfirmed":
+			return title(verb) + " outcome unknown. No retry."
+		case "requested":
+			return title(verb) + " requested. Completion unconfirmed."
+		}
 	}
 	return title(verb) + ": " + shortSessionText(outcome, 32) + "; completion unconfirmed."
 }
@@ -67,7 +79,7 @@ func sessionOutcomeMessage(verb, outcome string) string {
 // login1's explicit yes is the sole authorization for its power mutation.
 func (d *Controller) sessionAction(action string) sessionActionView {
 	if action == "suspend" {
-		return sessionActionView{detail: "unavailable: secure readiness unconfirmed"}
+		return sessionActionView{detail: "blocked, secure readiness unconfirmed"}
 	}
 	s := d.session.snapshot
 	if s == nil {
@@ -87,14 +99,21 @@ func (d *Controller) sessionAction(action string) sessionActionView {
 		return sessionActionView{detail: "unavailable: policy handshake pending"}
 	}
 	if s.Power.State != "ready" {
-		return sessionActionView{detail: s.Power.State + "; refresh provider"}
+		// The last request outcome is shared across actions. Only a
+		// fresh probe can speak for each action independently.
+		switch s.Power.State {
+		case "unavailable", "failed":
+			return sessionActionView{detail: s.Power.State + ". Probe power again."}
+		default:
+			return sessionActionView{detail: "probe power to check permission"}
+		}
 	}
 	for _, c := range s.Power.Capabilities {
 		if c.Action != action {
 			continue
 		}
 		if s.Power.Provider == "portable" && c.Permission == "unknown" {
-			return sessionActionView{allowed: true, detail: "authorization unknown; request-capable"}
+			return sessionActionView{allowed: true, detail: "authorization unknown, can request"}
 		}
 		if c.Permission == "yes" {
 			return sessionActionView{allowed: true, detail: "available"}

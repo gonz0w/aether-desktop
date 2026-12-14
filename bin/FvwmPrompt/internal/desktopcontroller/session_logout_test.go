@@ -64,6 +64,10 @@ func TestLogoutCollectsCompleteSnapshotBeforeAnyDeleteAndNeverRetries(t *testing
 	if l.phase != "waiting" || strings.Count(literalCommands(t, *commands), " delete ") != 2 {
 		t.Fatal("not waiting or retried")
 	}
+	if !strings.Contains(literalCommands(t, *commands), "Logout: 1 app pending. No force or retry.") ||
+		!strings.Contains(l.message, "no force-close or retry") {
+		t.Fatal("missing panel or status assurance", l.panelMessage(), l.message)
+	}
 	l.nextPoll = time.Now().Add(-time.Second)
 	d.sessionTick()
 	logoutResponse(t, d, success(logoutPageFixture(0, 0, nil)))
@@ -198,5 +202,17 @@ func TestLogoutPagedGenerationAndTypedOperationCancellation(t *testing.T) {
 	changed["generation"] = strings.Repeat("c", 48)
 	if _, err := l.addPage(changed); err == nil {
 		t.Fatal("mixed-generation pages admitted")
+	}
+}
+
+func TestLogoutPanelKeepsWaitingAssuranceWithinRow(t *testing.T) {
+	l := sessionLogout{phase: "waiting", waitingCount: logoutClientLimit}
+	row := "Logout: " + l.panelMessage()
+	if sessionPanelText(row) != row || !strings.Contains(row, "apps pending. No force or retry.") {
+		t.Fatal(row)
+	}
+	l.phase, l.message = "cancelled", "Logout cancelled."
+	if l.panelMessage() != l.message {
+		t.Fatal("stale waiting count after cancellation")
 	}
 }

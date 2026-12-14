@@ -7,6 +7,7 @@ package desktopcontroller
 
 import (
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -27,6 +28,7 @@ type previewControl struct {
 	saved                   *previewSnapshot
 	editor                  *draft
 	resource                *resourceCandidate
+	record                  *operation
 }
 type previewPending struct {
 	phase, serial string
@@ -231,6 +233,9 @@ func (p *preview) action(view, op string) error {
 	if p.recovering || p.blocked || p.control == nil || p.control.view != view || p.control.lease == "" || (op != "confirm" && op != "revert" && op != "save") {
 		return errors.New("Preview controls are stale")
 	}
+	if p.control.record != nil && (!p.decisionOpen() || op == "confirm") {
+		return errors.New("Saved preview requires an open Save or Cancel decision")
+	}
 	if p.control.resource != nil && (op == "confirm" || op == "save" && p.control.resource.state != "active") {
 		return errors.New("Resource preview is not ready to save")
 	}
@@ -248,9 +253,11 @@ func (p *preview) action(view, op string) error {
 		if p.queued != "revert" {
 			p.queued = op
 		}
-		return nil
+	} else if err := p.request(op); err != nil {
+		return err
 	}
-	return p.request(op)
+	p.observeDecision("closed")
+	return nil
 }
 func (p *preview) finish(message string, abandon, committed bool) {
 	// A resource abandon is asynchronous. Keep its actor/view and reply channel
@@ -262,6 +269,7 @@ func (p *preview) finish(message string, abandon, committed bool) {
 			return
 		}
 		p.recovering = true
+		p.observeDecision("closed")
 		p.pending, p.queued = nil, ""
 		p.desktop.emit("KillModule FvwmForm SlatePreview-" + p.desktop.instance)
 		p.desktop.notice("Recovering preview resources; theme publication is deferred.")
@@ -271,6 +279,7 @@ func (p *preview) finish(message string, abandon, committed bool) {
 		}
 		return
 	}
+	p.finishOperation("unconfirmed", "unknown", false)
 	var e *draft
 	if p.control != nil {
 		e = p.control.editor
@@ -292,13 +301,18 @@ func (p *preview) finish(message string, abandon, committed bool) {
 }
 func (p *preview) show() error {
 	lines, err := desktopsettings.Preview(p.desktop.instance, p.control.view, p.control.opacity, p.control.saved != nil)
-	if p.control.resource != nil {
+	if p.control.record != nil && p.control.resource == nil {
+		lines, err = desktopsettings.ResourcePreview(p.desktop.instance, p.control.view, "launcher_opacity", p.control.opacity)
+	} else if p.control.resource != nil {
 		lines, err = desktopsettings.ResourcePreview(p.desktop.instance, p.control.view, p.control.resource.key, p.control.resource.value)
 	}
 	if err != nil {
 		return err
 	}
 	p.desktop.form("SlatePreview-"+p.desktop.instance, lines, false)
+	if p.desktop.fatal == nil {
+		p.observeDecision("native")
+	}
 	return p.desktop.fatal
 }
 func (p *preview) reply(message string) {
@@ -382,6 +396,15 @@ func (p *preview) acceptReply(fields []string) error {
 		return errors.New("Invalid preview scope")
 	}
 	state := stringAt(result, "state")
+	if p.control.record != nil {
+		lease, generation := stringAt(result, "lease"), stringAt(result, "generation")
+		if result["target"] != "SlateLauncherStyle" || result["preview_opacity"] != json.Number(strconv.Itoa(p.control.opacity)) ||
+			!identity(lease, 48) || (p.control.lease != "" && lease != p.control.lease) ||
+			(state == "active" && (phase != "start" && (phase != "query" || generation != p.control.generation))) ||
+			(state == "confirmed" && (phase != "save" || generation != p.control.generation || result["recovery"] != "kept")) {
+			return errors.New("Mismatched saved opacity reply")
+		}
+	}
 	if state == "active" {
 		generation, lease := stringAt(result, "generation"), stringAt(result, "lease")
 		if !identity(generation, 48) || !identity(lease, 48) {
@@ -398,6 +421,9 @@ func (p *preview) acceptReply(fields []string) error {
 			op := p.queued
 			p.queued = ""
 			if err := p.request(op); err != nil {
+				if p.control.record != nil {
+					return err
+				}
 				p.desktop.notice(err.Error())
 			}
 		}
@@ -408,13 +434,20 @@ func (p *preview) acceptReply(fields []string) error {
 		if err := p.desktop.savePreview(p.control); err != nil {
 			p.desktop.changed(newID(16))
 			_ = p.desktop.settingsMenu("all")
+			p.finishOperation("confirmed", "kept", false)
 			p.finish("Runtime opacity kept; preference was not saved. Reload settings before retrying.", false, false)
 		} else {
 			p.desktop.changed(generation)
 			_ = p.desktop.settingsMenu("all")
+			p.finishOperation("confirmed", "kept", true)
 			p.finish("Launcher opacity saved. Runtime confirmation completed; rendering is unobserved.", false, true)
 		}
 		return nil
+	}
+	if result["recovery"] == "restored" && (state == "reverted" || state == "expired" || state == "abandoned") {
+		p.finishOperation(state, "restored", false)
+	} else if result["recovery"] == "refused-conflict" && state == "conflicted" {
+		p.finishOperation(state, "refused-conflict", false)
 	}
 	message := map[string]string{"confirmed": "Menu opacity kept for this runtime; preferences unchanged.", "reverted": "Previous menu opacity restored.",
 		"expired": "Preview expired; previous menu opacity restored.", "conflicted": "Appearance changed elsewhere; automatic restore refused.", "abandoned": "Previous menu opacity restored."}[state]

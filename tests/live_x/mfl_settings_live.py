@@ -146,7 +146,10 @@ def run(args):
                 'tray_orientation', 'tray_modern', 'tray_icon_size',
                 'native_settings_enabled', 'application_font', 'icon_theme',
                 'cursor_theme', 'cursor_size', 'desktop_font', 'desktop_density',
-                'desktop_border', 'desktop_icon_theme'}
+                'desktop_border', 'desktop_icon_theme', 'desktop_style',
+                'launcher_font', 'launcher_title_font', 'form_font',
+                'form_input_font', 'form_button_font', 'launcher_density',
+                'form_density'}
             assert set(snapshot['settings']) == expected_settings, snapshot
             assert snapshot['persistence_error'] is None, snapshot
             for key, item in snapshot['settings'].items():
@@ -212,6 +215,8 @@ def run(args):
             reader.send(frame('restrict', method='set_mode', mode='read-only'))
             reply(reader, 'restrict')
             observed = query(reader)
+            action('preview', observed['generation'], expected='read_only',
+                   c=reader, values={'palette': 'ink'})
             action('set', observed['generation'], expected='read_only', c=reader,
                    values={'palette': 'ink'})
             assert not state.exists()
@@ -279,7 +284,7 @@ def run(args):
 
             numeric = action('set', changed['generation'], values={'launcher_opacity': 73})
             assert numeric['settings']['launcher_opacity']['saved'] == 73
-            assert json.loads(state.read_text())['schema_version'] == 11
+            assert json.loads(state.read_text())['schema_version'] == 12
             before_numeric = state.read_bytes()
             for invalid in [True, 73.5, -1, 101, '73']:
                 action('set', numeric['generation'], values={'launcher_opacity': invalid},
@@ -287,7 +292,7 @@ def run(args):
                 assert state.read_bytes() == before_numeric
             action('reset', numeric['generation'], scope='launcher_opacity')
             changed = query(provider=snapshot['provider'])
-            evidence['typed_integer_setting'] = dict(saved=73, schema=11,
+            evidence['typed_integer_setting'] = dict(saved=73, schema=12,
                 malformed_refused=True, reset=94)
             saved = state.read_bytes()
             assert json.loads(saved)['palette'] == 'grove'
@@ -356,7 +361,7 @@ def run(args):
                 time.monotonic() + 5, process=core)
             writer.send(frame('cancelled-write', resource='settings',
                               provider=snapshot['provider']))
-            reloaded = reply(writer, 'cancelled-write')
+            reloaded = expanded_settings(reply(writer, 'cancelled-write'))
             assert reloaded['settings']['palette']['effective'] == 'dune'
             writer.send(b'KillModule FvwmDesktop\nModule FvwmDesktop\n')
             writer.echo('settings-restart-submitted')

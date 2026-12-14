@@ -230,6 +230,12 @@ autostart is unavailable for that login and a diagnostic explains why. The WM
 remains usable; no fixed sleep substitutes for readiness, and later Restart does
 not replay autostart.
 
+When initial acknowledgment fails, the initial power and locker discovery
+is reported unavailable. An explicit power probe can obtain a fresh observation.
+The failure does not erase a separate explicit probe, changed power policy or
+an already observed locker. Discovery and an observed process do not establish
+locker protection.
+
 == XDG AUTOSTART
 
 The parent runs one isolated acquisition worker after acknowledgment. It reads
@@ -254,6 +260,10 @@ observed executable to an absolute path. Files and directories can still change
 before launch; this observation is not an immutable executable identity.
 A launch result means started, not ready; exits, failed launches and skipped
 entries have distinct diagnostics. Per-application errors do not block login.
+The applications observation reports failures when all attempts fail and also
+when some independent applications are still running. Failed attempts remain
+visible after observed children exit. The session owner does not claim their
+readiness or termination ownership.
 
 The scan admits at most sixteen configuration roots, 1024 observed directory
 entries per root, 256 winning desktop entries, 256 KiB per file and 8 MiB total

@@ -183,6 +183,10 @@ static bool settings_request(struct mfl_request *request,
 		    seen == (action_fields | VALUES) &&
 		    settings_values(values[8]))
 			request->kind = MFL_REQUEST_SETTINGS_SET;
+		else if (strcmp(operation, "preview") == 0 &&
+		    seen == (action_fields | VALUES) &&
+		    settings_values(values[8]) && !values[8]->child->next)
+			request->kind = MFL_REQUEST_SETTINGS_PREVIEW;
 		else if (strcmp(operation, "reset") == 0 &&
 		    seen == (action_fields | SCOPE) &&
 		    bounded_string(values[5], 64))
@@ -205,7 +209,8 @@ static bool settings_request(struct mfl_request *request,
 	    !cJSON_AddStringToObject(payload, "provider", values[9]->valuestring))
 		goto out;
 	if (request->kind == MFL_REQUEST_SETTINGS_SET ||
-	    request->kind == MFL_REQUEST_SETTINGS_VALIDATE)
+	    request->kind == MFL_REQUEST_SETTINGS_VALIDATE ||
+	    request->kind == MFL_REQUEST_SETTINGS_PREVIEW)
 	{
 		copy = cJSON_Duplicate(values[8], true);
 		if (!copy || !cJSON_AddItemToObject(payload, "values", copy))
@@ -1249,6 +1254,9 @@ cJSON *mfl_request_pending_result(const struct mfl_pending_request *pending,
 		case MFL_REQUEST_SETTINGS_VALIDATE:
 			operation = "validate";
 			break;
+		case MFL_REQUEST_SETTINGS_PREVIEW:
+			operation = "preview";
+			break;
 		case MFL_REQUEST_BARRIER:
 			operation = "barrier";
 			break;
@@ -1493,6 +1501,7 @@ bool mfl_request_is_settings(enum mfl_request_kind kind)
 		kind <= MFL_REQUEST_SETTINGS_VALIDATE) ||
 		kind == MFL_REQUEST_PROVIDER ||
 		kind == MFL_REQUEST_SESSION_QUERY ||
+		kind == MFL_REQUEST_SETTINGS_PREVIEW ||
 		(kind >= MFL_REQUEST_OPERATION_QUERY &&
 		 kind <= MFL_REQUEST_OPERATION_CANCEL);
 }
@@ -1505,6 +1514,7 @@ bool mfl_request_is_action(enum mfl_request_kind kind)
 		 kind <= MFL_REQUEST_SESSION_XSMP) ||
 		(kind >= MFL_REQUEST_SETTINGS_SET &&
 		kind <= MFL_REQUEST_SETTINGS_RELOAD) ||
+		kind == MFL_REQUEST_SETTINGS_PREVIEW ||
 		kind == MFL_REQUEST_OPERATION_START ||
 		kind == MFL_REQUEST_OPERATION_CANCEL ||
 		kind == MFL_REQUEST_PREVIEW_START ||

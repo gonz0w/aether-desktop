@@ -1082,6 +1082,7 @@ client_local_result(struct client *c, enum mfl_request_kind kind)
 		    !cJSON_AddStringToObject(result, "cancellation",
 			"wait-only") ||
 		    !cJSON_AddBoolToObject(result, "applied_command_results", false) ||
+		    !cJSON_AddBoolToObject(result, "saved_preference_preview", true) ||
 		    !cJSON_AddStringToObject(result, "settings_provider", "FvwmDesktop") ||
 		    !cJSON_AddStringToObject(result, "settings_provider_availability",
 			"on-request") ||

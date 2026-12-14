@@ -10,7 +10,8 @@ Our [future direction](dev-docs/decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
 explores project spaces, optional agents, voice, touch and tools you
 can create from repeated actions. Everyday work stays usable offline.
 
-- Session controls, scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).
+- [Session controls](dev-docs/verification/VERIFICATION-2026-12-13-BSD-INSTALLED-SESSION.md),
+  scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).
 - [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md),
   [graphemes](INSTALL.md#optional-grapheme-editing) and
   [AT-SPI](dev-docs/verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md).

@@ -563,11 +563,14 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         next((command for command in desktop_commands(records)[before:]
               if command.startswith('SendToModule FvwmDesktop clipboard-control ')
               and ' pin ' in command), None), time.monotonic() + 5, process=core)
-    def mutations():
+
+    def fixture_requests():
         path = root / 'requests.jsonl'
         assert path.stat().st_size < 1024 * 1024
-        requests = [json.loads(line) for line in path.read_text().splitlines()]
-        return [request for request in requests if request['verb'] == 'clipboard']
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+    def mutations():
+        return [request for request in fixture_requests() if request['verb'] == 'clipboard']
 
     old_requests = mutations()
     current_view = assistive.record(CLIPBOARD_TITLE)
@@ -659,7 +662,13 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         any(n.get_role() == assistive.Atspi.Role.LIST and n.get_child_count() == 0 for n in tree[2]) and
         any(n.get_role() == assistive.Atspi.Role.PUSH_BUTTON and n.get_name() == 'Clear history (F9)' for n in tree[2]))
+    # With the replacement Form idle, one CLI observation must continue
+    # from the capability reply without rediscovering a session mid-page.
+    start = len(fixture_requests())
     assert cli_page()['items'] == []
+    verbs = [entry['verb'] for entry in fixture_requests()[start:]]
+    assert verbs == ['status', 'clipboard-status', 'clipboard-list'], verbs
+    result['cli_page_requests'] = verbs
     result['controls'].append(control('lock'))
     view.key('F5')
     blocked = assistive.wait(CLIPBOARD_TITLE, lambda tree:

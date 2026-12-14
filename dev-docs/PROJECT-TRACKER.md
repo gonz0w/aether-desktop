@@ -98,6 +98,43 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 file and clipboard operation audit — #70
+
+The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) on
+`codex/r1-file-clipboard-operations` from PR478. Trace file worker
+admission, disconnect, recovery, cancellation and retention alongside
+the session clipboard consumers' identity, stale response and no-replay
+rules. Verify the existing file job boundary, preserve separate payload
+owners and address reproduced gaps in this contract only. No file job
+redesign, new capture path or broad transport changes. Retain PR478
+session coverage for #72. Keep #222 flagged, AMD64 deferred, #43/#80
+parked and installed profiles and release qualification separate.
+
+Require focused policy checks, a private Linux ARM64 X witness for
+affected integration, existing evidence where inputs match, local
+repository checks, signed integration and separate review. Allow one
+diagnosed correction per failed gate. Stop on an unexplained repeat.
+The lead retains compact evidence in `builddir/r1-file-clipboard-20261213`
+(256 MiB) through review. Use the offline two-CPU ARM64 lab for up to
+20 minutes of execution with `/tmp/r1-file-clipboard-20261213` (1 GiB).
+Reuse incremental builds. Review temporary output at handoff. No new
+VM disks, actual session clipboard or physical hardware.
+
+The [consumer audit](verification/VERIFICATION-2026-12-13-FILE-CLIPBOARD-OPERATIONS.md)
+reproduced a second status lookup in the clipboard CLI. Listing now
+uses one session and follows its capability reply token. The real
+browser client reconnected to a blocked worker and recovered, cancelled
+and retired its result. The full browser driver, eight native file
+operations, clipboard metadata with AT-SPI, Go vet and ordinary and
+race tests passed on the Linux ARM64 guest.
+
+Keep #70 open. Next check the remaining transport and legacy command
+evidence, including the missing settings echo in the original job
+fixture. The job check now observes the typed settings result. Pair
+remaining sanitizer and installed schema, example and manual checks
+with #72 installed profiles where applicable. Preserve the known
+localization failure with #80.
+
 ## R1 session provider and logout checkpoint — #70 and #72
 
 The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and
@@ -12448,8 +12485,8 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | BUTTON-02 | P2 / merged PR150; locally qualified atomic groups | Complete bounded dynamic button updates, including enabled/selected/focus and hover/pressed colorset assignments. Validate a whole per-module update before applying it and repaint once; reject invalid updates without partial mutation. See the configuration/module backlog below. |
 | CFG-01 | Done / #60 closed by merged PR321 | Typed desktop settings registry and a configuration-center consumer using existing modules/runtime. Define defaults, ranges, choices, descriptions, capabilities and reset behavior; keep persisted preferences data-only, private and atomic. See the configuration/module backlog below. |
 | CFG-02 | Done / #61 closed by merged PR268 | Source-aware configuration diagnostics and non-executing validation of supported declarative syntax. Owned runtime source/span/include diagnostics and selected Desktop errors, frozen literal checking and complete paged reports pass the affected six-target/eight-profile closeout. Explicit dynamic/enclosing-origin limits remain. [Results](verification/VERIFICATION-2026-10-26-CONFIGURATION-DIAGNOSTICS.md). |
-| IPC-02 | P2 / In progress. [Session reply checks](verification/VERIFICATION-2026-12-13-SESSION-REPLIES.md) passed. Other domains remain open. | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
-| SESSION-01 | P2 / In progress. Owned bus lifetime merged in PR308. [Session reply checks](verification/VERIFICATION-2026-12-13-SESSION-REPLIES.md) passed. Broader acceptance open. | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
+| IPC-02 | P2 / In progress. [Four consumer paths](verification/VERIFICATION-2026-12-13-FILE-CLIPBOARD-OPERATIONS.md) checked. Transport and installed evidence remain open. | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
+| SESSION-01 | P2 / In progress. Owned bus lifetime merged in PR308. [Provider, restart and logout checks](verification/VERIFICATION-2026-12-13-SESSION-PROVIDERS.md) passed. Installed profiles remain open. | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | SESSION-02 | P2 / In progress; optional client/power merged; owned-bus lifetime candidate, broader adapters/qualification open | Comprehensive D-Bus extension of SESSION-01 using the same settings/actions/UI and one documented opt-in: reuse or explicitly create an owned session bus before child startup, honest no-bus fallback, available login1/elogind/inhibitor adapters, native notification/tray integration and configurations for already installed selected agents/portal backends. Select the shared optional dependency contract before NOTIFY/TRAY protocol adoption; qualify enabled/disabled installs, ownership, restart/logout and OS-specific capabilities. No system-bus startup, separate settings store or implicit package installation. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | NOTIFY-01 | Done / #76 closed by merged PR311; frozen component acceptance complete | Native process-isolated notifications with the freedesktop interface, bounded popups/history/actions, do-not-disturb and live palette/settings updates. Reuse shared primitives/CFG-01/IPC-02; define optional D-Bus feature/dependency policy before adoption, preserve the minimal baseline and respect existing servers. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |
 | TRAY-01 | P2 / Done; completion merged in PR314 | Native tray host: XEmbed checkpoint followed by StatusNotifier/application-menu checkpoint; dynamic icon/layout/visibility settings and adaptive bar integration. Bound foreign-client data/lifetimes and respect existing owners. Follow NOTIFY-01 and shared desktop primitives; modern D-Bus support retains its dependency gate. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |

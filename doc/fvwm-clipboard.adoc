@@ -75,6 +75,10 @@ remain separate work.
   the limit defaults to 16 and must be from 1 through 16. A page can contain
   fewer items than the limit when slots are empty. Use the returned page
   position to continue. A slot is a page position, not an item identity.
+  Each invocation requests one page from the session that reported the
+  capabilities. If the session changes or the request token expires during
+  that read, the command fails without printing a partial page. Run *list*
+  again to start a fresh observation.
 
 *pin* | *unpin* | *remove*::
   Act on the exact item reference supplied by *--epoch*, *--item* and

@@ -107,19 +107,27 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
+	fail := func(err error) int { fmt.Fprintln(diagnostics, "fvwm-clipboard:", err); return 1 }
+	status, err := request(ctx, sessionservice.RequestMessage{Version: sessionservice.Version, Verb: "status"})
+	if err != nil {
+		return fail(errors.New("session control request failed"))
+	}
+	if !sessionservice.Identity(status.Generation) || !sessionservice.Identity(status.Operation) {
+		return fail(errors.New("invalid session control identity"))
+	}
+	generation, operation := status.Generation, status.Operation
 	call := func(message sessionservice.RequestMessage) (sessionservice.Reply, error) {
-		status, err := request(ctx, sessionservice.RequestMessage{Version: sessionservice.Version, Verb: "status"})
-		if err != nil {
-			return sessionservice.Reply{}, errors.New("session control request failed")
-		}
-		if !sessionservice.Identity(status.Generation) || !sessionservice.Identity(status.Operation) {
-			return sessionservice.Reply{}, errors.New("invalid session control identity")
-		}
-		message.Version, message.Generation, message.Operation = sessionservice.Version, status.Generation, status.Operation
+		message.Version, message.Generation, message.Operation = sessionservice.Version, generation, operation
 		reply, err := request(ctx, message)
 		if err != nil {
 			return sessionservice.Reply{}, errors.New("session control request failed")
 		}
+		// Request validates the wire reply. Continue this observation with
+		// the next token from the same owner.
+		if reply.Generation != generation || !sessionservice.Identity(reply.Operation) || reply.Operation == operation {
+			return sessionservice.Reply{}, errors.New("session control reply unavailable or stale")
+		}
+		operation = reply.Operation
 		return reply, nil
 	}
 	emit := func(value any, success bool) int {
@@ -142,7 +150,6 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		}
 		return reply.ClipboardCapabilities, nil
 	}
-	fail := func(err error) int { fmt.Fprintln(diagnostics, "fvwm-clipboard:", err); return 1 }
 	if opt.command == "status" || opt.command == "list" {
 		caps, err := capabilities()
 		if err != nil {

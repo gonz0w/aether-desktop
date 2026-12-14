@@ -1324,6 +1324,11 @@ interactive=false. No authentication or inhibitor bypass is provided.
 Locker contains its own `generation`, `state`, bounded `detail` and
 `secure_ready: false`. Installed, starting, running, exited and failed are
 process/discovery observations, never evidence that the screen is protected.
+On an owned Linux session, refresh with `power-status` to read a new
+observation after Lock. The optional `startup_acknowledged` field is
+true only while the observed XSecureLock child is running and its startup
+callback was received within five seconds. An absent field means no such
+observation. Neither callback nor exit proves authenticated unlock.
 The parent retains its actual locker across desktop/controller and ordinary WM
 Restart, refuses duplicates while pending/running and does not terminate it on
 request loss, deadline or WM exit. Coordinated suspend remains unavailable

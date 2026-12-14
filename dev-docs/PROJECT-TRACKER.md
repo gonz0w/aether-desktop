@@ -98,6 +98,40 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 session locker startup — #225
+
+The lead owns [#225](https://github.com/gonz0w/fvwm-x/issues/225) on
+`codex/r1-session-locker-startup` from PR482. Check manual Lock from
+the owned Linux session with XSecureLock as a last fixed fallback after
+xlock and slock. Keep the direct desktop and BSD choices unchanged.
+Observe the provider's one-shot callback separately from process
+lifetime. Bound the wait and reject missing or late callbacks. Reap
+only the direct child even when descendants retain output descriptors.
+Verify contention, refusal, exit, retry and duplicate admission on
+private Xvfb. Keep secure readiness false, suspend refused and installed
+clipboard capture off. No new settings, authentication, actual power
+action or idle policy. Reuse PR427–428, PR478 and PR481–482 at their
+recorded scope. Keep #222 flagged, AMD64 deferred and #43/#80 parked.
+
+Use the retained ARM64 labs serially, two CPUs, at most 3 GiB RAM,
+1 GiB incremental guest output and 128 MiB local receipts under
+`builddir/r1-session-locker-20261213`. Reuse installed products and the
+existing provider package. Stop owned guests after export and retain
+compact evidence through review. Bound each run to five minutes with
+one diagnosed correction per failed check. Stop on unexplained repeat.
+Require focused Go checks, real provider and regression evidence,
+repository checks, separate review and signed integration. Keep #225
+open for broader provider and physical acceptance.
+
+[Linux ARM64 results](verification/VERIFICATION-2026-12-13-SESSION-LOCKER-STARTUP.md)
+confirm the real callback on retry after contention, duplicate and
+suspend refusal, exit cleanup and complete public status wording.
+The parent waits for its direct child independently of inherited output.
+The Linux fallback follows xlock and slock. BSD ARM64 cross-builds
+passed. Keep #225 in progress. Next compare per-OS readiness and
+authenticated unlock contracts before enabling any dependent behavior.
+Independent selection work under #22 can proceed with capture off.
+
 ## R1 BSD installed sessions — #72
 
 The lead owns [#72](https://github.com/gonz0w/fvwm-x/issues/72) from
@@ -1073,7 +1107,7 @@ Partial work on several issues does not select concurrent batches.
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
 | Early evaluations | See finishing checks | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
-| Session and clipboard | #70, #72, #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
+| Session and clipboard | #225, #22, #63, #74, #71, #62, #77 | Reuse typed operations and session work. Qualify real locker readiness and selection, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
 | Finishing checks | #182, #46, #54, #222 | Finish deferred build and renderer cost comparisons. Reuse shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
@@ -12649,7 +12683,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | WORKSPACE-03 | P2 / Backlog; F3 Workspace tools | [#222](https://github.com/gonz0w/fvwm-x/issues/222). Build user-owned monitor/workspace/panel placement profiles on existing MONITOR/CFG contracts, without resizing arbitrary client pixels. |
 | WORKSPACE-04 | P2 / Backlog; F3 Workspace tools | [#223](https://github.com/gonz0w/fvwm-x/issues/223). Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified. |
 | EFFECTS-01 | P2 / Backlog; F4 Services and effects | [#224](https://github.com/gonz0w/fvwm-x/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
-| LOCK-01 | P2 / In progress; manual-lock consumer merged, secure readiness/idle acceptance open | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
+| LOCK-01 | P2 / In progress; [Linux startup observation](verification/VERIFICATION-2026-12-13-SESSION-LOCKER-STARTUP.md) checked, secure readiness and idle acceptance open | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
 | BUILD-PROFILES-01 | P2 / Backlog; M7 Owned tooling | [#226](https://github.com/gonz0w/fvwm-x/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
 | FUZZ-01 | P2 / Backlog; Qualification | [#227](https://github.com/gonz0w/fvwm-x/issues/227). Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries. |
 

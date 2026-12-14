@@ -57,7 +57,7 @@ func ProviderDiscovery(environment []string, output io.Writer) error {
 	plans := providerPlans{}
 	plans.Poweroff, _ = sessionprovider.NativePlan(system, "poweroff", lookup)
 	plans.Reboot, _ = sessionprovider.NativePlan(system, "reboot", lookup)
-	plans.Locker, _ = sessionprovider.LockerPlan(lookup)
+	plans.Locker, _ = sessionprovider.OwnedLockerPlan(system, lookup)
 	return json.NewEncoder(output).Encode(plans)
 }
 
@@ -204,6 +204,7 @@ func loginPower(ctx context.Context, cfg Config, observation sessionservice.Powe
 type ownedLocker struct {
 	command *exec.Cmd
 	done    <-chan error
+	startup <-chan bool
 }
 
 func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, error) {
@@ -211,23 +212,63 @@ func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, 
 		return nil, err
 	}
 	if len(plan) == 0 {
-		return nil, errors.New("xlock/slock is unavailable")
+		return nil, errors.New("supported locker is unavailable")
 	}
-	command := cfg.Command(plan[0], plan[1:]...)
+	args := plan[1:]
+	var startup *lockerStartup
+	if filepath.Base(plan[0]) == "xsecurelock" {
+		if runtime.GOOS != "linux" || !filepath.IsAbs(cfg.SelfPath) || filepath.Clean(cfg.SelfPath) != cfg.SelfPath {
+			return nil, errors.New("locker callback executable is unavailable")
+		}
+		var err error
+		startup, err = newLockerStartup()
+		if err != nil {
+			return nil, err
+		}
+		defer startup.child.Close()
+		args = append(append([]string(nil), args...), "--", cfg.SelfPath, LockerStartupArgument)
+	}
+	command := cfg.Command(plan[0], args...)
 	command.Env = cfg.Environment
-	command.Stdin, command.Stdout, command.Stderr = nil, io.Discard, io.Discard
+	if startup != nil {
+		command.ExtraFiles = []*os.File{startup.child}
+		// XSecureLock consumes this unrelated inherited sleep-lock descriptor.
+		// It must not close or mark our callback descriptor close-on-exec.
+		command.Env = withoutSleepLock(cfg.Environment)
+	}
+	// nil uses /dev/null directly. A descendant retaining output descriptors
+	// cannot delay the single Wait for the directly owned locker.
+	command.Stdin, command.Stdout, command.Stderr = nil, nil, nil
 	command.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	if err := ctx.Err(); err != nil {
+		if startup != nil {
+			startup.parent.Close()
+		}
 		return nil, err
 	}
 	if err := command.Start(); err != nil {
+		if startup != nil {
+			startup.parent.Close()
+		}
 		return nil, err
 	}
 	// From Start onward this record is delivered regardless of requester context.
 	// Exactly one waiter owns the child; no lifecycle path signals the locker.
 	done := make(chan error, 1)
-	go func() { done <- command.Wait() }()
-	return &ownedLocker{command: command, done: done}, nil
+	locker := &ownedLocker{command: command, done: done}
+	if startup != nil {
+		observed := make(chan bool, 1)
+		locker.startup = observed
+		go func() { observed <- startup.observe(5 * time.Second) }()
+	}
+	go func() {
+		err := command.Wait()
+		if startup != nil {
+			startup.parent.Close()
+		}
+		done <- err
+	}()
+	return locker, nil
 }
 
 func runProviderJob(request controlRequest, cfg Config, power sessionservice.PowerObservation, plans providerPlans) serviceJob {

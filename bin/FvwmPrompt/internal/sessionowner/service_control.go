@@ -9,6 +9,12 @@ import "github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 
 func (state *serviceState) reply(outcome, message string, id uint32) sessionservice.Reply {
 	state.fenceBusLoss()
+	// The initial lock reply records the successful Start. Keep its required
+	// started/running shape even when Wait is already queued; status consumes
+	// that exit immediately afterward.
+	if outcome != "started" {
+		state.fenceLockerExit()
+	}
 	snapshot := state.snapshot
 	snapshot.Power.Capabilities = append([]sessionservice.PowerCapability(nil), snapshot.Power.Capabilities...)
 	snapshot.Items = append([]sessionservice.Item(nil), snapshot.Items...)
@@ -19,6 +25,7 @@ func (state *serviceState) reply(outcome, message string, id uint32) sessionserv
 // remain active; each admitted mutation consumes the current opaque CAS token.
 func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) (bool, sessionservice.Reply) {
 	state.fenceBusLoss()
+	state.fenceLockerExit()
 	message := request.message
 	if err := message.Validate(); err != nil {
 		return false, state.reply("rejected", err.Error(), 0)
@@ -108,7 +115,7 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 		}
 		if message.Verb == "lock" {
 			state.snapshot.Locker.State = "starting"
-			state.snapshot.Locker.Detail = "locker start pending; secure readiness unconfirmed"
+			state.snapshot.Locker.Detail = "Start pending. Protection unconfirmed."
 		}
 		return true, sessionservice.Reply{}
 	}
@@ -204,8 +211,9 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 		if job.locker != nil {
 			state.locker = job.locker
 			state.snapshot.Locker.State = "running"
+			state.snapshot.Locker.StartupAcknowledged = false
 			state.snapshot.Locker.Generation = state.snapshot.Operation
-			state.snapshot.Locker.Detail = "observed locker child running; secure readiness unconfirmed"
+			state.snapshot.Locker.Detail = "Locker running. Protection unconfirmed."
 		} else {
 			state.snapshot.Locker.State = "failed"
 			state.snapshot.Locker.Detail = detail(job.err.Error())
@@ -221,10 +229,10 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 			if state.locker == nil {
 				state.snapshot.Locker.Generation = state.snapshot.Operation
 				state.snapshot.Locker.State = "unavailable"
-				state.snapshot.Locker.Detail = "xlock/slock unavailable; secure readiness unconfirmed"
+				state.snapshot.Locker.Detail = "Locker unavailable. Protection unconfirmed."
 				if len(job.plans.Locker) > 0 {
 					state.snapshot.Locker.State = "installed"
-					state.snapshot.Locker.Detail = "fixed locker installed; secure readiness unconfirmed"
+					state.snapshot.Locker.Detail = "Locker installed. Protection unconfirmed."
 				}
 			}
 		}

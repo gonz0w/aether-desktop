@@ -84,6 +84,12 @@ func reportScanError(output io.Writer, err error) {
 }
 
 func run(args, environment []string, diagnostics io.Writer) int {
+	if len(args) == 1 && args[0] == sessionowner.LockerStartupArgument {
+		if err := sessionowner.NotifyLockerStartup(); err != nil {
+			return 1
+		}
+		return 0
+	}
 	if len(args) == 1 && args[0] == sessionowner.ProviderWorkerArgument {
 		if err := sessionowner.ProviderDiscovery(environment, os.Stdout); err != nil {
 			reportScanError(diagnostics, err)

@@ -168,13 +168,21 @@ Refresh and explicitly probe before deciding whether to request again. The
 existing direct FVWM/external-session native fallback remains usable. Power
 and notification providers have independent failure state.
 
-Manual Lock starts only an installed xlock or slock. The parent retains exactly
+Manual Lock looks for xlock, then slock. On Linux, if both are absent,
+the session parent also looks for xsecurelock. It starts only the selected
+program and never retries with another provider on failure. It retains
 one observed child across FvwmDesktop/controller and ordinary FVWM Restart and
 refuses duplicate admission while pending/running. Once Start succeeds, requester
 disconnect, request deadline, controller restart and WM exit do not terminate the
-locker. Its waiter records exit; started, running and exited never attest screen
-protection. This is manual-lock process coordination, not a secure-readiness
-implementation.
+locker. Its waiter records the direct child's exit even if a helper keeps
+the standard output streams open.
+
+For XSecureLock, the parent supplies a fixed post-lock command and observes
+its startup callback for up to five seconds. This wait runs independently of
+the Lock request. Refresh to see the updated observation. Missing or late
+callbacks leave startup unconfirmed. The observation expires with the child.
+Neither the callback nor process lifetime establishes continuous protection
+or authenticated unlock. Clipboard capture stays disabled.
 
 Coordinated suspend is explicitly unavailable. The parent refuses it before
 constructing a native power request or sending a Suspend method, regardless of

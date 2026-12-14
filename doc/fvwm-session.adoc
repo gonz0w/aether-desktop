@@ -349,8 +349,10 @@ privilege escalation or lock-provider readiness is implied.
 Clipboard history remains in development. The session owner has a private
 native capture/storage integration with explicit resource limits. Normal
 installed startup does not enable it: a qualified lock-state source and
-installed limits are still required. There is no clipboard settings option or
-history UI in this checkpoint.
+installed limits are still required. The *FvwmDesktop*(1) command
+`clipboard-history` opens a metadata window. It reports when history is
+unavailable. Opening the window does not enable capture. See
+*fvwm-clipboard*(1) for the metadata and access rules.
 
 The native process captures only the explicitly supported UTF8_STRING target
 from CLIPBOARD. It leaves PRIMARY alone. Advertised password-manager hints,
@@ -375,10 +377,10 @@ User Desktop Entry files with the _.desktop_ suffix; *$HOME/.config* is the defa
 System Desktop Entry files with the _.desktop_ suffix in root order; */etc/xdg* is the default configuration root.
 
 *$FVWM_USERDIR/desktop-state.json*::
-Shared desktop preferences: fifteen registered keys plus retained wallpaper,
-including the four session settings. Supported old schemas load automatically;
-a successful save writes schema 6. The compact Session editor has four fields;
-the appearance edit-all form retains eleven.
+Shared desktop preferences include the four session settings and retained
+wallpaper. The compact Session editor has four fields. The appearance
+edit-all form retains eleven. *FvwmDesktop*(1) describes the file format
+and how a successful save updates an older file.
 
 == SEE ALSO
 

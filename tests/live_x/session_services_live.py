@@ -747,9 +747,12 @@ def optional_bus_cases(options, runtime, out):
     evidence = {'status': 'skipped', 'reason': 'optional bus fixture not requested'}
     if not options.optional_bus:
         return evidence
-    daemon, server = shutil.which('dbus-daemon'), shutil.which('dunst')
-    if not daemon or not server:
-        return {'status': 'skipped', 'reason': 'installed dbus-daemon and dunst are required'}
+    daemon = shutil.which('dbus-daemon')
+    server = options.modules_dir / 'FvwmNotify' if options.native_notify else shutil.which('dunst')
+    if not daemon or not server or not os.access(server, os.X_OK):
+        return {'status': 'skipped', 'reason': 'missing dbus-daemon or selected notification server'}
+    helper = (options.modules_dir / 'fvwm-session-bus' if options.modules_dir
+              else options.build / 'bin/fvwm-session-bus')
     results = {}
     for mode in ['reuse', 'start']:
         destination = out / ('optional-' + mode)
@@ -783,15 +786,25 @@ def optional_bus_cases(options, runtime, out):
             inherited = json.loads(session.environment_marker.read_text())['bus']
             assert inherited and inherited.startswith('unix:')
             env = dict(session.env, DBUS_SESSION_BUS_ADDRESS=inherited)
-            notification_server = runtime.start('existing-notification-' + mode,
-                [server], 'notification-' + mode + '.log', env)
-            def ready():
+            def start_server(label):
+                if options.native_notify:
+                    session.control.send(b'Module FvwmNotify\n')
+                    return session.process
+                name = label + '-notification-' + mode
+                return runtime.start(name, [server], name + '.log', env)
+
+            def observe_server(state):
                 identifier = session.operation('session-reprobe')
                 session.wait_operation(identifier, 'completed')
-                return next(item for item in session.status()['items']
-                            if item['id'] == 'notifications')['state'] == 'ready'
-            wait_for_predicate('existing notification server handshake', ready,
+                item = next(item for item in session.status()['items']
+                            if item['id'] == 'notifications')
+                return item if item['state'] == state else None
+
+            notification_server = start_server('existing')
+            original = wait_for_predicate('existing notification server handshake',
+                lambda: observe_server('ready'),
                 time.monotonic() + 10, process=notification_server)
+            assert original['ownership'] == 'borrowed', original
             identifier = session.operation('notification-test')
             sent = session.wait_operation(identifier, 'completed')
             assert sent['result']['outcome'] == 'sent', sent
@@ -802,22 +815,21 @@ def optional_bus_cases(options, runtime, out):
             identifier = session.operation('notification-test')
             suppressed = session.wait_operation(identifier, 'completed')
             assert suppressed['result']['outcome'] == 'suppressed', suppressed
-            notification_identity = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')['operation']
-            notification_server.process.terminate()
-            notification_server.process.wait(timeout=3)
-            identifier = session.operation('session-reprobe')
-            session.wait_operation(identifier, 'completed')
-            absent = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')
-            assert absent['state'] == 'unavailable', absent
-            notification_server = runtime.start('replacement-notification-' + mode,
-                [server], 'replacement-notification-' + mode + '.log', env)
-            wait_for_predicate('replacement notification server handshake', ready,
+            if options.native_notify:
+                # The core owns the module. Observe loss of the bus name
+                # before asking it to start a replacement.
+                session.control.send(b'KillModule FvwmNotify\n')
+            else:
+                notification_server.process.terminate()
+                notification_server.process.wait(timeout=3)
+            absent = wait_for_predicate('notification server departure',
+                lambda: observe_server('unavailable'),
+                time.monotonic() + 10, process=session.process)
+            notification_server = start_server('replacement')
+            replacement = wait_for_predicate('replacement notification server handshake',
+                lambda: observe_server('ready'),
                 time.monotonic() + 10, process=notification_server)
-            replacement = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')
-            assert replacement['operation'] != notification_identity, replacement
+            assert replacement['operation'] != original['operation'], replacement
             # Restart just the public consumer. The private owner, bus and
             # capability survive; the new provider must obtain fresh controls.
             old_provider = session.provider
@@ -839,6 +851,7 @@ def optional_bus_cases(options, runtime, out):
             if borrowed:
                 assert borrowed.poll() is None, 'session stopped a borrowed bus'
             results[mode] = {'status': 'passed', 'bus': bus_item,
+                'original_provider': original,
                 'notify': sent, 'close': closed, 'dnd': suppressed,
                 'borrowed_bus_survives_session': borrowed.poll() is None if borrowed else None,
                 'provider_absent_after_stop': absent,
@@ -846,7 +859,7 @@ def optional_bus_cases(options, runtime, out):
                 'desktop_reconnect': {'old_provider': old_provider,
                     'new_provider': session.provider, 'parent_generation': old_generation}}
             if mode == 'start':
-                probe = subprocess.run([str(options.build / 'bin/fvwm-session-bus'), 'probe'],
+                probe = subprocess.run([str(helper), 'probe'],
                     env=env, capture_output=True, text=True, timeout=3)
                 assert probe.returncode == 0, probe.stderr
                 stopped = json.loads(probe.stdout)
@@ -877,7 +890,8 @@ def optional_bus_cases(options, runtime, out):
             finally:
                 lost.close()
     return {'status': 'passed' if all(item['status'] == 'passed' for item in results.values())
-            else 'partial', 'cases': results}
+            else 'partial', 'cases': results, 'server': str(server),
+            'server_sha256': hashlib.sha256(Path(server).read_bytes()).hexdigest()}
 
 
 def run(options):
@@ -916,7 +930,12 @@ def run(options):
                         session.close()
                     for log in runtime.root.glob('*.log'):
                         shutil.copyfile(log, destination / log.name)
-            evidence['optional_bus'] = optional_bus_cases(options, runtime, out)
+            try:
+                evidence['optional_bus'] = optional_bus_cases(options, runtime, out)
+            finally:
+                if options.optional_bus:
+                    for log in runtime.root.glob('*.log'):
+                        shutil.copyfile(log, out / log.name)
             evidence['status'] = ('partial' if options.optional_bus and
                 evidence['optional_bus']['status'] != 'passed' else 'passed')
     except BaseException as error:
@@ -940,7 +959,13 @@ def arguments():
         help='Exercise installed optional adapter with real dbus-daemon/dunst when available')
     parser.add_argument('--optional-only', action='store_true',
         help='Run only requested optional bus cases, reusing prior UI evidence')
+    parser.add_argument('--native-notify', action='store_true',
+        help='Exercise the installed FvwmNotify module on the private buses instead of dunst')
     options = parser.parse_args()
+    if options.native_notify:
+        if not options.modules_dir:
+            parser.error('--native-notify requires an installed --modules-dir')
+        options.optional_bus = True
     if options.optional_only:
         options.optional_bus = True
         options.profiles = []

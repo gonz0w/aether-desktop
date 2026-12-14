@@ -98,6 +98,48 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 locker helper cost — #225
+
+Cam continued [#225](https://github.com/gonz0w/fvwm-x/issues/225) after
+PR485. The lead owns `codex/r1-locker-helper-cost`. Isolate the 867
+adopted exits in the prior private-X run. Compare a direct packaged
+XSecureLock launch with the installed session, identify the high-turnover
+children and their cause where observable, and correct the affected
+fixture or owner within the current provider contract. Require a bounded
+regression, actual exit and resource evidence, the existing grab,
+rediscovery and refusal assertions, repository checks, separate review
+and signed integration. No host display, credentials, power actions,
+provider replacement, new authentication or secure readiness claim.
+
+Reuse the isolated PR485 Ubuntu ARM64 hook lab and verified staging
+read-only. Two CPUs, 2 GiB RAM and 256 tasks. The lead retains up to
+32 MiB each in `builddir/r1-locker-cost-20261214` and guest
+`/tmp/r1-locker-cost-20261214` through review. Use a child subreaper,
+short private Xvfb samples, at most four direct comparisons and two
+session observations, each under two minutes. One diagnosed correction
+per failure within those limits. Stop and record any unexplained repeat,
+preserve failures and restore the stopped lab.
+
+The direct comparison and installed Xvfb case isolated the missing
+sleep utility. Use the stable fixture for #225's separate multi-monitor
+criterion in this batch. The same isolated lab has the packaged Xorg
+dummy driver. Use the fourth direct sample for the window tree and
+the second installed observation for output addition, primary change
+and removal. Require actual RandR and mapped window geometry, grab and
+same-attempt status samples without inferring continuous coverage or
+physical hotplug. Preserve the Xvfb results. Leave wider qualification
+under #225.
+
+[Helper and output results](verification/VERIFICATION-2026-12-14-LOCKER-HELPERS-AND-OUTPUTS.md)
+isolate a missing sleep command in the fixture. The corrected Xvfb
+session collected ten adopted exits, down from 867. The same installed
+Linux locker retained its generation and both grabs at four Xorg dummy
+samples. Mapped background and saver rectangles matched the root through
+extension, primary change and removal. No task-limit hits. These results
+leave continuous coverage and physical hotplug open. Next qualify idle
+and display-power coordination within the shared session. Keep suspend
+refused and installed capture off pending qualified provider evidence.
+
 ## R1 locker provider observations — #225
 
 Cam selected [#225](https://github.com/gonz0w/fvwm-x/issues/225) after

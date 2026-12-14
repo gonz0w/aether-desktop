@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License, version 2 or later.
-"""Exercise the installed Linux manual locker on a new private Xvfb only.
+"""Exercise the installed Linux manual locker on a new private X server.
 
-Requires XSecureLock, /proc and pidfds in a disposable Linux guest. Never
-supply a password, use the caller's display or run a power provider.
+Requires the packaged XSecureLock shell saver_blank, /usr/bin/sleep,
+/proc, pidfds and an init that reaps orphans in a disposable Linux guest.
+Never supply a password, use the caller's display or run a power provider.
+The optional --topology case uses Xorg dummy, RandR and libXcomposite.
 """
 import argparse
 import ctypes as C
@@ -40,7 +42,7 @@ def grabs(client, hold=False):
     return result
 
 
-def child_ids(wrapper, executable):
+def child_ids(wrapper, executable=None):
     # Any Go runtime thread may have started this direct child.
     matches = set()
     for children in Path('/proc/%d/task' % wrapper).glob('*/children'):
@@ -50,11 +52,26 @@ def child_ids(wrapper, executable):
             continue
         for pid in pids:
             try:
-                if Path('/proc', pid, 'exe').samefile(executable):
+                if executable is None or Path('/proc', pid, 'exe').samefile(executable):
                     matches.add(int(pid))
             except FileNotFoundError:
                 continue
     return matches
+
+
+def blank_savers(locker):
+    # The packaged saver runs sleep directly or via saver_multiplex.
+    # Inspect only these two levels below our verified locker.
+    result = set()
+    for parent in {locker} | child_ids(locker):
+        for pid in child_ids(parent, '/usr/bin/sleep'):
+            try:
+                child = identity(pid)
+            except FileNotFoundError:
+                continue
+            if child['ppid'] == parent:
+                result.add((pid, child['birth']))
+    return sorted(result)
 
 
 def observe(s, generation, *, exiting, competing=False, provider='xsecurelock'):
@@ -117,6 +134,8 @@ def exercise(s, client, executable, tools):
         assert Path('/proc/%d/exe' % pid).samefile(executable)
         try:
             assert grabs(client) == (1, 1)
+            savers = wait_for_predicate('packaged blank saver',
+                lambda: blank_savers(pid), time.monotonic() + 2, process=s.process)
             # Change only the private discovery directory. The next plan
             # must not overwrite the running child's identity or callback.
             (tools / 'xlock').symlink_to('/usr/bin/true')
@@ -134,9 +153,22 @@ def exercise(s, client, executable, tools):
             assert outcome(suspend) == 'unavailable', suspend
             assert observe(s, generation, exiting=False) == running
             assert grabs(client) == (1, 1)
+            assert blank_savers(pid) == savers, 'blank saver restarted'
             s.evidence['cases']['retry'] = dict(locker=running, pid=pid,
+                stable_blank_savers=savers,
                 grabs='AlreadyGrabbed for keyboard and pointer',
                 duplicate=outcome(duplicate), suspend=outcome(suspend))
+            if s.options.topology:
+                from session_locker_topology import exercise_outputs
+
+                def check_locker():
+                    assert child_ids(wrapper, executable) == {pid}
+                    assert identity(pid)['birth'] == before['birth']
+                    assert observe(s, generation, exiting=False) == running
+                    assert grabs(client) == (1, 1)
+                    return running
+
+                exercise_outputs(s, check_locker)
         finally:
             if not select.select([fd], [], [], 0)[0]:
                 signal.pidfd_send_signal(fd, signal.SIGTERM)
@@ -178,12 +210,19 @@ def run(options):
     out.mkdir(parents=True, exist_ok=False)
     executable = Path('/usr/bin/xsecurelock')
     with HarnessRuntime(prefix='fvwm-lock-') as runtime:
-        _, options.display = start_display_server(runtime, 'Xvfb',
-            ['Xvfb', '-screen', '0', '1440x1000x24', '-noreset'],
-            'xserver.log', time.monotonic() + 10)
+        if options.topology:
+            from session_locker_topology import start_outputs
+            options.display, setup = start_outputs(runtime)
+        else:
+            _, options.display = start_display_server(runtime, 'Xvfb',
+                ['Xvfb', '-screen', '0', '1440x1000x24', '-noreset'],
+                'xserver.log', time.monotonic() + 10)
         tools = runtime.root / 'tools'
         tools.mkdir()
         (tools / 'xsecurelock').symlink_to(executable)
+        # saver_blank uses exec sleep. Without this one utility the saver
+        # continuously respawns even though the locker reports startup.
+        (tools / 'sleep').symlink_to('/usr/bin/sleep')
         s = Session(runtime, options, out, 'locker', extra_env={
             'PATH': str(tools), 'DBUS_SYSTEM_BUS_ADDRESS': '',
             # The private PATH has no external screensaver programs.
@@ -192,8 +231,12 @@ def run(options):
         try:
             s.evidence['inputs'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
                 for path in [options.session, options.fvwm, options.desktop,
-                    options.mfl, executable, Path(__file__).resolve()]}
+                    options.mfl, executable, Path('/usr/bin/sleep'),
+                    Path(__file__).resolve()]}
             s.evidence['limits'].append('Startup only. No unlock or secure-readiness witness.')
+            if options.topology:
+                s.evidence['limits'][0] = 'Xorg dummy samples only. No physical hotplug or continuous coverage claim.'
+                s.evidence['topology'] = setup
             client = Client(options.display)
             try:
                 exercise(s, client, executable, tools)
@@ -210,6 +253,8 @@ def run(options):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
+    parser.add_argument('--topology', action='store_true',
+        help='use the private Xorg dummy two-output fixture instead of Xvfb')
     for name in ['session', 'fvwm', 'modules-dir', 'data-root', 'artifacts-dir']:
         parser.add_argument('--' + name, type=Path, required=True)
     args = parser.parse_args()

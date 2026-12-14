@@ -57,12 +57,13 @@ def child_ids(wrapper, executable):
     return matches
 
 
-def observe(s, generation, *, exiting, competing=False):
+def observe(s, generation, *, exiting, competing=False, provider='xsecurelock'):
     def refresh():
         # The public desktop snapshot is cached until an explicit Refresh.
         status = operation(s, 'power-status')
         assert status['operation']['state'] == 'completed', status
         locker = s.status()['locker']
+        assert locker['provider'] == provider, locker
         assert locker['generation'] == generation and not locker['secure_ready'], locker
         assert locker['detail'].endswith('Protection unconfirmed.'), locker
         if competing or locker['state'] == 'exited':
@@ -76,18 +77,20 @@ def observe(s, generation, *, exiting, competing=False):
         refresh, time.monotonic() + 8, process=s.process)
 
 
-def launch(s):
+def launch(s, provider='xsecurelock'):
     request = operation(s, 'lock')
     assert outcome(request) == 'started', request
     locker = request['operation']['result']['locker']
+    assert locker['provider'] == provider, locker
     assert locker['state'] == 'running' and not locker['secure_ready'], locker
     assert locker['detail'].endswith('Protection unconfirmed.'), locker
     return locker['generation']
 
 
-def exercise(s, client, executable):
+def exercise(s, client, executable, tools):
     initial = reprobe(s)
     assert initial['locker']['state'] == 'installed', initial
+    assert initial['locker']['provider'] == 'xsecurelock', initial
     assert initial['locker']['detail'].endswith('Protection unconfirmed.'), initial
     wrapper = s.process.process.pid
     try:
@@ -114,6 +117,14 @@ def exercise(s, client, executable):
         assert Path('/proc/%d/exe' % pid).samefile(executable)
         try:
             assert grabs(client) == (1, 1)
+            # Change only the private discovery directory. The next plan
+            # must not overwrite the running child's identity or callback.
+            (tools / 'xlock').symlink_to('/usr/bin/true')
+            changed = reprobe(s)
+            # The private PATH has no power provider. A failed discovery
+            # also retains the live child, but cannot supply a retry plan.
+            assert changed['power']['state'] == 'unavailable', changed
+            assert changed['locker'] == running
             duplicate = operation(s, 'lock')
             assert duplicate['operation']['state'] == 'failed', duplicate
             assert outcome(duplicate) == 'busy', duplicate
@@ -137,6 +148,28 @@ def exercise(s, client, executable):
     assert not child_ids(wrapper, executable)
     s.evidence['cases']['provider-death'] = exited
 
+    # The fixture exits successfully without locking or authenticating.
+    retry = launch(s, 'xlock')
+    assert retry != generation
+    finished = observe(s, retry, exiting=True, provider='xlock')
+    assert finished['detail'].startswith('Locker exit 0.'), finished
+    assert grabs(client) == (0, 0)
+    s.evidence['cases']['rediscovered-stand-in'] = finished
+
+    # Lose the selected executable after discovery. Never retry the real
+    # provider implicitly or include the private tool path in status.
+    (tools / 'xlock').unlink()
+    failed = operation(s, 'lock')
+    assert outcome(failed) == 'failed', failed
+    locker = failed['operation']['result']['locker']
+    assert locker['state'] == 'failed' and locker['provider'] == 'xlock', locker
+    assert locker['generation'] != retry and not locker['secure_ready'], locker
+    assert not locker.get('startup_acknowledged'), locker
+    assert locker['detail'].endswith('Protection unconfirmed.'), locker
+    assert str(tools) not in str(failed) and not child_ids(wrapper, executable)
+    s.evidence['cases']['missing-stand-in'] = locker
+    assert reprobe(s)['locker']['provider'] == 'xsecurelock'
+
 
 def run(options):
     if not __debug__ or not hasattr(os, 'pidfd_open') or not hasattr(signal, 'pidfd_send_signal'):
@@ -153,6 +186,8 @@ def run(options):
         (tools / 'xsecurelock').symlink_to(executable)
         s = Session(runtime, options, out, 'locker', extra_env={
             'PATH': str(tools), 'DBUS_SYSTEM_BUS_ADDRESS': '',
+            # The private PATH has no external screensaver programs.
+            'XSECURELOCK_SAVER': 'saver_blank',
             'XSS_SLEEP_LOCK_FD': '3'})
         try:
             s.evidence['inputs'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -161,7 +196,7 @@ def run(options):
             s.evidence['limits'].append('Startup only. No unlock or secure-readiness witness.')
             client = Client(options.display)
             try:
-                exercise(s, client, executable)
+                exercise(s, client, executable, tools)
             finally:
                 client.close()
             stop_session(s)

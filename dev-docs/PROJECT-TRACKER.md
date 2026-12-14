@@ -98,6 +98,40 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 locker provider observations — #225
+
+Cam selected [#225](https://github.com/gonz0w/fvwm-x/issues/225) after
+PR484. The lead owns `codex/r1-locker-provider-observations`. Compare
+the fixed Linux, FreeBSD and OpenBSD lockers and maintained alternatives.
+Document startup, failure and authenticated-unlock limits. Bind the
+reported provider to discovery and each manual attempt, even on failure,
+exit, retry and concurrent rediscovery. Reuse the session observation,
+public projection and existing startup signal. Check the status and
+manual together from discovery through retry and exit. No provider
+order, package, UI, authentication or power policy changes. No installed
+capture, actual suspend, idle action or new secure readiness claim.
+
+Accept with source references, focused Go and private-X checks, bounded
+public replies, BSD cross-builds, manual rendering, repository checks,
+separate review and signed integration. Reuse PR483's offline Linux
+ARM64 lab, two CPUs, 3 GiB RAM and 1 GiB incremental guest storage.
+Keep up to 128 MiB of local inputs and receipts in
+`builddir/r1-locker-observation-20261214` through review, lead owned.
+Five minutes per group and one diagnosed correction per failure.
+Stop on unexplained repeat and return the owned lab to stopped.
+Keep #225 open for the outstanding provider and physical gates.
+
+[Provider comparison and results](verification/VERIFICATION-2026-12-14-LOCKER-PROVIDERS.md)
+cover all three platform policies. Linux ARM64 vet, 713 ordinary and
+713 race records passed with affected reruns. Both BSD ARM64 wrappers
+cross-built and two manuals rendered. Private Xvfb confirmed live
+identity across rediscovery, explicit retry, exit and missing-program
+failure. The first run hit the guest task limit. A test subreaper
+collected 867 adopted children on the passing run. Investigate that cost
+before qualifying XSecureLock. Secure readiness, authenticated unlock,
+idle/display policy, coverage, suspend/resume and independent acceptance
+remain open. Installed clipboard capture stays off.
+
 ## R1 selection transfer checkpoint — #22
 
 Cam selected [#22](https://github.com/gonz0w/fvwm-x/issues/22) after
@@ -12724,7 +12758,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | WORKSPACE-03 | P2 / Backlog; F3 Workspace tools | [#222](https://github.com/gonz0w/fvwm-x/issues/222). Build user-owned monitor/workspace/panel placement profiles on existing MONITOR/CFG contracts, without resizing arbitrary client pixels. |
 | WORKSPACE-04 | P2 / Backlog; F3 Workspace tools | [#223](https://github.com/gonz0w/fvwm-x/issues/223). Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified. |
 | EFFECTS-01 | P2 / Backlog; F4 Services and effects | [#224](https://github.com/gonz0w/fvwm-x/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
-| LOCK-01 | P2 / In progress; [Linux startup observation](verification/VERIFICATION-2026-12-13-SESSION-LOCKER-STARTUP.md) checked, secure readiness and idle acceptance open | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
+| LOCK-01 | P2 / In progress; [Provider observations](verification/VERIFICATION-2026-12-14-LOCKER-PROVIDERS.md) checked, secure readiness and idle acceptance open | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
 | BUILD-PROFILES-01 | P2 / Backlog; M7 Owned tooling | [#226](https://github.com/gonz0w/fvwm-x/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
 | FUZZ-01 | P2 / Backlog; Qualification | [#227](https://github.com/gonz0w/fvwm-x/issues/227). Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries. |
 

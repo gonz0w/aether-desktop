@@ -164,6 +164,7 @@ func TestUnconfirmedLockerAndSuspendAreIndependentOfBackendPermission(t *testing
 func TestProviderOperationResultRetainsBoundedTypedObservation(t *testing.T) {
 	d, _ := observedPowerFixture(t)
 	s := *d.session.snapshot
+	s.Locker.Provider = "xsecurelock"
 	s.Power.Detail, s.Locker.Detail = strings.Repeat("<", 512), strings.Repeat("<", 512)
 	for i := range s.Power.Capabilities {
 		s.Power.Capabilities[i].Detail = strings.Repeat("<", 512)
@@ -178,6 +179,9 @@ func TestProviderOperationResultRetainsBoundedTypedObservation(t *testing.T) {
 	result := r.result.(map[string]any)
 	if result["power"] == nil || result["locker"] == nil || result["outcome"] != "denied" {
 		t.Fatal("provider observation missing from retained result", result)
+	}
+	if locker, ok := result["locker"].(sessionservice.LockerObservation); !ok || locker.Provider != "xsecurelock" || len(locker.Detail) > 48 {
+		t.Fatal("locker identity or bounded detail lost from public result", result["locker"])
 	}
 }
 

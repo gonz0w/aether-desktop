@@ -177,6 +177,14 @@ disconnect, request deadline, controller restart and WM exit do not terminate th
 locker. Its waiter records the direct child's exit even if a helper keeps
 the standard output streams open.
 
+The locker observation may include a `provider` name. Discovery reports
+the selected fixed program when known. An admitted manual attempt keeps its
+provider and generation through start, failure or exit. A later power probe
+does not change the provider recorded for an active child. After that attempt
+ends, a subsequent explicit Lock retry uses the latest discovered plan.
+The provider field is omitted when the program is unknown. Its only values
+are `xlock`, `slock` and, on an owned Linux session, `xsecurelock`.
+
 For XSecureLock, the parent supplies a fixed post-lock command and observes
 its startup callback for up to five seconds. This wait runs independently of
 the Lock request. Refresh to see the updated observation. Missing or late
@@ -212,6 +220,10 @@ optional native client retains JSON version 1 with kind power; public Session
 queries use schema 2. These are separate internal/public contracts. Session
 generation belongs to the parent lifetime; it is not a detector for each
 same-process FVWM exec.
+Older clients with strict private decoders can reject replies that include
+the locker provider. New clients accept its absence from an older parent.
+After upgrading, start a new login session with matching components and
+use *Probe power* to refresh discovery.
 The channel accepts no arbitrary commands, argument arrays, executable paths
 or window IDs. Public clients use the existing *FvwmMFL* typed session/settings
 and operation interfaces; they should not construct this private protocol.

@@ -165,9 +165,10 @@ are not forcibly replaced. See
 `dev-docs/verification/VERIFICATION-2026-10-31-SETTINGS-COMPLETION.md` for exact
 inputs, observations and qualification limits.
 
-New preferences load from older state schemas with off/inherit defaults. Loading
-does not rewrite the file; the next successful save uses schema 11. Existing
-personal FVWM configuration does not need a migration. For an explicit module override:
+New preferences load from older state schemas with off/inherit defaults.
+The helper keeps the original file until the next successful save.
+Existing personal FVWM configuration does not need a migration.
+For an explicit module override:
 
 ....
 *FvwmDesktop: native_settings_enabled on

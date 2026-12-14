@@ -98,6 +98,42 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 installed contracts and Linux session — #70 and #72
+
+The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and
+[#72](https://github.com/gonz0w/fvwm-x/issues/72) from PR480 on
+`codex/r1-installed-contracts`. Verify the installed IPC schemas and
+examples against the real consumers and the feature manuals. Check
+the Linux ARM64 private installation through startup, restart, exit,
+recovery and optional notification ownership where available. Correct
+only reproduced blockers in this checkpoint. Reuse prior domain,
+sanitizer, bus, deadline and theme results at their original scope.
+No actual power, authentication or login changes. Leave BSD profiles
+and release acceptance separate, #222 flagged, AMD64 deferred and
+#43/#80 parked.
+
+Require a private Meson install, focused X and document checks,
+repository checks, independent review and signed integration. Use the
+offline two-CPU guest for up to 25 minutes under
+`/tmp/r1-installed-contracts-20261213` (2 GiB, reuse Go cache), with
+compact receipts in `builddir/r1-installed-contracts-20261213`
+(256 MiB) through review. Review scratch at handoff. Allow one
+diagnosed correction per failed gate. Stop on an unexplained repeat.
+
+The [installed checkpoint](verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md)
+completes all five #70 criteria. The installed parser contract matched
+51 rendered requests and the live desktop answered seven examples.
+The manuals now agree on the preference file and clipboard window.
+Close #70 on signed integration after review.
+
+For #72, Linux ARM64 passed six startup cases, four recovery groups,
+Slate logout and installed FvwmNotify on borrowed and owned private
+buses. The initial optional dunst run remains skipped. Keep #72 open.
+Next qualify installed FreeBSD and OpenBSD sessions, checking startup,
+restart, exit, optional-service absence and competing owners against
+the retained Linux, bus and theme evidence. Preserve the private
+488 MiB incremental profile through this handoff. The lab is stopped.
+
 ## R1 legacy settings replies and transport — #70
 
 The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) from
@@ -12138,7 +12174,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
-| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Keep #182 and [#46](decisions/R1-SVG-RENDERER-2026-12-13.md) in validation. Continue #70 and #72. Final profile and cost checks stay under #29/#226 with #5/#79. |
+| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Keep #182 and [#46](decisions/R1-SVG-RENDERER-2026-12-13.md) in validation. #70 complete. Continue #72 installed support checks. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
@@ -12514,8 +12550,8 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | BUTTON-02 | P2 / merged PR150; locally qualified atomic groups | Complete bounded dynamic button updates, including enabled/selected/focus and hover/pressed colorset assignments. Validate a whole per-module update before applying it and repaint once; reject invalid updates without partial mutation. See the configuration/module backlog below. |
 | CFG-01 | Done / #60 closed by merged PR321 | Typed desktop settings registry and a configuration-center consumer using existing modules/runtime. Define defaults, ranges, choices, descriptions, capabilities and reset behavior; keep persisted preferences data-only, private and atomic. See the configuration/module backlog below. |
 | CFG-02 | Done / #61 closed by merged PR268 | Source-aware configuration diagnostics and non-executing validation of supported declarative syntax. Owned runtime source/span/include diagnostics and selected Desktop errors, frozen literal checking and complete paged reports pass the affected six-target/eight-profile closeout. Explicit dynamic/enclosing-origin limits remain. [Results](verification/VERIFICATION-2026-10-26-CONFIGURATION-DIAGNOSTICS.md). |
-| IPC-02 | P2 / In progress. [Four consumer paths](verification/VERIFICATION-2026-12-13-FILE-CLIPBOARD-OPERATIONS.md) and [transport](verification/VERIFICATION-2026-12-13-SETTINGS-ECHO.md) checked. Installed evidence remains open. | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
-| SESSION-01 | P2 / In progress. Owned bus lifetime merged in PR308. [Provider, restart and logout checks](verification/VERIFICATION-2026-12-13-SESSION-PROVIDERS.md) passed. Installed profiles remain open. | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
+| IPC-02 | Done / #70 [finite R1 contract](verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md) verified across the four named domains. | Additive structured state queries and correlated operation results over existing module/MFL transport. Bound requests/replies, retain command ordering, distinguish accepted/applied/failed operations and preserve legacy text commands/events. See the configuration/module backlog below. |
+| SESSION-01 | P2 / In progress. Owned bus lifetime merged in PR308. [Provider, restart and logout checks](verification/VERIFICATION-2026-12-13-SESSION-PROVIDERS.md) passed. [Linux installation](verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md) checked. BSD profiles remain open. | Portable default session lifecycle integrated with existing FVWM UI/configuration: environment, controlled XDG autostart, owned/borrowed services, bounded startup/readiness/recovery, restart vs cooperative logout, OS capability/power/locker coordination and commented installed configuration/man pages. No D-Bus requirement, new authentication implementation or mandatory desktop packages. Preserve direct FVWM/custom/XSMP compatibility; reuse CFG/IPC and process/readiness owners. Follow stage 6 BUTTON/CFG/IPC primitives; file-manager additions are not session startup prerequisites. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | SESSION-02 | P2 / In progress; optional client/power merged; owned-bus lifetime candidate, broader adapters/qualification open | Comprehensive D-Bus extension of SESSION-01 using the same settings/actions/UI and one documented opt-in: reuse or explicitly create an owned session bus before child startup, honest no-bus fallback, available login1/elogind/inhibitor adapters, native notification/tray integration and configurations for already installed selected agents/portal backends. Select the shared optional dependency contract before NOTIFY/TRAY protocol adoption; qualify enabled/disabled installs, ownership, restart/logout and OS-specific capabilities. No system-bus startup, separate settings store or implicit package installation. See [session scope](decisions/SESSION-INTEGRATION-2026-10-06.md). |
 | NOTIFY-01 | Done / #76 closed by merged PR311; frozen component acceptance complete | Native process-isolated notifications with the freedesktop interface, bounded popups/history/actions, do-not-disturb and live palette/settings updates. Reuse shared primitives/CFG-01/IPC-02; define optional D-Bus feature/dependency policy before adoption, preserve the minimal baseline and respect existing servers. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |
 | TRAY-01 | P2 / Done; completion merged in PR314 | Native tray host: XEmbed checkpoint followed by StatusNotifier/application-menu checkpoint; dynamic icon/layout/visibility settings and adaptive bar integration. Bound foreign-client data/lifetimes and respect existing owners. Follow NOTIFY-01 and shared desktop primitives; modern D-Bus support retains its dependency gate. Native/real-X six-target and manual/install gates. See [service scope](decisions/NATIVE-DESKTOP-SERVICES-2026-10-06.md). |
@@ -12750,7 +12786,10 @@ Broader effective-value/rule origins retain #218 ownership.
   without presenting it or process isolation as an X11 security sandbox.
 - Acceptance: native protocol tests and real-X correlation/error/order checks,
   slow-reader isolation, bounded disconnect handling and legacy compatibility.
-- Implemented focused subsets: PR154 requests/core queries/barriers/read-only;
+- The [R1 acceptance record](verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md)
+  covers all five #70 criteria. Keep broader service lifecycle and
+  installed capture with their respective owners.
+- Earlier focused subsets: PR154 requests/core queries/barriers/read-only;
   PR155 owned settings queries/actions; current non-publishing validation, local
   pending snapshots and wait-only cancellation. The current directed topology,
   workspace/cache and global-binding queries plus provider-readiness fence pass
@@ -12758,13 +12797,13 @@ Broader effective-value/rule origins retain #218 ownership.
   context/modifier policy. The next provider-observation batch passes focused
   checks for capabilities/configuration state, invalidations and conditional
   snapshots. Current desktop-scan operation admission/results/cancellation,
-  retention and invalidations pass the accumulated six-target cycle. Domain
-  file/session/clipboard progress/decisions and full provider/core acceptance
-  remain open. Core colorset inventory, exact sparse-ID lookup and summary/
+  retention and invalidations pass the accumulated six-target cycle.
+  Core colorset inventory, exact sparse-ID lookup and summary/
   freshness inspection are merged in PR161. Current appearance configuration
   freshness and bounded menu/decor pages pass focused Linux gates, including a
-  reproduced copied-opacity repair. Owned snapshots, conditional application
-  and conflict-safe CFG-01 preview/recovery remain open.
+  reproduced copied-opacity repair. See the [saved preference and resource
+  checks](verification/VERIFICATION-2026-12-13-PREFERENCE-RECOVERY.md)
+  for the later confirmation and recovery evidence.
 - Shared service/action scope: bounded provider capability/state records and
   generation-aware typed action envelopes with explicit unsupported/unavailable/
   denied/stale failures. SESSION owns service lifecycle; domain adapters own

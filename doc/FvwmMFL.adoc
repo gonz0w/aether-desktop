@@ -1041,13 +1041,14 @@ projection. A resolved appearance of `auto` remains schedule policy rather than
 the current painted light/dark phase. `runtime_constraint: "wallpaper-retained"`
 explains why a saved choice is masked by keep_wallpaper. These fields are stable
 for the preference generation; no clock revision or new resource is introduced.
-The IPC schema remains version 1, independently of the version 9 preference file.
+The settings IPC schema remains version 1. The preference file has a separate
+version. See *FvwmDesktop*(1) for the current file format and migration rules.
 The session group contains `session_bus` (off/reuse/start, default off),
 `session_notifications` (off/external, default off), `notification_dnd`
 (boolean, default false) and `session_power` (portable/login1, default portable).
-The file holds 26 preferences plus retained wallpaper. The compact Session
-editor edits these four keys; edit-all retains eleven appearance fields. Bus
-policy applies at next owned login. Power, notifications and DND require a
+The compact Session editor edits these four keys. The edit-all form
+retains eleven appearance fields. Bus policy applies at the next owned
+login. Power, notifications and DND require a
 successful live owner handshake after the atomic preference commit; a saved
 value alone does not attest live application. Older supported file schemas gain these defaults on read without rewriting the file.
 

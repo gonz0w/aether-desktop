@@ -19,7 +19,8 @@ can create from repeated actions. Everyday work stays usable offline.
   and [application preferences](doc/FvwmDesktop.adoc#_application_preferences).
 - [Theme reload](doc/development-preview.md#live-theme-color-reload-in-progress)
   and [source inspection](doc/development-preview.md#theme-definition-provenance-in-progress).
-- Structured IPC, preview and recovery, optional
+- [Verified R1 IPC contracts](dev-docs/verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md),
+  preview and recovery, optional
   [reduced-motion portal](doc/fvwm-settings-portal.adoc).
 - [Localized application actions](dev-docs/verification/VERIFICATION-2026-10-29-XDG-INSTALLED.md),
   palette and startup activity.

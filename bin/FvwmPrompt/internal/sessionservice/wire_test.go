@@ -8,6 +8,7 @@ package sessionservice
 import (
 	"bytes"
 	"encoding/binary"
+	"encoding/json"
 	"strings"
 	"testing"
 )
@@ -99,5 +100,40 @@ func TestProviderFieldsAndSecureReadinessAreBounded(t *testing.T) {
 	power.Capabilities[0].Permission = "future-answer"
 	if err := power.Validate(); err == nil {
 		t.Fatal("unknown provider permission accepted")
+	}
+}
+
+func TestLockerProviderIdentityAndOlderObservations(t *testing.T) {
+	identity := strings.Repeat("b", 32)
+	for _, provider := range []string{"", "xlock", "slock", "xsecurelock"} {
+		t.Run(provider, func(t *testing.T) {
+			locker := LockerObservation{Generation: identity, Provider: provider, State: "running"}
+			if err := locker.Validate(); err != nil {
+				t.Fatal(err)
+			}
+			data, err := json.Marshal(locker)
+			if err != nil || strings.Contains(string(data), `"provider"`) != (provider != "") {
+				t.Fatalf("%s %v", data, err)
+			}
+			var decoded LockerObservation
+			if err := json.Unmarshal(data, &decoded); err != nil || decoded != locker {
+				t.Fatalf("%#v %v", decoded, err)
+			}
+			locker.StartupAcknowledged = true
+			if err := locker.Validate(); (err == nil) != (provider == "" || provider == "xsecurelock") {
+				t.Fatalf("provider %q startup accepted with %v", provider, err)
+			}
+			locker.StartupAcknowledged = false
+			locker.SecureReady = true
+			if err := locker.Validate(); err == nil {
+				t.Fatal("provider identity invented secure readiness")
+			}
+		})
+	}
+	for _, provider := range []string{"/usr/bin/xlock", "./slock", "XSecureLock", "future-locker", "slock\n", strings.Repeat("x", 513)} {
+		locker := LockerObservation{Generation: identity, Provider: provider, State: "running"}
+		if err := locker.Validate(); err == nil {
+			t.Fatalf("accepted provider %q", provider)
+		}
 	}
 }

@@ -261,8 +261,11 @@ func (p PowerObservation) Validate() error {
 
 // A live locker process is only an observation. This checkpoint has no secure
 // readiness witness, including when the process starts, runs or exits normally.
+// Provider identifies the observed plan by its fixed basename. Older peers may
+// omit it; a known provider constrains which startup report can be accepted.
 type LockerObservation struct {
 	Generation          string `json:"generation"`
+	Provider            string `json:"provider,omitempty"`
 	State               string `json:"state"`
 	Detail              string `json:"detail,omitempty"`
 	SecureReady         bool   `json:"secure_ready"`
@@ -270,8 +273,16 @@ type LockerObservation struct {
 }
 
 func (l LockerObservation) Validate() error {
-	if !Identity(l.Generation) || !Plain(l.Detail, 512) || l.SecureReady || l.StartupAcknowledged && l.State != "running" {
+	if !Identity(l.Generation) || !Plain(l.Detail, 512) || l.SecureReady {
 		return errors.New("invalid locker observation")
+	}
+	if l.StartupAcknowledged && (l.State != "running" || l.Provider != "" && l.Provider != "xsecurelock") {
+		return errors.New("invalid locker startup acknowledgment")
+	}
+	switch l.Provider {
+	case "", "xlock", "slock", "xsecurelock":
+	default:
+		return errors.New("invalid locker provider")
 	}
 	switch l.State {
 	case "installed", "unavailable", "starting", "running", "exited", "failed":

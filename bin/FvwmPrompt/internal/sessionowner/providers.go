@@ -207,6 +207,16 @@ type ownedLocker struct {
 	startup <-chan bool
 }
 
+func lockerProvider(plan []string) string {
+	if len(plan) != 0 {
+		switch provider := filepath.Base(plan[0]); provider {
+		case "xlock", "slock", "xsecurelock":
+			return provider
+		}
+	}
+	return ""
+}
+
 func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -280,6 +290,14 @@ func runProviderJob(request controlRequest, cfg Config, power sessionservice.Pow
 			job.outcome = "started"
 		} else if errors.Is(job.err, context.Canceled) {
 			job.outcome = "cancelled"
+		} else {
+			var pathError *os.PathError
+			var executableError *exec.Error
+			if errors.As(job.err, &pathError) || errors.As(job.err, &executableError) {
+				// exec errors contain the selected path. Keep other fixed
+				// refusal reasons, including callback setup and cancellation.
+				job.err = errors.New("locker start failed")
+			}
 		}
 		return job
 	}

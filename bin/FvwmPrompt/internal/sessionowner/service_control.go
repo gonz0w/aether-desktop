@@ -5,7 +5,12 @@
 // the Free Software Foundation; either version 2, or any later version.
 package sessionowner
 
-import "github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
+import (
+	"context"
+	"errors"
+
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
+)
 
 func (state *serviceState) reply(outcome, message string, id uint32) sessionservice.Reply {
 	state.fenceBusLoss()
@@ -114,7 +119,12 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 			state.snapshot.Power = unavailablePower(state.snapshot.Config.Power, operation, "provider probe pending; power confirmations unavailable")
 		}
 		if message.Verb == "lock" {
+			// Bind the attempt before the clipboard barrier or launch can fail.
+			// A later discovery may supply the next plan while this child runs.
+			state.snapshot.Locker.Generation = operation
+			state.snapshot.Locker.Provider = lockerProvider(state.plans.Locker)
 			state.snapshot.Locker.State = "starting"
+			state.snapshot.Locker.StartupAcknowledged = false
 			state.snapshot.Locker.Detail = "Start pending. Protection unconfirmed."
 		}
 		return true, sessionservice.Reply{}
@@ -216,7 +226,15 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 			state.snapshot.Locker.Detail = "Locker running. Protection unconfirmed."
 		} else {
 			state.snapshot.Locker.State = "failed"
-			state.snapshot.Locker.Detail = detail(job.err.Error())
+			state.snapshot.Locker.Detail = "Locker start failed. Protection unconfirmed."
+			switch {
+			case errors.Is(job.err, context.Canceled):
+				state.snapshot.Locker.Detail = "Lock cancelled. Protection unconfirmed."
+			case errors.Is(job.err, context.DeadlineExceeded):
+				state.snapshot.Locker.Detail = "Lock timed out. Protection unconfirmed."
+			case errors.Is(job.err, errClipboardPause):
+				state.snapshot.Locker.Detail = "Clipboard pause failed. Protection unconfirmed."
+			}
 		}
 	} else {
 		state.snapshot.Power = job.power
@@ -228,7 +246,9 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 			state.plans = job.plans
 			if state.locker == nil {
 				state.snapshot.Locker.Generation = state.snapshot.Operation
+				state.snapshot.Locker.Provider = lockerProvider(job.plans.Locker)
 				state.snapshot.Locker.State = "unavailable"
+				state.snapshot.Locker.StartupAcknowledged = false
 				state.snapshot.Locker.Detail = "Locker unavailable. Protection unconfirmed."
 				if len(job.plans.Locker) > 0 {
 					state.snapshot.Locker.State = "installed"

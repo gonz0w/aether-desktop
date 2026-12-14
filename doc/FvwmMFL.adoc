@@ -1324,6 +1324,11 @@ interactive=false. No authentication or inhibitor bypass is provided.
 Locker contains its own `generation`, `state`, bounded `detail` and
 `secure_ready: false`. Installed, starting, running, exited and failed are
 process/discovery observations, never evidence that the screen is protected.
+The optional `provider` is `xlock`, `slock` or, for an owned Linux session,
+`xsecurelock`. It is omitted when unknown. Discovery identifies the selected
+fixed program. An admitted Lock attempt retains its provider and generation
+through failure or exit. A later power probe does not relabel an active child;
+the next explicit Lock retry after the attempt ends uses the latest plan.
 On an owned Linux session, refresh with `power-status` to read a new
 observation after Lock. The optional `startup_acknowledged` field is
 true only while the observed XSecureLock child is running and its startup
@@ -1356,6 +1361,11 @@ The exact session targets are `session-status`, `session-reprobe`,
 observes the retained parent status; `power-reprobe` explicitly rediscovers the
 fixed providers without issuing a power action. `lock` requests the fixed parent
 locker. `suspend` produces an explicit secure-readiness refusal.
+
+An older session parent may omit the locker provider. Older clients with
+strict private decoders can reject replies containing the new field.
+Use matching installed components and start a new login session after an
+upgrade. Use `session-status` to refresh and `power-reprobe` to rediscover.
 
 Power/locker changes advance the desktop's public generation, so an old caller
 cannot silently acquire a different provider. Public actions require the current

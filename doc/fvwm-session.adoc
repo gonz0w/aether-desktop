@@ -168,6 +168,10 @@ Refresh and explicitly probe before deciding whether to request again. The
 existing direct FVWM/external-session native fallback remains usable. Power
 and notification providers have independent failure state.
 
+The FVWM session does not start a locker when the desktop is idle. Display
+blanking does not establish that the desktop is protected. Manual Lock is
+an explicit request and cannot confirm protection.
+
 Manual Lock looks for xlock, then slock. On Linux, if both are absent,
 the session parent also looks for xsecurelock. It starts only the selected
 program and never retries with another provider on failure. It retains

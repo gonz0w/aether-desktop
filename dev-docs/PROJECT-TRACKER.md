@@ -98,6 +98,58 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 idle lock decision and BSD providers — #225
+
+Cam decided on 2026-12-14 to **keep automatic idle locking disabled
+until protection can be verified**. This resolves the open question
+after PR486. A warning alone cannot authorize an opt-in idle launch.
+Manual Lock remains explicit. Display blanking, child lifetime, startup
+and successful exit cannot establish protection or authenticated unlock.
+Keep coordinated suspend refused and installed clipboard capture off.
+
+The lead owns `codex/r1-locker-idle-and-bsd` for
+[#225](https://github.com/gonz0w/fvwm-x/issues/225). Check the decision
+in the owner's admission path and the installed help. A user deciding
+whether to leave the desktop must recognize that idle does not start
+Lock and that manual launch does not confirm protection. Verify the
+current provider worker on FreeBSD 15.1 and OpenBSD 8.0 ARM64. The last
+installed results differed on availability and predate provider names.
+Separate discovery of actual programs from controlled fixture launch,
+failure, retry and refusal. No new option, automatic launch, system
+package, operational display, credentials or real power action.
+
+Use the pinned offline QEMU runner serially, HVF, two CPUs and 4 GiB
+per job. Lead-owned inputs, temporary overlays and receipts under
+`builddir/r1-locker-bsd-20261214` through review, 384 GiB shared image
+budget with the repository reserve and up to 1 GiB of other new output.
+Use a 180-second boot limit and 180-second test limit per target, one
+diagnosed correction per failure. Stop on an unexplained repeat. Keep
+prior work, backing images and failed evidence. Require source-bound
+tests, rendered help, repository checks, separate review and signed
+integration. Do not qualify real authentication, physical screens,
+resume behavior or release profiles from these observations.
+
+The private admission check alone cannot exercise an actual idle
+transition. Use the verified PR485 Linux installation and existing
+Xvfb fixture tools to observe the screen saver switch on after an
+idle timeout, refresh through the session and check that only a later
+manual request starts one fixture child. Use the isolated two-CPU,
+2 GiB hook lab after the BSD jobs. Keep test-only inputs and results
+within 32 MiB under the same lead-owned output and guest
+`/tmp/r1-locker-bsd-20261214` through review. One 90-second run and
+one diagnosed correction only. Return the lab to stopped.
+
+[Idle and BSD results](verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md)
+confirm that a real Xvfb idle transition left the installed locker
+unstarted. Manual Lock started one fixture child. Each BSD ARM64 guest
+passed 48 records with affected reruns after a shell fixture correction.
+The stock profiles found no locker on FreeBSD and xlock on OpenBSD.
+Both manuals rendered. The prior PR486 idle question is resolved.
+Keep #225 open. The next gate needs evidence from a provider that can
+report coverage, loss and authenticated unlock for the same attempt.
+The current observations cannot enable idle lock or suspend. Physical,
+authentication, resume, security and full provider costs remain open.
+
 ## R1 locker helper cost — #225
 
 Cam continued [#225](https://github.com/gonz0w/fvwm-x/issues/225) after
@@ -12800,7 +12852,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | WORKSPACE-03 | P2 / Backlog; F3 Workspace tools | [#222](https://github.com/gonz0w/fvwm-x/issues/222). Build user-owned monitor/workspace/panel placement profiles on existing MONITOR/CFG contracts, without resizing arbitrary client pixels. |
 | WORKSPACE-04 | P2 / Backlog; F3 Workspace tools | [#223](https://github.com/gonz0w/fvwm-x/issues/223). Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified. |
 | EFFECTS-01 | P2 / Backlog; F4 Services and effects | [#224](https://github.com/gonz0w/fvwm-x/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
-| LOCK-01 | P2 / In progress; [Provider observations](verification/VERIFICATION-2026-12-14-LOCKER-PROVIDERS.md) checked, secure readiness and idle acceptance open | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
+| LOCK-01 | P2 / In progress; [Idle and BSD checks](verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md) passed, idle disabled pending verified protection | [#225](https://github.com/gonz0w/fvwm-x/issues/225). Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core. |
 | BUILD-PROFILES-01 | P2 / Backlog; M7 Owned tooling | [#226](https://github.com/gonz0w/fvwm-x/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
 | FUZZ-01 | P2 / Backlog; Qualification | [#227](https://github.com/gonz0w/fvwm-x/issues/227). Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries. |
 

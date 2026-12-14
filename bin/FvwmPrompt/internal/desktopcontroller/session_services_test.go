@@ -631,7 +631,7 @@ func TestCompactSettingsWorstCaseStringsAndDistinctMetadata(t *testing.T) {
 		for _, override := range []bool{false, true} {
 			for _, explicit := range []bool{false, true} {
 				for _, submitted := range []bool{false, true} {
-					d, _ := fixture(t)
+					d, commands := fixture(t)
 					for key, value := range (values{"day": "23:59", "night": "00:00", "appearance": "light",
 						"session_bus": "reuse", "session_notifications": "external", "cursor_size": 128,
 						"tray_gap": 64, "tray_padding": 64, "tray_icon_size": 128, "launcher_opacity": 100}) {
@@ -699,6 +699,7 @@ func TestCompactSettingsWorstCaseStringsAndDistinctMetadata(t *testing.T) {
 						d.effective[key] = value.Value()
 					}
 					d.native.observation = desktopsettings.NativeObservation{Readiness: "stop-unknown", ResourceState: "unavailable", Reason: "cleanup-unconfirmed", Run: strings.Repeat("f", 32), Sequence: ^uint64(0), XSerial: ^uint32(0)}
+					checkSettingsEcho(t, d, commands, "all")
 					for _, operation := range []string{"query", "validate"} {
 						request := values{"operation": operation, "scope": "all"}
 						var candidate, effective values

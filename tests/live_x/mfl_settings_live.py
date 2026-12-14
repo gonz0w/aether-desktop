@@ -64,6 +64,42 @@ def provider_stub():
                 send(prefix + ' end 1')
 
 
+def legacy_settings(writer, token, scope, expected):
+    # Use the same module for the end marker so the core cannot
+    # acknowledge a later client command ahead of pending desktop output.
+    marker = 'settings-after-' + scope.replace(':', '-')
+    writer.send(('SendToModule FvwmDesktop query-settings ' + token + ' ' + scope +
+        '\nSendToModule FvwmDesktop barrier ' + marker + '\n').encode())
+    prefix = 'desktop-settings-' + token + ' '
+    seen, brief = [], []
+    done = False
+    for _ in range(len(expected) + 2):
+        text = writer.record()['echo']['message']
+        if text == marker:
+            assert done, (text, seen)
+            break
+        assert not done and text.startswith(prefix), text
+        if text == prefix + 'done':
+            assert set(seen) == set(expected), seen
+            done = True
+            continue
+        key, raw = text[len(prefix):].split(' ', 1)
+        assert key in expected and key not in seen, key
+        row = json.loads(raw)
+        if row.pop('brief', False):
+            brief.append(key)
+        for field in ('type', 'default', 'description', 'group', 'owner',
+                      'preview', 'native_preview', 'saved', 'effective',
+                      'source', 'application', 'generation', 'persistence_error'):
+            assert row[field] == expected[key][field], (key, field)
+        for field, value in row.items():
+            assert expected[key][field] == value, (key, field)
+        seen.append(key)
+    else:
+        raise AssertionError('missing ordered desktop barrier')
+    return dict(rows=seen, brief=brief, completion_before_barrier=True)
+
+
 def run(args):
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'status': 'running'}
@@ -175,6 +211,13 @@ def run(args):
                 finite_keys=sorted(EXPECTED_SETTINGS),
                 inherited_fields=['owner', 'generation', 'preview', 'persistence_error'],
                 native_preview_per_setting=True, optional_tray_readiness='unobserved')
+            legacy = evidence['legacy_settings'] = {}
+            legacy['all'] = legacy_settings(writer, 'jobs', 'all', snapshot['settings'])
+            desktop = query(scope='group:desktop', provider=snapshot['provider'])
+            legacy['desktop'] = legacy_settings(writer, 'a-0_' * 16,
+                'group:desktop', desktop['settings'])
+            assert 'desktop_density' in legacy['all']['brief']
+            assert 'component_roles' in desktop['settings']['desktop_density']
             state = user / 'desktop-state.json'
             assert not state.exists()
             writer.send(frame('provider-query', resource='provider', provider=snapshot['provider']))
@@ -356,6 +399,15 @@ def run(args):
             restarted = query()
             assert restarted['generation'] != reloaded['generation']
             action('reset', reloaded['generation'], scope='all', expected='deadline_exceeded')
+            # FVWM expansion must not reinterpret literal application fonts.
+            font = '$[desk] <&> "A" ' + 'é' * 32
+            action('set', restarted['generation'], provider=restarted['provider'],
+                   values={'application_font': font})
+            typed = query(scope='application_font', provider=restarted['provider'])
+            assert typed['settings']['application_font']['effective'] == font
+            legacy['literal'] = legacy_settings(writer, 'literal',
+                'application_font', typed['settings'])
+            assert query(provider=restarted['provider'])['generation'] == typed['generation']
             evidence['real_provider'] = dict(
                 settings=len(snapshot['settings']), scoped_queries=True,
                 atomic_changes=True, targeted_multiple_owners=True,

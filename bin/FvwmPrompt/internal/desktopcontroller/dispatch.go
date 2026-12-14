@@ -6,7 +6,6 @@
 package desktopcontroller
 
 import (
-	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -314,16 +313,7 @@ func (d *Controller) handle(command, argument string) error {
 		if scope == "" {
 			scope = "all"
 		}
-		result, err := d.query(scope, nil, nil)
-		if err != nil {
-			return err
-		}
-		keys, _ := desktopsettings.Scope(scope)
-		for _, key := range keys {
-			data, _ := json.Marshal(result[key])
-			d.emit("Echo desktop-settings-" + token + " " + key + " " + string(data))
-		}
-		d.emit("Echo desktop-settings-" + token + " done")
+		return d.echoSettings(token, scope)
 	case "times":
 		words, err := wordCount(argument, 2)
 		if err != nil {

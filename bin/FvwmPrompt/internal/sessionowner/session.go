@@ -521,14 +521,16 @@ func Run(input Config) int {
 			}
 		}
 		var lockerDone <-chan error
+		var lockerStartup <-chan bool
 		if services != nil && services.locker != nil {
 			lockerDone = services.locker.done
+			lockerStartup = services.locker.startup
 		}
 		select {
+		case acknowledged := <-lockerStartup:
+			services.observeLockerStartup(acknowledged)
 		case lockerErr := <-lockerDone:
-			services.locker = nil
-			services.snapshot.Locker.State = "exited"
-			services.snapshot.Locker.Detail = detail(fmt.Sprintf("observed locker exited with status %d; secure readiness remains unconfirmed", exitCode(lockerErr)))
+			services.observeLockerExit(lockerErr)
 		case request, open := <-controls:
 			if !open {
 				controls = nil

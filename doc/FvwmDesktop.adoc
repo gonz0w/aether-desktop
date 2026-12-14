@@ -991,7 +991,8 @@ A terminal is detected from xterm, uxterm, or rxvt. Set FVWM_TERMINAL or the
 terminal option for another command. Terminal tools require a compatible
 -e option; no terminal is installed automatically.
 
-Lock delegates only to an existing xlock or slock. If neither is available,
+Lock looks for xlock, then slock. An owned Linux session also checks for
+xsecurelock if both are absent. If no supported locker is available,
 the Session menu disables Lock and a keyboard request reports unavailable
 protection. No decorative lock window is presented as a security boundary.
 A portable bundled authentication locker remains separate work. Session-menu
@@ -1131,12 +1132,13 @@ disconnect or uncertain submission. Refresh/probe and inspect the outcome before
 choosing another request. Existing configured commands and direct/external-session
 native fallback remain usable.
 
-For an owned login, the session parent starts and observes at most one fixed
-xlock/slock child. Pending/running observation refuses duplicate admission and
+For an owned login, the session parent starts and observes at most one
+locker. Pending/running observation refuses duplicate admission and
 survives FvwmDesktop or ordinary FVWM Restart. Once started, the parent does not
 terminate the locker on requester loss, request deadline, controller restart or
-WM exit. Started, running and exited describe process state only: protection
-and secure readiness remain unconfirmed. With no observed or intended owner,
+WM exit. XSecureLock can report startup through a one-time callback.
+Protection and secure readiness remain unconfirmed even after that callback.
+With no observed or intended owner,
 the controller retains its existing local locker fallback.
 
 Coordinated suspend is unavailable. Its typed request is refused before any

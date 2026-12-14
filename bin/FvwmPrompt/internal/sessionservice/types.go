@@ -262,14 +262,15 @@ func (p PowerObservation) Validate() error {
 // A live locker process is only an observation. This checkpoint has no secure
 // readiness witness, including when the process starts, runs or exits normally.
 type LockerObservation struct {
-	Generation  string `json:"generation"`
-	State       string `json:"state"`
-	Detail      string `json:"detail,omitempty"`
-	SecureReady bool   `json:"secure_ready"`
+	Generation          string `json:"generation"`
+	State               string `json:"state"`
+	Detail              string `json:"detail,omitempty"`
+	SecureReady         bool   `json:"secure_ready"`
+	StartupAcknowledged bool   `json:"startup_acknowledged,omitempty"`
 }
 
 func (l LockerObservation) Validate() error {
-	if !Identity(l.Generation) || !Plain(l.Detail, 512) || l.SecureReady {
+	if !Identity(l.Generation) || !Plain(l.Detail, 512) || l.SecureReady || l.StartupAcknowledged && l.State != "running" {
 		return errors.New("invalid locker observation")
 	}
 	switch l.State {

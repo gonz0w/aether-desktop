@@ -81,6 +81,17 @@ func TestProviderFieldsAndSecureReadinessAreBounded(t *testing.T) {
 	if err := locker.Validate(); err == nil {
 		t.Fatal("invented secure readiness accepted")
 	}
+	locker.SecureReady = false
+	locker.StartupAcknowledged = true
+	if err := locker.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	for _, state := range []string{"installed", "starting", "unavailable", "exited", "failed"} {
+		locker.State = state
+		if err := locker.Validate(); err == nil {
+			t.Fatalf("startup acknowledgment accepted for %s", state)
+		}
+	}
 	power := PowerObservation{Provider: "login1", Generation: identity, State: "ready", Capabilities: []PowerCapability{{Action: "poweroff", Permission: "yes"}, {Action: "reboot", Permission: "challenge"}, {Action: "suspend", Permission: "inhibitor-blocked"}}}
 	if err := power.Validate(); err != nil {
 		t.Fatal(err)

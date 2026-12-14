@@ -64,3 +64,17 @@ func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
 	}
 	return nil, errors.New("no supported locker installed")
 }
+
+// OwnedLockerPlan adds the Linux provider whose callback the session parent
+// can observe. Existing direct-desktop and BSD locker selection stays separate.
+func OwnedLockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
+	if plan, err := LockerPlan(lookPath); err == nil {
+		return plan, nil
+	}
+	if system == "Linux" {
+		if path, err := resolve(lookPath, "xsecurelock"); err == nil {
+			return []string{path}, nil
+		}
+	}
+	return nil, errors.New("no supported locker installed")
+}

@@ -21,9 +21,11 @@ import subprocess
 import sys
 import time
 
+from legacy_property_live import Event
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_request_live import frame, reply
 from session_services_live import PROFILES, Session, dismiss_panel
+from settings_snapshot import EXPECTED_SETTINGS
 
 
 def save(path, value):
@@ -514,9 +516,31 @@ def login_cases(s, tools, bus):
                                ('loss', 'outcome-unconfirmed')]:
             log = bus.start(mode=mode)
             reprobe(s)
+            s.command('SendToModule FvwmDesktop session-panel')
+            # An XID can be reused before the next query. Subscribe on the
+            # current window and consume its actual destruction event.
+            previous_panel = s.form('Session and services')
+            s.x.XSelectInput(s.d, previous_panel, 1 << 17)  # StructureNotifyMask
+            s.x.XSync(s.d, 0)
             before = len(bus.calls(log))
             record = operation(s, 'poweroff')
             assert outcome(record) == expected, record
+            terminal_record = record['operation']
+            uncertain = expected == 'outcome-unconfirmed'
+            assert terminal_record['state'] == 'failed', record
+            assert terminal_record['application'] == (
+                'unknown' if uncertain else 'owner-observed'), record
+            assert terminal_record['error'] == (
+                'session_unavailable' if uncertain else 'session_request_refused'), record
+            assert terminal_record['retention_ms'] is not None
+            assert 0 < terminal_record['retention_ms'] <= 300000
+            assert not terminal_record['cancel_requested']
+            assert set(terminal_record['result']) == {'outcome', 'power', 'locker'}, record
+            encoded = json.dumps(terminal_record)
+            assert len(encoded.encode()) <= 8192
+            for private in ['Fixed private test provider refused request',
+                            str(s.home), str(tools.root), bus.address]:
+                assert private not in encoded, encoded
             assert len(bus.calls(log)) == before + 1, bus.calls(log)
             time.sleep(.3)
             assert len(bus.calls(log)) == before + 1
@@ -524,6 +548,22 @@ def login_cases(s, tools, bus):
             current = {item['id']: item for item in s.status()['items']
                 if item['id'] in ['bus', 'notifications']}
             assert current == inventory, {'before': inventory, 'after': current}
+            # The request started with a visible native panel. Wait for its
+            # replacement before capturing the terminal feedback for review.
+            s.control.echo('provider-terminal-panel-' + mode)
+            wait_for_predicate('provider result retires the previous panel',
+                lambda: s.x.XCheckTypedWindowEvent(s.d, previous_panel,
+                    17, C.byref(Event())),  # DestroyNotify
+                time.monotonic() + 5, process=s.process)
+            panel = s.form('Session and services')
+            filename = 'provider-' + mode + '-feedback.png'
+            s.capture(filename)
+            record['feedback'] = {
+                'capture': filename, 'window': panel, 'previous_window': previous_panel,
+                'previous_destroyed': True,
+                'expected_outcome': expected,
+                'text_verification': 'requires inspection of the native capture'}
+            dismiss_panel(s)
             results[mode] = record
         bus.start(mode='stall')
         started = time.monotonic()
@@ -680,7 +720,9 @@ def ui_cases(s, tools):
         wait_for_predicate('Session menu grab released', lambda: not s.pointer.grabbed(),
             time.monotonic() + 5, process=s.process)
         s.control.echo('native-session-menu-closed')
-        return {'settings_count': 15, 'session_fields': 4,
+        settings_count = len(s.request(resource='settings', scope='all')['settings'])
+        assert settings_count == len(EXPECTED_SETTINGS), settings_count
+        return {'settings_count': settings_count, 'session_fields': 4,
             'confirmation_cancel_calls': len(tools.powers())}
     record_case(s, 'native-provider-consumers', consumers)
 
@@ -823,7 +865,8 @@ def run(options):
         'argv': sys.argv[1:]}
     paths = [options.session, options.fvwm, options.mfl, options.desktop,
         options.form, options.capture, options.helper, options.provider,
-        Path(__file__).resolve(), Path(__file__).with_name('session_services_live.py')]
+        Path(__file__).resolve(), Path(__file__).with_name('session_services_live.py'),
+        Path(__file__).with_name('settings_snapshot.py')]
     try:
         evidence['inputs'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         evidence['selectors'] = {'providers_only': options.providers_only,

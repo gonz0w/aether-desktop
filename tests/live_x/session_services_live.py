@@ -12,7 +12,7 @@ import ctypes as C
 import hashlib
 import json
 import os
-from settings_snapshot import expanded_settings
+from settings_snapshot import EXPECTED_SETTINGS, expanded_settings
 from pathlib import Path
 import shutil
 import subprocess
@@ -223,15 +223,7 @@ class Session:
         snapshot = expanded_settings(packet['result'])
         if snapshot.get('settings', {}).get('palette', {}).get('application') != 'submitted-to-fvwm':
             return False
-        expected = {'palette', 'appearance', 'day', 'night', 'transparency',
-            'motion', 'keep_wallpaper', 'launcher_opacity', 'wallpaper_palette',
-            'wallpaper_appearance', 'contrast', 'session_bus',
-            'session_notifications', 'notification_dnd', 'session_power',
-            'tray_enabled', 'tray_gap', 'tray_padding', 'tray_orientation',
-            'tray_modern', 'tray_icon_size', 'native_settings_enabled',
-            'application_font', 'icon_theme', 'cursor_theme', 'cursor_size',
-            'desktop_font', 'desktop_density', 'desktop_border', 'desktop_icon_theme'}
-        assert set(snapshot['settings']) == expected, snapshot
+        assert set(snapshot['settings']) == EXPECTED_SETTINGS, snapshot
         self.settings = snapshot
         return snapshot
 
@@ -576,6 +568,56 @@ def dismiss_panel(session):
             time.monotonic() + 5, process=session.process)
 
 
+def logout_terminal(s, identifier, state, timeout=12):
+    record = s.wait_operation(identifier, state, timeout=timeout)
+    assert record['target'] == 'logout' and record['id'] == identifier, record
+    assert record['application'] == 'cooperative-requests-only', record
+    assert record['result'] == {'state': state, 'logout_completion': 'unconfirmed',
+        'closed_applications_restorable': False}, record
+    assert record['error'] == ('logout_not_completed' if state == 'failed' else None)
+    assert record['rollback'] is False and 0 < record['retention_ms'] <= 300000
+    return record
+
+
+def disconnected_logout(s):
+    # Drop the admitting connection. Only the current operation identity
+    # can stop future closes, and the first Delete is already irreversible.
+    waiting = s.create('Session disconnect during cooperative logout')
+    identifier = s.operation('logout')
+    endpoint = s.rpc.socket.getpeername()
+    s.rpc.close()
+    s.connections.remove(s.rpc)
+    s.rpc = s.connect(endpoint)
+    wait_for_predicate('one Delete after disconnect',
+        lambda: s.pump() and waiting['messages'] == 1 and
+            s.status().get('logout', {}).get('state') == 'waiting',
+        time.monotonic() + 8, process=s.process)
+    current = s.operation_state(identifier)
+    assert current['target'] == 'logout' and not current['cancel_requested']
+    assert current['retention_ms'] is None
+    stale = ('1' if current['generation'][0] == '0' else '0') + current['generation'][1:]
+    fields = dict(resource='operations', operation='cancel',
+        target=identifier, provider=s.provider)
+    s.rpc.send(frame('stale-cancel', method='action', generation=stale, **fields))
+    assert reply(s.rpc, 'stale-cancel', 'error') == 'stale_generation'
+    assert s.operation_state(identifier) == current
+    cancelled = s.cancel(identifier)['operation']
+    assert cancelled['cancel_requested'] and cancelled['state'] == 'cancelled'
+    terminal = logout_terminal(s, identifier, 'cancelled')
+    assert terminal['generation'] != current['generation']
+    s.rpc.send(frame('finished-cancel', method='action',
+        generation=terminal['generation'], **fields))
+    assert reply(s.rpc, 'finished-cancel', 'error') == 'operation_finished'
+    s.control.echo('reconnected-logout-cancelled')
+    s.pump()
+    assert waiting['live'] and waiting['messages'] == 1
+    s.evidence['cases']['disconnect-and-guarded-cancel'] = {
+        'status': 'passed', 'delete_messages': waiting['messages'],
+        'application_alive': True, 'terminal': terminal}
+    s.destroy(waiting)
+    dismiss_panel(s)
+
+
 def focused_cases(session):
     s = session
     initial = s.status()
@@ -613,7 +655,7 @@ def focused_cases(session):
     ordinary = s.create('Session cooperative before refusal')
     refusing = s.create('Session non-delete blocker', deletable=False)
     identifier = s.operation('logout')
-    s.wait_operation(identifier, 'failed')
+    logout_terminal(s, identifier, 'failed')
     s.pump()
     assert ordinary['messages'] == 0 and refusing['messages'] == 0
     assert s.process.poll() is None
@@ -631,7 +673,7 @@ def focused_cases(session):
     panel = s.form('Session and services')
     s.capture('session-waiting.png')
     s.key(panel, 'F4')
-    s.wait_operation(identifier, 'cancelled')
+    logout_terminal(s, identifier, 'cancelled')
     s.control.echo('desktop-usable-after-cancel')
     s.pump()
     assert waiting['live'] and waiting['messages'] == 1
@@ -639,6 +681,8 @@ def focused_cases(session):
         'delete_messages': waiting['messages'], 'application_alive': True}
     s.destroy(waiting)
     dismiss_panel(s)
+    if s.profile == s.options.profiles[0]:
+        disconnected_logout(s)
     if s.options.deadline and s.profile == s.options.profiles[0]:
         deadline_probe = s.create('Session thirty-second cooperative deadline')
         identifier = s.operation('logout')
@@ -646,7 +690,7 @@ def focused_cases(session):
         wait_for_predicate('deadline close request',
             lambda: s.pump() and deadline_probe['messages'] == 1,
             time.monotonic() + 8, process=s.process)
-        s.wait_operation(identifier, 'failed', timeout=35)
+        logout_terminal(s, identifier, 'failed', timeout=35)
         elapsed = time.monotonic() - started
         s.control.echo('desktop-usable-after-logout-deadline')
         assert 28 <= elapsed <= 38 and deadline_probe['messages'] == 1
@@ -656,14 +700,14 @@ def focused_cases(session):
         dismiss_panel(s)
     else:
         s.evidence['cases']['thirty-second-deadline'] = {'status': 'skipped',
-            'reason': 'select --deadline for one real30-second timeout in the first profile'}
+            'reason': 'select --deadline for one real 30-second timeout in the first profile'}
     blocker = s.create('Session original waiting for new client')
     identifier = s.operation('logout')
     wait_for_predicate('initial close before new allocation',
         lambda: s.pump() and blocker['messages'] == 1,
         time.monotonic() + 10, process=s.process)
     newcomer = s.create('Session newly mapped blocker', close=True)
-    s.wait_operation(identifier, 'failed')
+    logout_terminal(s, identifier, 'failed')
     s.pump()
     assert newcomer['messages'] == 0 and newcomer['live'] and s.process.poll() is None
     s.evidence['cases']['new-allocation-blocks-final-quit'] = {'status': 'passed',
@@ -841,7 +885,8 @@ def run(options):
     out.mkdir(parents=True, exist_ok=False)
     evidence = {'status': 'running', 'profiles': {}, 'optional_bus': {'status': 'not-run'}}
     paths = [options.session, options.fvwm, options.mfl, options.desktop,
-             options.form, options.capture, Path(__file__).resolve()]
+             options.form, options.capture, Path(__file__).resolve(),
+             Path(__file__).with_name('settings_snapshot.py')]
     evidence['inputs'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
     try:
         # Short private runtime roots also keep the parent's Unix control socket
@@ -890,7 +935,7 @@ def arguments():
         parser.add_argument('--' + name, type=Path)
     parser.add_argument('--profiles', nargs='+', choices=PROFILES, default=PROFILES)
     parser.add_argument('--deadline', action='store_true',
-        help='Run one real30-second cooperative deadline in the first profile')
+        help='Run one real 30-second cooperative deadline in the first profile')
     parser.add_argument('--optional-bus', action='store_true',
         help='Exercise installed optional adapter with real dbus-daemon/dunst when available')
     parser.add_argument('--optional-only', action='store_true',

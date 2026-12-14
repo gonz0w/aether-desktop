@@ -6,7 +6,7 @@
 import argparse
 import json
 import os
-from settings_snapshot import expanded_settings
+from settings_snapshot import EXPECTED_SETTINGS, expanded_settings
 from pathlib import Path
 import shlex
 import shutil
@@ -138,19 +138,7 @@ def run(args):
             snapshot = query(raw=True)
             assert snapshot['owner'] == 'FvwmDesktop' and not snapshot['preview']
             assert query(provider=snapshot['provider'])['provider'] == snapshot['provider']
-            expected_settings = {'palette', 'appearance', 'day', 'night',
-                'transparency', 'motion', 'keep_wallpaper', 'launcher_opacity',
-                'wallpaper_palette', 'wallpaper_appearance', 'contrast',
-                'session_bus', 'session_notifications', 'notification_dnd',
-                'session_power', 'tray_enabled', 'tray_gap', 'tray_padding',
-                'tray_orientation', 'tray_modern', 'tray_icon_size',
-                'native_settings_enabled', 'application_font', 'icon_theme',
-                'cursor_theme', 'cursor_size', 'desktop_font', 'desktop_density',
-                'desktop_border', 'desktop_icon_theme', 'desktop_style',
-                'launcher_font', 'launcher_title_font', 'form_font',
-                'form_input_font', 'form_button_font', 'launcher_density',
-                'form_density'}
-            assert set(snapshot['settings']) == expected_settings, snapshot
+            assert set(snapshot['settings']) == EXPECTED_SETTINGS, snapshot
             assert snapshot['persistence_error'] is None, snapshot
             for key, item in snapshot['settings'].items():
                 # Public IPC rows inherit common metadata from the envelope.
@@ -184,7 +172,7 @@ def run(args):
             assert tray['readiness'] == 'unobserved'
             assert tray['application'] == 'requested-state-submitted'
             evidence['settings_metadata'] = dict(
-                finite_keys=sorted(expected_settings),
+                finite_keys=sorted(EXPECTED_SETTINGS),
                 inherited_fields=['owner', 'generation', 'preview', 'persistence_error'],
                 native_preview_per_setting=True, optional_tray_readiness='unobserved')
             state = user / 'desktop-state.json'

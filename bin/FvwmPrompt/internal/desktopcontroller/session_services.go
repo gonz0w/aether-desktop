@@ -205,9 +205,9 @@ func (d *Controller) finishSessionRequest(result job) {
 		}
 		d.session.message = "Session request unavailable; desktop and applications remain running."
 		if sessionPowerWork(work.verb) {
-			d.session.message = "Provider request outcome unconfirmed; no fallback or replay. Refresh status."
+			d.session.message = "Provider outcome unknown. No retry."
 			if !uncertain {
-				d.session.message = "Provider request " + shortSessionText(reply.Outcome, 32) + ". Refresh status."
+				d.session.message = "Provider request: " + shortSessionText(reply.Outcome, 28)
 			}
 		}
 		if work.verb == "configure" {
@@ -342,7 +342,7 @@ func (d *Controller) showSession() error {
 		add(d.session.message)
 	}
 	if l := d.session.logout; l != nil {
-		add("Logout: " + l.message)
+		add("Logout: " + l.panelMessage())
 	}
 	add("Cancel cannot restore already closed apps.")
 	active, handoff := d.logoutActive(), false

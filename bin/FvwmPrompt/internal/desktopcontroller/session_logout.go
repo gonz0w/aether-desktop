@@ -45,7 +45,7 @@ type sessionLogout struct {
 	deadline, nextPoll         time.Time
 	phase, message, generation string
 	initial, observed          []logoutClient
-	total, index               int
+	total, index, waitingCount int
 	xsmp, handoff              bool
 	record                     *operation
 }
@@ -54,6 +54,23 @@ func (d *Controller) logoutActive() bool {
 	l := d.session.logout
 	return l != nil && (l.phase == "collecting" || l.phase == "deleting" || l.phase == "waiting" || l.phase == "committing" || l.phase == "delegating")
 }
+
+// The public observation retains the complete message. Keep the panel's
+// bounded waiting row legible while its next client page is in flight.
+func (l *sessionLogout) panelMessage() string {
+	if l.phase == "waiting" {
+		if l.waitingCount == 0 {
+			return "Waiting for application replies."
+		}
+		noun := "apps"
+		if l.waitingCount == 1 {
+			noun = "app"
+		}
+		return fmt.Sprintf("%d %s pending. No force or retry.", l.waitingCount, noun)
+	}
+	return l.message
+}
+
 func (d *Controller) startLogout(record *operation) error {
 	if !d.ready || d.closed {
 		return errors.New("Desktop is not ready")
@@ -271,6 +288,7 @@ func (d *Controller) acceptLogoutReply(pending *previewPending, response values)
 			d.logoutAction("quit-if-empty", "-", l.generation)
 		} else {
 			l.nextPoll = time.Now().Add(500 * time.Millisecond)
+			l.waitingCount = len(l.observed)
 			l.message = fmt.Sprintf("Waiting for %d applications; no force-close or retry.", len(l.observed))
 		}
 		d.showSession()

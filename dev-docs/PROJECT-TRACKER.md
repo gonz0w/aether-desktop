@@ -98,6 +98,48 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 session provider and logout checkpoint — #70 and #72
+
+The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and
+[#72](https://github.com/gonz0w/fvwm-x/issues/72) on
+`codex/r1-session-provider-checkpoint` from PR477. Combine the real
+session owner, desktop, Form and MFL on private Linux ARM64 X displays.
+Check explicit provider refusals versus unconfirmed outcomes, panel
+feedback, requester loss, desktop and core restart, and cooperative
+logout including cancellation, the existing deadline and normal exit.
+Use only fixture tools and an isolated test bus. No real power command,
+authentication or lock. Refresh stale fixture contracts and repair
+reproduced blockers in these paths only. Keep #222 flagged, AMD64
+deferred and #43/#80 parked.
+
+Reuse the PR452 core, PR477 executables and prior passing preview,
+clipboard and bus lifetime checks where inputs match. Check the current
+settings registry, capture and inspect representative native views,
+record source and run receipts, and require repository checks, separate
+review and signed integration. Leave the cross-domain audit, installed
+profiles, hardware and release coverage open. Preserve the existing
+localization manifest failure with #80.
+
+The lead retains compact evidence under `builddir/r1-session-provider-20261213`
+(256 MiB) through shared review. Use the stopped offline two-CPU lab
+under `/tmp/r1-session-provider-20261213` (1 GiB, no new disks).
+Review temporary outputs at handoff. Allow 20 minutes of lab execution
+and one diagnosed correction per failed gate. Stop on unexplained repeat.
+
+The [shared session checks](verification/VERIFICATION-2026-12-13-SESSION-PROVIDERS.md)
+passed on the Linux ARM64 guest. A disconnected caller recovered and
+cancelled logout. One simulated locker survived both restarts. Denial,
+challenge and uncertain outcomes remained distinct. Fixed an XID reuse
+race in the observer. Shortened clipped feedback and removed a false
+implication that a Poweroff result also applied to Reboot. Inspected
+Slate, Dune and enlarged Classic. The real deadline passed on PR477.
+No actual power, authentication or secure-lock claim.
+
+Keep #70 and #72 open. Next audit file and clipboard consumers against
+the shared operation contract. Retain installed Linux and BSD profiles,
+optional notification integration and release qualification. Reuse the
+unchanged localization failure from PR477 with parked #80.
+
 ## R1 saved previews and recovery — #70 and #72
 
 The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and

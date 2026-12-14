@@ -165,7 +165,7 @@ with open(sys.argv[1], 'a') as output:
             endpoint = home / ('fvwm_mfl_' + display.replace(':', '_') + '.sock')
             wait_for_predicate(name + ' MFL', endpoint.exists,
                 time.monotonic() + 12, process=process)
-            return process, endpoint, marker, forbidden, home
+            return process, endpoint, marker, forbidden, env
 
         def connect(endpoint):
             c = Connection(endpoint)
@@ -181,7 +181,7 @@ with open(sys.argv[1], 'a') as output:
                 lambda: process.poll() is not None, time.monotonic() + 8)
             assert process.poll() == 0, process.poll()
 
-        process, endpoint, marker, forbidden, home = start('owned')
+        process, endpoint, marker, forbidden, owner_env = start('owned')
         c = connect(endpoint)
         wait_for_predicate('one literal NoDisplay launch', lambda: len(rows(marker)) == 1,
             time.monotonic() + 10, process=process)
@@ -229,17 +229,32 @@ with open(sys.argv[1], 'a') as output:
             wm_pid=child, process_identity_before=before_identity,
             process_identity_after=after_identity, independent_application=observed,
             autostart_count=1, reconnect='new MFL connection after old EOF')
+        if args.installed_data:
+            # Use the original login environment and display after exec.
+            # A second WM refusal alone would not prove session exclusion.
+            other = runtime.start('competitor', process.argv, 'competitor.log', owner_env)
+            code = other.wait_until_exit(time.monotonic() + 10)
+            refusal = other.log_path.read_text()
+            assert code > 0 and 'session owner lock' in refusal, (code, refusal)
+            assert 'autostart scan started' not in refusal, refusal
+            assert 'core startup acknowledged' not in refusal, refusal
+            c.echo('original-core-survives-competitor')
+            assert child_identity() == before_identity and process.poll() is None
+            assert rows(marker) == [observed] and not forbidden.exists()
+            evidence['cases']['competing-owner'] = dict(status='passed',
+                returncode=code, owner_lock_refused=True, autostart_count=1,
+                original_core_responsive=True)
         finish(process, c)
 
         for mode in ['no-autostart', 'external', 'direct']:
-            process, endpoint, marker, forbidden, home = start(mode, mode)
+            process, endpoint, marker, forbidden, _ = start(mode, mode)
             c = connect(endpoint)
             c.echo('core-usable-without-autostart')
             finish(process, c)
             assert not marker.exists() and not forbidden.exists(), mode
             evidence['cases'][mode] = {'status': 'passed', 'autostart_count': 0}
 
-        process, endpoint, marker, forbidden, home = start('packaged', 'packaged')
+        process, endpoint, marker, forbidden, _ = start('packaged', 'packaged')
         c = connect(endpoint)
         wait_for_predicate('packaged desktop autostart after core startup',
             lambda: len(rows(marker)) == 1, time.monotonic() + 15, process=process)
@@ -256,7 +271,7 @@ with open(sys.argv[1], 'a') as output:
             'scope': 'installed defaults and modules' if args.installed_data else
                 'source-owned default config and reusable built modules in private stage'}
 
-        process, endpoint, marker, forbidden, home = start('stalled', stalled=True)
+        process, endpoint, marker, forbidden, _ = start('stalled', stalled=True)
         c = connect(endpoint)
         log = runtime.root / 'stalled.log'
         wait_for_predicate('real startup acknowledgment deadline',

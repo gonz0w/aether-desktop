@@ -111,7 +111,8 @@ Style SlateBar !Title, !Borders, !Handles, Sticky, WindowListSkip, \
     ClickToFocus, ClickToFocusPassesClick, !FPGrabFocus, \
     Layer 6, FixedPosition, FixedSize
 Style Slate*Form PositionPlacement Center, WindowListSkip, Layer 6
-Style SlateNoticeForm !Title, WindowListSkip, Layer 6, NeverFocus, UsePPosition
+# A refreshed panel can map after its notice. Keep the notice visible.
+Style SlateNoticeForm !Title, WindowListSkip, Layer 7, NeverFocus, UsePPosition
 Style FvwmPager WindowListSkip, Layer 6
 Style FvwmIdent WindowListSkip
 

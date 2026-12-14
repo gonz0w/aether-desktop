@@ -504,18 +504,9 @@ func (d *Controller) startSessionOperation(target string, request values) values
 	if target == "logout" && d.logoutActive() || target != "logout" && d.session.work != nil {
 		return failure("operation_busy")
 	}
-	if len(d.operations) >= 16 {
-		index := -1
-		for i, r := range d.operations {
-			if !r.finished.IsZero() {
-				index = i
-				break
-			}
-		}
-		if index < 0 {
-			return failure("operation_limit")
-		}
-		d.operations = append(d.operations[:index], d.operations[index+1:]...)
+	slot := d.operationSlot()
+	if slot < 0 {
+		return failure("operation_limit")
 	}
 	r := &operation{id: newID(16), generation: newID(16), target: target, state: "accepted", application: "not-submitted"}
 	var err error
@@ -534,8 +525,8 @@ func (d *Controller) startSessionOperation(target string, request values) values
 	if err != nil {
 		return failure("operation_unavailable")
 	}
-	d.operations = append(d.operations, r)
-	return success(values{"owner": "FvwmDesktop", "provider": d.instance, "operation": d.operationSnapshot(r, false), "disconnect": "continue"})
+	d.retainOperation(slot, r)
+	return d.operationReply(r)
 }
 func (d *Controller) sessionRequest(r values) values {
 	op := stringAt(r, "operation")

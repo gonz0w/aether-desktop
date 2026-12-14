@@ -248,14 +248,15 @@ func busEnvironment(environment []string, address string) []string {
 }
 
 type serviceState struct {
-	snapshot  sessionservice.Snapshot
-	bus       *ownedBus
-	busLost   bool
-	identity  busReply
-	ids       map[uint32]bool
-	plans     providerPlans
-	locker    *ownedLocker
-	clipboard *clipboard.Client
+	snapshot                 sessionservice.Snapshot
+	bus                      *ownedBus
+	busLost                  bool
+	identity                 busReply
+	ids                      map[uint32]bool
+	plans                    providerPlans
+	locker                   *ownedLocker
+	clipboard                *clipboard.Client
+	providerDiscoveryStarted bool
 }
 
 func newServices(cfg *Config, report *reporter) (*serviceState, error) {

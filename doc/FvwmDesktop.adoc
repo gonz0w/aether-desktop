@@ -342,9 +342,9 @@ The effective value includes explicit *FvwmDesktop options. Application status
 means the helper submitted its known commands to FVWM; it does not prove that
 other modules have repainted. Later personal Style or Colorset commands cannot
 be observed through this registry and are explicitly reported as unobserved.
-The helper never rewrites personal FVWM configuration. Generic saved-setting
-IPC preview remains unavailable; the native editor offers conditional preview
-of eight owned settings, as described below.
+The helper never rewrites personal FVWM configuration. The native editor and
+the settings IPC action offer conditional preview of eight owned settings, as
+described below.
 
 Wallpaper query metadata includes resolved, resolution and composition_version.
 Resolution is explicit, follow or retained. The resolved appearance can be auto:
@@ -553,8 +553,8 @@ the same registry, saved/effective values, override precedence and private-file
 revision checks used by the native editor. See FvwmMFL's STRUCTURED REQUESTS
 section for the wire format, bounds and result meanings. A committed preference
 or submitted FVWM command is not completed core rendering. Helper generations
-do not observe external Style/Colorset state. Generic saved-preference preview
-remains unavailable; the separate native consumers below use core-owned leases.
+do not observe external Style/Colorset state. A settings preview can request one
+supported typed choice using a native confirmation dialog and core-owned lease.
 The `ipc-request` module message is reserved for that bounded literal-data
 transport; existing `query-settings` Echo consumers remain supported.
 
@@ -594,9 +594,11 @@ A new preview needs fresh identities and a resolved state. The active lease is
 normally 15 seconds; publication and repaint are separate outcomes.
 
 The separate `preview-opacity` command and FvwmMFL scalar `preview` operation
-remain runtime-only. Generic settings IPC reports `preview: false`; per-setting
-`native_preview` describes conditional native capability, not a generic IPC
-saved-preview action. See FvwmMFL(1) for the shared core lease.
+remain runtime-only. An FvwmMFL settings preview can start the same saved-choice
+flow, with Save or Cancel chosen in the native dialog. Generic settings IPC
+reports `preview: false`, while per-setting `native_preview` describes the
+conditional capability. The operation reports runtime, persistence and
+recovery separately. See FvwmMFL(1) for its requests and the shared core lease.
 
 == RELOAD THEME COLORS
 
@@ -1044,6 +1046,11 @@ and independent lifetimes remain distinct. Ready is a completed observation,
 not a promise that a future call or application will succeed. Application
 launches are reported without claiming application readiness. Separate Power
 and Locker observations supplement the same five fixed inventory entries.
+If initial startup acknowledgment fails, initial power and locker discovery is
+unavailable. *Probe power* can request a fresh observation. A previously
+observed locker or explicit probe keeps its own observation. The applications
+entry reports failed launch attempts even when other independent applications
+remain running, and retains failures after the observed children exit.
 Panel and menu controls use one per-action capability projection. Visible rows
 are bounded and use an ellipsis; identical observations retain one panel and
 its callback identity.

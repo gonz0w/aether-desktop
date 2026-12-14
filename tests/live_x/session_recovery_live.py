@@ -27,6 +27,7 @@ import time
 
 from geometry_transition_live import Client
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
+from mfl_request_live import frame, reply
 from mfl_stream_live import Connection
 from session_providers_live import NativeTools, operation, outcome, reprobe
 from session_services_live import Session
@@ -208,6 +209,16 @@ class Recovery:
             '[Desktop Entry]\nType=Application\nName=Owned recovery X client\nExec=' +
             ' '.join('"' + str(value) + '"' for value in [sys.executable,
                 Path(__file__).resolve(), '--_child', self.marker, self.release]) + '\n')
+        if options.observe_inventory:
+            (self.bin / 'FvwmDesktop').symlink_to(options.desktop)
+            # Pass XDG executable discovery but fail at Start. A missing
+            # executable would be skipped before a launch was attempted.
+            broken = self.bin / 'broken'
+            broken.write_text('#!' + str(self.bin / 'absent') + '\n')
+            broken.chmod(0o700)
+            (autostart / 'broken.desktop').write_text(
+                '[Desktop Entry]\nType=Application\nName=Missing interpreter\nExec='
+                + str(broken) + '\n')
         self.config = self.home / 'configuration.fvwm'
         source = Path(__file__).resolve().parents[2]
         self.config.write_text('ModulePath ' + str(self.bin) + '\nRead ' +
@@ -224,8 +235,12 @@ class Recovery:
         for key in PRIVATE_ENV + ['SESSION_MANAGER', 'DBUS_SESSION_BUS_ADDRESS',
                 'FVWM_SESSION_CONTROL_SOCKET', 'FVWM_SESSION_CONTROL_CAPABILITY']:
             self.env.pop(key, None)
+        if options.observe_inventory:
+            self.env['FVWM_DESKTOP_ROOT'] = str(options.data_root)
         # No optional owned bus is started in the parent-crash case.
         save(self.home / 'desktop-state.json', {'session_bus': 'off'})
+        if options.observe_inventory:
+            (self.home / 'desktop-state.json').chmod(0o600)
         self.process = self.launch('owner', display)
         self.core = self.own(self.process)
         self.endpoint = mfl_endpoint(self.home, display)
@@ -250,6 +265,33 @@ class Recovery:
             return None
         self.peers.append(peer)
         return peer
+
+    def inventory(self):
+        # Start the real consumer after the event. Its first observation must
+        # describe the resulting inventory, without an explicit provider probe.
+        peer = Connection(self.endpoint)
+        self.peers.append(peer)
+        peer.socket.settimeout(6)
+        peer.record()
+        self.control.send(b'Module FvwmDesktop\n'
+            b'SendToModule FvwmDesktop barrier inventory-consumer\n')
+        self.control.expect_echo('inventory-consumer')
+
+        def query(resource, **fields):
+            self.serial += 1
+            token = 'inventory-%d' % self.serial
+            peer.send(frame(token, resource=resource, **fields))
+            return reply(peer, token)
+        def ready():
+            provider = query('provider')
+            return provider if provider['lifecycle'] == 'ready' else None
+        provider = wait_for_predicate('desktop inventory consumer', ready,
+            time.monotonic() + 10, process=self.process)
+        def observed():
+            status = query('session', provider=provider['provider'])
+            return status if status['state'] == 'observed' else None
+        return wait_for_predicate('session inventory', observed,
+            time.monotonic() + 10, process=self.process)
 
     def starts(self):
         return [row for row in rows(self.marker) if row['event'] == 'started']
@@ -402,6 +444,18 @@ def no_ack(s, result):
     assert 'core startup acknowledged' not in text()
     assert 'autostart scan started' not in text() and not s.starts()
     result['lease'] = s.lease()
+    if s.options.observe_inventory:
+        status = s.inventory()
+        items = {item['id']: item for item in status['items']}
+        assert all(items[name]['state'] == 'unavailable'
+                   for name in ('core', 'scan', 'applications')), items
+        assert items['applications']['attempts'] == 0
+        for name in ('power', 'locker'):
+            observation = status[name]
+            assert observation['state'] == 'unavailable', observation
+            assert 'discovery unavailable' in observation['detail'], observation
+        assert not status['locker']['secure_ready']
+        result['failed_startup_observed'] = True
     s.control.echo('usable-without-startup-acknowledgment')
     s.control.send(b'Quit\n')
     assert s.process.wait_until_exit(time.monotonic() + 8) == 0
@@ -411,6 +465,13 @@ def no_ack(s, result):
 
 def normal_stop(s, result):
     app = s.await_app()
+    if s.options.observe_inventory:
+        status = s.inventory()
+        item = next(row for row in status['items'] if row['id'] == 'applications')
+        assert item['state'] == 'enabled' and item['ownership'] == 'independent', item
+        assert (item['attempts'], item['started'], item['failed']) == (2, 1, 1), item
+        assert 'some autostart attempts failed' in item['detail'], item
+        result['partial_autostart'] = item
     lease = s.lease()
     started = time.monotonic()
     signal_wrapper(s.process, signal.SIGTERM)
@@ -547,6 +608,8 @@ def run(options):
         assert sys.platform == 'linux' and hasattr(os, 'pidfd_open') and hasattr(signal, 'pidfd_send_signal'), \
             'Linux pidfd_open and pidfd_send_signal are required; no PID-only fallback'
         paths = [options.session, options.fvwm, options.mfl, Path(__file__).resolve()]
+        if options.observe_inventory:
+            paths += [options.desktop, Path(__file__).with_name('mfl_request_live.py')]
         if 'stalled-stop' in options.cases:
             paths += [options.desktop, options.form]
         paths += [Path(__file__).with_name(name) for name in [
@@ -572,10 +635,14 @@ def arguments():
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--execution-profile', required=True,
         help='Actual executor/CPU mode; uname alone does not attest native execution')
+    parser.add_argument('--observe-inventory', action='store_true',
+        help='Check failed startup and mixed autostart via a real desktop consumer')
     parser.add_argument('--cases', nargs='+', choices=CASES, default=CASES)
     for name in ['session', 'fvwm', 'mfl', 'desktop', 'form', 'data-root', 'modules-dir']:
         parser.add_argument('--' + name, type=Path)
     options = parser.parse_args()
+    if options.observe_inventory and set(options.cases) - {'no-ack', 'normal-stop'}:
+        parser.error('--observe-inventory requires --cases no-ack and/or normal-stop')
     options.build = options.build.resolve()
     source = Path(__file__).resolve().parents[2]
     defaults = {'session': options.build / 'bin/FvwmPrompt/fvwm-session',

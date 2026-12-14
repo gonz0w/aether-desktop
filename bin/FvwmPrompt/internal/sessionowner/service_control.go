@@ -101,6 +101,7 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 	}
 	if message.Verb == "power-probe" || sessionservice.IsPowerVerb(message.Verb) || message.Verb == "lock" {
 		if message.Verb == "power-probe" {
+			state.providerDiscoveryStarted = true
 			// Status remains available during the probe. Its intermediate tokens
 			// must never present the previous provider as request capable.
 			state.snapshot.Power = unavailablePower(state.snapshot.Config.Power, operation, "provider probe pending; power confirmations unavailable")

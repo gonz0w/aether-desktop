@@ -98,6 +98,56 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 saved previews and recovery — #70 and #72
+
+The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and
+[#72](https://github.com/gonz0w/fvwm-x/issues/72) from PR469 on
+`codex/r1-preference-preview-recovery`. Let a targeted, generation-checked
+settings action preview one existing typed appearance choice. Reuse the
+core's owned image and resource lease and the native Save/Cancel dialog.
+Expose bounded operation status, guarded cancellation and separate
+runtime, persistence and recovery outcomes. Verify matching confirmation,
+stale requests, lost replies, file conflicts and image restoration.
+Never publish a path, X handle or saved-file contents in the operation.
+Keep existing configuration, deadlines and single-threaded ordering.
+
+Report unavailable discovery after failed readiness and distinguish
+failed and partial autostart from a running or empty session. Preserve
+borrowed services, one-shot startup, restart leases and independent apps.
+No new resource owner, arbitrary image loading, automatic retries, new
+locker, capture, hardware or AMD64 work. Keep #222 flagged and #43/#80
+parked. Reuse #469 and existing lifecycle and theme evidence where
+unchanged. Require focused Go and native checks, affected builds, manual
+rendering, private Linux ARM64 X checks, repository gates, separate
+review and signed integration. Keep broader domain, profile and release
+qualification open.
+
+The lead retains compact evidence in `builddir/r1-preference-preview-20261213`
+(256 MiB) and uses `/tmp/r1-preference-preview-20261213` in the offline
+two-CPU ARM64 lab (2 GiB). Reuse the #469 Go cache and PR452 baseline
+without changing its files. No VM disks. Review temporary outputs on
+handoff. Allow 20 minutes of execution and one diagnosed correction per
+failed gate. Stop on an unexplained repeat.
+
+The [focused checks](verification/VERIFICATION-2026-12-13-PREFERENCE-RECOVERY.md)
+passed. A disconnected caller recovered the operation and cancelled it
+with the latest token. The original X pixmap and all pixels returned
+while the wallpaper sources were unavailable. Native Save kept the
+new pixmap and committed the selected key. The real session exposed
+unavailable discovery after missed readiness and distinguished a failed
+launch from the independent application still running.
+
+An extra `make verify` stopped at the existing desktop configuration
+comment manifest mismatch, reproduced on PR469. Leave that review
+with #80. The scoped repository checks passed.
+
+Keep #70 and #72 in progress. Next verify the shared session and provider
+paths with the accumulated changes, including refusal, disconnect,
+restart and logout. Reconcile the file and clipboard consumers against
+the operation contract before closing #70. Keep installed Linux and BSD
+profiles, theme inspection and release gates separate. Reuse the passing
+checks here and in PR469 within their recorded scope.
+
 ## R1 session reply handling — #70 and #72
 
 The lead owns [#70](https://github.com/gonz0w/fvwm-x/issues/70) and

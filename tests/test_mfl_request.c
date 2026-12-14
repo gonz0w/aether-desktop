@@ -284,6 +284,92 @@ static void test_settings_requests(void)
 	cJSON_Delete(root);
 }
 
+static void test_saved_preference_preview(void)
+{
+	struct mfl_request request;
+	struct mfl_pending_request pending[MFL_REQUEST_LIMIT] = {0}, *slot;
+	const char *token = "0123456789abcdef0123456789abcdef";
+	const char *candidates[] = {"{\"palette\":\"grove\"}",
+		"{\"transparency\":false}", "{\"launcher_opacity\":63}"};
+	const char *invalid[] = {"{}", "{\"palette\":\"grove\",\"motion\":false}",
+		"{\"palette\":\"grove\",\"palette\":\"ink\"}",
+		"{\"palette\":{}}", "{\"launcher_opacity\":1.5}"};
+	char text[700], command[1001];
+
+	for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++)
+	{
+		cJSON *payload, *list, *entry;
+
+		snprintf(text, sizeof(text), "{\"version\":1,\"id\":\"p\","
+			"\"method\":\"action\",\"resource\":\"settings\","
+			"\"operation\":\"preview\",\"generation\":\"%s\","
+			"\"provider\":\"%s\",\"values\":%s}",
+			token, token, candidates[i]);
+		assert(mfl_request_parse(text, &request));
+		assert(request.kind == MFL_REQUEST_SETTINGS_PREVIEW);
+		assert(mfl_request_is_settings(request.kind));
+		/* The connection's read-only gate uses this classification. */
+		assert(mfl_request_is_action(request.kind));
+		assert(!mfl_request_is_core_reply(request.kind));
+		assert(mfl_request_settings_command(command, sizeof(command),
+			&request, 42, "a-b"));
+		payload = cJSON_Parse(request.settings_payload);
+		assert(payload);
+		assert(!strcmp(cJSON_GetObjectItemCaseSensitive(payload,
+			"operation")->valuestring, "preview"));
+		assert(!strcmp(cJSON_GetObjectItemCaseSensitive(payload,
+			"provider")->valuestring, token));
+		assert(!strcmp(cJSON_GetObjectItemCaseSensitive(payload,
+			"generation")->valuestring, token));
+		assert(cJSON_GetArraySize(cJSON_GetObjectItemCaseSensitive(
+			payload, "values")) == 1);
+		cJSON_Delete(payload);
+		assert(!mfl_request_reserve(pending, &request, 42, 100, &slot));
+		payload = mfl_request_pending_result(pending, 101);
+		assert(payload);
+		list = cJSON_GetObjectItemCaseSensitive(payload, "requests");
+		entry = cJSON_GetArrayItem(list, 0);
+		assert(!strcmp(cJSON_GetObjectItemCaseSensitive(entry,
+			"operation")->valuestring, "preview"));
+		assert(!strcmp(cJSON_GetObjectItemCaseSensitive(entry,
+			"resource")->valuestring, "settings"));
+		cJSON_Delete(payload);
+		mfl_request_clear(slot);
+	}
+	for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++)
+	{
+		snprintf(text, sizeof(text), "{\"version\":1,\"id\":\"p\","
+			"\"method\":\"action\",\"resource\":\"settings\","
+			"\"operation\":\"preview\",\"generation\":\"%s\","
+			"\"provider\":\"%s\",\"values\":%s}",
+			token, token, invalid[i]);
+		assert(!mfl_request_parse(text, &request));
+	}
+	const char *fields[] = {"provider", "generation", "values"};
+	for (size_t i = 0; i < sizeof(fields) / sizeof(fields[0]); i++)
+	{
+		cJSON *payload;
+		char *encoded;
+
+		snprintf(text, sizeof(text), "{\"version\":1,\"id\":\"p\","
+			"\"method\":\"action\",\"resource\":\"settings\","
+			"\"operation\":\"preview\",\"generation\":\"%s\","
+			"\"provider\":\"%s\",\"values\":{\"palette\":\"grove\"}}",
+			token, token);
+		payload = cJSON_Parse(text);
+		assert(payload);
+		cJSON_DeleteItemFromObjectCaseSensitive(payload, fields[i]);
+		encoded = cJSON_PrintUnformatted(payload);
+		assert(encoded && !mfl_request_parse(encoded, &request));
+		cJSON_free(encoded);
+		assert(cJSON_AddBoolToObject(payload, fields[i], true));
+		encoded = cJSON_PrintUnformatted(payload);
+		assert(encoded && !mfl_request_parse(encoded, &request));
+		cJSON_free(encoded);
+		cJSON_Delete(payload);
+	}
+}
+
 static void test_settings_string_bounds(void)
 {
 	struct mfl_request request;
@@ -449,6 +535,7 @@ static void test_result_kind_limits(void)
 		{MFL_REQUEST_SETTINGS_RESET, 16384, 64},
 		{MFL_REQUEST_SETTINGS_RELOAD, 16384, 64},
 		{MFL_REQUEST_SETTINGS_VALIDATE, 16384, 64},
+		{MFL_REQUEST_SETTINGS_PREVIEW, 8192, 32},
 		{MFL_REQUEST_OPERATION_QUERY, 8192, 32},
 		{MFL_REQUEST_OPERATION_START, 8192, 32},
 		{MFL_REQUEST_OPERATION_CANCEL, 8192, 32},
@@ -1560,6 +1647,7 @@ int main(void)
 	test_private_core_tags();
 	test_core_results_and_reply_ownership();
 	test_settings_requests();
+	test_saved_preference_preview();
 	test_settings_string_bounds();
 	test_settings_assembly_and_cleanup();
 	test_result_kind_limits();

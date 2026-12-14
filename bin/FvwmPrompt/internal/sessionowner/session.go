@@ -411,6 +411,7 @@ func Run(input Config) int {
 			cfg.NoAutostart = true
 			wantReady = false
 			setState(0, "unavailable", "startup acknowledgment pipe is unavailable")
+			services.startupUnavailable()
 		} else {
 			defer reader.Close()
 		}
@@ -583,6 +584,7 @@ func Run(input Config) int {
 			ready = nil // At most one scan, including after a same-PID WM exec.
 			if err != nil {
 				setState(0, "unavailable", err.Error())
+				services.startupUnavailable()
 				if !cfg.NoAutostart {
 					setState(1, "unavailable", err.Error())
 					setState(4, "unavailable", "autostart disabled without core startup acknowledgment")
@@ -630,9 +632,6 @@ func Run(input Config) int {
 				continue
 			}
 			setState(1, "stopped", "bounded autostart acquisition completed")
-			if len(result.scan.Launches) == 0 {
-				setState(4, "stopped", "no autostart applications selected")
-			}
 			for _, diagnostic := range result.scan.Diagnostics {
 				report.write("skipped: %s", diagnostic)
 			}
@@ -657,6 +656,9 @@ func Run(input Config) int {
 				app.Env, app.Dir = cfg.Environment, launch.Directory
 				app.Stdin, app.Stdout, app.Stderr = nil, os.Stdout, os.Stderr
 				app.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
+				if services != nil {
+					services.snapshot.Items[4].Attempts++
+				}
 				if err := app.Start(); err != nil {
 					if services != nil {
 						services.snapshot.Items[4].Failed++
@@ -667,18 +669,21 @@ func Run(input Config) int {
 				if services != nil {
 					services.snapshot.Items[4].Started++
 				}
-				setState(4, "enabled", "independent application launch observations; no readiness/termination ownership")
 				report.write("started: %s", launch.Filename)
 				// The scan cap bounds both waiter goroutines and result records to
 				// 256 for this process's lifetime; no ongoing producer can add more.
 				go func(name string, command *exec.Cmd) { apps <- appExit{name, command.Wait()} }(launch.Filename, app)
 			}
+			if services != nil && !shuttingDown {
+				services.applicationObservation()
+			}
 		case result := <-apps:
 			if services != nil {
 				services.snapshot.Items[4].Exited++
-				if services.snapshot.Items[4].Exited == services.snapshot.Items[4].Started {
-					setState(4, "stopped", "all observed independent application children exited")
+				if result.err != nil {
+					services.snapshot.Items[4].Failed++
 				}
+				services.applicationObservation()
 			}
 			report.write("exited: %s: status %d", result.name, exitCode(result.err))
 		}

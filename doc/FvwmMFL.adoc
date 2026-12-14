@@ -677,7 +677,8 @@ settlements can change it. On stale pages, restart at offset zero. These tokens
 do not cover Style/decorations, window policy or all appearance changes, and
 cannot authorize rollback after a separate check. `preview_supported: false`
 keeps arbitrary colorset preview/revert unavailable. The separate `preview`
-resource owns only its named menu-opacity, high-contrast or opaque-colors bundle operations.
+resource owns only its named menu-opacity, high-contrast, opaque-colors and
+complete-bundle operations.
 Existing settings generations retain their separate scope.
 
 === Browser metadata, selection and controls
@@ -1088,10 +1089,11 @@ but command submission fails, the result retains its committed/reloaded state
 with `application: "submission-failed"`. It does not report an unchanged state
 or invite blind replay. Generic `applied_command_results` remains false; this
 provider observes its own saved preferences, not final core rendering.
-Saved-preference preview remains unavailable (`preview: false`). The separate
-core `preview` resource supports runtime menu opacity and fixed resource bundles.
-The eight owned preview settings report `native_preview: true` for their
-conditional native consumers; these are not generic settings actions.
+The separate core `preview` resource supports runtime menu opacity and fixed
+resource bundles. The eight owned preview settings report `native_preview: true`
+for their conditional native consumers. A settings `preview` action can
+request one of these choices with a native Save or Cancel decision, as described
+below. Generic settings snapshots continue to report `preview: false`.
 For opacity,
 `runtime_constraint: "transparency-disabled"` explains opaque-mode masking.
 The `contrast` enum accepts `normal` (default) and `high` in the appearance group.
@@ -1105,8 +1107,58 @@ remains independent. These generation-stable fields describe submitted
 presentation, not a repaint acknowledgement. `native_preview` remains a
 capability flag; a particular candidate can still be refused.
 
-This adds no generic IPC saved-preview operation. See FvwmDesktop for file
-schema migration and separate runtime-confirmation/persistence outcomes.
+See FvwmDesktop for file schema migration and separate runtime-confirmation and
+persistence outcomes.
+
+=== Preview a saved preference
+
+Discover the provider and its current settings generation, then send a writable
+settings action containing exactly one typed value. For example, request
+high contrast with the tokens returned by your provider.
+
+....
+request {"version":1,"id":"preview-1","method":"action","resource":"settings","operation":"preview","provider":"0123456789abcdef0123456789abcdef","generation":"0123456789abcdef0123456789abcdef","values":{"contrast":"high"}}
+....
+
+Supported keys are `palette`, `appearance`, `contrast`, `transparency`,
+`keep_wallpaper`, `wallpaper_palette`, `wallpaper_appearance` and
+`launcher_opacity`. The provider applies the registry's type and value rules.
+An occupied lease, stale generation, unavailable resources or a candidate with
+no changed visible projection can be refused. A settings provider advertises
+`saved_preference_preview`, schema version 1, the `settings-preview` target,
+the supported keys and native decision. MFL capabilities advertise
+`saved_preference_preview: true`.
+
+The response contains an operation record and `disconnect: "continue"`.
+Query its ID using the operations resource. The record can move from accepted
+to running and then completed, cancelled or failed. Its application, persistence
+and recovery outcomes describe separate stages. A kept runtime can coexist with
+a failed preference write. Recovery can be pending, restored, not applied,
+refused because of conflict or unknown. An unknown result does not confirm
+restoration or rendering. Results expose the setting key and bounded outcome
+metadata without paths, X handles or saved-file contents.
+
+The operation target is `settings-preview`. Start it through settings only.
+In the full operation, `result.key` names the setting. The field
+`result.decision` moves from `pending` to `native` and then `closed`.
+Only `native` accepts cancellation. `result.persistence` is `not-attempted`,
+`committed` or `failed`. Use `result.recovery` for the lease outcome
+(`pending`, `kept`, `restored`, `not-applied`, `refused-conflict` or `unknown`).
+The common `rollback: false` indicates that cancelling a request cannot undo a
+committed change. It does not describe restoration of a temporary preview.
+
+The existing FvwmForm dialog offers Save and Cancel. Save confirms the runtime
+lease before writing only the selected preference against the captured file
+revision. Cancel or lease expiry requests recovery of the retained original
+resources. The usual active lease is fifteen seconds. The core retains the
+menu opacity or complete resource bundle, including an owned wallpaper image
+when applicable, so recovery does not reopen the image source. A conflicting
+external change can prevent automatic restore. There is no remote Save action.
+An operations `cancel` request can request recovery before a decision using the
+operation ID and its latest generation. It is unavailable after a decision has
+begun. Disconnecting the requester continues the operation. After a lost reply,
+rediscover the provider and query retained operations before making another
+request. See FvwmDesktop(1) for the native dialog and recovery behavior.
 
 Capabilities name the settings provider with availability `on-request`; MFL
 does not start it, retain a second settings cache or infer liveness from a core
@@ -1128,7 +1180,8 @@ route for editing the complete group.
 Desktop settings query, set, reset, reload and validate replies are at most
 16,384 decoded bytes in 64 ordered chunks of at most 256 bytes. Capabilities
 advertise this limit as `desktop_settings_result_max_bytes`. File, provider,
-session and operation replies retain their 8192-byte, 32-chunk limit. Reply
+session, settings preview and operation replies retain their 8192-byte,
+32-chunk limit. Reply
 assembly is allocated on demand; a settings reply can require up to 8 KiB more
 than before per active request. With eight waits per client and 32 clients,
 the theoretical additional aggregate is 2 MiB. Queue, client, wait and deadline
@@ -1158,7 +1211,8 @@ reply wins. This is not an inventory of all instances. Use the returned exact
 32-character lowercase hexadecimal provider identity for subsequent requests.
 The result includes `owner: "FvwmDesktop"`, `schema_version: 1`, `provider`,
 settings `generation`, `resources: ["settings","operations","session"]`, supported `operations`,
-`notifications: "invalidation-only"` and `preview: false`.
+`notifications: "invalidation-only"`, `preview: false` and the separate
+`saved_preference_preview` capability for the native decision flow.
 
 `lifecycle_scope: "desktop-preferences"` limits `lifecycle` to initial module
 configuration: `starting` with `availability: "configuring"`, or `ready` with
@@ -1246,8 +1300,11 @@ provider/preference generation. A valid parent observation adds
 `active_bus_policy`, `active` and five fixed `items`: core, scan, bus,
 notifications and applications. Each item reports state, ownership, bounded
 detail and relevant attempt/launch/exit counters. Independent application
-observations do not establish readiness. The notifications item's opaque
-operation identity changes when the actual bus/server owner changes; stale
+observations do not establish readiness. A failed initial core acknowledgment
+leaves initial power and locker discovery unavailable without erasing a separate
+explicit probe or observed locker. Application observations retain failed
+launches when other applications run and after observed children exit. The
+notifications item's opaque operation identity changes with the bus or server owner. Stale
 notification IDs are retired. Details in this public projection are shortened
 to preserve the existing 8 KiB reply cap. Item and provider diagnostic details
 have at most 48 Unicode characters in this public projection; private observations
@@ -1417,7 +1474,7 @@ metrics. Worker failure reports `worker_failed` with no publication. Publication
 failure reports `publication_failed` and `application: "partial-or-unknown"`;
 commands or in-memory changes can already have occurred. No rollback is inferred.
 Errors do not broadcast worker exception text, paths, labels or result payloads.
-These targets request no decisions; unsupported operations remain explicit errors.
+These refresh targets request no decisions; unsupported operations remain explicit errors.
 
 Query without target returns at most 16 compact operation summaries plus declared
 limits; target selects one full record. Active records have null retention time.
@@ -1527,8 +1584,9 @@ Cancellation stops this connection's wait. It does not retract a queued command,
 stop the helper's action or undo a saved preference. An action may commit before
 or after cancellation. Query the owner before deciding what to do next; do not
 blindly replay. Disconnect also drops waits without cancelling domain execution.
-Capabilities advertise `cancellation: "wait-only"`; domain cancellation,
-progress/decision protocols and reconnect result recovery remain unavailable.
+Capabilities advertise `cancellation: "wait-only"` for this transport request.
+The operations resource has separate domain cancellation and retained results
+for the supported operation types described above.
 
 === Processed stream barrier
 

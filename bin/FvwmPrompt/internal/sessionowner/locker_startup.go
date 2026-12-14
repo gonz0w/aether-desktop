@@ -98,6 +98,7 @@ func withoutSleepLock(environment []string) []string {
 func (state *serviceState) observeLockerExit(err error) {
 	state.locker = nil
 	state.snapshot.Locker.State = "exited"
+	state.snapshot.Locker.RetryUnavailable = len(state.plans.Locker) == 0
 	state.snapshot.Locker.StartupAcknowledged = false
 	state.snapshot.Locker.Detail = fmt.Sprintf("Locker exit %d. Protection unconfirmed.", exitCode(err))
 }

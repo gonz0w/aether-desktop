@@ -1143,6 +1143,12 @@ Protection and secure readiness remain unconfirmed even after that callback.
 With no observed or intended owner,
 the controller retains its existing local locker fallback.
 
+If *Probe power* finds no replacement while an owned locker is running,
+the Session menu disables Lock after that child exits. The exit observation
+remains available. A Lock request is refused before clipboard capture is
+paused. Use *Probe power* again to discover an available provider, then
+explicitly request Lock.
+
 Coordinated suspend is unavailable. Its typed request is refused before any
 native power command or login1 Suspend method: this slice has no qualified
 secure-lock readiness witness, even when CanSuspend returns yes or a locker is

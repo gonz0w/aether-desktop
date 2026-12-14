@@ -98,6 +98,44 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 manual Lock retry after provider loss — #225
+
+The lead owns `codex/r1-locker-retry` for
+[#225](https://github.com/gonz0w/fvwm-x/issues/225) on PR487. Check
+whether a session user can tell when Lock has no program to retry.
+Reproduce a probe finding no next provider while a child still runs.
+Preserve the child's exit, identity and warning. Disable the menu
+action when no plan remains. Refuse a manual request before token
+consumption, clipboard pause or launch. Verify recovery by probing
+again and explicitly requesting Lock. Preserve duplicate refusal,
+successful replacement and the direct external-session fallback.
+Check whether other public locker signals meet the existing evidence
+gate. No adoption, authentication, new idle trigger, power operation
+or change to suspend or capture policy.
+
+Use focused Go regressions, installed private Linux Xvfb with fixture
+children, the affected manuals, repository checks, separate review and
+signed integration. Keep the lead's receipts under
+`builddir/r1-locker-retry-20261214` and isolated hook lab
+`/tmp/r1-locker-retry-20261214` through review. Allow 256 MiB of new
+staging and evidence per side, reuse existing build caches, two CPUs,
+2 GiB hook lab RAM and 120 seconds per live check. The hook lab has
+no Go toolchain. Use the existing 3 GiB PR485 build lab serially for
+the incremental build at the same guest path and staging limit.
+One diagnosed correction per failure, stop on unexplained repeat.
+Restore both stopped labs.
+Keep full provider, physical, theme and release acceptance separate.
+
+[Retry results](verification/VERIFICATION-2026-12-14-LOCKER-RETRY.md)
+reproduced an empty-plan admission that consumed a token. The owner
+now refuses it before starting work. The Slate panel removed Lock,
+then restored it after F8 discovered the replacement. The private X
+run passed after correcting the pending-panel test and staging.
+No additional reviewed signal qualifies a provider. Keep #225 open
+for evidence of coverage, loss and authenticated unlock from the same
+attempt, then actual provider, physical, security and cost checks.
+Keep idle locking disabled, suspend refused and installed capture off.
+
 ## R1 idle lock decision and BSD providers — #225
 
 Cam decided on 2026-12-14 to **keep automatic idle locking disabled

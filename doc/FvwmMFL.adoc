@@ -1329,6 +1329,12 @@ The optional `provider` is `xlock`, `slock` or, for an owned Linux session,
 fixed program. An admitted Lock attempt retains its provider and generation
 through failure or exit. A later power probe does not relabel an active child;
 the next explicit Lock retry after the attempt ends uses the latest plan.
+If a probe finds no replacement while a child runs, its exit observation,
+provider and generation are retained. The optional `retry_unavailable: true`
+appears only for an exited observation when no retry plan is available.
+Lock is refused before clipboard capture is paused. Use `power-reprobe` to
+discover an available provider, then explicitly request `lock`. An older
+parent may omit the field.
 On an owned Linux session, refresh with `power-status` to read a new
 observation after Lock. The optional `startup_acknowledged` field is
 true only while the observed XSecureLock child is running and its startup

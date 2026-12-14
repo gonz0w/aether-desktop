@@ -79,6 +79,11 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 	if busy {
 		return false, state.reply("busy", "a session service operation is already active", 0)
 	}
+	// A probe can remove the next plan while the previous child runs.
+	// Preserve its exit and refuse before spending a token or pausing capture.
+	if message.Verb == "lock" && len(state.plans.Locker) == 0 {
+		return false, state.reply("unavailable", "no locker available; probe providers before retrying", 0)
+	}
 	// Owned-bus termination or unknown guardian loss is terminal for this login. Reject before
 	// consuming a control token or replacing failed/unavailable with starting.
 	// Configuration and quiet DND suppression do not invoke an adapter.
@@ -249,6 +254,7 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 				state.snapshot.Locker.Provider = lockerProvider(job.plans.Locker)
 				state.snapshot.Locker.State = "unavailable"
 				state.snapshot.Locker.StartupAcknowledged = false
+				state.snapshot.Locker.RetryUnavailable = false
 				state.snapshot.Locker.Detail = "Locker unavailable. Protection unconfirmed."
 				if len(job.plans.Locker) > 0 {
 					state.snapshot.Locker.State = "installed"

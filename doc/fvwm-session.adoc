@@ -189,6 +189,12 @@ ends, a subsequent explicit Lock retry uses the latest discovered plan.
 The provider field is omitted when the program is unknown. Its only values
 are `xlock`, `slock` and, on an owned Linux session, `xsecurelock`.
 
+If a power probe finds no replacement while the locker is running, the
+parent retains that child's exit observation, provider and generation.
+After exit, Lock is unavailable and is refused before clipboard capture is
+paused. Use *Probe power* to discover an available provider, then explicitly
+request Lock again.
+
 For XSecureLock, the parent supplies a fixed post-lock command and observes
 its startup callback for up to five seconds. This wait runs independently of
 the Lock request. Refresh to see the updated observation. Missing or late

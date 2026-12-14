@@ -161,6 +161,31 @@ func TestUnconfirmedLockerAndSuspendAreIndependentOfBackendPermission(t *testing
 	}
 }
 
+func TestLockerRetryAvailabilityFollowsLatestProbe(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	s := *d.session.snapshot
+	s.Locker.State, s.Locker.Provider = "exited", "xlock"
+	s.Locker.RetryUnavailable = true
+	d.adoptSession(s)
+	row := d.sessionMenu().Rows[2]
+	if row[1] != "Greyed" || !strings.Contains(row[0], "Probe power") || !strings.Contains(row[0], "protection unconfirmed") {
+		t.Fatal("menu offered retry without a plan", row)
+	}
+	if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, d.sessionAction("lock").detail) {
+		t.Fatal("panel omitted recovery", rows)
+	}
+	_, locker := publicSessionProviders(s)
+	if locker != s.Locker {
+		t.Fatal("public result lost retry observation", locker)
+	}
+	s.Locker.State, s.Locker.Provider = "installed", "slock"
+	s.Locker.RetryUnavailable = false
+	d.adoptSession(s)
+	if row := d.sessionMenu().Rows[2]; row[1] != "SendToModule FvwmDesktop lock" {
+		t.Fatal("probe did not restore Lock", row)
+	}
+}
+
 func TestProviderOperationResultRetainsBoundedTypedObservation(t *testing.T) {
 	d, _ := observedPowerFixture(t)
 	s := *d.session.snapshot

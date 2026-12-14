@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net"
 	"os"
 	"path/filepath"
@@ -80,6 +81,7 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 		return hex.EncodeToString(value)
 	}
 	generation, operation, capability := randomID(16), randomID(16), randomID(32)
+	initialOperation := operation
 	status := sessionservice.Snapshot{Version: sessionservice.Version,
 		Generation: generation, Operation: operation, Config: sessionservice.Defaults(), ActiveBusPolicy: "off",
 		Power:  sessionservice.PowerObservation{Provider: "portable", Generation: generation, State: "unavailable"},
@@ -150,38 +152,54 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 					return
 				}
 				request := envelope.Request
+				native.Lock()
 				reply := sessionservice.Reply{Version: sessionservice.Version, Generation: generation,
 					Operation: operation, Outcome: "ready", Status: status}
 				if request.Verb != "status" && (request.Generation != generation || request.Operation != operation) {
-					reply.Error = "Stale fixture session identity"
+					reply.Outcome, reply.Error = "stale", "Stale fixture session identity"
 				} else {
+					if request.Verb != "status" {
+						// Unique within this fixture session. The session
+						// generation and endpoint capability stay random.
+						operation = fmt.Sprintf("%032x", requestCount)
+						status.Operation = operation
+						reply.Operation, reply.Status = operation, status
+					}
 					call, stop := context.WithTimeout(ctx, 3*time.Second)
 					defer stop()
-					native.Lock()
 					switch request.Verb {
 					case "status":
 					case "clipboard-status":
 						caps := owner.Capabilities(call)
 						reply.ClipboardCapabilities = &caps
+						reply.Outcome = caps.State
 					case "clipboard-list":
 						page, failure := owner.Page(call, *request.ClipboardPage)
 						if failure != nil {
-							reply.Error = "Native fixture metadata page failed"
+							reply.Outcome, reply.Error = "failed", "Native fixture metadata page failed"
 						} else {
 							reply.ClipboardPage = &page
+							reply.Outcome = "ready"
+							if page.Result != clipboard.OK {
+								reply.Outcome = "rejected"
+							}
 						}
 					case "clipboard":
 						value, failure := owner.Call(call, *request.Clipboard)
 						if failure != nil {
-							reply.Error = "Native fixture metadata action failed"
+							reply.Outcome, reply.Error = "failed", "Native fixture metadata action failed"
 						} else {
 							reply.Clipboard = &value
+							reply.Outcome = "applied"
+							if value.Result != clipboard.OK {
+								reply.Outcome = "rejected"
+							}
 						}
 					default:
-						reply.Error = "Unrelated session operation unavailable in fixture"
+						reply.Outcome, reply.Error = "rejected", "Unrelated session operation unavailable in fixture"
 					}
-					native.Unlock()
 				}
+				native.Unlock()
 				_ = sessionservice.WriteReply(connection, reply)
 			}()
 		}
@@ -200,7 +218,7 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 		}
 	}
 	writeJSON("ready.json", map[string]any{"epoch": epoch, "generation": generation,
-		"operation": operation, "scope": "typed fixture facade over actual C owner; not session lifecycle or locker evidence",
+		"operation": initialOperation, "scope": "typed fixture facade over actual C owner; not session lifecycle or locker evidence",
 		"environment": map[string]string{sessionservice.SocketEnvironment: endpoint, sessionservice.CapabilityEnvironment: capability}})
 	ticker := time.NewTicker(20 * time.Millisecond)
 	defer ticker.Stop()
@@ -235,7 +253,21 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 				return
 			}
 			var reply clipboard.Reply
-			if control.Operation == "lock" || control.Operation == "unlock" {
+			if control.Operation == "observe" {
+				// The harness must not consume the Form's session token
+				// when it checks the real owner's metadata between keys.
+				call, stop := context.WithTimeout(ctx, 3*time.Second)
+				native.Lock()
+				page, failure := owner.Page(call, clipboard.PageRequest{Epoch: epoch, Limit: clipboard.MaxPage})
+				native.Unlock()
+				stop()
+				if failure != nil {
+					t.Fatal(failure)
+				}
+				writeJSON("control-result-"+strconv.FormatUint(serial, 10)+".json", map[string]any{
+					"serial": serial, "operation": control.Operation, "success": page.Result == clipboard.OK, "page": page})
+				continue
+			} else if control.Operation == "lock" || control.Operation == "unlock" {
 				mode := uint64(clipboard.Locked)
 				if control.Operation == "unlock" {
 					mode = clipboard.Unlocked

@@ -177,6 +177,10 @@ func (d *Controller) finishSessionRequest(result job) {
 		d.adoptSession(reply.Status)
 	}
 	failed := result.err != nil || !valid || reply.Error != ""
+	// A command may have reached its provider before a disconnect or
+	// timeout. An explicit denial is different from an unknown effect.
+	uncertain := !valid || reply.Outcome == "outcome-unconfirmed" ||
+		failed && (reply.Error == "" || reply.Outcome == "failed")
 	fallback := ""
 	if failed {
 		if !valid && sessionPowerWork(work.verb) {
@@ -202,6 +206,9 @@ func (d *Controller) finishSessionRequest(result job) {
 		d.session.message = "Session request unavailable; desktop and applications remain running."
 		if sessionPowerWork(work.verb) {
 			d.session.message = "Provider request outcome unconfirmed; no fallback or replay. Refresh status."
+			if !uncertain {
+				d.session.message = "Provider request " + shortSessionText(reply.Outcome, 32) + ". Refresh status."
+			}
 		}
 		if work.verb == "configure" {
 			d.session.message = "Preferences saved; live application unavailable. Refresh to retry."
@@ -240,17 +247,18 @@ func (d *Controller) finishSessionRequest(result job) {
 			work.record.result = values{"outcome": shortSessionText(reply.Outcome, 64), "power": power, "locker": locker}
 		}
 		work.record.application = "owner-observed"
-		if failed {
+		switch {
+		case uncertain:
 			work.record.err = "session_unavailable"
 			work.record.application = "unknown"
 			d.operationChanged(work.record, "failed")
-		} else {
-			if sessionRefusedOutcome(reply.Outcome) {
-				work.record.err = "session_request_refused"
-				d.operationChanged(work.record, "failed")
-			} else {
-				d.operationChanged(work.record, "completed")
-			}
+		case failed || sessionRefusedOutcome(reply.Outcome):
+			// An owner refusal carries an observation even when Request
+			// returns an error. Never publish the private diagnostic.
+			work.record.err = "session_request_refused"
+			d.operationChanged(work.record, "failed")
+		default:
+			d.operationChanged(work.record, "completed")
 		}
 	}
 	if work.verb == "configure" && work.config == d.requestedSessionConfig() {

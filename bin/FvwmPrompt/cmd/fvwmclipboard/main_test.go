@@ -99,7 +99,8 @@ func TestStaleActionIsNotRetriedOrReplaced(t *testing.T) {
 		if request.Verb == "status" {
 			return identityReply(), nil
 		}
-		if request.Clipboard == nil || request.Clipboard.Ref != (clipboard.Ref{19, 7, 2}) || request.Clipboard.Verb != clipboard.Pin || request.Clipboard.Value != 0 {
+		want := clipboard.Ref{Epoch: 19, Item: 7, Generation: 2}
+		if request.Clipboard == nil || request.Clipboard.Ref != want || request.Clipboard.Verb != clipboard.Pin || request.Clipboard.Value != 0 {
 			t.Fatalf("changed action %+v", request)
 		}
 		result := clipboard.Reply{Sequence: 1, Result: clipboard.Stale, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}

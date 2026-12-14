@@ -501,13 +501,24 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
               'metadata': [], 'controls': []}
     evidence['clipboard'] = result
     root, process = native
+    serial = 0
+
+    def control(operation):
+        nonlocal serial
+        serial += 1
+        return fixture_control(root, process, serial, operation)
 
     def page():
+        # Calling the CLI between key presses would consume the very session
+        # token the view needs. Observe the C owner through the fixture.
+        return control('observe')['page']
+
+    def cli_page():
         code, data = clipboard_cli(args, environment, ['list'])
         return data if code == 0 and data and data.get('result') == 0 else None
 
     metadata = wait_for_predicate('real clipboard capture metadata',
-        lambda: (value if (value := page()) and value['items'] else None),
+        lambda: (value if (value := cli_page()) and value['items'] else None),
         time.monotonic() + 8, process=process)
     assert metadata['items'][0]['length'] == str(len(CLIPBOARD_PATTERNS[0])), metadata
     result['metadata'].append(metadata)
@@ -563,8 +574,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     current_window = view.wait(CLIPBOARD_TITLE)
     probe.command(retired)
     probe.barrier()
-    code, unchanged = clipboard_cli(args, environment, ['list'])
-    assert code == 0 and unchanged['items'] == metadata['items']
+    assert page()['items'] == metadata['items']
     new_requests = mutations()
     assert new_requests == old_requests, 'retired native callback submitted another mutation'
     after_view = assistive.record(CLIPBOARD_TITLE)
@@ -587,6 +597,11 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         (value if (value := page()) and not value['items'] else None),
         time.monotonic() + 6, process=process)
     result['metadata'].append(empty)
+    # The owner can finish removal before the replacement Form is ready.
+    # An F5 on the pending Form would correctly be refused as a stale callback.
+    assistive.wait(CLIPBOARD_TITLE, lambda tree:
+        any(n.get_role() == assistive.Atspi.Role.LIST and n.get_child_count() == 0 for n in tree[2]) and
+        any(n.get_role() == assistive.Atspi.Role.PUSH_BUTTON and n.get_name() == 'Clear history (F9)' for n in tree[2]))
     code, refused = clipboard_cli(args, environment, ['pin', '--epoch', first_ref['epoch'],
         '--item', first_ref['item'], '--generation', first_ref['generation']])
     assert code == 1 and refused and refused['result'] != 0
@@ -644,7 +659,8 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         any(n.get_role() == assistive.Atspi.Role.LIST and n.get_child_count() == 0 for n in tree[2]) and
         any(n.get_role() == assistive.Atspi.Role.PUSH_BUTTON and n.get_name() == 'Clear history (F9)' for n in tree[2]))
-    result['controls'].append(fixture_control(root, process, 1, 'lock'))
+    assert cli_page()['items'] == []
+    result['controls'].append(control('lock'))
     view.key('F5')
     blocked = assistive.wait(CLIPBOARD_TITLE, lambda tree:
         any('locked' in n.get_name().lower() for n in tree[2]))
@@ -655,7 +671,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     wait_for_predicate('clipboard Escape returns to caller', lambda:
         view.named(CLIPBOARD_TITLE) is None and view.focus() == caller,
         time.monotonic() + 5, process=core)
-    result['controls'].append(fixture_control(root, process, 2, 'stop'))
+    result['controls'].append(control('stop'))
     view.chord('F10')
     unavailable = assistive.wait(CLIPBOARD_TITLE, lambda tree:
         any('unavailable' in n.get_name().lower() for n in tree[2]))

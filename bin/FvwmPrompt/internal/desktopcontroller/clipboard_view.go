@@ -53,10 +53,10 @@ type clipboardMetadataWork struct {
 }
 
 type clipboardMetadataResult struct {
-	generation, operation string
-	caps                  *clipboard.Capabilities
-	page                  *clipboard.Page
-	action                *clipboard.Reply
+	generation, initialOperation, operation string
+	caps                                    *clipboard.Capabilities
+	page                                    *clipboard.Page
+	action                                  *clipboard.Reply
 }
 
 func clipboardSessionReply(reply sessionservice.Reply) bool {
@@ -76,7 +76,7 @@ func runClipboardMetadata(ctx context.Context, request clipboardMetadataRequeste
 	if err != nil || !clipboardSessionReply(status) {
 		return result, errors.New("Session clipboard endpoint unavailable; Refresh to retry")
 	}
-	result.generation, result.operation = status.Generation, status.Operation
+	result.generation, result.initialOperation, result.operation = status.Generation, status.Operation, status.Operation
 	if work.action != nil && (work.generation != status.Generation || work.operation != status.Operation) {
 		return result, errors.New("Session changed; no clipboard action sent. Refresh first")
 	}
@@ -87,9 +87,12 @@ func runClipboardMetadata(ctx context.Context, request clipboardMetadataRequeste
 		message.Version = sessionservice.Version
 		message.Generation, message.Operation = result.generation, result.operation
 		reply, err := request(ctx, message)
-		if err != nil || !clipboardSessionReply(reply) || reply.Generation != result.generation || reply.Operation != result.operation {
+		if err != nil || !clipboardSessionReply(reply) || reply.Generation != result.generation || reply.Operation == result.operation {
 			return sessionservice.Reply{}, errors.New("Session clipboard reply unavailable or stale")
 		}
+		// Each admitted request consumes its token, including metadata reads.
+		// Carry the owner's replacement into the next step and the retained view.
+		result.operation = reply.Operation
 		return reply, nil
 	}
 	capabilities := func() error {
@@ -229,6 +232,15 @@ func (d *Controller) finishClipboardView(completed job) {
 		return
 	}
 	result, ok := completed.result.(clipboardMetadataResult)
+	// Even disabled discovery consumes a session token. Advance only the
+	// observation we started from, never a newer or different owner. Reuse
+	// normal confirmation invalidation without importing unrelated state.
+	if s := d.session.snapshot; ok && completed.err == nil && s != nil &&
+		s.Generation == result.generation && s.Operation == result.initialOperation {
+		next := *s
+		next.Operation = result.operation
+		d.adoptSession(next)
+	}
 	view.page, view.caps = nil, nil
 	view.generation, view.operation = "", ""
 	if !ok {

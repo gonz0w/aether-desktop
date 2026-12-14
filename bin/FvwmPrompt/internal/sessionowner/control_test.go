@@ -16,8 +16,75 @@ import (
 	"testing"
 	"time"
 
+	"github.com/fvwmorg/FvwmPrompt/internal/clipboard"
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 )
+
+func TestControlReplyBoundToRequest(t *testing.T) {
+	env := serviceEnvironment(t, sessionservice.Defaults())
+	control, err := startControl(env)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer control.close()
+	cfg := defaults(Config{Environment: env})
+	state, err := newServices(&cfg, &reporter{output: io.Discard})
+	if err != nil {
+		t.Fatal(err)
+	}
+	token := strings.Repeat("a", 32)
+	policy := sessionservice.Defaults()
+	base := sessionservice.RequestMessage{Version: sessionservice.Version, Generation: state.snapshot.Generation, Operation: token}
+	configure, notify, closeID, power, caps := base, base, base, base, base
+	configure.Verb, configure.Config = "configure", &policy
+	notify.Verb, notify.Summary = "notify", "test"
+	closeID.Verb, closeID.NotificationID = "close", 7
+	power.Verb, power.ProviderGeneration = "poweroff", state.snapshot.Power.Generation
+	caps.Verb = "clipboard-status"
+	disabled := clipboard.DisabledCapabilities()
+	for _, tc := range []struct {
+		name    string
+		request sessionservice.RequestMessage
+		outcome string
+		edit    func(*sessionservice.Reply)
+	}{
+		{"wrong-verb", configure, "sent", nil},
+		{"unknown-outcome", configure, "future", nil},
+		{"wrong-policy", configure, "applied", func(r *sessionservice.Reply) { r.Status.Config.DND = true }},
+		{"other-owner", configure, "applied", func(r *sessionservice.Reply) { r.Generation = token; r.Status.Generation = token }},
+		{"reused-token", configure, "applied", func(r *sessionservice.Reply) { r.Operation = token; r.Status.Operation = token }},
+		{"error-mismatch", configure, "stale", func(r *sessionservice.Reply) { r.Error = "stale"; r.Operation = token }},
+		{"error-success", configure, "applied", func(r *sessionservice.Reply) { r.Error = "failed" }},
+		{"missing-id", notify, "sent", nil},
+		{"wrong-close", closeID, "closed", func(r *sessionservice.Reply) { r.NotificationID = 8 }},
+		{"unsolicited-id", configure, "applied", func(r *sessionservice.Reply) { r.NotificationID = 8 }},
+		{"wrong-power-state", power, "requested", nil},
+		{"wrong-capability-outcome", caps, "ready", func(r *sessionservice.Reply) { r.ClipboardCapabilities = &disabled }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			reply := state.reply(tc.outcome, "", 0)
+			if tc.edit != nil {
+				tc.edit(&reply)
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			defer cancel()
+			done := make(chan bool, 1)
+			go func() {
+				select {
+				case req := <-control.requests:
+					req.reply <- reply
+					done <- true
+				case <-ctx.Done():
+					done <- false
+				}
+			}()
+			got, err := sessionservice.RequestTo(ctx, control.path, control.capability, tc.request)
+			if !<-done || err == nil || got.Version != 0 || got.Status.Generation != "" || got.Outcome != "" {
+				t.Fatalf("invalid reply escaped validation: version %d outcome %q err %v", got.Version, got.Outcome, err)
+			}
+		})
+	}
+}
 
 func TestPrivateControlRoundTripCASAndNoForeignCapability(t *testing.T) {
 	env := serviceEnvironment(t, sessionservice.Defaults())
@@ -51,8 +118,9 @@ func TestPrivateControlRoundTripCASAndNoForeignCapability(t *testing.T) {
 	if err != nil || reply.Outcome != "applied" || reply.Status.ActiveBusPolicy != "off" {
 		t.Fatalf("%#v %v", reply, err)
 	}
-	if _, err := sessionservice.RequestTo(ctx, control.path, control.capability, configure); err == nil {
-		t.Fatal("replayed control admitted")
+	if stale, err := sessionservice.RequestTo(ctx, control.path, control.capability, configure); err == nil ||
+		stale.Outcome != "stale" || stale.Operation != reply.Operation || stale.Status.Config != *configure.Config {
+		t.Fatal("replayed control admitted or valid refusal lost")
 	}
 	<-finished
 	if _, err := sessionservice.RequestTo(ctx, control.path, strings.Repeat("0", 64), sessionservice.RequestMessage{Version: sessionservice.Version, Verb: "status"}); err == nil {

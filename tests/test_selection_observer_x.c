@@ -354,8 +354,26 @@ static void enabled_tests(Display *display, Atom selection, Atom property)
 }
 #endif
 
-int main(void)
+/* Probe the same startup boundary as capture, before creating any owner.
+ * The disabled build and a missing server extension are distinct cases. */
+static void unavailable_tests(Display *display, Atom selection)
 {
+	struct selection_observer observer = {0};
+	FSelectionSource source = {.epoch = 99, .owner = 1, .generation = 2};
+
+	assert(selection_observer_open(&observer, display, selection, 91,
+		&source) == SELECTION_SOURCE_UNAVAILABLE);
+	assert(!source.epoch && !source.owner && !source.generation);
+	assert(observer.window == None);
+	assert(selection_observer_refresh(&observer, &source) ==
+		SELECTION_SOURCE_UNAVAILABLE);
+	assert(selection_observer_close(&observer) == SELECTION_SOURCE_CLOSED);
+}
+
+int main(int argc, char **argv)
+{
+	if (argc > 2 || (argc == 2 && strcmp(argv[1], "--expect-no-xfixes")))
+		return 64;
 	Display *display = XOpenDisplay(NULL);
 
 	assert(display);
@@ -364,17 +382,26 @@ int main(void)
 	Atom property = XInternAtom(display, "FVWM_OBSERVER_DATA", False);
 #endif
 
-	if (!selection_observer_compiled())
+	if (argc == 2)
 	{
-		struct selection_observer observer = {0};
-		FSelectionSource source = {.epoch = 99};
+		int opcode, first_event, first_error;
 
-		assert(selection_observer_open(&observer, display,
-			selection, 91,
-			&source) == SELECTION_SOURCE_UNAVAILABLE);
-		assert(!source.epoch && !source.owner && !source.generation);
-		assert(selection_observer_close(&observer) ==
-			SELECTION_SOURCE_CLOSED);
+		if (!selection_observer_compiled() ||
+			XQueryExtension(display, "XFIXES", &opcode,
+				&first_event, &first_error))
+		{
+			fputs("need enabled observer and XFIXES-absent server\n",
+				stderr);
+			XCloseDisplay(display);
+			return 1;
+		}
+		unavailable_tests(display, selection);
+		XSync(display, False);
+		puts("XFIXES absent on server; enabled observer refused");
+	}
+	else if (!selection_observer_compiled())
+	{
+		unavailable_tests(display, selection);
 		puts("observer build unavailable; refusal verified only");
 	}
 	else

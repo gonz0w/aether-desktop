@@ -3,7 +3,9 @@
 Owner Cam; selected scope and continuation live in
 [the tracker](../PROJECT-TRACKER.md). This composes the accepted content owner
 and ordered observer, without changing the owner's chosen history/lock/copy
-policy. Installed enablement, numeric defaults and consumer/UI remain pending.
+policy. The [December 14 choice](CLIPBOARD-PRIMITIVES-2026-10-06.md)
+extends C1 to three original targets within the same encoded limits.
+Installed enablement and full consumer qualification remain pending.
 
 ## Ownership and admission
 
@@ -16,8 +18,9 @@ limits and starts with UNKNOWN lock state. The installed CLI passes no capture
 configuration; therefore ordinary startup leaves capture off.
 
 The source-only Config seam requires an absolute helper path, caller-unique
-nonzero epoch, 1..4096 items, 1..32768 encoded bytes per item, explicit total
-encoded/mapped/locked budgets and positive lifetime. The native owner derives
+nonzero epoch, 1..4096 items, 1..32768 encoded bytes per item, a total encoded
+budget from one item up to 1 MiB, explicit mapped and locked budgets
+and a positive lifetime. The native owner derives
 page/guard charges and prepares protected storage before requesting payload.
 A full budget refuses new content without evicting an older or pinned item.
 Memory protection/preflight failures refuse capture; failed cleanup retains its
@@ -28,15 +31,29 @@ claim. The parent retains terminal failure without restarting the slot.
 
 ## Formats, sensitivity and source identity
 
-Capture is CLIPBOARD-only, with PRIMARY unchanged. This first configured subset
-requires an advertised UTF8_STRING target. It stores original format-8 bytes,
-including NULs, without guessing STRING, decoding, rendering or asserting that
-these bytes are valid UTF-8. A future text consumer owns validation/projection.
+Capture uses CLIPBOARD only. Leave PRIMARY unchanged. The original
+text-only C1 profile now includes advertised `image/png` and
+`text/uri-list`. Select each supported target once in UTF8_STRING, PNG,
+URI order regardless of advertisement order. Any nonempty subset is
+eligible. Store original format-8 bytes including NULs. An advertised
+type makes no claim of valid content. Do not guess STRING, decode pixels,
+resolve URIs or render previews.
+
+One producer reserves a protected region for each chosen target before
+requesting bytes. Region capacities each allow the full item size because
+lengths are unknown. The sink gives each conversion only the remaining
+item allowance. The history charges one maximum item per occupied slot
+through cleanup, so a partial slot in a smaller configured total cannot
+admit an item. Region capacity accounting is independent. For a 4 KiB
+page the 32-slot default can reserve up to 3 MiB locked and 3.75 MiB
+mapped including guards. The combined originals still fit within 1 MiB.
+A failed conversion retires the entire reservation. Equality requires
+matching format sets and original bytes, as well as the retention policy.
 
 The independent TARGETS conversion accepts at most 256 packed ATOM/32 values,
 including INCR, under ordered source fences. Unavailable/refused/malformed
 metadata refuses capture. Presence of `x-kde-passwordManagerHint` excludes the
-whole item without fetching the hint value or text. This conservative rule also
+whole item without fetching the hint value or any payload. This conservative rule also
 excludes an advertised malformed/unavailable hint. KeePassXC's
 [producer source](https://github.com/keepassxreboot/keepassxc/blob/develop/src/gui/Clipboard.cpp)
 sets that format for copied secrets; absence is not proof of confidentiality.
@@ -83,7 +100,12 @@ service operation. Large integers use decimal strings in JSON.
 A reply has fourteen decimal fields: version, sequence, result, epoch, item,
 generation, representation, length, deadline, pinned, mode, charged items,
 mapped bytes and locked bytes. Only successful list returns an item descriptor;
-it is not a payload lease. Blocked state hides history descriptors and usage.
+it grants no payload lease. The representation field now carries the OR
+of UTF8_STRING (1), image/png (2) and text/uri-list (4), with combined
+encoded length. A text-only row retains its original shape. Update child
+and readers together. Configured capabilities report
+`UTF8_STRING,image/png,text/uri-list`. Blocked state hides history
+descriptors and usage.
 Result codes are OK=0, BLOCKED=1, REFUSED=2, STALE=3, INVALID=4, FULL=5, FATAL=6
 and EMPTY=7. Modes are UNKNOWN=0, UNLOCKED=1 and LOCKED=2. Only one frame/reply is
 retained at a time, and output uses bounded nonblocking writes. The parent

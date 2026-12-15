@@ -136,8 +136,8 @@ func parseReply(line []byte) (Reply, error) {
 		}
 		values[i] = value
 	}
-	if values[0] != 1 || values[1] == 0 || values[2] > Empty || values[3] == 0 || values[6] > 1 || values[7] > 32768 || values[9] > 1 || values[10] > Locked || values[11] > 4096 || values[13] > values[12] {
-		return result, errors.New("invalid clipboard metadata")
+	if values[0] != 1 {
+		return result, errors.New("invalid clipboard metadata version")
 	}
 	result = Reply{Sequence: values[1], Result: values[2], Ref: Ref{values[3], values[4], values[5]}, Representation: values[6], Length: values[7], Deadline: values[8], Pinned: values[9], Mode: values[10], Items: values[11], Mapped: values[12], Locked: values[13]}
 	if err := result.Validate(); err != nil {
@@ -147,10 +147,10 @@ func parseReply(line []byte) (Reply, error) {
 }
 
 func (r Reply) Validate() error {
-	if r.Sequence == 0 || r.Result > Empty || r.Ref.Epoch == 0 || r.Representation > 1 || r.Length > 32768 || r.Pinned > 1 || r.Mode > Locked || r.Items > 4096 || r.Locked > r.Mapped {
+	if r.Sequence == 0 || r.Result > Empty || r.Ref.Epoch == 0 || r.Representation&^formatMask != 0 || r.Length > 32768 || r.Pinned > 1 || r.Mode > Locked || r.Items > 4096 || r.Locked > r.Mapped {
 		return errors.New("invalid clipboard metadata")
 	}
-	if (r.Ref.Item == 0) != (r.Ref.Generation == 0) || r.Ref.Item == 0 && (r.Representation != 0 || r.Length != 0 || r.Deadline != 0 || r.Pinned != 0) || r.Ref.Item != 0 && (r.Representation != 1 || r.Deadline == 0 || r.Result != OK || r.Mode != Unlocked) || r.Mode != Unlocked && (r.Ref.Item != 0 || r.Items != 0 || r.Mapped != 0 || r.Locked != 0) {
+	if (r.Ref.Item == 0) != (r.Ref.Generation == 0) || r.Ref.Item == 0 && (r.Representation != 0 || r.Length != 0 || r.Deadline != 0 || r.Pinned != 0) || r.Ref.Item != 0 && (r.Representation == 0 || r.Deadline == 0 || r.Result != OK || r.Mode != Unlocked) || r.Mode != Unlocked && (r.Ref.Item != 0 || r.Items != 0 || r.Mapped != 0 || r.Locked != 0) {
 		return errors.New("inconsistent clipboard projection")
 	}
 	return nil

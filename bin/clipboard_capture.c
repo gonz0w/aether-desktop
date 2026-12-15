@@ -31,7 +31,8 @@ struct clipboard_runtime {
 	struct content_payload_comparison comparison;
 	struct content_ref captured;
 	Display *display;
-	Atom selection, target, sensitive, property;
+	Atom selection, property;
+	struct clipboard_formats formats;
 	uint64_t sequence, window_deadline, transfer_deadline;
 	size_t compare_index;
 	enum clipboard_mode mode;
@@ -195,13 +196,21 @@ static void write_reply(struct clipboard_runtime *runtime,
 {
 	const struct content_usage *usage = &runtime->payload.policy.usage;
 	bool visible = runtime->mode == CLIPBOARD_UNLOCKED;
+	unsigned mask = 0;
+	size_t length = 0;
+
+	if (candidate)
+		for (size_t i = 0; i < candidate->count; i++)
+		{
+			mask |= candidate->reps[i].id;
+			length += candidate->reps[i].bytes.encoded;
+		}
 	int count = snprintf(runtime->output, sizeof(runtime->output),
 		"1 %" PRIu64 " %u %" PRIu64 " %" PRIu64 " %" PRIu64
 		" %u %zu %" PRIu64 " %u %u %zu %zu %zu\n",
 		runtime->request.sequence, (unsigned)result,
 		runtime->config.epoch, ref.item, ref.generation,
-		candidate ? candidate->reps[0].id : 0,
-		candidate ? candidate->reps[0].bytes.encoded : 0,
+		mask, length,
 		candidate ? candidate->deadline_ms : 0, pinned ? 1U : 0U,
 		(unsigned)runtime->mode, visible ? usage->items : 0,
 		visible ? usage->storage.mapped : 0,
@@ -379,11 +388,18 @@ static void capture(struct clipboard_runtime *runtime, uint64_t now)
 	struct content_payload_error error = {0};
 	struct content_ref ref = {0};
 	struct content_selection_result received = {0};
-	struct content_candidate candidate = {.hint = CONTENT_HINT_ABSENT,
-		.count = 1, .reps = {{.id = 1, .kind = CONTENT_TEXT,
-			.bytes = {.encoded = runtime->config.bytes}}}};
+	struct content_candidate candidate = {0};
+	struct content_selection_part parts[CLIPBOARD_FORMAT_COUNT];
+	const struct {
+		uint32_t id, target;
+		enum content_kind kind;
+	} formats[CLIPBOARD_FORMAT_COUNT] = {
+		{CLIPBOARD_UTF8, runtime->formats.text, CONTENT_TEXT},
+		{CLIPBOARD_PNG, runtime->formats.png, CONTENT_IMAGE},
+		{CLIPBOARD_URI, runtime->formats.uri, CONTENT_URI}
+	};
 	uint64_t end;
-	bool supported = false;
+	uint32_t supported = 0;
 
 	if (now > UINT64_MAX - FSELECTION_TIMEOUT_MS)
 	{
@@ -413,18 +429,34 @@ static void capture(struct clipboard_runtime *runtime, uint64_t now)
 
 	if (status == FSELECTION_OK)
 		candidate.hint = clipboard_targets((const uint32_t *)targets.data,
-			targets.length / 4, (uint32_t)runtime->target,
-			(uint32_t)runtime->sensitive, &supported);
+			targets.length / 4, &runtime->formats, &supported);
 	FSelectionResultFree(&targets);
 	if (runtime->observer.policy.phase != SELECTION_SOURCE_PHASE_READY ||
 		status == FSELECTION_CANCELLED || runtime->input_ready)
 		runtime->pending = true;
-	/* Unavailable/malformed discovery never guesses an unadvertised text
+	/* Unavailable/malformed discovery never guesses an unadvertised
 	 * target. The recognized marker is rejected before requesting bytes. */
 	if (status != FSELECTION_OK || !supported ||
 		candidate.hint != CONTENT_HINT_ABSENT || !service(runtime) ||
 		!capture_clock(runtime, &now))
 		return;
+	/* One worst-case logical charge per slot, including retired slots.
+	 * Each selected region also pays its own physical charge below. */
+	if (runtime->payload.policy.usage.items >=
+		runtime->config.total / runtime->config.bytes)
+		return;
+	for (size_t i = 0; i < CLIPBOARD_FORMAT_COUNT; i++)
+	{
+		if (!(supported & formats[i].id))
+			continue;
+		size_t j = candidate.count++;
+
+		candidate.reps[j] = (struct content_representation){
+			.id = formats[i].id, .kind = formats[i].kind,
+			.bytes = {.encoded = runtime->config.bytes}};
+		parts[j] = (struct content_selection_part){
+			formats[i].id, formats[i].target};
+	}
 	if (!runtime->window_deadline || now >= runtime->window_deadline)
 	{
 		if (now > UINT64_MAX - runtime->config.lifetime_ms)
@@ -449,21 +481,21 @@ static void capture(struct clipboard_runtime *runtime, uint64_t now)
 		return;
 	}
 	struct content_selection_options options = {.display = runtime->display,
-		.selection = runtime->selection, .target = runtime->target,
+		.selection = runtime->selection, .maximum = runtime->config.bytes,
 		.property = runtime->property, .time = CurrentTime,
 		.timeout_ms = remaining(end, now), .source = source,
 		.current = current, .service = service, .clock = capture_clock,
 		.context = runtime, .hint = candidate.hint};
 
-	if (content_selection_receive(&runtime->payload, ref, 1, &options,
-		&received) == CONTENT_SELECTION_OK)
+	if (content_selection_receive_set(&runtime->payload, ref, parts,
+		candidate.count, &options, &received) == CONTENT_SELECTION_OK)
 	{
 		runtime->captured = ref;
 		runtime->compare_index = 0;
 	}
 	else if (!received.producer_taken)
 		content_payload_retire(&runtime->payload, ref, &error);
-	/* A source change during either conversion schedules only the latest
+	/* A source change during any conversion schedules only the latest
 	 * snapshot, never a FIFO of retained owner/payload generations. */
 	if (runtime->observer.policy.phase != SELECTION_SOURCE_PHASE_READY ||
 		received.transfer == FSELECTION_CANCELLED || runtime->input_ready)
@@ -546,11 +578,18 @@ int main(int argc, char **argv)
 		return 1;
 	page = sysconf(_SC_PAGESIZE);
 	if (page <= 0 || !content_storage_charge(runtime.config.bytes,
-		(size_t)page, 2, 0, &per_item))
+		(size_t)page, 2, 0, &per_item) ||
+		per_item.mapped > SIZE_MAX / CLIPBOARD_FORMAT_COUNT)
 		return 1;
+	/* Region sizes are unknown before conversion. Reserve full capacity
+	 * separately for each one. The sink enforces one shared item limit,
+	 * and capture charges one slot against the logical history budget. */
+	per_item.mapped *= CLIPBOARD_FORMAT_COUNT;
+	per_item.locked *= CLIPBOARD_FORMAT_COUNT;
 	struct content_limits limits = {.items = runtime.config.items,
-		.representations = runtime.config.items, .per_item = 1, .leases = 2,
-		.work = 1, .total = {.encoded = runtime.config.total},
+		.representations = runtime.config.items * CLIPBOARD_FORMAT_COUNT,
+		.per_item = CLIPBOARD_FORMAT_COUNT, .leases = 2, .work = 1,
+		.total = {.encoded = runtime.config.total * CLIPBOARD_FORMAT_COUNT},
 		.per_representation = {.encoded = runtime.config.bytes},
 		.storage = {runtime.config.mapped, runtime.config.locked},
 		.per_item_storage = per_item,
@@ -573,9 +612,12 @@ int main(int argc, char **argv)
 	if (!runtime.display)
 		return 1;
 	runtime.selection = XInternAtom(runtime.display, "CLIPBOARD", False);
-	runtime.target = XInternAtom(runtime.display, "UTF8_STRING", False);
-	runtime.sensitive = XInternAtom(runtime.display,
-		"x-kde-passwordManagerHint", False);
+	runtime.formats = (struct clipboard_formats){
+		.text = (uint32_t)XInternAtom(runtime.display, "UTF8_STRING", False),
+		.png = (uint32_t)XInternAtom(runtime.display, "image/png", False),
+		.uri = (uint32_t)XInternAtom(runtime.display, "text/uri-list", False),
+		.sensitive = (uint32_t)XInternAtom(runtime.display,
+			"x-kde-passwordManagerHint", False)};
 	runtime.property = XInternAtom(runtime.display,
 		"_FVWM_CLIPBOARD_CAPTURE", False);
 	FSelectionSource initial = {0};

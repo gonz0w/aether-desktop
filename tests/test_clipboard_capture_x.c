@@ -24,7 +24,7 @@
  * desktop. Only numbers/results are read from the capture process. */
 struct peer { pid_t pid; int input, output, error; uint64_t sequence; };
 struct producer { pid_t pid; int input, output; };
-struct observed { unsigned targets, payloads; };
+struct observed { unsigned targets, payloads, text, png, uri, completed; };
 static Window retired_requestor;
 
 static uint64_t milliseconds(void)
@@ -76,6 +76,13 @@ static int producer_error(Display *display, XErrorEvent *event)
 	_exit(70);
 }
 
+static bool representation_mode(char mode)
+{
+	return mode == 'C' || mode == 'E' || mode == 'I' || mode == 'P' ||
+		mode == 'U' || mode == 'V' || mode == 'F' || mode == 'O' ||
+		mode == 'H';
+}
+
 static void producer_loop(int input, int output)
 {
 	Display *display = XOpenDisplay(NULL);
@@ -83,6 +90,8 @@ static void producer_loop(int input, int output)
 	Atom selection = XInternAtom(display, "CLIPBOARD", False);
 	Atom targets = XInternAtom(display, "TARGETS", False);
 	Atom text = XInternAtom(display, "UTF8_STRING", False);
+	Atom png = XInternAtom(display, "image/png", False);
+	Atom uri = XInternAtom(display, "text/uri-list", False);
 	Atom hint = XInternAtom(display, "x-kde-passwordManagerHint", False);
 	Atom incr = XInternAtom(display, "INCR", False);
 	Window window = XCreateSimpleWindow(display, DefaultRootWindow(display),
@@ -91,6 +100,7 @@ static void producer_loop(int input, int output)
 		0, 0, 1, 1, 0, 0, 0);
 	struct observed counts = {0};
 	XSelectionRequestEvent transfer = {0};
+	Window tracked[8] = {0};
 	unsigned chunk = 0;
 	char mode = 'a';
 
@@ -119,6 +129,7 @@ static void producer_loop(int input, int output)
 				break;
 			if (command != '?')
 			{
+				memset(tracked, 0, sizeof(tracked));
 				if (command == 'R')
 					mode = 'a'; /* Release without an owner event. */
 				else
@@ -139,6 +150,13 @@ static void producer_loop(int input, int output)
 		XEvent event;
 
 		XNextEvent(display, &event);
+		if (event.type == DestroyNotify)
+			for (size_t i = 0; i < 8; i++)
+				if (tracked[i] == event.xdestroywindow.window)
+				{
+					tracked[i] = None;
+					counts.completed++;
+				}
 		if (event.type == PropertyNotify && transfer.requestor &&
 			event.xproperty.window == transfer.requestor &&
 			event.xproperty.atom == transfer.property &&
@@ -149,7 +167,7 @@ static void producer_loop(int input, int output)
 			memset(pattern, 'X', sizeof(pattern));
 			retired_requestor = transfer.requestor;
 			XChangeProperty(display, transfer.requestor, transfer.property,
-				text, 8, PropModeReplace, pattern,
+				transfer.target, 8, PropModeReplace, pattern,
 				chunk++ < 3 ? (int)sizeof(pattern) : 0);
 			XSync(display, False);
 			if (chunk == 4)
@@ -164,6 +182,16 @@ static void producer_loop(int input, int output)
 			.time = request.time}};
 
 		retired_requestor = request.requestor;
+		if (representation_mode(mode))
+		{
+			size_t i = 0;
+
+			while (i < 8 && tracked[i] != None)
+				i++;
+			assert(i < 8);
+			tracked[i] = request.requestor;
+			XSelectInput(display, request.requestor, StructureNotifyMask);
+		}
 		if (request.target == targets)
 		{
 			counts.targets++;
@@ -171,7 +199,47 @@ static void producer_loop(int input, int output)
 				continue;
 			if (mode == 'D')
 				pause_ms(650);
-			Atom advertised[] = {targets, text, hint};
+			Atom advertised[8] = {targets, text, hint};
+			int count = mode == 's' ? 3 : 2;
+
+			if (representation_mode(mode))
+			{
+				const Atom all[] = {uri, text, png, text, png, targets};
+
+				memcpy(advertised, all, sizeof(all));
+				count = 6;
+				if (mode == 'E')
+				{
+					const Atom reordered[] = {png, uri, text, targets, uri};
+
+					memcpy(advertised, reordered, sizeof(reordered));
+					count = 5;
+				}
+				else if (mode == 'P' || mode == 'U')
+				{
+					advertised[0] = mode == 'P' ? png : uri;
+					advertised[1] = targets;
+					advertised[2] = advertised[0];
+					count = 3;
+				}
+				else if (mode == 'V')
+				{
+					advertised[0] = uri;
+					advertised[1] = png;
+					advertised[2] = uri;
+					advertised[3] = targets;
+					count = 4;
+				}
+				else if (mode == 'O')
+				{
+					advertised[0] = png;
+					advertised[1] = text;
+					advertised[2] = targets;
+					count = 3;
+				}
+				else if (mode == 'H')
+					advertised[count++] = hint;
+			}
 
 			if (mode == 'u')
 				reply.xselection.property = None;
@@ -182,12 +250,68 @@ static void producer_loop(int input, int output)
 			else
 				XChangeProperty(display, request.requestor,
 					request.property, XA_ATOM, 32, PropModeReplace,
-					(const unsigned char *)advertised,
-					mode == 's' ? 3 : 2);
+					(const unsigned char *)advertised, count);
+		}
+		else if (representation_mode(mode) &&
+			(request.target == text || request.target == png ||
+			 request.target == uri))
+		{
+			const unsigned char text_bytes[] = {'a', 0, 'b'};
+			const unsigned char png_bytes[] = {0, 255, 137, 'P', 'G'};
+			const unsigned char uri_bytes[] = "file:/p";
+			unsigned char large[32768];
+			const unsigned char *bytes;
+			int length;
+
+			counts.payloads++;
+			if (request.target == text)
+			{
+				counts.text++;
+				bytes = text_bytes;
+				length = sizeof(text_bytes);
+			}
+			else if (request.target == png)
+			{
+				counts.png++;
+				bytes = png_bytes;
+				length = sizeof(png_bytes);
+			}
+			else
+			{
+				counts.uri++;
+				bytes = uri_bytes;
+				length = sizeof(uri_bytes) - 1;
+			}
+			if (mode == 'I' && request.target == png)
+			{
+				unsigned long total = 12288;
+
+				transfer = request;
+				chunk = 0;
+				XSelectInput(display, request.requestor,
+					PropertyChangeMask | StructureNotifyMask);
+				XChangeProperty(display, request.requestor, request.property,
+					incr, 32, PropModeReplace,
+					(const unsigned char *)&total, 1);
+			}
+			else
+			{
+				if (mode == 'O')
+				{
+					memset(large, 'X', sizeof(large));
+					bytes = large;
+					length = request.target == text ? sizeof(large) : 1;
+				}
+				XChangeProperty(display, request.requestor, request.property,
+					mode == 'F' && request.target == png ?
+					XA_INTEGER : request.target, 8, PropModeReplace,
+					bytes, length);
+			}
 		}
 		else if (request.target == text)
 		{
 			counts.payloads++;
+			counts.text++;
 			if (mode == 'p')
 				continue;
 			if (mode == 'i')
@@ -258,7 +382,8 @@ static struct observed producer_mode(struct producer producer, char mode)
 	return counts;
 }
 
-static struct peer start_capture(const char *path, const char *ttl)
+static struct peer start_with_total(const char *path, const char *ttl,
+	const char *total)
 {
 	int input[2], output[2], errors[2];
 
@@ -280,12 +405,18 @@ static struct peer start_capture(const char *path, const char *ttl)
 		close(input[0]); close(input[1]);
 		close(output[0]); close(output[1]);
 		close(errors[0]); close(errors[1]);
-		execl(path, path, "--serve", "19", "8", "32768", "262144",
-			"524288", "262144", ttl, (char *)NULL);
+		/* Allow eight rounded regions, including 64 KiB pages. */
+		execl(path, path, "--serve", "19", "8", "32768", total,
+			"1572864", "524288", ttl, (char *)NULL);
 		_exit(71);
 	}
 	close(input[0]); close(output[1]); close(errors[1]);
 	return (struct peer){pid, input[1], output[0], errors[0], 0};
+}
+
+static struct peer start_capture(const char *path, const char *ttl)
+{
+	return start_with_total(path, ttl, "262144");
 }
 
 static void send_control(struct peer *peer, unsigned verb, uint64_t item,
@@ -385,6 +516,163 @@ static void stop_capture(struct peer peer, bool clean)
 			"fvwm-clipboard-capture: native cleanup unconfirmed\n"));
 	close(peer.error);
 	close(peer.output);
+}
+
+static struct observed wait_representations(struct producer producer,
+	struct observed before, unsigned conversions)
+{
+	uint64_t end = milliseconds() + 3000;
+	struct observed after;
+
+	/* Requestor destruction fences each conversion without sending controls
+	 * that could cancel an entered native transfer. */
+	for (;;)
+	{
+		after = producer_mode(producer, '?');
+		if (after.completed >= before.completed + conversions)
+			return after;
+		assert(milliseconds() < end);
+		pause_ms(10);
+	}
+}
+
+static void wait_format_item(struct peer *peer, unsigned mask, size_t length,
+	uint64_t *reply)
+{
+	uint64_t end = milliseconds() + 3000;
+
+	for (;;)
+	{
+		for (unsigned i = 0; i < 8; i++)
+		{
+			control(peer, CLIPBOARD_LIST, 0, 0, i, reply);
+			if (reply[2] == CLIPBOARD_OK && reply[6] == mask &&
+				reply[7] == length)
+				return;
+		}
+		assert(milliseconds() < end);
+		pause_ms(10);
+	}
+}
+
+static void wait_charged_items(struct peer *peer, unsigned items)
+{
+	uint64_t reply[CLIPBOARD_REPLY_FIELDS];
+	uint64_t end = milliseconds() + 3000;
+
+	for (;;)
+	{
+		control(peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
+		if (reply[11] == items)
+			return;
+		assert(milliseconds() < end);
+		pause_ms(10);
+	}
+}
+
+static void representation_tests(const char *path, struct producer producer)
+{
+	producer_mode(producer, 'o');
+	struct peer peer = start_capture(path, "60000");
+	uint64_t reply[CLIPBOARD_REPLY_FIELDS], first[CLIPBOARD_REPLY_FIELDS];
+	const struct {
+		char mode;
+		unsigned mask, conversions;
+		size_t length;
+	} cases[] = {
+		{'C', CLIPBOARD_UTF8 | CLIPBOARD_PNG | CLIPBOARD_URI, 4, 15},
+		{'I', CLIPBOARD_UTF8 | CLIPBOARD_PNG | CLIPBOARD_URI, 4, 12298},
+		{'P', CLIPBOARD_PNG, 2, 5},
+		{'U', CLIPBOARD_URI, 2, 7},
+		{'V', CLIPBOARD_PNG | CLIPBOARD_URI, 3, 12}
+	};
+
+	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
+	for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++)
+	{
+		empty_history(&peer);
+		struct observed before = producer_mode(producer, cases[i].mode);
+		struct observed after = wait_representations(producer, before,
+			cases[i].conversions);
+
+		wait_format_item(&peer, cases[i].mask, cases[i].length, reply);
+		assert(after.targets > before.targets);
+		if (!(cases[i].mask & CLIPBOARD_UTF8))
+			assert(after.text == before.text);
+		if (!(cases[i].mask & CLIPBOARD_PNG))
+			assert(after.png == before.png);
+		if (!(cases[i].mask & CLIPBOARD_URI))
+			assert(after.uri == before.uri);
+		if (i == 0)
+		{
+			memcpy(first, reply, sizeof(first));
+			control(&peer, CLIPBOARD_PIN, first[4], first[5], 1, reply);
+			assert(reply[2] == CLIPBOARD_OK);
+			before = producer_mode(producer, 'E');
+			wait_representations(producer, before, 4);
+			wait_charged_items(&peer, 1);
+			wait_format_item(&peer, cases[i].mask, cases[i].length, reply);
+			assert(reply[4] == first[4] && reply[5] == first[5] && reply[9]);
+		}
+	}
+	for (const char *mode = "FOH"; *mode; mode++)
+	{
+		empty_history(&peer);
+		struct observed before = producer_mode(producer, *mode);
+		struct observed after = wait_representations(producer, before,
+			*mode == 'H' ? 1 : 3);
+
+		/* No clear or state control may hide a partially published item. */
+		wait_charged_items(&peer, 0);
+		for (unsigned i = 0; i < 8; i++)
+		{
+			control(&peer, CLIPBOARD_LIST, 0, 0, i, reply);
+			assert(reply[2] == CLIPBOARD_EMPTY && !reply[4] &&
+				!reply[5] && !reply[6] && !reply[7]);
+		}
+		assert(after.targets > before.targets && after.uri == before.uri);
+		if (*mode == 'H')
+			assert(after.payloads == before.payloads);
+		else
+			assert(after.text > before.text && after.png > before.png);
+	}
+	stop_capture(peer, true);
+	/* Two logical slots fit, even though there are eight metadata slots
+	 * and room for six region capacities. The three-target first item
+	 * must leave one full logical slot available. */
+	producer_mode(producer, 'o');
+	peer = start_with_total(path, "60000", "65536");
+	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
+	empty_history(&peer);
+	struct observed before = producer_mode(producer, 'C');
+
+	wait_representations(producer, before, 4);
+	wait_format_item(&peer, 7, 15, reply);
+	long native_page = sysconf(_SC_PAGESIZE);
+
+	assert(native_page > 0);
+	uint64_t page = (uint64_t)native_page;
+	uint64_t rounded = ((32768 + page - 1) / page) * page;
+
+	assert(reply[11] == 1 && reply[12] == 3 * (rounded + 2 * page) &&
+		reply[13] == 3 * rounded);
+	before = producer_mode(producer, 'P');
+	wait_representations(producer, before, 2);
+	wait_format_item(&peer, CLIPBOARD_PNG, 5, reply);
+	assert(reply[11] == 2 && reply[13] == 4 * rounded);
+	before = producer_mode(producer, 'U');
+	wait_representations(producer, before, 1);
+	pause_ms(100);
+	struct observed after = producer_mode(producer, '?');
+
+	assert(after.targets > before.targets &&
+		after.payloads == before.payloads);
+	control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
+	assert(reply[11] == 2 && reply[13] == 4 * rounded);
+	stop_capture(peer, true);
+	puts("shared history and per-format physical charges passed");
+	puts("clipboard representation masks, original lengths, INCR, dedup "
+		"and whole-item refusal passed");
 }
 
 int main(int argc, char **argv)
@@ -557,6 +845,7 @@ int main(int argc, char **argv)
 		assert(milliseconds() < eof_end);
 	} while (converted.payloads == repeated.payloads);
 	stop_capture(peer, true); /* EOF while its producer is actually entered. */
+	representation_tests(argv[1], producer);
 	producer_mode(producer, 'a');
 	peer = start_capture(argv[1], "300");
 	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);

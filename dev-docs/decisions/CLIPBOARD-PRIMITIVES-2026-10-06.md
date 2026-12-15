@@ -33,7 +33,7 @@ synchronization off. The owner explicitly selected retaining history while the
 desktop is locked; lock does not imply history deletion. On 2026-11-02 the owner
 selected pausing capture and blocking history access while locked. Logout ends
 the session and clears its history. Key/unlock policy, backend protection
-guarantees and remaining image/format limits remain distinct work.
+guarantees and remaining image/format limits were separate decisions.
 
 For installed capture, the owner also approved one transient Xlib reply of at
 most 32 KiB in the isolated native process. Copy it directly into prepared
@@ -45,9 +45,19 @@ actual transport/retention integration; this decision alone enables no service.
 On 2026-11-02 the owner selected the first installed text-history limits:
 **32 items, 1 MiB total encoded text payload, 32 KiB per text item and a
 10-minute maximum lifetime**, all configurable. This replaces the open numeric
-text-default question; image limits remain separate. Under the current C1
+text-default question. Image limits remained open at that point. Under the current C1
 retention-window contract the lifetime is an upper bound, and a later item can
 expire sooner. Pinning does not extend expiry or evade capacity.
+
+On 2026-12-14 Cam chose to include small PNG and URI data alongside
+UTF-8 in the next capture profile. This resolves the original format
+and encoded-image questions without a second image allowance. Capture
+the advertised originals in order, `UTF8_STRING`, `image/png`, then
+`text/uri-list`. All representations of an item share **32 KiB** and
+the entire history shares **1 MiB**. Keep the same 32-item and lifetime
+defaults. Refuse the whole item on incomplete transfer. Treat these as
+declared formats. Do not decode, resolve URIs or infer permission to
+preview, export or paste.
 
 The payload budget is separate from physical page/guard and metadata/process
 cost. Derive mapped/locked ceilings with the native owner's page rounding and
@@ -241,14 +251,13 @@ creates no chat, starts no service and changes no default configuration.
 
 The first-release defaults above resolve password exclusion, persistence off,
 CLIPBOARD/PRIMARY selection, desktop-lock behavior, the bounded Xlib reply and
-the text item/payload/lifetime limits.
+the three original formats and shared item/payload/lifetime limits.
 The remaining choices before installed adoption are:
 
-1. Image/remaining-format budgets and any further capacity/source policies.
-   Text defaults are fixed above; physical charges derive from page size and
+1. Any further format, capacity or source policies.
+   Shared defaults are fixed above; physical charges derive from page size and
    required guards, with explicit refusal when protection cannot be granted.
-2. Supported text/image/extra target formats, encoded/decoded image limits and
-   preview/export/action behavior.
+2. Decoded image limits and preview/export/action behavior.
 3. Optional persistence credentials, key/unlock/relock/recovery policy, crypto
    backend/packaging, OS protection capabilities and refusal conditions.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action

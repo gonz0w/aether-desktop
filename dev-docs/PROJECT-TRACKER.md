@@ -98,6 +98,56 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 protected representation transfer — #63
+
+Cam asked to wrap up locker work and proceed with the new primitives.
+PR488 ends the current manual Lock work. Keep #225 open and stop
+provider work until a candidate supplies verifiable coverage, loss
+and authenticated unlock for the same attempt. The remaining physical,
+authentication, security and cost gates are outstanding. No change to
+idle, suspend or installed capture. Continue the independent
+[clipboard work](#clipboard-primitives-and-consumer-handoff).
+
+The lead owns [#63](https://github.com/gonz0w/fvwm-x/issues/63) from
+PR488 on `codex/r1-content-representations`. Receive a bounded set of
+original format-8 representations into one protected reservation.
+Require one source generation, hint and time budget. Publish all or
+retire the whole attempt, preserving charges until actual cleanup.
+Test direct and INCR data, changed source, malformed later transfer,
+expiry, invalid plans, scoped reads and stale references. Preserve the
+existing single-target adapter. Coordinate #71 capture, #74 storage
+accounting and #62 metadata readers within this same batch. Test the
+actual isolated child and the existing metadata wire and page consumers.
+Help readers interpret the format and length fields and identify when
+capture is disabled. No decoder, export, persistence, user clipboard or
+enablement.
+
+Use the prior Linux ARM64 GCC profile with one private Xvfb, public
+synthetic data only, two CPUs and 3 GiB RAM. Lead-owned receipts and
+staging under `builddir/r1-content-representations-20261214` and guest
+`/tmp/r1-content-representations-20261214`, at most 128 MiB per side
+through review, including offline Go source staging. Reuse the guest
+Go toolchain and incremental cache. Allow 120 seconds per affected
+check and one diagnosed correction per failure. Stop on an unexplained repeat. Require the
+actual X transport and scoped owner tests, source bindings, repository
+checks, separate review and signed integration. Preserve existing
+builds. Return the lab to stopped.
+
+Cam [chose on December 14](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md#first-release-defaults--owner-decisions-2026-11-0102)
+to share 32 KiB per item and 1 MiB total between original UTF-8,
+PNG and URI data. Keep the 32-item and ten-minute defaults. Preserve
+separate measured physical charges. Project only the numeric format
+mask and combined length in the existing descriptor fields.
+
+The [Linux ARM64 checkpoint](verification/VERIFICATION-2026-12-14-CONTENT-REPRESENTATIONS.md)
+passed the native owner and original-byte transfer, actual child,
+failure controls and metadata readers. Preserve the two fixture
+corrections and the defunct peer observation. The lab is stopped.
+Keep #63 open for remaining action/callback and platform acceptance.
+#74 protection, #71 installed retention and #62 consumer gates stay
+open. Continue with the exact-reference handoff. Decoding, previews,
+export and paste need separate decisions before adoption.
+
 ## R1 manual Lock retry after provider loss — #225
 
 The lead owns `codex/r1-locker-retry` for
@@ -12845,10 +12895,10 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | DESKTOP-ICONS-01 | Done / #64 closed by merged PR291; finite support closeout qualified | Third checkpoint: optional persistent pinboard using the qualified collection/actions, keyboard access, movable references and monitor/work-area/scale-aware placement. Removing a pin preserves its target; actual Desktop-directory mutation waits for FILE-JOBS-01. Preserve root menus, wallpaper ownership, stacking/workspaces and other desktop managers. Stage 6 after browser primitives; native real-X restart/hotplug/mixed-scale/input gates. See file-manager scope. |
 | FILE-INTEGRATION-01 | Done / #67 closed by merged PR330 | All four frozen criteria have source-bound component evidence, including 55/55 installed-service groups after Q67 D1/D2. [Q67 report](verification/VERIFICATION-2026-11-01-Q67-NOBUS.md). Final release integration remains separately owned; no later core/content or protected clipboard qualification inferred. |
 | FILE-ADVANCED-01 | P2 / deferred candidates | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
-| CONTENT-01 | P2 / active, owner/dedup Linux Q1 passes; real-X transfer pending | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
-| RETENTION-01 | P2 / active, initial defaults decided; capture/retention adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
+| CONTENT-01 | P2 / active, owner/dedup Q1 and [Linux ARM64 multi-format transfer](verification/VERIFICATION-2026-12-14-CONTENT-REPRESENTATIONS.md) pass | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
+| RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
 | STORE-01 | P2 / active, allocator comparison and owner Linux Q1 pass; copy/crypto/release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
-| CLIPBOARD-01 | P2 / queued, consumer/handoff scope approved | Text/image clipboard consumer over CONTENT/RETENTION/STORE, SELECTION-01, FILE-VIEW-01 and typed IPC/actions. First qualify an in-memory example plus installed syntax/contracts/capabilities/manuals; a separate user-directed config/theme thread then builds the full UI while runtime work continues. Encrypted persistence follows as a separate checkpoint; optional secret history requires a policy decision. Independent-client/real-X, image privacy, ownership, six-target/install and native sanitizer gates; no claim of confidentiality against hostile X11 clients. See clipboard scope. |
+| CLIPBOARD-01 | P2 / active, metadata readers checked on Linux ARM64, full consumer pending | Text/image clipboard consumer over CONTENT/RETENTION/STORE, SELECTION-01, FILE-VIEW-01 and typed IPC/actions. First qualify an in-memory example plus installed syntax/contracts/capabilities/manuals; a separate user-directed config/theme thread then builds the full UI while runtime work continues. Encrypted persistence follows as a separate checkpoint; optional secret history requires a policy decision. Independent-client/real-X, image privacy, ownership, six-target/install and native sanitizer gates; no claim of confidentiality against hostile X11 clients. See clipboard scope. |
 | DESKTOP-EXPLORE-01 | Deferred exploration / after existing stages 1–8 | Explore additional desktop consumers, display/input controls, network/Bluetooth, full audio/media, devices/power, search/advanced files, choosers/portals, credentials, printing/calendar/capture and richer native layouts after current work. Reuse FILE-ADVANCED/SESSION and other existing owners; no feature implementation, dependency/default selection or release blocker implied. Cross-functional contracts are scoped now under existing CFG/IPC/SESSION/FILE owners; see [shared scope and candidate inventory](decisions/DESKTOP-EXPLORATION-2026-10-06.md). |
 | STANDARDS-01 | P1 / fixed protocol inventory complete; wider audit open | A first-icon WM_STATE zero-XID defect is reproduced and corrected in the atom/expose batch; real first/reused title XID checks and combined 1291-file qualification pass. Maintain requirement-level specification/revision/owner/test/profile/evidence coverage using [STANDARDS.md](STANDARDS.md). The [forty-row protocol register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md) completes root/window/selection requirement inventory and owner handoffs, retaining historical evidence boundaries; other standards areas remain queued. Continue bounded inventories in stage 2; map independent fixtures and CI with VERIFY/COMPAT, reuse passing scoped evidence and assign real gaps to their owners. Required adopted clauses and accurate advertised capabilities are release gates; no blanket compliance badge or endless audit restart. See acceptance below. |
 | EWMH-01 | P1 / bounded desktop publication qualified; broader geometry/roles open | Reconcile ICCCM 2.0/EWMH 1.5 implementation, advertised atoms and independent-client evidence. Classify required vs optional hints, then implement bounded agreed gaps such as partial struts/multi-monitor fullscreen and protocol responsiveness with MONITOR/INPUT/DRAW/DATA owners. No speculative defect claim or parallel geometry authority. The [stage3 audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) independently checks63 advertised atoms, identity/client order/extents and records the reproduced initial empty-work-area gap. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), R01–R12/W01–W12, now separates exact historical checks from unqualified semantics and defines desktop/viewport/work-area acceptance. The bounded [desktop-publication checkpoint](verification/VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) qualifies pager admission, count adoption/refusal and matching dependent arrays. Reserved-edge/dock geometry, multi-monitor root authority and broader clauses remain open; stage5 follows interaction/publication contracts. |

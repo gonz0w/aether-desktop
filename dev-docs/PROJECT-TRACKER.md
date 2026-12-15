@@ -98,6 +98,37 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 independent clipboard protection review — #74
+
+Cam selected the independent [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+review on December 15. The lead owns `codex/r1-clipboard-protection-review`
+from PR493. Obtain a separate read-only review of the current session
+history against the recorded protection contract. Trace admission,
+copies, memory ownership, limits, failure, retirement, lock and exit
+to source and existing checks. Distinguish evidence for the production
+child, component tests and allocator comparisons. Record what each
+platform demonstrated and which claims remain open.
+
+One independent analyst pass and lead evidence check, then separate
+review of the signed record. Use existing source, decisions and local
+reports only. Preserve unanswered questions for their owning gates.
+Require link, repository, whitespace and signed integration checks.
+No runtime, default or dependency changes, new guest runs, real clipboard
+data, key or persistence choices, service enablement or release sign-off.
+
+[Independent review complete](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md)
+on PR493. The nonauthor analyst found no material mismatch with the
+session-only protection controls. Keep the base-system owner and
+metadata-only interface. #74 remains open for actual production
+protection and failure evidence across supported profiles, including
+regional dump exclusion, and optional persistence decisions. The six
+capacity profiles and comparison probes have narrower evidence.
+Installed capture remains off pending qualification and #225.
+
+Codex CLI 0.177.4. The lead verified the record from `temper_analyst`
+(Astra high) and selected `temper_reviewer` (Sol high) for separate
+delivery review. Backend settings remain unconfirmed.
+
 ## R1 clipboard capacity on the remaining five profiles — #74
 
 Cam selected the five remaining [#74](https://github.com/gonz0w/fvwm-x/issues/74)
@@ -13045,7 +13076,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | FILE-ADVANCED-01 | P2 / deferred candidates | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
 | CONTENT-01 | P2 / [four primitive criteria qualified](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) on Linux ARM64 | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
 | RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
-| STORE-01 | P2 / active, allocator comparison and owner Linux Q1 pass; copy/crypto/release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
+| STORE-01 | P2 / active, allocator comparison, Linux Q1, six guest cost profiles and [session protection review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md) complete. Production protection, persistence and release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
 | CLIPBOARD-01 | P2 / active, metadata readers checked on Linux ARM64, full consumer pending | Text/image clipboard consumer over CONTENT/RETENTION/STORE, SELECTION-01, FILE-VIEW-01 and typed IPC/actions. First qualify an in-memory example plus installed syntax/contracts/capabilities/manuals; a separate user-directed config/theme thread then builds the full UI while runtime work continues. Encrypted persistence follows as a separate checkpoint; optional secret history requires a policy decision. Independent-client/real-X, image privacy, ownership, six-target/install and native sanitizer gates; no claim of confidentiality against hostile X11 clients. See clipboard scope. |
 | DESKTOP-EXPLORE-01 | Deferred exploration / after existing stages 1–8 | Explore additional desktop consumers, display/input controls, network/Bluetooth, full audio/media, devices/power, search/advanced files, choosers/portals, credentials, printing/calendar/capture and richer native layouts after current work. Reuse FILE-ADVANCED/SESSION and other existing owners; no feature implementation, dependency/default selection or release blocker implied. Cross-functional contracts are scoped now under existing CFG/IPC/SESSION/FILE owners; see [shared scope and candidate inventory](decisions/DESKTOP-EXPLORATION-2026-10-06.md). |
 | STANDARDS-01 | P1 / fixed protocol inventory complete; wider audit open | A first-icon WM_STATE zero-XID defect is reproduced and corrected in the atom/expose batch; real first/reused title XID checks and combined 1291-file qualification pass. Maintain requirement-level specification/revision/owner/test/profile/evidence coverage using [STANDARDS.md](STANDARDS.md). The [forty-row protocol register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md) completes root/window/selection requirement inventory and owner handoffs, retaining historical evidence boundaries; other standards areas remain queued. Continue bounded inventories in stage 2; map independent fixtures and CI with VERIFY/COMPAT, reuse passing scoped evidence and assign real gaps to their owners. Required adopted clauses and accurate advertised capabilities are release gates; no blanket compliance badge or endless audit restart. See acceptance below. |

@@ -17,6 +17,12 @@
 #include <string.h>
 #include <sys/resource.h>
 #include <sys/wait.h>
+#if defined(__FreeBSD__) || defined(__OpenBSD__)
+#include <sys/sysctl.h>
+#endif
+#ifdef __FreeBSD__
+#include <sys/user.h>
+#endif
 #include <time.h>
 #include <unistd.h>
 
@@ -411,6 +417,15 @@ static struct observed producer_mode(struct producer producer, char mode)
 	return counts;
 }
 
+static size_t capacity_region_charge(bool guards)
+{
+	long page = sysconf(_SC_PAGESIZE);
+
+	assert(page > 0 && page <= 65536);
+	return ((32768 + (size_t)page - 1) / (size_t)page +
+		(guards ? 2 : 0)) * (size_t)page;
+}
+
 static struct peer start_configured(const char *path, const char *ttl,
 	const char *total, const struct rlimit *limit, bool capacity)
 {
@@ -444,11 +459,19 @@ static struct peer start_configured(const char *path, const char *ttl,
 				applied.rlim_max != limit->rlim_max)
 				_exit(72);
 		}
-		/* Existing modes allow eight rounded regions, including 64 KiB
-		 * pages. Capacity observations use the default 4 KiB profile. */
+		char mapped[32], locked[32];
+
+		if (capacity)
+		{
+			assert(snprintf(mapped, sizeof(mapped), "%zu",
+				96 * capacity_region_charge(true)) > 0);
+			assert(snprintf(locked, sizeof(locked), "%zu",
+				96 * capacity_region_charge(false)) > 0);
+		}
+		/* Existing modes retain their eight-region test budgets. */
 		execl(path, path, "--serve", "19", capacity ? "32" : "8",
-			"32768", total, capacity ? "3932160" : "1572864",
-			capacity ? "3145728" : "524288", ttl, (char *)NULL);
+			"32768", total, capacity ? mapped : "1572864",
+			capacity ? locked : "524288", ttl, (char *)NULL);
 		_exit(71);
 	}
 	close(input[0]); close(output[1]); close(errors[1]);
@@ -722,15 +745,17 @@ static void representation_tests(const char *path, struct producer producer)
 		"and whole-item refusal passed");
 }
 
-#ifdef __linux__
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
 struct process_cost {
-	unsigned long long rss, locked, voluntary, involuntary;
+	unsigned long long rss, locked, voluntary, involuntary, cpu_us;
+	bool locked_available;
 };
 
 static struct process_cost process_cost(pid_t pid)
 {
-	char path[64], line[256];
 	struct process_cost result = {0};
+#ifdef __linux__
+	char path[64], line[256];
 	unsigned found = 0;
 
 	assert(snprintf(path, sizeof(path), "/proc/%ld/status", (long)pid) > 0);
@@ -751,6 +776,42 @@ static struct process_cost process_cost(pid_t pid)
 			found |= 8;
 	}
 	assert(!ferror(input) && fclose(input) == 0 && found == 15);
+	result.locked_available = true;
+#else
+	struct kinfo_proc info = {0};
+	size_t length = sizeof(info);
+#ifdef __FreeBSD__
+	int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid};
+#else
+	int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid,
+		sizeof(info), 1};
+#endif
+
+	assert(sysctl(mib, sizeof(mib) / sizeof(mib[0]), &info,
+		&length, NULL, 0) == 0 && length == sizeof(info));
+	long page = sysconf(_SC_PAGESIZE);
+
+	assert(page > 0);
+#ifdef __FreeBSD__
+	assert(info.ki_pid == pid && info.ki_rssize >= 0);
+	result.rss = (unsigned long long)info.ki_rssize * page / 1024;
+	result.voluntary = info.ki_rusage.ru_nvcsw;
+	result.involuntary = info.ki_rusage.ru_nivcsw;
+	result.cpu_us = (unsigned long long)info.ki_rusage.ru_utime.tv_sec *
+		1000000 + info.ki_rusage.ru_utime.tv_usec +
+		(unsigned long long)info.ki_rusage.ru_stime.tv_sec * 1000000 +
+		info.ki_rusage.ru_stime.tv_usec;
+#else
+	assert(info.p_pid == pid && info.p_uvalid && info.p_vm_rssize >= 0);
+	result.rss = (unsigned long long)info.p_vm_rssize * page / 1024;
+	result.voluntary = info.p_uru_nvcsw;
+	result.involuntary = info.p_uru_nivcsw;
+	result.cpu_us = (unsigned long long)info.p_uutime_sec * 1000000 +
+		info.p_uutime_usec +
+		(unsigned long long)info.p_ustime_sec * 1000000 + info.p_ustime_usec;
+#endif
+	/* The BSD process snapshots do not expose Linux VmLck's byte count. */
+#endif
 	return result;
 }
 
@@ -789,16 +850,18 @@ static void capacity_slot(struct peer *peer, unsigned slot, unsigned parts,
 	}
 	assert(reply[5] && reply[6] == (parts == 1 ? 1 : 7) &&
 		reply[7] == 32768 && reply[11] == slot + 1 &&
-		reply[12] == (slot + 1) * parts * 40960ULL &&
-		reply[13] == (slot + 1) * parts * 32768ULL);
+		reply[12] == (slot + 1) * parts * capacity_region_charge(true) &&
+		reply[13] == (slot + 1) * parts * capacity_region_charge(false));
 }
 
 static int capacity_costs(const char *path)
 {
 	struct rlimit limit;
+	long page = sysconf(_SC_PAGESIZE);
 
-	if (getuid() == 0 || geteuid() == 0 || sysconf(_SC_PAGESIZE) != 4096 ||
-		getrlimit(RLIMIT_MEMLOCK, &limit) || limit.rlim_cur < 3145728)
+	if (getuid() == 0 || geteuid() == 0 || page <= 0 || page > 65536 ||
+		getrlimit(RLIMIT_MEMLOCK, &limit) ||
+		limit.rlim_cur < (rlim_t)(96 * capacity_region_charge(false)))
 		return 77;
 	alarm(80);
 	struct producer producer = start_producer();
@@ -835,7 +898,8 @@ static int capacity_costs(const char *path)
 		uint64_t fill = clock_us(CLOCK_MONOTONIC) - start;
 		struct process_cost full = process_cost(peer.pid);
 
-		assert(full.locked == 32 * parts * 32);
+		assert(!full.locked_available || full.locked ==
+			32 * parts * capacity_region_charge(false) / 1024);
 		struct observed before = producer_mode(producer, mode), discovery;
 
 		exact_read(producer.output, &discovery, sizeof(discovery));
@@ -853,20 +917,29 @@ static int capacity_costs(const char *path)
 			assert(reply[2] == CLIPBOARD_OK &&
 				reply[4] == refs[slot][0] && reply[5] == refs[slot][1] &&
 				reply[6] == (parts == 1 ? 1 : 7) && reply[7] == 32768 &&
-				reply[11] == 32 && reply[12] == 32 * parts * 40960ULL &&
-				reply[13] == 32 * parts * 32768ULL);
+				reply[11] == 32 &&
+				reply[12] == 32 * parts * capacity_region_charge(true) &&
+				reply[13] == 32 * parts * capacity_region_charge(false));
 		}
+		struct process_cost idle_before = process_cost(peer.pid);
+#ifdef __linux__
 		clockid_t child_clock;
 
 		assert(clock_getcpuclockid(peer.pid, &child_clock) == 0);
-		struct process_cost idle_before = process_cost(peer.pid);
 		uint64_t idle_cpu = clock_us(child_clock);
+#endif
 		uint64_t idle_start = clock_us(CLOCK_MONOTONIC);
 
 		pause_ms(1000);
 		uint64_t idle = clock_us(CLOCK_MONOTONIC) - idle_start;
+#ifdef __linux__
 		idle_cpu = clock_us(child_clock) - idle_cpu;
+#endif
 		struct process_cost idle_after = process_cost(peer.pid);
+#ifndef __linux__
+		assert(idle_after.cpu_us >= idle_before.cpu_us);
+		uint64_t idle_cpu = idle_after.cpu_us - idle_before.cpu_us;
+#endif
 
 		start = clock_us(CLOCK_MONOTONIC);
 		control(&peer, CLIPBOARD_CLEAR, 0, 0, 0, reply);
@@ -885,7 +958,9 @@ static int capacity_costs(const char *path)
 		uint64_t clear = clock_us(CLOCK_MONOTONIC) - start;
 		struct process_cost cleared = process_cost(peer.pid);
 
-		assert(!initial.locked && !cleared.locked);
+		assert(initial.locked_available == full.locked_available &&
+			cleared.locked_available == full.locked_available);
+		assert(!full.locked_available || (!initial.locked && !cleared.locked));
 		capacity_transfer(producer, mode);
 		capacity_slot(&peer, 0, parts, 33, reply);
 		stop_capture(peer, true);
@@ -894,7 +969,8 @@ static int capacity_costs(const char *path)
 			"clear_us=%llu cpu_us=%llu initial_rss_kib=%llu "
 			"full_rss_kib=%llu clear_rss_kib=%llu full_locked_kib=%llu "
 			"idle_us=%llu idle_cpu_us=%llu idle_voluntary=%llu "
-			"idle_involuntary=%llu\n", run / 2 + 1,
+			"idle_involuntary=%llu os_locked_available=%u page_bytes=%ld "
+			"full_mapped_bytes=%llu full_locked_bytes=%llu\n", run / 2 + 1,
 			parts, (unsigned long long)startup, (unsigned long long)fill,
 			(unsigned long long)clear,
 			(unsigned long long)(child_cpu(&after_cpu) -
@@ -902,7 +978,10 @@ static int capacity_costs(const char *path)
 			initial.rss, full.rss, cleared.rss, full.locked,
 			(unsigned long long)idle, (unsigned long long)idle_cpu,
 			idle_after.voluntary - idle_before.voluntary,
-			idle_after.involuntary - idle_before.involuntary);
+			idle_after.involuntary - idle_before.involuntary,
+			full.locked_available ? 1U : 0U, page,
+			(unsigned long long)(32 * parts * capacity_region_charge(true)),
+			(unsigned long long)(32 * parts * capacity_region_charge(false)));
 		fflush(stdout);
 	}
 	close(producer.input);
@@ -959,7 +1038,7 @@ static int memory_limits(const char *path)
 		{
 			wait_format_item(&peer, 7, 15, reply);
 			assert(reply[4] == 1 && reply[11] == 1 &&
-				reply[13] == 3 * unit);
+				reply[13] == (uint64_t)limit.rlim_cur);
 		}
 		else
 		{
@@ -984,7 +1063,7 @@ static int memory_limits(const char *path)
 				/* Reservation 1 was charged and retired. All available
 				 * memory must now be reusable by the same child. */
 				assert(reply[4] == 2 && reply[11] == 1 &&
-					reply[13] == count * unit);
+					reply[13] == (uint64_t)limit.rlim_cur);
 			}
 		}
 		stop_capture(peer, true);

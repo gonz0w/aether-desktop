@@ -6,6 +6,7 @@
 package clipboard
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -58,5 +59,18 @@ func TestRepliesBindToTheirOperationShape(t *testing.T) {
 	}
 	if reply.ValidateFor(Request{Verb: List, Ref: Ref{Epoch: 19}}) == nil {
 		t.Fatal("successful empty list item accepted")
+	}
+}
+
+func TestOriginalFormatMasksAndSharedLimit(t *testing.T) {
+	for mask := 0; mask <= 8; mask++ {
+		for _, length := range []int{0, 32768, 32769} {
+			line := fmt.Sprintf("1 5 0 19 7 2 %d %d 10000 1 1 2 131072 98304\n", mask, length)
+			reply, err := parseReply([]byte(line))
+			want := mask >= 1 && mask <= 7 && length <= 32768
+			if (err == nil) != want || want && (reply.Representation != uint64(mask) || reply.Length != uint64(length)) {
+				t.Fatalf("mask %d length %d: %+v %v", mask, length, reply, err)
+			}
+		}
 	}
 }

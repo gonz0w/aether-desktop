@@ -42,7 +42,7 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 180*time.Second)
 	defer cancel()
-	limits, err := clipboard.DefaultTextLimits(uint64(os.Getpagesize()))
+	limits, err := clipboard.DefaultCaptureLimits(uint64(os.Getpagesize()))
 	if err != nil {
 		t.Fatal(err)
 	}

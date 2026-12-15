@@ -21,13 +21,13 @@ import (
 
 func clipboardViewCapabilities(t *testing.T) clipboard.Capabilities {
 	t.Helper()
-	limits, err := clipboard.DefaultTextLimits(4096)
+	limits, err := clipboard.DefaultCaptureLimits(4096)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return clipboard.Capabilities{Version: clipboard.MetadataVersion, State: "ready", Reason: "ready", Epoch: 19,
 		Mode: clipboard.Unlocked, Limits: &limits, SupportedActions: clipboard.MetadataActions,
-		ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: "UTF8_STRING", XlibReplyMax: 32768}
+		ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: clipboard.CaptureFormats, XlibReplyMax: 32768}
 }
 
 func clipboardViewPage() clipboard.Page {

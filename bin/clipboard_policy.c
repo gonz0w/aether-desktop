@@ -53,6 +53,7 @@ bool clipboard_configure(const char *const *arguments,
 			return false;
 	if (values[1] > CONTENT_ITEMS_MAX || values[2] > 32768 ||
 		values[3] < values[2] || values[3] > values[1] * values[2] ||
+		values[3] > 1048576 ||
 		values[4] > SIZE_MAX || values[5] > values[4])
 		return false;
 	*output = (struct clipboard_config){.epoch = values[0],
@@ -91,29 +92,34 @@ bool clipboard_request_parse(const char *text, size_t length, uint64_t epoch,
 }
 
 enum content_hint clipboard_targets(const uint32_t *atoms, size_t count,
-	uint32_t text, uint32_t sensitive, bool *supported)
+	const struct clipboard_formats *formats, uint32_t *supported)
 {
+	uint32_t mask = 0;
 	bool hint = false;
 
 	if (!supported)
 		return CONTENT_HINT_MALFORMED;
-	*supported = false;
-	if ((!atoms && count) || count > 256 || !text || !sensitive)
+	*supported = 0;
+	if ((!atoms && count) || count > 256 || !formats || !formats->text ||
+		!formats->png || !formats->uri || !formats->sensitive ||
+		formats->text == formats->png || formats->text == formats->uri ||
+		formats->png == formats->uri || formats->text == formats->sensitive ||
+		formats->png == formats->sensitive || formats->uri == formats->sensitive)
 		return CONTENT_HINT_MALFORMED;
 	for (size_t i = 0; i < count; i++)
 	{
 		if (!atoms[i])
-		{
-			*supported = false;
 			return CONTENT_HINT_MALFORMED;
-		}
-		hint |= atoms[i] == sensitive;
-		*supported |= atoms[i] == text;
+		hint |= atoms[i] == formats->sensitive;
+		if (atoms[i] == formats->text)
+			mask |= CLIPBOARD_UTF8;
+		else if (atoms[i] == formats->png)
+			mask |= CLIPBOARD_PNG;
+		else if (atoms[i] == formats->uri)
+			mask |= CLIPBOARD_URI;
 	}
 	if (hint)
-	{
-		*supported = false;
 		return CONTENT_HINT_SENSITIVE;
-	}
+	*supported = mask;
 	return CONTENT_HINT_ABSENT;
 }

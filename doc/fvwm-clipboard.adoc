@@ -71,7 +71,7 @@ remain separate work.
   unprotected storage.
 
 *list* [*--offset* _slot_] [*--limit* _count_]::
-  List a page of numeric text-source descriptors. The offset defaults to 0;
+  List a page of numeric content descriptors. The offset defaults to 0;
   the limit defaults to 16 and must be from 1 through 16. A page can contain
   fewer items than the limit when slots are empty. Use the returned page
   position to continue. A slot is a page position, not an item identity.
@@ -119,24 +119,33 @@ monotonic milliseconds, not Unix timestamps. Pages are observations rather than
 payload leases or transactions: capture and expiry can change history between
 requests. A refused or blocked page contains no item descriptors.
 
+The representation is a numeric mask. Bit 1 denotes UTF8_STRING, bit 2
+denotes image/png and bit 4 denotes text/uri-list. Add the bits for an item
+with more than one representation, so the mask ranges from 1 through 7.
+The encoded byte count is the combined length of those representations.
+
 == HISTORY AND LOCKS
 
 The selected history policy is session-only and persistence is off. Capture
 uses CLIPBOARD; PRIMARY is not synchronized. Advertised password-manager
 hints exclude an item. An absent hint does not prove that copied data is
-nonsensitive. The current native subset accepts the advertised UTF8_STRING
-target as original format-8 bytes; this metadata command does not validate or
-show those bytes.
+nonsensitive. The configured native capture path selects every advertised
+UTF8_STRING, image/png and text/uri-list target, in that order. It retains
+original format-8 bytes. If any selected target fails, it publishes none of
+that item. It does not decode content or resolve URIs. This metadata command
+does not show or validate the bytes.
 
-The selected defaults for text history are 32 items, 1 MiB of encoded text
-payload in total, 32 KiB per text item and a maximum lifetime of 10 minutes.
-These limits are to be configurable in the completed integration. This command
-does not configure them or enable capture. Image limits are separate.
+The selected history limits are 32 items, 1 MiB of encoded payload in total,
+32 KiB combined across each item's representations and a maximum lifetime of
+10 minutes. These limits are to be configurable in the completed integration.
+This command does not configure them or enable capture.
 
 Native allocations are page-rounded and include guard pages. Locked-memory
 charges and the owner process's resident memory are separate from the encoded
-payload budget. Configured budgets do not guarantee that the operating system
-will grant the required memory locks.
+payload budget. Each representation uses a separate protected mapping, so an
+item with multiple representations can require more locked memory. Configured
+budgets do not guarantee that the operating system will grant the required
+memory locks.
 
 Unknown or locked state blocks capture and history access. Existing history is
 retained while blocked, subject to its original expiry. A locker start or exit

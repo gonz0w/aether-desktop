@@ -29,8 +29,8 @@ func metadataReply(request sessionservice.RequestMessage) sessionservice.Reply {
 	return r
 }
 func readyCapabilities() clipboard.Capabilities {
-	limits, _ := clipboard.DefaultTextLimits(4096)
-	return clipboard.Capabilities{Version: 1, State: "ready", Reason: "ready", Epoch: 19, Mode: clipboard.Unlocked, Limits: &limits, SupportedActions: clipboard.MetadataActions, ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: "UTF8_STRING", XlibReplyMax: 32768}
+	limits, _ := clipboard.DefaultCaptureLimits(4096)
+	return clipboard.Capabilities{Version: 1, State: "ready", Reason: "ready", Epoch: 19, Mode: clipboard.Unlocked, Limits: &limits, SupportedActions: clipboard.MetadataActions, ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: clipboard.CaptureFormats, XlibReplyMax: 32768}
 }
 
 func TestMetadataSyntaxRejectsUnboundedOrAmbiguousActions(t *testing.T) {

@@ -256,7 +256,9 @@ func (c *Client) supervise(config Config, environment []string) {
 				beginStop()
 				continue
 			}
-			if frame.reply.ValidateFor(active.request) != nil {
+			if frame.reply.ValidateFor(active.request) != nil ||
+				frame.reply.Length > c.config.Bytes || frame.reply.Items > c.config.Items ||
+				frame.reply.Mapped > c.config.Mapped || frame.reply.Locked > c.config.Locked {
 				badIO = true
 				failActive(errors.New("clipboard reply does not match its operation"))
 				beginStop()

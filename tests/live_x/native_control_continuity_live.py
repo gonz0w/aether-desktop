@@ -104,6 +104,16 @@ def selection_source(arguments):
     atom = lambda name: x.XInternAtom(d, name.encode(), 0)
     clipboard, targets, utf8, atom_type = map(atom,
         ('CLIPBOARD', 'TARGETS', 'UTF8_STRING', 'ATOM'))
+    png, uri = map(atom, ('image/png', 'text/uri-list'))
+    names = {targets: 'TARGETS', utf8: 'UTF8_STRING', png: 'image/png',
+             uri: 'text/uri-list'}
+    # Patterns 0 and 1 retain the original desktop continuity workload.
+    originals = [{utf8: data} for data in CLIPBOARD_PATTERNS]
+    image = bytes.fromhex(
+        '89504e470d0a1a0a0000000d49484452000000010000000108000000003a7e9b55'
+        '0000000a49444154789c63a8070000810080d394534a0000000049454e44ae426082')
+    mixed = {uri: b'file:///FVWM_FIXTURE%20ONLY\r\n', png: image}
+    originals.extend([{**mixed, utf8: CLIPBOARD_PATTERNS[1]}, mixed])
     window = x.XCreateSimpleWindow(d, client.root, 0, 0, 1, 1, 0, 0, 0)
     assert window
     sequence, pattern, requests = 0, 0, []
@@ -132,10 +142,11 @@ def selection_source(arguments):
                 if value['serial'] > sequence:
                     sequence = value['serial']
                     assert value['operation'] == 'claim'
-                    assert value['pattern'] in (0, 1)
+                    assert type(value['pattern']) is int
+                    assert value['pattern'] in range(len(originals))
                     claim(value['pattern'])
                     atomic_json(root / ('source-result-' + str(sequence) + '.json'),
-                        {'serial': sequence, 'bytes': len(CLIPBOARD_PATTERNS[pattern])})
+                        {'serial': sequence, 'bytes': sum(map(len, originals[pattern].values()))})
             while x.XPending(d):
                 event = Event()
                 x.XNextEvent(d, C.byref(event))
@@ -146,14 +157,14 @@ def selection_source(arguments):
                 prop = request.property or request.target
                 used = 0
                 if request.target == targets:
-                    values = (C.c_ulong * 1)(utf8)
+                    used = len(originals[pattern])
+                    values = (C.c_ulong * used)(*originals[pattern])
                     x.XChangeProperty(d, request.requestor, prop, atom_type, 32, 0,
-                                      C.cast(values, C.c_void_p), 1)
-                    used = 1
-                elif request.target == utf8:
-                    payload = CLIPBOARD_PATTERNS[pattern]
+                                      C.cast(values, C.c_void_p), used)
+                elif request.target in originals[pattern]:
+                    payload = originals[pattern][request.target]
                     value = C.create_string_buffer(payload)
-                    x.XChangeProperty(d, request.requestor, prop, utf8, 8, 0,
+                    x.XChangeProperty(d, request.requestor, prop, request.target, 8, 0,
                                       C.cast(value, C.c_void_p), len(payload))
                     used = len(payload)
                 else:
@@ -164,8 +175,7 @@ def selection_source(arguments):
                     target=request.target, property=prop, time=request.time)
                 assert x.XSendEvent(d, request.requestor, 0, 0, C.byref(reply))
                 x.XSync(d, 0)
-                requests.append({'target': ('TARGETS' if request.target == targets
-                    else 'UTF8_STRING' if request.target == utf8 else 'unsupported'),
+                requests.append({'target': names.get(request.target, 'unsupported'),
                     'units': used, 'pattern': pattern})
                 assert len(requests) <= 128
                 atomic_json(root / 'source-observations.json', requests)
@@ -451,10 +461,13 @@ def clipboard_driver(runtime, args, environment):
     data = json.loads(ready.read_text())
     assert set(data['environment']) == {'FVWM_SESSION_CONTROL_SOCKET',
                                        'FVWM_SESSION_CONTROL_CAPABILITY'}
+    source_environment = environment.copy()
+    for key in data['environment']:
+        source_environment.pop(key, None)
     environment.update(data['environment'])
     source = runtime.start('selection-source', [sys.executable,
         str(Path(__file__).resolve()), '--selection-source',
-        environment['DISPLAY'], str(root)], 'selection-source.log', environment)
+        environment['DISPLAY'], str(root)], 'selection-source.log', source_environment)
     wait_for_predicate('independent clipboard X owner',
         (root / 'source-ready.json').exists, time.monotonic() + 5, process=source)
     return root, process
@@ -478,6 +491,7 @@ def clipboard_cli(args, environment, command):
     assert len(result.stdout) <= 65536 and len(result.stderr) <= 8192
     assert all(pattern.decode() not in result.stdout + result.stderr
                for pattern in CLIPBOARD_PATTERNS)
+    assert 'FVWM_FIXTURE' not in result.stdout + result.stderr
     return result.returncode, json.loads(result.stdout) if result.stdout else None
 
 

@@ -59,6 +59,13 @@ defaults. Refuse the whole item on incomplete transfer. Treat these as
 declared formats. Do not decode, resolve URIs or infer permission to
 preview, export or paste.
 
+On 2026-12-14 Cam also chose to keep the consumer controls metadata-only
+for now. Continue status, list, pin, unpin, remove and clear with exact
+references where applicable. Do not offer Restore on X11 CLIPBOARD,
+automatic paste or other payload release. This keeps copied originals
+out of a new public selection. Retain the wider consumer goals below
+for later decisions. Installed capture remains off.
+
 The payload budget is separate from physical page/guard and metadata/process
 cost. Derive mapped/locked ceilings with the native owner's page rounding and
 two guard pages per representation; expose those configured charges honestly.

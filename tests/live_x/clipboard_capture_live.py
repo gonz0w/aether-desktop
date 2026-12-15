@@ -24,7 +24,7 @@ def main():
                           help='run only the nonroot production lock-limit control')
     controls.add_argument('--capacity-costs', dest='control', action='store_const',
                           const='capacity-costs',
-                          help='measure full histories on Linux as a nonroot user')
+                          help='measure full histories as a nonroot user')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     args = parser.parse_args()
     if args.control and (args.failure_capture or args.deadline_capture or args.go_probe):

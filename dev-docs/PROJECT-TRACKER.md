@@ -98,6 +98,47 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 clipboard capacity on the remaining five profiles — #74
+
+Cam selected the five remaining [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+profiles on December 15. The lead owns `codex/r1-clipboard-platform-costs`
+from PR492. Reuse its Linux ARM64 result. Exercise Linux AMD64 and
+FreeBSD 15.1 and OpenBSD 8.0 on both architectures with the same ten
+fresh unprivileged children per profile, synthetic X server, 32-slot
+fill, capacity refusal, clear and reuse. Adapt process observations to
+the OS. Record startup, fill, clear, CPU, idle, RSS, charges and library
+costs. Distinguish observed counters, unavailable fields, fixture limits
+and emulation. No installed changes, user clipboard, persistence, keys,
+decoder, locker or release qualification. Keep #225 and #74 open.
+
+Use stopped warm bases with private overlays or pinned offline BSD
+jobs. Check capacity before dispatch, one measurement at a time.
+Allow up to 2 CPUs and 4 GiB per guest, 900 seconds for boot and
+1,200 for work, one diagnosed correction per failure. Stop on
+unexplained repeats. Lead owns `builddir/r1-clipboard-platform-costs-20261215`
+through review, including disposable guests under the 384 GiB
+aggregate preflight and 200 GiB free reserve, 64 GiB per disk,
+256 MiB receipts per profile, 128 MiB guest scratch. Retain failures
+and source bindings. Require shutdown, unchanged parents, verified
+receipts, local checks, separate review and signed integration.
+
+[All 50 runs on the five profiles](verification/VERIFICATION-2026-12-15-CLIPBOARD-PLATFORM-COSTS.md)
+passed after correcting FreeBSD setup and signed comparisons in the
+peer. Each child filled 32 slots, refused an extra payload, cleared to
+zero and reused slot zero. The 1 MiB and 3 MiB lock charges matched
+Linux VmLck. BSD process snapshots lacked that counter. All guests
+stopped and warm parent checks passed. Together with PR492 this
+completes the six development cost profiles. AMD64 used emulation
+and Linux AMD64 used Debian. Keep native and Ubuntu release gates
+separate. #74 remains open for independent protection review and
+optional persistence decisions. Installed capture stays off pending
+protection qualification and #225.
+
+Codex CLI 0.177.4. The lead used `temper_workflow` (Luna medium)
+for read-only lab inspection, integrated the peer from
+`temper_implementer` and selected `temper_reviewer` for separate
+review (both Sol high). Backend settings remain unconfirmed.
+
 ## R1 clipboard capacity and process cost — #74
 
 Cam selected [#74](https://github.com/gonz0w/fvwm-x/issues/74).

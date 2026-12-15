@@ -98,6 +98,41 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 clipboard capacity and process cost — #74
+
+Cam selected [#74](https://github.com/gonz0w/fvwm-x/issues/74).
+The lead owns `codex/r1-clipboard-capacity-costs` from PR491.
+Measure the existing native child at the selected 32-slot, 1 MiB
+limit. Compare equal encoded totals with one and three formats in
+five fresh children each. Use the private X peer, public patterns
+and numeric replies. Verify every slot, refusal at capacity, clear
+to zero and reuse. Record startup, fill and clear elapsed time,
+child CPU, RSS, idle activity and mapped and locked charges. Keep
+the production executable unchanged. Exclude installed capture,
+user displays, decoders, persistence, keys and changes to #225.
+
+Reuse the stopped offline Linux ARM64 drawing lab, 2 CPUs, 3 GiB,
+one private Xvfb and unprivileged peer. Allow 120 seconds per step
+and one diagnosed correction per failure. Preserve failures and
+stop on an unexplained repeat. Lead owns
+`builddir/r1-clipboard-capacity-costs-20261214` and guest
+`/tmp/r1-clipboard-capacity-costs-20261214`, 16 MiB each through
+review. Require source and result checks, lab shutdown, repository
+checks, separate review and signed delivery. Retain other platform
+costs and independent protection review under #74.
+
+[All ten Linux ARM64 runs](verification/VERIFICATION-2026-12-14-CLIPBOARD-CAPACITY-COSTS.md)
+filled 32 slots. One format locked 1 MiB and three locked 3 MiB.
+The extra item triggered discovery alone. Every child preserved
+the full history, cleared to zero and accepted a fresh item.
+The lab is stopped. Keep #74 open for the other five production
+profiles, protection review and optional persistence decisions.
+Installed capture remains off.
+
+Codex CLI 0.177.4. The lead integrated the peer from
+`temper_implementer` and selected `temper_reviewer` for separate
+review, both Sol high. Backend settings remain unconfirmed.
+
 ## R1 protected capture admission — #74
 
 The lead owns [#74](https://github.com/gonz0w/fvwm-x/issues/74) on

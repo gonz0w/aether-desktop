@@ -34,7 +34,9 @@ this is not an installed default or a desktop-lock read/history policy. Reentry
 and normal operations after fatal failure are refused. Existing owner defaults
 remain session-only, recognized sensitive exclusion, persistence off,
 CLIPBOARD-only capture, PRIMARY sync off and history retained while locked.
-The separate lock-time capture/access decision is still pending.
+The [subsequent owner decisions](CLIPBOARD-PRIMITIVES-2026-10-06.md)
+pause capture and block access while locked. The [memory-limit check](../verification/VERIFICATION-2026-12-14-CLIPBOARD-MEMORY-LIMITS.md)
+covers the three-original admission boundary in the isolated child.
 
 ## Bytes and lifetime
 

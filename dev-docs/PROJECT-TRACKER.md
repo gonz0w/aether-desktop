@@ -98,6 +98,39 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 protected capture admission — #74
+
+The lead owns [#74](https://github.com/gonz0w/fvwm-x/issues/74) on
+`codex/r1-clipboard-memory-limits` from PR490. Verify the current
+metadata-only profile under genuine process memory-lock ceilings.
+Use the unchanged production child, public patterns and an independent
+source. Compare full three-region admission with zero, one and two
+regions available. Require no payload requests or published partial
+item when preparation cannot finish, charges returning to zero and
+successful reuse of available capacity. Record the actual copy
+boundary. No key, encryption, persistence, credential, decoder, user
+clipboard, release or installed policy change. Retain #225's blocker.
+
+One reused Linux ARM64 lab, 2 CPUs and 3 GiB. Lower limits only for
+fresh unprivileged test children. No host changes. One private Xvfb,
+120 seconds per step, one diagnosed correction per failure. Stop on
+unexplained repeat. Lead receipts in
+`builddir/r1-clipboard-memory-limits-20261214` and guest
+`/tmp/r1-clipboard-memory-limits-20261214` up to 16 MiB each through
+review. Preserve existing builds, verify sources and receipts, stop
+the lab, run repository checks and require independent review and
+signed delivery. No full #74 closure.
+
+The [production memory-limit check](verification/VERIFICATION-2026-12-14-CLIPBOARD-MEMORY-LIMITS.md)
+passed on Linux ARM64. With three regions available the child
+captured the full set. With zero, one or two it requested no original
+bytes and returned all charges. Both nonzero limited children then
+used their full available capacity for smaller sets. The lab stopped.
+Keep #74 open for independent review of protection, platform costs
+and optional persistence decisions. Keep capture off pending #225.
+Cam selected metadata-only controls, with no Restore or paste.
+No installed capture, key or storage backend is selected by this check.
+
 ## R1 clipboard actions after slot reuse — #63
 
 On PR489 the lead owns `codex/r1-content-action-handoff` for

@@ -18,8 +18,12 @@ def main():
     parser.add_argument('--failure-capture', type=Path)
     parser.add_argument('--go-probe', type=Path)
     parser.add_argument('--deadline-capture', type=Path)
+    parser.add_argument('--memory-limits', action='store_true',
+                        help='run only the nonroot production lock-limit control')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     args = parser.parse_args()
+    if args.memory_limits and (args.failure_capture or args.deadline_capture or args.go_probe):
+        parser.error('--memory-limits requires the production child alone')
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     with HarnessRuntime(prefix='fvwm-clipboard-') as runtime:
         try:
@@ -29,6 +33,9 @@ def main():
             environment = runtime.environment({'DISPLAY': display,
                 'FVWM_TEST_PRIVATE_X': '1'})
             jobs = [('capture', [str(args.probe), str(args.capture)])]
+            if args.memory_limits:
+                jobs = [('memory-limits', [str(args.probe), str(args.capture),
+                                           '--memory-limits'])]
             if args.failure_capture:
                 jobs.append(('cleanup-failure', [str(args.probe),
                     str(args.failure_capture), '--cleanup-failure']))
@@ -41,7 +48,10 @@ def main():
             environment['FVWM_TEST_NATIVE_CLIPBOARD'] = str(args.capture)
             for name, argv in jobs:
                 process = runtime.start(name, argv, name + '.log', environment)
-                if process.wait_until_exit(time.monotonic() + 30) != 0:
+                status = process.wait_until_exit(time.monotonic() + 30)
+                if args.memory_limits and status == 77:
+                    raise SystemExit(77)
+                if status != 0:
                     raise HarnessError(name + ' clipboard checkpoint failed')
                 print(process.log_path.read_text())
         finally:

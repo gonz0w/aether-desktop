@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/resource.h>
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
@@ -382,8 +383,8 @@ static struct observed producer_mode(struct producer producer, char mode)
 	return counts;
 }
 
-static struct peer start_with_total(const char *path, const char *ttl,
-	const char *total)
+static struct peer start_with_limits(const char *path, const char *ttl,
+	const char *total, const struct rlimit *limit)
 {
 	int input[2], output[2], errors[2];
 
@@ -405,6 +406,16 @@ static struct peer start_with_total(const char *path, const char *ttl,
 		close(input[0]); close(input[1]);
 		close(output[0]); close(output[1]);
 		close(errors[0]); close(errors[1]);
+		if (limit)
+		{
+			struct rlimit applied;
+
+			if (setrlimit(RLIMIT_MEMLOCK, limit) ||
+				getrlimit(RLIMIT_MEMLOCK, &applied) ||
+				applied.rlim_cur != limit->rlim_cur ||
+				applied.rlim_max != limit->rlim_max)
+				_exit(72);
+		}
 		/* Allow eight rounded regions, including 64 KiB pages. */
 		execl(path, path, "--serve", "19", "8", "32768", total,
 			"1572864", "524288", ttl, (char *)NULL);
@@ -416,7 +427,7 @@ static struct peer start_with_total(const char *path, const char *ttl,
 
 static struct peer start_capture(const char *path, const char *ttl)
 {
-	return start_with_total(path, ttl, "262144");
+	return start_with_limits(path, ttl, "262144", NULL);
 }
 
 static void send_control(struct peer *peer, unsigned verb, uint64_t item,
@@ -641,7 +652,7 @@ static void representation_tests(const char *path, struct producer producer)
 	 * and room for six region capacities. The three-target first item
 	 * must leave one full logical slot available. */
 	producer_mode(producer, 'o');
-	peer = start_with_total(path, "60000", "65536");
+	peer = start_with_limits(path, "60000", "65536", NULL);
 	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
 	empty_history(&peer);
 	struct observed before = producer_mode(producer, 'C');
@@ -675,14 +686,97 @@ static void representation_tests(const char *path, struct producer producer)
 		"and whole-item refusal passed");
 }
 
+/* Manual nonroot production control. Only a fresh child lowers its
+ * limits. Never use an instrumented allocator for this observation. */
+static int memory_limits(const char *path)
+{
+	const unsigned regions[] = {3, 0, 1, 2};
+	long page = sysconf(_SC_PAGESIZE);
+	struct rlimit original;
+
+	if (getuid() == 0 || geteuid() == 0 || page <= 0 || page > 65536 ||
+		getrlimit(RLIMIT_MEMLOCK, &original))
+		return 77;
+	rlim_t unit = (rlim_t)(((32768 + page - 1) / page) * page);
+
+	if (original.rlim_cur < 3 * unit)
+		return 77;
+	struct producer producer = start_producer();
+
+	for (size_t i = 0; i < sizeof(regions) / sizeof(regions[0]); i++)
+	{
+		unsigned count = regions[i];
+		struct rlimit limit = {count * unit, count * unit};
+		uint64_t reply[CLIPBOARD_REPLY_FIELDS];
+
+		producer_mode(producer, 'o');
+		struct peer peer = start_with_limits(path, "60000", "262144",
+			&limit);
+
+		control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
+		assert(reply[2] == CLIPBOARD_OK);
+		empty_history(&peer);
+		struct observed before = producer_mode(producer, 'C');
+
+		wait_representations(producer, before, count == 3 ? 4 : 1);
+		if (count == 3)
+		{
+			wait_format_item(&peer, 7, 15, reply);
+			assert(reply[4] == 1 && reply[11] == 1 &&
+				reply[13] == 3 * unit);
+		}
+		else
+		{
+			/* Do not interrupt an entered transfer with STATUS. Wait
+			 * past the shared one-second conversion deadline. */
+			pause_ms(1100);
+			struct observed after = producer_mode(producer, '?');
+
+			assert(after.targets == before.targets + 1 &&
+				after.payloads == before.payloads);
+			control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
+			assert(reply[2] == CLIPBOARD_OK && !reply[11] &&
+				!reply[12] && !reply[13]);
+			control(&peer, CLIPBOARD_LIST, 0, 0, 0, reply);
+			assert(reply[2] == CLIPBOARD_EMPTY && !reply[4] && !reply[6]);
+			if (count)
+			{
+				before = producer_mode(producer, count == 1 ? 'P' : 'V');
+				wait_representations(producer, before, count + 1);
+				wait_format_item(&peer, count == 1 ? 2 : 6,
+					count == 1 ? 5 : 12, reply);
+				/* Reservation 1 was charged and retired. All available
+				 * memory must now be reusable by the same child. */
+				assert(reply[4] == 2 && reply[11] == 1 &&
+					reply[13] == count * unit);
+			}
+		}
+		stop_capture(peer, true);
+		printf("memlock=%llu three-format=%s subsequent-regions=%u\n",
+			(unsigned long long)limit.rlim_cur,
+			count == 3 ? "admitted" : "refused",
+			count == 3 ? 0 : count);
+	}
+	close(producer.input);
+	int status;
+
+	assert(waitpid(producer.pid, &status, 0) == producer.pid);
+	assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+	close(producer.output);
+	return 0;
+}
+
 int main(int argc, char **argv)
 {
 	assert((argc == 2 || (argc == 3 &&
 		(!strcmp(argv[2], "--cleanup-failure") ||
+		 !strcmp(argv[2], "--memory-limits") ||
 		 !strcmp(argv[2], "--deadline")))) &&
 		getenv("FVWM_TEST_PRIVATE_X") &&
 		!strcmp(getenv("FVWM_TEST_PRIVATE_X"), "1"));
 	signal(SIGPIPE, SIG_IGN);
+	if (argc == 3 && !strcmp(argv[2], "--memory-limits"))
+		return memory_limits(argv[1]);
 	struct producer producer = start_producer();
 	bool deadline = argc == 3 && !strcmp(argv[2], "--deadline");
 	if (deadline)

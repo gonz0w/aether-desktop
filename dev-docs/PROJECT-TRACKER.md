@@ -98,6 +98,58 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD AMD64 item wait investigation — #74
+
+[All six profiles passed](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md#recovery-after-interrupted-discovery)
+on one corrected source archive. The diagnostic reproduced the
+five-byte wait after interrupted discovery. The child now schedules
+a retry when its last control check interrupts an eligible offer.
+The X peer recovered without a new owner event or a longer deadline.
+The [receipts](verification/VERIFICATION-2026-12-15-CLIPBOARD-ITEM-WAIT.json)
+retain the failed diagnostic and all sixty corrected results.
+The first campaign below remains historical evidence.
+
+All jobs stopped. Warm backing files passed their identity checks.
+Retain the compact observations and source bundles for #74. Keep
+installed capture off and #74 open for actual regional dump exclusion
+and optional persistence decisions. Lock readiness remains with #225.
+AMD64 used CPU emulation and Debian supplied Linux AMD64. Native
+release qualification remains separate.
+
+Codex CLI 0.177.4. The lead verified the results and selected a
+separate `temper_reviewer` (Sol high) for the signed PR495 candidate.
+Backend settings remain unconfirmed.
+
+Cam resumed [#74](https://github.com/gonz0w/fvwm-x/issues/74) on
+December 15. The lead owns the new diagnostic checkpoint on PR495 from
+`819bb230b84ff85b222cd7c2082c2ad83002467d`. Identify the failing
+wait site, expected length, producer counters and last numeric reply
+without another child query. Keep the deadline and assertions. Use
+the unchanged production sources as the baseline. One diagnostic
+observation and one evidence-based correction with an affected
+regression run. Stop on an unexplained repeat. Preserve both prior
+failures. Require all ten stages on OpenBSD AMD64, reuse unchanged
+evidence at its original scope, check affected Linux coverage and
+require separate review, repository checks and signed integration.
+No installed enablement, user data, dump collection or persistence.
+
+Lead owns `builddir/r1-clipboard-openbsd-item-20261215` and matching
+guest scratch through review. Use the pinned offline OpenBSD AMD64
+job and stopped Linux ARM64 drawing lab with private Xvfb. Keep the
+previous disk, reserve, CPU, RAM, scratch and receipt limits. Allow
+360 seconds to boot and 1,200 seconds for work. Preserve compact
+evidence and retire disposable images after verified shutdown.
+
+The diagnostic located an empty history after the stalled TARGETS
+request. The final service check can accept a control after the child
+has already decided whether to retry. Move that decision past the
+check and retain the same interrupted transfers, polling and limits.
+This changes production code. Run the ten checks once on each of
+the same six profiles, including both warm FreeBSD guests, warm
+Linux AMD64 and pinned offline OpenBSD ARM64. Use the preceding
+checkpoint's warm boot bound, resource caps and shutdown checks.
+The lead owns the same investigation directory through review.
+
 ## R1 production clipboard protection and failure checks — #74
 
 Cam selected all six [#74](https://github.com/gonz0w/fvwm-x/issues/74)
@@ -139,17 +191,14 @@ transfers the producer completion check used for other originals and
 repeat this affected fixture with unchanged deadlines. Preserve the
 timeout and stop on another unexplained failure.
 
-[Qualification held](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md).
+[First campaign held](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md#earlier-runs).
 Five guests passed all ten checks. All six passed the four production
 owner controls, policy, injected owner failures, aggregate admission,
 cleanup failure and delayed preparation. OpenBSD AMD64 hit the same
-ordinary X peer item deadline after producer synchronization. Stop at
-the correction limit. Keep the signed branch unmerged. A new bounded
-investigation needs the failing wait site, expected length, producer
-counts and last numeric reply without extra child requests. Preserve
-both assertions and the original BSD budget failures. All guests are
-stopped. Keep #74 open. Actual regional dump exclusion, optional
-persistence decisions, #225 and installed activation remain separate.
+ordinary X peer item deadline after producer synchronization. The
+lead stopped at the correction limit and held the signed branch for
+the investigation above. Both assertions and the original BSD budget
+failures remain in the first campaign record. All guests stopped.
 
 Codex CLI 0.177.4. The lead integrated the manual from `temper_product`
 (Terra medium) and checked the aggregate correction with

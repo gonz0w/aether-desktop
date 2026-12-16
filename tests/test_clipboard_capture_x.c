@@ -540,7 +540,8 @@ static void empty_history(struct peer *peer)
 	} while (reply[11]);
 }
 
-static void wait_item(struct peer *peer, size_t length, uint64_t *result)
+static void wait_item(struct peer *peer, struct producer producer,
+	const char *stage, size_t length, uint64_t *result)
 {
 	uint64_t end = milliseconds() + 3000;
 
@@ -553,7 +554,21 @@ static void wait_item(struct peer *peer, size_t length, uint64_t *result)
 			if (result[2] == CLIPBOARD_OK && result[7] == length)
 				return;
 		}
-		assert(milliseconds() < end);
+		if (milliseconds() >= end)
+		{
+			/* Sample the producer only after the deadline. A new
+			 * control could interrupt the operation being diagnosed. */
+			struct observed counts = producer_mode(producer, '?');
+
+			fprintf(stderr, "wait_item %s expected=%zu targets=%u "
+				"payloads=%u text=%u png=%u uri=%u completed=%u reply",
+				stage, length, counts.targets, counts.payloads,
+				counts.text, counts.png, counts.uri, counts.completed);
+			for (unsigned i = 0; i < CLIPBOARD_REPLY_FIELDS; i++)
+				fprintf(stderr, " %llu", (unsigned long long)result[i]);
+			fputc('\n', stderr);
+			abort();
+		}
 	}
 }
 
@@ -1144,7 +1159,7 @@ int main(int argc, char **argv)
 	/* LIST can cancel an entered transfer. Observe destruction of the
 	 * text requestor at the producer before polling the child. */
 	wait_representations(producer, (struct observed){0}, 1);
-	wait_item(&peer, 5, first);
+	wait_item(&peer, producer, "initial", 5, first);
 	if (argc == 3)
 	{
 		stop_capture(peer, false);
@@ -1167,7 +1182,7 @@ int main(int argc, char **argv)
 	assert(reply[11] == 1); /* Exact nonempty dedup, pinned survivor. */
 	repeated = producer_mode(producer, 'b');
 	wait_representations(producer, repeated, 1);
-	wait_item(&peer, 7, reply);
+	wait_item(&peer, producer, "longer", 7, reply);
 	repeated = producer_mode(producer, 'b');
 	pause_ms(250);
 	converted = producer_mode(producer, '?');
@@ -1215,12 +1230,12 @@ int main(int argc, char **argv)
 	assert(reply[11] == 0);
 	repeated = producer_mode(producer, 'i');
 	wait_representations(producer, repeated, 1);
-	wait_item(&peer, 12288, reply);
+	wait_item(&peer, producer, "incremental", 12288, reply);
 	empty_history(&peer);
 	/* Same-window ABA, fresh ordered token. */
 	repeated = producer_mode(producer, 'A');
 	wait_representations(producer, repeated, 1);
-	wait_item(&peer, 5, reply);
+	wait_item(&peer, producer, "reacquire", 5, reply);
 	empty_history(&peer);
 	for (const char *mode = "tp"; *mode; mode++)
 	{
@@ -1237,7 +1252,8 @@ int main(int argc, char **argv)
 			after.payloads == before.payloads);
 		control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
 		producer_mode(producer, 'R'); /* No new owner notification. */
-		wait_item(&peer, 5, reply);
+		wait_item(&peer, producer, *mode == 't' ? "targets" : "payload",
+			5, reply);
 		empty_history(&peer);
 	}
 	/* Fill all eight slots with distinct public byte lengths; full/pinned
@@ -1246,7 +1262,7 @@ int main(int argc, char **argv)
 	{
 		repeated = producer_mode(producer, mode);
 		wait_representations(producer, repeated, 1);
-		wait_item(&peer, (size_t)(mode - '0'), reply);
+		wait_item(&peer, producer, "fill", (size_t)(mode - '0'), reply);
 	}
 	struct observed full_before = producer_mode(producer, 'd');
 	pause_ms(200);
@@ -1264,7 +1280,7 @@ int main(int argc, char **argv)
 	assert(reply[11] == 0);
 	repeated = producer_mode(producer, 'a');
 	wait_representations(producer, repeated, 1);
-	wait_item(&peer, 5, reply);
+	wait_item(&peer, producer, "after-loss", 5, reply);
 	empty_history(&peer);
 	producer_mode(producer, 'p');
 	pause_ms(100);
@@ -1290,7 +1306,7 @@ int main(int argc, char **argv)
 	peer = start_capture(argv[1], "300");
 	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
 	wait_representations(producer, repeated, 1);
-	wait_item(&peer, 5, first);
+	wait_item(&peer, producer, "expiry", 5, first);
 	control(&peer, CLIPBOARD_PIN, first[4], first[5], 1, reply);
 	pause_ms(400);
 	control(&peer, CLIPBOARD_PIN, first[4], first[5], 0, reply);

@@ -432,14 +432,16 @@ static void capture(struct clipboard_runtime *runtime, uint64_t now)
 		candidate.hint = clipboard_targets((const uint32_t *)targets.data,
 			targets.length / 4, &runtime->formats, &supported);
 	FSelectionResultFree(&targets);
+	/* Only service eligible offers. This last check can itself read the
+	 * control that interrupts discovery, so decide on a retry afterwards.
+	 * CLEAR still discards the pending snapshot when applied. */
+	bool ready = status == FSELECTION_OK && supported &&
+		candidate.hint == CONTENT_HINT_ABSENT && service(runtime);
+
 	if (runtime->observer.policy.phase != SELECTION_SOURCE_PHASE_READY ||
 		status == FSELECTION_CANCELLED || runtime->input_ready)
 		runtime->pending = true;
-	/* Unavailable/malformed discovery never guesses an unadvertised
-	 * target. The recognized marker is rejected before requesting bytes. */
-	if (status != FSELECTION_OK || !supported ||
-		candidate.hint != CONTENT_HINT_ABSENT || !service(runtime) ||
-		!capture_clock(runtime, &now))
+	if (!ready || !capture_clock(runtime, &now))
 		return;
 	/* One worst-case logical charge per slot, including retired slots.
 	 * Each selected region also pays its own physical charge below. */

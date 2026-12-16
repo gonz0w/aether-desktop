@@ -1,23 +1,26 @@
 # Production clipboard protection and failure checks, December 15, 2026
 
-**Hold integration. Five of six guest profiles passed all ten checks.**
-OpenBSD AMD64 passed nine, then its ordinary X peer reached the
-three-second item wait twice. A producer synchronization change
-did not resolve it. The failed run remains a failure.
+**All six guest profiles passed all ten checks after the retry fix.**
+The capture child now counts existing reservations against its
+inherited memory-lock limit and retries interrupted discovery after
+servicing a control. OpenBSD AMD64 recovered the five-byte item
+without a new owner event. The three-second item wait stayed in place.
 
 [STORE-01 #74](https://github.com/gonz0w/fvwm-x/issues/74) follows the
 [session protection review](VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md).
-The [observations](VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.json)
-include the original failures, source and executable hashes, native
-wait records, owner observations and X peer output.
+The [first campaign](VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.json)
+preserves the four BSD admission failures and both OpenBSD AMD64
+timeouts. The [investigation](VERIFICATION-2026-12-15-CLIPBOARD-ITEM-WAIT.json)
+records the diagnostic failure and the checks after the retry fix.
+Both records include source and executable hashes, child waits,
+owner observations and X peer output.
 
 ## Interpreting the results
 
-All six guests passed policy, instrumented owner lifetime, four
-production owner controls, four-budget admission, persistent cleanup
-failure and delayed preparation. The ordinary transfer check is the
-tenth stage. The first nine stages establish their own results even
-on the guest that failed the last stage.
+Each run checks policy, instrumented owner lifetime, four production
+owner controls, four-budget admission, persistent cleanup failure,
+delayed preparation and ordinary X transfers. A transfer failure in
+the tenth stage leaves the first nine results available for diagnosis.
 
 The production owner ran without fault injection. Each guest used
 4 KiB pages and a nonroot identity. The two signal columns below
@@ -132,7 +135,7 @@ lock barriers and EOF. Two [test-only builds](../../tests/clipboard_payload_faul
 check that delayed preparation cannot restart the deadline and
 persistent cleanup failure cannot report a clean exit.
 
-## Test corrections and evidence reuse
+## Earlier runs
 
 The first OpenBSD AMD64 acquisition used the named asset directory
 instead of the runner's digest-indexed cache. It stopped before boot.
@@ -152,25 +155,82 @@ The same failure recurred with that change. The supervisor confirmed
 SIGABRT from the peer after 5.020 and 5.033 seconds respectively.
 In both cases the internal item assertion fired before the outer
 timeout. This is distinct from the two expected owner access faults.
-Do not infer a cause from the similar elapsed times. The next
-investigation needs to identify the caller, expected length, producer
-counts and last numeric reply at the failed wait without adding
-control traffic. Preserve the existing time bounds. The one-correction
-limit ends this campaign.
+The lead stopped that campaign at its correction limit. The two
+assertions alone could not distinguish the callers.
 
-The production files are identical across the corrected jobs. Linux
-ARM64 and OpenBSD AMD64 used the final synchronized peer. Linux AMD64,
+The production files were identical across those capped jobs. Linux
+ARM64 and OpenBSD AMD64 used the synchronized peer. Linux AMD64,
 FreeBSD on both architectures and OpenBSD ARM64 used the preceding
 peer. Only the peer source changed between these bundles. The
 four-budget check uses the same representation modes in both.
-The JSON identifies both archives and each guest's selected input.
+The first campaign record identifies both archives and each guest's input.
 The lead compared guest input hashes, executable hashes before and
 after the run, supervisor records and the unprivileged controls.
 The guest jobs stopped and backing checks on the warm guests passed.
 The manual rendered with warnings fatal on Ubuntu ARM64.
 
+## Recovery after interrupted discovery
+
+On resumption from `819bb230b84ff85b222cd7c2082c2ad83002467d`, the
+peer labeled each item wait. Only on expiry does it sample the
+producer and print the last numeric reply. It sends no additional
+control to the child. OpenBSD AMD64 reproduced the failure after
+the deliberately unanswered TARGETS request. The peer expected five
+bytes. It counted 13 discovery requests and six completed text
+requests cumulatively. LIST sequence 427 reported EMPTY, unlocked,
+zero items and zero mapped or locked bytes. The supervisor observed
+SIGABRT at 5.240 seconds. This identifies the new failure site. It
+cannot establish the exact timing of the two earlier failures.
+
+The child cleared its pending flag when refreshing the source.
+After TARGETS it decided whether to retry, then checked for controls
+again before reserving memory. A control first read by that last
+check could interrupt capture with no retry scheduled. The producer
+in this case resumes answering without announcing a new owner.
+The counters are consistent with this ordering but do not trace
+the child's exact sequence of calls.
+
+The child now checks for controls on eligible offers before deciding
+whether to retry. It still rejects unsupported offers and exclusion
+markers before requesting bytes. The outer loop applies the control
+first. CLEAR explicitly discards the pending snapshot. The test still
+interrupts both discovery and payload receipt with STATUS, releases
+the producer without an owner event and polls with LIST. The diagnostic
+and corrected peer differ only in whitespace. No deadline changed.
+
+All six corrected jobs used the same source archive. Each guest's
+input hashes matched that archive, and executable hashes matched
+before and after the checks. The ordinary X peer on OpenBSD AMD64
+finished its entire suite in 6.638 seconds. The three-second limit
+applies to each item wait. All supervisors confirmed the expected
+child exits or signals without cancellation or timeout.
+
+The Linux ARM64 guest script reported `complete 0` and returned
+all ten waits. Docker reported the stopped lab container's exit
+code as 137 with no out-of-memory kill flag. That status belongs to
+the container, separate from the completed checks.
+All QEMU jobs exited with status zero. The three warm guests
+retained their backing file identities.
+
+## Repository checks
+
+The repository, link and whitespace checks passed, as did all 20
+memory and payload control checker tests. The broader `make verify`
+stopped in maintenance discovery with one error and 21 skips in
+141 tests. The [existing #80 failure](VERIFICATION-2026-12-14-SELECTION.md)
+concerns the digest of `default-config/desktop.fvwm`. The configuration,
+comment manifest and checker are unchanged from PR494. All 15
+subsequent Makefile test scripts passed separately. The manual and
+budget description are unchanged from the earlier render.
+
 ## Reproduction
 
+Use the child and peer from this report's revision for the corrected
+run. For the diagnostic, use the [earlier child](https://github.com/gonz0w/fvwm-x/blob/819bb230b84ff85b222cd7c2082c2ad83002467d/bin/clipboard_capture.c)
+with the labeled peer. To match the diagnostic peer hash, join the
+two lines of the `wait_item` call that chooses between `"targets"`
+and `"payload"` with one space before `5, reply);`. A single run
+may miss the interruption because it depends on scheduling.
 Use the private header and platform include and link flags in the
 [direct build recipe](VERIFICATION-2026-12-15-CLIPBOARD-PLATFORM-COSTS.md).
 The runs used the same production source list with the updated child

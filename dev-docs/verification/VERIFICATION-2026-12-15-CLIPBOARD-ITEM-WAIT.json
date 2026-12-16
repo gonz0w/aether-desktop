@@ -1,0 +1,486 @@
+{
+  "base_revision": "819bb230b84ff85b222cd7c2082c2ad83002467d",
+  "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+  "sources": {
+    "bin/clipboard_capture.c": "1aa039992dec4a8cba206e500d7c1fbb7c9cf5fa630238371ee820b784c45e68",
+    "bin/clipboard_policy.c": "bf06c7ba503a797ace7dda145150117bf2b661ee698135805f01f0dea7e72a99",
+    "bin/clipboard_policy.h": "302418b85584ad239f5fc02c05e5f0a4d194b6d1aac382cad476fa3e4ba250f7",
+    "config.h": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+    "config_defines.h": "4e6cc06b7742ab546dd81614f60b3d90e10fd54425d6117bdfaa802a3c8fde7b",
+    "display.c": "ac83d94607db9b8fde0a757d494f5c710f6f9c9b56edea43be6b7ba73a0dda06",
+    "drop.c": "6e70dd2def84272ca77c6b650283fdd255cb67e5064afe623580ca34d3bdc003",
+    "libs/FEvent.c": "546bf5ba6db1186ad2cc3a0391991a628d2e9a14ed5fafe0be0b83b1f4ac30e5",
+    "libs/FProperty.c": "05132d1ce4444809224e6116f790c284378b796834c4895524dc26c70a0fd498",
+    "libs/FSelection.c": "23cdda34bc080892c806a65ef1f86d8ab0b6fa732623595089640d4c1a32e1df",
+    "libs/content_payload.c": "61ed901129c95c45c4b63a961338a5eead5fb78962937dc860a29821d2676a5b",
+    "libs/content_payload.h": "1c36a8d4e9e80cd12b7fbeaacbb6c216331a62db63e13c821051b4663d20ec3f",
+    "libs/content_policy.c": "eb0061a85df416a91d3d6c237228c66fba50c6fcf80d6c83e4db86ab88d5c28e",
+    "libs/content_policy.h": "d0e05acd222f7d09edf9cfc0894b27cd011fb5de46889e50bedd45fb1213a57b",
+    "libs/content_selection.c": "62803a837524f25a2e89a2b7f7c76892ad0b207e9c1b8dea8b0acf50388d87d0",
+    "libs/content_selection.h": "2c2479807f94e377de4534cdbf9880eee38256b6d989352705a86ecd8cb4efb1",
+    "libs/log.c": "7a2139f3143caa9ae818df1e0c06837b5e0fe25f9e44ba6233516b819a1f7c75",
+    "libs/safemalloc.c": "5afebecea1ac6f84a7873a728d593fa9ad3340aeb802f2221d8ae8ca28f40db6",
+    "libs/selection_observer.c": "0455604c54f79484c4e2f54dda4ccb588994c3e4d3595f378d4e995e9888e9f1",
+    "libs/selection_source_policy.c": "6d5fb4e8177de727c4d752b7df6b31d9afcc9e9d38f69a9d676d99b23eec9bf6",
+    "measure.sh": "785da2eb544e4f13fcb812abde6efd1187e03b329b930ecea5d41cacda3ef953",
+    "qualify.sh": "6b0655fe7f225d32e5bada76d207aeaef25870419286176a579152f6e4e1e4e8",
+    "tests/clipboard_payload_fault.c": "4194ced7c5ee567138391d79eb92f4b513d9b54f8805ee73ff07491eb87addb2",
+    "tests/content_memory_timeout.c": "da767d8b5319e195f73e1821e69649f67f65df5a65af2166d7a91b7caad8a070",
+    "tests/content_payload_probe.c": "6714b34a1e8ccfe6ca5fb6aa20e22a51b0d91c2059135dae8d3f025e25f86a0e",
+    "tests/test_clipboard_capture_x.c": "b76ce01fdcdc4a1f1b7ba5b3b1d797ddb25d1430e8c52da100e528f96646b14c",
+    "tests/test_content_payload.c": "5e4987a1b48228366ad245fba79c086ac0b69ea789b87d15c79a456ff98b88bf",
+    "tests/test_content_policy.c": "73f249f3c86438c6d73bf78f1aed6ac7ce8d54adbd15622981af2c04aa9c264e"
+  },
+  "profiles": {
+    "openbsd-amd64-diag": {
+      "outcome": "failed",
+      "capture_stderr": "wait_item targets expected=5 targets=13 payloads=6 text=6 png=0 uri=0 completed=6 reply 1 427 7 19 0 0 0 0 0 0 1 0 0 0",
+      "source_archive_sha256": "52510af951bcb60cb0562ed4c7babf7d061822e82334e61f76c0f530d20343e6",
+      "system": "OpenBSD 8.0 GENERIC.MP#2 amd64",
+      "core_policy": ["kern.nosuidcoredump=1"],
+      "compiler": "OpenBSD clang version 22.1.6",
+      "execution": "TCG",
+      "archive_sha256": "f9868291dbffa83fae528868b6085ddda2c0feeeb6e05be8f3473a5ee03dd6b9",
+      "shutdown": {"acceleration": "tcg", "qemu_exit_status": 0, "run_status": 43, "status": "failed"},
+      "region_definitions": ["#define MAP_CONCEAL 0x8000"],
+      "binaries": {
+        "drop": "da867cbc349244f8966c9292075a1c2f20dc3fc3324044564a54c5d953c479a5",
+        "display": "ef62ad7555c1389593d58c00c3d0c5b2eeb1203532d3fef6b2147d4085a985c9",
+        "timeout": "206ae2f14c3cf628adec2658e40c387f3b7f03589467f2ef568e02b9d67c913c",
+        "policy": "bc87aa48ff091d2f31a618729a2199b2e06b0110cf9a800b0c988332a4e00038",
+        "owner": "d944920558b591ddc56b2fc1d712e8b3180ffb00a1301ede7e25c9c779b35982",
+        "lifetime": "6ad0625a0429a947e965099fba65766fc059201052ee0b6e6028c06dbec7a802",
+        "peer": "3d9c93b7226ed67b281c6b4172aaace08f90080224769c1f0f95137f39757fa7",
+        "capture": "970b803f6e4ec9e69ba21ffd316cafb65fb24763a90a8b0e3552eedc610c75a5",
+        "failure": "7ff35e38995c1f985ea5744fc4f1fcace5f7cb8cae969bf0591175dea4580254",
+        "delay": "a28b74a8777061822c02900c958e7348f472e8523efb7011c497eee49564d11f"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 33689609, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 116985009, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 36199093, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 37778953, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 38101559, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 40400998, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7654985102, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 254779546, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1796066560, "poll_ns": 1000000},
+        "capture": {"child_wait": 134, "wait_confirmed": true, "child_signal": 6, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 5240430519, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 35, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": []
+      }
+    },
+    "openbsd-amd64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "OpenBSD 8.0 GENERIC.MP#2 amd64",
+      "core_policy": ["kern.nosuidcoredump=1"],
+      "compiler": "OpenBSD clang version 22.1.6",
+      "execution": "TCG",
+      "archive_sha256": "d2c78046ea608187b30aabcea2a80cb2a4fb953397e2f5bad60ddb5f53fcda37",
+      "shutdown": {"acceleration": "tcg", "qemu_exit_status": 0, "run_status": 0, "status": "passed"},
+      "region_definitions": ["#define MAP_CONCEAL 0x8000"],
+      "binaries": {
+        "drop": "da867cbc349244f8966c9292075a1c2f20dc3fc3324044564a54c5d953c479a5",
+        "display": "ef62ad7555c1389593d58c00c3d0c5b2eeb1203532d3fef6b2147d4085a985c9",
+        "timeout": "206ae2f14c3cf628adec2658e40c387f3b7f03589467f2ef568e02b9d67c913c",
+        "policy": "bc87aa48ff091d2f31a618729a2199b2e06b0110cf9a800b0c988332a4e00038",
+        "owner": "d944920558b591ddc56b2fc1d712e8b3180ffb00a1301ede7e25c9c779b35982",
+        "lifetime": "6ad0625a0429a947e965099fba65766fc059201052ee0b6e6028c06dbec7a802",
+        "peer": "00780e86da22566131934e4c77c47f1214ebb70158f466a059999aa1b38eb243",
+        "capture": "d0c0e545c8deb964fea3a05e549879badf3774b198ee3d9999d215ff4ce1484e",
+        "failure": "6c1a4d9bfce00c17bccee318738f861dbcb77aef7cfb6b32392e9682ce88228d",
+        "delay": "09625bd4f1ee74d4c2e579db764e773484ba911b1f8e63655293bcf0d001d5f4"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 42714508, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 137300078, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 40537678, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 34408183, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 34344869, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 40196983, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7921296019, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 319387978, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1836110784, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 6637805561, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 35, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    },
+    "linux-arm64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "Linux 6.12.76-linuxkit #1 SMP Wed May 13 14:27:18 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux",
+      "core_policy": ["core_pattern=core"],
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "execution": "Docker LinuxKit",
+      "archive_sha256": "0313d1a50e4fc171e61bcf64252089c296fc65ec3f584046e0a226d321622167",
+      "shutdown": {"container": "stopped", "container_exit": 137, "oom_killed": false, "guest_script": "complete 0"},
+      "region_definitions": ["#define MADV_DONTDUMP 16"],
+      "binaries": {
+        "drop": "c65f5f838d6535fcfa2bcc5ddfd3c2c6bf69b0c925e39835d7da8f034a5e46af",
+        "display": "fc62d8237e84ac899f96b7bd6cd1ea1e7c4de8eac5b97e5aee6c0040bd257c41",
+        "timeout": "9d20c292e1db60dbc2c8d3b1c57bfef8c7e1dedfca800a5100ec3f1220229ae6",
+        "policy": "0c40c00be53b548a1520cdf06bbadd5bf7a472d2b0dd4d80e36d5deee681bf75",
+        "owner": "6ea0a26356f3b97ac48fc2a354adffcbcbcf1dd5b55701a0a82dd4c705725c83",
+        "lifetime": "e20c872391b5b4056d0e3b0084325a5dac76d6b060f991a4705041a241ae482d",
+        "peer": "bee70000b78703535cb59012f445484a1542cb1c1cc43c8a42413edbd3d95393",
+        "capture": "6de248f4d01ea3d90c156d43d534043f96fa960f7d9bd50aa3aff4a7ccd01d20",
+        "failure": "e5c1ce2cf7adf21bad5d86b4eec2ca765b1e801b5f2744936561bcf1beecbce3",
+        "delay": "7b949ab3fa240eccdab50fb8407efb99efc32a27262ca6831d05854d5b86e151"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 2014792, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 3708333, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 2296041, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1470375, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1479417, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1473292, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 6913332754, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 48335959, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1607424043, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 4149379502, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 1, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    },
+    "linux-amd64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "Linux 6.12.113+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15) x86_64 GNU/Linux",
+      "core_policy": ["core_pattern=core"],
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "execution": "TCG",
+      "archive_sha256": "872e9d8fbcf86084b4619d8fe356e84297591b35c35f197dfb08f75540cfb016",
+      "shutdown": {"exit": 0, "parents_unchanged": true, "status": "collected"},
+      "region_definitions": ["#define MADV_DONTDUMP 16"],
+      "binaries": {
+        "drop": "82d2e6431cc22f7606adc175e895822ad1bb1b7180f6d149a283ad1350730d80",
+        "display": "06808156725948c1ef781db8411ad4d98c74e83d84e74ab290e456a289d572d8",
+        "timeout": "25ae4c1bf8fd8f812fbe8ead242926cfc1dceb83c09928f7328a0453bcc9e8a4",
+        "policy": "e2159014859d7448fc270bbb761d56ee2a3f5acf4cb6c65e471322104d0e9684",
+        "owner": "d54f1531f9c637303fdc7406f552fb9a63507b8be8704c0c109e5403e85e4075",
+        "lifetime": "60750b074a0dc4d667160d48501d5c2865cc72d1da2ff2c5788c3c5a98274241",
+        "peer": "dfbcb032b2ce40ff5f55290999a642b1ff3a00deb35d6141df7ce187d0857e40",
+        "capture": "ad92c0d8c698bd8c354afd2921d60246229adff13ea3a55db999ccdb5f0b246c",
+        "failure": "fe6afa1552dcbffe29d8439f94d84262fd895897de6a940065f6770da1f57e31",
+        "delay": "cb84ed081656734740afbe90f1c0b018f40740266acfac691253fda48cfd0b03"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7875040, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 27085136, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 10182051, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 8938045, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 9811049, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7346037, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 6969874897, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 71634358, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1630902166, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 7, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 4058656321, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 7}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 1, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 2, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    },
+    "freebsd-amd64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "FreeBSD 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC amd64",
+      "core_policy": [
+        "kern.coredump: 1",
+        "kern.corefile: %N.core"
+      ],
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "TCG",
+      "archive_sha256": "0338ae57b2152e853dc57cfadba7e008a5fc90b4f57029b8773134da07ee0422",
+      "shutdown": {"exit": 0, "parents_unchanged": true, "status": "collected"},
+      "region_definitions": [
+        "#define MADV_NOCORE 8",
+        "#define MAP_NOCORE 0x00020000"
+      ],
+      "binaries": {
+        "drop": "219931cd7dfc4a543f713595afd727cfa5f2599b1079c9969a7304e4c9671aba",
+        "display": "7453f1de10e3c34d579191937a98ef2a7bfc3800450656f0d83196aaa1109177",
+        "timeout": "82269bdaba055b17e9fd5f04010cddd8229e70b381c0b6312754bc4f4a505409",
+        "policy": "295b622fc4a934ea4bdea0fb17732f56e951b54d540c9dc8511c7950c8695ebf",
+        "owner": "5bbea00b0cd652c1cadf55414b58bbc08791a20036b022e7ad7344614bdf07a1",
+        "lifetime": "aea3545e4b49a9f1f5f169deb5c3d2463c23ccd4ab46333b64d88a4ae053773b",
+        "peer": "e8e4fdf7c0d68458a5ed4bb9f2773c81dd5159831e433730f8cc7e92c5c2f709",
+        "capture": "dc7c601187cb8580b25c314e2631c2e5ae5220444b4f02afd88cc7e629c220e0",
+        "failure": "e9c34f5b885be68d09e6998b9c521656becc5d742d018690580ce259eab63a27",
+        "delay": "ffc328f9623df2ae3331fb18ec35a7aafaefd56c4c6897cc9b73c35f85069c6c"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 17309000, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 71839000, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 17665000, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 14329000, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 12024000, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 12763000, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7089080000, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 124989000, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1668923000, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 4510361000, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 12, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    },
+    "freebsd-arm64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "FreeBSD 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC arm64",
+      "core_policy": [
+        "kern.coredump: 1",
+        "kern.corefile: %N.core"
+      ],
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "HVF",
+      "archive_sha256": "91206fcc87f1bc0d6a03ed90205e454a683c2b07af23c5ecf787f1a6522e812b",
+      "shutdown": {"exit": 0, "parents_unchanged": true, "status": "collected"},
+      "region_definitions": [
+        "#define MADV_NOCORE 8",
+        "#define MAP_NOCORE 0x00020000"
+      ],
+      "binaries": {
+        "drop": "f1772d6c763bde9cc93aea2073af2bd50166e86eee8c45dd345412c28a9d855f",
+        "display": "d85d670ca78bfb107bcb161745362c3e372be36d7b2331adf4cc86b175bc7765",
+        "timeout": "feb464f90791933e53cf5bbbb1f8e6b11236d7bc84d8f59d26e67b3272ea1bcb",
+        "policy": "7becd76b304ffad7a09de0dad06e0b582c29ede83c0738be3b356e8455674791",
+        "owner": "903472996c48f68db0a8d958ac12001e4d8124dd3c9c4d3a0732efacd477e70a",
+        "lifetime": "80d65763995e3287cb5e4f4bfcad3d048b017eb9b942f9b575db97b3a65f2d7a",
+        "peer": "114c5d7cb5d8c56a633fe0abbe0287dd81b9ce36431ab401262bb079bcf15f2f",
+        "capture": "8aa76766bfc39f9fb2208543d876c52ba2d24f4d643ede4d0bf4517ae04bd1ee",
+        "failure": "67b86138e7ba91d8fd3661d2d219f21f9ec188e0e70dd5060d4db89652f08910",
+        "delay": "b6e453b69f40485beff7ff51fea9300aa0d5f9fbcd8400d9422c6b356bb7d526"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1264083, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1538042, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1541833, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1537875, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1541209, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1532083, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 6892322542, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 51661125, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1602942791, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 3965443333, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 12, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 65534, "euid": 65534, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    },
+    "openbsd-arm64-fixed": {
+      "outcome": "passed",
+      "capture_stderr": "",
+      "source_archive_sha256": "bdad53dd30c6b575e3a7343e8bc09dcf35eb22282613d69a9955afb98bc23d03",
+      "system": "OpenBSD 8.0 GENERIC.MP#1 arm64",
+      "core_policy": ["kern.nosuidcoredump=1"],
+      "compiler": "OpenBSD clang version 22.1.6",
+      "execution": "HVF",
+      "archive_sha256": "7a24f974e25cf13632a848991768312848d5f5c3436232c10887d0ab50e4bc95",
+      "shutdown": {"acceleration": "hvf", "qemu_exit_status": 0, "run_status": 0, "status": "passed"},
+      "region_definitions": ["#define MAP_CONCEAL 0x8000"],
+      "binaries": {
+        "drop": "0d65ff169dc72795dc301e701ea984ecfe1627b0450b6616be4680599171637f",
+        "display": "2cc912cfea620804422a99965a88846d4445fa0cf956c0ec94d4a00378eebadd",
+        "timeout": "4ada22529d1e747a0edb2008ad4300192d77a6a4d4bd699107eacd8fdb7da9c0",
+        "policy": "766981f76eeccaefb105f3a13efc3edd4664f883ed41f5e3bcdbc6a006777050",
+        "owner": "9e5af8fb23f1fc84cbf18ab5a5819f0859a535ee6b487b7427bdfa75cee3b8cd",
+        "lifetime": "5b1b7dbba9442d43f6d84983777180e624ce03356889d437d54ddc7042dcaaa6",
+        "peer": "0ab3206492c34bcb2e3f3e174066f23da69eda69ccce712a8e244b46cdd22f5d",
+        "capture": "88889e782428ba988fbc8f2eb77173657b525eb7ef6fc7b23165268b15d8cfc9",
+        "failure": "43b7acf26138985ee03ab7956df460d75dbdbe2776311519a9ec551227656226",
+        "delay": "46c0282231de5f56c3da51c2e8b00e16029ece2274d92a691d42e4f4804ae6e0"
+      },
+      "waits": {
+        "policy": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 12450084, "poll_ns": 1000000},
+        "lifetime": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 15242834, "poll_ns": 1000000},
+        "rw-control": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 13313250, "poll_ns": 1000000},
+        "noaccess-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 15711667, "poll_ns": 1000000},
+        "readonly-write": {"child_wait": 139, "wait_confirmed": true, "child_signal": 11, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 13676375, "poll_ns": 1000000},
+        "zero-lock-limit": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 14903791, "poll_ns": 1000000},
+        "limits": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 7076794292, "poll_ns": 1000000},
+        "cleanup": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 73261958, "poll_ns": 1000000},
+        "delay": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 1635980542, "poll_ns": 1000000},
+        "capture": {"child_wait": 0, "wait_confirmed": true, "child_signal": 0, "sigsegv": 11, "sigbus": 10, "timed_out": false, "cancel_signal": 0, "supervised_wall_ns": 4734471625, "poll_ns": 1000000}
+      },
+      "production_owner": {
+        "rw-control": [
+          {"probe": "native-content-payload", "ready": true, "control": 1, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10},
+          {"probe": "native-content-payload", "done": true, "control": 1, "lock_refused": false, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ],
+        "noaccess-write": [{"probe": "native-content-payload", "ready": true, "control": 2, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": true, "leases": 0, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "readonly-write": [{"probe": "native-content-payload", "ready": true, "control": 3, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 4194304, "memlock_hard": 4194304, "closed": false, "leases": 1, "work": 0, "live": true, "produced": 3, "mapped_model": 12288, "locked_model": 4096, "sigsegv": 11, "sigbus": 10}],
+        "zero-lock-limit": [
+          {"probe": "native-content-payload", "negative": true, "operation": 6, "errno": 35, "mapped_before": 12288, "locked_before": 4096, "closed_before": true, "items_before": 1, "work_before": 0, "leases_before": 0, "produced_before": 0},
+          {"probe": "native-content-payload", "done": true, "control": 4, "lock_refused": true, "uid": 32767, "euid": 32767, "eligible": true, "dumpguard": 1, "page": 4096, "memlock_soft": 0, "memlock_hard": 0, "clean": true, "items": 0, "work": 0, "leases": 0, "mapped_model": 0, "locked_model": 0}
+        ]
+      },
+      "x_peer": {
+        "limits": [
+          "memlock=98304 three-format=admitted subsequent-regions=0",
+          "memlock=0 three-format=refused subsequent-regions=0",
+          "memlock=32768 three-format=refused subsequent-regions=1",
+          "memlock=65536 three-format=refused subsequent-regions=2"
+        ],
+        "cleanup": ["clipboard capture: persistent cleanup failure; no clean claim"],
+        "delay": ["clipboard capture: slow preparation cannot restart deadline"],
+        "capture": [
+          "shared history and per-format physical charges passed",
+          "clipboard representation masks, original lengths, INCR, dedup and whole-item refusal passed",
+          "clipboard capture: transfer, hints, refs, retention, lock and EOF passed"
+        ]
+      }
+    }
+  },
+  "diagnostic": {"source_archive_sha256": "52510af951bcb60cb0562ed4c7babf7d061822e82334e61f76c0f530d20343e6", "child_c_sha256": "8e61a3ebb608730c779509ba7b41b6f02e050f0afcc517e14d7d0fed99107037", "peer_c_sha256": "39169e57b9782c3ee7c765a2190b7848886a4cafebe062e99dd94f72c1f37e09"}
+}

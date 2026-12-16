@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/resource.h>
 #include <time.h>
 #include <unistd.h>
 
@@ -431,14 +432,16 @@ static void capture(struct clipboard_runtime *runtime, uint64_t now)
 		candidate.hint = clipboard_targets((const uint32_t *)targets.data,
 			targets.length / 4, &runtime->formats, &supported);
 	FSelectionResultFree(&targets);
+	/* Only service eligible offers. This last check can itself read the
+	 * control that interrupts discovery, so decide on a retry afterwards.
+	 * CLEAR still discards the pending snapshot when applied. */
+	bool ready = status == FSELECTION_OK && supported &&
+		candidate.hint == CONTENT_HINT_ABSENT && service(runtime);
+
 	if (runtime->observer.policy.phase != SELECTION_SOURCE_PHASE_READY ||
 		status == FSELECTION_CANCELLED || runtime->input_ready)
 		runtime->pending = true;
-	/* Unavailable/malformed discovery never guesses an unadvertised
-	 * target. The recognized marker is rejected before requesting bytes. */
-	if (status != FSELECTION_OK || !supported ||
-		candidate.hint != CONTENT_HINT_ABSENT || !service(runtime) ||
-		!capture_clock(runtime, &now))
+	if (!ready || !capture_clock(runtime, &now))
 		return;
 	/* One worst-case logical charge per slot, including retired slots.
 	 * Each selected region also pays its own physical charge below. */
@@ -566,6 +569,7 @@ int main(int argc, char **argv)
 	struct content_process_guard guard = {0};
 	struct content_payload_error error = {0};
 	struct content_storage per_item = {0};
+	struct rlimit memlock;
 	uint64_t now = 0, cleanup_end = 0;
 	long page;
 
@@ -574,6 +578,7 @@ int main(int argc, char **argv)
 		return 64;
 	if (!clock_ms(NULL, &now) || !nonblocking(STDIN_FILENO) ||
 		!nonblocking(STDOUT_FILENO) ||
+		getrlimit(RLIMIT_MEMLOCK, &memlock) < 0 ||
 		content_payload_process_prepare(&guard, &error) != CONTENT_PAYLOAD_OK)
 		return 1;
 	page = sysconf(_SC_PAGESIZE);
@@ -594,6 +599,13 @@ int main(int argc, char **argv)
 		.storage = {runtime.config.mapped, runtime.config.locked},
 		.per_item_storage = per_item,
 		.lifetime_ms = runtime.config.lifetime_ms};
+
+	/* Account for every reservation, including closed regions and items
+	 * awaiting cleanup. Per-region mlock success alone cannot enforce
+	 * this aggregate ceiling. Each mapping still has to be locked. */
+	if (memlock.rlim_cur != RLIM_INFINITY &&
+		(uintmax_t)memlock.rlim_cur < limits.storage.locked)
+		limits.storage.locked = (size_t)memlock.rlim_cur;
 	struct content_item *items = fxcalloc(limits.items, sizeof(*items));
 	struct content_lease leases[2] = {0};
 	struct content_payload_slot *slots = fxcalloc(limits.items, sizeof(*slots));

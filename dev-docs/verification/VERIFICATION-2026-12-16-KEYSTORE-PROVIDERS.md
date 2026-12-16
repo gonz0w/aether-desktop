@@ -27,8 +27,9 @@ They do not identify the configuration of an installed machine.
 | FreeBSD 15.1 | The FreeBSD 15 ABI indexes list [GNOME Keyring](https://www.freshports.org/security/gnome-keyring/), [KeePassXC](https://www.freshports.org/security/keepassxc) and [KWallet KF6](https://www.freshports.org/sysutils/kf6-kwallet/) for both. The [KeePassXC port](https://raw.githubusercontent.com/freebsd/freebsd-ports/main/security/keepassxc/Makefile) lists FDOSECRETS among its default options. | Verify the selected 15.1 repository, package options, session bus and provider configuration on each guest. |
 | OpenBSD 8.0 | The [GNOME Keyring](https://openports.pl/path/x11/gnome/keyring) and [KWallet KF6](https://openports.pl/path/devel/kf6/kwallet) ports list both architectures. The [KeePassXC port](https://raw.githubusercontent.com/openbsd/ports/master/security/keepassxc/Makefile) requests Secret Service support. | The 8.0 binary indexes for both architectures were unavailable during this review. Verify release packages and actual feature flags before testing. |
 
-All six runtime results are **untested**. There are no new native or
-emulated passes. The KeePassXC guide covers 2.8.0. The Noble listing
+The [subsequent synthetic trial](VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
+found no configured provider on any of the six guests. Actual provider
+approval remains untested. The KeePassXC guide covers 2.8.0. The Noble listing
 and FreeBSD port reviewed here use 2.7.x. Check installed behavior
 before relying on the guide. Evaluate KeePassXC only in its role as
 an existing desktop Secret Service. Never open a password database

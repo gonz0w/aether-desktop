@@ -98,6 +98,45 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 synthetic provider trial — #74
+
+[All six guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
+ordinary provider-free capture and scripted approval. Linux and FreeBSD
+also distinguished a late reply from the former bus owner. Both OpenBSD
+images lacked the bus daemon. No candidate provider was present on any
+guest. [Guest records](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.json)
+cover the synthetic cases only. Next, verify actual fresh approval and
+caller isolation on provisioned, isolated guests. Keep storage off.
+
+Cam selected the [six-profile trial](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md#smallest-useful-trial)
+on December 16. Lead owns execution and evidence from PR497 head
+`5be6b4be2`. Test ordinary history without a provider, inventory
+available providers and check fresh authorization after relock with
+one unchanged client. Distinguish a synthetic policy exercise, a real
+private bus and a configured provider. Require independent negative
+controls for stale results, cached approval, scope and provider loss.
+Use public synthetic data only. No real accounts, user bus or display,
+credential material, desktop reconfiguration, package installation,
+production activation or #225 changes. A missing provider is unavailable.
+Stop the candidate on ambiguous freshness or access by another consumer.
+Keep #74 open. No runtime claim from documentation alone.
+
+Reuse PR496's stopped Linux ARM64 lab, private warm overlays and pinned
+OpenBSD 8.0 images. Keep AMD64 emulation and Debian coverage explicit.
+One run per profile plus one correction for a diagnosed fixture error.
+Check capacity before launch, two CPUs, up to 4 GiB per guest,
+900 seconds to boot warm guests, 360 for OpenBSD and 1,200 to run.
+Lead owns `builddir/r1-keystore-provider-20261216` and matching guest
+scratch. Use the 384 GiB aggregate image budget and 200 GiB reserve,
+64 GiB per disk, 128 MiB guest scratch and 256 MiB receipts per profile.
+Retain compact results through #74 qualification. Retire disposable
+images only after review, shutdown, backing identity and handle checks.
+Use repository, source, receipt and link checks and separate signed
+review. This is a research fixture with no production change to regress.
+Codex CLI 0.177.4. Select `temper_implementer` for the bounded synthetic
+fixture and `temper_reviewer` for separate review, Sol high requested.
+Backend settings remain unconfirmed.
+
 ## R1 clipboard persistence and keys — #74
 
 On December 16 Cam approved [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
@@ -108,7 +147,7 @@ STORE-01 owns the encrypted files and recovery. Keep one R1 Major issue.
 
 The lead owns [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497)
 on `codex/r1-clipboard-persistence-policy` from PR496. Record the
-architecture and acceptance boundaries in this documentation checkpoint.
+architecture and acceptance boundaries alongside the test-only probes.
 Next, specify the private native handoff, all copies, protection and
 resource limits. Prove isolation with synthetic consumers and review the
 key lifecycle before adoption. Preserve the six-target comparison and
@@ -139,7 +178,7 @@ with an already open provider and an unchanged client after relock.
 Resolve protected recovery input, rotation, migration, expiry across
 clock changes and backend selection before persistence.
 Keep session defaults, sensitive exclusions and metadata controls.
-PR497 adds no implementation, credential collection, dependency, installed
+PR497 adds no production code, credential collection, dependency, installed
 activation, restore, preview or changes to #225. Keep #74 open.
 
 Check the decision against capture, retention, protection and release

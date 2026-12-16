@@ -1,5 +1,9 @@
 # Verification reports
 
+- [KEYSTORE-01 synthetic provider trial](VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
+  records six scripted passes, four private bus passes and the gaps
+  in real provider coverage.
+
 - [KEYSTORE-01 credential providers](VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
   compares provider contracts and package evidence for Linux, FreeBSD
   and OpenBSD. Runtime qualification remains open.

@@ -98,6 +98,43 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 native credential evaluation — #74
+
+[No reviewed native path qualifies](verification/VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md).
+The [six guest records](verification/VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.json)
+show Linux-PAM runtime exports on both Ubuntu images without the PAM
+development header. OpenPAM linked on both FreeBSD guests and BSD
+Authentication on both OpenBSD guests. No linked test ran. Account authentication
+does not establish protected input or a fresh per-store grant tied to
+key use after reboot. Keep storage off and #74 open. No application
+fallback, local password, privileged service or hardware mandate.
+Before an adapter trial, identify an OS-controlled path satisfying
+both requirements. Cam decides any change to credentials or R1 scope.
+
+Cam requested a comparison of built-in OS facilities for #74 on
+December 16. Lead owns the evaluation in draft PR497 from `049fd0e88`.
+Check whether authentication, protected input, persistent binding,
+per-store access after revocation and recovery can work together.
+Use primary documentation and a bounded check of base API availability
+on both architectures of each target. Inspect public interfaces and
+compile references only. No login attempts, credential prompts,
+user or keyring data, hardware operations, third-party providers,
+new packages, deployment, dependency changes, #225 changes or merge.
+Stop at an unmet requirement. Release and runtime qualification stay
+separate. Check receipts, sources, links, repository, lint, whitespace
+and the unchanged release manifest. Require separate signed-candidate
+review by `temper_reviewer`. Sol high selected, backend unconfirmed.
+
+Lead owns `builddir/r1-native-credentials-20261216` and temporary
+guest scratch. Use existing Ubuntu images without mounts or networking,
+private FreeBSD overlays and pinned OpenBSD 8.0 images. Check capacity
+before launch. Keep the 384 GiB aggregate limit, 200 GiB reserve,
+64 GiB per disk, two CPUs and 4 GiB per guest, 64 MiB per check and
+256 MiB receipts per profile. Allow 900 seconds for warm boot, 360
+for OpenBSD and 300 for each check. One run and one diagnosed fixture
+correction per profile. Keep small receipts through #74. Retire
+disposable disks after review, shutdown, backing and handle checks.
+
 ## R1 native credential scope — #74
 
 On December 16 Cam excluded third-party applications from
@@ -112,9 +149,9 @@ Lead owns the scope correction in draft PR497 from `3b7a37f23`.
 Align the decisions, #74 contract and mirrors. Check sources, links,
 repository, lint, whitespace and separate signed-candidate review.
 No new runtime, dependency, credential mechanism or activation.
-Next, determine whether each base OS can support fresh authorization
-and a persistent binding under the existing rules. Until qualified,
-keep storage off, preserve saved files and allow session history.
+The native assessment above covers fresh authorization and persistent
+binding under the existing rules. Until qualified, keep storage off,
+preserve saved files and allow session history.
 Keep #74 open. Codex CLI 0.177.4. Select `temper_product` for supporting
 references and `temper_reviewer` for review. Backend settings unconfirmed.
 

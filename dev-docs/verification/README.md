@@ -1,5 +1,9 @@
 # Verification reports
 
+- [Native OS credentials for KEYSTORE-01](VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md)
+  compares account checks and persistent key protection on all six
+  profiles. Interface availability leaves provider approval open.
+
 - [KeePassXC reauthorization](VERIFICATION-2026-12-16-KEEPASSXC.md)
   records private guest trials of separate prompts and same-client
   access after local revocation.

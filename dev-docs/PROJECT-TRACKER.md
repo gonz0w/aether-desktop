@@ -98,6 +98,58 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 clipboard regional dump qualification — #74
+
+[All six guest comparisons passed](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md).
+Each local core contained the complete ordinary 4 KiB page and no
+stored load bytes at the protected page. The normal owner matched
+PR495 after preprocessing. All jobs stopped and the warm backing files
+passed identity checks. No core left a guest. AMD64 used emulation
+and Linux AMD64 used Debian. Native release qualification remains
+separate. Keep #74 open for optional authenticated persistence and
+key decisions. Session-only history and metadata controls stand.
+Installed capture stays off pending #225 and installed acceptance.
+
+Codex CLI 0.177.4. The lead integrated the synthetic child from
+`temper_implementer`, wrote the checker and verified the
+[six records](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.json).
+Separate signed review uses `temper_reviewer`. Both roles select
+Sol high. Backend settings remain unconfirmed.
+
+Cam selected the remaining [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+protection work on December 15. The lead owns
+`codex/r1-clipboard-regional-qualification` from PR495. Its six-profile
+controls stand for the guarded owner and child. A missing core from
+that child cannot show whether the regional control works. Exercise
+the same region preparation in a separate, uninstalled synthetic
+fixture. Leave production process guards and admission unchanged.
+
+Require a confirmed signal and a fresh local ELF core with a complete
+public comparison page at its recorded address. Check that no stored
+load segment overlaps the matched protected page. Refuse ambiguous,
+missing or incomplete evidence. Check the checker with failing controls.
+Use only public patterns, a clean environment and private guest scratch.
+Keep raw cores inside the guest and remove them after inspection. No
+other process dumps, external collectors, system policy changes, real
+clipboard, installed activation, persistence, keys or #225 work.
+
+Use the stopped Linux ARM64 drawing lab, private Linux AMD64 and
+FreeBSD overlays and pinned offline OpenBSD guests from PR495.
+One run per profile and at most one correction for a diagnosed
+fixture failure. Stop on unexplained repeats. Check capacity before
+boot. Two CPUs and up to 4 GiB per guest, 900 seconds to boot warm
+guests and 360 seconds for OpenBSD, 1,200 seconds to run. The first
+OpenBSD ARM64 storage check refused the 900-second log allowance
+before boot. Reuse PR495's shorter OpenBSD bound within the original
+storage budget. Lead owns `builddir/r1-clipboard-regional-20261215`
+and matching guest scratch. Retain compact evidence through #74
+qualification. Limit one core to 32 MiB, guest scratch to 128 MiB,
+receipts to 256 MiB per profile and each disposable disk to 64 GiB
+allocated. Use the 384 GiB aggregate preflight and 200 GiB reserve.
+Verify shutdown and backing files before retiring disposable images.
+Require source and result checks, separate review, repository checks
+and signed integration. Preserve unavailable and emulated results.
+
 ## R1 OpenBSD AMD64 item wait investigation — #74
 
 [All six profiles passed](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md#recovery-after-interrupted-discovery)
@@ -110,9 +162,9 @@ retain the failed diagnostic and all sixty corrected results.
 The first campaign below remains historical evidence.
 
 All jobs stopped. Warm backing files passed their identity checks.
-Retain the compact observations and source bundles for #74. Keep
-installed capture off and #74 open for actual regional dump exclusion
-and optional persistence decisions. Lock readiness remains with #225.
+Retain the compact observations and source bundles for #74. PR495 left
+regional exclusion to the follow-up above. Optional persistence
+decisions remain open. Lock readiness remains with #225.
 AMD64 used CPU emulation and Debian supplied Linux AMD64. Native
 release qualification remains separate.
 

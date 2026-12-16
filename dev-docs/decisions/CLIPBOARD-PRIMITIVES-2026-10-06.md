@@ -267,6 +267,8 @@ The remaining choices before installed adoption are:
 2. Decoded image limits and preview/export/action behavior.
 3. Optional persistence credentials, key/unlock/relock/recovery policy, crypto
    backend/packaging, OS protection capabilities and refusal conditions.
+   See the [storage proposal](CLIPBOARD-PERSISTENCE-2026-12-16.md)
+   for the choices awaiting Cam's decision.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action
    or automatic-paste contracts. Portable browsing/login remains available.
 

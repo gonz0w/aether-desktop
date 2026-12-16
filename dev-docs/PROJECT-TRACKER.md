@@ -98,6 +98,26 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 clipboard persistence and keys — #74
+
+Cam selected the optional storage decisions for
+[#74](https://github.com/gonz0w/fvwm-x/issues/74) on December 16.
+The lead owns `codex/r1-clipboard-persistence-policy` from PR496.
+The [storage proposal](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md)
+awaits Cam's decisions. Should only explicitly saved items survive
+logout? Should lock or uncertain state require a separate passphrase
+again? Should a lost passphrase allow only a confirmed destructive
+reset? Cover key changes and handling old or damaged files.
+Keep session defaults, sensitive exclusions and metadata controls.
+No implementation, credential collection, dependency, installed activation,
+restore, preview or changes to #225. Keep #74 open.
+
+Check the decision against capture, retention, protection and release
+contracts. Walk through lock, expiry, interruption and loss. Require
+source and link checks, `make check`, whitespace checks and separate
+signed review. Codex CLI 0.177.4. Select `temper_reviewer` (Sol high)
+for final review. Backend settings remain unconfirmed.
+
 ## R1 clipboard regional dump qualification — #74
 
 [All six guest comparisons passed](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md).

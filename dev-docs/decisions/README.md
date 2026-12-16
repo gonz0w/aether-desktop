@@ -1,5 +1,9 @@
 # Proposals and decisions
 
+- [Optional encrypted clipboard storage](CLIPBOARD-PERSISTENCE-2026-12-16.md)
+  proposes which items survive logout, how users unlock them and how to
+  handle key loss or interrupted writes. Owner decisions are pending.
+
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 
 - [R1 Cairo integration](CAIRO-R1-INTEGRATION-DECISION-2026-11-04.md) and

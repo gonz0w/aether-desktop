@@ -125,14 +125,9 @@ All five QEMU guests exited zero. Warm backing files retained their
 identities. The Linux ARM64 command exited zero before Docker stopped
 the container with exit 137 and no OOM flag.
 
-## Remaining decision
+## Follow-up
 
-The next stage selected an isolated, configured KeePassXC Secret
-Service with a dedicated synthetic group. Observe the same client
-after FVWM-X revocation while the provider remains open. Require new
-approval on the next explicit request and isolation from a second
-client. Stop if the provider cannot distinguish a prior grant from a
-new decision. Cover the two missing bus cases on provisioned OpenBSD
-guests. Provider authentication, protected input and copies, rebinding,
-offline recovery, reset, retention, resource costs, installed activation
-and [#225](https://github.com/gonz0w/fvwm-x/issues/225) remain open.
+The [KeePassXC trial](VERIFICATION-2026-12-16-KEEPASSXC.md) tested
+a running provider. Cam then [excluded third-party applications](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+The synthetic results above do not qualify a built-in OS facility or
+change [#225](https://github.com/gonz0w/fvwm-x/issues/225).

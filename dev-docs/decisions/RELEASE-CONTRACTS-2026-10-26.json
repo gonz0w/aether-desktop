@@ -913,7 +913,8 @@
       ],
       "non_goals": [
         "No mandatory keyring, custom cryptography, automatic SQLite encryption, implicit secret-history/persistence defaults or claim that Go GC/encryption protects every plaintext copy.",
-        "Only the clipboard consumes KEYSTORE-01 in this delivery. No general password manager, public decryption service or additional production consumer."
+        "Only the clipboard consumes KEYSTORE-01 in this delivery. No general password manager, public decryption service or additional production consumer.",
+        "No third-party applications for KEYSTORE-01, including optional or preinstalled password managers, wallets and desktop keyring services. Only built-in OS credential facilities are eligible."
       ],
       "accepted_work": "Preserve all accepted component evidence in the historical issue record; this release contract covers only the listed remaining deliverables.",
       "coordination": [

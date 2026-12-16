@@ -211,7 +211,8 @@ isolated keystore. Session-only history remains independent of it.
   failed-write behavior. Do not store an unprotected key beside ciphertext and
   describe that as protection from filesystem disclosure. Follow the
   [December 16 credential decision](KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
-  Only optional persistence requires an existing OS credential provider.
+  Optional persistence requires a qualified built-in OS credential
+  facility. Third-party applications and desktop keyrings are excluded.
 - Prefer an established crypto/secure-memory library after dependency/platform
   review; libsodium is a candidate, not an adopted requirement. No custom
   crypto, mandatory keyring/desktop framework or silent plaintext persistence
@@ -279,11 +280,11 @@ The remaining choices before installed adoption are:
    Shared defaults are fixed above; physical charges derive from page size and
    required guards, with explicit refusal when protection cannot be granted.
 2. Decoded image limits and preview/export/action behavior.
-3. [Provider qualification](../verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md),
-   expiry across clock changes, recovery input, rotation, migration, crypto
-   backend, packaging and OS protections. Key custody and the
-   [credential policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
-   are settled.
+3. Credential and base-system facility qualification, expiry across clock
+   changes, recovery input, rotation, migration, crypto backend, packaging and
+   OS protections. Key custody and the
+   [credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+   are settled. The specific OS facility remains open.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action
    or automatic-paste contracts. Portable browsing/login remains available.
 

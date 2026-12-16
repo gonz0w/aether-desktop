@@ -49,8 +49,9 @@ unchanged. A failed or uncertain deletion must be reported as such.
 Disabling storage never changes the user's OS login or other stores.
 
 Apply the [approved credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
-to any saved items. The OS provider is required only for optional storage.
-If it cannot authorize the request, keep the store closed and preserve it.
+to any saved items. Only qualified built-in OS credential facilities
+are eligible. Exclude third-party applications even if preinstalled.
+If authorization fails, keep the store closed and preserve it.
 
 ## Implementation and acceptance checks
 

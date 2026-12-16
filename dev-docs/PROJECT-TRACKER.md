@@ -98,6 +98,26 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 native credential scope — #74
+
+On December 16 Cam excluded third-party applications from
+[KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+The earlier OS credential decision applies only to facilities built
+into the base system. This supersedes the plan to try a dedicated
+wallet. End application trials and exclude optional integrations
+even when the application is already running. Preserve the prior
+results as historical evidence.
+
+Lead owns the scope correction in draft PR497 from `3b7a37f23`.
+Align the decisions, #74 contract and mirrors. Check sources, links,
+repository, lint, whitespace and separate signed-candidate review.
+No new runtime, dependency, credential mechanism or activation.
+Next, determine whether each base OS can support fresh authorization
+and a persistent binding under the existing rules. Until qualified,
+keep storage off, preserve saved files and allow session history.
+Keep #74 open. Codex CLI 0.177.4. Select `temper_product` for supporting
+references and `temper_reviewer` for review. Backend settings unconfirmed.
+
 ## R1 KeePassXC qualification — #74
 
 [KeePassXC did not qualify](verification/VERIFICATION-2026-12-16-KEEPASSXC.md).
@@ -108,9 +128,8 @@ all five runs. OpenBSD ARM64 registered the service but the provider
 exited before the first request. The corrected diagnostic captured
 SIGSEGV. Stop there with the cause unresolved. The [guest records](verification/VERIFICATION-2026-12-16-KEEPASSXC.json)
 retain the distinction. No configuration qualifies. Keep persistence
-off and #74 open. Evaluate enforceable fresh approval in a dedicated
-wallet before selecting any adapter. Do not require users to override
-a remembered approval on every dialog.
+off and #74 open. The native credential decision above ends this
+line of testing.
 
 Cam selected isolated KeePassXC trials on all six profiles on December
 16. Lead owns PR497 evidence from `433ce0125`. Provision disposable
@@ -202,7 +221,7 @@ key lifecycle before adoption. Preserve the six-target comparison and
 all [release checks](decisions/RELEASE-CONTRACTS-2026-10-26.json).
 
 On December 16 Cam selected the [credential and recovery policy](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
-Require an existing OS credential provider only for optional storage.
+Only optional storage requires a credential facility built into the OS.
 Authorize on the next explicit request after startup or revocation.
 Keep access until relock, revocation or session end. Require the current
 credential for a normal change. Offer an offline recovery key at setup.

@@ -127,10 +127,10 @@ env -i PATH="$PATH" LC_ALL=C python3 -IBu keystore_keepassxc_trial.py \
 ## Decision boundary
 
 No tested configuration qualifies. This rules out relying on the
-default confirmation flow as the sole authorization gate. A different
-configuration needs an enforceable per-request decision even after a
-prior approval. Evaluate any [dedicated wallet alternative](VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md#which-access-policies-fit)
-against the same condition before implementing an adapter. Keep
+default confirmation flow as the sole authorization gate. Cam later
+[excluded all third-party applications](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+The reproduction procedure above documents the completed experiment.
+No further wallet or password manager qualification is planned. Keep
 credential change, recovery, protected transport, resource measurements,
 installed activation and [#225](https://github.com/gonz0w/fvwm-x/issues/225)
 open. No changes to saved-item policy or recovery follow from these runs.

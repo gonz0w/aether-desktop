@@ -123,7 +123,7 @@ Update mappings when IDs or owning stages change. See [workflow](GITHUB-WORKFLOW
 | 06 | FILE-INTEGRATION-01 | [#67 — Add portable file-manager interoperability](https://github.com/gonz0w/fvwm-x/issues/67) |
 | 06 | CONTENT-01 | [#63 — Build typed clipboard content and transfer primitives](https://github.com/gonz0w/fvwm-x/issues/63) |
 | 06 | RETENTION-01 | [#71 — Define bounded clipboard retention and history](https://github.com/gonz0w/fvwm-x/issues/71) |
-| 06 | STORE-01 | [#74 — Review protected clipboard storage and defaults](https://github.com/gonz0w/fvwm-x/issues/74) |
+| 06 | STORE-01 / KEYSTORE-01 | [#74 — Protect clipboard storage with a reusable native keystore](https://github.com/gonz0w/fvwm-x/issues/74) |
 | 06 | CLIPBOARD-01 | [#62 — Deliver text/image clipboard consumer handoff](https://github.com/gonz0w/fvwm-x/issues/62) |
 | 06 | SETTINGS-01 | [#73 — Add a shared native preference bridge](https://github.com/gonz0w/fvwm-x/issues/73) |
 | 06 | A11Y-01 | [#57 — Improve native keyboard and accessibility contracts](https://github.com/gonz0w/fvwm-x/issues/57) |

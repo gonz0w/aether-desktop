@@ -1,9 +1,11 @@
 # Optional encrypted clipboard storage
 
-**Proposal for Cam, December 16, 2026.** The
-[STORE-01 work record](../PROJECT-TRACKER.md#r1-clipboard-persistence-and-keys--74)
-owns [#74](https://github.com/gonz0w/fvwm-x/issues/74). This proposal
-adds no installed feature, credential prompt or dependency.
+**Architecture approved, storage policy proposed, December 16, 2026.**
+Cam selected [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) for key custody
+and authorized operations. The clipboard is the first consumer. STORE-01
+owns the encrypted records and recovery under the same
+[#74 work record](../PROJECT-TRACKER.md#r1-clipboard-persistence-and-keys--74).
+No installed feature, credential prompt or dependency changes here.
 
 ## What stays in the session
 
@@ -24,6 +26,9 @@ metadata-only. Saving grants no permission to restore, paste or export.
 
 ## Proposed choices
 
+Cam has yet to select the retention, credential and recovery policies.
+The sections below describe one design to compare.
+
 | Decision | Recommendation | Consequence |
 | --- | --- | --- |
 | Which items survive logout? | Save one eligible item only on an explicit request. Retain that copy until removed or cleared. | A missed secret hint cannot cause an automatic disk write. Automatic storage through the original expiry would often provide little time to reopen an item. |
@@ -41,12 +46,12 @@ Do not decode images or follow links. For comparison, cap a saved snapshot
 at 32 items, 1 MiB of originals and 32 KiB per item across formats.
 Refuse a full store without evicting another saved item. Account for
 simultaneous session, save and replacement costs separately.
-Give session and saved removal
-and clear operations distinct scopes. Disabling storage relocks it and
-leaves the encrypted file intact. Explain how to discard it separately.
+Give session and saved removal and clear operations distinct scopes.
+Disabling storage relocks it and leaves the encrypted file intact.
+Explain how to discard it separately.
 
-Use one bounded native owner for secrets. Admit a passphrase only through
-a separately reviewed input path. Keep it out of arguments, environment,
+If selected, deliver a passphrase to KEYSTORE-01 only through a
+separately reviewed input path. Keep it out of arguments, environment,
 configuration, logs, clipboard, ordinary command channels and Go or Lua
 heaps. Wipe input after derivation, failure or cancellation. Keep only
 the working key for the unlocked interval. On manual relock, desktop
@@ -57,8 +62,11 @@ results even if the desktop has since unlocked again. Order relock and
 commit so a cancelled write cannot publish later. If replacement already
 happened, preserve its outcome for reconciliation after unlock.
 
-Authenticate the current file with the old passphrase before changing
-it. Use a fresh salt and new key to encrypt the complete replacement.
+For a passphrase change, have KEYSTORE-01 authenticate the current
+snapshot with the old credential and encrypt the replacement with a
+fresh salt and new key. STORE-01 requests verification from KEYSTORE-01
+before committing. Keep the old file usable with the old credential until
+replacement succeeds. Scope rotation and reset to the intended store.
 No silent reset on authentication failure. A separate reset must identify
 the store, warn of permanent loss and require confirmation before discard.
 Never treat an unreadable store as a first run.
@@ -117,7 +125,8 @@ of rewriting it on each change.
 - Compare Go [Argon2id](https://pkg.go.dev/golang.org/x/crypto/argon2)
   and [authenticated encryption](https://pkg.go.dev/golang.org/x/crypto/chacha20poly1305).
   Account for managed copies and [failed decryption output](https://pkg.go.dev/crypto/cipher#AEAD).
-  Keep production secrets in the [native owner](CONTENT-PAYLOAD-OWNER-2026-11-01.md).
+  Keep original bytes with the [native payload owner](CONTENT-PAYLOAD-OWNER-2026-11-01.md)
+  and keys inside KEYSTORE-01.
 
 Before adoption, fix numeric limits for stored data, keys, input, scratch,
 concurrent allocations and work. Audit every copy, including library

@@ -897,19 +897,21 @@
     {
       "number": 74,
       "key": "74",
-      "title": "STORE-01: Review protected clipboard storage and defaults",
+      "title": "STORE-01 / KEYSTORE-01: Protect clipboard storage with a reusable native keystore",
       "release": "R1",
       "work_size": "Major",
-      "end_goal": "Deliver protected clipboard memory and an evidence-based optional authenticated-persistence contract with explicit failure and key/default policies.",
+      "end_goal": "Deliver protected clipboard memory and a reusable native keystore with the clipboard as its first consumer. Define and qualify optional authenticated persistence with explicit failure, key and default policies.",
       "acceptance": [
         "Freeze sensitive content/key ownership, allowed copies, locking/wiping/dump requirements and numeric budgets; protect required memory or refuse explicitly across native/Go/UI/decoder/transport boundaries.",
         "Compare libsodium protected allocation/encryption with existing C/base-OS and relevant Go crypto APIs on that contract; record adopt/defer/reject and implement accepted choices without custom crypto.",
+        "Implement KEYSTORE-01 as an isolated native owner of per-consumer keys and authorized cryptographic operations. Qualify clipboard use, refusal across namespaces, stale request rejection and revocation on lock, unknown state or service loss. Keep raw keys inside the keystore and verify the protected data path separately.",
         "Implement optional versioned authenticated persistence only after key/unlock/recovery/migration/default decisions; use safe private files and no plaintext fallback.",
         "Qualify lock/dump/init refusal, tamper/wrong key/truncation/interruption, image expansion, cleanup/recovery and protected preview/index exclusion; document honest deletion and X11 confidentiality limits.",
         "Publish repeated same-workload results for simplicity, startup/latency/CPU/RSS/idle work and complete direct/transitive/build/runtime/install costs across Linux/FreeBSD/OpenBSD AMD64/ARM64, distinguishing native, emulated and unavailable evidence. Retain security review and native protection/failure evidence."
       ],
       "non_goals": [
-        "No mandatory keyring, custom cryptography, automatic SQLite encryption, implicit secret-history/persistence defaults or claim that Go GC/encryption protects every plaintext copy."
+        "No mandatory keyring, custom cryptography, automatic SQLite encryption, implicit secret-history/persistence defaults or claim that Go GC/encryption protects every plaintext copy.",
+        "Only the clipboard consumes KEYSTORE-01 in this delivery. No general password manager, public decryption service or additional production consumer."
       ],
       "accepted_work": "Preserve all accepted component evidence in the historical issue record; this release contract covers only the listed remaining deliverables.",
       "coordination": [

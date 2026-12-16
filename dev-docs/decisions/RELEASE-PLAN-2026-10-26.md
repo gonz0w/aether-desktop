@@ -191,7 +191,7 @@ folded in GitHub; the original near-limit CLEAN issue is preserved in
 | [#71](https://github.com/gonz0w/fvwm-x/issues/71) | Major | Ship configurable bounded clipboard capture/history policy with explicit secret, expiry, clear and lock behavior. |
 | [#72](https://github.com/gonz0w/fvwm-x/issues/72) | Major | Ship the portable default session manager with bounded lifecycle, controlled autostart, honest service capabilities and installed native configuration. |
 | [#73](https://github.com/gonz0w/fvwm-x/issues/73) | Major | Expose supported desktop preferences through one native XSETTINGS/X-resource bridge and a qualified optional portal path. |
-| [#74](https://github.com/gonz0w/fvwm-x/issues/74) | Major | Deliver protected clipboard memory and an evidence-based optional authenticated-persistence contract with explicit failure and key/default policies. |
+| [#74](https://github.com/gonz0w/fvwm-x/issues/74) | Major | Deliver protected clipboard memory and a reusable native keystore with the clipboard as its first consumer. Define and qualify optional authenticated persistence with explicit failure, key and default policies. See [KEYSTORE-01](KEYSTORE-01-2026-12-16.md). |
 | [#75](https://github.com/gonz0w/fvwm-x/issues/75) | Major | Qualify all shipped theme palettes, modes and interaction states for R1, including the completed SVG artwork and new native UI consumers. |
 | [#76](https://github.com/gonz0w/fvwm-x/issues/76) | Major | Ship opt-in isolated native freedesktop notifications with bounded history/actions and shared live desktop settings. |
 | [#77](https://github.com/gonz0w/fvwm-x/issues/77) | Major | Ship a single opt-in D-Bus extension of the portable session with qualified shared adapters and truthful no-bus behavior. |

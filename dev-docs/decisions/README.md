@@ -1,8 +1,9 @@
 # Proposals and decisions
 
-- [Optional encrypted clipboard storage](CLIPBOARD-PERSISTENCE-2026-12-16.md)
-  proposes which items survive logout, how users unlock them and how to
-  handle key loss or interrupted writes. Owner decisions are pending.
+- [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) records the approved native
+  keystore architecture with the clipboard as its first consumer.
+  [Optional encrypted clipboard storage](CLIPBOARD-PERSISTENCE-2026-12-16.md)
+  proposes retention, unlock and recovery policies for that consumer.
 
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 

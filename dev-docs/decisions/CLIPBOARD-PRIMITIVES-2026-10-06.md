@@ -13,7 +13,8 @@ choices remain separate decisions. These defaults do not enable a consumer.
 Order and status belong to the
 [project tracker](../PROJECT-TRACKER.md#execution-order).
 
-Owners: CONTENT-01, RETENTION-01, STORE-01 and CLIPBOARD-01. Reuse SELECTION-01
+Owners: CONTENT-01, RETENTION-01, STORE-01, KEYSTORE-01 and CLIPBOARD-01.
+Reuse SELECTION-01
 for X11 transfer, FILE-VIEW-01 for collections, FILE-ACTION-01/IPC-02 for typed
 actions/results, and CFG-01 for settings. Coordinate with DATA-01, IMAGE-01,
 INPUT-01, PROC-01, TEXT-01, MODULE-SCALE-01, A11Y-01 and SESSION-01.
@@ -178,6 +179,13 @@ termination and bounded completion with existing ownership mechanisms.
   editing or external processing is an explicit payload-release operation with
   documented consequences and a defined policy, not a default event hook.
 
+### KEYSTORE-01 and the clipboard
+
+On December 16, 2026 Cam selected [KEYSTORE-01](KEYSTORE-01-2026-12-16.md)
+under #74 for reusable native key custody. The clipboard is its first
+consumer. Authorize operations per consumer and keep raw keys in the
+isolated keystore. Session-only history remains independent of it.
+
 ### STORE-01: protected memory and optional persistence
 
 - Minimize plaintext copies and lifetimes; use checked memory locking for keys
@@ -237,7 +245,7 @@ the first clipboard handoff. Feature-local ranks do not create another queue.
 | Rank | Checkpoint | Relative complexity |
 | --- | --- | --- |
 | 1 | CONTENT-01, qualified SELECTION-01 transfers, RETENTION-01, STORE-01 memory protection and CLIPBOARD-01 minimal text/image consumer using FILE-VIEW-01 | High overall; transfer/lifetime/protection dominate, collection UI is reused |
-| 2 | STORE-01 encrypted persistence with unlock/relock/recovery and consumer settings/actions | High; key management and every derivative/storage path need qualification |
+| 2 | KEYSTORE-01 key custody and STORE-01 encrypted persistence with unlock, relock, recovery and consumer settings/actions | High. Key management and every derivative and storage path need qualification. |
 | Decision-dependent | Optional hidden, expiring secret history if explicitly selected | High assurance burden; isolation, protection failures and lifecycle must be demonstrated |
 | Later | Individually adopted rich formats, transformations or other content consumers | Variable; no synchronization/cloud service or general automation platform implied |
 
@@ -267,8 +275,8 @@ The remaining choices before installed adoption are:
 2. Decoded image limits and preview/export/action behavior.
 3. Optional persistence credentials, key/unlock/relock/recovery policy, crypto
    backend/packaging, OS protection capabilities and refusal conditions.
-   See the [storage proposal](CLIPBOARD-PERSISTENCE-2026-12-16.md)
-   for the choices awaiting Cam's decision.
+   [Key custody](KEYSTORE-01-2026-12-16.md) is settled. See the
+   [storage proposal](CLIPBOARD-PERSISTENCE-2026-12-16.md) for open choices.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action
    or automatic-paste contracts. Portable browsing/login remains available.
 

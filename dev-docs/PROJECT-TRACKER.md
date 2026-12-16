@@ -100,20 +100,31 @@ manuals and language review from the stable candidate.
 
 ## R1 clipboard persistence and keys — #74
 
-Cam selected the optional storage decisions for
-[#74](https://github.com/gonz0w/fvwm-x/issues/74) on December 16.
-The lead owns `codex/r1-clipboard-persistence-policy` from PR496.
-The [storage proposal](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md)
-awaits Cam's decisions. Should only explicitly saved items survive
-logout? Should lock or uncertain state require a separate passphrase
-again? Should a lost passphrase allow only a confirmed destructive
-reset? Cover key changes and handling old or damaged files.
+On December 16 Cam approved [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+under [#74](https://github.com/gonz0w/fvwm-x/issues/74). The clipboard is
+the first and only production consumer in this delivery. Isolate key
+custody and authorized operations from the WM and clipboard capture.
+STORE-01 owns the encrypted files and recovery. Keep one R1 Major issue.
+
+The lead owns [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497)
+on `codex/r1-clipboard-persistence-policy` from PR496. Record the
+architecture and acceptance boundaries in this documentation checkpoint.
+Next, specify the private native handoff, all copies, protection and
+resource limits. Prove isolation with synthetic consumers and review the
+key lifecycle before adoption. Preserve the six-target comparison and
+all [release checks](decisions/RELEASE-CONTRACTS-2026-10-26.json).
+
+Cam still owns the [storage choices](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md).
+Should only explicitly saved items survive logout? Should lock or uncertain
+state require a separate passphrase again? Should loss allow only confirmed
+destructive reset? Resolve credential input, rotation, migration and backend
+selection before implementing persistence.
 Keep session defaults, sensitive exclusions and metadata controls.
-No implementation, credential collection, dependency, installed activation,
-restore, preview or changes to #225. Keep #74 open.
+PR497 adds no implementation, credential collection, dependency, installed
+activation, restore, preview or changes to #225. Keep #74 open.
 
 Check the decision against capture, retention, protection and release
-contracts. Walk through lock, expiry, interruption and loss. Require
+contracts. Walk through scope refusal, lock, expiry, interruption and loss. Require
 source and link checks, `make check`, whitespace checks and separate
 signed review. Codex CLI 0.177.4. Select `temper_reviewer` (Sol high)
 for final review. Backend settings remain unconfirmed.
@@ -13255,7 +13266,8 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | FILE-ADVANCED-01 | P2 / deferred candidates | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
 | CONTENT-01 | P2 / [four primitive criteria qualified](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) on Linux ARM64 | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
 | RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
-| STORE-01 | P2 / active, allocator comparison, Linux Q1, six guest cost profiles and [session protection review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md) complete. Production protection, persistence and release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
+| STORE-01 | P2 / active, [session review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md), [production controls](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md) and [regional guest evidence](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md) recorded. Persistence and release gates pending. | Stage 6, #74. Protect content or refuse. Own private authenticated files, recovery, migration and deletion limits. Retain image budgets, protected preview and index exclusion, copy review, six-target qualification and the [clipboard requirements](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
+| KEYSTORE-01 | P2 / [architecture approved](decisions/KEYSTORE-01-2026-12-16.md), implementation and qualification pending | Stage 6, same #74. Reusable native key custody, per-consumer authorization and revocation. Clipboard first. No other production consumer approved. |
 | CLIPBOARD-01 | P2 / active, metadata readers checked on Linux ARM64, full consumer pending | Text/image clipboard consumer over CONTENT/RETENTION/STORE, SELECTION-01, FILE-VIEW-01 and typed IPC/actions. First qualify an in-memory example plus installed syntax/contracts/capabilities/manuals; a separate user-directed config/theme thread then builds the full UI while runtime work continues. Encrypted persistence follows as a separate checkpoint; optional secret history requires a policy decision. Independent-client/real-X, image privacy, ownership, six-target/install and native sanitizer gates; no claim of confidentiality against hostile X11 clients. See clipboard scope. |
 | DESKTOP-EXPLORE-01 | Deferred exploration / after existing stages 1–8 | Explore additional desktop consumers, display/input controls, network/Bluetooth, full audio/media, devices/power, search/advanced files, choosers/portals, credentials, printing/calendar/capture and richer native layouts after current work. Reuse FILE-ADVANCED/SESSION and other existing owners; no feature implementation, dependency/default selection or release blocker implied. Cross-functional contracts are scoped now under existing CFG/IPC/SESSION/FILE owners; see [shared scope and candidate inventory](decisions/DESKTOP-EXPLORATION-2026-10-06.md). |
 | STANDARDS-01 | P1 / fixed protocol inventory complete; wider audit open | A first-icon WM_STATE zero-XID defect is reproduced and corrected in the atom/expose batch; real first/reused title XID checks and combined 1291-file qualification pass. Maintain requirement-level specification/revision/owner/test/profile/evidence coverage using [STANDARDS.md](STANDARDS.md). The [forty-row protocol register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md) completes root/window/selection requirement inventory and owner handoffs, retaining historical evidence boundaries; other standards areas remain queued. Continue bounded inventories in stage 2; map independent fixtures and CI with VERIFY/COMPAT, reuse passing scoped evidence and assign real gaps to their owners. Required adopted clauses and accurate advertised capabilities are release gates; no blanket compliance badge or endless audit restart. See acceptance below. |
@@ -13561,7 +13573,7 @@ File mutation, advanced file previews and D-Bus are not prerequisites.
    theme thread to build the full manager while further runtime work proceeds.
    The consumer owns presentation/bindings/workflows; runtime owners retain
    transport, lifetime and security correctness. Publish incremental handoffs.
-3. STORE-01 encrypted persistence and unlock/relock/recovery form the next
+3. KEYSTORE-01 key custody and STORE-01 encrypted persistence and recovery form the next
    checkpoint. Optional hidden, expiring secret history remains decision-dependent;
    passwords-on-disk and default persistence are not implied by scope approval.
 

@@ -98,6 +98,29 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 dedicated keystore passphrase — #74
+
+On December 16 Cam approved a [dedicated native keystore passphrase](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+independent of the OS login password. This replaces the requirement for
+an OS credential facility. The exclusion of third-party applications
+stands. Offer optional offline recovery during setup. No login password
+collection, automatic unlock or change to ordinary session history.
+
+Lead owns this decision in [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497)
+from `960027ccc`. Align the #74 release contract, architecture, clipboard
+policy and GitHub records. Preserve the six-profile evidence below.
+Check setup, revocation, passphrase change, recovery and loss against
+the storage rules. Require repository checks, lint, links, whitespace,
+manifest comparison and separate signed-candidate review. Codex CLI
+0.177.4. Select `temper_product` for supporting documents and
+`temper_reviewer` for review. Backend settings unconfirmed.
+
+Next, specify protected entry, the native handoff and resource limits.
+Compare key derivation and wrapping before selecting a backend. Keep
+[#74](https://github.com/gonz0w/fvwm-x/issues/74) open and storage off.
+No production prompt, credential collection, dependency adoption, guest
+rerun, #225 change or merge in this decision.
+
 ## R1 native credential evaluation — #74
 
 [No reviewed native path qualifies](verification/VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md).
@@ -106,10 +129,9 @@ show Linux-PAM runtime exports on both Ubuntu images without the PAM
 development header. OpenPAM linked on both FreeBSD guests and BSD
 Authentication on both OpenBSD guests. No linked test ran. Account authentication
 does not establish protected input or a fresh per-store grant tied to
-key use after reboot. Keep storage off and #74 open. No application
-fallback, local password, privileged service or hardware mandate.
-Before an adapter trial, identify an OS-controlled path satisfying
-both requirements. Cam decides any change to credentials or R1 scope.
+key use after reboot. This ended the OS facility evaluation. Cam then
+approved the dedicated passphrase above. No privileged service or
+hardware mandate follows from this result.
 
 Cam requested a comparison of built-in OS facilities for #74 on
 December 16. Lead owns the evaluation in draft PR497 from `049fd0e88`.
@@ -139,18 +161,17 @@ disposable disks after review, shutdown, backing and handle checks.
 
 On December 16 Cam excluded third-party applications from
 [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
-The earlier OS credential decision applies only to facilities built
-into the base system. This supersedes the plan to try a dedicated
-wallet. End application trials and exclude optional integrations
-even when the application is already running. Preserve the prior
-results as historical evidence.
+This ended the plan to try a dedicated wallet and ruled out optional
+integrations even when already running. The interim restriction to
+base OS facilities was superseded by the dedicated passphrase decision.
+Preserve the trial results as historical evidence.
 
 Lead owns the scope correction in draft PR497 from `3b7a37f23`.
 Align the decisions, #74 contract and mirrors. Check sources, links,
 repository, lint, whitespace and separate signed-candidate review.
 No new runtime, dependency, credential mechanism or activation.
 The native assessment above covers fresh authorization and persistent
-binding under the existing rules. Until qualified, keep storage off,
+binding under the earlier rules. Until qualified, keep storage off,
 preserve saved files and allow session history.
 Keep #74 open. Codex CLI 0.177.4. Select `temper_product` for supporting
 references and `temper_reviewer` for review. Backend settings unconfirmed.
@@ -258,13 +279,14 @@ key lifecycle before adoption. Preserve the six-target comparison and
 all [release checks](decisions/RELEASE-CONTRACTS-2026-10-26.json).
 
 On December 16 Cam selected the [credential and recovery policy](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
-Only optional storage requires a credential facility built into the OS.
-Authorize on the next explicit request after startup or revocation.
-Keep access until relock, revocation or session end. Require the current
-credential for a normal change. Offer an offline recovery key at setup.
-After loss with no usable credential, require confirmed reset of that
-store. A provider outage leaves the store intact. Check enrollment,
-cancellation, stale prompts, interrupted recovery and reset scope.
+Only optional storage requires a dedicated keystore passphrase.
+After startup or revocation, wait for verified desktop unlock and
+the next explicit request for saved data. Keep access until relock,
+revocation or session end. Require the current passphrase for a normal
+change. Offer an offline recovery key at setup to set a new passphrase.
+If neither remains, require confirmed reset of that store. Preserve
+saved files on failure. Check enrollment, cancellation, stale prompts,
+interrupted recovery and reset scope.
 
 On December 16 Cam chose [saved item retention](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention).
 Only explicit saves with a user-chosen expiry can survive logout.

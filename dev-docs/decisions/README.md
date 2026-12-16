@@ -2,8 +2,8 @@
 
 - [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) records the approved native
   keystore architecture and offline recovery choice. Optional storage
-  requires a qualified built-in OS credential facility and excludes
-  third-party apps. The clipboard is the first consumer.
+  uses a dedicated passphrase independent of the OS login password.
+  Third-party apps are excluded. The clipboard is the first consumer.
   [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
   requires explicit saves with user-chosen expiry and separate limits.
 

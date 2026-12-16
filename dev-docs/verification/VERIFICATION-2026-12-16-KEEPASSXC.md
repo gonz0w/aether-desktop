@@ -1,7 +1,7 @@
 # KeePassXC and clipboard reauthorization
 
 December 16, 2026 · [#74](https://github.com/gonz0w/fvwm-x/issues/74) ·
-[KEYSTORE-01 requirements](../decisions/KEYSTORE-01-2026-12-16.md#provider-and-recovery-checks) ·
+[Requirements at trial time](https://github.com/gonz0w/fvwm-x/blob/3b7a37f23f207bb6dc81faaf0f03739759b08cfd/dev-docs/decisions/KEYSTORE-01-2026-12-16.md#provider-and-recovery-checks) ·
 [Guest evidence](VERIFICATION-2026-12-16-KEEPASSXC.json)
 
 **Do not qualify KeePassXC with the tested confirmation settings.**

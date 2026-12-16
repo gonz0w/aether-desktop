@@ -905,7 +905,7 @@
         "Freeze sensitive content/key ownership, allowed copies, locking/wiping/dump requirements and numeric budgets; protect required memory or refuse explicitly across native/Go/UI/decoder/transport boundaries.",
         "Compare libsodium protected allocation/encryption with existing C/base-OS and relevant Go crypto APIs on that contract; record adopt/defer/reject and implement accepted choices without custom crypto.",
         "Implement KEYSTORE-01 as an isolated native owner of per-consumer keys and authorized cryptographic operations. Qualify clipboard use, refusal across namespaces, stale request rejection and revocation on lock, unknown state or service loss. Keep raw keys inside the keystore and verify the protected data path separately.",
-        "For optional storage only, qualify an existing OS credential provider and authorize on the first explicit request after startup or revocation. Keep access until relock, revocation or session end. Test current-credential changes, optional offline recovery at setup, interrupted recovery and confirmed store-specific reset after loss. Verify session-only use without a provider.",
+        "For optional storage only, require a dedicated native keystore passphrase independent of the OS login password. After startup or revocation, require fresh entry on the first explicit saved-data request on a verified unlocked desktop. Keep access until relock, revocation or session end. Test current-passphrase changes, optional offline recovery at setup, interrupted recovery and confirmed store-specific reset after loss. Verify session-only use without the keystore.",
         "Save only explicitly chosen eligible items with a user-selected expiry. Give saved originals their own 32-item, 1 MiB budget with 32 KiB per item across formats. Verify expiry across restart, automatic oldest-first eviction on successful save and a keep-or-delete choice on every disable. Preserve ordinary session limits and sensitive exclusions.",
         "Implement optional versioned authenticated persistence only after key/unlock/recovery/migration/default decisions; use safe private files and no plaintext fallback.",
         "Qualify lock/dump/init refusal, tamper/wrong key/truncation/interruption, image expansion, cleanup/recovery and protected preview/index exclusion; document honest deletion and X11 confidentiality limits.",
@@ -914,7 +914,7 @@
       "non_goals": [
         "No mandatory keyring, custom cryptography, automatic SQLite encryption, implicit secret-history/persistence defaults or claim that Go GC/encryption protects every plaintext copy.",
         "Only the clipboard consumes KEYSTORE-01 in this delivery. No general password manager, public decryption service or additional production consumer.",
-        "No third-party applications for KEYSTORE-01, including optional or preinstalled password managers, wallets and desktop keyring services. Only built-in OS credential facilities are eligible."
+        "No third-party applications for KEYSTORE-01, including optional or preinstalled password managers, wallets and desktop keyring services. Do not collect OS login credentials or unlock the store through OS login or desktop unlock."
       ],
       "accepted_work": "Preserve all accepted component evidence in the historical issue record; this release contract covers only the listed remaining deliverables.",
       "coordination": [

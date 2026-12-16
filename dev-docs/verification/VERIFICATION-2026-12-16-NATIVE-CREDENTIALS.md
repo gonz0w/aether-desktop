@@ -4,6 +4,9 @@ December 16, 2026 · [#74](https://github.com/gonz0w/fvwm-x/issues/74) ·
 [KEYSTORE-01 policy](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery) ·
 [Six guest records](VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.json)
 
+**Historical assessment under the former OS credential requirement.**
+Cam subsequently approved a [dedicated keystore passphrase](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+
 **Keep saved storage off on all three systems.** The native account
 interfaces can check a user. None of the reviewed facilities establishes
 both a fresh decision for this store and a protected way to reopen its
@@ -115,21 +118,13 @@ application startup result has no bearing on these base APIs.
 
 ## Consequences for #74
 
-Keep the optional path unavailable and preserve any saved file. Startup,
-capture, desktop unlock and an unavailable provider must never trigger
-a prompt or a reset. Keep [#225](https://github.com/gonz0w/fvwm-x/issues/225)
-as a separate prerequisite. Do not substitute a local passphrase, use
-the offline recovery key for routine unlock, add a privileged helper
-or relax the no-third-party rule on the strength of this evaluation.
-
-Before an adapter trial, identify a specific base-system path for both
-protected approval and key use. Require a same-client relock test,
-independent second-client refusal, cancellation and late-reply rejection,
-then cold restart with the intended store. Verify normal credential
-changes, interrupted rebinding, optional offline recovery and confirmed
-store-specific reset separately. If no such path is available, changing
-the credential policy or R1 persistence scope requires an owner decision.
-The existing acceptance criteria remain open.
+The results ended the search for an OS credential adapter in this
+delivery. They do not qualify protected input or key custody for the
+dedicated passphrase. The [new checks](../decisions/KEYSTORE-01-2026-12-16.md#passphrase-and-recovery-checks)
+include cancellation, stale replies, interrupted replacement, optional
+offline recovery and store-specific reset. Preserve saved files on
+failure and keep [#225](https://github.com/gonz0w/fvwm-x/issues/225)
+as a separate prerequisite.
 
 ## Reproducing the availability check
 

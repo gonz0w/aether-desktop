@@ -49,9 +49,13 @@ unchanged. A failed or uncertain deletion must be reported as such.
 Disabling storage never changes the user's OS login or other stores.
 
 Apply the [approved credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
-to any saved items. Only qualified built-in OS credential facilities
-are eligible. Exclude third-party applications even if preinstalled.
-If authorization fails, keep the store closed and preserve it.
+to any saved items. A dedicated keystore passphrase authorizes optional
+storage independently of the OS login password. Do not collect OS login
+credentials or fall back to third-party applications. If authorization
+fails, keep the store closed and preserve it. A normal passphrase change
+requires the current passphrase. Setup offers a store-specific offline
+recovery key to set a new passphrase. If both are lost, require a confirmed
+reset of that store.
 
 ## Implementation and acceptance checks
 
@@ -65,7 +69,7 @@ save and replacement costs separately.
 
 Authenticate save order and expiry inside the encrypted snapshot. On
 opening, filter expired items before exposing even a count. While locked,
-disabled or offline, expiry still runs. Never wake a provider to purge
+disabled or offline, expiry still runs. Never unlock the store to purge
 items. Remove expired ciphertext from the live snapshot at the next
 authorized rewrite. Refuse access if expiry cannot be established.
 Specify clock rollback, restart and overflow handling before adoption.
@@ -86,7 +90,7 @@ cases with synthetic data before enabling storage.
 
 Coordinate relock and commit so a cancelled write cannot publish later.
 If replacement already happened, preserve its outcome for reconciliation
-after unlock. A provider binding and a file can change independently.
+after unlock. A credential binding and a file can change independently.
 Exercise interruption on both sides of the replacement and verify which
 binding can open the committed file before cleanup. Never treat an
 unreadable store as a first run.

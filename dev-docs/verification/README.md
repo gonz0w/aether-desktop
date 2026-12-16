@@ -2,7 +2,8 @@
 
 - [Native OS credentials for KEYSTORE-01](VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md)
   compares account checks and persistent key protection on all six
-  profiles. Interface availability leaves provider approval open.
+  profiles. No reviewed combination qualified. Cam then approved a
+  [dedicated passphrase](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
 
 - [KeePassXC reauthorization](VERIFICATION-2026-12-16-KEEPASSXC.md)
   records private guest trials of separate prompts and same-client
@@ -14,7 +15,7 @@
 
 - [KEYSTORE-01 credential providers](VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
   compares provider contracts and package evidence for Linux, FreeBSD
-  and OpenBSD. Runtime qualification remains open.
+  and OpenBSD. Third-party applications are now excluded.
 
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
 

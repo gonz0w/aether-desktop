@@ -387,6 +387,29 @@ static enum content_payload_result prepare_region(
 	return close_region(owner, region, error);
 }
 
+#ifdef CONTENT_REGION_PROBE
+#ifdef CONTENT_PAYLOAD_TEST
+#error Regional observation requires direct production syscalls
+#endif
+/* Manual synthetic guest fixture only. No process guard is prepared, and no
+ * owner is initialized: expose exactly the production regional preparation. */
+enum content_payload_result content_region_probe_prepare(size_t page,
+	struct content_payload_region *region,
+	struct content_payload_error *error)
+{
+	struct content_payload_owner owner = {.page = page};
+
+	if (!error_init(error))
+		return CONTENT_PAYLOAD_INVALID;
+	if (!region)
+		return CONTENT_PAYLOAD_INVALID;
+	*region = (struct content_payload_region){
+		.capacity = {.encoded = page}
+	};
+	return prepare_region(&owner, region, error);
+}
+#endif
+
 enum content_payload_result content_payload_set_admission(
 	struct content_payload_owner *owner, bool enabled, bool paused,
 	struct content_payload_error *error)

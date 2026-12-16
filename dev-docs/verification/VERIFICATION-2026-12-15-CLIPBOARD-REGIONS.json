@@ -1,0 +1,315 @@
+{
+  "base": "1df96f6fa02bd1bfa24edf76b1f17bedeacb0b4d",
+  "source_archive_sha256": "5b125bc53ee4140d830a52d37ddf82c0258a4f7cec0b1c398a2edc5882a5a2cb",
+  "inputs": {
+    "tests/content_memory_timeout.c": "da767d8b5319e195f73e1821e69649f67f65df5a65af2166d7a91b7caad8a070",
+    "tests/content_region_check.c": "35b52d618aefad6cd15c4880b3172a6f80745451ba7bfad241997998070b008c",
+    "tests/content_region_probe.c": "f5c45b99cf459732e1f6cd8989aac89ae89f2318332c08ccdb43079d05c5f48e",
+    "libs/content_payload.c": "4e2481b189b69b049ada05f9dc1025d2e967e0816956d5011a5cbd4876731c21",
+    "libs/content_policy.c": "eb0061a85df416a91d3d6c237228c66fba50c6fcf80d6c83e4db86ab88d5c28e",
+    "libs/content_payload.h": "1c36a8d4e9e80cd12b7fbeaacbb6c216331a62db63e13c821051b4663d20ec3f",
+    "libs/content_policy.h": "d0e05acd222f7d09edf9cfc0894b27cd011fb5de46889e50bedd45fb1213a57b",
+    "config_defines.h": "4e6cc06b7742ab546dd81614f60b3d90e10fd54425d6117bdfaa802a3c8fde7b",
+    "config.h": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+    "qualify.sh": "b3bd94fa6957e491d6708800c9ba10affd12662dbe6f205ff244e6c2b8f7c717",
+    "measure.sh": "44156fb88a8b76a9da19b1de2050e7bc52efd859cf49737c5be554b86cab0d08",
+    "drop.c": "ba69ab6bb1b0c251393880470bd7b33bc55cfacb2852100e0c4ca3277ec95583",
+    "previous.c": "61ed901129c95c45c4b63a961338a5eead5fb78962937dc860a29821d2676a5b"
+  },
+  "profiles": {
+    "linux-arm64": {
+      "archive_sha256": "11f6846daeac339b347552be8e57aae5a4c19dbcc130dc1d8e40fd11bd8ae15e",
+      "system": "Linux 6.12.76-linuxkit aarch64",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "execution": "LinuxKit",
+      "uid": 65534,
+      "page": 4096,
+      "policy": [
+        "pattern=core",
+        "0",
+        "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\""
+      ],
+      "region": [
+        "#define MADV_DONTDUMP 16"
+      ],
+      "core_limit_before": "0:18446744073709551615",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "fa5b95276ddcbd6b81ee5a8608b3b91cd37159cd08134717a309ab5ec13b83e9",
+        "timeout": "3a08335944e9dcce4de748d48fb5741706ad5ed3e7651293a147c3cd1b3163e1",
+        "check": "ee2a4871fa26e56647a02ff01c98eedfa75b7ccae3f506644199d5783c824e7e",
+        "region": "5a5488ed35feeb2357ec355e2d8757b29056150963b3f67fd25418ebc19f3412",
+        "normal.o": "1fbd81f0fd67aa729db57e0bba0885b76ddca222159f26f706897f53f588879f"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 7,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 1572958,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 65534 4096 6",
+        "stored=401408",
+        "core=401408 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "script_exit": 0,
+        "container_exit": 137,
+        "oom_killed": false,
+        "container": "stopped"
+      }
+    },
+    "linux-amd64": {
+      "archive_sha256": "e905744562204ddd3dedc08dbbb5b42a416891c98bd47c889b36fa7875baf554",
+      "system": "Linux 6.12.113+deb13-cloud-amd64 x86_64",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "execution": "TCG",
+      "uid": 65534,
+      "page": 4096,
+      "policy": [
+        "pattern=core",
+        "1",
+        "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\""
+      ],
+      "region": [
+        "#define MADV_DONTDUMP 16"
+      ],
+      "core_limit_before": "0:18446744073709551615",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "f65b1d1a772b6659a4eab347c5bc04dd97e8f742ea08a2ea4aeda26b3e8d363e",
+        "timeout": "c441842b2803600284e73dbbf28ffcad16a1a45b56899caae466e937a8e671b3",
+        "check": "10d9a5f025a18b6b4b8e2bdf21707bf32f0571f6f782789b75122a288b2b54a6",
+        "region": "6dcf486f5f5e6c31592c02005543653966c7032b940b53d5d8453ea3edd8ca2b",
+        "normal.o": "b7433fc5a0c60ace5de5f846083faeb2582f97f97dec3691a6ce3d3200c77f49"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 7,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 28148141,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 65534 4096 6",
+        "stored=442368",
+        "core=442368 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "qemu_exit_status": 0,
+        "parents_unchanged": true
+      }
+    },
+    "freebsd-arm64": {
+      "archive_sha256": "2842913a89839c7bf67210d06068c142633139fc6e1c7317a424807d89803610",
+      "system": "FreeBSD 15.1-RELEASE-p4 arm64",
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "HVF",
+      "uid": 65534,
+      "page": 4096,
+      "policy": [
+        "kern.coredump: 1",
+        "kern.corefile: %N.core"
+      ],
+      "region": [
+        "#define MADV_NOCORE 8",
+        "#define MAP_NOCORE 0x00020000"
+      ],
+      "core_limit_before": "9223372036854775807:9223372036854775807",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "a6f8cd352330f301b387239fe867f5704e2d0eed8c80643e807dc1be5fff0c60",
+        "timeout": "b840fa561d8c0e4e15efdea0ab69c3e9d581ba3c07f4d3edfa2727fdc758129c",
+        "check": "471dc789f3939d7e50937641c8ce55da5ed0bc60a7159ac236c207629adee8af",
+        "region": "b8a66913ac797fa05cfebb26bad4c56bbaea5cddfe70ce1e3b739e1dd51c9fd7",
+        "normal.o": "7d8c2a6229cbcfc504d8427d2883fcdef53395ef4f146801a358aa298aa41c27"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 10,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 11796416,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 65534 4096 6",
+        "stored= 11145216",
+        "core=11145216 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "qemu_exit_status": 0,
+        "parents_unchanged": true
+      }
+    },
+    "freebsd-amd64": {
+      "archive_sha256": "a2319472e1bcc15c260afdeecec415dfe2c76a808969faa3f57a36b7cbed563d",
+      "system": "FreeBSD 15.1-RELEASE-p4 amd64",
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "TCG",
+      "uid": 65534,
+      "page": 4096,
+      "policy": [
+        "kern.coredump: 1",
+        "kern.corefile: %N.core"
+      ],
+      "region": [
+        "#define MADV_NOCORE 8",
+        "#define MAP_NOCORE 0x00020000"
+      ],
+      "core_limit_before": "9223372036854775807:9223372036854775807",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "a25598d701d985db6aeccbcd4f18dd66c3a4afa781d11579adf9526b3556c912",
+        "timeout": "b39c9e8c5ede074e38f8f1e9997c709b47fc6e3a1ba25b8507407fd470771352",
+        "check": "1b72d15f3f42f21ec59ceaf1223959c4db58906caf06ca375d56404b5b426ae5",
+        "region": "e961d20f3ca41f9b95ca18b7b166180e59a51549cd87a771256a2f7c89bee800",
+        "normal.o": "0cb35609a2fc8a157d75fabb528e49f7eff113c330175e2fa65dda0734b2ea46"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 10,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 42634000,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 65534 4096 6",
+        "stored= 12177408",
+        "core=12177408 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "qemu_exit_status": 0,
+        "parents_unchanged": true
+      }
+    },
+    "openbsd-arm64": {
+      "archive_sha256": "2fd5d5ab87d35812497b2e4ea8528384472110bcc101b783f348c98da745f956",
+      "system": "OpenBSD 8.0 arm64",
+      "compiler": "OpenBSD clang version 22.1.6",
+      "execution": "HVF",
+      "uid": 32767,
+      "page": 4096,
+      "policy": [
+        "kern.nosuidcoredump=1"
+      ],
+      "region": [
+        "#define MAP_CONCEAL 0x8000"
+      ],
+      "core_limit_before": "9223372036854775807:9223372036854775807",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "bdd17b49eee7aaaa78ae53b6f3147bd1480334a3d70433d62a56c6012498ce56",
+        "timeout": "8fc723329d1329f1496d85b76fd107b298e83105c9f4ceaaae2ae1cb5b643405",
+        "check": "2a7f503eeecc43a119eb0740b3eba7833396fec08bb81ec49dcfa90a8e879050",
+        "region": "db34d30d914f3cb01558cff0f19cc0b1c3d183db739060bd31b94231663acf77",
+        "normal.o": "cc283a761ade3553d67e2b36f47b66ad24fe0a61fed360ecfcbb68405e98e2bd"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 10,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 38472541,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 32767 4096 6",
+        "stored= 8687516",
+        "core=8687516 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "qemu_exit_status": 0,
+        "run_status": 0,
+        "acceleration": "hvf"
+      }
+    },
+    "openbsd-amd64": {
+      "archive_sha256": "db0eedc1def65fe031bc3c57556376fb957b313b3917d3ba95999b4cd50eb829",
+      "system": "OpenBSD 8.0 amd64",
+      "compiler": "OpenBSD clang version 22.1.6",
+      "execution": "TCG",
+      "uid": 32767,
+      "page": 4096,
+      "policy": [
+        "kern.nosuidcoredump=1"
+      ],
+      "region": [
+        "#define MAP_CONCEAL 0x8000"
+      ],
+      "core_limit_before": "9223372036854775807:9223372036854775807",
+      "production_preprocessing_matches": true,
+      "binaries": {
+        "drop": "2ba63de39a3bff4531aa087fdff90f359165d9d1e7bd07f7643caae7eb62c297",
+        "timeout": "50b4fddc56fcea6ec761f30601036778741195337af5cef63796671bd8279ae7",
+        "check": "0e76d13fe33f065584315538a3959511abab92ae099c8f61fcdaf42c88c65247",
+        "region": "d580bc4c8452cc229c6433fa818cf4b56467a179bdee6c153af6a613ab8d2420",
+        "normal.o": "1e34b7f98486512d7f3e22215ff050b6b32eac763b58b55f1940427396a5ced1"
+      },
+      "wait": {
+        "child_wait": 134,
+        "wait_confirmed": true,
+        "child_signal": 6,
+        "sigsegv": 11,
+        "sigbus": 10,
+        "timed_out": false,
+        "cancel_signal": 0,
+        "supervised_wall_ns": 473005000,
+        "poll_ns": 1000000
+      },
+      "observations": [
+        "self-test-passed",
+        "supervisor=134",
+        "ready region-v1 32767 4096 6",
+        "stored= 8605280",
+        "core=8605280 page=4096 control=present protected=excluded",
+        "removed"
+      ],
+      "scratch_removed": true,
+      "shutdown": {
+        "qemu_exit_status": 0,
+        "run_status": 0,
+        "acceleration": "tcg"
+      }
+    }
+  }
+}

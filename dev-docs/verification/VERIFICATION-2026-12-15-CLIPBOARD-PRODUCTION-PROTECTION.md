@@ -42,8 +42,8 @@ Both Linux profiles reported a local core file pattern. FreeBSD
 reported the stock file pattern and OpenBSD used its pinned guest
 profile. All jobs disabled core files for the fixture. The regional
 column describes the compiled controls. **No crash dump was
-collected.** Observing regional exclusion from an actual dump
-remains separate. Nothing here establishes universal protection
+collected in this campaign.** The separate [regional experiment](VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md)
+uses a synthetic process. Nothing here establishes universal protection
 against other collectors or confidentiality from other X11 clients.
 
 All AMD64 runs used CPU emulation. Linux AMD64 used Debian, leaving

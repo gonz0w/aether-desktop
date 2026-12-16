@@ -114,11 +114,18 @@ resource limits. Prove isolation with synthetic consumers and review the
 key lifecycle before adoption. Preserve the six-target comparison and
 all [release checks](decisions/RELEASE-CONTRACTS-2026-10-26.json).
 
-Cam still owns the [storage choices](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md).
-Should only explicitly saved items survive logout? Should lock or uncertain
-state require a separate passphrase again? Should loss allow only confirmed
-destructive reset? Resolve credential input, rotation, migration and backend
-selection before implementing persistence.
+On December 16 Cam selected the [credential and recovery policy](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+Require an existing OS credential provider only for optional storage.
+Authorize on the next explicit request after startup or revocation.
+Keep access until relock, revocation or session end. Require the current
+credential for a normal change. Offer an offline recovery key at setup.
+After loss with no usable credential, require confirmed reset of that
+store. A provider outage leaves the store intact. Check enrollment,
+cancellation, stale prompts, interrupted recovery and reset scope.
+
+Decide [which items survive logout](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md#proposed-choices)
+separately. Qualify providers by target and resolve protected recovery
+input, rotation, migration and backend selection before persistence.
 Keep session defaults, sensitive exclusions and metadata controls.
 PR497 adds no implementation, credential collection, dependency, installed
 activation, restore, preview or changes to #225. Keep #74 open.

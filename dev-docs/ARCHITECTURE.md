@@ -57,7 +57,9 @@ will own per-consumer keys and authorized operations in an isolated native
 process without an X11 connection. The clipboard is the first consumer.
 STORE-01 will own encrypted records and recovery. No key or content passes
 through the WM or the session metadata protocol. This design is pending
-implementation. Session-only history remains independent of the keystore.
+implementation. Only optional storage requires an
+[existing OS credential provider](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+Session-only history remains independent of both services.
 
 The approved [shared desktop scope](decisions/DESKTOP-EXPLORATION-2026-10-06.md)
 extends queued CFG/IPC/SESSION/FILE contracts: bounded provider capabilities and

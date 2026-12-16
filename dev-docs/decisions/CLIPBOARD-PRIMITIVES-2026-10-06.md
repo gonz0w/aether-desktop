@@ -204,8 +204,9 @@ isolated keystore. Session-only history remains independent of it.
   files, thumbnail cache or journal may undermine the advertised mode.
 - Define key derivation, unlock/relock, key rotation, migration, corruption and
   failed-write behavior. Do not store an unprotected key beside ciphertext and
-  describe that as protection from filesystem disclosure. A user passphrase and
-  optional existing key-store integration are candidates, not selected defaults.
+  describe that as protection from filesystem disclosure. Follow the
+  [December 16 credential decision](KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+  Only optional persistence requires an existing OS credential provider.
 - Prefer an established crypto/secure-memory library after dependency/platform
   review; libsodium is a candidate, not an adopted requirement. No custom
   crypto, mandatory keyring/desktop framework or silent plaintext persistence
@@ -273,10 +274,11 @@ The remaining choices before installed adoption are:
    Shared defaults are fixed above; physical charges derive from page size and
    required guards, with explicit refusal when protection cannot be granted.
 2. Decoded image limits and preview/export/action behavior.
-3. Optional persistence credentials, key/unlock/relock/recovery policy, crypto
-   backend/packaging, OS protection capabilities and refusal conditions.
-   [Key custody](KEYSTORE-01-2026-12-16.md) is settled. See the
-   [storage proposal](CLIPBOARD-PERSISTENCE-2026-12-16.md) for open choices.
+3. [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#proposed-choices),
+   provider qualification, recovery input, rotation, migration, crypto
+   backend, packaging and OS protections. Key custody and the
+   [credential policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+   are settled.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action
    or automatic-paste contracts. Portable browsing/login remains available.
 

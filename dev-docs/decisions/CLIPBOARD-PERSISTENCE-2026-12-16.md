@@ -1,6 +1,6 @@
 # Optional encrypted clipboard storage
 
-**Architecture approved, storage policy proposed, December 16, 2026.**
+**Architecture and credentials approved, retention proposed, December 16, 2026.**
 Cam selected [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) for key custody
 and authorized operations. The clipboard is the first consumer. STORE-01
 owns the encrypted records and recovery under the same
@@ -26,14 +26,15 @@ metadata-only. Saving grants no permission to restore, paste or export.
 
 ## Proposed choices
 
-Cam has yet to select the retention, credential and recovery policies.
-The sections below describe one design to compare.
+Cam still needs to decide which items survive logout. The proposal is
+to save one eligible item only on an explicit request and keep that
+copy until removed or cleared. Missing a secret hint would then cause
+no automatic disk write. Keeping new captures only through their original
+expiry would often leave little time to reopen them.
 
-| Decision | Recommendation | Consequence |
-| --- | --- | --- |
-| Which items survive logout? | Save one eligible item only on an explicit request. Retain that copy until removed or cleared. | A missed secret hint cannot cause an automatic disk write. Automatic storage through the original expiry would often provide little time to reopen an item. |
-| Who unlocks storage? | The user enters a separate passphrase. Start locked after every restart and relock when the desktop locks or its state becomes unknown. | More prompts than retaining a session key. Desktop authentication alone cannot open saved items. No keyring or login secret is needed. |
-| What if the user forgets it? | Require the old passphrase for a change. Offer a separate confirmed destructive reset for loss. | No escrow or second recovery credential. Loss means the saved contents cannot be recovered through FVWM-X. |
+Apply the [approved credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+to any saved items. The OS provider is required only for optional storage.
+If it cannot authorize the request, keep the store closed and preserve it.
 
 ## Proposed behavior
 
@@ -50,26 +51,12 @@ Give session and saved removal and clear operations distinct scopes.
 Disabling storage relocks it and leaves the encrypted file intact.
 Explain how to discard it separately.
 
-If selected, deliver a passphrase to KEYSTORE-01 only through a
-separately reviewed input path. Keep it out of arguments, environment,
-configuration, logs, clipboard, ordinary command channels and Go or Lua
-heaps. Wipe input after derivation, failure or cancellation. Keep only
-the working key for the unlocked interval. On manual relock, desktop
-lock, loss of trusted state, service loss or logout, revoke access and
-invalidate outstanding requests. Discard decrypted views and wipe keys
-and scratch. Report unconfirmed cleanup honestly. Reject late unlock
-results even if the desktop has since unlocked again. Order relock and
-commit so a cancelled write cannot publish later. If replacement already
-happened, preserve its outcome for reconciliation after unlock.
-
-For a passphrase change, have KEYSTORE-01 authenticate the current
-snapshot with the old credential and encrypt the replacement with a
-fresh salt and new key. STORE-01 requests verification from KEYSTORE-01
-before committing. Keep the old file usable with the old credential until
-replacement succeeds. Scope rotation and reset to the intended store.
-No silent reset on authentication failure. A separate reset must identify
-the store, warn of permanent loss and require confirmation before discard.
-Never treat an unreadable store as a first run.
+Coordinate relock and commit so a cancelled write cannot publish later.
+If replacement already happened, preserve its outcome for reconciliation
+after unlock. A provider binding and a file can change independently.
+Exercise interruption on both sides of the replacement and verify which
+binding can open the committed file before cleanup. Never treat an
+unreadable store as a first run.
 
 ## File and recovery requirements
 
@@ -77,8 +64,9 @@ Use one versioned, authenticated snapshot in a private owned directory.
 Validate ownership, permissions and file type through trusted directory
 descriptors. Refuse links, unsafe paths and conflicting writers. Bound
 file size, format, lengths and key derivation costs before expensive work.
-Authenticate the public header, including version, algorithm, cost, salt
-and nonce binding. Encrypt item boundaries, formats, metadata and payloads.
+Authenticate the public header, including version, algorithm, nonce
+binding and any derivation parameters. Encrypt item boundaries, formats,
+metadata and payloads.
 Expose no item until the entire snapshot authenticates and validates.
 Exclude plaintext staging files, journals, thumbnails and search indexes.
 
@@ -97,8 +85,8 @@ source and verified replacement. Wrong credentials, tampering and truncation
 must leave the store closed and intact. Never fall back to plaintext.
 
 The file can reveal existence, size and update times. An older valid file
-can be replayed. A copied file permits offline passphrase guesses. Changing
-the passphrase cannot revoke old copies. Removal cannot promise physical
+can be replayed. Rotating credentials cannot revoke old copies.
+Removal cannot promise physical
 erasure from SSDs, journals, backups or snapshots. This protects stored
 content within those limits. X11 peers, compromised input and inspection
 of a running unlocked process remain outside that protection.
@@ -111,9 +99,10 @@ comparison with a single authenticated snapshot to bound recovery work
 and avoid multiple independently replaceable records. Measure the cost
 of rewriting it on each change.
 
-- Evaluate libsodium [Argon2id](https://doc.libsodium.org/password_hashing/default_phf)
-  and [XChaCha20-Poly1305](https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction)
-  with a fresh random nonce per write. Its interactive derivation baseline
+- Evaluate libsodium [XChaCha20-Poly1305](https://doc.libsodium.org/secret-key_cryptography/aead/chacha20-poly1305/xchacha20-poly1305_construction)
+  with a fresh random nonce per write. Compare password derivation only
+  if the chosen design needs it. For example, libsodium's interactive
+  [Argon2id baseline](https://doc.libsodium.org/password_hashing/default_phf)
   uses 64 MiB. The [capture lab](../verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md)
   allowed 4 MiB of locked memory. These measure different resources.
   Neither establishes whether derivation scratch is protected.

@@ -23,6 +23,11 @@ budget from one item up to 1 MiB, explicit mapped and locked budgets
 and a positive lifetime. The native owner derives
 page/guard charges and prepares protected storage before requesting payload.
 A full budget refuses new content without evicting an older or pinned item.
+At startup, the child reads the inherited soft memory-lock limit. A
+failed query stops startup. A finite lower limit caps total locked
+reservations across all items, including those awaiting cleanup.
+The configured budgets remain visible as configured. The owner still
+checks each OS lock. See the [production checks](../verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md).
 Memory protection/preflight failures refuse capture; failed cleanup retains its
 charge and terminates the child. EOF/logout attempts bounded native cleanup;
 only confirmed normal exit after requested stop establishes its clean result.

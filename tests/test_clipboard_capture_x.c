@@ -349,13 +349,15 @@ static void producer_loop(int input, int output)
 			counts.text++;
 			if (mode == 'p')
 				continue;
+			tracked[0] = request.requestor;
+			XSelectInput(display, request.requestor, StructureNotifyMask |
+				(mode == 'i' ? PropertyChangeMask : 0));
 			if (mode == 'i')
 			{
 				unsigned long length = 12288;
 
 				transfer = request;
 				chunk = 0;
-				XSelectInput(display, request.requestor, PropertyChangeMask);
 				XChangeProperty(display, request.requestor,
 					request.property, incr, 32, PropModeReplace,
 					(const unsigned char *)&length, 1);
@@ -1060,11 +1062,28 @@ static int memory_limits(const char *path)
 				wait_representations(producer, before, count + 1);
 				wait_format_item(&peer, count == 1 ? 2 : 6,
 					count == 1 ? 5 : 12, reply);
-				/* Reservation 1 was charged and retired. All available
-				 * memory must now be reusable by the same child. */
-				assert(reply[4] == 2 && reply[11] == 1 &&
+				/* Aggregate refusal precedes the first reservation. */
+				assert(reply[4] == 1 && reply[11] == 1 &&
 					reply[13] == (uint64_t)limit.rlim_cur);
 			}
+		}
+		if (count)
+		{
+			/* The stored original(s) consume the whole allowance.
+			 * A single new region fits only if existing usage is lost. */
+			uint64_t generation = reply[5];
+
+			before = producer_mode(producer, 'U');
+			wait_representations(producer, before, 1);
+			pause_ms(1100);
+			struct observed after = producer_mode(producer, '?');
+
+			assert(after.targets == before.targets + 1 &&
+				after.payloads == before.payloads);
+			control(&peer, CLIPBOARD_LIST, 0, 0, 0, reply);
+			assert(reply[2] == CLIPBOARD_OK && reply[4] == 1 &&
+				reply[5] == generation && reply[11] == 1 &&
+				reply[13] == (uint64_t)limit.rlim_cur);
 		}
 		stop_capture(peer, true);
 		printf("memlock=%llu three-format=%s subsequent-regions=%u\n",
@@ -1122,6 +1141,9 @@ int main(int argc, char **argv)
 		puts("clipboard capture: slow preparation cannot restart deadline");
 		return 0;
 	}
+	/* LIST can cancel an entered transfer. Observe destruction of the
+	 * text requestor at the producer before polling the child. */
+	wait_representations(producer, (struct observed){0}, 1);
 	wait_item(&peer, 5, first);
 	if (argc == 3)
 	{
@@ -1143,7 +1165,8 @@ int main(int argc, char **argv)
 		converted.payloads > repeated.payloads);
 	control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
 	assert(reply[11] == 1); /* Exact nonempty dedup, pinned survivor. */
-	producer_mode(producer, 'b');
+	repeated = producer_mode(producer, 'b');
+	wait_representations(producer, repeated, 1);
 	wait_item(&peer, 7, reply);
 	repeated = producer_mode(producer, 'b');
 	pause_ms(250);
@@ -1190,10 +1213,13 @@ int main(int argc, char **argv)
 	assert(converted.payloads == repeated.payloads);
 	control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
 	assert(reply[11] == 0);
-	producer_mode(producer, 'i');
+	repeated = producer_mode(producer, 'i');
+	wait_representations(producer, repeated, 1);
 	wait_item(&peer, 12288, reply);
 	empty_history(&peer);
-	producer_mode(producer, 'A'); /* Same-window ABA, fresh ordered token. */
+	/* Same-window ABA, fresh ordered token. */
+	repeated = producer_mode(producer, 'A');
+	wait_representations(producer, repeated, 1);
 	wait_item(&peer, 5, reply);
 	empty_history(&peer);
 	for (const char *mode = "tp"; *mode; mode++)
@@ -1218,7 +1244,8 @@ int main(int argc, char **argv)
 	 * history must refuse new capture before asking for payload bytes. */
 	for (char mode = '1'; mode <= '8'; mode++)
 	{
-		producer_mode(producer, mode);
+		repeated = producer_mode(producer, mode);
+		wait_representations(producer, repeated, 1);
 		wait_item(&peer, (size_t)(mode - '0'), reply);
 	}
 	struct observed full_before = producer_mode(producer, 'd');
@@ -1235,7 +1262,8 @@ int main(int argc, char **argv)
 	pause_ms(100);
 	control(&peer, CLIPBOARD_STATUS, 0, 0, 0, reply);
 	assert(reply[11] == 0);
-	producer_mode(producer, 'a');
+	repeated = producer_mode(producer, 'a');
+	wait_representations(producer, repeated, 1);
 	wait_item(&peer, 5, reply);
 	empty_history(&peer);
 	producer_mode(producer, 'p');
@@ -1258,9 +1286,10 @@ int main(int argc, char **argv)
 	} while (converted.payloads == repeated.payloads);
 	stop_capture(peer, true); /* EOF while its producer is actually entered. */
 	representation_tests(argv[1], producer);
-	producer_mode(producer, 'a');
+	repeated = producer_mode(producer, 'a');
 	peer = start_capture(argv[1], "300");
 	control(&peer, CLIPBOARD_STATE, 0, 0, CLIPBOARD_UNLOCKED, reply);
+	wait_representations(producer, repeated, 1);
 	wait_item(&peer, 5, first);
 	control(&peer, CLIPBOARD_PIN, first[4], first[5], 1, reply);
 	pause_ms(400);

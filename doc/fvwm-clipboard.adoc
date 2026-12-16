@@ -143,9 +143,12 @@ This command does not configure them or enable capture.
 Native allocations are page-rounded and include guard pages. Locked-memory
 charges and the owner process's resident memory are separate from the encoded
 payload budget. Each representation uses a separate protected mapping, so an
-item with multiple representations can require more locked memory. Configured
-budgets do not guarantee that the operating system will grant the required
-memory locks.
+item with multiple representations can require more locked memory.
+The *status* command reports configured budgets. At startup, the capture process
+limits its total locked-memory reservations to the smaller of its configured
+budget and the soft memory-lock limit it inherits. Retired items keep their
+reservations until cleanup finishes. Each memory lock must still succeed, so
+the available reservation budget does not guarantee a successful capture.
 
 Unknown or locked state blocks capture and history access. Existing history is
 retained while blocked, subject to its original expiry. A locker start or exit

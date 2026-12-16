@@ -98,6 +98,64 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 production clipboard protection and failure checks — #74
+
+Cam selected all six [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+profiles on December 15. The lead owns `codex/r1-clipboard-production-protection`
+from PR494. Exercise the production owner with the supervised read/write,
+closed and read-only access and zero-lock controls. Require readiness,
+actual child waits, matching nonroot identities and explicit cleanup for
+returning cases. Check process guards, preparation, wipe and cleanup
+failure handling and run the production child under four lock budgets
+on private Xvfb. Separate injected failures from OS observations.
+No live clipboard, credentials, dump collection, host policy changes,
+installed activation, persistence, #225 or release sign-off.
+
+Use the stopped drawing lab, private warm overlays and pinned offline
+BSD images. Check host capacity before dispatch. Two CPUs and up to
+4 GiB per job, 900 seconds for boot and 1,200 for execution. Allow
+one diagnosed correction per failure, stop on unexplained repeats.
+Lead owns `builddir/r1-clipboard-production-protection-20261215`
+and matching guest scratch through review. Reserve 200 GiB free,
+384 GiB aggregate preflight, 64 GiB allocated per disposable disk,
+256 MiB receipts and 128 MiB guest scratch per profile. Preserve failures
+and compact qualification evidence. Require shutdown, source and result
+checks, repository checks, separate review and signed integration.
+
+All four initial BSD runs failed the discovery-only assertion for
+an insufficient lock allowance. Per-region OS requests alone did not establish
+the required aggregate admission behavior. Correct the child to cap
+its existing total reservation budget at the inherited soft lock limit.
+Keep every native lock check and the independent OS refusal control.
+Require refusal before assigning an item and verify another original
+cannot enter once an existing item uses the allowance. Repeat the
+affected checks on all six guests. Keep configuration and controls
+unchanged. Explain the effective ceiling to clipboard manual readers.
+
+The capped OpenBSD AMD64 child passed the budget, cleanup and delay
+checks. The ordinary X peer then timed out in `wait_item`. Its LIST
+polls can cancel the transfer under observation. Give positive text
+transfers the producer completion check used for other originals and
+repeat this affected fixture with unchanged deadlines. Preserve the
+timeout and stop on another unexplained failure.
+
+[Qualification held](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md).
+Five guests passed all ten checks. All six passed the four production
+owner controls, policy, injected owner failures, aggregate admission,
+cleanup failure and delayed preparation. OpenBSD AMD64 hit the same
+ordinary X peer item deadline after producer synchronization. Stop at
+the correction limit. Keep the signed branch unmerged. A new bounded
+investigation needs the failing wait site, expected length, producer
+counts and last numeric reply without extra child requests. Preserve
+both assertions and the original BSD budget failures. All guests are
+stopped. Keep #74 open. Actual regional dump exclusion, optional
+persistence decisions, #225 and installed activation remain separate.
+
+Codex CLI 0.177.4. The lead integrated the manual from `temper_product`
+(Terra medium) and checked the aggregate correction with
+`temper_analyst` (Astra high). A separate `temper_reviewer` (Sol high)
+reviews the signed checkpoint. Backend settings remain unconfirmed.
+
 ## R1 independent clipboard protection review — #74
 
 Cam selected the independent [#74](https://github.com/gonz0w/fvwm-x/issues/74)

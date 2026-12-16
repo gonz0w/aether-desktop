@@ -15,6 +15,9 @@
 #include <unistd.h>
 #include "keystore_monocypher.h"
 #include "keystore_test_region.h"
+#ifdef KEYSTORE_OPENBSD_MEMORY
+#include "keystore_openbsd_memory.h"
+#endif
 
 /* Fixed public script, no real entry adapter. The driver starts a clean
  * worker before filling any slots. Only the worker maps the store and KDF
@@ -183,11 +186,14 @@ static bool check_marker(struct workspace *w, bool unlocked)
 /* The parent can revoke while the worker computes. A prepared candidate
  * never becomes live without a matching completion from this channel. */
 static bool exercise(struct workspace *w, void *matrix, void **slots,
-	size_t page, int input, int output)
+	size_t page, int input, int output, void *audit)
 {
 	unsigned generation = 1;
 	size_t i;
 
+#ifndef KEYSTORE_OPENBSD_MEMORY
+	(void)audit;
+#endif
 	for (i = 0; i < COUNT; i++)
 	{
 		const struct transaction *t = &script[i];
@@ -199,6 +205,10 @@ static bool exercise(struct workspace *w, void *matrix, void **slots,
 		if (!expect(input, (unsigned char)(i + 1)) ||
 			clock_gettime(CLOCK_MONOTONIC, &start) != 0)
 			return false;
+#ifdef KEYSTORE_OPENBSD_MEMORY
+		if (!openbsd_memory_check(audit))
+			return false;
+#endif
 		if (t->action == BAD_RECOVERY || t->action == DISCONNECT)
 			mono_relock(&w->live);
 		memcpy(&w->staged, &w->live, sizeof(w->staged));
@@ -243,6 +253,10 @@ static bool exercise(struct workspace *w, void *matrix, void **slots,
 			else
 				return false;
 		}
+#ifdef KEYSTORE_OPENBSD_MEMORY
+		if (!openbsd_memory_check(audit) || expired(&start))
+			return false;
+#endif
 		if (publish)
 			memcpy(&w->live, &w->staged, sizeof(w->live));
 		explicit_bzero(&w->staged, sizeof(w->staged));
@@ -296,10 +310,14 @@ static bool controls(struct workspace *w, void *matrix)
 	return true;
 }
 
-static bool worker(void **slots, size_t page, int input, int output)
+static bool worker(void **slots, size_t page, int input, int output,
+	const char *control)
 {
-	void *state = NULL, *matrix = NULL;
-	bool ok = false, locked = false;
+	void *state = NULL, *matrix = NULL, *audit = NULL;
+	bool ok = false;
+#ifndef KEYSTORE_OPENBSD_MEMORY
+	bool locked = false;
+#endif
 	size_t i;
 
 	alarm(120);
@@ -308,15 +326,40 @@ static bool worker(void **slots, size_t page, int input, int output)
 			goto done;
 	if (trial_map(&state, page, 0) || trial_map(&matrix, MATRIX, 0))
 		goto done;
+#ifdef KEYSTORE_OPENBSD_MEMORY
+	if (trial_map(&audit, openbsd_snapshot_bytes(), 0) ||
+		!openbsd_memory_start(audit, slots, COUNT, page, state,
+			matrix, MATRIX, control))
+		goto done;
+	if (control)
+	{
+		ok = true;
+		goto done;
+	}
+#else
+	(void)control;
 	/* Measure process coverage separately. Only public fixtures may
 	 * proceed on a platform without a working whole-process lock. */
 	locked = mlockall(MCL_CURRENT | MCL_FUTURE) == 0;
 	printf("worker whole-lock=%d errno=%d public-only=1\n",
 		locked, locked ? 0 : errno);
-	if (fflush(stdout) != 0 || !controls(state, matrix) ||
-		!send_code(output, 'Y'))
+#endif
+	if (fflush(stdout) != 0 || !controls(state, matrix))
 		goto done;
-	ok = exercise(state, matrix, slots, page, input, output);
+#ifdef KEYSTORE_OPENBSD_MEMORY
+	if (!openbsd_memory_check(audit))
+		goto done;
+#endif
+	if (!send_code(output, 'Y'))
+		goto done;
+	ok = exercise(state, matrix, slots, page, input, output, audit);
+#ifdef KEYSTORE_OPENBSD_MEMORY
+	if (ok && openbsd_memory_check(audit))
+		printf("checked before-use=%zu completion=%zu final=ok\n",
+			COUNT, COUNT);
+	else
+		ok = false;
+#endif
 done:
 	if (state && trial_release(state, page))
 		ok = false;
@@ -325,8 +368,15 @@ done:
 	for (i = 0; i < COUNT; i++)
 		if (slots[i] && trial_release(slots[i], page))
 			ok = false;
+#ifndef KEYSTORE_OPENBSD_MEMORY
 	if (locked && munlockall())
 		ok = false;
+#else
+	if (ok && !control && !openbsd_memory_check(audit))
+		ok = false;
+	if (audit && trial_release(audit, openbsd_snapshot_bytes()))
+		ok = false;
+#endif
 	return ok;
 }
 
@@ -396,6 +446,7 @@ static bool deny_lock(size_t page)
 int main(int argc, char **argv)
 {
 	long size = sysconf(_SC_PAGESIZE);
+	const char *control = NULL;
 	struct rlimit core;
 	void *slots[COUNT] = {0};
 	int command[2], reply[2], status;
@@ -418,7 +469,13 @@ int main(int argc, char **argv)
 		puts("zero-limit=refused before-worker=1");
 		return 0;
 	}
-	if (argc != 1 || pipe(command) || pipe(reply))
+#ifdef KEYSTORE_OPENBSD_MEMORY
+	if (argc == 2)
+		control = argv[1];
+	if (setvbuf(stdout, NULL, _IONBF, 0) != 0)
+		return 1;
+#endif
+	if ((argc != 1 && !control) || pipe(command) || pipe(reply))
 		return 1;
 	for (i = 0; i < COUNT; i++)
 		if (trial_map(&slots[i], page, 1))
@@ -430,11 +487,12 @@ int main(int argc, char **argv)
 	{
 		close(command[1]);
 		close(reply[0]);
-		_exit(worker(slots, page, command[0], reply[1]) ? 0 : 1);
+		ok = worker(slots, page, command[0], reply[1], control);
+		_exit(ok && fflush(stdout) == 0 ? 0 : 1);
 	}
 	close(command[0]);
 	close(reply[1]);
-	ok = drive(slots, page, &command[1], reply[0]);
+	ok = control || drive(slots, page, &command[1], reply[0]);
 	if (command[1] >= 0)
 		close(command[1]);
 	close(reply[0]);
@@ -452,6 +510,11 @@ done:
 	{
 		fprintf(stderr, "FAIL prototype transaction or cleanup\n");
 		return 1;
+	}
+	if (control)
+	{
+		puts("control cleanup=ok");
+		return 0;
 	}
 	printf("page=%zu matrix=%u controls=ok no-recovery=denied\n",
 		page, (unsigned)MATRIX);

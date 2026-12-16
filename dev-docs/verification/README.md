@@ -1,5 +1,10 @@
 # Verification reports
 
+- [OpenBSD worker memory](VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+  records the failed whole-process request, the corrected writable
+  mapping checks and 44 public transactions on ARM64 and emulated
+  AMD64. Physical entry and production acceptance remain open.
+
 - [Native Monocypher prototype](VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
   records 132 scripted transactions and 48 entry denials on six
   profiles. OpenBSD refused whole-process locking. Trusted entry

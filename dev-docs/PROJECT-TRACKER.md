@@ -98,6 +98,55 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD keystore memory — #74
+
+[Both OpenBSD 8.0 guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+the corrected writable-memory trial. The original whole-process call
+still failed. Both locked all current writable mappings including
+the 8 MiB stack, verified future locking and reported zero unwired
+writable bytes at the checkpoints. All 44 transactions passed and
+both guests rejected insufficient stack allowance and a lost page
+lock. No new privilege, higher lock limit or lower KDF cost. AMD64
+used emulation. Retain the initial failed ARM64 controls as evidence.
+
+Next, qualify the bounded worker and entry handoff under cancellation,
+crash and memory pressure. Check stack erasure and all copies separately.
+The [physical entry gates](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
+and #225 continuity remain open on all six profiles. Keep optional
+storage disabled and #74 open.
+
+Cam requested the [OpenBSD worker follow-up](verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+on December 16. Lead owns this test-only slice of draft PR497 from
+`673463577`. Reproduce the whole-lock failure, account for reserved and
+writable mappings and require protection of the active stack, scratch,
+state, inputs and unchanged 64 MiB matrix before any public transaction.
+Check refusal under insufficient limits, map coverage through use and
+cleanup, and the 22 scripted transactions on OpenBSD 8.0 ARM64 and
+emulated AMD64. Keep the original lock budget and privileges. No live
+input, credentials, production dependency, persistent records, WM or
+#225 changes, other platforms, release qualification or merge.
+
+ARM64 first recorded a 45,056-byte wired part of the active stack
+while querying the map into that stack. The stack-denial and lost-page
+controls failed. Reject that run as protection evidence. Use the
+diagnosed fixture correction to isolate the observation buffer in
+its own explicitly locked and concealed mapping. Require consistent
+stack coverage and both denial controls. Retain the initial archive
+and diagnostics. Use the corrected source for AMD64.
+
+Lead owns `builddir/r1-keystore-openbsd-20261216` and disposable offline
+guests. Reuse pinned inputs. Check capacity before launch. Allow two
+CPUs, 4 GiB RAM, 128 MiB scratch and 256 MiB receipts per profile.
+Bound each disk to 64 GiB, aggregate storage to 384 GiB with 200 GiB
+reserve, boot to 360 seconds and run to 600. One run per profile
+and one correction for a diagnosed fixture fault. Stop and record
+unexplained failures. Preserve evidence through #74. Retire only
+disposable images after review, verified shutdown, backing and handle
+checks. Verify frozen source, receipts, links, lint, repository checks,
+whitespace and separate signed-candidate review. Codex CLI 0.177.4.
+Lead integrates the coupled probe and evidence. Select `temper_reviewer`
+for review. Backend settings unconfirmed.
+
 ## R1 Monocypher prototype and entry boundary — #74
 
 [The prototype and six receipts](verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
@@ -109,7 +158,7 @@ fixture corrections. Both OpenBSD guests locked the regions but
 refused whole-process locking. Linux and FreeBSD accepted the call.
 AMD64 used emulation. **Trusted entry remains unqualified on all six.**
 
-Next, account for stack and scratch protection under the OpenBSD limits.
+The OpenBSD trial above follows up on stack and scratch protection.
 Require [independent platform evidence](decisions/KEYSTORE-ENTRY-2026-12-16.md#evidence-required-from-a-platform-adapter)
 for a recognizable transition, exclusive I/O and #225 continuity.
 Keep trusted recovery display, accessible feedback, interruption,

@@ -1,5 +1,9 @@
 # Verification reports
 
+- [KeePassXC reauthorization](VERIFICATION-2026-12-16-KEEPASSXC.md)
+  records private guest trials of separate prompts and same-client
+  access after local revocation.
+
 - [KEYSTORE-01 synthetic provider trial](VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
   records six scripted passes, four private bus passes and the gaps
   in real provider coverage.

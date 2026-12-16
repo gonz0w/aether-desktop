@@ -98,6 +98,54 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 KeePassXC qualification — #74
+
+[KeePassXC did not qualify](verification/VERIFICATION-2026-12-16-KEEPASSXC.md).
+Both Ubuntu 24.04 and FreeBSD 15.1 architectures and OpenBSD 8.0
+AMD64 returned the marker to the same client without fresh approval
+after local revocation. Cancellation denied a separate process in
+all five runs. OpenBSD ARM64 registered the service but the provider
+exited before the first request. The corrected diagnostic captured
+SIGSEGV. Stop there with the cause unresolved. The [guest records](verification/VERIFICATION-2026-12-16-KEEPASSXC.json)
+retain the distinction. No configuration qualifies. Keep persistence
+off and #74 open. Evaluate enforceable fresh approval in a dedicated
+wallet before selecting any adapter. Do not require users to override
+a remembered approval on every dialog.
+
+Cam selected isolated KeePassXC trials on all six profiles on December
+16. Lead owns PR497 evidence from `433ce0125`. Provision disposable
+guests with signed distribution packages, private homes, Xvfb, buses
+and only public test records. Check the installed feature and owner,
+approval, cancellation or refusal, same-client freshness after local
+revocation with KeePassXC open and separate caller isolation. Stop the
+candidate on ambiguous freshness or unauthorized access. Report actual
+observations and unavailable cases by profile. No user data or user
+services, host package changes, real credentials, production adapter,
+persistence activation, merge or #225 work. Keep #74 open. Require
+receipt, repository, link and separate signed-candidate review.
+
+Lead owns `builddir/r1-keepassxc-20261216`, matching disposable guests
+and `fvwm74-kpxc-20261216-*` containers. Allow 64 GiB per disk, 8 GiB
+per container, 384 GiB total, 200 GiB reserve, 256 MiB receipts per
+profile. Check capacity before launch, two CPUs and 4 GiB per guest.
+Bound provisioning and testing separately to 1,800 seconds each.
+One attempt per stage and one diagnosed correction per profile.
+Retain compact evidence through #74, retire disposable layers after
+review, shutdown, ownership, backing and handle checks. Codex CLI
+0.177.4, `temper_implementer` for a bounded test client and
+`temper_reviewer` for final review. Sol high selected. Backend settings
+remain unconfirmed.
+
+The first Ubuntu ARM64 compile caught a diagnostic write result.
+The subsequent setup exposed a distinct per-client item lock on an
+open collection. The corrected fixture requested Unlock and completed
+the provider prompt before checking the public marker. Both FreeBSD
+preflights checked a nonexistent /home. Both ran after narrowing that check.
+The OpenBSD ARM64 startup report lost the provider exit code before
+the first request. The single corrected observation recorded explicit
+process status and limits. The 180-second boot cap kept the preflight
+within budget. No completed approval exercise was repeated.
+
 ## R1 synthetic provider trial — #74
 
 [All six guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
@@ -105,8 +153,8 @@ ordinary provider-free capture and scripted approval. Linux and FreeBSD
 also distinguished a late reply from the former bus owner. Both OpenBSD
 images lacked the bus daemon. No candidate provider was present on any
 guest. [Guest records](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.json)
-cover the synthetic cases only. Next, verify actual fresh approval and
-caller isolation on provisioned, isolated guests. Keep storage off.
+cover the synthetic cases only. The later KeePassXC trial above used
+separately provisioned guests. Keep storage off.
 
 Cam selected the [six-profile trial](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md#smallest-useful-trial)
 on December 16. Lead owns execution and evidence from PR497 head
@@ -173,8 +221,8 @@ and cancellation or failure during disable.
 The lead owns the [provider comparison](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
 in the same draft. Compare authorization, access scope, recovery and
 packaging for Linux, FreeBSD and OpenBSD on AMD64 and ARM64. This is
-a source review. No provider has qualified. Next, verify fresh approval
-with an already open provider and an unchanged client after relock.
+a source review. No provider has qualified. The subsequent KeePassXC
+results rule out the tested confirmation flow for the same client.
 Resolve protected recovery input, rotation, migration, expiry across
 clock changes and backend selection before persistence.
 Keep session defaults, sensitive exclusions and metadata controls.

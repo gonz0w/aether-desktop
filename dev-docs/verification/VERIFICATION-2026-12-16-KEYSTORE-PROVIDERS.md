@@ -3,9 +3,10 @@
 December 16, 2026 · [#74](https://github.com/gonz0w/fvwm-x/issues/74) ·
 [KEYSTORE-01](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
 
-**No provider qualifies on documentation alone.** Test an already
-configured KeePassXC Secret Service with access confirmation first.
-It offers both a selectable group and an approval dialog. The decisive
+**No provider qualifies on documentation alone.** The later
+[KeePassXC trial](VERIFICATION-2026-12-16-KEEPASSXC.md) ruled out the
+tested default confirmation flow. The first candidate offered both a
+selectable group and an approval dialog. The decisive
 question is whether the same running client gets fresh authorization
 after FVWM-X relocks while the provider stays open. Keep a dedicated
 KWallet as a second candidate. Do not enable persistence on the strength
@@ -28,8 +29,8 @@ They do not identify the configuration of an installed machine.
 | OpenBSD 8.0 | The [GNOME Keyring](https://openports.pl/path/x11/gnome/keyring) and [KWallet KF6](https://openports.pl/path/devel/kf6/kwallet) ports list both architectures. The [KeePassXC port](https://raw.githubusercontent.com/openbsd/ports/master/security/keepassxc/Makefile) requests Secret Service support. | The 8.0 binary indexes for both architectures were unavailable during this review. Verify release packages and actual feature flags before testing. |
 
 The [subsequent synthetic trial](VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
-found no configured provider on any of the six guests. Actual provider
-approval remains untested. The KeePassXC guide covers 2.8.0. The Noble listing
+found no configured provider on the initial images. The KeePassXC
+trial used separate, provisioned guests. The guide covers 2.8.0. The Noble listing
 and FreeBSD port reviewed here use 2.7.x. Check installed behavior
 before relying on the guide. Evaluate KeePassXC only in its role as
 an existing desktop Secret Service. Never open a password database
@@ -48,7 +49,7 @@ Never substitute a locally invented password when a provider fails.
 
 | Candidate | What the documentation establishes | Disposition for #74 |
 | --- | --- | --- |
-| KeePassXC as the existing Secret Service | The [user guide](https://keepassxc.org/docs/KeePassXC_UserGuide) describes an exposed group including its descendants, optional confirmation and the effect of a new client process on prompting. Only one service owns the bus name at a time. | First trial with a dedicated empty group and synthetic records. Check the same client before and after revocation. A prompt from a new command-line client cannot prove this. Never displace another provider. |
+| KeePassXC as the existing Secret Service | The [user guide](https://keepassxc.org/docs/KeePassXC_UserGuide) describes an exposed group including its descendants, optional confirmation and the effect of a new client process on prompting. Only one service owns the bus name at a time. | The default approval was reusable after local revocation in the completed trials. A prompt from a new command-line client cannot prove this. Never displace another provider. |
 | KWallet | [KDE access control](https://docs.kde.org/trunk_kf6/en/kwalletmanager/kwalletmanager/wallet-access-control.html) describes application policies and wallet-wide access. | Exclude shared wallets. Test a dedicated wallet only if the installed API can require fresh approval. Check the native interface and any Secret Service bridge separately. |
 | GNOME Keyring | The [GNOME security FAQ](https://wiki.gnome.org/Projects/GnomeKeyring/SecurityFAQ) describes login unlock and same-user access to unlocked secrets. | Reject the ordinary login collection as the sole authorization mechanism. A separate collection still needs evidence of caller isolation and fresh approval. |
 

@@ -8,7 +8,8 @@ December 16, 2026 · [#74](https://github.com/gonz0w/fvwm-x/issues/74) ·
 and the separate scripted approval test.** Four also distinguished a
 late reply from a former owner on a private D-Bus. Neither OpenBSD
 image had `dbus-daemon`. No guest had a candidate credential provider.
-Fresh approval by a real provider remains unverified on every profile.
+The [later KeePassXC trial](VERIFICATION-2026-12-16-KEEPASSXC.md) used
+separately provisioned guests to test approval.
 Keep optional storage off and ordinary history session-only.
 
 | Guest | Execution | Capture | Scripted policy | Private bus and libdbus |
@@ -126,7 +127,7 @@ the container with exit 137 and no OOM flag.
 
 ## Remaining decision
 
-The next useful evidence is an isolated, configured KeePassXC Secret
+The next stage selected an isolated, configured KeePassXC Secret
 Service with a dedicated synthetic group. Observe the same client
 after FVWM-X revocation while the provider remains open. Require new
 approval on the next explicit request and isolation from a second

@@ -98,6 +98,51 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 Monocypher prototype and entry boundary — #74
+
+[The prototype and six receipts](verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+cover 132 scripted transactions, 48 synthetic entry denials and six
+zero-limit refusals. The corrected worker preserved the encrypted
+marker through change and recovery, rejected stale results and
+discarded a candidate on channel loss. The two OpenBSD builds needed
+fixture corrections. Both OpenBSD guests locked the regions but
+refused whole-process locking. Linux and FreeBSD accepted the call.
+AMD64 used emulation. **Trusted entry remains unqualified on all six.**
+
+Next, account for stack and scratch protection under the OpenBSD limits.
+Require [independent platform evidence](decisions/KEYSTORE-ENTRY-2026-12-16.md#evidence-required-from-a-platform-adapter)
+for a recognizable transition, exclusive I/O and #225 continuity.
+Keep trusted recovery display, accessible feedback, interruption,
+bounded allocation, durable storage, dependency review and physical
+qualification open. No production adoption. Storage stays off.
+
+Cam selected an uninstalled [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+prototype and six-profile entry work on December 16. Lead owns draft
+PR497 from `36e4860ce`. Integrate native Argon2id and authenticated
+wrapping with session revocation, one bounded worker, protected memory
+and verified cleanup. Use public fixture inputs and disposable keys.
+Test explicit setup, unlock, normal change, optional recovery, invalid
+input and interrupted publication. Evaluate platform entry refusal with
+real disposable terminal descriptors and an isolated synthetic handoff.
+Keep trusted input, display, accessibility and verified #225 return
+as separate acceptance gates. Never prompt, use live devices or
+credentials, grant privileges, install dependencies or alter the WM.
+No saved user records, deployment, #225 changes or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-monocypher-20261216`, guest scratch and
+receipts. Reuse pinned Monocypher 4.0.3 and the prior isolated profiles.
+Check capacity before launch. Allow 128 MiB guest scratch, 256 MiB
+receipts per profile, two CPUs and 4 GiB per guest, 64 GiB per disk,
+384 GiB aggregate and 200 GiB reserve. Bound warm boot to 900 seconds,
+OpenBSD to 360 and each trial to 600. One run and one diagnosed fixture
+correction per profile. Preserve unexplained failures and stop affected
+work. Retain compact evidence through #74. Retire disposable disks
+after review, shutdown, backing and handle checks. Verify frozen
+sources, receipts, links, repository, lint, whitespace and separate
+signed-candidate review. Codex CLI 0.177.4. Select `temper_implementer`
+for bounded prototype components and `temper_reviewer` for review.
+Backend settings unconfirmed.
+
 ## R1 Argon2 workspace and trusted entry — #74
 
 [Both native candidates passed the matrix checks](verification/VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md).
@@ -106,10 +151,9 @@ locking. The six profiles passed 54 synthetic handoff cases. AMD64
 used emulation. **No trusted entry path qualified.** No test supplied
 a trusted local session. Require a reviewed platform mechanism and the
 [physical checklist](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
-before collecting credentials. Keep storage off. Monocypher is the
-recommended next prototype because allocation precedes invocation.
-Review the remaining copies, worker lifetime and interruption first.
-No implementation has been adopted.
+before collecting credentials. Keep storage off. The comparison
+recommended Monocypher for the prototype above because allocation
+precedes invocation. No implementation has been adopted.
 
 Cam requested the next [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
 comparison on December 16. Lead owns draft PR497 from `db5f1196a`.

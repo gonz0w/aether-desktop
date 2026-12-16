@@ -1,5 +1,10 @@
 # Verification reports
 
+- [Native Monocypher prototype](VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+  records 132 scripted transactions and 48 entry denials on six
+  profiles. OpenBSD refused whole-process locking. Trusted entry
+  remains unqualified on all six.
+
 - [Native Argon2 workspace and entry](VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md)
   compares caller-controlled memory in libargon2 and Monocypher
   on all six profiles. The synthetic handoff passed. A trusted

@@ -3,7 +3,7 @@
 **Proposed design for review, December 16, 2026.** This walkthrough is for
 a person using the optional saved clipboard store. The selected policy lives
 in [KEYSTORE-01](KEYSTORE-01-2026-12-16.md#credentials-and-recovery), and
-the [tracker](../PROJECT-TRACKER.md#r1-protected-entry-and-cryptography-comparison--74)
+the [tracker](../PROJECT-TRACKER.md#r1-monocypher-prototype-and-entry-boundary--74)
 owns the remaining work. No entry mechanism has been selected or qualified.
 
 The person needs to recognize a genuine, protected entry path before typing
@@ -176,6 +176,30 @@ limits at minus one, exact and plus one. Require proof of locked memory,
 dump exclusion and wiping through failure and recovery on every target.
 Keep the [credential policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
 and session-only defaults if any condition cannot be met.
+
+### Evidence required from a platform adapter
+
+The [private terminal trial](../verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+tests refusal. Treat Linux VT state, the FreeBSD active VT number and
+OpenBSD display type as observations only. A terminal or console identity
+cannot tell a person which program controls the screen.
+
+Keep two checks separate in an eventual adapter.
+
+1. Before accepting any input, require an explicit, current request,
+   a known unlocked session and a user-recognizable platform transition
+   to exclusive input and output for the intended seat. Reserve protected
+   memory first. If any evidence is missing, stop before asking for input.
+2. Invalidate authority immediately on loss of exclusivity, cancellation,
+   a changed generation or unknown session state. Before publishing any
+   result, verify the return to the original unlocked session against the
+   same outstanding request. A fresh desktop unlock cannot restore it.
+
+For each OS and architecture, record the platform that supplies each
+observation, how the person recognizes it, and the outcome of losing
+it during setup, unlock, change and recovery. The test's synthetic
+evidence flags are neither a source of authority nor a proposed IPC
+interface. Never accept trust assertions from the requesting consumer.
 
 ### Physical qualification still required
 

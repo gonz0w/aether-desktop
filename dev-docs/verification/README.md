@@ -1,5 +1,9 @@
 # Verification reports
 
+- [KEYSTORE-01 cryptography comparison](VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
+  compares libsodium and Go wrapping, base library interfaces and
+  memory locking across six profiles. Protected entry remains open.
+
 - [Native OS credentials for KEYSTORE-01](VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md)
   compares account checks and persistent key protection on all six
   profiles. No reviewed combination qualified. Cam then approved a

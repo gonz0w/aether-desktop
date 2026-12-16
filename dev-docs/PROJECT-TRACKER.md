@@ -98,6 +98,46 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 protected entry and cryptography comparison — #74
+
+[All 36 synthetic processes](verification/VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
+agreed on the public wrapping and passed refusal controls. All six
+profiles could lock a separate 64 MiB mapping. Neither library proved
+protection of its own derivation workspace. Defer adoption. AMD64
+used emulation. The [entry proposal](decisions/KEYSTORE-ENTRY-2026-12-16.md)
+requires an independently recognizable path outside shared X11.
+Next, evaluate trusted entry and native allocation callbacks with
+synthetic data. Prove lock, dump exclusion, wiping and cancellation
+before credential collection. Keep storage disabled.
+
+Cam requested the [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+entry design and six-profile comparison on December 16. Lead owns
+draft PR497 from `dae77ec6d`. Walk through explicit setup, unlock,
+change, recovery, cancellation, lost authority and safe refusal from
+the clipboard user’s perspective. Specify trusted input and display, bounded handoff,
+copies, cleanup and the help needed before any prompt can ship.
+Compare public synthetic derivation and authenticated wrapping in the
+retained libsodium SDK and Go, and check native C API coverage on
+Linux, FreeBSD and OpenBSD, AMD64 and ARM64. Require matching outputs,
+negative controls, repeated costs, provenance and protection gaps.
+No real secrets, live prompts, product wiring, new installed apps,
+dependency adoption, #225 changes, activation or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-crypto-20261216` and isolated scratch.
+Reuse pinned SDKs, local modules, existing Linux images and private BSD
+guests. Check capacity before launch. Allow two CPUs and 4 GiB per
+guest, 384 GiB aggregate image budget, 200 GiB reserve, 64 GiB per
+disk, 2 GiB host build cache, 256 MiB evidence and 128 MiB guest scratch
+per profile. Bound warm boot to 900 seconds, OpenBSD to 360 and each
+trial to 600 seconds. One attempt and one diagnosed fixture correction
+per profile. Stop on unexplained failure or resource refusal. Retain
+compact evidence through #74. Retire owned temporary disks after
+review, shutdown, backing and handle checks. Verify frozen sources,
+receipts, repository, lint, links and whitespace. Require separate
+signed-candidate review. Codex CLI 0.177.4. Select `temper_implementer`
+for the probes, `temper_product` for the task walkthrough and
+`temper_reviewer` for review. Backend settings remain unconfirmed.
+
 ## R1 dedicated keystore passphrase — #74
 
 On December 16 Cam approved a [dedicated native keystore passphrase](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
@@ -115,8 +155,8 @@ manifest comparison and separate signed-candidate review. Codex CLI
 0.177.4. Select `temper_product` for supporting documents and
 `temper_reviewer` for review. Backend settings unconfirmed.
 
-Next, specify protected entry, the native handoff and resource limits.
-Compare key derivation and wrapping before selecting a backend. Keep
+The entry and wrapping evaluation above follows this decision.
+Protected handoff and full resource limits remain open. Keep
 [#74](https://github.com/gonz0w/fvwm-x/issues/74) open and storage off.
 No production prompt, credential collection, dependency adoption, guest
 rerun, #225 change or merge in this decision.

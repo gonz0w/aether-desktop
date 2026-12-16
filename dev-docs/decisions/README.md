@@ -4,6 +4,8 @@
   keystore architecture and offline recovery choice. Optional storage
   uses a dedicated passphrase independent of the OS login password.
   Third-party apps are excluded. The clipboard is the first consumer.
+  The [entry proposal](KEYSTORE-ENTRY-2026-12-16.md) specifies when to
+  refuse a prompt and how to handle a pending request.
   [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
   requires explicit saves with user-chosen expiry and separate limits.
 

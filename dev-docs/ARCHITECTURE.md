@@ -61,7 +61,9 @@ implementation. Optional storage requires the native keystore and a
 [dedicated keystore passphrase](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
 independent of the OS login password. Third-party applications and
 desktop keyring services are excluded. Session-only history works
-without the keystore.
+without the keystore. The [entry proposal](decisions/KEYSTORE-ENTRY-2026-12-16.md#proposed-native-boundary)
+keeps input off the shared X11 display and binds the handoff to a
+single pending request. No protected path has qualified.
 
 The approved [shared desktop scope](decisions/DESKTOP-EXPLORATION-2026-10-06.md)
 extends queued CFG/IPC/SESSION/FILE contracts: bounded provider capabilities and

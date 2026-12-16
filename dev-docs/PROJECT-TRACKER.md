@@ -98,6 +98,47 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 Argon2 workspace and trusted entry — #74
+
+[Both native candidates passed the matrix checks](verification/VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md).
+All 36 public derivations matched. Twelve zero-limit controls refused
+locking. The six profiles passed 54 synthetic handoff cases. AMD64
+used emulation. **No trusted entry path qualified.** No test supplied
+a trusted local session. Require a reviewed platform mechanism and the
+[physical checklist](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
+before collecting credentials. Keep storage off. Monocypher is the
+recommended next prototype because allocation precedes invocation.
+Review the remaining copies, worker lifetime and interruption first.
+No implementation has been adopted.
+
+Cam requested the next [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+comparison on December 16. Lead owns draft PR497 from `db5f1196a`.
+Measure libargon2 callbacks and Monocypher caller memory against the
+same public vector on all six profiles. Check actual matrix size, lock,
+dump policy, wipe before release and refusal. Assess the
+[trusted entry gates](decisions/KEYSTORE-ENTRY-2026-12-16.md) separately.
+Check a public, bounded two-process handoff, cancellation, stale replies
+and refusal without a trusted seat. Record missing platform, physical
+and #225 evidence. Never collect secrets, switch devices or sessions,
+install apps, grant device access or adopt a dependency. No live prompt,
+product activation, #225 implementation or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-argon2-20261216`, pinned source and
+isolated guest scratch. Check capacity before launch. Allow 16 MiB
+downloads per source, 128 MiB guest scratch, two CPUs and 4 GiB per
+guest, 64 GiB per disk, 384 GiB aggregate image budget, 200 GiB reserve
+and 256 MiB receipts per profile. Reuse the prior Linux images, warm
+FreeBSD overlays and pinned OpenBSD 8.0 guests. Bound warm boot to
+900 seconds, OpenBSD to 360 and each comparison to 600. One attempt
+and one diagnosed fixture correction per profile. Stop on unexplained
+failure, missing authority or resource refusal. Retain small evidence
+through #74. Retire disposable disks after review, shutdown, ownership,
+backing and handle checks. Verify hashes, receipts, links, repository,
+lint, whitespace and separate signed review. Codex CLI 0.177.4. Select
+`temper_implementer` for standalone public probes, `temper_product` for
+the physical checklist and `temper_reviewer` for separate review.
+Backend settings unconfirmed.
+
 ## R1 protected entry and cryptography comparison — #74
 
 [All 36 synthetic processes](verification/VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
@@ -106,9 +147,9 @@ profiles could lock a separate 64 MiB mapping. Neither library proved
 protection of its own derivation workspace. Defer adoption. AMD64
 used emulation. The [entry proposal](decisions/KEYSTORE-ENTRY-2026-12-16.md)
 requires an independently recognizable path outside shared X11.
-Next, evaluate trusted entry and native allocation callbacks with
-synthetic data. Prove lock, dump exclusion, wiping and cancellation
-before credential collection. Keep storage disabled.
+The native callback and entry trials above extend this comparison.
+Prove lock, dump exclusion, wiping and cancellation before credential
+collection. Keep storage disabled.
 
 Cam requested the [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
 entry design and six-profile comparison on December 16. Lead owns

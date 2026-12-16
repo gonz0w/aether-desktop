@@ -1,5 +1,10 @@
 # Verification reports
 
+- [Native Argon2 workspace and entry](VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md)
+  compares caller-controlled memory in libargon2 and Monocypher
+  on all six profiles. The synthetic handoff passed. A trusted
+  physical entry path remains unavailable.
+
 - [KEYSTORE-01 cryptography comparison](VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
   compares libsodium and Go wrapping, base library interfaces and
   memory locking across six profiles. Protected entry remains open.

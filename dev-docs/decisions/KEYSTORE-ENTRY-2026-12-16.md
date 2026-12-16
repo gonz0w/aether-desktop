@@ -176,3 +176,28 @@ limits at minus one, exact and plus one. Require proof of locked memory,
 dump exclusion and wiping through failure and recovery on every target.
 Keep the [credential policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
 and session-only defaults if any condition cannot be met.
+
+### Physical qualification still required
+
+**Do not enable protected entry yet.** The current six-profile jobs are
+noninteractive and have no trusted session. Their public two-process
+handoff can exercise protocol behavior, but cannot qualify a prompt or
+physical input path. See the
+[Argon2 and entry report](../verification/VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md).
+
+Before adoption, qualify each supported OS and architecture on the
+relevant physical input and display environment using public markers only.
+Record unavailable environments separately. The review must establish each
+of the following for the actual platform and session.
+
+- A person deliberately switches to the entry session and recognizes a
+  reviewed platform sign of authenticity independent of application pixels.
+- Input and output are exclusive for the intended seat and entry session.
+  A false prompt, wrong seat, invalid or unknown lock state, cancellation
+  or channel loss safely ends the request and rejects late results.
+- The person can verify return to the intended unlocked session. A lock or
+  uncertain state during the switch cancels entry.
+- Recovery key display and confirmation use the trusted path. Keyboard
+  operation and accessible non-secret feedback work without exposing input.
+
+No shortcut, device switch or platform indicator has been approved here.

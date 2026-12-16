@@ -1,5 +1,9 @@
 # Verification reports
 
+- [KEYSTORE-01 credential providers](VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
+  compares provider contracts and package evidence for Linux, FreeBSD
+  and OpenBSD. Runtime qualification remains open.
+
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
 
 - [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.

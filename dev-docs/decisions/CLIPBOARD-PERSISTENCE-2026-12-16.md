@@ -1,6 +1,6 @@
 # Optional encrypted clipboard storage
 
-**Architecture and credentials approved, retention proposed, December 16, 2026.**
+**Architecture, credentials and saved retention approved, December 16, 2026.**
 Cam selected [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) for key custody
 and authorized operations. The clipboard is the first consumer. STORE-01
 owns the encrypted records and recovery under the same
@@ -24,32 +24,64 @@ before resuming. Installed capture remains off pending that work and
 installed acceptance. Keep [today's controls](../../doc/fvwm-clipboard.adoc)
 metadata-only. Saving grants no permission to restore, paste or export.
 
-## Proposed choices
+## Saved item retention
 
-Cam still needs to decide which items survive logout. The proposal is
-to save one eligible item only on an explicit request and keep that
-copy until removed or cleared. Missing a secret hint would then cause
-no automatic disk write. Keeping new captures only through their original
-expiry would often leave little time to reopen them.
+Cam chose explicit saves with **a user-selected expiry for each save**.
+This replaces the suggestion to keep saved copies until removed. An item
+can survive logout only through that deadline. Copying or pinning never
+saves it. Refuse a missing, invalid or elapsed expiry. The session
+original stays on its existing clock. Clearing either collection affects
+only that collection.
+
+Give saved items their own **32 items, 1 MiB total encoded originals,
+32 KiB per item** across all formats. At capacity, automatically remove
+the oldest saved item on a successful save. This replaces the proposed
+full-store refusal. Count by successful save order, independent of
+capture time, access, pins and expiry order.
+
+Every time the user disables storage, ask whether to **keep or delete**
+the saved items. This replaces automatic retention on disable. Keeping
+relocks the store and preserves the encrypted file with its deadlines.
+Deleting requires a clear destructive choice for this store only.
+Revoke access and recheck the target before removal. Explain
+the deletion limits below. Cancellation leaves the setting and contents
+unchanged. A failed or uncertain deletion must be reported as such.
+Disabling storage never changes the user's OS login or other stores.
 
 Apply the [approved credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
 to any saved items. The OS provider is required only for optional storage.
 If it cannot authorize the request, keep the store closed and preserve it.
 
-## Proposed behavior
+## Implementation and acceptance checks
 
 Keep saved items separate from session history. Identify the destination
 and lifetime before saving. Check the exact live item and generation,
 eligibility, expiry, capacity and both unlock states before committing.
 Refuse stale or incomplete requests. Never queue a save for later unlock.
 Preserve the original UTF-8, PNG and literal URI representations together.
-Do not decode images or follow links. For comparison, cap a saved snapshot
-at 32 items, 1 MiB of originals and 32 KiB per item across formats.
-Refuse a full store without evicting another saved item. Account for
-simultaneous session, save and replacement costs separately.
-Give session and saved removal and clear operations distinct scopes.
-Disabling storage relocks it and leaves the encrypted file intact.
-Explain how to discard it separately.
+Do not decode images or follow links. Account for simultaneous session,
+save and replacement costs separately.
+
+Authenticate save order and expiry inside the encrypted snapshot. On
+opening, filter expired items before exposing even a count. While locked,
+disabled or offline, expiry still runs. Never wake a provider to purge
+items. Remove expired ciphertext from the live snapshot at the next
+authorized rewrite. Refuse access if expiry cannot be established.
+Specify clock rollback, restart and overflow handling before adoption.
+An older valid snapshot can be replayed, as discussed below.
+
+Discard expired entries before choosing a live victim. Validate a new
+item before eviction and commit both changes in one replacement. At
+32 items of 32 KiB each, both limits are reached together. Verify these
+cases with synthetic data before enabling storage.
+
+| Situation | Required result |
+| --- | --- |
+| The original expires while authorization is pending | Refuse the save. No eviction. |
+| The oldest save was read most recently and a later save expires first | Evict the oldest live save if all 32 are still live. Otherwise use the expired slot first. |
+| An oversized save or a pre-commit failure at capacity | Keep every prior live save. |
+| A saved deadline passes during lock, logout or disable with keep | Hide the expired item on return. Never restart its lifetime. |
+| Disable, re-enable, then disable again | Ask both times. Verify keep, delete, cancellation, a changed target and an interrupted delete. |
 
 Coordinate relock and commit so a cancelled write cannot publish later.
 If replacement already happened, preserve its outcome for reconciliation

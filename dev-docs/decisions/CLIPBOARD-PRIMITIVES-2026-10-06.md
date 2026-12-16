@@ -163,6 +163,11 @@ termination and bounded completion with existing ownership mechanisms.
 
 ### RETENTION-01: user-controlled admission and lifetime
 
+Cam's [December 16 saved item policy](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
+adds explicit saves with a user-chosen expiry, separate capacity,
+oldest-first eviction and a keep-or-delete choice on disable. Session
+history and its shared expiry window stay independent.
+
 - Typed settings for capture/pause, permitted formats, source exclusions,
   sensitivity, expiry, pin/unpin, clear and lock. Keep current selection
   ownership, retained history and disk persistence as separate states and
@@ -274,8 +279,8 @@ The remaining choices before installed adoption are:
    Shared defaults are fixed above; physical charges derive from page size and
    required guards, with explicit refusal when protection cannot be granted.
 2. Decoded image limits and preview/export/action behavior.
-3. [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#proposed-choices),
-   provider qualification, recovery input, rotation, migration, crypto
+3. [Provider qualification](../verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md),
+   expiry across clock changes, recovery input, rotation, migration, crypto
    backend, packaging and OS protections. Key custody and the
    [credential policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
    are settled.

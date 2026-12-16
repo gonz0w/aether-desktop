@@ -123,9 +123,21 @@ After loss with no usable credential, require confirmed reset of that
 store. A provider outage leaves the store intact. Check enrollment,
 cancellation, stale prompts, interrupted recovery and reset scope.
 
-Decide [which items survive logout](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md#proposed-choices)
-separately. Qualify providers by target and resolve protected recovery
-input, rotation, migration and backend selection before persistence.
+On December 16 Cam chose [saved item retention](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention).
+Only explicit saves with a user-chosen expiry can survive logout.
+Use separate limits of 32 items, 1 MiB total and 32 KiB per item across
+formats. Evict the oldest saved item automatically at capacity. Ask
+whether to keep or delete saved items every time storage is disabled.
+Check expiry through lock and restart, failed replacement at capacity
+and cancellation or failure during disable.
+
+The lead owns the [provider comparison](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
+in the same draft. Compare authorization, access scope, recovery and
+packaging for Linux, FreeBSD and OpenBSD on AMD64 and ARM64. This is
+a source review. No provider has qualified. Next, verify fresh approval
+with an already open provider and an unchanged client after relock.
+Resolve protected recovery input, rotation, migration, expiry across
+clock changes and backend selection before persistence.
 Keep session defaults, sensitive exclusions and metadata controls.
 PR497 adds no implementation, credential collection, dependency, installed
 activation, restore, preview or changes to #225. Keep #74 open.

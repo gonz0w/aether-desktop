@@ -3,8 +3,8 @@
 - [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) records the approved native
   keystore architecture, OS provider requirement for optional storage
   and offline recovery choice. The clipboard is its first consumer.
-  [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#proposed-choices)
-  remains a proposal.
+  [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
+  requires explicit saves with user-chosen expiry and separate limits.
 
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 
@@ -142,9 +142,9 @@ separate; the former public-helper output decision is still deferred.
   implementation/qualification pending
 
 - [Clipboard manager and protected content primitives](CLIPBOARD-PRIMITIVES-2026-10-06.md)
-  — primitives-first backlog approved; qualified text/image contracts enable a
-  separate configuration consumer, encrypted persistence follows; password
-  retention/defaults/backend choices and runtime qualification remain pending
+  covers session capture, sensitive exclusions and the handoff to a
+  separate configuration consumer. Optional persistence still needs
+  provider and backend qualification.
 
 - [Configurable file manager and desktop icon primitives](FILE-MANAGER-PRIMITIVES-2026-10-06.md)
   — direction/phased backlog approved; qualified browser primitives enable a

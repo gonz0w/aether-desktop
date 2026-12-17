@@ -1,5 +1,9 @@
 # Verification reports
 
+- [Interruption inside Argon2id](VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md)
+  records controller and worker failure, cancellation and named
+  internal wipes across both OpenBSD architectures.
+
 - [OpenBSD worker lifetime](VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md)
   covers cancellation, forced exit, shared-page reclamation, named
   stack wipes and lock pressure on ARM64 and emulated AMD64.

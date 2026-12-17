@@ -98,6 +98,47 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD interruption inside Argon2 — #74
+
+[Both guests passed ten cases each](verification/VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md).
+OpenBSD ARM64 and emulated AMD64 matched the public reference with
+original and instrumented Monocypher. Neither cancellation nor death
+of either process authorized publication. Surviving workers drained
+the synchronous call. Six killed workers left public input in shared
+memory. The outer harness recovered all 20 pages. Twelve observed
+returns verified the named internal buffers including the first
+BLAKE2b copy and each 64 MiB matrix wipe.
+
+Next, resolve cleanup ownership if the last trusted owner is lost and
+qualify exclusive handoff without relying on a retained test alias.
+Internal copies beyond the observed sites, complete erasure, physical
+entry and #225 continuity remain open. Storage stays disabled.
+
+Cam requested active derivation interruption, controller failure and
+internal library copy checks on both OpenBSD architectures on December
+17. Lead owns draft PR497 from `2fd98c6b1`. Use the [lifetime trial](verification/VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md)
+and public Argon2id reference. Instrument only an isolated copy of
+pinned Monocypher 4.0.3. Check unmodified and observed outputs, live
+internal buffers and wipes, both derivation passes, cancellation,
+worker and controller death, reaping, residual input, denied reuse
+and publication. Bound the observation to the named objects. Keep
+the 64 MiB matrix, lock limits and privileges. No actual credentials,
+live sessions, installed dependencies, production changes, other OS
+runs, #225 changes or merge. Keep storage off and #74 open.
+
+Lead owns `builddir/r1-keystore-active-20261217`, offline guest scratch
+and receipts. Check capacity before launch. Two CPUs, 4 GiB and
+128 MiB scratch per guest, 256 MiB receipts per profile, 64 GiB per
+disk, 384 GiB aggregate and 200 GiB reserve. Allow 360 seconds to
+boot and 600 to run. One attempt plus one diagnosed fixture correction
+per profile. Stop on unexplained failure. Preserve evidence through
+#74. Retire only disposable disks and duplicate images after review,
+shutdown, ownership, backing and handle checks. Verify frozen source,
+generated copy, receipts, links, repository checks, lint, whitespace
+and separate signed-candidate review. Codex CLI 0.178.0-alpha.5.
+Lead integrates the coupled test and evidence. Select `temper_reviewer`
+for review. Backend settings unconfirmed.
+
 ## R1 OpenBSD worker lifetime — #74
 
 [Eight cases per OpenBSD guest passed](verification/VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md).
@@ -108,8 +149,8 @@ Missing cleanup confirmation blocked reuse even when the page was
 already zero. An extra 8 MiB locked allowed setup. An extra 24 MiB
 caused refusal before input. No lock limit or KDF cost changed.
 
-Next, check active-operation interruption, controller loss and library
-copies. Require proof of exclusive handoff, trusted physical entry and
+The active trial above follows up on interruption, controller loss and
+library copies. Require exclusive handoff, trusted physical entry and
 #225 continuity before real input. Full stack erasure, production
 cleanup and the remaining platforms stay open. Storage remains off.
 

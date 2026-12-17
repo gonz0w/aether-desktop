@@ -65,6 +65,47 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 native screensaver and lock evaluation — #225
+
+The [architecture evaluation](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md)
+recommends testing an optional native saver against server blanking
+on a private Linux display. No prototype has run. An X client's grabs
+end on disconnect. A locker still needs independent protection and
+same-attempt coverage, loss and authenticated return evidence. No
+reviewed platform path supplies all three. Preserve explicit manual
+Lock with protection unconfirmed, idle locking disabled, coordinated
+suspend refused and installed clipboard capture off. No change to
+the R1 release contract or the later agent interaction trials.
+
+On December 17 Cam paused KEYSTORE-01 under [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+at [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497), signed
+`158f85d24`. The [sealed handoff evidence](https://github.com/gonz0w/fvwm-x/blob/158f85d243a628c40949f594fc21cc4a9a748e0f/dev-docs/verification/VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+records 28 synthetic cases. Preserve its inputs and receipts. On
+resumption, resolve safe readmission after unconfirmed cleanup,
+trusted entry, recovery display and #225 continuity. Keep storage off.
+Clipboard remains the first consumer. Password and certificate tools
+are potential future consumers. No new consumer or agent access is
+approved. Both issues remain open.
+
+Cam selected [LOCK-01](https://github.com/gonz0w/fvwm-x/issues/225)
+for architecture evaluation only. This reopens the design question
+parked after PR488. Lead owns `codex/r1-native-lock-architecture`
+from `d4f2984d8`. Compare the current external path, native saver,
+isolated X11 locker and OS session boundary on Linux, FreeBSD and
+OpenBSD. Establish what a person can rely on when walking away,
+from idle through manual lock, display changes, loss and return.
+Trace the existing session and clipboard gates. Require a recommendation,
+failure walkthrough, per-platform evidence gaps and a finite next test.
+No real display, credentials, authentication implementation, power
+actions, provider selection, changes to defaults, runtime or merge.
+
+Use existing lab records, source and platform manuals, contract and
+link checks, `make check`, lint, whitespace and separate signed review.
+One source comparison and one review correction if needed. Stop for
+unclear authority or unresolved evidence. No generated lab assets.
+Codex CLI 0.178.0-alpha.5, lead integrates the technical evaluation,
+`temper_reviewer` selected for separate review, backend unconfirmed.
+
 ## Active R1 priority — finish product code before late polish
 
 Maintainer direction: finish the accepted R1 product implementation and

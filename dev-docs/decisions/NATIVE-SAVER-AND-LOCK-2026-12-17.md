@@ -1,0 +1,140 @@
+# Native screensaver and screen locking
+
+**Architecture evaluation for [LOCK-01 #225](https://github.com/gonz0w/fvwm-x/issues/225),
+December 17, 2026.** Proposed for review. The
+[release contract](RELEASE-CONTRACTS-2026-10-26.json) and
+[installed behavior](../../doc/fvwm-session.adoc) stand.
+
+## What can someone rely on when walking away?
+
+A dark display can wake directly into the desktop. Reserve a protected
+state for a provider that can keep the session inaccessible, report
+loss and verify an authenticated return for the same attempt. None
+of the reviewed integrations supplies that evidence today.
+
+**Prototype a native saver separately.** Let the existing session owner
+coordinate requests and revocation. Keep enforcement and authentication
+with an independently qualified provider outside the WM. Evaluate an
+OS-controlled lock or greeter only where it can hold the original
+session inaccessible through failure. Keep the existing explicit
+manual path and its warning. Leave automatic locking and installed
+clipboard capture off. Continue refusing coordinated suspend.
+
+| Choice | Benefit | Limitation and disposition |
+| --- | --- | --- |
+| Existing manual locker | Already supervised across ordinary WM restart. | Keep for explicit requests. Discovery, startup and successful exit cannot confirm a protected interval. |
+| Native X11 saver | FVWM can provide consistent, lightweight idle presentation without handling credentials. | First experiment. Wake dismisses only the saver. Never present a password field or a protected indicator here. |
+| Separate FVWM X11 locker with OS authentication | Could own its covers and report its own grabs and authentication events. | Do not select as sole enforcement. Losing its X connection can expose the desktop before a supervisor reacts. |
+| Native session adapter to an independent OS lock authority | Could keep input and display isolated even if FVWM or its renderer dies. | Preferred direction for protection, conditional on a real provider and physical evidence per platform. A switch or a login prompt alone is insufficient. |
+
+The [X11 Screen Saver extension](https://xorg.freedesktop.org/archive/X11R7.6/doc/scrnsaverproto/saver.html)
+allows deactivation on input or reset. The [X11 protocol, chapter 10](https://www.x.org/releases/current/doc/xproto/x11protocol.pdf#page=92)
+releases a client's active keyboard and pointer grabs on disconnect.
+Restarting a child cannot close the intervening gap. The
+[X trust model](https://www.x.org/guide/communication/) also gives
+ordinary trusted clients broad access to the shared display. Do not
+use a window on that display to establish trusted credential entry.
+Pausing sensitive services limits further access through those services.
+It cannot recover exposed pixels or prevent physical interaction.
+
+## Split the responsibilities
+
+- **Idle and presentation.** Try an optional, unprivileged native X client
+  with its own connection. Subscribe on every X screen, then query initial
+  state and reconcile changes. Distinguish forced activation, idle, cycle,
+  reset and unavailable events. Use the existing server timeout. Start
+  with server blanking as the control and a single static opaque fill as
+  the candidate. Claim external saver attributes only on an explicit
+  trial display. On competing ownership, release partial claims and
+  leave the other saver alone. No periodic input polling, event recording,
+  screenshots, clipboard, network or credential handling. No mandatory
+  libXss dependency. With the feature off, start no additional process.
+- **Policy.** Keep one admission point in the
+  [session owner](../../bin/FvwmPrompt/internal/sessionowner/service_control.go).
+  Reuse the session generation, one admitted attempt, fixed provider
+  identity and [clipboard pause acknowledgment](../../bin/FvwmPrompt/internal/sessionowner/clipboard.go).
+  Reject an absent plan before spending a token. A failed pause stops
+  launch. A new probe changes only the next plan. The WM and menus
+  can request Lock and read status. They cannot assert protection or
+  issue Unlock. Direct external sessions retain their manual fallback.
+- **Enforcement.** A candidate provider must control the seat, cover all
+  active outputs and inputs, and retain a safe fallback independently
+  of optional visuals. Do not start a second competing grab owner. A
+  custom saver behind a real lock would require a provider-owned surface
+  and a blank fallback on renderer failure. No screenshots of the desktop.
+  Keep authentication, retries and recovery inside the platform's trusted
+  path. No OS login credentials in FVWM, Go, Lua, an agent or the
+  keystore.
+- **Consumers.** On admission or loss of trusted state, block sensitive
+  actions and invalidate pending grants. A future keystore must relock.
+  Recheck authority for late results. A verified desktop return may allow
+  a separately qualified clipboard to resume under its own policy. It
+  grants no keystore access and never restores a delegated permission.
+
+## Evidence the session would need
+
+Keep presentation, process lifetime and protection as separate observations.
+The [current validator](../../bin/FvwmPrompt/internal/sessionservice/types.go)
+rejects a true `SecureReady`. The [startup datagram](../../bin/FvwmPrompt/internal/sessionowner/locker_startup.go)
+is single-use. Neither is a return channel for authentication. Any
+extension needs a versioned producer and consumer change with old peers
+remaining unconfirmed.
+
+Require a private channel bound to a verified provider and the intended
+login, seat, attempt and current display configuration. Use ordered,
+bounded reports with a deadline and a single terminal result. An attempt
+ID correlates reports but cannot authenticate the sender. Refuse an old
+generation. A gap, silence past the deadline, contradictory evidence or
+loss of the current channel invalidates current readiness. A heartbeat
+can detect loss late. The independent enforcement must hold throughout.
+
+| Walkthrough | Required result |
+| --- | --- |
+| Saver activates, cycles or wakes | Only presentation changes. No lock request today. A forced activation cannot count as idle evidence. |
+| Manual Lock while the saver is visible | Admit once, pause sensitive work, request the provider. Keep protection unconfirmed until verified coverage. A wake cannot cancel an admitted lock. |
+| Provider confirms coverage | Only current, independently backed evidence can authorize a protected status. A competing grab or partial coverage fails the gate. |
+| New monitor, input device, seat switch or resume | Require continuous provider isolation including the new device. Invalidate stale evidence and recheck before any dependent action. Report possible exposure on a gap. |
+| Authentication fails or its UI dies | The provider must retain protection and offer its own recovery. Missing proof means unknown. No unlock by timeout or FVWM restart. |
+| Provider dies or its channel closes | Discard pending success. Keep sensitive services blocked. Warn that the desktop may be exposed. Never report a successful return from child exit. |
+| Authentication succeeds | Require the provider's authenticated completion and confirmed return to the same session with uninterrupted protection until release. Consume once. Ignore late events from retired attempts. |
+| Suspend requested | Refuse today. A future path must hold a valid sleep delay or equivalent, recheck coverage and power authority before submission, and handle externally initiated sleep separately. Never replay an uncertain request. |
+
+## Platform assessment
+
+The [manual inventory](../verification/VERIFICATION-2026-12-14-LOCKER-PROVIDERS.md)
+and [additional provider review](../verification/VERIFICATION-2026-12-14-LOCKER-RETRY.md)
+remain applicable. These are documentation and source findings for
+AMD64 and ARM64. No new provider or hardware ran in this evaluation.
+
+| Platform | What can be reused | Missing evidence |
+| --- | --- | --- |
+| Linux Xorg | Keep xlock, slock, then XSecureLock for owned sessions. [XSecureLock](https://github.com/google/xsecurelock/blob/v1.9.0/README.md) separates saver modules from authentication. Optional [login1](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.login1.html) can request a lock and expose a session-set hint. | Neither the startup callback nor the hint certifies protection. Identify who prevents return to the existing seat, survives failure and attests authenticated release. A [delay inhibitor](https://www.freedesktop.org/software/systemd/man/latest/systemd-inhibit.html) buys limited time. |
+| FreeBSD Xorg | Retain xlock or slock when present. [vt(4)](https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD+15.1-RELEASE&query=vt&sektion=4) describes switching consoles. | Switching gives no authenticated return for the X session. Require a separately qualified session owner. No required PAM or optional bus dependency. |
+| OpenBSD Xenocara | Retain xlock or slock when present. [wsdisplay](https://man.openbsd.org/OpenBSD-8.0/wsdisplay.4) supports display blanking and screen selection. [xenodm](https://man.openbsd.org/OpenBSD-8.0/xenodm.1) authenticates login and starts a session. | Initial login, a screen switch and [xlock command hooks](https://man.openbsd.org/xlock.1) do not establish continuous protection and authenticated return to this running session. |
+
+## Proposed next experiment
+
+Reuse the [private idle fixture](../../tests/live_x/session_idle_lock_live.py)
+and [output fixture](../../tests/live_x/session_locker_topology.py).
+Prior [idle and BSD checks](../verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md)
+observed a real Xvfb timeout and differing locker availability. Prior
+[output samples](../verification/VERIFICATION-2026-12-14-LOCKER-HELPERS-AND-OUTPUTS.md)
+showed matching rectangles across four layouts. Neither measured
+continuous protection.
+
+1. On private Linux ARM64 Xvfb, compare server blanking and an uninstalled
+   native saver under real idle, forced activation, wake, a competing
+   saver, renderer death and manual Lock with a harmless stand-in.
+   Verify no unsolicited provider or power calls, no credential input,
+   no protected status and no change to the user's timeout.
+2. On the private dummy Xorg layouts, extend, change primary and remove
+   an output. Check every active root in actual pixels. Record gaps,
+   remaining processes, dependencies, memory, wakeups and response time
+   against the control. Prefer server blanking if the client adds no
+   useful behavior. Stop on an ownership conflict or an unsafe claim.
+3. Keep the security gate independent. Before a lock implementation,
+   identify a concrete provider with documented enforcement and a
+   same-attempt return path. Require negative tests for stale reports,
+   provider death and recovery before physical authentication, hotplug,
+   sleep and resume checks on each supported profile. Independent review,
+   measured costs and the required theme checks remain outstanding.

@@ -1,5 +1,53 @@
 # Verification reports
 
+- [OpenBSD sealed handoff](VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+  covers private input custody, simultaneous endpoint loss and the
+  limits of cleanup evidence after forced exit.
+
+- [Interruption inside Argon2id](VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md)
+  records controller and worker failure, cancellation and named
+  internal wipes across both OpenBSD architectures.
+
+- [OpenBSD worker lifetime](VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md)
+  covers cancellation, forced exit, shared-page reclamation, named
+  stack wipes and lock pressure on ARM64 and emulated AMD64.
+
+- [OpenBSD worker memory](VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+  records the failed whole-process request, the corrected writable
+  mapping checks and 44 public transactions on ARM64 and emulated
+  AMD64. Physical entry and production acceptance remain open.
+
+- [Native Monocypher prototype](VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+  records 132 scripted transactions and 48 entry denials on six
+  profiles. OpenBSD refused whole-process locking. Trusted entry
+  remains unqualified on all six.
+
+- [Native Argon2 workspace and entry](VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md)
+  compares caller-controlled memory in libargon2 and Monocypher
+  on all six profiles. The synthetic handoff passed. A trusted
+  physical entry path remains unavailable.
+
+- [KEYSTORE-01 cryptography comparison](VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
+  compares libsodium and Go wrapping, base library interfaces and
+  memory locking across six profiles. Protected entry remains open.
+
+- [Native OS credentials for KEYSTORE-01](VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md)
+  compares account checks and persistent key protection on all six
+  profiles. No reviewed combination qualified. Cam then approved a
+  [dedicated passphrase](../decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+
+- [KeePassXC reauthorization](VERIFICATION-2026-12-16-KEEPASSXC.md)
+  records private guest trials of separate prompts and same-client
+  access after local revocation.
+
+- [KEYSTORE-01 synthetic provider trial](VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
+  records six scripted passes, four private bus passes and the gaps
+  in real provider coverage.
+
+- [KEYSTORE-01 credential providers](VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
+  compares provider contracts and package evidence for Linux, FreeBSD
+  and OpenBSD. Third-party applications are now excluded.
+
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
 
 - [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.

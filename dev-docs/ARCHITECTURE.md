@@ -52,6 +52,19 @@ review. A qualified text/image example enables a separate configuration consumer
 while further runtime work continues. Existing source rows do not imply these
 services are implemented or protect against hostile X11 display clients.
 
+For optional persistence, [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+will own per-consumer keys and authorized operations in an isolated native
+process without an X11 connection. The clipboard is the first consumer.
+STORE-01 will own encrypted records and recovery. No key or content passes
+through the WM or the session metadata protocol. This design is pending
+implementation. Optional storage requires the native keystore and a
+[dedicated keystore passphrase](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+independent of the OS login password. Third-party applications and
+desktop keyring services are excluded. Session-only history works
+without the keystore. The [entry proposal](decisions/KEYSTORE-ENTRY-2026-12-16.md#proposed-native-boundary)
+keeps input off the shared X11 display and binds the handoff to a
+single pending request. No protected path has qualified.
+
 The approved [shared desktop scope](decisions/DESKTOP-EXPLORATION-2026-10-06.md)
 extends queued CFG/IPC/SESSION/FILE contracts: bounded provider capabilities and
 state, typed generation-aware actions, operation progress/cancellation, collection

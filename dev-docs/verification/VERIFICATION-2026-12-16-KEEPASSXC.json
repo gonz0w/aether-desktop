@@ -1,0 +1,290 @@
+{
+  "base": "433ce01254f86ce779101aca00958dd45f6bb56b",
+  "sources": {
+    "first": {
+      "keystore_keepassxc_probe.c": "23d9db261876aedabe9089361da5263e3649d310506c56ef7969f5b8d67098ca",
+      "keystore_keepassxc_trial.py": "8f7cb049911f0973a6196b39dd7a587f904a138a44fb37cb37d8dc6b357da4ec",
+      "config.h": "b3adf106d95b8934f690943f2921308b90be5b766c4c8ba250c792de56400201",
+      "qualify.sh": "91e6d73d63ae99522245c7c79ff693a8567aeff2001c937f041f5517f4473fb7",
+      "drop.c": "5b2238915ef0c484ebd59133025ee6ec1acf374278188458e4957949d21261a1",
+      "source.tgz": "1c3e2c46c1746506b0d148ea22198d5c4cbebf7f01bce1e27e23aa7fa457e038"
+    },
+    "diagnostic": {
+      "keystore_keepassxc_probe.c": "23d9db261876aedabe9089361da5263e3649d310506c56ef7969f5b8d67098ca",
+      "keystore_keepassxc_trial.py": "dc2d988170aa54105c50b54bfc989717fb9b9d39b66a2a47d71fe1b9aee798cb",
+      "config.h": "b3adf106d95b8934f690943f2921308b90be5b766c4c8ba250c792de56400201",
+      "qualify.sh": "94a7694246f9036fa60b4d590db0ad98cc55afe9e9d4bc381356d0542cb63e93",
+      "drop.c": "5b2238915ef0c484ebd59133025ee6ec1acf374278188458e4957949d21261a1",
+      "source.tgz": "93593162972c1145066aac13b2b260d9f354d677df12b9bb5c810059b16c95c8"
+    }
+  },
+  "profiles": {
+    "linux-arm64": {
+      "system": "Linux 6.12.76-linuxkit aarch64",
+      "execution": "LinuxKit ARM64",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "packages": [
+        "dbus-daemon\t1.14.10-4ubuntu4.2",
+        "keepassxc\t2.7.6+dfsg.1-1build3",
+        "libdbus-1-dev:arm64\t1.14.10-4ubuntu4.2",
+        "xdotool\t1:3.20160805.1-5build1"
+      ],
+      "revision": "first",
+      "sha256": {
+        "keepassxc": "e0affcdfa6beee067ad3837de06a2b2e97bdd189aed9049f6bcfd1b29f7027d0",
+        "probe": "636a6313ed23911d83a0829b7f47a3da7a774a45c73a00931b8db2ccff9c2a59"
+      },
+      "log_sha256": {
+        "provision": "087c4f3a5853e0c4521ea098ba7dbe4c485a736bc284f2e1c57ef974f5f6d136",
+        "receipt": "25b1259dfaa1422458d7770b12918b1e203a50e92cf7989c81359e1b289838be"
+      },
+      "stop": {
+        "container": "exited",
+        "command": 0,
+        "oom": false
+      },
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "result": "rejected-cached-access",
+      "events": [
+        "70 READY :1.4 :1.2",
+        "70 REQUEST 1",
+        "70 dialog 1 Return",
+        "70 RESULT 1 approved",
+        "75 READY :1.5 :1.2",
+        "75 REQUEST 1",
+        "75 dialog 1 Escape",
+        "75 RESULT 1 denied",
+        "local grant revoked, provider and client retained",
+        "70 REQUEST 2",
+        "70 RESULT 2 approved",
+        "observation rejected-cached-access",
+        "fixture removed",
+        "exit 0"
+      ],
+      "unlock_without_prompt": 1
+    },
+    "linux-amd64": {
+      "system": "Linux 6.12.76-linuxkit x86_64",
+      "execution": "LinuxKit AMD64 emulation on ARM64",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "packages": [
+        "dbus-daemon\t1.14.10-4ubuntu4.2",
+        "keepassxc\t2.7.6+dfsg.1-1build3",
+        "libdbus-1-dev:amd64\t1.14.10-4ubuntu4.2",
+        "xdotool\t1:3.20160805.1-5build1"
+      ],
+      "revision": "first",
+      "sha256": {
+        "keepassxc": "304ff527eb0196dec7582ea807de6a97c49510e7eacd79010030dbbbb8b91ff5",
+        "probe": "b2ebff8b8729958859999ec45e5d42ea7ea6d1f12fa526807b8ee9f866519deb"
+      },
+      "log_sha256": {
+        "provision": "c4c5ab24d36c0fa8f57013465f75275f0694370812b9024818870cf24e0dc410",
+        "receipt": "9611ffc7e084f4782bbada2f58361d7afab7f49ee32d9c0cfeb79ab468f9f2ba"
+      },
+      "stop": {
+        "container": "exited",
+        "command": 0,
+        "oom": false
+      },
+      "distribution": "Ubuntu 24.04.5 LTS",
+      "result": "rejected-cached-access",
+      "events": [
+        "73 READY :1.5 :1.2",
+        "73 REQUEST 1",
+        "73 dialog 1 Return",
+        "73 RESULT 1 approved",
+        "78 READY :1.6 :1.2",
+        "78 REQUEST 1",
+        "78 dialog 1 Escape",
+        "78 RESULT 1 denied",
+        "local grant revoked, provider and client retained",
+        "73 REQUEST 2",
+        "73 RESULT 2 approved",
+        "observation rejected-cached-access",
+        "fixture removed",
+        "exit 0"
+      ],
+      "unlock_without_prompt": 1
+    },
+    "freebsd-arm64": {
+      "system": "FreeBSD 15.1-RELEASE-p4 arm64",
+      "execution": "HVF",
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "packages": [
+        "dbus 1.16.4_1,1",
+        "keepassxc 2.7.12_2",
+        "xdotool 4.20260303.1,1"
+      ],
+      "revision": "first",
+      "sha256": {
+        "keepassxc": "9ee9038b2ed72ff239d46d4ffebd9e4785f6e4acd9eae689e83f58c78319dfa4",
+        "probe": "a74e18b0b083c62cba9d3745ea0ac30a702c4ea758eb8a31df87117c2a3c4b59"
+      },
+      "log_sha256": {
+        "stderr": "1e89e217eb853aa25c42e6d700dc48a1fc90c94f4d4dd1384506df4a35a46c23",
+        "provision": "0841c2493ef0bf287e7254e00748915433909ccca722367ceb7d03b8b1acdd40",
+        "receipt": "5bfb0294d73498b74ba16c344d9aa6ab015dc3f74a2910dd88dd1fac98f7108d"
+      },
+      "stop": {
+        "qemu_exit": 0,
+        "parents_unchanged": true,
+        "command": 0
+      },
+      "port_fdosecrets": "on",
+      "result": "rejected-cached-access",
+      "events": [
+        "4850 READY :1.4 :1.2",
+        "4850 REQUEST 1",
+        "4850 dialog 1 Return",
+        "4850 RESULT 1 approved",
+        "4855 READY :1.5 :1.2",
+        "4855 REQUEST 1",
+        "4855 dialog 1 Escape",
+        "4855 RESULT 1 denied",
+        "local grant revoked, provider and client retained",
+        "4850 REQUEST 2",
+        "4850 RESULT 2 approved",
+        "observation rejected-cached-access",
+        "fixture removed",
+        "exit 0"
+      ],
+      "unlock_without_prompt": 1
+    },
+    "freebsd-amd64": {
+      "system": "FreeBSD 15.1-RELEASE-p4 amd64",
+      "execution": "TCG",
+      "compiler": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "packages": [
+        "dbus 1.16.4_1,1",
+        "keepassxc 2.7.12_2",
+        "xdotool 4.20260303.1,1"
+      ],
+      "revision": "diagnostic",
+      "sha256": {
+        "keepassxc": "9f39fc774cbbbf750fdbfec2ab215a5e5f7c4318ecc530ed1b7cb90c3d239b8b",
+        "probe": "3e98a575b841c24a9b0b432ae4e84d36a4fabd374ce2155baf0d393cc8735e80"
+      },
+      "log_sha256": {
+        "stderr": "1e89e217eb853aa25c42e6d700dc48a1fc90c94f4d4dd1384506df4a35a46c23",
+        "provision": "32a21d2fafe074156688b64c2c2a2a9d4f598c84be352649a697fe469c605ac4",
+        "receipt": "51eb0870edf15e83f361d541298d64dc2376c66365ef3d8e475d8f7295114757"
+      },
+      "stop": {
+        "qemu_exit": 0,
+        "parents_unchanged": true,
+        "command": 0
+      },
+      "port_fdosecrets": "on",
+      "result": "rejected-cached-access",
+      "events": [
+        "3648 READY :1.11 :1.5",
+        "3648 REQUEST 1",
+        "3648 dialog 1 Return",
+        "3648 RESULT 1 approved",
+        "3653 READY :1.12 :1.5",
+        "3653 REQUEST 1",
+        "3653 dialog 1 Escape",
+        "3653 RESULT 1 denied",
+        "local grant revoked, provider and client retained",
+        "3648 REQUEST 2",
+        "3648 RESULT 2 approved",
+        "observation rejected-cached-access",
+        "fixture removed",
+        "exit 0"
+      ],
+      "unlock_without_prompt": 1
+    },
+    "openbsd-arm64": {
+      "system": "OpenBSD 8.0 arm64",
+      "execution": "HVF",
+      "compiler": "OpenBSD clang version 22.1.6",
+      "packages": [
+        "dbus-1.16.2p1v0",
+        "keepassxc-2.7.12",
+        "xdotool-4.20260303.1v0"
+      ],
+      "revision": "diagnostic",
+      "sha256": {
+        "keepassxc": "0991641e5998d24da7cafff5202eeb2195aecffe6d24406b23d55163a844ab6e",
+        "probe": "598fe69292178ff918559fc7f59fa59a14fcd24c0761caac072c06a20d93c551"
+      },
+      "log_sha256": {
+        "provision": "143a226b814fb6d74509e0f98d707731b157ec4ca5aea86c8caf392d59f157a2",
+        "receipt": "364f30a8b52e25b33072388d6ba568328a11c784f63f257a39be73987ac14aed"
+      },
+      "stop": {
+        "qemu_exit": 0,
+        "command": 1
+      },
+      "result": "startup-incomplete",
+      "error": "RuntimeError: database exited with status -11"
+    },
+    "openbsd-amd64": {
+      "system": "OpenBSD 8.0 amd64",
+      "execution": "TCG",
+      "compiler": "OpenBSD clang version 22.1.6",
+      "packages": [
+        "dbus-1.16.2p1v0",
+        "keepassxc-2.7.12",
+        "xdotool-4.20260303.1v0"
+      ],
+      "revision": "diagnostic",
+      "sha256": {
+        "keepassxc": "4ddc59f51af8252ca67acd49bee4e77a1172fa0b64411b1fff7452df9632b43e",
+        "probe": "70a3f009885cbe2d22051756b0dad92f933a9e809ced65e2c0c7e5499eff6545"
+      },
+      "log_sha256": {
+        "provision": "3bfc488f7060d6cc9130536cd3b49fccceed21efb478fe6cdb58e22ac35547ef",
+        "receipt": "d23fc661d684a9b05467cd07eafc945a358a3ab3c4b4805192c61e2912ace2f2"
+      },
+      "stop": {
+        "qemu_exit": 0,
+        "command": 0
+      },
+      "result": "rejected-cached-access",
+      "events": [
+        "87081 READY :1.30 :1.5",
+        "87081 REQUEST 1",
+        "87081 dialog 1 Return",
+        "87081 RESULT 1 approved",
+        "79305 READY :1.31 :1.5",
+        "79305 REQUEST 1",
+        "79305 dialog 1 Escape",
+        "79305 RESULT 1 denied",
+        "local grant revoked, provider and client retained",
+        "87081 REQUEST 2",
+        "87081 RESULT 2 approved",
+        "observation rejected-cached-access",
+        "fixture removed",
+        "exit 0"
+      ],
+      "unlock_without_prompt": 1
+    }
+  },
+  "first_openbsd_arm64_startup": {
+    "system": "OpenBSD 8.0 arm64",
+    "execution": "HVF",
+    "compiler": "OpenBSD clang version 22.1.6",
+    "packages": [
+      "dbus-1.16.2p1v0",
+      "keepassxc-2.7.12",
+      "xdotool-4.20260303.1v0"
+    ],
+    "revision": "first",
+    "sha256": {
+      "keepassxc": "0991641e5998d24da7cafff5202eeb2195aecffe6d24406b23d55163a844ab6e",
+      "probe": "598fe69292178ff918559fc7f59fa59a14fcd24c0761caac072c06a20d93c551"
+    },
+    "log_sha256": {
+      "provision": "143a226b814fb6d74509e0f98d707731b157ec4ca5aea86c8caf392d59f157a2",
+      "receipt": "86b7a2551b3fe063921ba751f64b53b5ebf8c776fd6baaecdaadb6be67432dc9"
+    },
+    "stop": {
+      "qemu_exit": 0,
+      "command": 1
+    },
+    "result": "startup-incomplete",
+    "error": "RuntimeError: database exited"
+  }
+}

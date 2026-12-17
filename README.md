@@ -44,6 +44,8 @@ can create from repeated actions. Everyday work stays usable offline.
 
 [Screenshots, theme/config examples and limits](doc/development-preview.md).
 [Clipboard](doc/fvwm-clipboard.adoc), file-manager and release qualification remain open.
+The [planned native keystore](dev-docs/decisions/KEYSTORE-01-2026-12-16.md)
+will serve the clipboard first. Persistence remains off.
 OpenBSD baseline: 8.0.
 [Native rendering; prototype research deferred](dev-docs/decisions/REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md).
 

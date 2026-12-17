@@ -98,6 +98,513 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD exclusive handoff — #74
+
+[All 28 cases passed](verification/VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+on OpenBSD 8.0 ARM64 and emulated AMD64. Only the two clean runs
+authorized simulated publication. The entry process verified its
+state wipe before sending the sealed request. All ten dual losses
+retired both endpoints without a plaintext cleanup alias. A queued
+grant alone failed. Both fresh workers refused a stale grant.
+
+Forced exit leaves private erasure unconfirmed. Block reuse and
+admission on uncertain cleanup. Next, determine what evidence can
+permit safe readmission after the last owner dies. The transport is
+experimental. Real entry, endpoint identity, recovery display and
+#225 continuity remain open. Keep #74 open and storage disabled.
+
+On December 17 Cam requested exclusive handoff and simultaneous
+failure checks for KEYSTORE-01 on both OpenBSD architectures. Lead
+owns the coupled fixture and evidence on draft PR497 from `d3d443b9a`.
+The [previous trial](verification/VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md)
+required a surviving cleanup alias. Test a separate alternative using
+private wired pages, pinned Monocypher 4.0.3, one sealed public request
+and inherited endpoints. Require verified sender wipe before delivery,
+worker-only derivation, rejection of invalid or repeated requests and
+no publication or automatic reuse on lost authority. Force both exits
+at entry, transfer and key use. Verify reaping, channel retirement
+and locked restart. Distinguish confirmed wipes from process death.
+No real secrets, production protocol selection, live entry, other OS
+runs, installed changes, #225 changes or merge. Storage remains off.
+
+Lead owns `builddir/r1-keystore-handoff-20261217` with the same
+capacity, offline OpenBSD guest, retention, attempt, review and
+disposal limits as the active trial below. Confirm source hashes,
+guest receipts, denial controls, links, repository checks, lint,
+whitespace and separate signed-candidate review. Codex CLI
+0.178.0-alpha.5. Select `temper_reviewer` for review. Backend
+settings unconfirmed.
+
+## R1 OpenBSD interruption inside Argon2 — #74
+
+[Both guests passed ten cases each](verification/VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md).
+OpenBSD ARM64 and emulated AMD64 matched the public reference with
+original and instrumented Monocypher. Neither cancellation nor death
+of either process authorized publication. Surviving workers drained
+the synchronous call. Six killed workers left public input in shared
+memory. The outer harness recovered all 20 pages. Twelve observed
+returns verified the named internal buffers including the first
+BLAKE2b copy and each 64 MiB matrix wipe.
+
+The sealed handoff trial above follows up on loss of both owners
+without retaining a plaintext alias.
+Internal copies beyond the observed sites, complete erasure, physical
+entry and #225 continuity remain open. Storage stays disabled.
+
+Cam requested active derivation interruption, controller failure and
+internal library copy checks on both OpenBSD architectures on December
+17. Lead owns draft PR497 from `2fd98c6b1`. Use the [lifetime trial](verification/VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md)
+and public Argon2id reference. Instrument only an isolated copy of
+pinned Monocypher 4.0.3. Check unmodified and observed outputs, live
+internal buffers and wipes, both derivation passes, cancellation,
+worker and controller death, reaping, residual input, denied reuse
+and publication. Bound the observation to the named objects. Keep
+the 64 MiB matrix, lock limits and privileges. No actual credentials,
+live sessions, installed dependencies, production changes, other OS
+runs, #225 changes or merge. Keep storage off and #74 open.
+
+Lead owns `builddir/r1-keystore-active-20261217`, offline guest scratch
+and receipts. Check capacity before launch. Two CPUs, 4 GiB and
+128 MiB scratch per guest, 256 MiB receipts per profile, 64 GiB per
+disk, 384 GiB aggregate and 200 GiB reserve. Allow 360 seconds to
+boot and 600 to run. One attempt plus one diagnosed fixture correction
+per profile. Stop on unexplained failure. Preserve evidence through
+#74. Retire only disposable disks and duplicate images after review,
+shutdown, ownership, backing and handle checks. Verify frozen source,
+generated copy, receipts, links, repository checks, lint, whitespace
+and separate signed-candidate review. Codex CLI 0.178.0-alpha.5.
+Lead integrates the coupled test and evidence. Select `temper_reviewer`
+for review. Backend settings unconfirmed.
+
+## R1 OpenBSD worker lifetime — #74
+
+[Eight cases per OpenBSD guest passed](verification/VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md).
+ARM64 and emulated AMD64 verified 76 named stack wipes and 12 matrix
+wipes in total. The controller reclaimed all 16 shared pages after
+reaping. Forced exit after derivation left public bytes in the page.
+Missing cleanup confirmation blocked reuse even when the page was
+already zero. An extra 8 MiB locked allowed setup. An extra 24 MiB
+caused refusal before input. No lock limit or KDF cost changed.
+
+The active trial above follows up on interruption, controller loss and
+library copies. Require exclusive handoff, trusted physical entry and
+#225 continuity before real input. Full stack erasure, production
+cleanup and the remaining platforms stay open. Storage remains off.
+
+Cam requested continuation on December 17. Lead owns draft PR497
+from `c13fddd44`. Follow the [worker memory trial](verification/VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+with a bounded, one-page public handoff. Exercise cancellation, channel
+loss, forced child exit, missing cleanup confirmation and lock pressure
+on OpenBSD 8.0 ARM64 and emulated AMD64. Check named stack wipes while
+objects remain alive, parent recovery of the shared page after reaping,
+and refusal of publication and reuse on uncertain cleanup. Preserve
+the 64 MiB matrix and original privilege and lock limits. No real
+input, live devices, user data, installed changes, other platforms,
+system-wide memory exhaustion, #225 changes or merge. Distinguish
+observable wiping from unverified dead-process and library copies.
+
+Lead owns `builddir/r1-keystore-lifetime-20261217`, offline guests
+and evidence. Check capacity before launch. Two CPUs and 4 GiB per
+guest, 128 MiB scratch, 256 MiB receipts per profile, 64 GiB per
+disk, 384 GiB aggregate and 200 GiB reserve. Bound boot to 360 seconds
+and execution to 600. One attempt per profile and one diagnosed
+fixture correction. Stop on unexplained failure. Retain receipts and
+diagnostics through #74. Retire only disposable disks and redundant
+image copies after review, shutdown, ownership, backing and handle
+checks. Verify frozen source and output, repository checks, lint,
+links, whitespace and separate signed-candidate review. Codex CLI
+0.178.0-alpha.5. Lead integrates the coupled controls and evidence.
+Select `temper_reviewer` for review. Backend settings unconfirmed.
+
+## R1 OpenBSD keystore memory — #74
+
+[Both OpenBSD 8.0 guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+the corrected writable-memory trial. The original whole-process call
+still failed. Both locked all current writable mappings including
+the 8 MiB stack, verified future locking and reported zero unwired
+writable bytes at the checkpoints. All 44 transactions passed and
+both guests rejected insufficient stack allowance and a lost page
+lock. No new privilege, higher lock limit or lower KDF cost. AMD64
+used emulation. Retain the initial failed ARM64 controls as evidence.
+
+The lifetime trial above covers selected interruption and lock-pressure
+cases. Check full stack erasure and remaining copies separately.
+The [physical entry gates](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
+and #225 continuity remain open on all six profiles. Keep optional
+storage disabled and #74 open.
+
+Cam requested the [OpenBSD worker follow-up](verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+on December 16. Lead owns this test-only slice of draft PR497 from
+`673463577`. Reproduce the whole-lock failure, account for reserved and
+writable mappings and require protection of the active stack, scratch,
+state, inputs and unchanged 64 MiB matrix before any public transaction.
+Check refusal under insufficient limits, map coverage through use and
+cleanup, and the 22 scripted transactions on OpenBSD 8.0 ARM64 and
+emulated AMD64. Keep the original lock budget and privileges. No live
+input, credentials, production dependency, persistent records, WM or
+#225 changes, other platforms, release qualification or merge.
+
+ARM64 first recorded a 45,056-byte wired part of the active stack
+while querying the map into that stack. The stack-denial and lost-page
+controls failed. Reject that run as protection evidence. Use the
+diagnosed fixture correction to isolate the observation buffer in
+its own explicitly locked and concealed mapping. Require consistent
+stack coverage and both denial controls. Retain the initial archive
+and diagnostics. Use the corrected source for AMD64.
+
+Lead owns `builddir/r1-keystore-openbsd-20261216` and disposable offline
+guests. Reuse pinned inputs. Check capacity before launch. Allow two
+CPUs, 4 GiB RAM, 128 MiB scratch and 256 MiB receipts per profile.
+Bound each disk to 64 GiB, aggregate storage to 384 GiB with 200 GiB
+reserve, boot to 360 seconds and run to 600. One run per profile
+and one correction for a diagnosed fixture fault. Stop and record
+unexplained failures. Preserve evidence through #74. Retire only
+disposable images after review, verified shutdown, backing and handle
+checks. Verify frozen source, receipts, links, lint, repository checks,
+whitespace and separate signed-candidate review. Codex CLI 0.177.4.
+Lead integrates the coupled probe and evidence. Select `temper_reviewer`
+for review. Backend settings unconfirmed.
+
+## R1 Monocypher prototype and entry boundary — #74
+
+[The prototype and six receipts](verification/VERIFICATION-2026-12-16-KEYSTORE-MONOCYPHER.md)
+cover 132 scripted transactions, 48 synthetic entry denials and six
+zero-limit refusals. The corrected worker preserved the encrypted
+marker through change and recovery, rejected stale results and
+discarded a candidate on channel loss. The two OpenBSD builds needed
+fixture corrections. Both OpenBSD guests locked the regions but
+refused whole-process locking. Linux and FreeBSD accepted the call.
+AMD64 used emulation. **Trusted entry remains unqualified on all six.**
+
+The OpenBSD trial above follows up on stack and scratch protection.
+Require [independent platform evidence](decisions/KEYSTORE-ENTRY-2026-12-16.md#evidence-required-from-a-platform-adapter)
+for a recognizable transition, exclusive I/O and #225 continuity.
+Keep trusted recovery display, accessible feedback, interruption,
+bounded allocation, durable storage, dependency review and physical
+qualification open. No production adoption. Storage stays off.
+
+Cam selected an uninstalled [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+prototype and six-profile entry work on December 16. Lead owns draft
+PR497 from `36e4860ce`. Integrate native Argon2id and authenticated
+wrapping with session revocation, one bounded worker, protected memory
+and verified cleanup. Use public fixture inputs and disposable keys.
+Test explicit setup, unlock, normal change, optional recovery, invalid
+input and interrupted publication. Evaluate platform entry refusal with
+real disposable terminal descriptors and an isolated synthetic handoff.
+Keep trusted input, display, accessibility and verified #225 return
+as separate acceptance gates. Never prompt, use live devices or
+credentials, grant privileges, install dependencies or alter the WM.
+No saved user records, deployment, #225 changes or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-monocypher-20261216`, guest scratch and
+receipts. Reuse pinned Monocypher 4.0.3 and the prior isolated profiles.
+Check capacity before launch. Allow 128 MiB guest scratch, 256 MiB
+receipts per profile, two CPUs and 4 GiB per guest, 64 GiB per disk,
+384 GiB aggregate and 200 GiB reserve. Bound warm boot to 900 seconds,
+OpenBSD to 360 and each trial to 600. One run and one diagnosed fixture
+correction per profile. Preserve unexplained failures and stop affected
+work. Retain compact evidence through #74. Retire disposable disks
+after review, shutdown, backing and handle checks. Verify frozen
+sources, receipts, links, repository, lint, whitespace and separate
+signed-candidate review. Codex CLI 0.177.4. Select `temper_implementer`
+for bounded prototype components and `temper_reviewer` for review.
+Backend settings unconfirmed.
+
+## R1 Argon2 workspace and trusted entry — #74
+
+[Both native candidates passed the matrix checks](verification/VERIFICATION-2026-12-16-KEYSTORE-ARGON2.md).
+All 36 public derivations matched. Twelve zero-limit controls refused
+locking. The six profiles passed 54 synthetic handoff cases. AMD64
+used emulation. **No trusted entry path qualified.** No test supplied
+a trusted local session. Require a reviewed platform mechanism and the
+[physical checklist](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
+before collecting credentials. Keep storage off. The comparison
+recommended Monocypher for the prototype above because allocation
+precedes invocation. No implementation has been adopted.
+
+Cam requested the next [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+comparison on December 16. Lead owns draft PR497 from `db5f1196a`.
+Measure libargon2 callbacks and Monocypher caller memory against the
+same public vector on all six profiles. Check actual matrix size, lock,
+dump policy, wipe before release and refusal. Assess the
+[trusted entry gates](decisions/KEYSTORE-ENTRY-2026-12-16.md) separately.
+Check a public, bounded two-process handoff, cancellation, stale replies
+and refusal without a trusted seat. Record missing platform, physical
+and #225 evidence. Never collect secrets, switch devices or sessions,
+install apps, grant device access or adopt a dependency. No live prompt,
+product activation, #225 implementation or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-argon2-20261216`, pinned source and
+isolated guest scratch. Check capacity before launch. Allow 16 MiB
+downloads per source, 128 MiB guest scratch, two CPUs and 4 GiB per
+guest, 64 GiB per disk, 384 GiB aggregate image budget, 200 GiB reserve
+and 256 MiB receipts per profile. Reuse the prior Linux images, warm
+FreeBSD overlays and pinned OpenBSD 8.0 guests. Bound warm boot to
+900 seconds, OpenBSD to 360 and each comparison to 600. One attempt
+and one diagnosed fixture correction per profile. Stop on unexplained
+failure, missing authority or resource refusal. Retain small evidence
+through #74. Retire disposable disks after review, shutdown, ownership,
+backing and handle checks. Verify hashes, receipts, links, repository,
+lint, whitespace and separate signed review. Codex CLI 0.177.4. Select
+`temper_implementer` for standalone public probes, `temper_product` for
+the physical checklist and `temper_reviewer` for separate review.
+Backend settings unconfirmed.
+
+## R1 protected entry and cryptography comparison — #74
+
+[All 36 synthetic processes](verification/VERIFICATION-2026-12-16-KEYSTORE-CRYPTO.md)
+agreed on the public wrapping and passed refusal controls. All six
+profiles could lock a separate 64 MiB mapping. Neither library proved
+protection of its own derivation workspace. Defer adoption. AMD64
+used emulation. The [entry proposal](decisions/KEYSTORE-ENTRY-2026-12-16.md)
+requires an independently recognizable path outside shared X11.
+The native callback and entry trials above extend this comparison.
+Prove lock, dump exclusion, wiping and cancellation before credential
+collection. Keep storage disabled.
+
+Cam requested the [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+entry design and six-profile comparison on December 16. Lead owns
+draft PR497 from `dae77ec6d`. Walk through explicit setup, unlock,
+change, recovery, cancellation, lost authority and safe refusal from
+the clipboard user’s perspective. Specify trusted input and display, bounded handoff,
+copies, cleanup and the help needed before any prompt can ship.
+Compare public synthetic derivation and authenticated wrapping in the
+retained libsodium SDK and Go, and check native C API coverage on
+Linux, FreeBSD and OpenBSD, AMD64 and ARM64. Require matching outputs,
+negative controls, repeated costs, provenance and protection gaps.
+No real secrets, live prompts, product wiring, new installed apps,
+dependency adoption, #225 changes, activation or merge. Keep #74 open.
+
+Lead owns `builddir/r1-keystore-crypto-20261216` and isolated scratch.
+Reuse pinned SDKs, local modules, existing Linux images and private BSD
+guests. Check capacity before launch. Allow two CPUs and 4 GiB per
+guest, 384 GiB aggregate image budget, 200 GiB reserve, 64 GiB per
+disk, 2 GiB host build cache, 256 MiB evidence and 128 MiB guest scratch
+per profile. Bound warm boot to 900 seconds, OpenBSD to 360 and each
+trial to 600 seconds. One attempt and one diagnosed fixture correction
+per profile. Stop on unexplained failure or resource refusal. Retain
+compact evidence through #74. Retire owned temporary disks after
+review, shutdown, backing and handle checks. Verify frozen sources,
+receipts, repository, lint, links and whitespace. Require separate
+signed-candidate review. Codex CLI 0.177.4. Select `temper_implementer`
+for the probes, `temper_product` for the task walkthrough and
+`temper_reviewer` for review. Backend settings remain unconfirmed.
+
+## R1 dedicated keystore passphrase — #74
+
+On December 16 Cam approved a [dedicated native keystore passphrase](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+independent of the OS login password. This replaces the requirement for
+an OS credential facility. The exclusion of third-party applications
+stands. Offer optional offline recovery during setup. No login password
+collection, automatic unlock or change to ordinary session history.
+
+Lead owns this decision in [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497)
+from `960027ccc`. Align the #74 release contract, architecture, clipboard
+policy and GitHub records. Preserve the six-profile evidence below.
+Check setup, revocation, passphrase change, recovery and loss against
+the storage rules. Require repository checks, lint, links, whitespace,
+manifest comparison and separate signed-candidate review. Codex CLI
+0.177.4. Select `temper_product` for supporting documents and
+`temper_reviewer` for review. Backend settings unconfirmed.
+
+The entry and wrapping evaluation above follows this decision.
+Protected handoff and full resource limits remain open. Keep
+[#74](https://github.com/gonz0w/fvwm-x/issues/74) open and storage off.
+No production prompt, credential collection, dependency adoption, guest
+rerun, #225 change or merge in this decision.
+
+## R1 native credential evaluation — #74
+
+[No reviewed native path qualifies](verification/VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.md).
+The [six guest records](verification/VERIFICATION-2026-12-16-NATIVE-CREDENTIALS.json)
+show Linux-PAM runtime exports on both Ubuntu images without the PAM
+development header. OpenPAM linked on both FreeBSD guests and BSD
+Authentication on both OpenBSD guests. No linked test ran. Account authentication
+does not establish protected input or a fresh per-store grant tied to
+key use after reboot. This ended the OS facility evaluation. Cam then
+approved the dedicated passphrase above. No privileged service or
+hardware mandate follows from this result.
+
+Cam requested a comparison of built-in OS facilities for #74 on
+December 16. Lead owns the evaluation in draft PR497 from `049fd0e88`.
+Check whether authentication, protected input, persistent binding,
+per-store access after revocation and recovery can work together.
+Use primary documentation and a bounded check of base API availability
+on both architectures of each target. Inspect public interfaces and
+compile references only. No login attempts, credential prompts,
+user or keyring data, hardware operations, third-party providers,
+new packages, deployment, dependency changes, #225 changes or merge.
+Stop at an unmet requirement. Release and runtime qualification stay
+separate. Check receipts, sources, links, repository, lint, whitespace
+and the unchanged release manifest. Require separate signed-candidate
+review by `temper_reviewer`. Sol high selected, backend unconfirmed.
+
+Lead owns `builddir/r1-native-credentials-20261216` and temporary
+guest scratch. Use existing Ubuntu images without mounts or networking,
+private FreeBSD overlays and pinned OpenBSD 8.0 images. Check capacity
+before launch. Keep the 384 GiB aggregate limit, 200 GiB reserve,
+64 GiB per disk, two CPUs and 4 GiB per guest, 64 MiB per check and
+256 MiB receipts per profile. Allow 900 seconds for warm boot, 360
+for OpenBSD and 300 for each check. One run and one diagnosed fixture
+correction per profile. Keep small receipts through #74. Retire
+disposable disks after review, shutdown, backing and handle checks.
+
+## R1 native credential scope — #74
+
+On December 16 Cam excluded third-party applications from
+[KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+This ended the plan to try a dedicated wallet and ruled out optional
+integrations even when already running. The interim restriction to
+base OS facilities was superseded by the dedicated passphrase decision.
+Preserve the trial results as historical evidence.
+
+Lead owns the scope correction in draft PR497 from `3b7a37f23`.
+Align the decisions, #74 contract and mirrors. Check sources, links,
+repository, lint, whitespace and separate signed-candidate review.
+No new runtime, dependency, credential mechanism or activation.
+The native assessment above covers fresh authorization and persistent
+binding under the earlier rules. Until qualified, keep storage off,
+preserve saved files and allow session history.
+Keep #74 open. Codex CLI 0.177.4. Select `temper_product` for supporting
+references and `temper_reviewer` for review. Backend settings unconfirmed.
+
+## R1 KeePassXC qualification — #74
+
+[KeePassXC did not qualify](verification/VERIFICATION-2026-12-16-KEEPASSXC.md).
+Both Ubuntu 24.04 and FreeBSD 15.1 architectures and OpenBSD 8.0
+AMD64 returned the marker to the same client without fresh approval
+after local revocation. Cancellation denied a separate process in
+all five runs. OpenBSD ARM64 registered the service but the provider
+exited before the first request. The corrected diagnostic captured
+SIGSEGV. Stop there with the cause unresolved. The [guest records](verification/VERIFICATION-2026-12-16-KEEPASSXC.json)
+retain the distinction. No configuration qualifies. Keep persistence
+off and #74 open. The native credential decision above ends this
+line of testing.
+
+Cam selected isolated KeePassXC trials on all six profiles on December
+16. Lead owns PR497 evidence from `433ce0125`. Provision disposable
+guests with signed distribution packages, private homes, Xvfb, buses
+and only public test records. Check the installed feature and owner,
+approval, cancellation or refusal, same-client freshness after local
+revocation with KeePassXC open and separate caller isolation. Stop the
+candidate on ambiguous freshness or unauthorized access. Report actual
+observations and unavailable cases by profile. No user data or user
+services, host package changes, real credentials, production adapter,
+persistence activation, merge or #225 work. Keep #74 open. Require
+receipt, repository, link and separate signed-candidate review.
+
+Lead owns `builddir/r1-keepassxc-20261216`, matching disposable guests
+and `fvwm74-kpxc-20261216-*` containers. Allow 64 GiB per disk, 8 GiB
+per container, 384 GiB total, 200 GiB reserve, 256 MiB receipts per
+profile. Check capacity before launch, two CPUs and 4 GiB per guest.
+Bound provisioning and testing separately to 1,800 seconds each.
+One attempt per stage and one diagnosed correction per profile.
+Retain compact evidence through #74, retire disposable layers after
+review, shutdown, ownership, backing and handle checks. Codex CLI
+0.177.4, `temper_implementer` for a bounded test client and
+`temper_reviewer` for final review. Sol high selected. Backend settings
+remain unconfirmed.
+
+The first Ubuntu ARM64 compile caught a diagnostic write result.
+The subsequent setup exposed a distinct per-client item lock on an
+open collection. The corrected fixture requested Unlock and completed
+the provider prompt before checking the public marker. Both FreeBSD
+preflights checked a nonexistent /home. Both ran after narrowing that check.
+The OpenBSD ARM64 startup report lost the provider exit code before
+the first request. The single corrected observation recorded explicit
+process status and limits. The 180-second boot cap kept the preflight
+within budget. No completed approval exercise was repeated.
+
+## R1 synthetic provider trial — #74
+
+[All six guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.md)
+ordinary provider-free capture and scripted approval. Linux and FreeBSD
+also distinguished a late reply from the former bus owner. Both OpenBSD
+images lacked the bus daemon. No candidate provider was present on any
+guest. [Guest records](verification/VERIFICATION-2026-12-16-KEYSTORE-TRIAL.json)
+cover the synthetic cases only. The later KeePassXC trial above used
+separately provisioned guests. Keep storage off.
+
+Cam selected the [six-profile trial](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md#smallest-useful-trial)
+on December 16. Lead owns execution and evidence from PR497 head
+`5be6b4be2`. Test ordinary history without a provider, inventory
+available providers and check fresh authorization after relock with
+one unchanged client. Distinguish a synthetic policy exercise, a real
+private bus and a configured provider. Require independent negative
+controls for stale results, cached approval, scope and provider loss.
+Use public synthetic data only. No real accounts, user bus or display,
+credential material, desktop reconfiguration, package installation,
+production activation or #225 changes. A missing provider is unavailable.
+Stop the candidate on ambiguous freshness or access by another consumer.
+Keep #74 open. No runtime claim from documentation alone.
+
+Reuse PR496's stopped Linux ARM64 lab, private warm overlays and pinned
+OpenBSD 8.0 images. Keep AMD64 emulation and Debian coverage explicit.
+One run per profile plus one correction for a diagnosed fixture error.
+Check capacity before launch, two CPUs, up to 4 GiB per guest,
+900 seconds to boot warm guests, 360 for OpenBSD and 1,200 to run.
+Lead owns `builddir/r1-keystore-provider-20261216` and matching guest
+scratch. Use the 384 GiB aggregate image budget and 200 GiB reserve,
+64 GiB per disk, 128 MiB guest scratch and 256 MiB receipts per profile.
+Retain compact results through #74 qualification. Retire disposable
+images only after review, shutdown, backing identity and handle checks.
+Use repository, source, receipt and link checks and separate signed
+review. This is a research fixture with no production change to regress.
+Codex CLI 0.177.4. Select `temper_implementer` for the bounded synthetic
+fixture and `temper_reviewer` for separate review, Sol high requested.
+Backend settings remain unconfirmed.
+
+## R1 clipboard persistence and keys — #74
+
+On December 16 Cam approved [KEYSTORE-01](decisions/KEYSTORE-01-2026-12-16.md)
+under [#74](https://github.com/gonz0w/fvwm-x/issues/74). The clipboard is
+the first and only production consumer in this delivery. Isolate key
+custody and authorized operations from the WM and clipboard capture.
+STORE-01 owns the encrypted files and recovery. Keep one R1 Major issue.
+
+The lead owns [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497)
+on `codex/r1-clipboard-persistence-policy` from PR496. Record the
+architecture and acceptance boundaries alongside the test-only probes.
+Next, specify the private native handoff, all copies, protection and
+resource limits. Prove isolation with synthetic consumers and review the
+key lifecycle before adoption. Preserve the six-target comparison and
+all [release checks](decisions/RELEASE-CONTRACTS-2026-10-26.json).
+
+On December 16 Cam selected the [credential and recovery policy](decisions/KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+Only optional storage requires a dedicated keystore passphrase.
+After startup or revocation, wait for verified desktop unlock and
+the next explicit request for saved data. Keep access until relock,
+revocation or session end. Require the current passphrase for a normal
+change. Offer an offline recovery key at setup to set a new passphrase.
+If neither remains, require confirmed reset of that store. Preserve
+saved files on failure. Check enrollment, cancellation, stale prompts,
+interrupted recovery and reset scope.
+
+On December 16 Cam chose [saved item retention](decisions/CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention).
+Only explicit saves with a user-chosen expiry can survive logout.
+Use separate limits of 32 items, 1 MiB total and 32 KiB per item across
+formats. Evict the oldest saved item automatically at capacity. Ask
+whether to keep or delete saved items every time storage is disabled.
+Check expiry through lock and restart, failed replacement at capacity
+and cancellation or failure during disable.
+
+The lead owns the [provider comparison](verification/VERIFICATION-2026-12-16-KEYSTORE-PROVIDERS.md)
+in the same draft. Compare authorization, access scope, recovery and
+packaging for Linux, FreeBSD and OpenBSD on AMD64 and ARM64. This is
+a source review. No provider has qualified. The subsequent KeePassXC
+results rule out the tested confirmation flow for the same client.
+Resolve protected recovery input, rotation, migration, expiry across
+clock changes and backend selection before persistence.
+Keep session defaults, sensitive exclusions and metadata controls.
+PR497 adds no production code, credential collection, dependency, installed
+activation, restore, preview or changes to #225. Keep #74 open.
+
+Check the decision against capture, retention, protection and release
+contracts. Walk through scope refusal, lock, expiry, interruption and loss. Require
+source and link checks, `make check`, whitespace checks and separate
+signed review. Codex CLI 0.177.4. Select `temper_reviewer` (Sol high)
+for final review. Backend settings remain unconfirmed.
+
 ## R1 clipboard regional dump qualification — #74
 
 [All six guest comparisons passed](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md).
@@ -13235,7 +13742,8 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | FILE-ADVANCED-01 | P2 / deferred candidates | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
 | CONTENT-01 | P2 / [four primitive criteria qualified](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) on Linux ARM64 | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
 | RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
-| STORE-01 | P2 / active, allocator comparison, Linux Q1, six guest cost profiles and [session protection review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md) complete. Production protection, persistence and release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
+| STORE-01 | P2 / active, [session review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md), [production controls](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md) and [regional guest evidence](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md) recorded. Persistence and release gates pending. | Stage 6, #74. Protect content or refuse. Own private authenticated files, recovery, migration and deletion limits. Retain image budgets, protected preview and index exclusion, copy review, six-target qualification and the [clipboard requirements](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
+| KEYSTORE-01 | P2 / [architecture approved](decisions/KEYSTORE-01-2026-12-16.md), implementation and qualification pending | Stage 6, same #74. Reusable native key custody, per-consumer authorization and revocation. Clipboard first. No other production consumer approved. |
 | CLIPBOARD-01 | P2 / active, metadata readers checked on Linux ARM64, full consumer pending | Text/image clipboard consumer over CONTENT/RETENTION/STORE, SELECTION-01, FILE-VIEW-01 and typed IPC/actions. First qualify an in-memory example plus installed syntax/contracts/capabilities/manuals; a separate user-directed config/theme thread then builds the full UI while runtime work continues. Encrypted persistence follows as a separate checkpoint; optional secret history requires a policy decision. Independent-client/real-X, image privacy, ownership, six-target/install and native sanitizer gates; no claim of confidentiality against hostile X11 clients. See clipboard scope. |
 | DESKTOP-EXPLORE-01 | Deferred exploration / after existing stages 1–8 | Explore additional desktop consumers, display/input controls, network/Bluetooth, full audio/media, devices/power, search/advanced files, choosers/portals, credentials, printing/calendar/capture and richer native layouts after current work. Reuse FILE-ADVANCED/SESSION and other existing owners; no feature implementation, dependency/default selection or release blocker implied. Cross-functional contracts are scoped now under existing CFG/IPC/SESSION/FILE owners; see [shared scope and candidate inventory](decisions/DESKTOP-EXPLORATION-2026-10-06.md). |
 | STANDARDS-01 | P1 / fixed protocol inventory complete; wider audit open | A first-icon WM_STATE zero-XID defect is reproduced and corrected in the atom/expose batch; real first/reused title XID checks and combined 1291-file qualification pass. Maintain requirement-level specification/revision/owner/test/profile/evidence coverage using [STANDARDS.md](STANDARDS.md). The [forty-row protocol register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md) completes root/window/selection requirement inventory and owner handoffs, retaining historical evidence boundaries; other standards areas remain queued. Continue bounded inventories in stage 2; map independent fixtures and CI with VERIFY/COMPAT, reuse passing scoped evidence and assign real gaps to their owners. Required adopted clauses and accurate advertised capabilities are release gates; no blanket compliance badge or endless audit restart. See acceptance below. |
@@ -13541,7 +14049,7 @@ File mutation, advanced file previews and D-Bus are not prerequisites.
    theme thread to build the full manager while further runtime work proceeds.
    The consumer owns presentation/bindings/workflows; runtime owners retain
    transport, lifetime and security correctness. Publish incremental handoffs.
-3. STORE-01 encrypted persistence and unlock/relock/recovery form the next
+3. KEYSTORE-01 key custody and STORE-01 encrypted persistence and recovery form the next
    checkpoint. Optional hidden, expiring secret history remains decision-dependent;
    passwords-on-disk and default persistence are not implied by scope approval.
 

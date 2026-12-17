@@ -13,7 +13,8 @@ choices remain separate decisions. These defaults do not enable a consumer.
 Order and status belong to the
 [project tracker](../PROJECT-TRACKER.md#execution-order).
 
-Owners: CONTENT-01, RETENTION-01, STORE-01 and CLIPBOARD-01. Reuse SELECTION-01
+Owners: CONTENT-01, RETENTION-01, STORE-01, KEYSTORE-01 and CLIPBOARD-01.
+Reuse SELECTION-01
 for X11 transfer, FILE-VIEW-01 for collections, FILE-ACTION-01/IPC-02 for typed
 actions/results, and CFG-01 for settings. Coordinate with DATA-01, IMAGE-01,
 INPUT-01, PROC-01, TEXT-01, MODULE-SCALE-01, A11Y-01 and SESSION-01.
@@ -162,6 +163,11 @@ termination and bounded completion with existing ownership mechanisms.
 
 ### RETENTION-01: user-controlled admission and lifetime
 
+Cam's [December 16 saved item policy](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
+adds explicit saves with a user-chosen expiry, separate capacity,
+oldest-first eviction and a keep-or-delete choice on disable. Session
+history and its shared expiry window stay independent.
+
 - Typed settings for capture/pause, permitted formats, source exclusions,
   sensitivity, expiry, pin/unpin, clear and lock. Keep current selection
   ownership, retained history and disk persistence as separate states and
@@ -177,6 +183,13 @@ termination and bounded completion with existing ownership mechanisms.
   notifications, titles, logs, search snippets and automatic scripts. Export,
   editing or external processing is an explicit payload-release operation with
   documented consequences and a defined policy, not a default event hook.
+
+### KEYSTORE-01 and the clipboard
+
+On December 16, 2026 Cam selected [KEYSTORE-01](KEYSTORE-01-2026-12-16.md)
+under #74 for reusable native key custody. The clipboard is its first
+consumer. Authorize operations per consumer and keep raw keys in the
+isolated keystore. Session-only history remains independent of it.
 
 ### STORE-01: protected memory and optional persistence
 
@@ -196,8 +209,11 @@ termination and bounded completion with existing ownership mechanisms.
   files, thumbnail cache or journal may undermine the advertised mode.
 - Define key derivation, unlock/relock, key rotation, migration, corruption and
   failed-write behavior. Do not store an unprotected key beside ciphertext and
-  describe that as protection from filesystem disclosure. A user passphrase and
-  optional existing key-store integration are candidates, not selected defaults.
+  describe that as protection from filesystem disclosure. Follow the
+  [December 16 credential decision](KEYSTORE-01-2026-12-16.md#credentials-and-recovery).
+  Optional persistence uses a dedicated native keystore passphrase,
+  independent of the OS login password. Do not collect OS credentials
+  or fall back to third-party applications or desktop keyrings.
 - Prefer an established crypto/secure-memory library after dependency/platform
   review; libsodium is a candidate, not an adopted requirement. No custom
   crypto, mandatory keyring/desktop framework or silent plaintext persistence
@@ -237,7 +253,7 @@ the first clipboard handoff. Feature-local ranks do not create another queue.
 | Rank | Checkpoint | Relative complexity |
 | --- | --- | --- |
 | 1 | CONTENT-01, qualified SELECTION-01 transfers, RETENTION-01, STORE-01 memory protection and CLIPBOARD-01 minimal text/image consumer using FILE-VIEW-01 | High overall; transfer/lifetime/protection dominate, collection UI is reused |
-| 2 | STORE-01 encrypted persistence with unlock/relock/recovery and consumer settings/actions | High; key management and every derivative/storage path need qualification |
+| 2 | KEYSTORE-01 key custody and STORE-01 encrypted persistence with unlock, relock, recovery and consumer settings/actions | High. Key management and every derivative and storage path need qualification. |
 | Decision-dependent | Optional hidden, expiring secret history if explicitly selected | High assurance burden; isolation, protection failures and lifecycle must be demonstrated |
 | Later | Individually adopted rich formats, transformations or other content consumers | Variable; no synchronization/cloud service or general automation platform implied |
 
@@ -265,8 +281,11 @@ The remaining choices before installed adoption are:
    Shared defaults are fixed above; physical charges derive from page size and
    required guards, with explicit refusal when protection cannot be granted.
 2. Decoded image limits and preview/export/action behavior.
-3. Optional persistence credentials, key/unlock/relock/recovery policy, crypto
-   backend/packaging, OS protection capabilities and refusal conditions.
+3. Credential path qualification, expiry across clock changes, recovery
+   input, rotation, migration, crypto backend, packaging and OS protections.
+   Key custody and the
+   [credential and recovery policy](KEYSTORE-01-2026-12-16.md#credentials-and-recovery)
+   are settled. Protected input and the cryptographic design remain open.
 4. Public syntax, sensitive-payload delivery and explicit export/external-action
    or automatic-paste contracts. Portable browsing/login remains available.
 

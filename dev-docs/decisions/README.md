@@ -1,5 +1,14 @@
 # Proposals and decisions
 
+- [KEYSTORE-01](KEYSTORE-01-2026-12-16.md) records the approved native
+  keystore architecture and offline recovery choice. Optional storage
+  uses a dedicated passphrase independent of the OS login password.
+  Third-party apps are excluded. The clipboard is the first consumer.
+  The [entry proposal](KEYSTORE-ENTRY-2026-12-16.md) specifies when to
+  refuse a prompt and how to handle a pending request.
+  [Saved item retention](CLIPBOARD-PERSISTENCE-2026-12-16.md#saved-item-retention)
+  requires explicit saves with user-chosen expiry and separate limits.
+
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 
 - [R1 Cairo integration](CAIRO-R1-INTEGRATION-DECISION-2026-11-04.md) and
@@ -136,9 +145,9 @@ separate; the former public-helper output decision is still deferred.
   implementation/qualification pending
 
 - [Clipboard manager and protected content primitives](CLIPBOARD-PRIMITIVES-2026-10-06.md)
-  — primitives-first backlog approved; qualified text/image contracts enable a
-  separate configuration consumer, encrypted persistence follows; password
-  retention/defaults/backend choices and runtime qualification remain pending
+  covers session capture, sensitive exclusions and the handoff to a
+  separate configuration consumer. Optional persistence still needs
+  provider and backend qualification.
 
 - [Configurable file manager and desktop icon primitives](FILE-MANAGER-PRIMITIVES-2026-10-06.md)
   — direction/phased backlog approved; qualified browser primitives enable a

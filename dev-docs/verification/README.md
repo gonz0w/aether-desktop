@@ -70,6 +70,8 @@
 
 - [Portable session recovery](VERIFICATION-2026-10-30-SESSION-RECOVERY.md): shared lease across parent loss/native Restart, positive handoff and bounded direct-WM stop; focused Linux/race/sanitizer, actual FreeBSD descriptor/exec and retained broader acceptance.
 
+- [Independent lock holder trial](VERIFICATION-2026-12-17-LOCK-AUTHORITY.md) records single-process survival, unapproved return after total loss and synthetic verifier rejection cases.
+
 - [Native screensaver trial](VERIFICATION-2026-12-17-NATIVE-SAVER.md) compares server blanking and a private client under idle, renderer loss and output changes. Protection remains unconfirmed.
 
 - [Session providers and power coordination](VERIFICATION-2026-10-29-SESSION-PROVIDERS.md): eight related stories, one shared power policy, truthful permissions and retained manual locker; focused Linux/race/sanitizer, three themes and explicit remaining acceptance.

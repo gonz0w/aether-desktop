@@ -142,3 +142,65 @@ continuous protection.
    provider death and recovery before physical authentication, hotplug,
    sleep and resume checks on each supported profile. Independent review,
    measured costs and the required theme checks remain outstanding.
+
+## Independent holder and return decision
+
+The [native holder trial](../verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.md)
+kept the same X cover and both grabs after either process died.
+[Descriptor passing](https://man7.org/linux/man-pages/man7/unix.7.html)
+let another process keep the connection alive. This avoids waiting for
+a replacement grab. When the final reference went away, the
+[X server released both grabs](https://www.x.org/releases/current/doc/xproto/x11protocol.pdf#page=92).
+The desktop looked equally available after a synthetic approval and
+after total holder loss. **Reject the pair as sole enforcement.**
+
+A provider would need three separately observable facts before the
+session could report an authenticated return.
+
+1. An authority outside the desktop's failure domain must own the seat
+   before protection is reported. It must keep the original session
+   inaccessible even with every FVWM process gone. If it cannot retain
+   the session safely, require platform recovery without exposing it.
+2. The platform verifier must approve the original login for a fresh
+   challenge tied to this seat, session, attempt and coverage generation.
+   A failed or interrupted prompt leaves protection in force. Only the
+   trusted provider may direct release. Never accept a result from a
+   retired attempt or forward credentials through the WM.
+3. The same authority must confirm continuous enforcement up to release
+   and return to that login on the same seat. Consume that completion
+   once. Invalidate pending evidence on channel loss, generation change,
+   discontinuity or uncertain release. Keep sensitive actions blocked.
+   Even a valid return confers no keystore or agent access.
+
+### Platform boundary
+
+- **Linux.** A [service descriptor store](https://systemd.io/FILE_DESCRIPTOR_STORE/)
+  can preserve a connection across service restarts. Its
+  [retention policy](https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html#FileDescriptorStorePreserve=)
+  governs descriptor lifetime. It cannot attest visible coverage or
+  the user's return. The kernel's [VT switch flag](https://github.com/torvalds/linux/blob/v6.12/drivers/tty/vt/vt_ioctl.c#L887-L896)
+  requires privilege and supplies no authenticated transaction. A
+  [login1 session hint](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.login1.html)
+  is insufficient. Keep these outside the installed path.
+- **FreeBSD and OpenBSD.** Both document descriptor passing in
+  [FreeBSD unix(4)](https://man.freebsd.org/cgi/man.cgi?query=unix&sektion=4)
+  and [OpenBSD unix(4)](https://man.openbsd.org/OpenBSD-8.0/unix.4).
+  A port would need a fresh peer-identity design. The Linux fixture
+  depends on Linux ancillary credentials. Passing descriptors alone
+  leaves the last-holder failure unchanged.
+- **Authentication.** [Linux PAM](https://man7.org/linux/man-pages/man3/pam_authenticate.3.html),
+  [FreeBSD PAM](https://man.freebsd.org/cgi/man.cgi?query=pam_authenticate&sektion=3)
+  and [OpenBSD BSD Authentication](https://man.openbsd.org/authenticate.3)
+  provide user verification interfaces. A successful identity check
+  cannot attest seat isolation or which desktop was restored. No new
+  authentication implementation or mandatory BSD PAM dependency.
+
+The next candidate must be an OS session owner with a trusted, separate
+return path. First require a documented way to prevent return to the
+original seat on total client loss and correlate its release with the
+platform verdict. Only then try a disposable full-system guest with a
+separate recovery console. Verify failed authentication, provider and
+controller death, recovery, stale completions, device changes and a
+successful same-login return before any physical qualification. No such
+provider was demonstrated here. Leave the [installed validator](../../bin/FvwmPrompt/internal/sessionservice/types.go)
+and refusal policy in force.

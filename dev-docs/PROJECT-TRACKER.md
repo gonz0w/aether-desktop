@@ -65,6 +65,43 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 independent lock authority trial — #225
+
+The [native holder trial](verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.md)
+preserved a private Xvfb cover and both grabs after either process
+died. The last death exposed the test desktop without approval.
+[All 15 cases](verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.json)
+matched expectations. Verifier decisions were synthetic. Reject
+this as sole enforcement. The [next gate](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#independent-holder-and-return-decision)
+requires an independent OS seat owner and a same-login authenticated
+return after total client loss. No installed change. Keep #225 open,
+manual Lock unconfirmed, automatic lock and installed capture off
+and coordinated suspend refused. The lab is stopped.
+
+Cam continued the independent enforcement and authenticated return
+question on December 17. Lead owns the coupled native fixture, evidence
+and integration on draft PR498 from `5d53d8006`. Determine whether an
+independent holder can preserve the same cover and input grabs through
+process failure. Require a current attempt and a separate verifier
+before release, then observe return to the original private display.
+Contrast single and redundant holders, kill each role, lose all holders,
+check contention, reject stale, failed, incomplete and missing evidence.
+Record actual coverage, loss, recovery and what remains unproven.
+Use synthetic verifier decisions only. No login credentials, new user
+authentication, installed protocol, production readiness, host display,
+power actions, privileged seat changes, release change or merge.
+
+Use one private Linux ARM64 Xvfb group in the stopped #225 hook lab
+(two CPUs, 2 GiB). Lead retains inputs, diagnostics and results under
+`builddir/r1-lock-authority-20261217` and guest
+`/tmp/r1-lock-authority-20261217` through #225 review, at most 32 MiB
+per side. Check space and return the lab to stopped. Allow 120 seconds
+per compile or group, one diagnosed correction per failure, then stop
+on repeat. Require a real single-owner loss control before accepting the
+candidate, source and link checks, unchanged contracts, whitespace,
+`make check`, lint and separate signed review. Codex CLI 0.178.0-alpha.5,
+`temper_reviewer` selected, backend unconfirmed.
+
 ## R1 native screensaver trial — #225
 
 The [uninstalled prototype](verification/VERIFICATION-2026-12-17-NATIVE-SAVER.md)

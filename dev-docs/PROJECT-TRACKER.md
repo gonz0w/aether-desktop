@@ -65,6 +65,51 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 graphical seat failure trial — #225
+
+The [FreeBSD Xorg/FVWM trial](verification/VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md)
+reproduced an incomplete release on ARM64. The guard held through
+the loss of FVWM, its managed client and Xorg. Killing the release
+worker after it cleared the switch lock left a privileged activation
+free to return to the session without a new PAM decision. The guard
+image could remain visible while the session was active. Explicit
+repaint worked. The virtual keyboard lacked a working Xorg input
+path even on the unlocked desktop. Both groups finished, the second
+with one diagnostic correction. The guest stopped and the private
+overlay was retired with all seven parents unchanged.
+
+[Reject this release sequence](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#graphical-release-result).
+Require OS enforcement through the entire return or recovery to a
+fresh trusted login, positive device input controls and verified
+display restoration. Keep #225 open. Installed behavior is unchanged.
+
+Cam continued the approved disposable FreeBSD ARM64 seat and PAM
+trial on December 17. Lead owns this coupled experiment on PR498 from
+`f3444df42`. Use real framebuffer Xorg, this revision's FVWM core
+and an unprivileged managed window. Observe the original display,
+guard, input where available, controller loss before and after clearing
+the switch lock, authenticated return and loss of all graphical
+processes. Require real stock PAM and a live session for the ordinary
+return. Record observed gaps and unknown outcomes separately. No
+personal credentials, host seat, real users, new authentication scheme,
+installed changes, release adoption, secure readiness or merge.
+
+Use the verified prepared FreeBSD 15.1 ARM64 backing chain from
+the PR481 lab read-only and a restricted private HVF overlay with
+independent SSH recovery, two CPUs and 2 GiB. Lead owns
+`builddir/r1-graphical-seat-20261217` and matching guest scratch.
+Require capacity admission, 416 GiB aggregate storage preflight and
+200 GiB reserve. Bound a private disk to 16 GiB, guest work to 4 GiB
+and host sources and observations to 256 MiB. Retain compact receipts,
+scripts and diagnostics through review. Retire only owned stopped
+overlays after identity, reference and open-file checks. Allow 180
+seconds for capacity, 240 for boot, 600 for build, 180 per scenario
+group, one diagnosed correction per failing stage, then stop on
+unexplained repeat. Preserve failure results. Require source and
+evidence checks, unchanged contracts, links, whitespace, make check,
+lint and separate signed review. Codex CLI 0.178.0-alpha.5,
+`temper_reviewer` selected, backend unconfirmed.
+
 ## R1 OS seat authority trial — #225
 
 The [FreeBSD ARM64 console trial](verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.md)

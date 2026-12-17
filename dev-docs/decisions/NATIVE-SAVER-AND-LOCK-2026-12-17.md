@@ -242,3 +242,25 @@ The fixture used the guest's stock PAM only for this trial. It creates
 no BSD dependency or portable login requirement. Keep the existing
 manual warning and refuse dependent actions until the complete path
 qualifies.
+
+## Graphical release result
+
+**Reject clearing the switch lock and then activating the desktop as
+a secure handoff.** In the [FreeBSD graphical trial](../verification/VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md),
+the kernel kept the guard active through loss of the entire test
+desktop. Once a freshly authenticated worker cleared the flag, its
+death left the original session available to a separate privileged
+activation. Death after activation left a live session without a
+completed return acknowledgement. Even the ordinary authenticated
+return left the guard image visible over an active desktop until the
+client repainted. Pixels alone cannot establish seat state.
+
+Before adopting a provider, require an OS authority that keeps
+exclusive control until it commits return to the authenticated,
+still-current session. A lost worker or uncertain outcome must keep
+the session inaccessible or lead to a fresh trusted login. A later
+watchdog check cannot close an interval with switching enabled.
+Require a working device input path before testing isolation, verify
+the restored display and input destination independently, and exercise
+loss of the supervising authority as well. Keep installed lock status
+unconfirmed and dependent operations refused.

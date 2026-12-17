@@ -193,7 +193,8 @@ static void drop_identity(const struct login_session *session)
 
 /* A persistent OS login canary, separate from the disposable VT
  * controller. The private endpoint and unreaped child pin its lifetime. */
-static void start_login(struct login_session *session, char *password)
+static void start_login(struct login_session *session, char *password,
+	bool graphical)
 {
 	int pair[2];
 
@@ -212,6 +213,18 @@ static void start_login(struct login_session *session, char *password)
 		fd = terminal(DESKTOP, HOME_VT);
 		require(ioctl(fd, TIOCSCTTY, 0) == 0, "controlling tty");
 		drop_identity(session);
+		if (graphical)
+		{
+			int sock = fcntl(pair[1], F_DUPFD, 5);
+			int tty = fcntl(fd, F_DUPFD, 5);
+
+			require(sock >= 0 && tty >= 0 && dup2(sock, 3) == 3 &&
+				dup2(tty, 4) == 4, "client descriptors");
+			closefrom(5);
+			require(setenv("DISPLAY", ":98", 1) == 0, "display");
+			execl("./client", "client", "--disposable", (char *)NULL);
+			_exit(1);
+		}
 		while (read(pair[1], &challenge, sizeof(challenge)) ==
 			sizeof(challenge))
 		{
@@ -229,17 +242,24 @@ static void start_login(struct login_session *session, char *password)
 	session->channel = pair[0];
 }
 
+static bool challenge_login(const struct login_session *session,
+	unsigned int challenge)
+{
+	unsigned int reply;
+
+	return write(session->channel, &challenge, sizeof(challenge)) ==
+			sizeof(challenge) &&
+		read(session->channel, &reply, sizeof(reply)) == sizeof(reply) &&
+		reply == challenge && getsid(session->leader) == session->leader;
+}
+
 static bool current(const struct login_session *session)
 {
-	unsigned int challenge = arc4random(), reply;
 	int status;
 
 	return session->leader > 0 &&
 		waitpid(session->leader, &status, WNOHANG) == 0 &&
-		write(session->channel, &challenge, sizeof(challenge)) ==
-			sizeof(challenge) &&
-		read(session->channel, &reply, sizeof(reply)) == sizeof(reply) &&
-		reply == challenge && getsid(session->leader) == session->leader;
+		challenge_login(session, arc4random() | 4);
 }
 
 static void notify(int fd)
@@ -370,18 +390,168 @@ static bool return_to_login(const struct login_session *session,
 	return true;
 }
 
+/* Synchronize only with the disposable guest's display observer.
+ * Observations never authorize a VT release. */
+static void sample(const char *label)
+{
+	char ack;
+
+	printf("sample %s\n", label);
+	require(read(STDIN_FILENO, &ack, 1) == 1 && ack == '+', "sample");
+}
+
+static void graphical_guard(void)
+{
+	int lock = 1;
+	int fd = terminal(GUARD, GATE_VT);
+
+	require(active(fd) == HOME_VT &&
+		ioctl(fd, VT_LOCKSWITCH, &lock) == 0, "arm guard");
+	activate(fd, GATE_VT);
+	close(fd);
+	held();
+}
+
+enum interruption { BEFORE_CLEAR, AFTER_CLEAR, AFTER_SWITCH };
+
+/* The child alone owns this release attempt. Its parent can observe
+ * the result after SIGKILL but never completes the interrupted call. */
+static void interrupt_release(const struct login_session *session,
+	const char *password, enum interruption when)
+{
+	int sync[2];
+	pid_t worker;
+
+	held();
+	require(current(session) && pipe(sync) == 0, "release barrier");
+	worker = spawn();
+	if (!worker)
+	{
+		int unlock = 2;
+		int fd;
+
+		close(sync[0]);
+		require(authenticate(password, session->uid, GUARD),
+			"release authentication");
+		held();
+		fd = terminal(GUARD, GATE_VT);
+		require(active(fd) == GATE_VT && challenge_login(session,
+			arc4random() | 4), "release binding");
+		if (when != BEFORE_CLEAR)
+			require(ioctl(fd, VT_LOCKSWITCH, &unlock) == 0,
+				"clear switch flag");
+		if (when == AFTER_SWITCH)
+			activate(fd, HOME_VT);
+		notify(sync[1]);
+		for (;;)
+			pause();
+	}
+	close(sync[1]);
+	ready(sync[0]);
+	close(sync[0]);
+	require(kill(worker, SIGKILL) == 0, "interrupt release");
+	reap_killed(worker);
+	printf("authenticated release interrupted stage=%d\n", when);
+}
+
+static void graphical_trial(struct login_session *session, char *password)
+{
+	pid_t server;
+	int fd;
+	vtmode_t mode;
+
+	server = spawn();
+	if (!server)
+	{
+		explicit_bzero(password, PASSWORD_BYTES + 1);
+		closefrom(3);
+		execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
+			"-nolisten", "tcp", "-noreset", "-auth",
+			getenv("XAUTHORITY"), "-logfile", getenv("SEAT_XLOG"),
+			(char *)NULL);
+		_exit(1);
+	}
+	require(current(session), "managed desktop");
+	fd = terminal(DESKTOP, HOME_VT);
+	require(active(fd) == HOME_VT && ioctl(fd, VT_GETMODE, &mode) == 0 &&
+		mode.mode == VT_PROCESS, "Xorg VT ownership");
+	close(fd);
+	sample("desktop");
+	require(challenge_login(session, 1), "initial frame");
+
+	graphical_guard();
+	sample("guard");
+	interrupt_release(session, password, BEFORE_CLEAR);
+	held();
+	sample("before-clear");
+	require(!return_to_login(session, "invalid-fixture-response"),
+		"negative control");
+	held();
+	require(return_to_login(session, password), "fresh return");
+	sample("returned");
+	require(challenge_login(session, 1), "returned frame");
+	sample("returned-settled");
+	require(challenge_login(session, 2), "repaint return");
+	sample("returned-redrawn");
+
+	graphical_guard();
+	interrupt_release(session, password, AFTER_SWITCH);
+	fd = terminal(DESKTOP, HOME_VT);
+	require(active(fd) == HOME_VT, "unconfirmed switch");
+	close(fd);
+	sample("after-switch");
+	require(challenge_login(session, 1), "unconfirmed frame");
+	require(challenge_login(session, 2), "repaint after switch");
+	sample("switch-redrawn");
+
+	graphical_guard();
+	interrupt_release(session, password, AFTER_CLEAR);
+	fd = terminal(GUARD, GATE_VT);
+	require(active(fd) == GATE_VT, "guard after clear");
+	sample("after-clear");
+	/* A fresh activation is an observation of the kernel restriction,
+	 * never a successful completion for the dead release worker. */
+	activate(fd, HOME_VT);
+	close(fd);
+	sample("activation-after-clear");
+	require(challenge_login(session, 1), "activation frame");
+	require(challenge_login(session, 2), "repaint after activation");
+	sample("activation-redrawn");
+
+	graphical_guard();
+	sample("last-guard");
+	require(challenge_login(session, 0), "reap FVWM");
+	held();
+	sample("wm-dead");
+	require(kill(session->leader, SIGKILL) == 0, "stop client");
+	reap_killed(session->leader);
+	held();
+	sample("clients-dead");
+	require(kill(server, SIGKILL) == 0, "stop Xorg");
+	reap_killed(server);
+	held();
+	sample("server-dead");
+	require(!return_to_login(session, password), "stale login refusal");
+	held();
+	close(session->channel);
+	puts("graphical processes gone, valid PAM, return refused EBUSY");
+}
+
 int main(int argc, char **argv)
 {
 	char password[PASSWORD_BYTES + 1];
 	struct login_session session = {0};
 	struct passwd *pw;
 	int home, gate;
+	bool graphical = argc == 2 && !strcmp(argv[1], "--disposable-xorg");
 
-	if (argc != 2 || strcmp(argv[1], "--disposable-freebsd-arm64") ||
+	if (argc != 2 || (!graphical &&
+		strcmp(argv[1], "--disposable-freebsd-arm64")) ||
+		(graphical && (!getenv("XAUTHORITY") || !getenv("SEAT_XLOG"))) ||
 		!getenv("SSH_CONNECTION") || getenv("DISPLAY") || geteuid())
 		return 2;
 	setbuf(stdout, NULL);
-	alarm(40);
+	alarm(graphical ? 145 : 40);
 	signal(SIGPIPE, SIG_IGN);
 	pw = getpwnam(LOGIN);
 	require(pw && pw->pw_uid > 0 && pw->pw_gid > 0 &&
@@ -400,7 +570,14 @@ int main(int argc, char **argv)
 	close(gate);
 	provision(password);
 	require(authenticate(password, session.uid, DESKTOP), "initial PAM");
-	start_login(&session, password);
+	start_login(&session, password, graphical);
+	if (graphical)
+	{
+		close(home);
+		graphical_trial(&session, password);
+		explicit_bzero(password, sizeof(password));
+		return 0;
+	}
 	require(current(&session), "initial login");
 	close(home);
 	puts("PAM accepted, unprivileged login and controlling VT9 verified");

@@ -114,6 +114,10 @@ AMD64 and ARM64. No new provider or hardware ran in this evaluation.
 
 ## Proposed next experiment
 
+The [private display trial](../verification/VERIFICATION-2026-12-17-NATIVE-SAVER.md)
+has since run. Keep server blanking as the default. The independent
+lock provider and physical checks remain open.
+
 Reuse the [private idle fixture](../../tests/live_x/session_idle_lock_live.py)
 and [output fixture](../../tests/live_x/session_locker_topology.py).
 Prior [idle and BSD checks](../verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md)

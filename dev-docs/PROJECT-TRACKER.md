@@ -65,11 +65,53 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 native screensaver trial — #225
+
+The [uninstalled prototype](verification/VERIFICATION-2026-12-17-NATIVE-SAVER.md)
+passed both private display groups after one correction each. Keep
+server blanking as the default. Input dismissed the fill, the manual
+fixture stayed unconfirmed and suspend was refused. All 75 sampled
+pixels matched. No continuous coverage or lock qualification. The
+next protection decision needs a concrete independent provider.
+The hook lab is stopped. Retain the initial failures, control and
+[source-bound results](verification/VERIFICATION-2026-12-17-NATIVE-SAVER.json)
+through review.
+
+Cam selected the [saver experiment](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#proposed-next-experiment)
+on December 17. Lead owns the coupled prototype, private displays
+and integration on PR498 from `be87882f5`. A session user should see
+an opaque idle fill and return on activity without a credential prompt
+or protected status. Compare server blanking and the uninstalled
+native client on Linux ARM64 Xvfb and dummy Xorg. Check real idle,
+forced activation, wake, competing ownership, renderer loss, explicit
+fixture Lock, unchanged timeout and four layouts. Record observed
+pixel coverage, response times, resource use, dependencies and cleanup.
+No real display, authentication, power actions, new installed code,
+secure readiness, automatic lock, other platforms or merge.
+
+Use only the stopped #225 hook lab (two CPUs and 2 GiB) and, if
+needed, the drawing build lab (two CPUs and 3 GiB), serially. Reuse
+the PR488 installation after hash verification. Lead retains sources,
+logs and compact results in `builddir/r1-native-saver-20261217` and
+guest `/tmp/r1-native-saver-20261217` through #225 review. Limit
+new output to 128 MiB per side, check free space and return labs
+to stopped. Allow 120 seconds per build or display and one diagnosed
+correction per failing group. Stop on unexplained repeat. Require
+guest receipts, link and contract checks, lint, `make check`, whitespace
+and separate signed review. Codex CLI 0.178.0-alpha.5, select
+`temper_reviewer` for review, backend unconfirmed.
+
+The first Xvfb run reached external activation but timed out on
+the combined pixel and geometry check. Preserve the failed receipt.
+Use one isolated Xvfb control with the unchanged binary and no WM
+to distinguish mapping, geometry and pixel values before correction.
+Same lab, limits and evidence location, 30 seconds.
+
 ## R1 native screensaver and lock evaluation — #225
 
 The [architecture evaluation](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md)
 recommends testing an optional native saver against server blanking
-on a private Linux display. No prototype has run. An X client's grabs
+on a private Linux display. See the trial above. An X client's grabs
 end on disconnect. A locker still needs independent protection and
 same-attempt coverage, loss and authenticated return evidence. No
 reviewed platform path supplies all three. Preserve explicit manual

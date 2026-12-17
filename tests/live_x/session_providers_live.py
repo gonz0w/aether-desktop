@@ -784,7 +784,8 @@ def ui_cases(s, tools):
     record_case(s, 'native-confirmation-submit', confirmed_request)
 
 
-def run_group(options, out, name, callback, login=False, profile=None):
+def run_group(options, out, name, callback, login=False, profile=None, *,
+              topology=False):
     destination = out / name
     destination.mkdir()
     result = {'status': 'running'}
@@ -798,15 +799,22 @@ def run_group(options, out, name, callback, login=False, profile=None):
             result.setdefault('cleanup_failures', []).append({'action': label,
                 'type': type(error).__name__, 'message': str(error)})
     try:
-        _, options.display = start_display_server(runtime, 'Xvfb',
-            ['Xvfb', '-screen', '0', '1440x1000x24', '-noreset'],
-            'xserver.log', time.monotonic() + 10)
+        if topology:
+            from session_locker_topology import start_outputs
+            options.display, setup = start_outputs(runtime)
+        else:
+            _, options.display = start_display_server(runtime, 'Xvfb',
+                ['Xvfb', '-screen', '0', '1440x1000x24', '-noreset'],
+                'xserver.log', time.monotonic() + 10)
         tools = NativeTools(runtime.root / 'native-tools', destination)
         bus = PrivatePower(runtime, options, destination) if login else None
         environment = tools.environment(bus.address if bus else None)
         session = Session(runtime, options, destination, profile or name,
             power='login1' if login else 'portable', extra_env=environment)
         session.evidence['provider_fixture'] = True
+        if topology:
+            session.evidence['topology'] = setup
+            session.evidence['limits'][0] = 'Private Xorg dummy only. No physical display.'
         session.evidence['wrapper_pid'] = session.process.process.pid
         session.evidence['native_path_only'] = str(tools.bin)
         if login:

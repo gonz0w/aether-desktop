@@ -1,5 +1,9 @@
 # Verification reports
 
+- [OpenBSD worker lifetime](VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md)
+  covers cancellation, forced exit, shared-page reclamation, named
+  stack wipes and lock pressure on ARM64 and emulated AMD64.
+
 - [OpenBSD worker memory](VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
   records the failed whole-process request, the corrected writable
   mapping checks and 44 public transactions on ARM64 and emulated

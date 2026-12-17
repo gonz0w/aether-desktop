@@ -127,6 +127,16 @@ bool openbsd_memory_check(void *scratch)
 	return protected_map(&map);
 }
 
+bool openbsd_wired_stack(void *scratch, const void *object, size_t bytes)
+{
+	struct snapshot map = {.entries = scratch};
+	uintptr_t start = (uintptr_t)object;
+
+	return object && bytes && bytes <= UINTPTR_MAX - start &&
+		protected_map(&map) && start >= map.stack->kve_start &&
+		start + bytes <= map.stack->kve_end;
+}
+
 /* A fresh writable mapping must arrive wired without a second mlock.
  * For the loss control, unwire only this empty test page and require
  * a complete snapshot reporting the precise uncovered extent. */

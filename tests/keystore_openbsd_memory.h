@@ -11,5 +11,6 @@ bool openbsd_memory_start(void *scratch, void **slots, size_t count,
 	size_t page, void *state, void *matrix, size_t bytes,
 	const char *control);
 bool openbsd_memory_check(void *scratch);
+bool openbsd_wired_stack(void *scratch, const void *object, size_t bytes);
 
 #endif

@@ -98,6 +98,46 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD worker lifetime — #74
+
+[Eight cases per OpenBSD guest passed](verification/VERIFICATION-2026-12-17-KEYSTORE-LIFETIME.md).
+ARM64 and emulated AMD64 verified 76 named stack wipes and 12 matrix
+wipes in total. The controller reclaimed all 16 shared pages after
+reaping. Forced exit after derivation left public bytes in the page.
+Missing cleanup confirmation blocked reuse even when the page was
+already zero. An extra 8 MiB locked allowed setup. An extra 24 MiB
+caused refusal before input. No lock limit or KDF cost changed.
+
+Next, check active-operation interruption, controller loss and library
+copies. Require proof of exclusive handoff, trusted physical entry and
+#225 continuity before real input. Full stack erasure, production
+cleanup and the remaining platforms stay open. Storage remains off.
+
+Cam requested continuation on December 17. Lead owns draft PR497
+from `c13fddd44`. Follow the [worker memory trial](verification/VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
+with a bounded, one-page public handoff. Exercise cancellation, channel
+loss, forced child exit, missing cleanup confirmation and lock pressure
+on OpenBSD 8.0 ARM64 and emulated AMD64. Check named stack wipes while
+objects remain alive, parent recovery of the shared page after reaping,
+and refusal of publication and reuse on uncertain cleanup. Preserve
+the 64 MiB matrix and original privilege and lock limits. No real
+input, live devices, user data, installed changes, other platforms,
+system-wide memory exhaustion, #225 changes or merge. Distinguish
+observable wiping from unverified dead-process and library copies.
+
+Lead owns `builddir/r1-keystore-lifetime-20261217`, offline guests
+and evidence. Check capacity before launch. Two CPUs and 4 GiB per
+guest, 128 MiB scratch, 256 MiB receipts per profile, 64 GiB per
+disk, 384 GiB aggregate and 200 GiB reserve. Bound boot to 360 seconds
+and execution to 600. One attempt per profile and one diagnosed
+fixture correction. Stop on unexplained failure. Retain receipts and
+diagnostics through #74. Retire only disposable disks and redundant
+image copies after review, shutdown, ownership, backing and handle
+checks. Verify frozen source and output, repository checks, lint,
+links, whitespace and separate signed-candidate review. Codex CLI
+0.178.0-alpha.5. Lead integrates the coupled controls and evidence.
+Select `temper_reviewer` for review. Backend settings unconfirmed.
+
 ## R1 OpenBSD keystore memory — #74
 
 [Both OpenBSD 8.0 guests passed](verification/VERIFICATION-2026-12-16-KEYSTORE-OPENBSD.md)
@@ -109,8 +149,8 @@ both guests rejected insufficient stack allowance and a lost page
 lock. No new privilege, higher lock limit or lower KDF cost. AMD64
 used emulation. Retain the initial failed ARM64 controls as evidence.
 
-Next, qualify the bounded worker and entry handoff under cancellation,
-crash and memory pressure. Check stack erasure and all copies separately.
+The lifetime trial above covers selected interruption and lock-pressure
+cases. Check full stack erasure and remaining copies separately.
 The [physical entry gates](decisions/KEYSTORE-ENTRY-2026-12-16.md#physical-qualification-still-required)
 and #225 continuity remain open on all six profiles. Keep optional
 storage disabled and #74 open.

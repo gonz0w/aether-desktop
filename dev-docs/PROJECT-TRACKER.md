@@ -65,6 +65,53 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 OS seat authority trial — #225
+
+The [FreeBSD ARM64 console trial](verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.md)
+retained the kernel switch restriction after both controllers died,
+after verifier death and after authentication denial. Fresh stock PAM
+success allowed return to the same live OS session. The same password
+could not release a lost session through the supervisor. See the
+[receipts](verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.json)
+and [remaining gates](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#freebsd-seat-candidate).
+Require graphical isolation and safe release through supervisor loss
+before adoption. No actual Xorg or FVWM failure tested. Keep #225 open,
+manual Lock unconfirmed, automatic lock and installed clipboard capture
+off and coordinated suspend refused. The guest account was removed.
+The VM stopped and its disk and duplicate image were retired. Retain
+the 2.1 MiB of job evidence and scripts through review.
+
+Cam requested an authority independent of all desktop processes
+and approved kernel console isolation and real stock authentication
+with one temporary unprivileged identity and a guest-generated
+password in a disposable FreeBSD ARM64 VM on December 17.
+Lead owns this coupled experiment on PR498 from `83d21a502`.
+Test the native vt switch lock with an independent recovery channel.
+Contrast ordinary switching with a prelocked text VT. Kill the
+desktop-side fixture and controller. Check kernel refusal after
+closing the guard terminal and after verifier failure. Require
+stock PAM rejection and success, current account and original live
+login checks before release, observed return and refusal on login loss.
+No personal credentials, host console, real user sessions, new
+authentication scheme, other guests, installed change, secure readiness,
+power action, provider adoption or merge. A console test does not
+establish Xorg or physical seat protection.
+
+Use the pinned offline QEMU FreeBSD 15.1 ARM64 runner with HVF,
+two CPUs and 4 GiB, one guest at a time. Require capacity admission
+and storage preflight with a 416 GiB aggregate ceiling and 200 GiB
+free reserve. Allow 180 seconds for capacity, 240 to boot, 120 to
+compile and exercise, then at most one diagnosed correction and
+affected rerun. Stop on unexplained repeat. Lead owns
+`builddir/r1-seat-freebsd-20261217` and guest job scratch. Limit
+each job to one runner image (64 GiB physical cap), pinned inputs
+and 32 MiB trial evidence. Keep compact receipts, sources and failure
+diagnostics through #225 review. Retire stopped disposable disks and
+duplicate image inputs after checking ownership and references.
+Require unchanged release and build contracts, link, whitespace,
+`make check`, lint, signed candidate and separate review. Codex CLI
+0.178.0-alpha.5, `temper_reviewer` selected, backend unconfirmed.
+
 ## R1 independent lock authority trial — #225
 
 The [native holder trial](verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.md)

@@ -1,0 +1,36 @@
+{
+  "profile": "FreeBSD 15.1-RELEASE-p3 arm64",
+  "acceleration": "hvf",
+  "compiler": "FreeBSD clang version 19.1.7",
+  "fixture_bytes": 23584,
+  "sha256": {
+    "freebsd_seat_trial.c": "80b46599a2ffa8b342dbec28a3a835574dc126e6811f7e017e23d15815198720",
+    "/etc/pam.d/system": "4cf6aa566d13d68f7a8511c43490583c2581ac005bc31e6a6527d39529b57ba2",
+    "/usr/lib/pam_unix.so": "24cd44cd1b8fc53579dc80cfb24a477395bce94824be204ffecfa187fdd855b6",
+    "trial": "29fd14c5caf6726ade89b30bb53265678da5afa6696420ae477e353884a6a9bd",
+    "freebsd_seat_trial.sh": "94da894e6101375f54172e9b3e36eed2986fa34d277a26c3851aca29f32f7aba",
+    "guest-evidence.tgz": "bb73c6715c0052b4a278615152e494ff4f4f9f5eafe208c69a2c56f6cc827f92",
+    "source.tgz": "306a047164d1573675a0ff19759389d519933c6e84a807b53d12f6b467383efe",
+    "runner": "143b8a89a880b5f686ae65f6811823e3522261619ad56026f820ad97dea6fbf9",
+    "status.json": "5d3339f8480ed8a16ead526c3a26a205ce73145416b173fa4a9ea42fc4eebb0b",
+    "freebsd-15.1-aarch64.qcow2.zst": "8d66347311ffe4b262df1deae2d257a23c65dc16845a979fbe1d7871d912bfcf"
+  },
+  "observations": [
+    "unlocked control VT9 -> VT10 -> VT9",
+    "PAM accepted, unprivileged login and controlling VT9 verified",
+    "VT_PROCESS released, both dead, return EBUSY",
+    "verifier killed after PAM success, return EBUSY",
+    "PAM denied",
+    "denial retained guard, return EBUSY",
+    "PAM authentication and account accepted",
+    "VT9 active, same live login confirmed",
+    "VT_PROCESS released, both dead, return EBUSY",
+    "PAM authentication and account accepted",
+    "original login gone, guard retained, return EBUSY",
+    "account removed"
+  ],
+  "run_status": 0,
+  "qemu_exit_status": 0,
+  "scope": "Private virtual terminals and stock PAM only",
+  "secure_ready": false
+}

@@ -204,3 +204,41 @@ controller death, recovery, stale completions, device changes and a
 successful same-login return before any physical qualification. No such
 provider was demonstrated here. Leave the [installed validator](../../bin/FvwmPrompt/internal/sessionservice/types.go)
 and refusal policy in force.
+
+## FreeBSD seat candidate
+
+The [FreeBSD ARM64 trial](../verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.md)
+advances the console path to a candidate for graphical testing. The
+kernel retained the switch restriction after both test controllers
+died. A separate supervisor required a new successful platform verdict
+and the original live login before return. No installed provider is
+selected.
+
+FreeBSD's [vt driver](https://github.com/freebsd/freebsd-src/blob/releng/15.1/sys/dev/vt/vt_core.c#L460-L490)
+checks the active terminal's lock flag before an ordinary switch.
+The [control operation](https://github.com/freebsd/freebsd-src/blob/releng/15.1/sys/dev/vt/vt_core.c#L2835-L2858)
+sets or clears that flag on a particular terminal. The test armed a
+dedicated guard first and verified arrival and refusal separately.
+[Authentication](https://man.freebsd.org/cgi/man.cgi?query=pam_authenticate&sektion=3)
+and release policy belong to the independent authority. FVWM gets no
+credential or capability to clear the guard.
+
+Before a release-capable design, require both of the following.
+
+1. On a disposable graphical seat, establish ownership of the guard
+   device and the original login. Demonstrate that a real Xorg handoff
+   isolates output and input, including after all desktop clients or
+   the server die. Retain a distinct trusted recovery path. A dead
+   login requires fresh platform login, never automatic return to a
+   reused VT.
+2. Establish how the authority prevents competing activation and
+   session replacement through the whole release. The measured flag
+   clear and switch are separate. Test interruption at that boundary,
+   loss of the supervisor and recovery without replay. If the OS
+   cannot keep the seat inaccessible across those steps, reject the
+   handoff for secure readiness.
+
+The fixture used the guest's stock PAM only for this trial. It creates
+no BSD dependency or portable login requirement. Keep the existing
+manual warning and refuse dependent actions until the complete path
+qualifies.

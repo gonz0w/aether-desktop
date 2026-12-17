@@ -1,5 +1,9 @@
 # Verification reports
 
+- [OpenBSD sealed handoff](VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+  covers private input custody, simultaneous endpoint loss and the
+  limits of cleanup evidence after forced exit.
+
 - [Interruption inside Argon2id](VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md)
   records controller and worker failure, cancellation and named
   internal wipes across both OpenBSD architectures.

@@ -98,6 +98,43 @@ modernization in their existing R2/R3 scope. R1 evaluations retain their accepte
 decision boundaries. After the coding checkpoint, finish release checks,
 manuals and language review from the stable candidate.
 
+## R1 OpenBSD exclusive handoff — #74
+
+[All 28 cases passed](verification/VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+on OpenBSD 8.0 ARM64 and emulated AMD64. Only the two clean runs
+authorized simulated publication. The entry process verified its
+state wipe before sending the sealed request. All ten dual losses
+retired both endpoints without a plaintext cleanup alias. A queued
+grant alone failed. Both fresh workers refused a stale grant.
+
+Forced exit leaves private erasure unconfirmed. Block reuse and
+admission on uncertain cleanup. Next, determine what evidence can
+permit safe readmission after the last owner dies. The transport is
+experimental. Real entry, endpoint identity, recovery display and
+#225 continuity remain open. Keep #74 open and storage disabled.
+
+On December 17 Cam requested exclusive handoff and simultaneous
+failure checks for KEYSTORE-01 on both OpenBSD architectures. Lead
+owns the coupled fixture and evidence on draft PR497 from `d3d443b9a`.
+The [previous trial](verification/VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md)
+required a surviving cleanup alias. Test a separate alternative using
+private wired pages, pinned Monocypher 4.0.3, one sealed public request
+and inherited endpoints. Require verified sender wipe before delivery,
+worker-only derivation, rejection of invalid or repeated requests and
+no publication or automatic reuse on lost authority. Force both exits
+at entry, transfer and key use. Verify reaping, channel retirement
+and locked restart. Distinguish confirmed wipes from process death.
+No real secrets, production protocol selection, live entry, other OS
+runs, installed changes, #225 changes or merge. Storage remains off.
+
+Lead owns `builddir/r1-keystore-handoff-20261217` with the same
+capacity, offline OpenBSD guest, retention, attempt, review and
+disposal limits as the active trial below. Confirm source hashes,
+guest receipts, denial controls, links, repository checks, lint,
+whitespace and separate signed-candidate review. Codex CLI
+0.178.0-alpha.5. Select `temper_reviewer` for review. Backend
+settings unconfirmed.
+
 ## R1 OpenBSD interruption inside Argon2 — #74
 
 [Both guests passed ten cases each](verification/VERIFICATION-2026-12-17-KEYSTORE-ACTIVE.md).
@@ -109,8 +146,8 @@ memory. The outer harness recovered all 20 pages. Twelve observed
 returns verified the named internal buffers including the first
 BLAKE2b copy and each 64 MiB matrix wipe.
 
-Next, resolve cleanup ownership if the last trusted owner is lost and
-qualify exclusive handoff without relying on a retained test alias.
+The sealed handoff trial above follows up on loss of both owners
+without retaining a plaintext alias.
 Internal copies beyond the observed sites, complete erasure, physical
 entry and #225 continuity remain open. Storage stays disabled.
 

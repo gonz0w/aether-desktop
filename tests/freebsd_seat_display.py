@@ -24,6 +24,9 @@ STAGES = ('desktop', 'guard', 'before-clear', 'returned', 'returned-settled',
 RECOVERY = ('desktop', 'guard', 'denied', 'authenticated', 'authority-dead',
             'wm-dead', 'clients-dead', 'server-dead', 'getty', 'login',
             'login-dead', 'retry-getty', 'retry-login', 'fresh-session')
+INTERACTIVE = ('desktop', 'guard', 'getty', 'login', 'wm-dead',
+               'clients-dead', 'server-dead', 'retry-getty', 'retry-login',
+               'confirmed', 'signed-out')
 
 
 def reply(stream):
@@ -43,7 +46,21 @@ def execute(stream, name, **args):
         raise RuntimeError(result)
 
 
-def sample(stream, folder, index, label, recovery):
+def tablet(stream):
+    # Two positions prevent an unchanged absolute coordinate from
+    # satisfying the motion control. Use the same sequence on both VTs.
+    for position in (8192, 12288):
+        events = [dict(type='abs', data=dict(axis=axis, value=position))
+                  for axis in ('x', 'y')]
+        execute(stream, 'input-send-event', events=events)
+        time.sleep(.1)
+    for down in (True, False):
+        button = dict(type='btn', data=dict(down=down, button='left'))
+        execute(stream, 'input-send-event', events=[button])
+        time.sleep(.1)
+
+
+def sample(stream, folder, index, label, stages):
     # Address a fixed private file. Never use a guest path or command.
     frame = folder / 'frame.ppm'
     time.sleep(1 if label == 'returned-settled' else .35)
@@ -60,28 +77,38 @@ def sample(stream, folder, index, label, recovery):
     count = sum(pixels[i:i+3] == b'\xe1\x38\xb0' for i in range(0, len(pixels), 3))
     alternate = sum(pixels[i:i+3] == b'\x35\xc1\xcf'
                     for i in range(0, len(pixels), 3))
-    shift = index == 0 or (not recovery and index <= 3)
+    devices = stages is INTERACTIVE and label in ('desktop', 'guard')
+    if stages is INTERACTIVE:
+        if label == 'desktop' and not count:
+            raise RuntimeError('no managed desktop marker')
+        if label != 'desktop' and (count or alternate):
+            raise RuntimeError('desktop marker on guarded terminal')
+    shift = devices or index == 0 or (stages is STAGES and index <= 3)
     if shift:
         execute(stream, 'send-key', keys=[dict(type='qcode', data='shift')],
                 **{'hold-time': 60})
         time.sleep(.2)
-    username = recovery and label in ('getty', 'retry-getty')
-    if username:
+    if devices:
+        tablet(stream)
+    username = label in ('getty', 'retry-getty')
+    confirm = stages is INTERACTIVE and label == 'confirmed'
+    if username or confirm:
         if count or alternate:
             raise RuntimeError('desktop marker at console prompt')
-        # Only the public fixture username, after the guest has verified
-        # the foreground getty. No password enters the monitor.
-        for key in (*'seat225', 'ret'):
+        # Only public test input. No password enters the monitor.
+        for key in (*('seat225' if username else 'y'), 'ret'):
             execute(stream, 'send-key', keys=[dict(type='qcode', data=key)],
                     **{'hold-time': 40})
             time.sleep(.12)
-    return dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
-                shift=shift, username=username,
-                rgb_sha256=hashlib.sha256(pixels).hexdigest())
+    row = dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
+               shift=shift, username=username,
+               rgb_sha256=hashlib.sha256(pixels).hexdigest())
+    if stages is INTERACTIVE:
+        row.update(tablet=devices, confirm=confirm)
+    return row
 
 
-def observe(monitor, output, command, recovery):
-    stages = RECOVERY if recovery else STAGES
+def observe(monitor, output, command, stages):
     if not monitor.is_socket() or monitor.stat().st_uid != os.getuid() or \
             monitor.parent.stat().st_mode & 0o077:
         raise RuntimeError('need an owned monitor in a private directory')
@@ -106,7 +133,7 @@ def observe(monitor, output, command, recovery):
                             'sample ' + stages[index] + '\n').encode():
                         raise RuntimeError('unexpected sample barrier')
                     row = sample(stream, Path(tmp), index, stages[index],
-                                 recovery)
+                                 stages)
                     print(json.dumps(row), file=results, flush=True)
                     index += 1
                     child.stdin.write(b'+')
@@ -123,9 +150,14 @@ def observe(monitor, output, command, recovery):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument('--recovery', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--recovery', dest='stages', action='store_const',
+                      const=RECOVERY)
+    mode.add_argument('--interactive', dest='stages', action='store_const',
+                      const=INTERACTIVE)
     parser.add_argument('monitor', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('command', nargs='+')
     args = parser.parse_args()
-    observe(args.monitor.absolute(), args.output, args.command, args.recovery)
+    observe(args.monitor.absolute(), args.output, args.command,
+            args.stages or STAGES)

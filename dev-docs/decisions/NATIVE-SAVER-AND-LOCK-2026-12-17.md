@@ -282,3 +282,22 @@ login with working devices and verified display state before relying
 on recovery. Preserving a live desktop still needs a separately proven
 OS handoff. This trial authorizes neither forced logout nor a change
 to the installed lock, clipboard or suspend policy.
+
+## Interactive console and graphical input
+
+The [December 18 FreeBSD trial](../verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.md)
+established two results on the emulated ARM64 seat. With a working
+Xorg keyboard and tablet, the same live X client saw input on VT9
+and none during the two guarded intervals. After the test desktop
+ended, stock login on VT10 authenticated a fresh account session,
+accepted a sign-out action and exited with switching still blocked.
+Keep the driver and the guest-only virtual keyboard in the test lab.
+
+Retain this as a recovery option for evaluation after session loss.
+The experiment did not preserve the original session or demonstrate
+safe graphical return. Do not end a user's working desktop to simulate
+unlock. Require a protected handoff to the still-current login,
+restored graphics and input, physical device checks and each platform's
+own evidence before adopting a provider. Manual Lock stays unconfirmed,
+automatic locking and installed clipboard capture stay off, and
+coordinated suspend remains refused.

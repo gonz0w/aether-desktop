@@ -11,11 +11,24 @@ test "$(uname -s)" = FreeBSD
 test "$(uname -m)" = arm64
 case "$(uname -r)" in 15.1-RELEASE*) ;; *) exit 1 ;; esac
 test "$#" = 1
+interactive=no
 case "$1" in
     --disposable-xorg) ;;
     --disposable-recovery)
         test "$(pwd -P)" = "/root/r1-guard-recovery-20261217/$(basename "$PWD")"
         sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
+        ;;
+    --disposable-interactive)
+        test "$(pwd -P)" = "/root/r1-seat-input-20261218/$(basename "$PWD")"
+        test -c /dev/vkbdctl
+        test "$(sysctl -n kern.evdev.input.3.name)" = "QEMU QEMU USB Keyboard"
+        test "$(sysctl -n kern.evdev.input.4.name)" = "QEMU QEMU USB Tablet"
+        for node in /dev/input/event3 /dev/input/event4; do
+            test -c "$node" && test "$(stat -f '%u:%Lp' "$node")" = 0:600 || exit 1
+        done
+        sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
+        sha256 ../modules/input/evdev_drv.so ../modules/lib*.so.*
+        interactive=yes
         ;;
     *) exit 1 ;;
 esac
@@ -24,7 +37,10 @@ test -z "${DISPLAY:-}"
 test -f ../b/fvwm3
 test -n "${SSH_TTY:-}" && exit 1
 test "$(stat -f %u .)" = 0
-test ! -e /tmp/.X98-lock && test ! -e /tmp/.X11-unix/X98 || exit 1
+test ! -e /tmp/.X98-lock && test ! -e /tmp/.X11-unix/X98 || {
+    echo 'Display 98 unavailable'
+    exit 1
+}
 dmesg | grep -q 'QEMU QEMU USB Keyboard'
 dmesg | grep -q 'VT(efifb): resolution 800x600'
 ps -axo comm=,tty= >processes
@@ -43,23 +59,60 @@ sha256 freebsd_seat_trial.c freebsd_seat_client.c freebsd_seat_graphics.sh
 sha256 /etc/pam.d/system /usr/lib/pam_unix.so ../b/fvwm3
 echo '#pragma once' >config.h
 cc -I. -std=c11 -Wall -Wextra -Werror -O2 freebsd_seat_trial.c -lpam -o trial
+input=-lXtst
+if test "$interactive" = yes; then
+    input=-lXi
+    echo '#define SEAT_INPUT 1' >>config.h
+    cc -I. -std=c11 -Wall -Wextra -Werror -O2 freebsd_seat_confirm.c -o confirm
+    sha256 freebsd_seat_confirm.c confirm
+fi
 cc -I. -I/usr/local/include -std=c11 -Wall -Wextra -Werror -O2 \
-    freebsd_seat_client.c -L/usr/local/lib -lX11 -lXtst -o client
+    freebsd_seat_client.c -L/usr/local/lib -lX11 "$input" -o client
 sha256 trial client
 work=$(mktemp -d /tmp/seat225.XXXXXXXX)
 install -m 555 trial client ../b/fvwm3 "$work/"
-pw useradd seat225 -g nobody -d /nonexistent -s /usr/sbin/nologin -w no
+if test "$interactive" = yes; then
+    install -m 555 confirm "$work/"
+    mkdir -m 755 "$work/console"
+    mkfifo -m 600 "$work/console/proof"
+    export SEAT_CONFIG="$work/xorg.conf"
+    cat >"$SEAT_CONFIG" <<'EOF'
+Section "ServerFlags"
+    Option "AutoAddDevices" "false"
+EndSection
+Section "InputDevice"
+    Identifier "LabKeyboard"
+    Driver "evdev"
+    Option "Device" "/dev/input/event3"
+    Option "CoreKeyboard"
+EndSection
+Section "InputDevice"
+    Identifier "LabTablet"
+    Driver "evdev"
+    Option "Device" "/dev/input/event4"
+    Option "CorePointer"
+EndSection
+EOF
+    sha256 "$SEAT_CONFIG"
+    pw useradd seat225 -g nobody -d "$work/console" -s "$work/confirm" -w no
+else
+    pw useradd seat225 -g nobody -d /nonexistent -s /usr/sbin/nologin -w no
+fi
 cleanup() {
     pw userdel seat225 || exit 1
     if id seat225 >/dev/null 2>&1; then exit 1; fi
     echo 'account removed'
     if test -f "$work/Xorg.log"; then
-        grep -E 'using VT number|Shadow Framebuffer|No input driver specified|Loading .*/(scfb|libinput|kbd|mouse|evdev)_drv|\(EE\)' \
-            "$work/Xorg.log" | head -30
+        grep -E 'using VT number|Shadow Framebuffer|No input driver specified|Loading .*/(scfb|libinput|kbd|mouse|evdev)_drv|LabKeyboard|LabTablet|\(EE\)' \
+            "$work/Xorg.log" | head -60
     fi
 }
 trap cleanup EXIT
 chmod 600 /dev/ttyv9
+if test "$interactive" = yes; then
+    chown seat225 "$work/console/proof"
+    chmod 200 "$work/console/proof"
+fi
 chmod 711 "$work"
 cd "$work"
 export HOME="$work/home" XAUTHORITY="$work/authority"
@@ -77,7 +130,7 @@ timeout 155 ./trial "$1"
 ps -axo comm= >after
 if grep -Eq '^(fvwm3|client|Xorg)$' after; then exit 1; fi
 echo 'no graphical processes remain'
-if test "$1" = --disposable-recovery; then
+if test "$1" = --disposable-recovery || test "$interactive" = yes; then
     fstat /dev/ttyv9 >holders
     test "$(wc -l <holders)" -eq 1
     echo 'guard terminal has no open handles'

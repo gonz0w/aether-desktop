@@ -65,6 +65,48 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 interactive login and graphical input — #225
+
+The [interactive FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.md)
+passed. The managed window received the unlocked input control. The
+live X client saw no raw or core input during either guarded check.
+After graphical loss, stock login authenticated on VT10 and launched
+an unprivileged confirmation program. The user could sign out and
+the kernel still refused return to VT9. See the [11 observations](verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.json)
+and [remaining limits](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#interactive-console-and-graphical-input).
+
+Keep #225 open for uninterrupted same-session return, restored
+graphics, physical input and platform qualification. Installed behavior
+is unchanged. The guest stopped, its verified child was retired and
+seven backing files remained unchanged. Keep 53 MiB through review.
+The lead integrated the `temper_implementer` X client and owns
+the supervisor and evidence. Sol high requested, backend unconfirmed.
+
+Cam selected interactive login and graphical input isolation on
+December 18. Lead owns this coupled FreeBSD ARM64 trial on draft
+PR498 from `3f69479c4`. Use the prior recovery trial as the failed
+device control. Add a lab-only Xorg input driver, prove delivery of
+virtual keyboard and pointer events to a live managed client, switch
+to prelocked VT10, require kernel refusal and check that guarded
+events do not reach the desktop. Confirm console input separately.
+After graphical loss exercise stock getty and login with a fresh
+disposable guest-only password, verify foreground ownership, echo
+suppression, authenticated unprivileged interaction and logout.
+Record failures, simulated devices and positive controls separately.
+No personal credentials, host seat, production logout, installed
+change, same-session release, new provider, secure readiness or merge.
+
+Reuse the graphical trial's restricted runner, admission, storage,
+time, retirement and review gates below. Lead owns one 16 GiB child,
+4 GiB guest scratch and up to 256 MiB of host inputs and evidence in
+`builddir/r1-seat-input-20261218`. Allow 180 seconds for driver
+staging, 600 for guest build, 180 per scenario group. One diagnosed
+correction per failing stage, stop on unexplained repeat. Keep compact
+sources, driver identities, logs and observations through review.
+Require source-bound checks, unchanged contracts, links, whitespace,
+make check, lint, signed commit and separate review. Codex CLI
+0.179.0-alpha.5.1, `temper_reviewer` selected, effort unconfirmed.
+
 ## R1 guarded recovery trial — #225
 
 The [FreeBSD ARM64 recovery trial](verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md)

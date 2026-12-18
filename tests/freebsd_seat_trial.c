@@ -27,10 +27,12 @@
 #include <unistd.h>
 
 /* Only run through the seat test scripts in a fresh disposable guest.
- * VT numbers are one-based. Never put test credentials on a terminal. */
+ * VT numbers are one-based. Only the isolated interactive mode may
+ * supply its guest-only credential to a verified stock login. */
 #define LOGIN "seat225"
 #define DESKTOP "/dev/ttyv8"
 #define GUARD "/dev/ttyv9"
+#define MODULES "/root/r1-seat-input-20261218/modules"
 enum { HOME_VT = 9, GATE_VT = 10, PASSWORD_BYTES = 32 };
 
 struct prompt {
@@ -463,7 +465,8 @@ static void interrupt_release(const struct login_session *session,
 	printf("authenticated release interrupted stage=%d\n", when);
 }
 
-static pid_t start_graphics(struct login_session *session, char *password)
+static pid_t start_graphics(struct login_session *session, char *password,
+	bool devices)
 {
 	pid_t server;
 	int fd;
@@ -474,6 +477,19 @@ static pid_t start_graphics(struct login_session *session, char *password)
 	{
 		explicit_bzero(password, PASSWORD_BYTES + 1);
 		closefrom(3);
+		if (devices)
+		{
+			require(setenv("LD_LIBRARY_PATH", MODULES, 1) == 0,
+				"private driver libraries");
+			execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
+				"-nolisten", "tcp", "-noreset", "-auth",
+				getenv("XAUTHORITY"), "-logfile",
+				getenv("SEAT_XLOG"), "-config",
+				getenv("SEAT_CONFIG"), "-modulepath",
+				MODULES ",/usr/local/lib/xorg/modules",
+				(char *)NULL);
+			_exit(1);
+		}
 		execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
 			"-nolisten", "tcp", "-noreset", "-auth",
 			getenv("XAUTHORITY"), "-logfile", getenv("SEAT_XLOG"),
@@ -507,7 +523,7 @@ static void stop_graphics(struct login_session *session, pid_t server)
 
 static void graphical_trial(struct login_session *session, char *password)
 {
-	pid_t server = start_graphics(session, password);
+	pid_t server = start_graphics(session, password, false);
 	int fd;
 
 	graphical_guard();
@@ -644,7 +660,7 @@ static void await_prompt(pid_t child, const char *path, bool hidden)
 	errx(1, "missing foreground %s on root-only VT10", path);
 }
 
-static void interrupt_prompt(char *password, bool retry)
+static pid_t start_prompt(char *password, bool retry)
 {
 	pid_t child;
 	int fd;
@@ -668,6 +684,11 @@ static void interrupt_prompt(char *password, bool retry)
 	sample(retry ? "retry-getty" : "getty");
 	await_prompt(child, "/usr/bin/login", true);
 	sample(retry ? "retry-login" : "login");
+	return child;
+}
+
+static void stop_prompt(pid_t child)
+{
 	require(kill(child, SIGKILL) == 0, "interrupt login");
 	reap_killed(child);
 	held();
@@ -744,26 +765,123 @@ static void fresh_session(const struct login_session *old, char *password)
 
 static void guarded_recovery(struct login_session *session, char *password)
 {
-	pid_t server = start_graphics(session, password);
+	pid_t server = start_graphics(session, password, false);
 
 	lose_authority(session, password);
 	stop_graphics(session, server);
 	close(session->channel);
-	interrupt_prompt(password, false);
+	stop_prompt(start_prompt(password, false));
 	sample("login-dead");
-	interrupt_prompt(password, true);
+	stop_prompt(start_prompt(password, true));
 	fresh_session(session, password);
 	puts("recovery complete, no graphical return, guard retained");
+}
+
+/* This keyboard exists only in the disposable guest. The host never
+ * gets the generated response. There is no arbitrary text input path. */
+static void answer_login(pid_t login, char *password)
+{
+	static const unsigned int hex[] = {
+		0x0b, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
+		0x09, 0x0a, 0x1e, 0x30, 0x2e, 0x20, 0x12, 0x21
+	};
+	static const char digits[] = "0123456789abcdef";
+	int keyboard = open("/dev/vkbdctl", O_RDWR | O_CLOEXEC);
+	int status;
+
+	require(keyboard >= 0, "private guest keyboard");
+	await_prompt(login, "/usr/bin/login", true);
+	for (size_t i = 0; i <= PASSWORD_BYTES; i++)
+	{
+		const char *digit = strchr(digits, password[i]);
+		unsigned int codes[2];
+
+		require(digit && (i == PASSWORD_BYTES) == !*digit,
+			"fixture response");
+		codes[0] = *digit ? hex[digit - digits] : 0x1c;
+		codes[1] = codes[0] | 0x80;
+		require(waitpid(login, &status, WNOHANG) == 0,
+			"live login");
+		held();
+		require(write(keyboard, codes, sizeof(codes)) ==
+			sizeof(codes), "guest keyboard response");
+		explicit_bzero(codes, sizeof(codes));
+		usleep(30000);
+	}
+	explicit_bzero(password, PASSWORD_BYTES + 1);
+	close(keyboard);
+}
+
+static void console_login(uid_t uid, char *password)
+{
+	int proof, status;
+	pid_t login, child;
+	struct kinfo_proc info;
+	struct stat st;
+	size_t n = sizeof(info);
+	int proc[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, 0};
+	char done;
+
+	/* Start listening only after reaping every graphical process.
+	 * The restricted login program never accepts shell commands. */
+	proof = open("console/proof", O_RDWR | O_NOFOLLOW | O_CLOEXEC);
+	require(proof >= 0 && fstat(proof, &st) == 0 && S_ISFIFO(st.st_mode),
+		"confirmation pipe");
+	provision(password);
+	login = start_prompt(password, true);
+	answer_login(login, password);
+	alarm(20);
+	require(read(proof, &child, sizeof(child)) == sizeof(child) && child > 0,
+		"login confirmation");
+	proc[3] = child;
+	require(waitpid(login, &status, WNOHANG) == 0 &&
+		sysctl(proc, 4, &info, &n, NULL, 0) == 0 && n == sizeof(info) &&
+		info.ki_pid == child && info.ki_ppid == login &&
+		info.ki_uid == uid && info.ki_sid == login &&
+		info.ki_pgid == info.ki_tpgid &&
+		stat(GUARD, &st) == 0 && st.st_uid == uid &&
+		info.ki_tdev == st.st_rdev, "authenticated foreground child");
+	held();
+	puts("stock login accepted, unprivileged foreground on VT10");
+	sample("confirmed");
+	require(read(proof, &done, 1) == 1 && done == '+',
+		"interactive sign-out");
+	close(proof);
+	require(waitpid(login, &status, 0) == login && WIFEXITED(status) &&
+		WEXITSTATUS(status) == 0, "stock logout");
+	held();
+	sample("signed-out");
+	puts("console confirmation and logout complete, VT9 refused EBUSY");
+}
+
+static void interactive_trial(struct login_session *session, char *password)
+{
+	pid_t server = start_graphics(session, password, true);
+	pid_t login;
+
+	graphical_guard();
+	sample("guard");
+	held();
+	require(challenge_login(session, 3), "guarded USB input");
+	login = start_prompt(password, false);
+	require(challenge_login(session, 3), "guarded username");
+	stop_prompt(login);
+	stop_graphics(session, server);
+	close(session->channel);
+	console_login(session->uid, password);
 }
 
 int main(int argc, char **argv)
 {
 	char password[PASSWORD_BYTES + 1];
+	char shell[MAXPATHLEN];
 	struct login_session session = {0};
 	struct passwd *pw;
 	int home, gate;
 	bool recovery = argc == 2 && !strcmp(argv[1], "--disposable-recovery");
-	bool graphical = recovery ||
+	bool interactive = argc == 2 &&
+		!strcmp(argv[1], "--disposable-interactive");
+	bool graphical = recovery || interactive ||
 		(argc == 2 && !strcmp(argv[1], "--disposable-xorg"));
 
 	if (argc != 2 || (!graphical &&
@@ -774,9 +892,22 @@ int main(int argc, char **argv)
 	setbuf(stdout, NULL);
 	alarm(graphical ? 145 : 40);
 	signal(SIGPIPE, SIG_IGN);
+	if (interactive)
+	{
+		char directory[MAXPATHLEN];
+		int len;
+
+		require(getenv("SEAT_CONFIG") &&
+			getcwd(directory, sizeof(directory)) &&
+			!strncmp(directory, "/tmp/seat225.", 13),
+			"private seat directory");
+		len = snprintf(shell, sizeof(shell), "%s/confirm", directory);
+		require(len > 0 && (size_t)len < sizeof(shell), "login path");
+	}
 	pw = getpwnam(LOGIN);
 	require(pw && pw->pw_uid > 0 && pw->pw_gid > 0 &&
-		!strcmp(pw->pw_shell, "/usr/sbin/nologin"), "test identity");
+		!strcmp(pw->pw_shell, interactive ? shell : "/usr/sbin/nologin"),
+		"test identity");
 	session.uid = pw->pw_uid;
 	session.gid = pw->pw_gid;
 	endpwent();
@@ -795,7 +926,9 @@ int main(int argc, char **argv)
 	if (graphical)
 	{
 		close(home);
-		if (recovery)
+		if (interactive)
+			interactive_trial(&session, password);
+		else if (recovery)
 			guarded_recovery(&session, password);
 		else
 			graphical_trial(&session, password);

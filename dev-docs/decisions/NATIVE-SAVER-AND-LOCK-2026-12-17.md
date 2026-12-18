@@ -301,3 +301,26 @@ restored graphics and input, physical device checks and each platform's
 own evidence before adopting a provider. Manual Lock stays unconfirmed,
 automatic locking and installed clipboard capture stay off, and
 coordinated suspend remains refused.
+
+## Guarded desktop return
+
+The [December 18 return trial](../verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.md)
+reproduced four delayed clicks on Xorg reacquisition. Require input
+isolation at the device boundary through repaint. Keep observing the
+same client across resume and require fresh positive controls after
+checking for queued input.
+
+In the corrected guest, stock system PAM verified the user on a
+root-only console. The original desktop returned with a new frame
+and working input. Holding Xorg stopped across the two VT operations
+also kept the desktop hidden during the tested release worker loss.
+The separate activation still reached VT9. A stopped server can leave
+a user stranded. Never assume that restarting an authority can safely
+continue that transaction.
+
+Keep these controls in the disposable lab. A guest-wide keyboard
+switch and a supervisor-owned tablet grab do not establish lasting
+seat ownership. Require a fail-closed path through supervisor loss,
+session replacement and device changes, with a trusted recovery path,
+before considering installed use. The earlier rejection of a bare
+two-step switch and the installed refusal policy stand.

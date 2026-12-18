@@ -8,6 +8,7 @@
 #include <X11/Xlib.h>
 #ifdef SEAT_INPUT
 #include <X11/extensions/XInput2.h>
+#include <poll.h>
 #else
 #include <X11/extensions/XTest.h>
 #include <X11/keysym.h>
@@ -128,6 +129,13 @@ static void input_drain(Display *dpy, Window window, int opcode,
 	}
 }
 
+static bool has_input(const struct input_counts *counts)
+{
+	return counts->key_press || counts->key_release ||
+		counts->button_press || counts->button_release ||
+		counts->motion || counts->core;
+}
+
 static void input_observe(Display *dpy, Window window, int opcode,
 	bool positive)
 {
@@ -150,13 +158,45 @@ static void input_observe(Display *dpy, Window window, int opcode,
 		counts.motion, counts.core, counts.core_keys);
 	if (positive ? !(counts.key_press && counts.key_release &&
 		counts.button_press && counts.button_release && counts.motion &&
-		counts.core_keys) : (counts.key_press || counts.key_release ||
-		counts.button_press || counts.button_release || counts.motion ||
-		counts.core))
+		counts.core_keys) : has_input(&counts))
 		errx(1, "device input expectation failed");
 	fprintf(stderr, "device input %s\n",
 		positive ? "delivered" : "excluded");
 	alarm(remaining > 1 ? remaining - 1 : 1);
+}
+
+/* Keep the original subscription and consume every queued event between
+ * supervisor requests. This path issues no round trip, so a stopped Xorg
+ * cannot prevent the independent session channel from answering. */
+static bool input_next(Display *dpy, Window window, int opcode,
+	unsigned int *total, unsigned int *challenge)
+{
+	struct pollfd fds[] = {
+		{ConnectionNumber(dpy), POLLIN, 0}, {3, POLLIN, 0}
+	};
+
+	for (;;)
+	{
+		struct input_counts counts = {0};
+
+		input_drain(dpy, window, opcode, &counts, total);
+		if (has_input(&counts))
+			errx(1, "input reached continuously guarded client");
+		if (poll(fds, 2, 1000) < 0)
+			err(1, "input watch poll");
+		if ((fds[0].revents | fds[1].revents) &
+			(POLLERR | POLLHUP | POLLNVAL))
+			errx(1, "input watch connection lost");
+		if (fds[1].revents & POLLIN)
+		{
+			/* Check both channels if input and a request race. */
+			input_drain(dpy, window, opcode, &counts, total);
+			if (has_input(&counts))
+				errx(1, "input reached continuously guarded client");
+			return read(3, challenge, sizeof(*challenge)) ==
+				sizeof(*challenge);
+		}
+	}
 }
 #endif
 
@@ -170,9 +210,17 @@ int main(int argc, char **argv)
 	unsigned int challenge;
 #ifdef SEAT_INPUT
 	int input_opcode;
+	bool return_trial = argc == 2 &&
+		!strcmp(argv[1], "--disposable-return");
+	bool watching = false;
+	unsigned int watched_events = 0;
 #endif
 
-	if (argc != 2 || strcmp(argv[1], "--disposable") || !geteuid() ||
+	if (argc != 2 || (strcmp(argv[1], "--disposable")
+#ifdef SEAT_INPUT
+		&& !return_trial
+#endif
+		) || !geteuid() ||
 		!getenv("DISPLAY") || strcmp(getenv("DISPLAY"), ":98"))
 		return 2;
 	alarm(150);
@@ -217,9 +265,22 @@ int main(int argc, char **argv)
 	input_opcode = input_setup(dpy);
 #endif
 	fprintf(stderr, "managed client ready\n");
-	while (read(3, &challenge, sizeof(challenge)) == sizeof(challenge))
+	for (;;)
 	{
-		const char *name = getlogin();
+		const char *name;
+		bool received;
+
+#ifdef SEAT_INPUT
+		if (watching)
+			received = input_next(dpy, window, input_opcode,
+				&watched_events, &challenge);
+		else
+#endif
+			received = read(3, &challenge, sizeof(challenge)) ==
+				sizeof(challenge);
+		if (!received)
+			break;
+		name = getlogin();
 
 		if (!name || strcmp(name, "seat225") || getsid(0) != getpid() ||
 			tcgetsid(4) != getpid() || getsid(wm) != getpid() ||
@@ -235,7 +296,15 @@ int main(int argc, char **argv)
 		else if (challenge == 1)
 		{
 #ifdef SEAT_INPUT
+			if (return_trial && watching)
+				errx(1, "positive input before watch ended");
 			input_observe(dpy, window, input_opcode, true);
+			if (return_trial)
+			{
+				watching = true;
+				watched_events = 0;
+				fprintf(stderr, "continuous input watch armed\n");
+			}
 #else
 			XEvent event;
 			int presses = 0;
@@ -264,6 +333,16 @@ int main(int argc, char **argv)
 #ifdef SEAT_INPUT
 		else if (challenge == 3)
 			input_observe(dpy, window, input_opcode, false);
+		else if (challenge == 4 && return_trial)
+		{
+			if (!watching)
+				errx(1, "input watch not armed");
+			/* Resume the server first. Include any events retained
+			 * during the stop before inviting fresh desktop input. */
+			input_observe(dpy, window, input_opcode, false);
+			watching = false;
+			fprintf(stderr, "continuous input watch ended\n");
+		}
 #endif
 		else if (challenge == 2)
 		{

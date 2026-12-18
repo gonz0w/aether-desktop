@@ -65,6 +65,52 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 continuous input and desktop return — #225
+
+The [FreeBSD ARM64 return trial](verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.md)
+passed after one correction. The original managed window showed a
+new frame and received fresh keyboard and pointer input after PAM
+denial and success. The continuous watch found no guarded or delayed
+events. On the interrupted attempt a separate activation reached
+VT9 with Xorg still stopped and the desktop hidden. See
+[both runs](verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.json)
+and the [adoption limits](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#guarded-desktop-return).
+Keep #225 open for authority loss, replacement during release, safe
+recovery, physical devices and platform qualification. Installed
+policy is unchanged. The guest stopped and its child disk was
+retired with seven parents unchanged. Retain 26 MiB through review.
+
+Cam selected this FreeBSD ARM64 follow-up on December 18. The lead
+owns draft PR498 from `b9d8fb9d2`. Keep the original FVWM, managed
+client, login and Xorg alive. Exercise denial and fresh interactive
+system PAM on the root-only guarded console, with one uninterrupted
+raw and core event subscription and positive device controls before
+and after. Require zero guarded and deferred input, authenticated
+return to the pinned session, visible repaint and working devices.
+The earlier clear-then-activate sequence lost protection on worker
+death. Test an additional kernel stop of the root X server across
+that interval, interruption and competing activation. Refuse release
+on uncertainty. Record any limits on atomicity and recovery.
+
+Reuse the interactive trial's runner, admission, deadlines, one
+diagnosed correction per failing stage, cleanup and signed review
+gates. Lead owns `builddir/r1-seat-return-20261218`, one 16 GiB
+child, 4 GiB guest scratch, up to 256 MiB host inputs and evidence
+through review. Reuse verified offline driver inputs. Stop at
+unexplained repeat. No personal credentials, host seats, physical
+or installed changes, production readiness, adoption or merge.
+Codex CLI 0.179.0-alpha.5.1. Select `temper_implementer` for the
+client and `temper_reviewer` for separate review, Sol high requested.
+The implementer reported the Sol model instruction, effort unconfirmed.
+
+First run failed on return. Four button pairs queued during the
+guard reached X on resume. The lead stopped the identified test
+server, verified cleanup and rebooted the same child. The correction
+kept tablet events out of Xorg's queue with EVIOCGRAB and routed
+the guest USB keyboard to the console via its evdev recipient mask.
+Both controls remained in force through repaint. The deferred input
+requirements stood.
+
 ## R1 interactive login and graphical input — #225
 
 The [interactive FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.md)

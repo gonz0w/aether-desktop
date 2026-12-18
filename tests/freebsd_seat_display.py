@@ -27,6 +27,8 @@ RECOVERY = ('desktop', 'guard', 'denied', 'authenticated', 'authority-dead',
 INTERACTIVE = ('desktop', 'guard', 'getty', 'login', 'wm-dead',
                'clients-dead', 'server-dead', 'retry-getty', 'retry-login',
                'confirmed', 'signed-out')
+RETURN = ('desktop', 'guard', 'reject', 'denied', 'submit', 'stopped',
+          'restored', 'resumed', 'last-guard', 'interrupted')
 
 
 def reply(stream):
@@ -61,6 +63,15 @@ def tablet(stream):
 
 
 def sample(stream, folder, index, label, stages):
+    if stages is RETURN and label in ('reject', 'submit'):
+        # No framebuffer access at either hidden prompt. The positive
+        # transaction needs the guest-only response and a USB Return.
+        tablet(stream)
+        for key in (('x', 'ret') if label == 'reject' else ('ret',)):
+            execute(stream, 'send-key', keys=[dict(type='qcode', data=key)],
+                    **{'hold-time': 40})
+            time.sleep(.12)
+        return dict(stage=label, tablet=True, usb_return=True)
     # Address a fixed private file. Never use a guest path or command.
     frame = folder / 'frame.ppm'
     time.sleep(1 if label == 'returned-settled' else .35)
@@ -78,6 +89,17 @@ def sample(stream, folder, index, label, stages):
     alternate = sum(pixels[i:i+3] == b'\x35\xc1\xcf'
                     for i in range(0, len(pixels), 3))
     devices = stages is INTERACTIVE and label in ('desktop', 'guard')
+    if stages is RETURN:
+        if label == 'desktop':
+            valid = count >= 150000 and not alternate
+        elif label in ('restored', 'resumed'):
+            valid = alternate >= 150000 and not count
+        else:
+            valid = not (count or alternate)
+        if not valid:
+            raise RuntimeError(f'{label} marker counts {count}, {alternate}')
+        devices = label in ('desktop', 'guard', 'stopped', 'resumed',
+                            'last-guard', 'interrupted')
     if stages is INTERACTIVE:
         if label == 'desktop' and not count:
             raise RuntimeError('no managed desktop marker')
@@ -103,7 +125,7 @@ def sample(stream, folder, index, label, stages):
     row = dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
                shift=shift, username=username,
                rgb_sha256=hashlib.sha256(pixels).hexdigest())
-    if stages is INTERACTIVE:
+    if stages in (INTERACTIVE, RETURN):
         row.update(tablet=devices, confirm=confirm)
     return row
 
@@ -155,6 +177,8 @@ if __name__ == '__main__':
                       const=RECOVERY)
     mode.add_argument('--interactive', dest='stages', action='store_const',
                       const=INTERACTIVE)
+    mode.add_argument('--return-test', dest='stages', action='store_const',
+                      const=RETURN)
     parser.add_argument('monitor', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('command', nargs='+')

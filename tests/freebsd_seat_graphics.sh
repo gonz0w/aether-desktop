@@ -12,13 +12,14 @@ test "$(uname -m)" = arm64
 case "$(uname -r)" in 15.1-RELEASE*) ;; *) exit 1 ;; esac
 test "$#" = 1
 interactive=no
+devices=no
 case "$1" in
     --disposable-xorg) ;;
     --disposable-recovery)
         test "$(pwd -P)" = "/root/r1-guard-recovery-20261217/$(basename "$PWD")"
         sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
         ;;
-    --disposable-interactive)
+    --disposable-interactive|--disposable-return)
         test "$(pwd -P)" = "/root/r1-seat-input-20261218/$(basename "$PWD")"
         test -c /dev/vkbdctl
         test "$(sysctl -n kern.evdev.input.3.name)" = "QEMU QEMU USB Keyboard"
@@ -26,9 +27,12 @@ case "$1" in
         for node in /dev/input/event3 /dev/input/event4; do
             test -c "$node" && test "$(stat -f '%u:%Lp' "$node")" = 0:600 || exit 1
         done
-        sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
+        if test "$1" = --disposable-interactive; then
+            sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
+            interactive=yes
+        fi
         sha256 ../modules/input/evdev_drv.so ../modules/lib*.so.*
-        interactive=yes
+        devices=yes
         ;;
     *) exit 1 ;;
 esac
@@ -60,9 +64,11 @@ sha256 /etc/pam.d/system /usr/lib/pam_unix.so ../b/fvwm3
 echo '#pragma once' >config.h
 cc -I. -std=c11 -Wall -Wextra -Werror -O2 freebsd_seat_trial.c -lpam -o trial
 input=-lXtst
-if test "$interactive" = yes; then
+if test "$devices" = yes; then
     input=-lXi
     echo '#define SEAT_INPUT 1' >>config.h
+fi
+if test "$interactive" = yes; then
     cc -I. -std=c11 -Wall -Wextra -Werror -O2 freebsd_seat_confirm.c -o confirm
     sha256 freebsd_seat_confirm.c confirm
 fi
@@ -71,10 +77,7 @@ cc -I. -I/usr/local/include -std=c11 -Wall -Wextra -Werror -O2 \
 sha256 trial client
 work=$(mktemp -d /tmp/seat225.XXXXXXXX)
 install -m 555 trial client ../b/fvwm3 "$work/"
-if test "$interactive" = yes; then
-    install -m 555 confirm "$work/"
-    mkdir -m 755 "$work/console"
-    mkfifo -m 600 "$work/console/proof"
+if test "$devices" = yes; then
     export SEAT_CONFIG="$work/xorg.conf"
     cat >"$SEAT_CONFIG" <<'EOF'
 Section "ServerFlags"
@@ -94,6 +97,11 @@ Section "InputDevice"
 EndSection
 EOF
     sha256 "$SEAT_CONFIG"
+fi
+if test "$interactive" = yes; then
+    install -m 555 confirm "$work/"
+    mkdir -m 755 "$work/console"
+    mkfifo -m 600 "$work/console/proof"
     pw useradd seat225 -g nobody -d "$work/console" -s "$work/confirm" -w no
 else
     pw useradd seat225 -g nobody -d /nonexistent -s /usr/sbin/nologin -w no
@@ -130,7 +138,7 @@ timeout 155 ./trial "$1"
 ps -axo comm= >after
 if grep -Eq '^(fvwm3|client|Xorg)$' after; then exit 1; fi
 echo 'no graphical processes remain'
-if test "$1" = --disposable-recovery || test "$interactive" = yes; then
+if test "$1" = --disposable-recovery || test "$devices" = yes; then
     fstat /dev/ttyv9 >holders
     test "$(wc -l <holders)" -eq 1
     echo 'guard terminal has no open handles'

@@ -60,6 +60,30 @@ class NativeManagerTests(unittest.TestCase):
         self.assertEqual([Path(p).stem for p in archive[3:]],
                          ['udivti3', 'udivmodti4', 'ashlti3'])
 
+    def test_process_sources_must_match_including_headers(self):
+        source = self.root / 'aether'
+        for entry in wm.process.SOURCES:
+            path = source / entry
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'changed')
+        with self.assertRaisesRegex(ValueError, 'unexpected native process client'):
+            wm.process.stage_client(source, self.root / 'staged')
+        header = source / wm.process.SERVICE / 'fd-desktop.h'
+        header.unlink()
+        header.symlink_to(source / wm.process.REBIND)
+        with self.assertRaisesRegex(ValueError, 'missing native process source'):
+            wm.process.stage_client(source, self.root / 'redirected')
+
+    def test_process_client_requires_actual_call_sites(self):
+        routes = [('pipe', 'aefd_context_pipe'), ('execvp', 'execve')]
+        assembly = ('0001 <pipe>:\n  2: callq 0x3 <aefd_context_pipe>\n'
+                    '0004 <execvp>:\n  5: callq 0x6 <execve+0xe>\n')
+        wm.process.check_routes(assembly, routes)
+        for change in ('0001 <other>:', '0001 <aefd_context_pipe>:'):
+            with self.assertRaisesRegex(ValueError, 'missing native client'):
+                wm.process.check_routes(assembly.replace('0001 <pipe>:', change),
+                                        routes)
+
     def test_failed_build_does_not_publish_partial_stage(self):
         output = self.root / 'out'
         args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',

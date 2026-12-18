@@ -232,8 +232,51 @@ arguments and pipes. Never run the target files on the host.
 
 Check the images with the [host parser procedure](../../dev-docs/verification/PORT-01-CLIENTS-2026-12-18.md#repeat-the-loader-check).
 The combined X11 and Xft diagnostic exceeds the trial limits. Keep all
-four probes out of the runtime package. Go, the X.Org server, the full
-Meson build and guest session checks remain separate.
+four probes out of the runtime package. Go, the X.Org server and guest
+session checks remain separate.
+
+## Build and measure the native window manager
+
+Use the pinned SDK and runtime above and the #505 client output containing
+`sysroot`. Set `stage`, `compiler_rt` and `wm` to absolute paths, with a
+fresh `wm` output directory. The compiler runtime source is
+[compiler-rt-21.1.8.src.tar.xz](https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/compiler-rt-21.1.8.src.tar.xz),
+SHA-256 `dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229`.
+The host needs Meson 1.9.1, Ninja 1.13.0, pkg-config, Perl, Python and gzip.
+The project-supported host Go is needed only for the configure check.
+
+```sh
+python3 -B tools/maintenance/aether_wm.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --clients "$stage" --compiler-rt "$compiler_rt" --output "$wm"
+```
+
+The outputs include `$wm/stage/usr/local/bin/fvwm3`,
+`$wm/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL`, `$wm/receipt.json`
+and `$wm/compiler-rt-LICENSE.TXT`. This stage replaces the earlier
+standalone module for the probe. The host and target gzip path is
+`/usr/bin/gzip`.
+Do not execute the target programs on the host.
+
+To repeat the host-only loader check with Zig 0.16.0, use a fresh scratch
+directory and an unchanged Aether checkout at
+`eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2`. Set `scratch` and `os_src`
+to absolute paths and run these commands from the desktop source root.
+
+```sh
+mkdir -p "$scratch/arch/x86_64"
+cp tools/maintenance/aether_wm_check.zig "$scratch/"
+cp "$os_src/kernel/native_launch.zig" "$os_src/kernel/native_elf.zig" "$scratch/"
+cp "$os_src/kernel/arch/x86_64/native_fs_roles.zig" \
+    "$os_src/kernel/arch/x86_64/native_import_roles.zig" "$scratch/arch/x86_64/"
+cp "$wm/stage/usr/local/bin/fvwm3" "$wm/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL" "$scratch/"
+(cd "$scratch" && zig run -O ReleaseSmall --cache-dir zig-local \
+    --global-cache-dir zig-global aether_wm_check.zig)
+```
+
+See the [manager build and loader measurements](../../dev-docs/verification/PORT-01-WM-2026-12-18.md).
+These checks do not establish guest execution or full package acceptance.
 
 ## Aether handoff
 

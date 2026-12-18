@@ -342,3 +342,23 @@ the stranded state, a safe fallback on loss of the last receiver
 and OS enforcement across the final identity check and resume.
 Do not reset a real password, end a user's desktop or resume a
 server based on a saved process ID. Installed policy is unchanged.
+
+## Binding resume to the session leader
+
+The [FreeBSD session and receiver trial](../verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.md)
+makes Xorg the leader of the authenticated guest session. A process
+descriptor lets the kernel resolve and signal that exact leader
+under one process lock. A replacement after the last userspace
+check could not receive the signal. Keep this guarantee narrow.
+The terminal, client, device and account checks remain separate,
+and the earlier split login and server cannot use this argument.
+
+On guarded VT10 the kernel ended the stopped server when its last
+receiver died. This kept the display hidden at the cost of destroying
+the session. Keep destructive fallback in the disposable lab. A
+trusted, independent SSH terminal can host a new system PAM prompt
+while VT9 is stranded. A local user still needs a recognizable path
+to that prompt after supervisor loss. Require evidence across the
+whole transfer, including device changes and interruption during
+return, before considering installed use. Keep installed policy
+unchanged.

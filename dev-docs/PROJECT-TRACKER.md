@@ -65,6 +65,58 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 final receiver loss and identity-bound resume — #225
+
+The [FreeBSD trials](verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.md)
+returned the original desktop and refused a replacement introduced
+after the last userspace check. The descriptor binds the signal
+to the original session leader only. On guarded VT10 loss of the
+supervisor and last receiver ended Xorg and kept the guard visible.
+This destroys the test desktop. See the
+[receipts](verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.json)
+and [decision](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#binding-resume-to-the-session-leader).
+
+The PTY driver initially stalled on pending terminal output. The
+corrected run passed after the lead verified and set aside an
+inactive display lock from the previous boot. A separate automated
+SSH terminal passed the operator command, including refusal and
+retry. The human walkthrough remains pending. The launcher recorded
+no start. The guest stopped and only the verified child disk was
+retired. Seven parents stayed unchanged. Keep 26 MiB through review.
+
+Keep #225 open for a trusted local path after takeover,
+the rest of the seat checks through release, losses during transfer,
+physical devices and platform coverage. No installed behavior changed.
+
+Cam selected this FreeBSD ARM64 follow-up on December 18. Lead owns
+the coupled experiment on draft PR498 from `7aec14cf3`. Test a
+different session layout. Make the root X server the authenticated
+OS session leader on VT9 and keep FVWM and its client unprivileged.
+Use a non-daemon process descriptor so the kernel resolves the
+original session leader and signals it in one operation. Check a
+positive return, refusal after replacement beyond the final check
+and loss of all receiver references with VT10 still guarded.
+Require terminal and device checks, no deferred input and fresh
+controls on success. A final loss must fail closed even at the
+cost of ending the disposable server. Keep that outcome distinct
+from live recovery and from an atomic transaction over all seat state.
+
+Provide an independent terminal PAM path for the operator to return
+to a stranded desktop. Check rejection, retry, visible outcome and
+interruption without sharing a personal credential. Separate guest
+PTY tests from a human walkthrough on a pinned recovery SSH terminal.
+Keep that walkthrough pending until a person completes it.
+
+Reuse the stranded trial's restricted runner, storage admission,
+deadlines, cleanup and signed review gates. Lead owns one 16 GiB
+child, 4 GiB guest scratch and up to 256 MiB host material in
+`builddir/r1-seat-anchor-20261218` through review. Allow clean boots
+of that child between destructive scenarios, 180 seconds per group
+and one diagnosed correction per failed stage. Stop at unexplained
+repeat. No host seat, real accounts, installed changes, kernel
+extensions, deployment, secure readiness or merge. Codex CLI
+0.179.0-alpha.5.1. Separate `temper_reviewer` Sol high requested.
+
 ## R1 supervisor loss and stranded desktop recovery — #225
 
 The [FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.md)

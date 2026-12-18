@@ -32,6 +32,9 @@ RETURN = ('desktop', 'guard', 'reject', 'denied', 'submit', 'stopped',
 STRAND = ('desktop', 'guard', 'lost-guard', 'reject', 'denied', 'submit',
           'lost-destination', 'refused', 'restored', 'resumed',
           'last-guard', 'replaced')
+ANCHOR = ('desktop', 'guard', 'stopped', 'refused', 'restored', 'resumed',
+          'last-guard', 'replaced')
+LOSS = (*ANCHOR[:-1], 'last-receiver', 'no-receivers')
 
 
 def reply(stream):
@@ -92,7 +95,7 @@ def sample(stream, folder, index, label, stages):
     alternate = sum(pixels[i:i+3] == b'\x35\xc1\xcf'
                     for i in range(0, len(pixels), 3))
     devices = stages is INTERACTIVE and label in ('desktop', 'guard')
-    if stages in (RETURN, STRAND):
+    if stages in (RETURN, STRAND, ANCHOR, LOSS):
         if label == 'desktop':
             valid = count >= 150000 and not alternate
         elif label in ('restored', 'resumed'):
@@ -103,7 +106,8 @@ def sample(stream, folder, index, label, stages):
             raise RuntimeError(f'{label} marker counts {count}, {alternate}')
         devices = label in ('desktop', 'guard', 'stopped', 'resumed',
                             'last-guard', 'interrupted', 'lost-guard',
-                            'lost-destination', 'refused', 'replaced')
+                            'lost-destination', 'refused', 'replaced',
+                            'last-receiver', 'no-receivers')
     if stages is INTERACTIVE:
         if label == 'desktop' and not count:
             raise RuntimeError('no managed desktop marker')
@@ -129,7 +133,7 @@ def sample(stream, folder, index, label, stages):
     row = dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
                shift=shift, username=username,
                rgb_sha256=hashlib.sha256(pixels).hexdigest())
-    if stages in (INTERACTIVE, RETURN, STRAND):
+    if stages in (INTERACTIVE, RETURN, STRAND, ANCHOR, LOSS):
         row.update(tablet=devices, confirm=confirm)
     return row
 
@@ -185,6 +189,10 @@ if __name__ == '__main__':
                       const=RETURN)
     mode.add_argument('--strand-test', dest='stages', action='store_const',
                       const=STRAND)
+    mode.add_argument('--anchor-test', dest='stages', action='store_const',
+                      const=ANCHOR)
+    mode.add_argument('--loss-test', dest='stages', action='store_const',
+                      const=LOSS)
     parser.add_argument('monitor', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('command', nargs='+')

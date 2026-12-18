@@ -208,10 +208,12 @@ int main(int argc, char **argv)
 	int status;
 	bool alternate = false;
 	unsigned int challenge;
+	pid_t leader = getpid();
 #ifdef SEAT_INPUT
 	int input_opcode;
+	bool anchored = argc == 2 && !strcmp(argv[1], "--anchored");
 	bool return_trial = argc == 2 &&
-		!strcmp(argv[1], "--disposable-return");
+		(anchored || !strcmp(argv[1], "--disposable-return"));
 	bool watching = false;
 	unsigned int watched_events = 0;
 #endif
@@ -224,6 +226,10 @@ int main(int argc, char **argv)
 		!getenv("DISPLAY") || strcmp(getenv("DISPLAY"), ":98"))
 		return 2;
 	alarm(150);
+#ifdef SEAT_INPUT
+	if (anchored)
+		leader = getppid();
+#endif
 	for (int i = 0; i < 150 && !dpy; i++)
 	{
 		dpy = XOpenDisplay(NULL);
@@ -282,8 +288,9 @@ int main(int argc, char **argv)
 			break;
 		name = getlogin();
 
-		if (!name || strcmp(name, "seat225") || getsid(0) != getpid() ||
-			tcgetsid(4) != getpid() || getsid(wm) != getpid() ||
+		if (!name || strcmp(name, "seat225") || getsid(0) != leader ||
+			tcgetsid(4) != leader || getsid(wm) != leader ||
+			(leader != getpid() && getppid() != leader) ||
 			waitpid(wm, &status, WNOHANG) != 0)
 			errx(1, "lost graphical session");
 		if (!challenge)

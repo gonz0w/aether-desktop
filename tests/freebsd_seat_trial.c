@@ -10,6 +10,7 @@
 #include <sys/param.h>
 #include <sys/proc.h>
 #include <sys/procctl.h>
+#include <sys/procdesc.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
@@ -20,6 +21,8 @@
 #include <err.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <libutil.h>
+#include <poll.h>
 #include <pwd.h>
 #include <security/pam_appl.h>
 #include <security/openpam.h>
@@ -474,6 +477,28 @@ static void interrupt_release(const struct login_session *session,
 	printf("authenticated release interrupted stage=%d\n", when);
 }
 
+static void run_xorg(bool devices, bool keep_tty)
+{
+	closefrom(3);
+	if (devices)
+	{
+		require(setenv("LD_LIBRARY_PATH", MODULES, 1) == 0,
+			"private driver libraries");
+		execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
+			"-nolisten", "tcp", "-noreset", "-auth",
+			getenv("XAUTHORITY"), "-logfile", getenv("SEAT_XLOG"),
+			"-config", getenv("SEAT_CONFIG"), "-modulepath",
+			MODULES ",/usr/local/lib/xorg/modules",
+			keep_tty ? "-keeptty" : (char *)NULL, (char *)NULL);
+		_exit(1);
+	}
+	execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
+		"-nolisten", "tcp", "-noreset", "-auth",
+		getenv("XAUTHORITY"), "-logfile", getenv("SEAT_XLOG"),
+		(char *)NULL);
+	_exit(1);
+}
+
 static pid_t start_graphics(struct login_session *session, char *password,
 	bool devices)
 {
@@ -485,25 +510,7 @@ static pid_t start_graphics(struct login_session *session, char *password,
 	if (!server)
 	{
 		explicit_bzero(password, PASSWORD_BYTES + 1);
-		closefrom(3);
-		if (devices)
-		{
-			require(setenv("LD_LIBRARY_PATH", MODULES, 1) == 0,
-				"private driver libraries");
-			execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
-				"-nolisten", "tcp", "-noreset", "-auth",
-				getenv("XAUTHORITY"), "-logfile",
-				getenv("SEAT_XLOG"), "-config",
-				getenv("SEAT_CONFIG"), "-modulepath",
-				MODULES ",/usr/local/lib/xorg/modules",
-				(char *)NULL);
-			_exit(1);
-		}
-		execl("/usr/local/libexec/Xorg", "Xorg", ":98", "vt9",
-			"-nolisten", "tcp", "-noreset", "-auth",
-			getenv("XAUTHORITY"), "-logfile", getenv("SEAT_XLOG"),
-			(char *)NULL);
-		_exit(1);
+		run_xorg(devices, false);
 	}
 	require(current(session), "managed desktop");
 	fd = terminal(DESKTOP, HOME_VT);
@@ -1071,10 +1078,9 @@ static void move_stopped(const struct login_session *session, pid_t server)
 
 /* A prior observation of the right destination never suffices. Use the
  * original unreaped child and its private channel again at release. */
-static bool resume_original(const struct login_session *session,
-	pid_t server, int tablet)
+static bool validate_original(const struct login_session *session,
+	pid_t server, uid_t leader_uid)
 {
-	int home, unlock = 2;
 	int proc[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, session->leader};
 	struct kinfo_proc info;
 	struct stat st;
@@ -1086,24 +1092,45 @@ static bool resume_original(const struct login_session *session,
 	if (stat(DESKTOP, &st) || sysctl(proc, 4, &info, &n, NULL, 0) ||
 		n != sizeof(info) || info.ki_ppid != getpid() ||
 		info.ki_pid != session->leader || info.ki_sid != session->leader ||
-		info.ki_uid != session->uid || info.ki_tdev != st.st_rdev)
+		info.ki_uid != leader_uid || info.ki_tdev != st.st_rdev)
 		return false;
-	require(kill(server, SIGCONT) == 0, "commit return");
+	return true;
+}
+
+static void confirm_return(const struct login_session *session,
+	int tablet, bool manual)
+{
+	int home, unlock = 2;
+
 	require(challenge_login(session, 3), "input at server reacquisition");
 	require(challenge_login(session, 2), "repaint original window");
-	sample("restored");
+	if (!manual)
+		sample("restored");
 	home = terminal(DESKTOP, HOME_VT);
 	require(active(home) == HOME_VT && current(session) &&
 		tcflush(home, TCIFLUSH) == 0, "restored input destination");
 	restore_devices(tablet);
-	require(challenge_login(session, 4), "no deferred input");
-	sample("resumed");
-	require(challenge_login(session, 1) && current(session),
-		"original desktop input restored");
+	require(challenge_login(session, manual ? 3 : 4), "no deferred input");
+	if (!manual)
+	{
+		sample("resumed");
+		require(challenge_login(session, 1) && current(session),
+			"original desktop input restored");
+	}
 	require(active(home) == HOME_VT &&
 		ioctl(home, VT_LOCKSWITCH, &unlock) == 0, "finish transfer");
 	close(home);
-	puts("same live desktop restored, fresh keyboard and pointer");
+	if (!manual)
+		puts("same live desktop restored, fresh keyboard and pointer");
+}
+
+static bool resume_original(const struct login_session *session,
+	pid_t server, int tablet)
+{
+	if (!validate_original(session, server, session->uid))
+		return false;
+	require(kill(server, SIGCONT) == 0, "commit return");
+	confirm_return(session, tablet, false);
 	return true;
 }
 
@@ -1364,6 +1391,331 @@ static void strand_trial(struct login_session *session, char *password)
 	refuse_replacement(session, &seat, password);
 }
 
+/* The server is the session leader, so the descriptor's target and
+ * the login lifetime are one kernel object. Only the client and FVWM
+ * run as the test account. No descriptor goes to the desktop. */
+static int start_anchor(struct login_session *session, char *password,
+	bool manual)
+{
+	int pair[2], pd;
+	pid_t target;
+
+	require(socketpair(AF_UNIX, SOCK_SEQPACKET, 0, pair) == 0,
+		"anchor channel");
+	session->leader = pdfork(&pd, PD_CLOEXEC);
+	require(session->leader >= 0, "session descriptor");
+	if (!session->leader)
+	{
+		int fd, nullfd;
+
+		alarm(140);
+		close(pair[0]);
+		explicit_bzero(password, PASSWORD_BYTES + 1);
+		require(setsid() == getpid() && setlogin(LOGIN) == 0,
+			"server session");
+		/* Never let desktop processes read or write the SSH prompt. */
+		nullfd = open("/dev/null", O_RDWR);
+		require(nullfd >= 0 && dup2(nullfd, 0) == 0 &&
+			dup2(nullfd, 1) == 1 && (!manual || dup2(nullfd, 2) == 2),
+			"isolate terminal");
+		close(nullfd);
+		fd = terminal(DESKTOP, HOME_VT);
+		require(ioctl(fd, TIOCSCTTY, 0) == 0, "server controlling VT");
+		if (!spawn())
+		{
+			int sock = fcntl(pair[1], F_DUPFD, 5);
+			int tty = fcntl(fd, F_DUPFD, 5);
+
+			require(sock >= 0 && tty >= 0 && dup2(sock, 3) == 3 &&
+				dup2(tty, 4) == 4, "anchor client descriptors");
+			closefrom(5);
+			drop_identity(session);
+			require(setenv("DISPLAY", ":98", 1) == 0, "display");
+			execl("./client", "client", "--anchored", (char *)NULL);
+			_exit(1);
+		}
+		run_xorg(true, true);
+	}
+	close(pair[1]);
+	session->channel = pair[0];
+	require(pdgetpid(pd, &target) == 0 && target == session->leader &&
+		current(session), "server and client share session");
+	printf("authenticated login and Xorg share leader %d\n", target);
+	if (!manual)
+	{
+		sample("desktop");
+		require(challenge_login(session, 1), "anchor positive control");
+	}
+	return pd;
+}
+
+/* Independent recovery terminal. The manual path uses the operator's
+ * pinned SSH PTY throughout, separate from Xorg and both virtual VTs. */
+static bool recovery_prompt(uid_t uid)
+{
+	struct stat in, out;
+	char tty[MAXPATHLEN];
+
+	require(ttyname_r(0, tty, sizeof(tty)) == 0 &&
+		!strncmp(tty, "/dev/pts/", 9) && tcgetpgrp(0) == getpgrp() &&
+		fstat(0, &in) == 0 && fstat(1, &out) == 0 &&
+		in.st_rdev == out.st_rdev && !in.st_uid &&
+		!(in.st_mode & 007), "private foreground PTY");
+	openpam_ttyconv_timeout = 40;
+	printf("FreeBSD recovery lab on %s\n", tty);
+	puts("Enter the temporary seat225 password. Input stays hidden.");
+	return authenticate(NULL, uid, tty);
+}
+
+/* FreeBSD waits for pending output before applying TCSAFLUSH.
+ * Consume the prompt like a terminal, without retaining its text. */
+static void pump_terminal(int master)
+{
+	struct pollfd fd = {master, POLLIN, 0};
+	char discard[512];
+
+	require(poll(&fd, 1, 30) >= 0, "poll terminal");
+	if (fd.revents & POLLIN)
+	{
+		(void)read(master, discard, sizeof(discard));
+		explicit_bzero(discard, sizeof(discard));
+	}
+	if (fd.revents & POLLHUP)
+		usleep(10000);
+}
+
+/* Only the automated path supplies test input. Never open the SSH
+ * terminal here. Do not record PTY contents or password bytes. */
+static void exercise_prompt(uid_t uid, const char *answer, bool interrupt)
+{
+	int master, status;
+	struct termios term;
+	pid_t child = forkpty(&master, NULL, NULL, NULL);
+
+	require(child >= 0, "private prompt PTY");
+	if (!child)
+	{
+		alarm(15);
+		closefrom(3);
+		setbuf(stdout, NULL);
+		_exit(recovery_prompt(uid) ? 0 : 3);
+	}
+	for (int i = 0; i < 100; i++)
+	{
+		require(waitpid(child, &status, WNOHANG) == 0,
+			"live PTY verifier");
+		if (tcgetattr(master, &term) == 0 && !(term.c_lflag & ECHO))
+			break;
+		pump_terminal(master);
+	}
+	require(tcgetattr(master, &term) == 0 && !(term.c_lflag & ECHO),
+		"hidden PTY prompt");
+	if (interrupt)
+	{
+		require(kill(child, SIGKILL) == 0, "interrupt PTY prompt");
+		reap_killed(child);
+		puts("independent prompt interrupted");
+	}
+	else
+	{
+		const char *response = answer ? answer : "invalid-fixture";
+		size_t n = strlen(response);
+		pid_t result = 0;
+
+		require(write(master, response, n) == (ssize_t)n &&
+			write(master, "\n", 1) == 1, "PTY input");
+		for (int i = 0; i < 300 && !result; i++)
+		{
+			pump_terminal(master);
+			result = waitpid(child, &status, WNOHANG);
+		}
+		require(result == child && WIFEXITED(status) &&
+			WEXITSTATUS(status) == (answer ? 0 : 3), "PTY PAM verdict");
+		puts(answer ? "independent PTY PAM accepted" :
+			"independent PTY PAM denied");
+	}
+	close(master);
+}
+
+static void manual_auth(uid_t uid)
+{
+	for (int i = 0; i < 3; i++)
+	{
+		if (recovery_prompt(uid))
+			return;
+		puts("Authentication failed. The desktop remains unavailable.");
+	}
+	errx(1, "No attempts left. Ending the disposable trial.");
+}
+
+static void stale_anchor(struct login_session *session, int pd, int tablet,
+	char *password)
+{
+	struct login_session next = {.uid = session->uid, .gid = session->gid};
+	int status;
+
+	require(authenticate(password, session->uid, GUARD), "last PAM");
+	explicit_bzero(password, PASSWORD_BYTES + 1);
+	move_stopped(session, session->leader);
+	require(validate_original(session, session->leader, 0),
+		"last validation before replacement");
+	/* Replace the actual server after the last check. There is no
+	 * second userspace PID check between replacement and pdkill. */
+	require(challenge_login(session, 0), "retire test WM");
+	require(pdkill(pd, SIGKILL) == 0, "end original anchor");
+	reap_killed(session->leader);
+	close(session->channel);
+	start_login(&next, password, false, false);
+	require(next.leader != session->leader && current(&next),
+		"same account replacement");
+	require(kill(next.leader, SIGSTOP) == 0 &&
+		waitpid(next.leader, &status, WUNTRACED) == next.leader &&
+		WIFSTOPPED(status), "stop replacement");
+	require(pdkill(pd, SIGCONT) == -1 && errno == ESRCH &&
+		waitpid(next.leader, &status, WCONTINUED | WNOHANG) == 0,
+		"kernel refused stale resume");
+	printf("retired anchor %d, replacement %d, stale resume ESRCH\n",
+		session->leader, next.leader);
+	sample("replaced");
+	require(waitpid(next.leader, &status, WCONTINUED | WNOHANG) == 0 &&
+		kill(next.leader, SIGKILL) == 0, "replacement stayed stopped");
+	reap_killed(next.leader);
+	close(next.channel);
+	close(pd);
+	while (waitpid(-1, &status, 0) > 0)
+		continue;
+	require(errno == ECHILD, "retire anchor children");
+	restore_devices(tablet);
+}
+
+/* An external test observer knows only PIDs. Neither it nor the
+ * desktop holds any process descriptor, tablet or session channel. */
+static void lose_receivers(int report, pid_t leader)
+{
+	pid_t last = spawn();
+	pid_t ids[2] = {leader, last};
+
+	if (!last)
+	{
+		close(report);
+		for (;;)
+			pause();
+	}
+	require(write(report, ids, sizeof(ids)) == sizeof(ids), "report PIDs");
+	close(report);
+	crash_owner();
+}
+
+static void observe_loss(pid_t owner, int report, bool manual)
+{
+	pid_t ids[2];
+	int status;
+
+	require(read(report, ids, sizeof(ids)) == sizeof(ids) &&
+		ids[0] > 1 && ids[1] > 1, "loss report");
+	close(report);
+	reap_killed(owner);
+	held();
+	stopped_server(ids[0]);
+	devices_held();
+	if (!manual)
+		sample("last-receiver");
+	require(kill(ids[1], SIGKILL) == 0, "kill final receiver");
+	reap_killed(ids[1]);
+	/* Closing the last non-daemon process descriptor kills Xorg.
+	 * The kernel can reparent it to init before the observer waits. */
+	for (int i = 0; i < 150; i++)
+	{
+		pid_t pid = waitpid(-1, &status, WNOHANG);
+
+		if (pid < 0 && errno == ECHILD && kill(ids[0], 0) == -1 &&
+			errno == ESRCH)
+			break;
+		usleep(20000);
+	}
+	require(kill(ids[0], 0) == -1 && errno == ESRCH &&
+		waitpid(-1, &status, WNOHANG) == -1 && errno == ECHILD,
+		"kernel retired server and desktop exited");
+	held();
+	printf("owner %d and last receiver %d dead, Xorg %d gone, VT10 held\n",
+		owner, ids[1], ids[0]);
+	if (!manual)
+		sample("no-receivers");
+	held();
+	set_recipients(HW_MOUSE, LAB_MASK);
+}
+
+static void anchor_trial(struct login_session *session, char *password,
+	bool loss, bool manual)
+{
+	int report[2] = {-1, -1};
+	int pd, tablet;
+	pid_t owner;
+
+	require(procctl(P_PID, getpid(), PROC_REAP_ACQUIRE, NULL) == 0,
+		"lab observer");
+	if (loss)
+	{
+		require(pipe(report) == 0, "loss observer channel");
+		owner = spawn();
+		if (owner)
+		{
+			close(report[1]);
+			observe_loss(owner, report[0], manual);
+			return;
+		}
+		alarm(135);
+		close(report[0]);
+	}
+	if (manual)
+	{
+		puts("Sign in to start the disposable desktop.");
+		manual_auth(session->uid);
+	}
+	else
+	{
+		provision(password);
+		require(authenticate(password, session->uid, DESKTOP), "PAM");
+	}
+	pd = start_anchor(session, password, manual);
+	tablet = isolate_devices();
+	graphical_guard();
+	if (!manual)
+		sample("guard");
+	prepare_return(session, session->leader);
+	move_stopped(session, session->leader);
+	if (manual)
+	{
+		puts("The desktop is stopped on VT9. Recover it here.");
+		manual_auth(session->uid);
+	}
+	else
+	{
+		sample("stopped");
+		exercise_prompt(session->uid, NULL, true);
+		verify_destination(session, session->leader);
+		exercise_prompt(session->uid, NULL, false);
+		sample("refused");
+		verify_destination(session, session->leader);
+		exercise_prompt(session->uid, password, false);
+	}
+	devices_held();
+	require(validate_original(session, session->leader, 0) &&
+		pdkill(pd, SIGCONT) == 0, "resume bound session leader");
+	confirm_return(session, tablet, manual);
+	if (manual)
+		puts("Original desktop resumed. Running the final loss test.");
+	tablet = isolate_devices();
+	graphical_guard();
+	if (!manual)
+		sample("last-guard");
+	prepare_return(session, session->leader);
+	if (loss)
+		lose_receivers(report[1], session->leader);
+	else
+		stale_anchor(session, pd, tablet, password);
+}
+
 int main(int argc, char **argv)
 {
 	char password[PASSWORD_BYTES + 1];
@@ -1376,7 +1728,10 @@ int main(int argc, char **argv)
 		!strcmp(argv[1], "--disposable-interactive");
 	bool returning = argc == 2 && !strcmp(argv[1], "--disposable-return");
 	bool strand = argc == 2 && !strcmp(argv[1], "--disposable-strand");
-	bool graphical = recovery || interactive || returning || strand ||
+	bool manual = argc == 2 && !strcmp(argv[1], "--disposable-operator");
+	bool loss = manual || (argc == 2 && !strcmp(argv[1], "--disposable-loss"));
+	bool anchor = loss || (argc == 2 && !strcmp(argv[1], "--disposable-anchor"));
+	bool graphical = recovery || interactive || returning || strand || anchor ||
 		(argc == 2 && !strcmp(argv[1], "--disposable-xorg"));
 
 	if (argc != 2 || (!graphical &&
@@ -1387,7 +1742,7 @@ int main(int argc, char **argv)
 	setbuf(stdout, NULL);
 	alarm(graphical ? 145 : 40);
 	signal(SIGPIPE, SIG_IGN);
-	if (interactive || returning || strand)
+	if (interactive || returning || strand || anchor)
 	{
 		char directory[MAXPATHLEN];
 		int len;
@@ -1415,6 +1770,14 @@ int main(int argc, char **argv)
 	activate(home, HOME_VT);
 	puts("unlocked control VT9 -> VT10 -> VT9");
 	close(gate);
+	if (anchor)
+	{
+		close(home);
+		require(manual == (getenv("SSH_TTY") != NULL), "operator mode");
+		anchor_trial(&session, password, loss, manual);
+		explicit_bzero(password, sizeof(password));
+		return 0;
+	}
 	if (strand)
 	{
 		close(home);

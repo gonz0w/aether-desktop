@@ -1,5 +1,35 @@
 # Aether Desktop project tracker
 
+## PORT-01 — native window manager and loader budget
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#505](https://github.com/gonz0w/aether-desktop/pull/505) merged at
+`52bba4949d938f6feb20a1684d8d68ce7e319eff`. The integration lead owns
+`codex/aether-native-wm`. Use the pinned SDK, runtime and client overlay
+to cross-build the actual fvwm3 and FvwmMFL C targets with the first
+software profile. Measure static file bytes, segment layout, page use,
+TLS and admission with the unchanged Aether parser. Record the minimum
+file, page and address budgets and a development recommendation for
+Aether #417. Cam owns Go and X.Org. No OS edits, guest execution,
+deployment or release qualification.
+
+Accept on target build and clean reproduction, static link, inventory,
+parser and refusal checks, local verification and separate review. Correct
+explained failures incrementally. Checkpoint unexplained repeats. The lead
+owns up to 512 MiB in `builddir/port52-native-wm-20261218` including
+isolated build tools and caches. Reuse #505 inputs read-only. Retain
+target binaries, inputs, receipts and diagnostics through the next #52
+handoff. Retire disposable builds and caches after review.
+
+[Two clean cross-builds](verification/PORT-01-WM-2026-12-18.md)
+reproduced both Meson programs. The current loader rejects fvwm3 at
+3,713,016 bytes, 987 pages with stack and a page end of 0x5cb000.
+FvwmMFL fits. Only the packed format tested here carried both command
+vectors. The ordinary record rejects six module arguments.
+Take the measured budgets, process backing and exec requirements to
+[Aether #417](https://github.com/gonz0w/Aether/issues/417). Keep #52 open
+for guest startup, the remaining package and installed-session acceptance.
+
 ## PORT-01 — desktop C client libraries and packaging
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
@@ -26,7 +56,7 @@ cover all 14 first-profile C requirements. The staged FvwmMFL fits
 the ordinary loader. A combined X11 and Xft client exceeds the file,
 page and address limits before adding window-manager code. Carry
 this measured blocker to the Aether #417 development profile. Check
-the real linked manager, native socket and process behavior, font
+native socket and process behavior, font
 inputs and Go command path there. Keep #52 open for the complete
 offline package, license review, restart and installed session.
 

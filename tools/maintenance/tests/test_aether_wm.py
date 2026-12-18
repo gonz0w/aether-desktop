@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Portable checks for the native manager build boundaries."""
+import ast
+from configparser import ConfigParser
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import aether_wm as wm
+
+
+class NativeManagerTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+
+    def test_client_inventory_rejects_redirected_root(self):
+        directory = self.root / 'real'
+        directory.mkdir()
+        (self.root / 'sysroot').symlink_to(directory, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, 'overlay directory'):
+            wm.verify_overlay(self.root, wm.CLIENTS)
+
+    def test_runtime_pin_precedes_extraction(self):
+        source = self.root / 'wrong.tar.xz'
+        source.write_bytes(b'wrong')
+        with self.assertRaisesRegex(ValueError, 'compiler-rt'):
+            wm.extract_runtime(source, self.root, self.root / 'notice')
+        self.assertEqual(list(self.root.iterdir()), [source])
+
+    def test_cross_file_keeps_sdk_first_and_links_target_builtins(self):
+        work = self.root / 'build'
+        support = work / 'support'
+        support.mkdir(parents=True)
+        sdk = self.root / 'sdk'
+        clients = self.root / 'clients/sysroot'
+        tools = {k: self.root / k for k in ['clang', 'ar', 'lld']}
+        run = Mock()
+        with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+            path = wm.cross_file(work, tools, sdk, self.root / 'rt.a', clients, run)
+        cross = ConfigParser(interpolation=None)
+        cross.read(path)
+        cc = ast.literal_eval(cross['binaries']['c'])
+        self.assertEqual(cc[-3:], ['-nostdinc', '-I', str(sdk / 'stage/usr/include')])
+        self.assertEqual(cross['host_machine']['system'], "'aether'")
+        self.assertEqual(cross['properties']['needs_exe_wrapper'], 'true')
+        self.assertEqual(cross['properties']['pkg_config_libdir'],
+                         f"'{clients}/usr/lib/pkgconfig'")
+        link = ast.literal_eval(cross['built-in options']['c_link_args'])
+        self.assertIn('-nostdlib', link)
+        self.assertIn('-static', link)
+        self.assertIn(str(support / 'aether_tls.o'), link)
+        self.assertEqual(link[-1], str(support / 'builtins.a'))
+        archive = run.call_args.args[0]
+        self.assertEqual(archive[:3], [tools['ar'], 'rcsD', support / 'builtins.a'])
+        self.assertEqual([Path(p).stem for p in archive[3:]],
+                         ['udivti3', 'udivmodti4', 'ashlti3'])
+
+    def test_failed_build_does_not_publish_partial_stage(self):
+        output = self.root / 'out'
+        args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',
+                '--clients', 'clients', '--compiler-rt', 'rt.tar.xz',
+                '--output', str(output)]
+
+        def fail(sdk, runtime, clients, archive, out, work):
+            (out / 'stage').mkdir()
+            raise ValueError('rejected image')
+
+        with patch.object(sys, 'argv', args), patch.object(sys, 'stderr'), \
+                patch.object(wm, 'build', side_effect=fail) as build:
+            with self.assertRaises(SystemExit) as failure:
+                wm.main()
+            self.assertEqual(failure.exception.code, 1)
+            build.assert_called_once()
+            self.assertEqual(list(self.root.iterdir()), [])
+            output.mkdir()
+            with self.assertRaises(SystemExit):
+                wm.main()
+            build.assert_called_once()
+            self.assertTrue(output.is_dir())

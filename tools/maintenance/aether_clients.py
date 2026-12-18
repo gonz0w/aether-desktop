@@ -63,18 +63,24 @@ SOURCES = {
 }
 
 
-def copy_overlay(overlay, out):
+def verify_overlay(overlay, digest):
     # Compare the actual files to the pinned tree, not to an editable manifest.
     root = overlay / 'sysroot'
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('expected a regular overlay directory')
     inventory = {}
     for path in root.rglob('*'):
         if path.is_symlink() or not (path.is_dir() or path.is_file()):
             raise ValueError(f'unexpected overlay entry: {path}')
         if path.is_file():
             inventory[path.relative_to(overlay).as_posix()] = file_identity(path)
-    if hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest() != OVERLAY:
-        raise ValueError('expected the pinned six-library Aether overlay')
-    shutil.copytree(root, out / 'sysroot')
+    if hashlib.sha256(json.dumps(inventory, sort_keys=True).encode()).hexdigest() != digest:
+        raise ValueError('expected the pinned Aether overlay')
+    return root
+
+
+def copy_overlay(overlay, out):
+    shutil.copytree(verify_overlay(overlay, OVERLAY), out / 'sysroot')
 
 
 def build_extensions(sources, include, archive):

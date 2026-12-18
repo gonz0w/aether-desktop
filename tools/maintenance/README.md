@@ -17,6 +17,8 @@ append its log, and wipes only when explicitly requested with `./build -f` or `-
 another thread's active build. This is trusted developer workspace tooling,
 not a privileged service or hostile-input sandbox.
 
+For the Aether package inventory, see the [packaging guide](AETHER-PACKAGING.md).
+
 Run from the repository root:
 
 ```sh

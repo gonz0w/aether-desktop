@@ -1,5 +1,34 @@
 # Aether Desktop project tracker
 
+## PORT-01 — first Aether package inventory
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52) on
+2026-12-18 after [#500](https://github.com/gonz0w/aether-desktop/pull/500)
+merged at `026a2a4868a5c321234bab8d743a32d33b9e4d1f`. The integration lead
+owns `codex/aether-package-inventory`. Freeze one offline software desktop
+profile, separate host tools and target dependencies, and check a real
+Linux development install against the expected programs, helpers, modules,
+data and manuals. Require deterministic receipts, negative controls,
+source and linkage review, local checks and separate peer review.
+
+Keep defaults and FVWM paths intact. No service activation, OS edits,
+publication or target qualification. Cam owns Go and X.Org on Aether.
+Keep #52 open for native staging, dependency and license closure, recovery
+and installed session tests under Aether #417 and #246.
+
+The lead owns one offline Linux build under `/tmp/port52-20261218` inside
+the existing development container and scratch in `builddir/port52-20261218`.
+Allow up to 2 GiB in the container and 160 MiB on the host. Retain the
+compact report in this repository. Retire scratch at handoff after review,
+preserving other builds, caches, failure evidence and recovery assets.
+
+[Packaging guide](../tools/maintenance/AETHER-PACKAGING.md) ·
+[Linux staging and command evidence](verification/PORT-01-2026-12-18.md).
+The first development stage matched all 134 files. The next handoff is
+the real target toolchain, loader and session-local stream for Aether
+[#417](https://github.com/gonz0w/Aether/issues/417). Reconcile native
+program format, interpreter paths and package ownership before installation.
+
 ## Aether Desktop transition
 
 Cam selected this change on 2026-12-18. The integration lead owns the rename,
@@ -13245,7 +13274,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | LUA-01 | P2 / Later; engine selection open | Deliver isolated Lua policies and Perl migration examples over shared typed primitives. Compare preferred Shopify/go-lua with official native Lua; decide version/coroutines, exact IDs, reload/shutdown and resource limits before adoption. No VM/blocking work in the C core; preserve FvwmScript. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
 | TOOLING-GO-01 | P2 / Later, child #182 in validation | Remove owned Python/Perl build/docs/metadata/artwork/test/maintenance tools in bounded parity groups after runtime qualification. Keep coverage and provenance. [R1 retains Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Distinguish installed runtime, owned tooling and whole-build/test interpreter closure. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
 | GEN-01 | P2 / modern runtime and developer wrapper locally adopted | Four related stories preserve grammar/token rules and normal generator-free builds. Frozen2514 passes eight clean compiler profiles/1816 standard entries,120 staged code identities,48 affected installed-module fixtures on four default BSD servers, optional232/212 suites and15 scoped sanitizer checks. All24 affected developer-tool checks pass; ten wider inventory errors from absent Git are retained separately. The original candidate Clang colorset timeout remains unexplained; unchanged control/retry and fresh full production suite pass at original deadlines. No configuration migration. [Report](verification/VERIFICATION-2026-10-11-PARSER-ADOPTION.md). |
-| PORT-01 | P2 / queued | #52 freezes the offline x86_64 Aether package manifest, checks installed files, dependencies, licenses and upgrade behavior and supplies [OS #246](https://github.com/gonz0w/Aether/issues/246). |
+| PORT-01 | P2 / In progress | [#52 package inventory](#port-01--first-aether-package-inventory) freezes the offline x86_64 Aether package manifest, checks installed files, dependencies, licenses and upgrade behavior and supplies [OS #246](https://github.com/gonz0w/Aether/issues/246). |
 | I18N-01 | P2 / maintenance locally adopted; broader UI coverage remains | Shared LINGUAS discovery, complete candidate publication, four approved Language-header corrections and honest NLS dependency/catalog selection pass the whole-source2663 checkpoint:1743 entries/six standard plus two feature profiles,120 staged code identities,77 catalogs,30 native NLS fixtures,30 retained translation units and138-key extraction parity per target. Twelve final source/install/metadata archives validate; deterministic clean-fixture export and reference checks pass. Ten unused GMO binaries and the old shell helper are retired with exact backup. New UI coverage/font/input and language polish retain their owners; native release CI/public release remain separate. [Adoption report](verification/VERIFICATION-2026-10-11-I18N-ADOPTION.md), [original maintenance](verification/VERIFICATION-2026-10-08-I18N-MAINTENANCE.md), [AMD64 focused evidence](verification/VERIFICATION-2026-10-11-I18N-AMD64.md). |
 | I18N-02 | P2 / late polish scope requested; implementation queued | After the existing program, complete reviewed UI, man/derived HTML and shipped config-comment coverage for ar/da/de/es/fr/ka/ru/sv_SE/uk/zh_CN/zh_TW. Preserve command/config syntax and user files; qualify RTL/font/input, layout, locale lookup/fallback and six-target/offline installs. Evaluate Git-owned PO, Weblate/AI drafts with language review and AsciiDoc extraction; dependencies/services remain proposed. Coordinate I18N-01/DOCS-01/TEXT-01/TOOLING-GO-01; no new existing release prerequisite. See [scope](decisions/LOCALIZATION-POLISH-2026-10-08.md). |
 | REPRO-01 | P2 / queued | Pin refreshable development/container/Nix and generator environments while retaining platform-native package and offline builds. See cleanup roadmap. |

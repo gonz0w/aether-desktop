@@ -19,7 +19,7 @@ case "$1" in
         test "$(pwd -P)" = "/root/r1-guard-recovery-20261217/$(basename "$PWD")"
         sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
         ;;
-    --disposable-interactive|--disposable-return)
+    --disposable-interactive|--disposable-return|--disposable-strand)
         test "$(pwd -P)" = "/root/r1-seat-input-20261218/$(basename "$PWD")"
         test -c /dev/vkbdctl
         test "$(sysctl -n kern.evdev.input.3.name)" = "QEMU QEMU USB Keyboard"

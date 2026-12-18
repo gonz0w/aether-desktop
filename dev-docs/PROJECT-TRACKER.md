@@ -65,6 +65,44 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 supervisor loss and stranded desktop recovery — #225
+
+The [FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.md)
+passed on the first run. Both active supervisors died. Successive
+launchers recovered the same stopped Xorg and original login. Fresh
+PAM checks preceded return. A new session on the same terminal
+under the same UID could not resume the old server. See the
+[receipts](verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.json)
+and [remaining requirements](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#recovering-a-stranded-desktop).
+Keep #225 open for loss of the last receiver, a trusted stranded
+prompt, atomic release, hardware and platform qualification. No
+installed change. The guest stopped, the verified child was retired
+and seven backing images remained unchanged. Retain 26 MiB through
+review.
+
+Cam selected this FreeBSD ARM64 trial on December 18. Lead owns
+the coupled supervisor and observation changes on draft PR498 from
+`3e8c8fc97`. Kill the whole active supervisor after authentication
+on VT10 and at the stranded VT9 destination with Xorg stopped.
+Use passive FreeBSD process reapers and a private queued descriptor
+transfer for the tablet and original login channel. No live backup
+performs enforcement or inherits a verdict. Verify kernel state,
+competing activation refusal and device isolation before recovery.
+Require fresh PAM denial and success, original child and terminal
+ownership, repaint and fresh input. Use interactive PAM on VT10
+and the independent guest PAM fixture while VT9 is stranded. Replace
+the login on the same VT under the same UID during a final return.
+Require the actual release gate to refuse the stale binding.
+
+Reuse the prior return trial's admission, runner, 180-second scenario
+limit, one diagnosed correction per failing stage, retirement, source
+and signed review gates. Lead owns `builddir/r1-seat-strand-20261218`,
+one 16 GiB child, 4 GiB guest scratch and up to 256 MiB host inputs
+and diagnostics through review. Stop on unexplained repeat. No
+personal credentials, host seat, production changes, adoption, claim
+of OS atomicity, physical qualification or merge. Codex CLI
+0.179.0-alpha.5.1, separate `temper_reviewer` Sol high requested.
+
 ## R1 continuous input and desktop return — #225
 
 The [FreeBSD ARM64 return trial](verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.md)

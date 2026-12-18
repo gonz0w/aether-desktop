@@ -324,3 +324,21 @@ seat ownership. Require a fail-closed path through supervisor loss,
 session replacement and device changes, with a trusted recovery path,
 before considering installed use. The earlier rejection of a bare
 two-step switch and the installed refusal policy stand.
+
+## Recovering a stranded desktop
+
+The [FreeBSD failure and recovery trial](../verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.md)
+kept the tablet grab and original session channel alive across two
+active supervisor deaths. Preserve the distinction between retaining
+a resource and authorizing its use. Each new owner must discard past
+verdicts, authenticate afresh and verify the same living login, server,
+terminal and device state. The same account on the same VT cannot
+substitute for that login.
+
+Keep this mechanism in the lab. The prepared recovery receivers
+survived, and the final credential came from the guest fixture.
+An installed design still needs an independent trusted prompt for
+the stranded state, a safe fallback on loss of the last receiver
+and OS enforcement across the final identity check and resume.
+Do not reset a real password, end a user's desktop or resume a
+server based on a saved process ID. Installed policy is unchanged.

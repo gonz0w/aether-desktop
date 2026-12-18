@@ -9,9 +9,11 @@
 #include <sys/ioctl.h>
 #include <sys/param.h>
 #include <sys/proc.h>
+#include <sys/procctl.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/sysctl.h>
+#include <sys/uio.h>
 #include <sys/user.h>
 #include <sys/wait.h>
 #include <dev/evdev/input.h>
@@ -219,7 +221,7 @@ static void start_login(struct login_session *session, char *password,
 	session->leader = spawn();
 	if (!session->leader)
 	{
-		int fd;
+		int fd, sock, tty;
 		unsigned int challenge;
 
 		explicit_bzero(password, PASSWORD_BYTES + 1);
@@ -228,29 +230,30 @@ static void start_login(struct login_session *session, char *password,
 			"login session");
 		fd = terminal(DESKTOP, HOME_VT);
 		require(ioctl(fd, TIOCSCTTY, 0) == 0, "controlling tty");
+		/* The replacement canary must not inherit the old login
+		 * channel, a tablet grab or a recovery endpoint. */
+		sock = fcntl(pair[1], F_DUPFD, 5);
+		tty = fcntl(fd, F_DUPFD, 5);
+		require(sock >= 0 && tty >= 0 && dup2(sock, 3) == 3 &&
+			dup2(tty, 4) == 4, "client descriptors");
+		closefrom(5);
 		drop_identity(session);
 		if (graphical)
 		{
-			int sock = fcntl(pair[1], F_DUPFD, 5);
-			int tty = fcntl(fd, F_DUPFD, 5);
-
-			require(sock >= 0 && tty >= 0 && dup2(sock, 3) == 3 &&
-				dup2(tty, 4) == 4, "client descriptors");
-			closefrom(5);
 			require(setenv("DISPLAY", ":98", 1) == 0, "display");
 			execl("./client", "client", returning ?
 				"--disposable-return" : "--disposable", (char *)NULL);
 			_exit(1);
 		}
-		while (read(pair[1], &challenge, sizeof(challenge)) ==
+		while (read(3, &challenge, sizeof(challenge)) ==
 			sizeof(challenge))
 		{
 			const char *login = getlogin();
 
 			require(login && !strcmp(login, LOGIN) &&
-				getsid(0) == getpid() && tcgetsid(fd) == getpid() &&
+				getsid(0) == getpid() && tcgetsid(4) == getpid() &&
 				getuid() == session->uid, "live login");
-			require(write(pair[1], &challenge, sizeof(challenge)) ==
+			require(write(3, &challenge, sizeof(challenge)) ==
 				sizeof(challenge), "login reply");
 		}
 		_exit(0);
@@ -883,7 +886,7 @@ static void interactive_trial(struct login_session *session, char *password)
  * ownership of the guard. Only the disposable supervisor supplies input.
  * PAM reads directly from the foreground terminal, never the X channel. */
 static bool console_verdict(const struct login_session *session,
-	char *password)
+	char *password, bool stopped)
 {
 	char image[MAXPATHLEN], result;
 	int verdict[2], status;
@@ -922,12 +925,16 @@ static bool console_verdict(const struct login_session *session,
 	}
 	close(verdict[1]);
 	await_prompt(child, image, true);
-	require(challenge_login(session, 3), "input before PAM response");
+	/* A stopped server cannot answer X requests. Keep the client
+	 * watch armed and use its independent channel until resume. */
+	require(stopped ? current(session) : challenge_login(session, 3),
+		"client before PAM response");
 	if (password)
 	{
 		answer_login(child, password, image);
 		await_prompt(child, image, true);
-		require(challenge_login(session, 3), "hidden input excluded");
+		require(stopped ? current(session) : challenge_login(session, 3),
+			"client during hidden response");
 		sample("submit");
 	}
 	else
@@ -938,7 +945,8 @@ static bool console_verdict(const struct login_session *session,
 		WEXITSTATUS(status) == 0, "completed PAM transaction");
 	close(verdict[0]);
 	held();
-	require(challenge_login(session, 3), "input after PAM response");
+	require(stopped ? current(session) : challenge_login(session, 3),
+		"client after PAM response");
 	return result == '+';
 }
 
@@ -956,19 +964,26 @@ static void stopped_server(pid_t server)
 		"stopped root Xorg");
 }
 
+static void clear_prompt(void)
+{
+	int gate = terminal(GUARD, GATE_VT);
+
+	held();
+	require(tcflush(gate, TCIFLUSH) == 0 &&
+		dprintf(gate, "\033[2J\033[H") > 0 && tcdrain(gate) == 0,
+		"clear console prompt");
+	close(gate);
+}
+
 /* Only this guest's unreaped root Xorg child can reconnect the desktop
  * to these devices. Hold it stopped independently of the switch flag.
  * Never resume it on an interrupted or uncertain transfer. */
 static void prepare_return(const struct login_session *session, pid_t server)
 {
 	int status, lock = 1;
-	int gate = terminal(GUARD, GATE_VT);
 	int home = terminal(DESKTOP, HOME_VT);
 
-	held();
-	require(tcflush(gate, TCIFLUSH) == 0 &&
-		dprintf(gate, "\033[2J\033[H") > 0 && tcdrain(gate) == 0,
-		"clear console prompt");
+	clear_prompt();
 	require(current(session) && challenge_login(session, 3) &&
 		ioctl(home, VT_LOCKSWITCH, &lock) == 0 &&
 		kill(server, SIGSTOP) == 0 &&
@@ -978,7 +993,6 @@ static void prepare_return(const struct login_session *session, pid_t server)
 	stopped_server(server);
 	held();
 	close(home);
-	close(gate);
 	puts("root Xorg stopped, VT9 prelocked, VT10 held");
 }
 
@@ -1040,29 +1054,40 @@ static void restore_devices(int tablet)
 	puts("evdev recipients restored, tablet released");
 }
 
-static void return_trial(struct login_session *session, char *password)
+static void move_stopped(const struct login_session *session, pid_t server)
 {
 	int unlock = 2;
-	int gate, home;
-	pid_t server = start_graphics(session, password, true);
-	int tablet = isolate_devices();
+	int gate;
 
-	graphical_guard();
-	sample("guard");
-	require(!console_verdict(session, NULL), "expected PAM denial");
-	puts("interactive PAM denied, VT9 refused EBUSY");
-	sample("denied");
-	require(console_verdict(session, password), "fresh interactive PAM");
-	puts("interactive PAM and account accepted, VT9 refused EBUSY");
-	prepare_return(session, server);
+	stopped_server(server);
+	held();
 	gate = terminal(GUARD, GATE_VT);
 	require(current(session) && active(gate) == GATE_VT &&
 		ioctl(gate, VT_LOCKSWITCH, &unlock) == 0, "begin transfer");
 	activate(gate, HOME_VT);
 	close(gate);
 	verify_destination(session, server);
-	sample("stopped");
+}
+
+/* A prior observation of the right destination never suffices. Use the
+ * original unreaped child and its private channel again at release. */
+static bool resume_original(const struct login_session *session,
+	pid_t server, int tablet)
+{
+	int home, unlock = 2;
+	int proc[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, session->leader};
+	struct kinfo_proc info;
+	struct stat st;
+	size_t n = sizeof(info);
+
+	if (!current(session))
+		return false;
 	verify_destination(session, server);
+	if (stat(DESKTOP, &st) || sysctl(proc, 4, &info, &n, NULL, 0) ||
+		n != sizeof(info) || info.ki_ppid != getpid() ||
+		info.ki_pid != session->leader || info.ki_sid != session->leader ||
+		info.ki_uid != session->uid || info.ki_tdev != st.st_rdev)
+		return false;
 	require(kill(server, SIGCONT) == 0, "commit return");
 	require(challenge_login(session, 3), "input at server reacquisition");
 	require(challenge_login(session, 2), "repaint original window");
@@ -1079,6 +1104,27 @@ static void return_trial(struct login_session *session, char *password)
 		ioctl(home, VT_LOCKSWITCH, &unlock) == 0, "finish transfer");
 	close(home);
 	puts("same live desktop restored, fresh keyboard and pointer");
+	return true;
+}
+
+static void return_trial(struct login_session *session, char *password)
+{
+	int home;
+	pid_t server = start_graphics(session, password, true);
+	int tablet = isolate_devices();
+
+	graphical_guard();
+	sample("guard");
+	require(!console_verdict(session, NULL, false), "expected PAM denial");
+	puts("interactive PAM denied, VT9 refused EBUSY");
+	sample("denied");
+	require(console_verdict(session, password, false),
+		"fresh interactive PAM");
+	puts("interactive PAM and account accepted, VT9 refused EBUSY");
+	prepare_return(session, server);
+	move_stopped(session, server);
+	sample("stopped");
+	require(resume_original(session, server, tablet), "resume");
 
 	/* Repeat the December 17 interruption with the extra hold. End
 	 * this disposable run without resuming the stranded server. */
@@ -1108,6 +1154,216 @@ static void return_trial(struct login_session *session, char *password)
 	puts("interrupted transfer remained stopped through teardown");
 }
 
+/* Only the original two child identities and their live handles cross
+ * a crash. The private socket is created before provisioning. Its
+ * receiver waits for death, with no copy of a verdict or password. */
+struct stranded {
+	pid_t server;
+	int tablet;
+};
+
+static void transfer_handles(int socket, struct login_session *session,
+	struct stranded *seat, bool sending)
+{
+	union {
+		struct cmsghdr align;
+		unsigned char bytes[CMSG_SPACE(2 * sizeof(int))];
+	} control = {0};
+	pid_t children[2] = {0};
+	int handles[2];
+	struct iovec data = {children, sizeof(children)};
+	struct msghdr msg = {.msg_iov = &data, .msg_iovlen = 1,
+		.msg_control = control.bytes, .msg_controllen = sizeof(control)};
+	struct cmsghdr *c = CMSG_FIRSTHDR(&msg);
+
+	if (sending)
+	{
+		children[0] = session->leader;
+		children[1] = seat->server;
+		handles[0] = session->channel;
+		handles[1] = seat->tablet;
+		c->cmsg_level = SOL_SOCKET;
+		c->cmsg_type = SCM_RIGHTS;
+		c->cmsg_len = CMSG_LEN(sizeof(handles));
+		memcpy(CMSG_DATA(c), handles, sizeof(handles));
+		require(sendmsg(socket, &msg, 0) == sizeof(children),
+			"queue recovery handles");
+		return;
+	}
+	require(recvmsg(socket, &msg, MSG_WAITALL) == sizeof(children) &&
+		!(msg.msg_flags & (MSG_TRUNC | MSG_CTRUNC)) &&
+		CMSG_FIRSTHDR(&msg) == c && c->cmsg_level == SOL_SOCKET &&
+		c->cmsg_type == SCM_RIGHTS && c->cmsg_len == CMSG_LEN(
+			sizeof(handles)) && !CMSG_NXTHDR(&msg, c) &&
+		children[0] > 1 && children[1] > 1 && children[0] != children[1],
+		"recover original handles");
+	memcpy(handles, CMSG_DATA(c), sizeof(handles));
+	session->leader = children[0];
+	session->channel = handles[0];
+	seat->server = children[1];
+	seat->tablet = handles[1];
+	close(socket);
+	require(fcntl(seat->tablet, F_SETFD, FD_CLOEXEC) == 0 &&
+		fcntl(session->channel, F_SETFD, FD_CLOEXEC) == 0,
+		"private recovery handles");
+	stopped_server(seat->server);
+	require(current(session), "adopted original login");
+	printf("adopted login %d stopped Xorg %d\n", session->leader,
+		seat->server);
+}
+
+static void devices_held(void)
+{
+	int probe = open("/dev/input/event4", O_RDONLY | O_CLOEXEC);
+
+	require(probe >= 0 && ioctl(probe, EVIOCGRAB, 1) == -1 &&
+		errno == EBUSY && recipient_mask() == HW_MOUSE,
+		"retained device isolation");
+	close(probe);
+}
+
+/* The launcher has no terminal or device handles. With the active
+ * supervisor reaped, observe the gap before taking the queued rights. */
+static int supervise(struct login_session *session, struct stranded *seat,
+	bool destination)
+{
+	int pair[2], fd;
+	int expected = destination ? HOME_VT : GATE_VT;
+	int other = destination ? GATE_VT : HOME_VT;
+	pid_t owner;
+
+	require(procctl(P_PID, getpid(), PROC_REAP_ACQUIRE, NULL) == 0 &&
+		socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0,
+		"private recovery launcher");
+	owner = spawn();
+	if (!owner)
+	{
+		close(pair[0]);
+		return pair[1];
+	}
+	close(pair[1]);
+	reap_killed(owner);
+	devices_held();
+	fd = terminal(DESKTOP, HOME_VT);
+	require(active(fd) == expected && ioctl(fd, VT_ACTIVATE, other) == -1 &&
+		errno == EBUSY && active(fd) == expected, "lock after death");
+	close(fd);
+	printf("supervisor %d dead, VT%d locked, tablet busy, keyboard off\n",
+		owner, expected);
+	sample(destination ? "lost-destination" : "lost-guard");
+	devices_held();
+	transfer_handles(pair[0], session, seat, false);
+	return -1;
+}
+
+static void crash_owner(void)
+{
+	require(kill(getpid(), SIGKILL) == 0, "kill supervisor");
+	_exit(1);
+}
+
+static void refuse_replacement(struct login_session *session,
+	struct stranded *seat, char *password)
+{
+	struct login_session next = {.uid = session->uid, .gid = session->gid};
+
+	seat->tablet = isolate_devices();
+	graphical_guard();
+	sample("last-guard");
+	require(current(session) && authenticate(password, session->uid, GUARD),
+		"replacement control PAM");
+	explicit_bzero(password, PASSWORD_BYTES + 1);
+	prepare_return(session, seat->server);
+	move_stopped(session, seat->server);
+	/* Change ownership after destination validation, before commit. */
+	require(challenge_login(session, 0), "end original WM");
+	require(kill(session->leader, SIGKILL) == 0, "end original login");
+	reap_killed(session->leader);
+	start_login(&next, password, false, false);
+	require(next.leader != session->leader && current(&next),
+		"replacement owns original terminal");
+	require(!resume_original(session, seat->server, seat->tablet),
+		"reject replaced login");
+	printf("PAM accepted, VT9 login %d replaced by %d same UID %u, "
+		"resume refused\n", session->leader, next.leader, next.uid);
+	stopped_server(seat->server);
+	devices_held();
+	sample("replaced");
+	require(current(&next), "replacement still live");
+	stopped_server(seat->server);
+	devices_held();
+	require(kill(next.leader, SIGKILL) == 0, "retire replacement");
+	reap_killed(next.leader);
+	close(next.channel);
+	close(session->channel);
+	require(kill(seat->server, SIGKILL) == 0, "retire stopped Xorg");
+	reap_killed(seat->server);
+	restore_devices(seat->tablet);
+	puts("replacement refused, Xorg stayed stopped through teardown");
+}
+
+static void strand_trial(struct login_session *session, char *password)
+{
+	struct stranded seat = {0};
+	int outer = supervise(session, &seat, true);
+
+	if (outer >= 0)
+	{
+		int inner = supervise(session, &seat, false);
+
+		if (inner >= 0)
+		{
+			close(outer);
+			provision(password);
+			require(authenticate(password, session->uid, DESKTOP),
+				"original PAM");
+			start_login(session, password, true, true);
+			seat.server = start_graphics(session, password, true);
+			seat.tablet = isolate_devices();
+			transfer_handles(inner, session, &seat, true);
+			graphical_guard();
+			sample("guard");
+			require(authenticate(password, session->uid, GUARD),
+				"initial guard PAM");
+			explicit_bzero(password, PASSWORD_BYTES + 1);
+			prepare_return(session, seat.server);
+			printf("guard PAM accepted, login %d Xorg %d\n",
+				session->leader, seat.server);
+			crash_owner();
+		}
+		transfer_handles(outer, session, &seat, true);
+		held();
+		provision(password);
+		require(!console_verdict(session, NULL, true),
+			"fresh console denial");
+		puts("recovery PAM denied on VT10");
+		sample("denied");
+		require(console_verdict(session, password, true),
+			"fresh console authentication");
+		puts("fresh interactive PAM accepted on VT10");
+		clear_prompt();
+		devices_held();
+		move_stopped(session, seat.server);
+		crash_owner();
+	}
+	/* VT9 has no trusted prompt. Exercise the independent guest
+	 * fixture's system PAM path without input on the stranded VT. */
+	verify_destination(session, seat.server);
+	provision(password);
+	require(!authenticate("invalid-fixture-response", session->uid, DESKTOP),
+		"independent PAM denial");
+	puts("independent PAM denied, stranded server held");
+	sample("refused");
+	devices_held();
+	verify_destination(session, seat.server);
+	require(authenticate(password, session->uid, DESKTOP),
+		"fresh independent PAM");
+	puts("fresh independent PAM accepted");
+	require(resume_original(session, seat.server, seat.tablet),
+		"recover original desktop");
+	refuse_replacement(session, &seat, password);
+}
+
 int main(int argc, char **argv)
 {
 	char password[PASSWORD_BYTES + 1];
@@ -1119,7 +1375,8 @@ int main(int argc, char **argv)
 	bool interactive = argc == 2 &&
 		!strcmp(argv[1], "--disposable-interactive");
 	bool returning = argc == 2 && !strcmp(argv[1], "--disposable-return");
-	bool graphical = recovery || interactive || returning ||
+	bool strand = argc == 2 && !strcmp(argv[1], "--disposable-strand");
+	bool graphical = recovery || interactive || returning || strand ||
 		(argc == 2 && !strcmp(argv[1], "--disposable-xorg"));
 
 	if (argc != 2 || (!graphical &&
@@ -1130,7 +1387,7 @@ int main(int argc, char **argv)
 	setbuf(stdout, NULL);
 	alarm(graphical ? 145 : 40);
 	signal(SIGPIPE, SIG_IGN);
-	if (interactive || returning)
+	if (interactive || returning || strand)
 	{
 		char directory[MAXPATHLEN];
 		int len;
@@ -1158,6 +1415,12 @@ int main(int argc, char **argv)
 	activate(home, HOME_VT);
 	puts("unlocked control VT9 -> VT10 -> VT9");
 	close(gate);
+	if (strand)
+	{
+		close(home);
+		strand_trial(&session, password);
+		return 0;
+	}
 	provision(password);
 	require(authenticate(password, session.uid, DESKTOP), "initial PAM");
 	start_login(&session, password, graphical, returning);

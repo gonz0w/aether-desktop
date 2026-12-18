@@ -29,6 +29,9 @@ INTERACTIVE = ('desktop', 'guard', 'getty', 'login', 'wm-dead',
                'confirmed', 'signed-out')
 RETURN = ('desktop', 'guard', 'reject', 'denied', 'submit', 'stopped',
           'restored', 'resumed', 'last-guard', 'interrupted')
+STRAND = ('desktop', 'guard', 'lost-guard', 'reject', 'denied', 'submit',
+          'lost-destination', 'refused', 'restored', 'resumed',
+          'last-guard', 'replaced')
 
 
 def reply(stream):
@@ -63,7 +66,7 @@ def tablet(stream):
 
 
 def sample(stream, folder, index, label, stages):
-    if stages is RETURN and label in ('reject', 'submit'):
+    if stages in (RETURN, STRAND) and label in ('reject', 'submit'):
         # No framebuffer access at either hidden prompt. The positive
         # transaction needs the guest-only response and a USB Return.
         tablet(stream)
@@ -89,7 +92,7 @@ def sample(stream, folder, index, label, stages):
     alternate = sum(pixels[i:i+3] == b'\x35\xc1\xcf'
                     for i in range(0, len(pixels), 3))
     devices = stages is INTERACTIVE and label in ('desktop', 'guard')
-    if stages is RETURN:
+    if stages in (RETURN, STRAND):
         if label == 'desktop':
             valid = count >= 150000 and not alternate
         elif label in ('restored', 'resumed'):
@@ -99,7 +102,8 @@ def sample(stream, folder, index, label, stages):
         if not valid:
             raise RuntimeError(f'{label} marker counts {count}, {alternate}')
         devices = label in ('desktop', 'guard', 'stopped', 'resumed',
-                            'last-guard', 'interrupted')
+                            'last-guard', 'interrupted', 'lost-guard',
+                            'lost-destination', 'refused', 'replaced')
     if stages is INTERACTIVE:
         if label == 'desktop' and not count:
             raise RuntimeError('no managed desktop marker')
@@ -125,7 +129,7 @@ def sample(stream, folder, index, label, stages):
     row = dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
                shift=shift, username=username,
                rgb_sha256=hashlib.sha256(pixels).hexdigest())
-    if stages in (INTERACTIVE, RETURN):
+    if stages in (INTERACTIVE, RETURN, STRAND):
         row.update(tablet=devices, confirm=confirm)
     return row
 
@@ -179,6 +183,8 @@ if __name__ == '__main__':
                       const=INTERACTIVE)
     mode.add_argument('--return-test', dest='stages', action='store_const',
                       const=RETURN)
+    mode.add_argument('--strand-test', dest='stages', action='store_const',
+                      const=STRAND)
     parser.add_argument('monitor', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('command', nargs='+')

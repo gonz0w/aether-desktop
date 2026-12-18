@@ -2,7 +2,7 @@
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
-"""Build an offline image and font overlay for Aether's native x86_64 SDK."""
+"""Build an offline C dependency overlay for Aether's native x86_64 SDK."""
 import argparse
 import hashlib
 import io
@@ -11,9 +11,12 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 
+from aether_fontconfig import GPERF, build_expat, build_fontconfig
+from aether_libevent import build_event
 from ci_assets import PNG_SOURCE
 from common import ROOT, fresh_output
 from source import file_identity
@@ -28,9 +31,29 @@ SOURCES = {
     'freetype-2.14.3.tar.xz': (2670220,
         '36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f'),
 }
-REQUIRED_SYMBOLS = {'_start', 'main', 'sigaction', 'sigemptyset', 'image_png_decode',
-                    'FImageSizeIsSafe', 'png_read_info', 'inflate', 'FT_Init_FreeType',
-                    'aether_runtime_init'}
+DESKTOP_SOURCES = {
+    'libevent-2.1.13-stable.tar.gz': (1126525,
+        'f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c'),
+    'expat-2.11.0.tar.xz': (559812,
+        '61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa'),
+    'fontconfig-2.18.4.tar.gz': (676378,
+        'cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112'),
+}
+COMMON_SYMBOLS = {'_start', 'main', 'aether_runtime_init'}
+# File ceiling in Aether kernel/native_elf.zig's application_limits.
+# The kernel parser separately checks mapped pages and the address window.
+APPLICATION_BYTES = 1536 * 1024
+EVENT_SYMBOLS = COMMON_SYMBOLS | {
+    'event_base_new', 'evbuffer_add', 'bufferevent_socket_new', 'evconnlistener_new',
+    'evconnlistener_new_bind', 'event_base_dispatch',
+}
+FONT_SYMBOLS = COMMON_SYMBOLS | {
+    'FcInitLoadConfigAndFonts', 'FcFontMatch', 'XML_ParserCreate', 'FT_Init_FreeType',
+}
+REQUIRED_SYMBOLS = COMMON_SYMBOLS | {
+    'sigaction', 'sigemptyset', 'image_png_decode', 'FImageSizeIsSafe',
+    'png_read_info', 'inflate', 'FT_Init_FreeType',
+}
 
 
 def verify(path, digest):
@@ -66,13 +89,13 @@ def sdk_tools(sdk):
 
 
 def unpack(inputs, name, work):
-    size, digest = SOURCES[name]
+    size, digest = (SOURCES | DESKTOP_SOURCES)[name]
     with (inputs / name).open('rb') as stream:
         data = stream.read(size + 1)
     if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
         raise ValueError(f'wrong source archive: {name}')
     directory = name.split('.tar.')[0]
-    # Consume exactly the bytes verified above. No archive scripts or links.
+    # Extract only regular files from the verified bytes, without links.
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:*') as archive:
         for member in archive:
             path = Path(member.name)
@@ -87,14 +110,22 @@ def unpack(inputs, name, work):
     return work / directory
 
 
-def pkg_config(lib):
+def pkg_config(lib, desktop=False):
     pc = lib / 'pkgconfig'
     pc.mkdir()
     # FreeType uses its libtool interface version in freetype2.pc.
-    for name, version, link, subdir, requires in (
-            ('zlib', '1.3.2', 'z', '', ''),
-            ('libpng', '1.6.59', 'png16', '', 'zlib'),
-            ('freetype2', '26.6.20', 'freetype', '/freetype2', 'libpng zlib')):
+    packages = [
+        ('zlib', '1.3.2', 'z', '', ''),
+        ('libpng', '1.6.59', 'png16', '', 'zlib'),
+        ('freetype2', '26.6.20', 'freetype', '/freetype2', 'libpng zlib'),
+    ]
+    if desktop:
+        packages += [
+            ('libevent', '2.1.13-stable', 'event', '', ''),
+            ('expat', '2.11.0', 'expat', '', ''),
+            ('fontconfig', '2.18.4', 'fontconfig', '', 'freetype2 expat'),
+        ]
+    for name, version, link, subdir, requires in packages:
         (pc / (name + '.pc')).write_text(
             'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
             f'Name: {name}\nDescription: Aether static {name}\nVersion: {version}\n'
@@ -102,7 +133,9 @@ def pkg_config(lib):
             f'Cflags: -I${{includedir}}{subdir}\n')
 
 
-def check_link(elf, symbols):
+def check_link(elf, symbols, required=REQUIRED_SYMBOLS, *, size):
+    if size > APPLICATION_BYTES:
+        raise ValueError('linked probe exceeds Aether application file limit')
     if (not re.search(r'Type:\s+EXEC\b', elf)
             or not re.search(r'Machine:.*X86-64', elf)
             or 'INTERP' in elf or '(NEEDED)' in elf):
@@ -114,15 +147,20 @@ def check_link(elf, symbols):
     if imports - {'_DYNAMIC'} or 'There are no relocations in this file.' not in elf:
         raise ValueError('unexpected runtime imports or relocations')
     defined = set(re.findall(r'^\S+\s+[TW]\s+(\S+)$', symbols, re.M))
-    missing = sorted(REQUIRED_SYMBOLS - defined)
+    missing = sorted(required - defined)
     if missing:
         raise ValueError('missing linked definitions: ' + ', '.join(missing))
 
 
-def build(sdk, runtime, inputs, out, work):
+def build(sdk, runtime, inputs, out, work, desktop=False):
     tools = sdk_tools(sdk)
     verify(runtime, RUNTIME)
     zlib, png, ft = [unpack(inputs, name, work) for name in SOURCES]
+    pins = dict(SOURCES)
+    if desktop:
+        event, expat, fontconfig = [unpack(inputs, name, work) for name in DESKTOP_SOURCES]
+        pins.update(DESKTOP_SOURCES)
+        tools.update(python=Path(sys.executable), gperf=GPERF)
     usr = out / 'sysroot/usr'
     include, lib = usr / 'include', usr / 'lib'
     include.mkdir(parents=True)
@@ -176,10 +214,17 @@ def build(sdk, runtime, inputs, out, work):
     archive('libfreetype.a', ft_sources, '-DFT2_BUILD_LIBRARY', '-I', ft / 'include')
     shutil.copytree(ft / 'include', include / 'freetype2',
                     ignore=shutil.ignore_patterns('internal', '*.in', '*.txt'))
-    pkg_config(lib)
-    for source, files in ((zlib, ['LICENSE']), (png, ['LICENSE']),
-                          (ft, ['LICENSE.TXT', 'docs/FTL.TXT', 'docs/GPLv2.TXT',
-                                'src/bdf/README', 'src/pcf/README'])):
+    notices = [(zlib, ['LICENSE']), (png, ['LICENSE']),
+               (ft, ['LICENSE.TXT', 'docs/FTL.TXT', 'docs/GPLv2.TXT',
+                     'src/bdf/README', 'src/pcf/README'])]
+    if desktop:
+        build_event(event, include, archive)
+        build_expat(expat, include, archive)
+        build_fontconfig(fontconfig, include, archive, cc, run)
+        notices += [(event, ['LICENSE']), (expat, ['COPYING']),
+                    (fontconfig, ['COPYING', 'fc-case/CaseFolding.txt'])]
+    pkg_config(lib, desktop)
+    for source, files in notices:
         for name in files:
             destination = usr / 'share/licenses' / source.name / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -189,18 +234,33 @@ def build(sdk, runtime, inputs, out, work):
     objects = [compile_c(ROOT / name, '-I', work, '-I', ROOT / 'libs',
                          '-I', include / 'freetype2') for name in
                ('libs/image_png.c', 'libs/ImageSafety.c', 'tools/maintenance/aether_probe.c')]
-    elf = out / 'probe.elf'
-    crt = base / 'lib'
-    run([tools['lld'], '-static', '-z', 'noexecstack', '--no-undefined',
-         crt / 'crt1.o', crt / 'crti.o', *objects, lib / 'libfreetype.a',
-         lib / 'libpng16.a', lib / 'libz.a', '--whole-archive', runtime,
-         '--no-whole-archive', crt / 'libc.a', crt / 'crtn.o', '-o', elf])
-    check_link(run([tools['readelf'], '-h', '-l', '-d', '-r', elf]), run([tools['nm'], elf]))
+
+    def link(name, objects, libraries, required, *flags):
+        elf = out / name
+        crt = base / 'lib'
+        run([tools['lld'], '-static', '-z', 'noexecstack', '--no-undefined', *flags,
+             crt / 'crt1.o', crt / 'crti.o', *objects, *libraries,
+             '--whole-archive', runtime, '--no-whole-archive',
+             crt / 'libc.a', crt / 'crtn.o', '-o', elf])
+        check_link(run([tools['readelf'], '-h', '-l', '-d', '-r', elf]),
+                   run([tools['nm'], elf]), required, size=elf.stat().st_size)
+
+    graphics = [lib / 'libfreetype.a', lib / 'libpng16.a', lib / 'libz.a']
+    link('probe.elf', objects, graphics, REQUIRED_SYMBOLS)
+    if desktop:
+        probes = ROOT / 'tools/maintenance'
+        link('event.elf', [compile_c(probes / 'aether_event_probe.c', '-I', work)],
+             [lib / 'libevent.a'], EVENT_SYMBOLS)
+        # Drop local symbols to fit the application file limit while keeping
+        # the full runtime archive and the public symbols for inspection.
+        link('font.elf', [compile_c(probes / 'aether_font_probe.c', '-I', work)],
+             [lib / 'libfontconfig.a', lib / 'libexpat.a', *graphics], FONT_SYMBOLS,
+             '--discard-all')
     return {
         'target': 'x86_64-aether', 'qualified': False, 'executed': False,
         'sdk_sha256sums': SDK, 'runtime_sha256': RUNTIME,
         'tools': {role: file_identity(path)['sha256'] for role, path in tools.items()},
-        'sources': {name: pin for name, (_, pin) in SOURCES.items()},
+        'sources': {name: pin for name, (_, pin) in pins.items()},
         'files': {p.relative_to(out).as_posix(): file_identity(p)
                   for p in out.rglob('*') if p.is_file()},
     }
@@ -210,6 +270,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('sdk', 'runtime', 'sources', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--desktop-libs', action='store_true',
+                        help='also build libevent, Expat and fontconfig')
     args = parser.parse_args()
     try:
         output = args.output.resolve()
@@ -219,7 +281,7 @@ def main():
         with fresh_output(args.output, ROOT) as out:
             with tempfile.TemporaryDirectory(dir=out.parent) as work:
                 receipt = build(args.sdk.resolve(), args.runtime.resolve(),
-                                args.sources.resolve(), out, Path(work))
+                                args.sources.resolve(), out, Path(work), args.desktop_libs)
             (out / 'receipt.json').write_text(json.dumps(receipt, sort_keys=True, indent=2) + '\n')
     except (OSError, ValueError, RuntimeError, tarfile.TarError, subprocess.SubprocessError) as exc:
         parser.exit(1, f'Aether C dependencies: {exc}\n')

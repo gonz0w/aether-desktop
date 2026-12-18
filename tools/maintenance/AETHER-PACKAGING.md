@@ -141,6 +141,43 @@ and `ImageSafety.c` into `$out/probe.elf` and inspects the ELF and symbols.
 Do not run the probe on the host. Guest startup, font rendering, PNG
 decoding and the full desktop build still need separate checks.
 
+To include the desktop libraries, place these additional pinned source
+archives in the same input directory.
+
+- [libevent-2.1.13-stable.tar.gz](https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz)
+- [expat-2.11.0.tar.xz](https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz)
+- [fontconfig-2.18.4.tar.gz](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz)
+
+The build runs Python generators from the verified fontconfig archive
+and GNU gperf 3.0.3 from `/Library/Developer/CommandLineTools/usr/bin/gperf`.
+The receipt records the host Python and gperf hashes. Use a fresh output
+directory for the six-library build.
+
+```sh
+python3 -B tools/maintenance/aether_c_deps.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --sources "$inputs" --output "$out" --desktop-libs
+```
+
+The overlay adds static libevent, Expat and fontconfig. Libevent uses
+poll and select with threads and OpenSSL disabled. Fontconfig uses Expat
+and FreeType. The overlay includes their headers, notices and pkg-config
+entries, plus `/etc/fonts/fonts.conf` and its DTD. Query the static
+dependencies using only the staged metadata.
+
+```sh
+PKG_CONFIG_LIBDIR="$out/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$out/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs libevent fontconfig
+```
+
+The build links `$out/event.elf` and `$out/font.elf` alongside `probe.elf`.
+Do not execute them on the host. The helper checks the 1.5 MiB application
+file limit. Repeat the [Aether parser checks](../../dev-docs/verification/PORT-01-EVENT-FONTS-2026-12-18.md)
+for mapped pages and address limits. No fonts or caches are supplied.
+The guest still needs configuration, font files and runtime checks.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

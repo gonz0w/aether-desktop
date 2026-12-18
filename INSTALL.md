@@ -14,6 +14,8 @@ remain explicit candidates. See [their guide](tools/maintenance/README.md).
 Verification runs locally; GitHub Actions is disabled. Release publishing remains
 a separate maintainer decision.
 
+For the first offline package inventory, see the [Aether packaging guide](tools/maintenance/AETHER-PACKAGING.md).
+
 Dependencies
 ============
 

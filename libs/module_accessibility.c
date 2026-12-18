@@ -838,7 +838,7 @@ static bool append_property(form_accessibility *a, DBusMessageIter *iter,
 		if (!strcmp(property, "Name"))
 			text = node->name;
 		else if (!strcmp(property, "ToolkitName"))
-			text = "FVWM-X native modules";
+			text = "Aether Desktop native modules";
 		else if (!strcmp(property, "ToolkitVersion") || !strcmp(property, "Version"))
 			text = VERSION;
 		else if (!strcmp(property, "AtspiVersion"))

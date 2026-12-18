@@ -408,7 +408,7 @@ XTerm*Page: 3 2 1
 
 == RANDR MULTI-SCREEN SUPPORT
 
-FVWM-X requires the RandR X11 protocol, version 1.5 or newer. It is
+Aether Desktop requires the RandR X11 protocol, version 1.5 or newer. It is
 recommended to use 'EdgeScroll 0 0' on multi-screen displays to avoid
 changing pages when moving the mouse between screens.
 
@@ -417,7 +417,7 @@ If Fvwm has been compiled with RandR support then it tracks the outputs
 found by running using the xrandr(1) command.
 
 Some framebuffer drivers, including OpenBSD's wsfb driver, provide RandR
-but expose no monitor topology. At startup FVWM-X creates a single monitor
+but expose no monitor topology. At startup Aether Desktop creates a single monitor
 named *FVWM-X-Root* covering the root window. Its physical dimensions are
 unknown, so automatic scaling uses the configured fallback scale. Explicit
 scaling can use 'MonitorScale "FVWM-X-Root" 1.5'. The fallback follows root
@@ -9663,7 +9663,7 @@ the background color. It also sets the highlight and shadow colors to
 values that give a 3d effect unless these have been explicitly set
 with the options below. The special name _Average_ may be used to
 select a color that is the average color of the pixmap. For file-backed
-color images, FVWM-X averages decoded RGB values before display-palette
+color images, Aether Desktop averages decoded RGB values before display-palette
 reduction. Fully transparent pixels are ignored. All other pixels have equal
 weight, including partially transparent pixels. An image with no such pixels
 uses white. This also applies to scaled image variants. The final background

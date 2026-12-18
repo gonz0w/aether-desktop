@@ -1,58 +1,27 @@
-# FVWM-X platform support
+# Aether Desktop platform support
 
-The first release targets Linux, FreeBSD, and OpenBSD on AMD64 (x86_64)
-and ARM64 (aarch64). All six combinations must build the WM and modules,
-run native policy tests, exercise real X clients, and stage a valid install.
-Support means native binaries running against each operating system's X11
-stack; native Wayland remains outside the project scope.
+Aether OS x86_64 is the sole production target. The planned QEMU session uses
+software X.Org with the authorized Rust display and input path. Native installed
+acceptance is pending Aether #244 and #246; Go #411 and X.Org #247 remain
+with Cam. Linux remains a development and test platform, including nested-X
+and sanitizer testing. Native Wayland remains outside scope.
 
-The matrix is a target, not a universal driver guarantee. RandR 1.5+
-framebuffer servers with no monitor topology use a root-sized monitor
-named `FVWM-X-Root`. Real RandR topology replaces it when available.
-See the dated verification report for native default-Xorg evidence.
-
-The current baselines are FreeBSD 15.1 with packaged Xorg and **OpenBSD 8.0**,
-with the compiler and Xenocara sets. OpenBSD follows new releases; 7.9 is out
-of scope. Advance its fixed inputs and both architecture gates together,
-recording fresh qualification before making support claims. Both OpenBSD 8.0 VM architectures
-pass the [local baseline checkpoint](verification/VERIFICATION-2026-10-20-OPENBSD-80.md).
-Earlier 7.9 results remain historical evidence.
-Linux architecture gates use Ubuntu 24.04. Existing GCC/Clang Ubuntu and Alpine coverage remains in place.
-Older BSD release lines are outside this initial verification baseline.
+RandR 1.5+ framebuffer servers without monitor topology use the root-sized
+`FVWM-X-Root` monitor; real RandR topology replaces it when available.
 
 ## Required gates
 
-These gates qualify accumulated integration and release acceptance; they are not
-all feature-PR merge requirements. A normal PR uses one incremental Linux profile
-with affected policy/X checks and early affected-target checks for portability.
-Batch related changes before one focused Linux gate. Review accumulated risk
-after roughly five merged batches or a substantial handoff; that review is not
-an automatic all-OS checkpoint. Platform checks follow affected contracts. Full
-compiler/feature/install/default-X coverage is required at milestone/release
-boundaries, or earlier for a changed contract that needs it. Track deferred gates
-explicitly; focused PR results do not establish complete platform acceptance.
-Follow the [test cadence](WORKFLOW.md#implementation-batches-and-test-cadence),
-and [accepted decision](decisions/BATCHED-CLEANUP-CADENCE-2026-10-23.md).
-
-| Target | Architectures | Build and X gate | CI |
-| --- | --- | --- | --- |
-| Linux | AMD64, ARM64 | `tests/run_on_linux.sh` | `linux-architectures.yml` |
-| FreeBSD | AMD64, ARM64 | `tests/run_on_bsd.sh` | `bsd.yml` |
-| OpenBSD | AMD64, ARM64 | `tests/run_on_bsd.sh` | `bsd.yml` |
-
-Linux uses native runners for GCC and Clang on both architectures, with
-separate native AddressSanitizer/UndefinedBehaviorSanitizer jobs. Its real
-Xorg dummy scenarios cover monitor/scale changes and geometry transitions.
-BSD CI uses real FreeBSD/OpenBSD kernels under QEMU, selecting `x86_64` or
-`aarch64` explicitly. Each job records its source-bound results; retain raw
-artifacts under the [current-artifact rule](WORKFLOW.md#current-artifacts-and-retention).
+Apply affected checks and the shared checkpoint cadence in [WORKFLOW.md](WORKFLOW.md).
+Production acceptance requires the pending Aether installed checks. BSD and the
+former six-target matrix are not release qualification requirements. Historical
+reports retain their original scope and do not establish current acceptance.
 
 Run the Linux gate after installing dependencies with
 `tests/install_linux_dependencies.sh` and Meson 1.7.0 or a supported newer
 version. The installer script is for an Ubuntu guest or CI runner and
 requires root. Install/select the required patched Go SDK before the gate; the
 Ubuntu dependency script does not assert that a distribution Go package meets
-the baseline. Go is required for all profiles. See [BSD.md](BSD.md) for BSD dependencies and local QEMU use.
+the baseline. Go is required for all profiles.
 
 ## Evidence and remaining release checks
 
@@ -69,14 +38,14 @@ enlarged-text and scale checks. Screen-reader/IME/toolkit/browser/physical displ
 behavior requires actual provider/hardware evidence. Documentation-only or token
 checks do not qualify those paths. Public HTML accessibility is DOCS-01-owned.
 
-Configured CI jobs are not passing evidence. GitHub hosts `gonz0w/fvwm-x` for code, issues and PR review; all verification
+Historical configured CI jobs are not passing evidence. GitHub hosts `gonz0w/aether-desktop` for code, issues and PR review; all verification
 runs locally. Record native CPU/platform results separately from emulated ones.
 The dated verification reports in `dev-docs/` record results actually
 obtained. Older planning summaries remain historical context.
 
-BSD's native Xvfb session checks real client mapping, framing, module startup,
+Historical BSD native Xvfb sessions checked real client mapping, framing, module startup,
 and all eight shade directions, plus real image/font cache behavior.
-Separate default-server probes cover real pointer grabs, opaque resizes,
+Separate historical default-server probes covered real pointer grabs, opaque resizes,
 and Xlib ConfigureNotify feedback on both BSD architectures. Linux's
 interactive Xorg gate also checks repeated mixed-scale pointer crossings.
 Physical GPU, mixed-monitor hotplug, external compositor, actual GTK/Qt
@@ -97,8 +66,7 @@ qualification. Hosted CI is not required; preserve the same evidence standards.
 The optional `tests/run_native_gate.sh --go-clients` gate and authenticated
 `tests/run_bsd_default_x.py --disposable-vm` driver are locally qualified on the
 six-target matrix; see the [client-profile/default-X report](verification/VERIFICATION-2026-10-12-CI-PROFILES.md).
-They reuse qualified default-server hardware setup; provider-specific VM profiles
-and actual native sanitizer execution remain separate acceptance gates.
+Preserve these historical results separately from native sanitizer checks.
 GitHub Actions is disabled under the [local-review decision](decisions/LOCAL-REVIEW-GITHUB-2026-10-13.md).
 
 ## Focused installed XDG probe

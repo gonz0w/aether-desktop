@@ -126,7 +126,7 @@ func (d *Controller) notice(text string) {
 	if len(text) > 8192 {
 		text = "Diagnostic text exceeds the display limit; context unavailable"
 	}
-	lines := []string{`Title "FVWM-X"`}
+	lines := []string{`Title "Aether Desktop"`}
 	for _, row := range strings.Split(text, "\n") {
 		lines = diagnosticText(lines, row)
 	}

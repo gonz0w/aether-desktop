@@ -508,7 +508,7 @@ def run(args, profile, run_root):
                 action()
                 text = wait_for_predicate(name + ' real notice',
                     lambda: notice_since(start, fragment), time.monotonic() + 6, process=core)
-                view.wait('FVWM-X')
+                view.wait('Aether Desktop')
                 capture(name + '.png')
                 command('KillModule FvwmForm SlateNoticeForm')
                 if args.adjacent_browser:

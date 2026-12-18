@@ -411,14 +411,14 @@ def target_and_keyboard_cases(native, peer, app):
         native.command('WindowId ' + str(app) + ' Focus NoWarp')
         native.command('SendToModule FvwmNotify Focus')
         return wait_for_predicate('four-action center focused', lambda:
-            (center if (center := native.named('FVWM-X notifications')) and
+            (center if (center := native.named('Aether Desktop notifications')) and
                 native.focus() == center and native.property(center) == [identifier]
                 else None), time.monotonic() + 5, process=native.process)
 
     def focus_returned():
         try:
             wait_for_predicate('center returns focus to application', lambda:
-                native.named('FVWM-X notifications') is None and native.focus() == app,
+                native.named('Aether Desktop notifications') is None and native.focus() == app,
                 time.monotonic() + 5, process=native.process)
         except BaseException:
             diagnostic = {'expected_app': app}
@@ -449,7 +449,7 @@ def target_and_keyboard_cases(native, peer, app):
 
             for name, operation in (
                     ('focus', focus_state),
-                    ('mapped_center', lambda: native.named('FVWM-X notifications')),
+                    ('mapped_center', lambda: native.named('Aether Desktop notifications')),
                     ('app', lambda: window_state(app)),
                     ('frame', lambda: window_state(native.client.frame())),
                     ('pointer', pointer_state),
@@ -576,7 +576,7 @@ def run(options):
         evidence['cases']['malformed_refusal_and_retention'] = 'passed'
         native.command('SendToModule FvwmNotify Focus')
         center = wait_for_predicate('managed notification center',
-            lambda: native.named('FVWM-X notifications'), time.monotonic() + 5,
+            lambda: native.named('Aether Desktop notifications'), time.monotonic() + 5,
             process=native.process)
         wait_for_predicate('explicit keyboard center focus',
             lambda: native.focus() == center, time.monotonic() + 5,
@@ -599,7 +599,7 @@ def run(options):
         native.popup(next_choice)
         native.command('SendToModule FvwmNotify Focus')
         center = wait_for_predicate('fresh managed notification center',
-            lambda: native.named('FVWM-X notifications'), time.monotonic() + 5,
+            lambda: native.named('Aether Desktop notifications'), time.monotonic() + 5,
             process=native.process)
         wait_for_predicate('first keyboard record selected',
             lambda: native.property(center) == [first_choice] and
@@ -666,7 +666,7 @@ def run(options):
             current = native.home / (profile + '.fvwm')
             shutil.copyfile(overlay, current)
             native.command('Read ' + str(current))
-            identifier = peer.notice(summary='FVWM-X native notifications',
+            identifier = peer.notice(summary='Aether Desktop native notifications',
                 body='A bounded, passive popup. The palette and font update live.\n'
                 'Labels remain text: $(touch never-executed); Echo is not a command.',
                 actions=['result', 'Show result', 'dismiss', 'Later'])
@@ -685,7 +685,7 @@ def run(options):
             native.capture(profile + '.png')
             native.command('SendToModule FvwmNotify Focus')
             wait_for_predicate('theme keyboard center',
-                lambda: native.named('FVWM-X notifications'),
+                lambda: native.named('Aether Desktop notifications'),
                 time.monotonic() + 5, process=native.process)
             native.capture(profile + '-center.png')
             native.press('Escape')
@@ -697,7 +697,7 @@ def run(options):
                 'border': border})
         native.command('SendToModule FvwmNotify History')
         history = wait_for_predicate('display-only notification history',
-            lambda: native.named('FVWM-X notifications'), time.monotonic() + 5,
+            lambda: native.named('Aether Desktop notifications'), time.monotonic() + 5,
             process=native.process)
         assert native.property(history) == [0]
         native.capture('bounded-history.png')

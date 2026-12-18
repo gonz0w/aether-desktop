@@ -37,7 +37,7 @@ replace it or assert that all clauses within an area pass.
 
 | Area | Specification / adopted contract | Current evidence boundary | Owner and required acceptance |
 | --- | --- | --- | --- |
-| Language and OS APIs | Project C11, reviewed POSIX interfaces and native BSD contracts | Meson selects C11; six-target builds cover existing paths, not all POSIX.1-2024. | PORT-01 / COMPAT-01: actual compiler/API feature checks, failure paths and platform fixtures; document extensions/fallbacks rather than assuming Linux APIs exist on BSD. |
+| Language and OS APIs | Project C11, reviewed POSIX interfaces and Aether OS contracts | Meson selects C11; verify the APIs used on x86_64 Aether OS. | PORT-01 / COMPAT-01: actual compiler/API feature checks, failure paths and platform fixtures; document extensions/fallbacks rather than assuming Linux APIs exist on Aether. |
 | X client/WM contracts | [ICCCM 2.0](https://www.x.org/releases/current/doc/xorg-docs/icccm/icccm.html): geometry, focus, WM protocols, transients, selections and manager ownership | Substantial core implementation and scoped existing regressions; complete clause coverage pending. | EWMH-01 / COMPAT-01 / DATA-01: independent clients, correct property types/counts, timestamps, state/order and destruction/malformed-input cases. |
 | Desktop window hints | [EWMH 1.5](https://specifications.freedesktop.org/wm/latest/) | Existing atom dispatch/state/work-area support; reviewed missing newer hints are candidates, not automatically mandatory defects. | EWMH-01 with MONITOR-01 / INPUT-01 / DRAW-01: supported-atom truthfulness, required hints, focus/user time, docks/partial struts, fullscreen monitors, frame extents, ping/resize-sync adoption and refusal behavior. |
 | Monitor geometry/scaling | [RandR protocol, 1.5 monitor objects](https://www.x.org/releases/current/doc/randrproto/randrproto.txt); project actual-pixel wire contracts | Existing topology/scaling and scoped X tests; physical driver/toolkit acceptance remains open. | MONITOR-01 / MODULE-SCALE-01 / VERIFY-01: topology bursts, missing topology, hotplug, rotation, scale generations, primary changes, usable work areas and real GTK/Qt/browser transitions. |
@@ -93,10 +93,9 @@ Exercise error paths, cancellation, ownership replacement, stale events, large
 inputs and continued service after refusal. Preserve theme/module compatibility.
 
 Pure helpers need native unit coverage; X-visible protocols need nested-X native
-Linux and relevant default BSD X checks. Run feature-present/absent and optional
+Linux development tests and installed Aether X.Org checks. Run feature-present/absent and optional
 service profiles. Follow [the batched workflow](WORKFLOW.md): focused checks during
-a coherent owner batch, extensive six-target/install qualification once at the
-checkpoint, and affected checks after repairs. Native Linux sanitizer CI and
+a coherent owner batch, installed Aether qualification at the release checkpoint, and affected checks after repairs. Native Linux sanitizer tests and
 physical display/compositor/toolkit/input checks remain distinct gates.
 
 Record a fixed set of requirement IDs at batch entry. Close that set with evidence

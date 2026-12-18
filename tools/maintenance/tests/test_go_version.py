@@ -107,7 +107,7 @@ class GoMesonTests(unittest.TestCase):
     def test_unpatched_compiler_requires_upgrade(self):
         result = self.configure('go1.27.0')
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('FVWM-X builds require', result.stdout + result.stderr)
+        self.assertIn('Aether Desktop builds require', result.stdout + result.stderr)
         self.assertNotIn('-Dgolang=disabled', result.stdout + result.stderr)
 
     def test_missing_compiler_fails_before_invocation(self):

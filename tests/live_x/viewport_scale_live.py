@@ -212,10 +212,10 @@ def run(args, profile, destination):
                 time.monotonic()+12,process=core)
             # A startup diagnostic can cover the first Form even after Focus.
             # Retire only the fixture desktop's notice before pointer probes.
-            evidence['startup_notice'] = view.named('FVWM-X')
+            evidence['startup_notice'] = view.named('Aether Desktop')
             command('KillModule FvwmForm SlateNoticeForm')
             wait_for_predicate('startup notice withdrawn',
-                lambda: not view.named('FVWM-X'), time.monotonic()+5, process=core)
+                lambda: not view.named('Aether Desktop'), time.monotonic()+5, process=core)
 
             def scale(alias):
                 token = 's'+os.urandom(8).hex()

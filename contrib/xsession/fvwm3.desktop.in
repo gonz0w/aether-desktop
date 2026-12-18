@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=FVWM3
-Keywords=Fvwm3 Window Manager
-Comment=F? Virtual Window Manager
+Name=Aether Desktop
+Keywords=Aether;FVWM3;Window Manager;
+Comment=Start the Aether Desktop X11 session
 Icon=@datadir@/fvwm3/default-config/fvwm-x.png
 Type=Application
 DesktopNames=FVWM3;FVWM;

@@ -8,7 +8,7 @@
 
 == NAME
 
-FvwmDesktop - FVWM-X baseline appearance and desktop services
+FvwmDesktop - Aether Desktop baseline appearance and desktop services
 
 == SYNOPSIS
 
@@ -809,7 +809,7 @@ reports are validated before the resident controller presents them.
 Invalid registered *FvwmDesktop settings and unknown desktop options produce a
 native notice and a stderr diagnostic during initial configuration, retained
 configuration replay and live configuration delivery. The notice uses the
-existing FvwmForm viewer (title "FVWM-X"). Initial configuration applies valid
+existing FvwmForm viewer (title "Aether Desktop"). Initial configuration applies valid
 settings through the existing override and settings-generation rules. After
 startup, newly delivered options are validated for diagnostics only: they do
 not change overrides, effective settings or terminal selection. Valid configured

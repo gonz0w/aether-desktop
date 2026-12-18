@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[3]
-DIAGNOSTIC = 'FVWM-X requires POSIX sigaction and sigemptyset'
+DIAGNOSTIC = 'Aether Desktop requires POSIX sigaction and sigemptyset'
 
 
 @unittest.skipUnless(shutil.which('meson'), 'native Meson is unavailable')

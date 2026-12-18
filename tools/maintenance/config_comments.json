@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "default-config/config",
-      "sha256": "69448ce68cf81db8e2c815bfe8f79ec530558892a21857017caeb944167f077d",
+      "sha256": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
       "comments": [
         {
           "id": "baseline.summary",
           "line": 1,
-          "sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
-          "text": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes."
+          "sha256": "842687c2cad4bf5236d693981fac075135e81bb6f8e426fc0a0c2f0eb519f0cb",
+          "text": "Aether Desktop baseline: Slate layout, centered launcher, four interchangeable palettes."
         },
         {
           "id": "baseline.personal-overrides",
@@ -81,7 +81,7 @@
     },
     {
       "path": "default-config/desktop.fvwm",
-      "sha256": "8a1ec70d4f5706e123425f86a3908c4df4ca01c7b08917661287df358640b5f2",
+      "sha256": "815ecc2b16b3371880bd472a13aa4fe0f694a24c4b4b134770e2e94336d98bac",
       "comments": [
         {
           "id": "desktop.layout",
@@ -133,49 +133,49 @@
         },
         {
           "id": "panel.translation",
-          "line": 96,
+          "line": 97,
           "sha256": "420a4b3e7ca1d0e6bd026d977c259941d9392ead32e25c772dee37dbc9c2e156",
           "text": "Four dollars defer label lookup through function and module expansion."
         },
         {
           "id": "forms.palette",
-          "line": 116,
+          "line": 119,
           "sha256": "120b1d8d94f13e0f977bf893173397462b2c9e60126ed782ac32458a4fd23210",
           "text": "Forms share the desktop palette. They never grab the X server."
         },
         {
           "id": "forms.translation",
-          "line": 117,
+          "line": 120,
           "sha256": "d2ff248947f8a99e298e9abcab589e3d3742c8832c7e03c2cf96f55b19dfaa05",
           "text": "Two dollars defer label lookup to module configuration storage."
         },
         {
           "id": "menu.bootstrap",
-          "line": 145,
+          "line": 148,
           "sha256": "4543e050f4ab42e484c85812230f34320d29cb3d10d55d7314a0364144222fe6",
           "text": "Bootstrap menus remain usable before background discovery finishes."
         },
         {
           "id": "bindings.launcher",
-          "line": 187,
+          "line": 190,
           "sha256": "3704ae6d112966eb585431ef7772b004e17fc29e3b23dbd0f4b32a4bd69241df",
           "text": "Super+Space: launcher; Super+Enter: terminal; Super+D: files; Super+P: run."
         },
         {
           "id": "bindings.workspaces",
-          "line": 188,
+          "line": 191,
           "sha256": "0979e3d1551742cc7b8097d365a010758b2bb76a181b7729830f18ab2548698b",
           "text": "Ctrl+F1..F4 and Super+1..4 switch workspaces; Alt+Tab selects a window."
         },
         {
           "id": "desktop.wallpaper",
-          "line": 225,
+          "line": 230,
           "sha256": "3983123dedc0780d8a899ddd72998afb1540a9a35a46afd9ad32b2c567cfe174",
           "text": "Export a retained wallpaper pixmap for compositor-free tinted transparency."
         },
         {
           "id": "desktop.monitor-events",
-          "line": 237,
+          "line": 242,
           "sha256": "5da44f3553fbcc923ba300747ec814c6f8c6d69733546332d1b2dd1117a51cde",
           "text": "Monitor events have no window ID; use separate event module instances."
         }

@@ -188,7 +188,7 @@ static int capture(const char *directory)
 		error = "Cannot prepare the screenshot name";
 		goto done;
 	}
-	snprintf(filename, sizeof(filename), "%s/FVWM-X-%s-XXXXXX.png",
+	snprintf(filename, sizeof(filename), "%s/Aether-Desktop-%s-XXXXXX.png",
 		directory, stamp);
 	/* mkstemps keeps the established suffix and creates an exclusive 0600
 	 * file. The output is never a pre-existing user file. */

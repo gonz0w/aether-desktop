@@ -430,7 +430,7 @@ def run(args, profile):
                     assert client.x.XSendEvent(client.display, window, 0, 1, C.byref(event))
                     client.x.XSync(client.display, 0)
                 def close(window, title):
-                    if title == 'FVWM-X':
+                    if title == 'Aether Desktop':
                         # Notice owns one Dismiss button; click its actual X
                         # child through XTest without assuming Form focus.
                         buttons = [(child, view.attributes(child))
@@ -457,30 +457,30 @@ def run(args, profile):
                         form_key(window, 'Escape')
                     wait_for_predicate('diagnostic closes', lambda: view.named(title) is None,
                         time.monotonic() + 3, process=core)
-                window = view.wait('FVWM-X')
+                window = view.wait('Aether Desktop')
                 attributes = view.attributes(window)
                 assert 0 < attributes.width <= 1440 and 0 < attributes.height <= 1200
                 rows = native_text('SlateNoticeForm')
                 joined = ''.join(rows)
                 assert str(child) + ':5' in joined and str(parent) in joined, rows
                 capture('runtime-startup-source.png')
-                close(window, 'FVWM-X')
+                close(window, 'Aether Desktop')
                 command('KillModule FvwmDesktop')
                 command('ModuleSynchronous Timeout 10 FvwmDesktop')
                 barrier()
-                window = view.wait('FVWM-X')
+                window = view.wait('Aether Desktop')
                 replay = native_text('SlateNoticeForm')
                 assert str(child) + ':5' in ''.join(replay), replay
-                close(window, 'FVWM-X')
+                close(window, 'Aether Desktop')
                 live = user / 'origin-live'
                 live.write_text('# live Read\n*FvwmDesktop: palette \\\n origin-invalid\n')
                 command('Read origin-live')
                 barrier()
-                window = view.wait('FVWM-X')
+                window = view.wait('Aether Desktop')
                 live_rows = native_text('SlateNoticeForm')
                 assert str(live) + ':2-3' in ''.join(live_rows), live_rows
                 capture('runtime-live-source.png')
-                close(window, 'FVWM-X')
+                close(window, 'Aether Desktop')
                 desktop_log = (runtime.root / 'core.log').read_text(errors='replace')
                 assert 'Source: ' + str(live) + ':2-3' in desktop_log, desktop_log
                 evidence['runtime_notice'] = {'startup': rows, 'restart_replay': replay,

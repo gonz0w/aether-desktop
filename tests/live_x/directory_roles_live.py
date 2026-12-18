@@ -503,7 +503,7 @@ def run(args, profile, root):
             ids = [item['id'] for item in items]
             by_label = {item['label']: item for item in items}
             assert set(by_label) == {PUBLIC_DEFAULT_LABEL, ALTERNATIVE_LABEL,
-                'FVWM-X File Browser (development)'}, choices
+                'Aether Desktop File Browser (development)'}, choices
             assert all(re.fullmatch(r'[0-9a-f]{32}', item['id']) and
                 re.fullmatch(r'[0-9a-f]{64}', item['fingerprint']) for item in items), choices
             assert choices['default_id'] == by_label[PUBLIC_DEFAULT_LABEL]['id'], choices
@@ -618,7 +618,7 @@ def run(args, profile, root):
 
             choices, target = open_choices()
             own = next(item for item in choices['items']
-                if item['label'] == 'FVWM-X File Browser (development)')
+                if item['label'] == 'Aether Desktop File Browser (development)')
             before = state()
             action('directory-role-launch', dict(generation=choices['choice_generation'],
                 id=own['id']))

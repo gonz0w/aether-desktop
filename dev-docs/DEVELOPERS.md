@@ -1,4 +1,4 @@
-# Developing FVWM-X
+# Developing Aether Desktop
 
 Use the [project tracker](PROJECT-TRACKER.md) for the next bounded change and
 current evidence. [PROJECT.md](PROJECT.md) records scope;
@@ -117,9 +117,9 @@ Pure policy needs native unit tests; X-visible changes need nested-X Linux
 integration. Select relevant [platform checks](SUPPORT.md) for changed OS/ABI/build/server
 contracts or accumulated risk; complete full acceptance at milestone/release
 boundaries. Local macOS
-uses emulated Linux/BSD verification where appropriate. Native Linux ASan/UBSan
+uses emulated Linux verification where appropriate. Native Linux ASan/UBSan
 CI remains separate; configured workflows or emulated passes are not that result.
-Use [BSD.md](BSD.md) for the BSD harness. Run appropriate tests once, then broaden
+The [BSD harness](BSD.md) is historical, not a qualification requirement. Run appropriate tests once, then broaden
 when failures, new changes or unresolved concerns justify it.
 Use the [batch cadence](WORKFLOW.md#implementation-batches-and-test-cadence):
 separate source review, repository/static checks and necessary affected
@@ -150,7 +150,7 @@ Use `codex/` for newly requested development branches unless the user specifies
 otherwise. Keep commits/review changes bounded and descriptions focused on the
 problem, final behavior and validation. Publishing/release destinations and
 credentials are distinct from build/test work; inherited upstream workflows
-do not establish FVWM-X publication ownership.
+do not establish Aether Desktop publication ownership.
 
 The [workflow](WORKFLOW.md) replaces GSD phase automation and the stale graph.
 It does not require a plugin, generated graph, or reading every document before
@@ -158,7 +158,7 @@ a small edit.
 
 ## Local review and GitHub hosting
 
-GitHub hosts `gonz0w/fvwm-x`, its roadmap issues and PR review. All checks run
+GitHub hosts `gonz0w/aether-desktop`, its roadmap issues and PR review. All checks run
 locally; Actions and remote status publishers are disabled. Follow
 [CONTRIBUTING.md](../CONTRIBUTING.md) for the quick foundation check and affected
 native gates. `make verify` is not full runtime/platform acceptance. Keep the

@@ -1,3 +1,8 @@
+> Historical candidate recipes below do not define current release requirements.
+> Aether OS x86_64 is the sole production target; Linux remains a development
+> and test platform. BSD and six-target qualification are not required. See
+> [support](../SUPPORT.md) for pending Aether acceptance.
+
 # Local verification recipes and historical CI candidates
 
 Owner: CI-01. The maintainer selected [local-only verification](../decisions/LOCAL-REVIEW-GITHUB-2026-10-13.md).

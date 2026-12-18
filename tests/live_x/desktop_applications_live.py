@@ -439,7 +439,7 @@ def run(args, profile, run_root):
             command('SendToModule FvwmDesktop ' + old_callback)
             stale = wait_for_predicate('stale action notice',
                 lambda: notice('Application menu is stale', stale_started), time.monotonic() + 5, process=core)
-            view.wait('FVWM-X')
+            view.wait('Aether Desktop')
             capture('applications-stale-action.png')
             command('KillModule FvwmForm SlateNoticeForm')
             assert len(application_records()) == 2
@@ -457,7 +457,7 @@ def run(args, profile, run_root):
             activate('Programme disparu')
             failed = wait_for_predicate('real missing executable notice',
                 lambda: notice('Could not start program:', failed_started), time.monotonic() + 5, process=core)
-            view.wait('FVWM-X')
+            view.wait('Aether Desktop')
             capture('applications-missing-executable.png')
             command('KillModule FvwmForm SlateNoticeForm')
             assert len(application_records()) == 3

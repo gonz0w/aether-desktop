@@ -1,16 +1,20 @@
-# FVWM-X
+# Aether Desktop
 
-FVWM-X is a lightweight, programmable X11 desktop derived from FVWM3.
-It preserves FVWM 3.x configurations on Linux, FreeBSD Xorg and OpenBSD
-Xenocara (AMD64/ARM64). No built-in compositor or native Wayland backend.
+Aether Desktop is a lightweight, programmable X11 desktop for
+[Aether OS](https://github.com/gonz0w/Aether). Derived from FVWM3, it
+preserves FVWM 3.x configurations, commands and module names.
 
-**Status:** R1 development. Builds require Go.
+**Status:** In development for x86_64 Aether OS only.
+Use [Linux for development and testing](INSTALL.md) while the native
+[Go](https://github.com/gonz0w/Aether/issues/411) and
+[X.Org](https://github.com/gonz0w/Aether/issues/247) ports are underway.
+The [installed Aether session](https://github.com/gonz0w/Aether/issues/244)
+awaits qualification. Builds require Go.
 
-Our [future direction](dev-docs/decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
-explores project spaces, optional agents, voice, touch and tools you
-can create from repeated actions. Everyday work stays usable offline.
+The [roadmap](dev-docs/decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
+explores optional agents, voice, touch and reusable tools. Everyday work stays offline.
 
-- [Session controls](dev-docs/verification/VERIFICATION-2026-12-13-BSD-INSTALLED-SESSION.md),
+- [Session controls](doc/FvwmDesktop.adoc),
   scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).
 - [Form IME](dev-docs/verification/VERIFICATION-2026-11-29-IME-PROTOCOL.md),
   [graphemes](INSTALL.md#optional-grapheme-editing) and
@@ -44,7 +48,7 @@ can create from repeated actions. Everyday work stays usable offline.
 
 [Screenshots, theme/config examples and limits](doc/development-preview.md).
 [Clipboard](doc/fvwm-clipboard.adoc), file-manager and release qualification remain open.
-OpenBSD baseline: 8.0.
+[Platform roadmap](dev-docs/decisions/AETHER-DESKTOP-2026-12-18.md).
 [Native rendering; prototype research deferred](dev-docs/decisions/REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md).
 
 [Foundation and drawing accepted](dev-docs/decisions/R1-FOUNDATION-HANDOFF-2026-12-13.md)

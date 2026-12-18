@@ -30,23 +30,13 @@ separate Git archive for QEMU jobs that need the committed developer
 recipes and pin files. Record SHA-256 for the exact archive and script
 bytes used by each job.
 
-On the QEMU host, point `asset_cache` at an owned mode-0700 cache populated
-from the selected pins. Preflight each required BSD profile with
-`ci_assets.py` using a fresh output directory. Keep the resulting
-`manifest.json` with the job records.
-
-```sh
-python3 tools/maintenance/ci_assets.py --profile freebsd-arm64 \
-    --cache "$asset_cache" --output "$run/assets-freebsd-arm64" --offline
-```
-
 Use the release, compiler, package and X prerequisites in
-[SUPPORT](../SUPPORT.md), [BSD](../BSD.md) and [INSTALL](../../INSTALL.md).
+[SUPPORT](../SUPPORT.md) and [INSTALL](../../INSTALL.md).
 Stage installed outputs privately. Record architecture, acceleration,
 compiler, SDK, effective features, installed paths and binary hashes.
 Emulated results keep their execution labels.
 
-## Run the required profiles
+## Run the Linux development profiles
 
 On each selected Linux host, use the admitted Go SDK and patched PNG
 environment from the [Linux preparation recipe](README.md). Run the
@@ -62,30 +52,14 @@ for GCC and Clang. Run `sh tests/run_on_linux.sh --sanitizers "$run/linux-saniti
 on the required native CPU. Keep native sanitizer results distinct from
 VM-enabled or emulated profiles.
 
-For each of the four BSD OS and architecture profiles, use the existing
-runner and the matching preparation/command pair. Follow the
-[storage preflight](README.md#qemu-storage-preflight). The example assumes
-`run` and `asset_cache` are under the main checkout's `builddir` and a
-reviewed 256 GiB aggregate allowance. Choose a budget that covers retained
-data and the estimated peak. For external paths, add `--storage-root` for
-each owned job and cache root, including retained external outputs.
+## Qualify the Aether OS candidate
 
-```sh
-python3 tools/maintenance/qemu_bsd.py --profile freebsd-arm64 \
-    --source-archive "$run/verification-source.tgz" \
-    --prepare-script dev-docs/ci/bsd-prepare-core.sh \
-    --run-script dev-docs/ci/bsd-run-core.sh \
-    --cache "$asset_cache" --offline --png-bootstrap \
-    --accel hvf --output "$run/freebsd-arm64-core" --image-budget-gib 256
-```
-
-This example uses an ARM64 macOS host. Select the applicable acceleration and
-record native or emulated CPU honestly. Use `bsd-prepare-go.sh` and
-`bsd-run-go.sh` for the installed Go-client and default-X lane. Follow the
-[documented disposable AMD64 Xenocara fixture](README.md) for its graphics
-setup. Run remaining feature, package, manual, standards, resource and
-physical checks from their owning rows. This recipe does not replace their
-acceptance criteria.
+Use the [installed session checks](../decisions/AETHER-DESKTOP-2026-12-18.md#delivery-across-the-two-repositories)
+on x86_64 Aether OS. Record the QEMU image, package manifest, X.Org and Go
+versions, visible input and recovery observations alongside #52 and #5.
+Keep this gate open until the target is available. Use the same candidate
+for feature, package, manual, standards and resource checks. Record physical
+hardware and toolkit results separately.
 
 ## Compose and review the receipts
 

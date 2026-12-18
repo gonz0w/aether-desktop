@@ -1,7 +1,7 @@
 = fvwm-settings-portal(1)
 :doctype: manpage
-:manmanual: FVWM-X Manual
-:mansource: FVWM-X
+:manmanual: Aether Desktop Manual
+:mansource: Aether Desktop
 
 == NAME
 
@@ -23,7 +23,7 @@ no portal or D-Bus activation descriptor. Enable it explicitly with
 *-Dsession-dbus=enabled -Dsettings-portal=true*. This requires the existing optional
 libdbus dependency. Enabling the build option installs a descriptor which an
 existing wildcard or legacy desktop selection can choose; it is not inert metadata.
-No toolkit, portal frontend or bus daemon is installed or started by FVWM-X.
+No toolkit, portal frontend or bus daemon is installed or started by Aether Desktop.
 
 == SUPPORTED PREFERENCE
 
@@ -74,7 +74,7 @@ org.freedesktop.impl.portal.Settings=fvwm
 
 Preserve existing default and unrelated interface entries. The portal reads a
 selected configuration file; replacing it with a one-line sample may discard
-other backend choices. FVWM-X does not edit this file, select a default frontend,
+other backend choices. Aether Desktop does not edit this file, select a default frontend,
 replace other backend owners or add an autostart entry. Follow the installed
 frontend's documented restart procedure after changing its configuration.
 

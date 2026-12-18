@@ -1,27 +1,9 @@
-# Native BSD verification
+# Historical BSD verification
 
-The current baselines are FreeBSD 15.1 and OpenBSD 8.0. OpenBSD follows new
-releases; 7.9 is out of scope. Refresh fixed image/bootstrap/package inputs
-and both architecture gates together, then record qualification for the new
-release. The exact 8.0 checks below identify this tested baseline, rather than
-a permanent version restriction. Both OpenBSD 8.0
-VM profiles pass the [baseline checkpoint](verification/VERIFICATION-2026-10-20-OPENBSD-80.md);
-retained 7.9 results are historical. ARM64 guests
-run under hardware-accelerated QEMU on the macOS development host; AMD64
-guests use QEMU CPU emulation on the same host.
-The approved release matrix is Linux, FreeBSD, and OpenBSD on both AMD64
-and ARM64, initially using current BSD releases. Verification runs locally;
-GitHub hosts code and review with Actions disabled. The owned QEMU recipes
-cover all four BSD profiles. Record exact source, guest, patch and feature
-identities separately from native-CPU and physical-hardware release coverage.
-
-Normal feature PRs do not boot both architectures or repeat staged/default-X
-sessions by default. Check a BSD target early for BSD-sensitive changes; share
-affected six-target coverage across the integration cycle. Complete install and
-default-X acceptance remains required at milestone/release boundaries, and
-runs earlier when installed or server-specific behavior changes. Follow the
-[tiered cadence](WORKFLOW.md#implementation-batches-and-test-cadence); the full
-gate commands below are acceptance recipes, not an every-PR checklist.
+Aether OS x86_64 is the sole production target; BSD and the former six-target
+matrix are no longer qualification requirements. These retained recipes and
+results describe earlier development and do not establish Aether acceptance.
+See [SUPPORT.md](SUPPORT.md) for current requirements.
 
 Run `sh tests/run_on_bsd.sh` inside a guest with this source tree. It builds
 the core and all modules, runs policy tests and a native Xvfb session, then
@@ -162,7 +144,7 @@ python3 tests/live_x/geometry_transition_live.py --smoke --display :97 \
 
 Use the installed versioned Python executable on OpenBSD. The external
 display is managed by the caller. OpenBSD ARM64 wsfb reports zero RandR
-monitors; FVWM-X handles this with its root-sized single-screen fallback.
+monitors; Aether Desktop handles this with its root-sized single-screen fallback.
 Use `--smoke-quarters 6` to also check explicitly configured 1.5x scaling.
 Add `--interactive` for server-generated pointer drags, opaque resizes,
 ConfigureNotify feedback, and command resize/restore checks. This mode

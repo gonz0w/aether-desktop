@@ -35,5 +35,5 @@ Use the existing work/review process for pin or extension updates, exceptions an
 removal. Review semantic changes, compatibility, source retention, links/licenses
 and a representative work item from pickup through completion. Owner decisions
 are needed for authority or required-policy changes. Adoption findings belong in
-[the owning tracker checkpoint](../PROJECT-TRACKER.md#agent-temper-adoption--maint-02temper-01), mirrored in [issue #192](https://github.com/gonz0w/fvwm-x/issues/192); publish a sanitized upstream proposal only with
+[the owning tracker checkpoint](../PROJECT-TRACKER.md#agent-temper-adoption--maint-02temper-01), mirrored in [issue #192](https://github.com/gonz0w/aether-desktop/issues/192); publish a sanitized upstream proposal only with
 appropriate authority. A project-specific requirement is not a universal rule.

@@ -1,4 +1,4 @@
-# FVWM-X development instructions
+# Aether Desktop development instructions
 
 Use the [project reading route](dev-docs/PROJECT.md#stage-specific-guidance) to find
 applicable rules before each action.
@@ -10,7 +10,7 @@ Product/platform rules below are local
 extensions; the method does not choose them. Follow the existing work authority
 and required gates. Recorded owner decisions persist across sessions.
 
-FVWM-X is an X11 window manager derived from FVWM3. These are current repository
+Aether Desktop is an X11 window manager derived from FVWM3. These are current repository
 instructions; retired GSD plans and graph data are historical references.
 
 ## Project authority
@@ -29,7 +29,9 @@ instructions; retired GSD plans and graph data are historical references.
 
 ## Architecture and compatibility
 
-- Target X11/XRandR 1.5+ on Linux, FreeBSD Xorg and OpenBSD Xenocara, AMD64/ARM64.
+- Target X11/XRandR 1.5+ on x86_64 Aether OS only. Linux remains available
+  for development and testing. Follow the [platform decision](dev-docs/decisions/AETHER-DESKTOP-2026-12-18.md)
+  over older platform requirements. BSD checks are historical.
   No native Wayland backend or built-in compositor.
 - Keep authoritative X/window state single-threaded in the core; preserve
   dispatch, configuration and command ordering. Do not introduce blocking work
@@ -84,7 +86,7 @@ instructions; retired GSD plans and graph data are historical references.
 
 ## Verification and shared-workspace workflow
 
-- Follow `dev-docs/SUPPORT.md` and `dev-docs/BSD.md`. Pure policy needs native unit
+- Follow `dev-docs/SUPPORT.md`. Pure policy needs native unit
   coverage; X-visible behavior needs nested-X Linux integration. Apply relevant
   platform coverage when affected APIs/ABI/build/server behavior or accumulated
   risk requires it, and full acceptance at milestone/release boundaries.
@@ -105,7 +107,7 @@ instructions; retired GSD plans and graph data are historical references.
   tests, docs, evidence and review fixes together. Reuse owner-controlled
   incremental builds per compiler/feature profile; do not rebuild or run a full
   matrix solely because a PR is created.
-- Local macOS uses emulated Linux/BSD where appropriate. Native Linux ASan/UBSan
+- Local macOS uses emulated Linux where appropriate. Native Linux ASan/UBSan
   execution is a separate qualification; emulated passes are not evidence of
   native execution. Run review, tests, lint and validation locally; do not add
   GitHub Actions, hosted/self-hosted runners or success-status publishers.

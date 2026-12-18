@@ -15,7 +15,7 @@
     "Build features, all installed artifacts, resident processes and transient workers are separate populations. Common install bytes are not minimal runtime cost.",
     "No profile automatically starts a new optional service. Each future optional extra needs an owning issue, supported implementation, parent identity and finite workload.",
     "Compare only identical workload/config/environment/compiler/effective-feature/instrumentation populations; retain revision and artifact identities separately.",
-    "Linux/BSD AMD64/ARM64 are supported targets, not six passing measurements. The current receipt covers Linux ARM64 native instructions in an AppleHV VM only.",
+    "Aether OS x86_64 is the only production target. Linux measurements are development evidence. The current receipt covers Linux ARM64 native instructions in an AppleHV VM only.",
     "Numbers from different architectures, historical installs or GC-instrumented runs are never pooled.",
     "No new default resident or mandatory dependency is accepted until its applicable numeric costs/envelopes have reviewed dispositions. Complete all budget rows before RC."
   ],

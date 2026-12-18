@@ -1,5 +1,34 @@
 # Aether Desktop project tracker
 
+## PORT-01 — native C image and font dependencies
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#502](https://github.com/gonz0w/aether-desktop/pull/502) merged at
+`d69703ce3feb1c04c911191d7ce0e404649732c9`. The integration lead owns
+`codex/aether-c-sysroot`. Cross-build zlib and libpng, plus FreeType
+if the pinned source is available, using the LLVM tools and native musl
+SDK selected by Aether. Stage static libraries, headers, notices and
+pkg-config metadata separately. Check the real desktop PNG decoder with
+a static test link. A Linux library list cannot establish target linkage.
+Cam owns Go and X.Org. No sibling edits, guest execution or publication.
+
+Accept on verified input identities, isolated offline build, static ELF
+and symbol inspection, focused refusal checks, local checks and separate
+review. The lead owns up to 256 MiB under `builddir/port52-sysroot-20261218`.
+Use one build and one clean reproduction, correcting explained failures
+incrementally and checkpointing unexplained repeats. Retain the verified
+overlay, small pinned inputs, receipts and logs through the next #52
+handoff. Retire redundant intermediates after review. Keep #52 open for
+the remaining libraries, native integration, packaging and runtime tests.
+
+[Native dependency results](verification/PORT-01-SYSROOT-2026-12-18.md)
+record reproducible x86_64 zlib, libpng and FreeType archives. The linked
+desktop decoder passed Aether's application ELF parser after adding TLS
+to the probe. The ordinary profile rejects its size. No guest code ran.
+Next build libevent and the fontconfig chain against this SDK, coordinate
+with Cam's X.Org libraries, then verify actual loading and behavior in
+the development image under [Aether #417](https://github.com/gonz0w/Aether/issues/417).
+
 ## PORT-01 — C build and offline library check
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)

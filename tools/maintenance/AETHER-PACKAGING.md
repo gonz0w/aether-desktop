@@ -94,6 +94,53 @@ A native stage requires a real cross file selecting `host_machine`, compiler,
 sysroot and pkg-config paths. Obtain those settings from the Aether SDK
 owner before attempting the cross build.
 
+## Prepare the C image and font overlay
+
+Use the candidate native musl SDK and UTC v3 runtime selected by
+[Aether's runtime pins](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/scripts/home_runtime.py).
+The public repository identifies these inputs. Obtain the actual SDK and
+runtime from the OS build owner and keep them stationary. This first recipe
+uses the exact Homebrew LLVM and lld 21.1.8 binaries in the SDK's
+`tools.lock.json` on macOS. Before the offline build, place these files
+in a separate source directory.
+
+- `zlib-1.3.2.tar.gz` from <https://zlib.net/fossils/zlib-1.3.2.tar.gz>,
+  pinned by Aether's `pkg-mgr/recipes/zlib/source.kv`.
+- [libpng-1.6.59.tar.xz](https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz)
+  pinned in [ci_assets.py](ci_assets.py).
+- `freetype-2.14.3.tar.xz` from
+  <https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz>.
+
+From the desktop source root, set `AETHER`, `inputs` and `out` to absolute
+paths. Choose a fresh output directory outside the inputs. If a digest
+or tool check fails, restore the pinned inputs before retrying.
+
+```sh
+python3 -B tools/maintenance/aether_c_deps.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --sources "$inputs" --output "$out"
+```
+
+The static overlay under `$out/sysroot/usr` supplies headers, archives,
+notices and pkg-config entries. Keep the base SDK separate. FreeType uses
+the portable stdio backend and the staged PNG and zlib providers. Its
+pkg-config version 26.6.20 is the interface version of release 2.14.3.
+Query only the overlay with the following command.
+
+```sh
+PKG_CONFIG_LIBDIR="$out/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$out/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs freetype2 libpng zlib
+```
+
+Check `$out/receipt.json` for the input and output hashes. The helper uses
+Aether's `x86_64-linux-musl` compiler convention with the SDK headers,
+startup objects, runtime and libc. It links the desktop's `image_png.c`
+and `ImageSafety.c` into `$out/probe.elf` and inspects the ELF and symbols.
+Do not run the probe on the host. Guest startup, font rendering, PNG
+decoding and the full desktop build still need separate checks.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

@@ -15,6 +15,7 @@ import tarfile
 import tempfile
 
 import aether_c_deps as deps
+import aether_process as process
 from aether_clients import verify_overlay
 from aether_package import OPTIONS, plan
 from common import ROOT, fresh_output
@@ -51,7 +52,7 @@ def extract_runtime(archive, support, notice):
         raise ValueError('missing compiler-rt inputs')
 
 
-def cross_file(work, tools, sdk, runtime, clients, run):
+def cross_file(work, tools, sdk, runtime, clients, run, extra=()):
     support = work / 'support'
     stage = sdk / 'stage'
     # SDK first even on a case-insensitive host where the source directory
@@ -78,7 +79,8 @@ def cross_file(work, tools, sdk, runtime, clients, run):
     link = ['-static', '-nostdlib',
             '-Wl,-z,noexecstack,-z,relro,--gc-sections,--discard-all,--no-undefined,'
             '--undefined=fvwm_aether_tls,--undefined=aether_runtime_init',
-            str(crt / 'crt1.o'), str(crt / 'crti.o'), tls, '-Wl,--whole-archive',
+            str(crt / 'crt1.o'), str(crt / 'crti.o'), tls, *extra,
+            '-Wl,--whole-archive',
             str(runtime), '-Wl,--no-whole-archive', str(crt / 'libc.a'),
             str(crt / 'crtn.o'), str(archive)]
     pkg = shutil.which('pkg-config')
@@ -113,7 +115,7 @@ debug = false
     return path
 
 
-def build(sdk, runtime, clients, compiler_rt, out, work):
+def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
     tools = deps.sdk_tools(sdk)
     deps.verify(runtime, deps.RUNTIME)
     sysroot = verify_overlay(clients, CLIENTS)
@@ -131,7 +133,9 @@ def build(sdk, runtime, clients, compiler_rt, out, work):
                               stdout=subprocess.PIPE if capture else None,
                               text=True).stdout
 
-    cross = cross_file(work, tools, sdk, runtime, sysroot, run)
+    extra = (process.compile_client(process_sources, support, sdk, tools, run)
+             if process_sources else [])
+    cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra)
     options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
                'freetype', 'xrender', 'xfixes', 'xcursor']
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
@@ -144,7 +148,16 @@ def build(sdk, runtime, clients, compiler_rt, out, work):
         binary = work / target
         elf = run([tools['readelf'], '-h', '-l', '-d', '-r', '-W', binary], True)
         symbols = run([tools['nm'], binary], True)
-        deps.check_static(elf, symbols, deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'})
+        needed = deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'}
+        if process_sources:
+            process.inspect_client(sdk, binary, run)
+            needed.update({'__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
+                           '__wrap_read', '__wrap_write', '__wrap_close'})
+            if target == 'fvwm3':
+                needed.update({'pipe', 'aefd_context_pipe', 'fork', '_Fork',
+                               '__aether_fork_stage', 'copy_rebind', 'execvp',
+                               'aefd_exec', 'aefd_desktop_arguments'})
+        deps.check_static(elf, symbols, needed)
         paths = [p for p in package['headless_probe'] if Path(p).name == binary.name
                  and package['files'][p]['kind'] == 'c']
         if len(paths) != 1:
@@ -157,6 +170,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work):
         dest.chmod(int(mode, 8))
         files[path] = dict(mode=mode, **file_identity(dest))
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': deps.RUNTIME,
+            **({'process_client': process.CLIENT} if process_sources else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'config': file_identity(work / 'config.h'),
             'meson': run(['meson', '--version'], True).strip(),
@@ -167,16 +181,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ('sdk', 'runtime', 'clients', 'compiler-rt', 'output'):
         parser.add_argument('--' + option, required=True, type=Path)
+    parser.add_argument('--process-sources', type=Path,
+                        help='opt in to the pinned Aether desktop process client')
     args = parser.parse_args()
     try:
         inputs = [p.resolve() for p in (args.sdk, args.runtime, args.clients,
                                         args.compiler_rt)]
+        selected = {}
+        if args.process_sources:
+            selected['process_sources'] = args.process_sources.resolve()
         if any(args.output.resolve().is_relative_to(p)
-               for p in [*inputs, inputs[1].parent]):
+               for p in [*inputs, inputs[1].parent, *selected.values()]):
             raise ValueError('keep output outside the SDK, clients and runtime')
         with fresh_output(args.output, ROOT) as out:
             with tempfile.TemporaryDirectory(dir=out.parent) as work:
-                receipt = build(*inputs, out, Path(work).resolve())
+                receipt = build(*inputs, out, Path(work).resolve(), **selected)
             (out / 'receipt.json').write_text(
                 json.dumps(receipt, sort_keys=True, indent=2) + '\n')
     except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as exc:

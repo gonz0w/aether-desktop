@@ -1,5 +1,32 @@
 # Aether Desktop project tracker
 
+## PORT-01 — native module process services
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#506](https://github.com/gonz0w/aether-desktop/pull/506) and
+[Aether #419](https://github.com/gonz0w/Aether/pull/419) merged. The
+integration lead owns `codex/desktop-process-services` in both repositories
+from Desktop `39dbcd3ff970d9685cd372b0753fd15b400dec18` and public Aether
+`13c0da821f56cf251dc160d58e9178cf1c453930`. Link the actual manager and
+module to the opt-in native pipe, fork and exec client. Check their images
+and the C client exchange with the sys-init Owner on the host. Preserve
+the original measurement profile. Keep the live trial in
+[Aether #417](https://github.com/gonz0w/Aether/issues/417) open. Cam owns
+Go and X.Org. No guest, release, installation or deployment work.
+
+Use focused offline cross-builds and refusal checks with separate review.
+The lead owns 512 MiB under `builddir/port52-process-20261218` plus
+512 MiB of isolated OS scratch recorded in #417. Keep compact evidence
+and candidate binaries through the next handoff and remove build scratch
+after review. Preserve the original measurement inputs.
+
+[Host integration](verification/PORT-01-PROCESS-2026-12-18.md) matched
+the C client requests to the Rust Owner replies and checked two-way pipe
+traffic, copy, exec and failure handling. The relinked manager and module
+fit the opt-in loader at 994 and 93 pages. The native Owner fits with
+152 bytes of estimated stack headroom. Keep #52 open for the real engine,
+display and socket descriptors, scheduling, guest qualification and packaging.
+
 ## PORT-01 — native window manager and loader budget
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
@@ -22,7 +49,7 @@ target binaries, inputs, receipts and diagnostics through the next #52
 handoff. Retire disposable builds and caches after review.
 
 [Two clean cross-builds](verification/PORT-01-WM-2026-12-18.md)
-reproduced both Meson programs. The current loader rejects fvwm3 at
+reproduced both Meson programs. The original loader rejected fvwm3 at
 3,713,016 bytes, 987 pages with stack and a page end of 0x5cb000.
 FvwmMFL fits. Only the packed format tested here carried both command
 vectors. The ordinary record rejects six module arguments.

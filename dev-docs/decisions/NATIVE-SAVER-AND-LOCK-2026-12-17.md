@@ -264,3 +264,21 @@ Require a working device input path before testing isolation, verify
 the restored display and input destination independently, and exercise
 loss of the supervising authority as well. Keep installed lock status
 unconfirmed and dependent operations refused.
+
+## Guarded console recovery
+
+Keep the switch guard armed when return cannot be committed. In the
+[FreeBSD recovery trial](../verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md),
+the original desktop stayed inaccessible at each check. After the
+desktop was gone, the OS could present a fresh login on the guarded
+terminal and repeat it after interruption. A separate test session
+used that terminal after fresh authentication. No test switched back
+to the original desktop in this mode.
+
+Keep this as recovery evidence only. A login image persisted after its
+process died. A provider must verify who owns input and the foreground
+terminal, including after interruption. Require an end-to-end trusted
+login with working devices and verified display state before relying
+on recovery. Preserving a live desktop still needs a separately proven
+OS handoff. This trial authorizes neither forced logout nor a change
+to the installed lock, clipboard or suspend policy.

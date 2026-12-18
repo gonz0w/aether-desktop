@@ -10,7 +10,15 @@ test "$(id -u)" = 0
 test "$(uname -s)" = FreeBSD
 test "$(uname -m)" = arm64
 case "$(uname -r)" in 15.1-RELEASE*) ;; *) exit 1 ;; esac
-test "$#" = 1 && test "$1" = --disposable-xorg || exit 1
+test "$#" = 1
+case "$1" in
+    --disposable-xorg) ;;
+    --disposable-recovery)
+        test "$(pwd -P)" = "/root/r1-guard-recovery-20261217/$(basename "$PWD")"
+        sha256 /usr/libexec/getty /usr/bin/login /etc/pam.d/login /etc/gettytab
+        ;;
+    *) exit 1 ;;
+esac
 test -n "${SSH_CONNECTION:-}"
 test -z "${DISPLAY:-}"
 test -f ../b/fvwm3
@@ -65,7 +73,12 @@ with open(os.environ['XAUTHORITY'], 'xb') as out:
         out.write(struct.pack('!H', len(field)) + field)
 PY
 chown seat225 "$HOME" "$XAUTHORITY"
-timeout 155 ./trial --disposable-xorg
+timeout 155 ./trial "$1"
 ps -axo comm= >after
 if grep -Eq '^(fvwm3|client|Xorg)$' after; then exit 1; fi
 echo 'no graphical processes remain'
+if test "$1" = --disposable-recovery; then
+    fstat /dev/ttyv9 >holders
+    test "$(wc -l <holders)" -eq 1
+    echo 'guard terminal has no open handles'
+fi

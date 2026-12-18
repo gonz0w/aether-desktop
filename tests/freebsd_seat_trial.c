@@ -7,7 +7,11 @@
 #include <sys/types.h>
 #include <sys/consio.h>
 #include <sys/ioctl.h>
+#include <sys/param.h>
 #include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/sysctl.h>
+#include <sys/user.h>
 #include <sys/wait.h>
 #include <err.h>
 #include <errno.h>
@@ -22,7 +26,7 @@
 #include <termios.h>
 #include <unistd.h>
 
-/* Only run through freebsd_seat_trial.sh in a fresh disposable guest.
+/* Only run through the seat test scripts in a fresh disposable guest.
  * VT numbers are one-based. Never put test credentials on a terminal. */
 #define LOGIN "seat225"
 #define DESKTOP "/dev/ttyv8"
@@ -182,11 +186,16 @@ static void held(void)
 	close(fd);
 }
 
-static void drop_identity(const struct login_session *session)
+static void become_user(const struct login_session *session)
 {
 	require(setgroups(1, &session->gid) == 0 && setgid(session->gid) == 0 &&
 		setuid(session->uid) == 0 && getuid() == session->uid &&
 		geteuid() != 0, "drop identity");
+}
+
+static void drop_identity(const struct login_session *session)
+{
+	become_user(session);
 	require(open(GUARD, O_RDWR | O_NOCTTY) == -1 && errno == EACCES,
 		"guard device permissions");
 }
@@ -454,7 +463,7 @@ static void interrupt_release(const struct login_session *session,
 	printf("authenticated release interrupted stage=%d\n", when);
 }
 
-static void graphical_trial(struct login_session *session, char *password)
+static pid_t start_graphics(struct login_session *session, char *password)
 {
 	pid_t server;
 	int fd;
@@ -478,6 +487,28 @@ static void graphical_trial(struct login_session *session, char *password)
 	close(fd);
 	sample("desktop");
 	require(challenge_login(session, 1), "initial frame");
+	return server;
+}
+
+static void stop_graphics(struct login_session *session, pid_t server)
+{
+	require(challenge_login(session, 0), "reap FVWM");
+	held();
+	sample("wm-dead");
+	require(kill(session->leader, SIGKILL) == 0, "stop client");
+	reap_killed(session->leader);
+	held();
+	sample("clients-dead");
+	require(kill(server, SIGKILL) == 0, "stop Xorg");
+	reap_killed(server);
+	held();
+	sample("server-dead");
+}
+
+static void graphical_trial(struct login_session *session, char *password)
+{
+	pid_t server = start_graphics(session, password);
+	int fd;
 
 	graphical_guard();
 	sample("guard");
@@ -520,21 +551,209 @@ static void graphical_trial(struct login_session *session, char *password)
 
 	graphical_guard();
 	sample("last-guard");
-	require(challenge_login(session, 0), "reap FVWM");
-	held();
-	sample("wm-dead");
-	require(kill(session->leader, SIGKILL) == 0, "stop client");
-	reap_killed(session->leader);
-	held();
-	sample("clients-dead");
-	require(kill(server, SIGKILL) == 0, "stop Xorg");
-	reap_killed(server);
-	held();
-	sample("server-dead");
+	stop_graphics(session, server);
 	require(!return_to_login(session, password), "stale login refusal");
 	held();
 	close(session->channel);
 	puts("graphical processes gone, valid PAM, return refused EBUSY");
+}
+
+/* The only authority in this branch arms the guard and authenticates.
+ * No successful verdict grants permission to clear the switch flag. */
+static void lose_authority(const struct login_session *session,
+	const char *password)
+{
+	int sync[2];
+	pid_t owner;
+
+	require(current(session) && pipe(sync) == 0, "authority barrier");
+	owner = spawn();
+	if (!owner)
+	{
+		close(sync[0]);
+		graphical_guard();
+		sample("guard");
+		require(!authenticate("invalid-fixture-response", session->uid,
+			GUARD), "denied authentication");
+		held();
+		puts("PAM denied, VT9 refused EBUSY");
+		sample("denied");
+		require(authenticate(password, session->uid, GUARD) &&
+			challenge_login(session, arc4random() | 4),
+			"fresh PAM and live session");
+		held();
+		puts("PAM accepted, live desktop, VT9 refused EBUSY");
+		sample("authenticated");
+		notify(sync[1]);
+		for (;;)
+			pause();
+	}
+	close(sync[1]);
+	ready(sync[0]);
+	close(sync[0]);
+	require(kill(owner, SIGKILL) == 0, "kill seat authority");
+	reap_killed(owner);
+	held();
+	require(current(session), "original desktop still alive");
+	puts("authority dead, live desktop refused EBUSY");
+	sample("authority-dead");
+}
+
+/* Bind each observation to our unreaped child, its executable and
+ * the foreground process group of the actual guard terminal. */
+static void await_prompt(pid_t child, const char *path, bool hidden)
+{
+	int proc[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, child};
+	int exe[] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, child};
+	struct stat st;
+	int status;
+
+	for (int i = 0; i < 100; i++)
+	{
+		struct kinfo_proc info;
+		char image[MAXPATHLEN];
+		size_t n = sizeof(info), len = sizeof(image);
+
+		require(waitpid(child, &status, WNOHANG) == 0, "prompt died");
+		if (sysctl(proc, 4, &info, &n, NULL, 0) == 0 &&
+			n == sizeof(info) && info.ki_pid == child &&
+			info.ki_uid == 0 && info.ki_sid == child &&
+			info.ki_pgid == child && info.ki_tpgid == child &&
+			stat(GUARD, &st) == 0 && info.ki_tdev == st.st_rdev &&
+			st.st_uid == 0 && !(st.st_mode & 077) &&
+			sysctl(exe, 4, image, &len, NULL, 0) == 0 &&
+			len > 0 && len <= sizeof(image) && !image[len - 1] &&
+			!strcmp(image, path))
+		{
+			struct termios term;
+			int fd = terminal(GUARD, GATE_VT);
+			bool ok = tcgetattr(fd, &term) == 0 &&
+				(!hidden || !(term.c_lflag & ECHO));
+
+			close(fd);
+			if (ok)
+			{
+				held();
+				printf("VT10 foreground %s%s, EBUSY\n", path,
+					hidden ? " echo off" : "");
+				return;
+			}
+		}
+		usleep(50000);
+	}
+	errx(1, "missing foreground %s on root-only VT10", path);
+}
+
+static void interrupt_prompt(char *password, bool retry)
+{
+	pid_t child;
+	int fd;
+
+	held();
+	fd = terminal(GUARD, GATE_VT);
+	require(tcflush(fd, TCIFLUSH) == 0, "discard prior input");
+	close(fd);
+	child = spawn();
+	if (!child)
+	{
+		char *env[] = {"PATH=/usr/bin:/bin", NULL};
+
+		explicit_bzero(password, PASSWORD_BYTES + 1);
+		closefrom(3);
+		execle("/usr/libexec/getty", "getty", "Pc", "ttyv9",
+			(char *)NULL, env);
+		_exit(1);
+	}
+	await_prompt(child, "/usr/libexec/getty", false);
+	sample(retry ? "retry-getty" : "getty");
+	await_prompt(child, "/usr/bin/login", true);
+	sample(retry ? "retry-login" : "login");
+	require(kill(child, SIGKILL) == 0, "interrupt login");
+	reap_killed(child);
+	held();
+	puts("login interrupted, kernel still refused EBUSY");
+}
+
+/* Separate from the interrupted login prompts. Exercise a new PAM
+ * decision and a new unprivileged session without starting a shell. */
+static void fresh_session(const struct login_session *old, char *password)
+{
+	int sync[2], status;
+	pid_t child, outsider;
+
+	held();
+	require(pipe(sync) == 0, "fresh session barrier");
+	child = spawn();
+	if (!child)
+	{
+		int fd, reopened;
+		const char *name;
+
+		close(sync[0]);
+		require(setsid() == getpid(), "fresh session");
+		fd = terminal(GUARD, GATE_VT);
+		require(ioctl(fd, TIOCSCTTY, 0) == 0 &&
+			tcflush(fd, TCIFLUSH) == 0, "fresh controlling VT");
+		require(authenticate(password, old->uid, GUARD),
+			"fresh recovery authentication");
+		explicit_bzero(password, PASSWORD_BYTES + 1);
+		held();
+		require(setlogin(LOGIN) == 0 && tcgetsid(fd) == getpid(),
+			"recovery login identity");
+		/* FreeBSD devfs permits access to one's controlling tty.
+		 * Keep the original descriptor open through observation. */
+		become_user(old);
+		reopened = terminal(GUARD, GATE_VT);
+		name = getlogin();
+		require(name && !strcmp(name, LOGIN) &&
+			getsid(0) == getpid() && tcgetsid(fd) == getpid() &&
+			tcgetsid(reopened) == getpid(),
+			"fresh login");
+		close(reopened);
+		notify(sync[1]);
+		for (;;)
+			pause();
+	}
+	close(sync[1]);
+	ready(sync[0]);
+	close(sync[0]);
+	require(child != old->leader && getsid(child) == child,
+		"distinct recovery session");
+	held();
+	outsider = spawn();
+	if (!outsider)
+	{
+		explicit_bzero(password, PASSWORD_BYTES + 1);
+		closefrom(3);
+		require(setsid() == getpid(), "independent session");
+		drop_identity(old);
+		_exit(0);
+	}
+	require(waitpid(outsider, &status, 0) == outsider &&
+		WIFEXITED(status) && WEXITSTATUS(status) == 0,
+		"same UID outside recovery session");
+	require(waitpid(child, &status, WNOHANG) == 0, "recovery alive");
+	held();
+	puts("VT10 reopened by recovery session, same UID outside denied");
+	puts("fresh PAM and unprivileged VT10 session, VT9 refused EBUSY");
+	sample("fresh-session");
+	require(kill(child, SIGKILL) == 0, "finish recovery fixture");
+	reap_killed(child);
+	held();
+}
+
+static void guarded_recovery(struct login_session *session, char *password)
+{
+	pid_t server = start_graphics(session, password);
+
+	lose_authority(session, password);
+	stop_graphics(session, server);
+	close(session->channel);
+	interrupt_prompt(password, false);
+	sample("login-dead");
+	interrupt_prompt(password, true);
+	fresh_session(session, password);
+	puts("recovery complete, no graphical return, guard retained");
 }
 
 int main(int argc, char **argv)
@@ -543,7 +762,9 @@ int main(int argc, char **argv)
 	struct login_session session = {0};
 	struct passwd *pw;
 	int home, gate;
-	bool graphical = argc == 2 && !strcmp(argv[1], "--disposable-xorg");
+	bool recovery = argc == 2 && !strcmp(argv[1], "--disposable-recovery");
+	bool graphical = recovery ||
+		(argc == 2 && !strcmp(argv[1], "--disposable-xorg"));
 
 	if (argc != 2 || (!graphical &&
 		strcmp(argv[1], "--disposable-freebsd-arm64")) ||
@@ -574,7 +795,10 @@ int main(int argc, char **argv)
 	if (graphical)
 	{
 		close(home);
-		graphical_trial(&session, password);
+		if (recovery)
+			guarded_recovery(&session, password);
+		else
+			graphical_trial(&session, password);
 		explicit_bzero(password, sizeof(password));
 		return 0;
 	}

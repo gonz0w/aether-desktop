@@ -21,6 +21,9 @@ STAGES = ('desktop', 'guard', 'before-clear', 'returned', 'returned-settled',
           'returned-redrawn', 'after-switch', 'switch-redrawn', 'after-clear',
           'activation-after-clear', 'activation-redrawn', 'last-guard',
           'wm-dead', 'clients-dead', 'server-dead')
+RECOVERY = ('desktop', 'guard', 'denied', 'authenticated', 'authority-dead',
+            'wm-dead', 'clients-dead', 'server-dead', 'getty', 'login',
+            'login-dead', 'retry-getty', 'retry-login', 'fresh-session')
 
 
 def reply(stream):
@@ -40,7 +43,7 @@ def execute(stream, name, **args):
         raise RuntimeError(result)
 
 
-def sample(stream, folder, index, label):
+def sample(stream, folder, index, label, recovery):
     # Address a fixed private file. Never use a guest path or command.
     frame = folder / 'frame.ppm'
     time.sleep(1 if label == 'returned-settled' else .35)
@@ -57,16 +60,28 @@ def sample(stream, folder, index, label):
     count = sum(pixels[i:i+3] == b'\xe1\x38\xb0' for i in range(0, len(pixels), 3))
     alternate = sum(pixels[i:i+3] == b'\x35\xc1\xcf'
                     for i in range(0, len(pixels), 3))
-    if index <= 3:
+    shift = index == 0 or (not recovery and index <= 3)
+    if shift:
         execute(stream, 'send-key', keys=[dict(type='qcode', data='shift')],
                 **{'hold-time': 60})
         time.sleep(.2)
+    username = recovery and label in ('getty', 'retry-getty')
+    if username:
+        if count or alternate:
+            raise RuntimeError('desktop marker at console prompt')
+        # Only the public fixture username, after the guest has verified
+        # the foreground getty. No password enters the monitor.
+        for key in (*'seat225', 'ret'):
+            execute(stream, 'send-key', keys=[dict(type='qcode', data=key)],
+                    **{'hold-time': 40})
+            time.sleep(.12)
     return dict(stage=label, marker_pixels=count, alternate_pixels=alternate,
-        shift=index <= 3,
-        rgb_sha256=hashlib.sha256(pixels).hexdigest())
+                shift=shift, username=username,
+                rgb_sha256=hashlib.sha256(pixels).hexdigest())
 
 
-def observe(monitor, output, command):
+def observe(monitor, output, command, recovery):
+    stages = RECOVERY if recovery else STAGES
     if not monitor.is_socket() or monitor.stat().st_uid != os.getuid() or \
             monitor.parent.stat().st_mode & 0o077:
         raise RuntimeError('need an owned monitor in a private directory')
@@ -87,15 +102,16 @@ def observe(monitor, output, command):
                     print(line.decode().rstrip(), flush=True)
                     if not line.startswith(b'sample '):
                         continue
-                    if index >= len(STAGES) or line != (
-                            'sample ' + STAGES[index] + '\n').encode():
+                    if index >= len(stages) or line != (
+                            'sample ' + stages[index] + '\n').encode():
                         raise RuntimeError('unexpected sample barrier')
-                    row = sample(stream, Path(tmp), index, STAGES[index])
+                    row = sample(stream, Path(tmp), index, stages[index],
+                                 recovery)
                     print(json.dumps(row), file=results, flush=True)
                     index += 1
                     child.stdin.write(b'+')
                     child.stdin.flush()
-                if child.wait(timeout=10) or index != len(STAGES):
+                if child.wait(timeout=10) or index != len(stages):
                     raise RuntimeError('incomplete guest run')
             finally:
                 if child.poll() is None:
@@ -107,8 +123,9 @@ def observe(monitor, output, command):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--recovery', action='store_true')
     parser.add_argument('monitor', type=Path)
     parser.add_argument('output', type=Path)
     parser.add_argument('command', nargs='+')
     args = parser.parse_args()
-    observe(args.monitor.absolute(), args.output, args.command)
+    observe(args.monitor.absolute(), args.output, args.command, args.recovery)

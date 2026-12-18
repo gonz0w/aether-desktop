@@ -65,6 +65,47 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 guarded recovery trial — #225
+
+The [FreeBSD ARM64 recovery trial](verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md)
+completed all 14 observations after correcting the controlling-terminal
+expectation. The kernel refused return after controller and desktop
+loss, at both interrupted OS prompts and during a fresh test session.
+A separate session under the same UID could not open the guard.
+The [receipts](verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.json)
+retain the first failure and the host and guest admission stops.
+
+[Keep #225 open](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#guarded-console-recovery).
+Trusted interactive login, graphical input and an uninterrupted
+same-session handoff remain unproven. Manual Lock stays unconfirmed,
+automatic locking and installed clipboard capture stay off and
+coordinated suspend remains refused. The VM stopped, the verified
+child was retired and all seven parents retained their identities.
+Preserve the compact trial evidence through review on draft PR498.
+
+Cam requested uninterrupted OS control through authenticated return
+and safe recovery to a trusted login. Lead owns the FreeBSD ARM64
+follow-up on draft PR498 from `3aadc01bd`. Use the authorized disposable
+identity, guest-generated password and stock OS authentication. Check
+whether stock vt can commit a same-session switch with the guard held.
+Where that cannot be established, refuse release. Exercise a live
+Xorg/FVWM session, denied and successful authentication, death of the
+authenticated authority, complete graphical loss and stock console
+login on the still-locked terminal. Require kernel refusal at each
+boundary, verify the prompt's OS owner and keyboard response, interrupt
+login and check recovery again. Keep prompt, authenticated session
+and graphical return evidence separate. No real users, host seat,
+installed changes, forced production logout, new provider, merge or
+secure readiness. No password leaves the guest.
+
+Reuse the graphical trial's admission, runner, limits and review
+gates below, with one new isolated overlay. Lead owns
+`builddir/r1-guard-recovery-20261217` and guest scratch. Retain
+compact source and evidence through review, retire only the verified
+idle child disk. One diagnosed correction per failing stage, stop
+on unexplained repeat. Codex CLI 0.178.0-alpha.5, `temper_reviewer`
+selected, backend unconfirmed.
+
 ## R1 graphical seat failure trial — #225
 
 The [FreeBSD Xorg/FVWM trial](verification/VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md)

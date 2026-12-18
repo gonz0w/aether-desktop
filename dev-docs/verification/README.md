@@ -70,6 +70,8 @@
 
 - [Portable session recovery](VERIFICATION-2026-10-30-SESSION-RECOVERY.md): shared lease across parent loss/native Restart, positive handoff and bounded direct-WM stop; focused Linux/race/sanitizer, actual FreeBSD descriptor/exec and retained broader acceptance.
 
+- [FreeBSD guarded console recovery](VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md) covers two interrupted OS prompts, a fresh test session and same-UID terminal access on ARM64.
+
 - [FreeBSD graphical seat and interrupted release](VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md) records real Xorg/FVWM loss on ARM64, a failed release boundary, stale display and unresolved input checks.
 
 - [FreeBSD seat and authenticated return](VERIFICATION-2026-12-17-FREEBSD-SEAT.md) covers kernel VT isolation, controller loss, real PAM checks and stale login refusal in a disposable ARM64 guest.

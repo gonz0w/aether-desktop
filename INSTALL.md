@@ -185,7 +185,16 @@ allows PowerOff/Reboot after permission and provider-identity rechecks, always
 with interactive=false. No authentication or inhibitor implementation is added.
 Denied, lost or uncertain power submissions never fall back or replay.
 
-The login parent retains one actual xlock/slock child across controller and
+Manual Lock selects xlock, then slock, then xsecurelock on Linux, including
+in direct or external sessions. In Slate, press Super+L or choose Lock in the
+Session menu. Wake the display and enter your account password in the locker,
+then press Enter to return to your running desktop. If denied, try again.
+FVWM does not handle the password. If no locker is available, install a
+supported locker. In an owned session use Session and services → Probe power
+(F8) to discover it. In a direct session press Super+L again. Check the
+locker instructions if no prompt appears.
+
+The login parent retains one actual locker child across controller and
 ordinary WM Restart and does not terminate a started locker on request loss,
 deadline or WM exit. Process state reports protection unconfirmed. Coordinated
 suspend is unavailable before any native command or Suspend method because no

@@ -492,6 +492,7 @@ func (d *Controller) tick() {
 	d.sessionTick()
 	d.pollBrowserLaunches()
 	d.pollLocker()
+	d.checkLockerStatus(time.Now())
 	d.preview.tick()
 	d.publishThemeReload()
 	d.paletteTick()

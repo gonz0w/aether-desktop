@@ -57,7 +57,7 @@ func ProviderDiscovery(environment []string, output io.Writer) error {
 	plans := providerPlans{}
 	plans.Poweroff, _ = sessionprovider.NativePlan(system, "poweroff", lookup)
 	plans.Reboot, _ = sessionprovider.NativePlan(system, "reboot", lookup)
-	plans.Locker, _ = sessionprovider.OwnedLockerPlan(system, lookup)
+	plans.Locker, _ = sessionprovider.LockerPlan(system, lookup)
 	return json.NewEncoder(output).Encode(plans)
 }
 

@@ -172,8 +172,11 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 		} else if action != "suspend" {
 			view.detail = "native request; permission unknown"
 			if action == "lock" {
-				if found("xlock") != "" || found("slock") != "" {
+				if plan := d.directLocker(); len(plan) != 0 {
+					view.detail = "protection unconfirmed"
 					command = "SendToModule FvwmDesktop lock"
+				} else {
+					view.detail = "no locker installed"
 				}
 			} else if d.workerAvailable() {
 				command = "SendToModule FvwmDesktop confirm " + action

@@ -65,6 +65,45 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 installed desktop Lock and return — #225
+
+[Installed check](verification/VERIFICATION-2026-12-18-MANUAL-DESKTOP-LOCK.md)
+passed on one Ubuntu ARM64 virtual X desktop. Super+L and the
+Session menu both started packaged XSecureLock. An incorrect entry
+left the same locker holding both grabs. Both successful returns
+delivered input to the original client. The second Lock required no
+manual refresh. The first driver assumed PAM exited on each failure.
+Correcting that observation left the binaries unchanged. Focused Go
+tests, Linux vet, rendered help and the maintained X11 regression
+passed. The temporary login was removed and the labs stopped.
+Keep #225 open for provider qualification and broader acceptance.
+This supersedes the PR488 pause for manual usability only.
+
+Cam selected the everyday manual Lock flow on December 18. Lead
+owns `codex/r1-desktop-manual-lock` from main `d4f2984d8`. Leave
+the experimental PR498 and its walkthrough intact. Use the existing
+external locker and normal login authentication. A Slate user must
+be able to use Super+L or Session → Lock, unlock with the locker,
+return to the running desktop and lock again. Match direct Linux
+selection to the owned path. Refresh the menu after locker exit.
+Give visible guidance on refusal. Preserve duplicate prevention,
+clipboard pause, disabled idle locking and suspend refusal. No FVWM
+password handling or inference of protection from an exit status.
+
+Use focused Go tests, installed Linux X11 with packaged XSecureLock,
+an isolated disposable non-root login, keyboard and pointer controls,
+manual review, rendered help, repository checks, separate peer review
+and signed delivery. This checkout has no attached user's X11 seat.
+No personal accounts or host locking, OS authentication changes,
+power actions, provider replacement or physical qualification.
+Use the two stopped PR488 Linux labs, serially with their existing
+limits, 120 seconds per check and one diagnosed correction per
+failure. Stop on unexplained repeat. Lead owns up to 256 MiB each
+in `builddir/r1-manual-desktop-20261218` and guest
+`/tmp/r1-manual-desktop-20261218` through review. Restore labs to
+stopped. Codex CLI 0.179.0-alpha.5.1, separate temper_reviewer
+Sol high requested.
+
 ## Active R1 priority — finish product code before late polish
 
 Maintainer direction: finish the accepted R1 product implementation and

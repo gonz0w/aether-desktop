@@ -11,6 +11,7 @@ package sessionservice
 import (
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -272,6 +273,12 @@ type LockerObservation struct {
 	StartupAcknowledged bool   `json:"startup_acknowledged,omitempty"`
 	// The exited provider identifies the last attempt, not the next plan.
 	RetryUnavailable bool `json:"retry_unavailable,omitempty"`
+}
+
+// LockerExitDetail is shared only for display and failure notices. A clean
+// process exit is not an authentication result.
+func LockerExitDetail(code int) string {
+	return fmt.Sprintf("Locker exit %d. Protection unconfirmed.", code)
 }
 
 func (l LockerObservation) Validate() error {

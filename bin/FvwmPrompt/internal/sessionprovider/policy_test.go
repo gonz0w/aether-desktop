@@ -76,20 +76,20 @@ func TestLockerDiscoveryIsLiteralAndSafe(t *testing.T) {
 		{map[string]string{"slock": "/usr/local/bin/slock"}, []string{"/usr/local/bin/slock"}},
 		{map[string]string{"xlock": "./xlock", "slock": "/usr/bin/slock"}, []string{"/usr/bin/slock"}},
 	} {
-		got, err := LockerPlan(tools(item.paths))
+		got, err := LockerPlan("Linux", tools(item.paths))
 		if err != nil || !reflect.DeepEqual(got, item.want) {
 			t.Fatalf("%q %v", got, err)
 		}
 	}
-	if _, err := LockerPlan(tools(map[string]string{"xlock": "./xlock"})); err == nil {
+	if _, err := LockerPlan("Linux", tools(map[string]string{"xlock": "./xlock"})); err == nil {
 		t.Fatal("unsafe locker accepted")
 	}
 }
 
-func TestOwnedLockerCallbackProviderIsLinuxFallback(t *testing.T) {
+func TestLockerXSecureLockIsLinuxFallback(t *testing.T) {
 	for _, system := range []string{"Linux", "FreeBSD", "OpenBSD"} {
 		paths := map[string]string{"xsecurelock": "/usr/bin/xsecurelock"}
-		plan, err := OwnedLockerPlan(system, tools(paths))
+		plan, err := LockerPlan(system, tools(paths))
 		if system == "Linux" {
 			if err != nil || !reflect.DeepEqual(plan, []string{"/usr/bin/xsecurelock"}) {
 				t.Fatalf("%q %v", plan, err)
@@ -98,22 +98,19 @@ func TestOwnedLockerCallbackProviderIsLinuxFallback(t *testing.T) {
 			t.Fatalf("%s selected Linux callback provider", system)
 		}
 		paths["slock"] = "/usr/bin/slock"
-		plan, err = OwnedLockerPlan(system, tools(paths))
+		plan, err = LockerPlan(system, tools(paths))
 		if err != nil || !reflect.DeepEqual(plan, []string{"/usr/bin/slock"}) {
 			t.Fatalf("%s %q %v", system, plan, err)
 		}
 		paths["xlock"] = "/usr/bin/xlock"
-		plan, err = OwnedLockerPlan(system, tools(paths))
+		plan, err = LockerPlan(system, tools(paths))
 		if err != nil || !reflect.DeepEqual(plan, []string{"/usr/bin/xlock"}) {
 			t.Fatalf("%s %q %v", system, plan, err)
 		}
 	}
 	for _, path := range []string{"xsecurelock", "./xsecurelock", "/usr/bin/../xsecurelock", "/usr/bin/xsecurelock\n"} {
-		if _, err := OwnedLockerPlan("Linux", tools(map[string]string{"xsecurelock": path})); err == nil {
+		if _, err := LockerPlan("Linux", tools(map[string]string{"xsecurelock": path})); err == nil {
 			t.Fatalf("accepted %q", path)
 		}
-	}
-	if _, err := LockerPlan(tools(map[string]string{"xsecurelock": "/usr/bin/xsecurelock"})); err == nil {
-		t.Fatal("direct provider unexpectedly selected callback locker")
 	}
 }

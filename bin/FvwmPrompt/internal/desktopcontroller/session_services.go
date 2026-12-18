@@ -39,6 +39,7 @@ type sessionControl struct {
 	ownerSeen        bool
 	message          string
 	lastNotification uint32
+	nextLockerCheck  time.Time
 	logout           *sessionLogout
 	confirmation     *sessionConfirmation
 }
@@ -238,6 +239,16 @@ func (d *Controller) finishSessionRequest(result job) {
 			d.session.message = "Preferences saved; live owner observed. Bus policy applies at next login."
 		default:
 			d.session.message = "Session status observed; application launch does not imply readiness."
+		}
+	}
+	if work.verb == "lock" && work.record == nil && failed {
+		switch {
+		case valid && reply.Outcome == "unavailable" && (reply.Status.Locker.State == "unavailable" || reply.Status.Locker.RetryUnavailable):
+			fallback = d.missingLockerNotice()
+		case valid && reply.Outcome == "busy":
+			fallback = "A session request is already active. Lock was not started again."
+		default:
+			fallback = "Could not confirm Lock. Stay at the desktop. Open Session and services to refresh."
 		}
 	}
 	if work.record != nil {

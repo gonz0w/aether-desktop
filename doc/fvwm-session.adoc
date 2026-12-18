@@ -172,9 +172,17 @@ The FVWM session does not start a locker when the desktop is idle. Display
 blanking does not establish that the desktop is protected. Manual Lock is
 an explicit request and cannot confirm protection.
 
+In Slate, press Super+L or choose *Lock* in the Session menu. To return,
+wake the display and enter your account password in the locker, then press
+Enter. Your desktop remains running. If the password is denied, try again.
+FVWM does not handle the password. If no locker is available, install a
+supported locker and use *Probe power* (F8) to discover it. If no prompt
+appears, follow the locker instructions or consult your system administrator.
+
 Manual Lock looks for xlock, then slock. On Linux, if both are absent,
-the session parent also looks for xsecurelock. It starts only the selected
-program and never retries with another provider on failure. It retains
+both owned and direct sessions also look for xsecurelock. FVWM starts
+only the selected program and never retries with another provider on
+failure. The login parent retains
 one observed child across FvwmDesktop/controller and ordinary FVWM Restart and
 refuses duplicate admission while pending/running. Once Start succeeds, requester
 disconnect, request deadline, controller restart and WM exit do not terminate the
@@ -187,7 +195,10 @@ provider and generation through start, failure or exit. A later power probe
 does not change the provider recorded for an active child. After that attempt
 ends, a subsequent explicit Lock retry uses the latest discovered plan.
 The provider field is omitted when the program is unknown. Its only values
-are `xlock`, `slock` and, on an owned Linux session, `xsecurelock`.
+are `xlock`, `slock` and, on Linux, `xsecurelock`.
+
+After an owned locker exits, the Session menu enables Lock again if the latest
+discovery found a provider.
 
 If a power probe finds no replacement while the locker is running, the
 parent retains that child's exit observation, provider and generation.
@@ -195,8 +206,8 @@ After exit, Lock is unavailable and is refused before clipboard capture is
 paused. Use *Probe power* to discover an available provider, then explicitly
 request Lock again.
 
-For XSecureLock, the parent supplies a fixed post-lock command and observes
-its startup callback for up to five seconds. This wait runs independently of
+For XSecureLock in an owned session, the parent supplies a fixed post-lock
+command and observes its startup callback for up to five seconds. This wait runs independently of
 the Lock request. Refresh to see the updated observation. Missing or late
 callbacks leave startup unconfirmed. The observation expires with the child.
 Neither the callback nor process lifetime establishes continuous protection

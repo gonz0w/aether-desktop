@@ -65,6 +65,487 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 recovery after takeover and seat validation — #225
+
+The [FreeBSD takeover](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.md)
+passed. The successor recovered the original server and refused
+changed keyboard routing, guard permissions and account state.
+Each spent approval was refused again. Fresh system PAM restored
+the original desktop with no deferred input. The independent SSH
+operator path passed from a cold boot with automated responses.
+The [human walkthrough](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.md#operator-walkthrough)
+is available on demand. Human confirmation is pending. Both guests
+stopped. Retain the verified 323 MiB local job through review and
+human verification. See [receipts](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.json).
+
+Keep #225 open. The [release boundary](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#recovery-after-takeover)
+still needs an authority that keeps all seat predicates valid up
+to release. Rechecking userspace state does not provide that
+guarantee. Local prompt trust, unprepared supervisor loss, device
+changes, physical and platform checks remain open. No installed
+changes.
+
+Cam selected this on December 18. Lead owns draft PR498 from
+`e239aaede`. Reuse the FreeBSD ARM64 anchor layout. Kill the
+supervisor after transfer to stopped VT9. Require its successor
+to recover the original handles, reject stale authorization,
+authenticate afresh on the independent terminal and restore only
+the original desktop. Exercise late changes to actual seat state,
+including device and terminal controls. Check for an OS operation
+that covers every predicate. Do not claim atomicity from repeated
+checks. Preserve the guard on uncertainty. Require keyboard and
+tablet controls, zero deferred input, repaint, cleanup, signed
+review and separate accounting of human and automated results.
+
+The operator needs to start a private terminal walkthrough on
+demand, recognize takeover and rejection, retry and see the return
+and teardown result. Use a new disposable account only. Reuse the
+anchor admission, capacity, attempt and review rules. Lead owns
+`builddir/r1-seat-takeover-20261218` through review and manual
+verification. Allow one restricted guest at a time, one automated
+child and one separately started operator child, 16 GiB each,
+4 GiB guest scratch and 256 MiB retained host evidence. Keep the stopped,
+verified test image (up to 512 MiB allocated) as the on-demand
+walkthrough base through manual verification. Use QEMU temporary
+writes for one automated operator check and one human run, serially.
+Check the image and parents after exit. Retire the base only after
+the human check and verification of references and open files.
+Use 180 seconds per scenario and one diagnosed correction per failed
+stage. Stop at unexplained repeat. No host seat, installed change,
+kernel extension, deployment, adoption or merge. Codex CLI
+0.179.0-alpha.5.1, separate temper_reviewer Sol high requested.
+
+## R1 final receiver loss and identity-bound resume — #225
+
+The [FreeBSD trials](verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.md)
+returned the original desktop and refused a replacement introduced
+after the last userspace check. The descriptor binds the signal
+to the original session leader only. On guarded VT10 loss of the
+supervisor and last receiver ended Xorg and kept the guard visible.
+This destroys the test desktop. See the
+[receipts](verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.json)
+and [decision](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#binding-resume-to-the-session-leader).
+
+The PTY driver initially stalled on pending terminal output. The
+corrected run passed after the lead verified and set aside an
+inactive display lock from the previous boot. A separate automated
+SSH terminal passed the operator command, including refusal and
+retry. The human walkthrough remains pending. The launcher recorded
+no start. The guest stopped and only the verified child disk was
+retired. Seven parents stayed unchanged. Keep 26 MiB through review.
+
+Keep #225 open for a trusted local path after takeover,
+the rest of the seat checks through release, losses during transfer,
+physical devices and platform coverage. No installed behavior changed.
+
+Cam selected this FreeBSD ARM64 follow-up on December 18. Lead owns
+the coupled experiment on draft PR498 from `7aec14cf3`. Test a
+different session layout. Make the root X server the authenticated
+OS session leader on VT9 and keep FVWM and its client unprivileged.
+Use a non-daemon process descriptor so the kernel resolves the
+original session leader and signals it in one operation. Check a
+positive return, refusal after replacement beyond the final check
+and loss of all receiver references with VT10 still guarded.
+Require terminal and device checks, no deferred input and fresh
+controls on success. A final loss must fail closed even at the
+cost of ending the disposable server. Keep that outcome distinct
+from live recovery and from an atomic transaction over all seat state.
+
+Provide an independent terminal PAM path for the operator to return
+to a stranded desktop. Check rejection, retry, visible outcome and
+interruption without sharing a personal credential. Separate guest
+PTY tests from a human walkthrough on a pinned recovery SSH terminal.
+Keep that walkthrough pending until a person completes it.
+
+Reuse the stranded trial's restricted runner, storage admission,
+deadlines, cleanup and signed review gates. Lead owns one 16 GiB
+child, 4 GiB guest scratch and up to 256 MiB host material in
+`builddir/r1-seat-anchor-20261218` through review. Allow clean boots
+of that child between destructive scenarios, 180 seconds per group
+and one diagnosed correction per failed stage. Stop at unexplained
+repeat. No host seat, real accounts, installed changes, kernel
+extensions, deployment, secure readiness or merge. Codex CLI
+0.179.0-alpha.5.1. Separate `temper_reviewer` Sol high requested.
+
+## R1 supervisor loss and stranded desktop recovery — #225
+
+The [FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.md)
+passed on the first run. Both active supervisors died. Successive
+launchers recovered the same stopped Xorg and original login. Fresh
+PAM checks preceded return. A new session on the same terminal
+under the same UID could not resume the old server. See the
+[receipts](verification/VERIFICATION-2026-12-18-FREEBSD-STRANDED.json)
+and [remaining requirements](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#recovering-a-stranded-desktop).
+Keep #225 open for loss of the last receiver, a trusted stranded
+prompt, atomic release, hardware and platform qualification. No
+installed change. The guest stopped, the verified child was retired
+and seven backing images remained unchanged. Retain 26 MiB through
+review.
+
+Cam selected this FreeBSD ARM64 trial on December 18. Lead owns
+the coupled supervisor and observation changes on draft PR498 from
+`3e8c8fc97`. Kill the whole active supervisor after authentication
+on VT10 and at the stranded VT9 destination with Xorg stopped.
+Use passive FreeBSD process reapers and a private queued descriptor
+transfer for the tablet and original login channel. No live backup
+performs enforcement or inherits a verdict. Verify kernel state,
+competing activation refusal and device isolation before recovery.
+Require fresh PAM denial and success, original child and terminal
+ownership, repaint and fresh input. Use interactive PAM on VT10
+and the independent guest PAM fixture while VT9 is stranded. Replace
+the login on the same VT under the same UID during a final return.
+Require the actual release gate to refuse the stale binding.
+
+Reuse the prior return trial's admission, runner, 180-second scenario
+limit, one diagnosed correction per failing stage, retirement, source
+and signed review gates. Lead owns `builddir/r1-seat-strand-20261218`,
+one 16 GiB child, 4 GiB guest scratch and up to 256 MiB host inputs
+and diagnostics through review. Stop on unexplained repeat. No
+personal credentials, host seat, production changes, adoption, claim
+of OS atomicity, physical qualification or merge. Codex CLI
+0.179.0-alpha.5.1, separate `temper_reviewer` Sol high requested.
+
+## R1 continuous input and desktop return — #225
+
+The [FreeBSD ARM64 return trial](verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.md)
+passed after one correction. The original managed window showed a
+new frame and received fresh keyboard and pointer input after PAM
+denial and success. The continuous watch found no guarded or delayed
+events. On the interrupted attempt a separate activation reached
+VT9 with Xorg still stopped and the desktop hidden. See
+[both runs](verification/VERIFICATION-2026-12-18-FREEBSD-RETURN.json)
+and the [adoption limits](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#guarded-desktop-return).
+Keep #225 open for authority loss, replacement during release, safe
+recovery, physical devices and platform qualification. Installed
+policy is unchanged. The guest stopped and its child disk was
+retired with seven parents unchanged. Retain 26 MiB through review.
+
+Cam selected this FreeBSD ARM64 follow-up on December 18. The lead
+owns draft PR498 from `b9d8fb9d2`. Keep the original FVWM, managed
+client, login and Xorg alive. Exercise denial and fresh interactive
+system PAM on the root-only guarded console, with one uninterrupted
+raw and core event subscription and positive device controls before
+and after. Require zero guarded and deferred input, authenticated
+return to the pinned session, visible repaint and working devices.
+The earlier clear-then-activate sequence lost protection on worker
+death. Test an additional kernel stop of the root X server across
+that interval, interruption and competing activation. Refuse release
+on uncertainty. Record any limits on atomicity and recovery.
+
+Reuse the interactive trial's runner, admission, deadlines, one
+diagnosed correction per failing stage, cleanup and signed review
+gates. Lead owns `builddir/r1-seat-return-20261218`, one 16 GiB
+child, 4 GiB guest scratch, up to 256 MiB host inputs and evidence
+through review. Reuse verified offline driver inputs. Stop at
+unexplained repeat. No personal credentials, host seats, physical
+or installed changes, production readiness, adoption or merge.
+Codex CLI 0.179.0-alpha.5.1. Select `temper_implementer` for the
+client and `temper_reviewer` for separate review, Sol high requested.
+The implementer reported the Sol model instruction, effort unconfirmed.
+
+First run failed on return. Four button pairs queued during the
+guard reached X on resume. The lead stopped the identified test
+server, verified cleanup and rebooted the same child. The correction
+kept tablet events out of Xorg's queue with EVIOCGRAB and routed
+the guest USB keyboard to the console via its evdev recipient mask.
+Both controls remained in force through repaint. The deferred input
+requirements stood.
+
+## R1 interactive login and graphical input — #225
+
+The [interactive FreeBSD ARM64 trial](verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.md)
+passed. The managed window received the unlocked input control. The
+live X client saw no raw or core input during either guarded check.
+After graphical loss, stock login authenticated on VT10 and launched
+an unprivileged confirmation program. The user could sign out and
+the kernel still refused return to VT9. See the [11 observations](verification/VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.json)
+and [remaining limits](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#interactive-console-and-graphical-input).
+
+Keep #225 open for uninterrupted same-session return, restored
+graphics, physical input and platform qualification. Installed behavior
+is unchanged. The guest stopped, its verified child was retired and
+seven backing files remained unchanged. Keep 53 MiB through review.
+The lead integrated the `temper_implementer` X client and owns
+the supervisor and evidence. Sol high requested, backend unconfirmed.
+
+Cam selected interactive login and graphical input isolation on
+December 18. Lead owns this coupled FreeBSD ARM64 trial on draft
+PR498 from `3f69479c4`. Use the prior recovery trial as the failed
+device control. Add a lab-only Xorg input driver, prove delivery of
+virtual keyboard and pointer events to a live managed client, switch
+to prelocked VT10, require kernel refusal and check that guarded
+events do not reach the desktop. Confirm console input separately.
+After graphical loss exercise stock getty and login with a fresh
+disposable guest-only password, verify foreground ownership, echo
+suppression, authenticated unprivileged interaction and logout.
+Record failures, simulated devices and positive controls separately.
+No personal credentials, host seat, production logout, installed
+change, same-session release, new provider, secure readiness or merge.
+
+Reuse the graphical trial's restricted runner, admission, storage,
+time, retirement and review gates below. Lead owns one 16 GiB child,
+4 GiB guest scratch and up to 256 MiB of host inputs and evidence in
+`builddir/r1-seat-input-20261218`. Allow 180 seconds for driver
+staging, 600 for guest build, 180 per scenario group. One diagnosed
+correction per failing stage, stop on unexplained repeat. Keep compact
+sources, driver identities, logs and observations through review.
+Require source-bound checks, unchanged contracts, links, whitespace,
+make check, lint, signed commit and separate review. Codex CLI
+0.179.0-alpha.5.1, `temper_reviewer` selected, effort unconfirmed.
+
+## R1 guarded recovery trial — #225
+
+The [FreeBSD ARM64 recovery trial](verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md)
+completed all 14 observations after correcting the controlling-terminal
+expectation. The kernel refused return after controller and desktop
+loss, at both interrupted OS prompts and during a fresh test session.
+A separate session under the same UID could not open the guard.
+The [receipts](verification/VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.json)
+retain the first failure and the host and guest admission stops.
+
+[Keep #225 open](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#guarded-console-recovery).
+Trusted interactive login, graphical input and an uninterrupted
+same-session handoff remain unproven. Manual Lock stays unconfirmed,
+automatic locking and installed clipboard capture stay off and
+coordinated suspend remains refused. The VM stopped, the verified
+child was retired and all seven parents retained their identities.
+Preserve the compact trial evidence through review on draft PR498.
+
+Cam requested uninterrupted OS control through authenticated return
+and safe recovery to a trusted login. Lead owns the FreeBSD ARM64
+follow-up on draft PR498 from `3aadc01bd`. Use the authorized disposable
+identity, guest-generated password and stock OS authentication. Check
+whether stock vt can commit a same-session switch with the guard held.
+Where that cannot be established, refuse release. Exercise a live
+Xorg/FVWM session, denied and successful authentication, death of the
+authenticated authority, complete graphical loss and stock console
+login on the still-locked terminal. Require kernel refusal at each
+boundary, verify the prompt's OS owner and keyboard response, interrupt
+login and check recovery again. Keep prompt, authenticated session
+and graphical return evidence separate. No real users, host seat,
+installed changes, forced production logout, new provider, merge or
+secure readiness. No password leaves the guest.
+
+Reuse the graphical trial's admission, runner, limits and review
+gates below, with one new isolated overlay. Lead owns
+`builddir/r1-guard-recovery-20261217` and guest scratch. Retain
+compact source and evidence through review, retire only the verified
+idle child disk. One diagnosed correction per failing stage, stop
+on unexplained repeat. Codex CLI 0.178.0-alpha.5, `temper_reviewer`
+selected, backend unconfirmed.
+
+## R1 graphical seat failure trial — #225
+
+The [FreeBSD Xorg/FVWM trial](verification/VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md)
+reproduced an incomplete release on ARM64. The guard held through
+the loss of FVWM, its managed client and Xorg. Killing the release
+worker after it cleared the switch lock left a privileged activation
+free to return to the session without a new PAM decision. The guard
+image could remain visible while the session was active. Explicit
+repaint worked. The virtual keyboard lacked a working Xorg input
+path even on the unlocked desktop. Both groups finished, the second
+with one diagnostic correction. The guest stopped and the private
+overlay was retired with all seven parents unchanged.
+
+[Reject this release sequence](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#graphical-release-result).
+Require OS enforcement through the entire return or recovery to a
+fresh trusted login, positive device input controls and verified
+display restoration. Keep #225 open. Installed behavior is unchanged.
+
+Cam continued the approved disposable FreeBSD ARM64 seat and PAM
+trial on December 17. Lead owns this coupled experiment on PR498 from
+`f3444df42`. Use real framebuffer Xorg, this revision's FVWM core
+and an unprivileged managed window. Observe the original display,
+guard, input where available, controller loss before and after clearing
+the switch lock, authenticated return and loss of all graphical
+processes. Require real stock PAM and a live session for the ordinary
+return. Record observed gaps and unknown outcomes separately. No
+personal credentials, host seat, real users, new authentication scheme,
+installed changes, release adoption, secure readiness or merge.
+
+Use the verified prepared FreeBSD 15.1 ARM64 backing chain from
+the PR481 lab read-only and a restricted private HVF overlay with
+independent SSH recovery, two CPUs and 2 GiB. Lead owns
+`builddir/r1-graphical-seat-20261217` and matching guest scratch.
+Require capacity admission, 416 GiB aggregate storage preflight and
+200 GiB reserve. Bound a private disk to 16 GiB, guest work to 4 GiB
+and host sources and observations to 256 MiB. Retain compact receipts,
+scripts and diagnostics through review. Retire only owned stopped
+overlays after identity, reference and open-file checks. Allow 180
+seconds for capacity, 240 for boot, 600 for build, 180 per scenario
+group, one diagnosed correction per failing stage, then stop on
+unexplained repeat. Preserve failure results. Require source and
+evidence checks, unchanged contracts, links, whitespace, make check,
+lint and separate signed review. Codex CLI 0.178.0-alpha.5,
+`temper_reviewer` selected, backend unconfirmed.
+
+## R1 OS seat authority trial — #225
+
+The [FreeBSD ARM64 console trial](verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.md)
+retained the kernel switch restriction after both controllers died,
+after verifier death and after authentication denial. Fresh stock PAM
+success allowed return to the same live OS session. The same password
+could not release a lost session through the supervisor. See the
+[receipts](verification/VERIFICATION-2026-12-17-FREEBSD-SEAT.json)
+and [remaining gates](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#freebsd-seat-candidate).
+Require graphical isolation and safe release through supervisor loss
+before adoption. No actual Xorg or FVWM failure tested. Keep #225 open,
+manual Lock unconfirmed, automatic lock and installed clipboard capture
+off and coordinated suspend refused. The guest account was removed.
+The VM stopped and its disk and duplicate image were retired. Retain
+the 2.1 MiB of job evidence and scripts through review.
+
+Cam requested an authority independent of all desktop processes
+and approved kernel console isolation and real stock authentication
+with one temporary unprivileged identity and a guest-generated
+password in a disposable FreeBSD ARM64 VM on December 17.
+Lead owns this coupled experiment on PR498 from `83d21a502`.
+Test the native vt switch lock with an independent recovery channel.
+Contrast ordinary switching with a prelocked text VT. Kill the
+desktop-side fixture and controller. Check kernel refusal after
+closing the guard terminal and after verifier failure. Require
+stock PAM rejection and success, current account and original live
+login checks before release, observed return and refusal on login loss.
+No personal credentials, host console, real user sessions, new
+authentication scheme, other guests, installed change, secure readiness,
+power action, provider adoption or merge. A console test does not
+establish Xorg or physical seat protection.
+
+Use the pinned offline QEMU FreeBSD 15.1 ARM64 runner with HVF,
+two CPUs and 4 GiB, one guest at a time. Require capacity admission
+and storage preflight with a 416 GiB aggregate ceiling and 200 GiB
+free reserve. Allow 180 seconds for capacity, 240 to boot, 120 to
+compile and exercise, then at most one diagnosed correction and
+affected rerun. Stop on unexplained repeat. Lead owns
+`builddir/r1-seat-freebsd-20261217` and guest job scratch. Limit
+each job to one runner image (64 GiB physical cap), pinned inputs
+and 32 MiB trial evidence. Keep compact receipts, sources and failure
+diagnostics through #225 review. Retire stopped disposable disks and
+duplicate image inputs after checking ownership and references.
+Require unchanged release and build contracts, link, whitespace,
+`make check`, lint, signed candidate and separate review. Codex CLI
+0.178.0-alpha.5, `temper_reviewer` selected, backend unconfirmed.
+
+## R1 independent lock authority trial — #225
+
+The [native holder trial](verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.md)
+preserved a private Xvfb cover and both grabs after either process
+died. The last death exposed the test desktop without approval.
+[All 15 cases](verification/VERIFICATION-2026-12-17-LOCK-AUTHORITY.json)
+matched expectations. Verifier decisions were synthetic. Reject
+this as sole enforcement. The [next gate](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#independent-holder-and-return-decision)
+requires an independent OS seat owner and a same-login authenticated
+return after total client loss. No installed change. Keep #225 open,
+manual Lock unconfirmed, automatic lock and installed capture off
+and coordinated suspend refused. The lab is stopped.
+
+Cam continued the independent enforcement and authenticated return
+question on December 17. Lead owns the coupled native fixture, evidence
+and integration on draft PR498 from `5d53d8006`. Determine whether an
+independent holder can preserve the same cover and input grabs through
+process failure. Require a current attempt and a separate verifier
+before release, then observe return to the original private display.
+Contrast single and redundant holders, kill each role, lose all holders,
+check contention, reject stale, failed, incomplete and missing evidence.
+Record actual coverage, loss, recovery and what remains unproven.
+Use synthetic verifier decisions only. No login credentials, new user
+authentication, installed protocol, production readiness, host display,
+power actions, privileged seat changes, release change or merge.
+
+Use one private Linux ARM64 Xvfb group in the stopped #225 hook lab
+(two CPUs, 2 GiB). Lead retains inputs, diagnostics and results under
+`builddir/r1-lock-authority-20261217` and guest
+`/tmp/r1-lock-authority-20261217` through #225 review, at most 32 MiB
+per side. Check space and return the lab to stopped. Allow 120 seconds
+per compile or group, one diagnosed correction per failure, then stop
+on repeat. Require a real single-owner loss control before accepting the
+candidate, source and link checks, unchanged contracts, whitespace,
+`make check`, lint and separate signed review. Codex CLI 0.178.0-alpha.5,
+`temper_reviewer` selected, backend unconfirmed.
+
+## R1 native screensaver trial — #225
+
+The [uninstalled prototype](verification/VERIFICATION-2026-12-17-NATIVE-SAVER.md)
+passed both private display groups after one correction each. Keep
+server blanking as the default. Input dismissed the fill, the manual
+fixture stayed unconfirmed and suspend was refused. All 75 sampled
+pixels matched. No continuous coverage or lock qualification. The
+next protection decision needs a concrete independent provider.
+The hook lab is stopped. Retain the initial failures, control and
+[source-bound results](verification/VERIFICATION-2026-12-17-NATIVE-SAVER.json)
+through review.
+
+Cam selected the [saver experiment](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#proposed-next-experiment)
+on December 17. Lead owns the coupled prototype, private displays
+and integration on PR498 from `be87882f5`. A session user should see
+an opaque idle fill and return on activity without a credential prompt
+or protected status. Compare server blanking and the uninstalled
+native client on Linux ARM64 Xvfb and dummy Xorg. Check real idle,
+forced activation, wake, competing ownership, renderer loss, explicit
+fixture Lock, unchanged timeout and four layouts. Record observed
+pixel coverage, response times, resource use, dependencies and cleanup.
+No real display, authentication, power actions, new installed code,
+secure readiness, automatic lock, other platforms or merge.
+
+Use only the stopped #225 hook lab (two CPUs and 2 GiB) and, if
+needed, the drawing build lab (two CPUs and 3 GiB), serially. Reuse
+the PR488 installation after hash verification. Lead retains sources,
+logs and compact results in `builddir/r1-native-saver-20261217` and
+guest `/tmp/r1-native-saver-20261217` through #225 review. Limit
+new output to 128 MiB per side, check free space and return labs
+to stopped. Allow 120 seconds per build or display and one diagnosed
+correction per failing group. Stop on unexplained repeat. Require
+guest receipts, link and contract checks, lint, `make check`, whitespace
+and separate signed review. Codex CLI 0.178.0-alpha.5, select
+`temper_reviewer` for review, backend unconfirmed.
+
+The first Xvfb run reached external activation but timed out on
+the combined pixel and geometry check. Preserve the failed receipt.
+Use one isolated Xvfb control with the unchanged binary and no WM
+to distinguish mapping, geometry and pixel values before correction.
+Same lab, limits and evidence location, 30 seconds.
+
+## R1 native screensaver and lock evaluation — #225
+
+The [architecture evaluation](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md)
+recommends testing an optional native saver against server blanking
+on a private Linux display. See the trial above. An X client's grabs
+end on disconnect. A locker still needs independent protection and
+same-attempt coverage, loss and authenticated return evidence. No
+reviewed platform path supplies all three. Preserve explicit manual
+Lock with protection unconfirmed, idle locking disabled, coordinated
+suspend refused and installed clipboard capture off. No change to
+the R1 release contract or the later agent interaction trials.
+
+On December 17 Cam paused KEYSTORE-01 under [#74](https://github.com/gonz0w/fvwm-x/issues/74)
+at [draft PR497](https://github.com/gonz0w/fvwm-x/pull/497), signed
+`158f85d24`. The [sealed handoff evidence](https://github.com/gonz0w/fvwm-x/blob/158f85d243a628c40949f594fc21cc4a9a748e0f/dev-docs/verification/VERIFICATION-2026-12-17-KEYSTORE-HANDOFF.md)
+records 28 synthetic cases. Preserve its inputs and receipts. On
+resumption, resolve safe readmission after unconfirmed cleanup,
+trusted entry, recovery display and #225 continuity. Keep storage off.
+Clipboard remains the first consumer. Password and certificate tools
+are potential future consumers. No new consumer or agent access is
+approved. Both issues remain open.
+
+Cam selected [LOCK-01](https://github.com/gonz0w/fvwm-x/issues/225)
+for architecture evaluation only. This reopens the design question
+parked after PR488. Lead owns `codex/r1-native-lock-architecture`
+from `d4f2984d8`. Compare the current external path, native saver,
+isolated X11 locker and OS session boundary on Linux, FreeBSD and
+OpenBSD. Establish what a person can rely on when walking away,
+from idle through manual lock, display changes, loss and return.
+Trace the existing session and clipboard gates. Require a recommendation,
+failure walkthrough, per-platform evidence gaps and a finite next test.
+No real display, credentials, authentication implementation, power
+actions, provider selection, changes to defaults, runtime or merge.
+
+Use existing lab records, source and platform manuals, contract and
+link checks, `make check`, lint, whitespace and separate signed review.
+One source comparison and one review correction if needed. Stop for
+unclear authority or unresolved evidence. No generated lab assets.
+Codex CLI 0.178.0-alpha.5, lead integrates the technical evaluation,
+`temper_reviewer` selected for separate review, backend unconfirmed.
+
 ## Active R1 priority — finish product code before late polish
 
 Maintainer direction: finish the accepted R1 product implementation and

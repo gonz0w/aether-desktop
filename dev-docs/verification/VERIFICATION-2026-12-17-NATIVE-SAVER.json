@@ -1,0 +1,383 @@
+{
+  "issue": 225,
+  "profile": "Linux ARM64 private X servers",
+  "install_manifest_sha256": "e60c35a036c821e14ff0ee1be00a43827df323841f54ce94e97f0626b42a35fd",
+  "source_sha256": {
+    "a": {
+      "archive": "6f34a4e78683567747bf5fc77dc1b9be009814c25efbd9de4195dd1ecf83db03",
+      "manifest": "0a16bd2b366ae5d6726cc3e3fe4a599f95b431c03d51544b63af2b01858c2b7f",
+      "renderer": "f7bc1f4884312cb7486d3ab3380b1ad3d4509a96c917a2a2ca9062e532843098",
+      "driver": "65171a92ba8592c4ae10c1a3f95f7bd1175869277ddf2b3a1e536c87e5f41139"
+    },
+    "b": {
+      "archive": "a88126e26969071bc816d69171eaef6c24bcae169766da2170ab033207dcf9fb",
+      "manifest": "5068a329486b48a411d4b17d925c08e8fb7abc96f03f9c6200e1f5064dffac17",
+      "renderer": "f7bc1f4884312cb7486d3ab3380b1ad3d4509a96c917a2a2ca9062e532843098",
+      "driver": "6a2cd4b36133055e13b7468d17e29f961909a3b52fa8acf12b28b86df3a323c4"
+    },
+    "c": {
+      "archive": "6f4ab275b8f1a3b62257b232d0996f572d89a83d57e7c151c573ff9ae224a477",
+      "manifest": "913ea385d6a1e8d14eb8ebe58d45bc23720c2340b5f2345c4d406a71075502a3",
+      "renderer": "4c980e068bd1874e4cd08e6625c1bb4ff543ca37534a1b3a821ba580c9cbd8dc",
+      "driver": "b4393a35d8831037b267a351996557eae7308c65087b2ac8e9715065ecc5387b"
+    }
+  },
+  "a_idle": {
+    "status": "failed",
+    "evidence_sha256": "d66398dd5088c4c25b056ecab8ea6421546e8e24da426323836ac87b9ddd4c6f",
+    "reason": "deadline expired while waiting for external saver geometry and fill",
+    "renderer_sha256": "7848fc2bf211b7e52a4453812361d84d8391d75fba9561ae1f17664b8d08570f",
+    "first_misses": []
+  },
+  "b_outputs": {
+    "status": "failed",
+    "evidence_sha256": "d2100621b65bed86c711bdb82297fefc7d66d7cbb44e56e8774ff6a5129c02ee",
+    "reason": "deadline expired while waiting for external saver geometry and fill",
+    "renderer_sha256": "7848fc2bf211b7e52a4453812361d84d8391d75fba9561ae1f17664b8d08570f",
+    "first_misses": [
+      {
+        "mapped": 2,
+        "geometry": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "pixels": [
+          "0x202a31",
+          "0x202a31",
+          "0x142130",
+          "0x142130",
+          "0x142130"
+        ]
+      }
+    ]
+  },
+  "inputs_sha256": {
+    "native-saver": "0c884be8a1ed66959fdefb312d424f03e0f6c5ffb00b47932e9a3bdf05b1a5eb",
+    "fvwm-session": "172af1ecf3396cc636907e8900b2ec19390bbce35fc31660c12693e2af5d3517",
+    "fvwm3": "982bb80595f6495e8653afacbc81b21fffa6da8e055be5b8aed18326cde69023",
+    "FvwmDesktop": "27055e2061948f7a3daa220076b58da5695ea7bb30eb8163ee57bd54d96bc5ea",
+    "FvwmMFL": "b4bd62960b3c0c0cf4348089999dce06881cb6514454d4018326c68e73b3f1bf",
+    "native_saver_live.py": "b4393a35d8831037b267a351996557eae7308c65087b2ac8e9715065ecc5387b",
+    "session_providers_live.py": "aa3fb0174c157f9db85291f4ca4afae75d479249a4e2fecc92888fb7bf400381"
+  },
+  "c_idle": {
+    "status": "passed",
+    "evidence_sha256": "237636107cec4ebc4ed525a3f53d8343893f9c077f73d7bd338a7bed29b8a23f",
+    "cases": {
+      "original": [
+        600,
+        600,
+        1,
+        1
+      ],
+      "server": {
+        "activation_ms": 1037.85,
+        "idle_ms": 1038,
+        "kind": 0,
+        "wake_ms": 0.235
+      },
+      "restored": [
+        600,
+        600,
+        1,
+        1
+      ],
+      "server_forced": {
+        "kind": 0,
+        "activation_ms": 0.087,
+        "wake_ms": 0.198
+      },
+      "ready_ms": 51.686,
+      "competitor": "BadAccess",
+      "native": {
+        "activation_ms": 1020.422,
+        "idle_ms": 1021,
+        "kind": 2,
+        "coverage": {
+          "rect": [
+            0,
+            0,
+            1440,
+            1000
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 5,
+          "incomplete_samples": 0
+        },
+        "before": {
+          "rss_kib": 2380,
+          "voluntary": 23,
+          "involuntary": 0,
+          "scheduled_ns": 1040291
+        },
+        "after": {
+          "rss_kib": 2380,
+          "voluntary": 23,
+          "involuntary": 0,
+          "scheduled_ns": 1040291
+        },
+        "settled": {
+          "rect": [
+            0,
+            0,
+            1440,
+            1000
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 5,
+          "incomplete_samples": 0
+        },
+        "wake_ms": 0.531
+      },
+      "native_forced": {
+        "kind": 2,
+        "activation_ms": 8.818,
+        "coverage": {
+          "rect": [
+            0,
+            0,
+            1440,
+            1000
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 5,
+          "incomplete_samples": 0
+        },
+        "wake_ms": 0.601
+      },
+      "manual": {
+        "provider": "xlock",
+        "state": "running",
+        "detail": "Locker running. Protection unconfirmed.",
+        "secure_ready": false
+      },
+      "after_death": {
+        "state": 1,
+        "kind": 0
+      }
+    },
+    "harness": {
+      "adopted": {
+        "FvwmBacker": 1,
+        "FvwmDesktop": 1,
+        "FvwmEvent": 2,
+        "FvwmMFL": 1,
+        "FvwmButtons": 1,
+        "xlock": 1
+      },
+      "driver": 0,
+      "wall": 4.065,
+      "cpu": 0.4715,
+      "limit": "max 0"
+    },
+    "suspend": [
+      "unavailable",
+      "unavailable"
+    ],
+    "fixture": "one xlock started, released, exited-absent",
+    "pixel_reads": 15
+  },
+  "c_outputs": {
+    "status": "passed",
+    "evidence_sha256": "b04197fdf2ceb6bcd93b6720fd2844fb60e17f8c6412ea3e509b114030d5d3b7",
+    "cases": {
+      "original": [
+        600,
+        600,
+        1,
+        1
+      ],
+      "ready_ms": 52.767,
+      "competitor": "BadAccess",
+      "forced": {
+        "kind": 2,
+        "activation_ms": 8.162
+      },
+      "after_death": {
+        "state": 1,
+        "kind": 0
+      },
+      "restored": [
+        600,
+        600,
+        1,
+        1
+      ]
+    },
+    "harness": {
+      "adopted": {
+        "FvwmBacker": 1,
+        "FvwmDesktop": 1,
+        "FvwmEvent": 2,
+        "FvwmMFL": 1,
+        "FvwmButtons": 1
+      },
+      "driver": 0,
+      "wall": 1.782,
+      "cpu": 0.5739,
+      "limit": "max 0"
+    },
+    "layouts": [
+      {
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "override": true,
+        "pixel": "142130",
+        "points": 5,
+        "incomplete_samples": 0,
+        "label": "initial",
+        "monitors": {
+          "DUMMY0": [
+            0,
+            0,
+            1920,
+            1080,
+            true
+          ]
+        },
+        "observed_ms": 26.197,
+        "settled": {
+          "rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 5,
+          "incomplete_samples": 0
+        }
+      },
+      {
+        "rect": [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        "override": true,
+        "pixel": "142130",
+        "points": 10,
+        "incomplete_samples": 0,
+        "label": "extend",
+        "monitors": {
+          "DUMMY0": [
+            0,
+            0,
+            1920,
+            1080,
+            true
+          ],
+          "DUMMY1": [
+            1920,
+            0,
+            1280,
+            1024,
+            false
+          ]
+        },
+        "observed_ms": 54.711,
+        "settled": {
+          "rect": [
+            0,
+            0,
+            3200,
+            1080
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 10,
+          "incomplete_samples": 0
+        }
+      },
+      {
+        "rect": [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        "override": true,
+        "pixel": "142130",
+        "points": 10,
+        "incomplete_samples": 0,
+        "label": "primary",
+        "monitors": {
+          "DUMMY1": [
+            1920,
+            0,
+            1280,
+            1024,
+            true
+          ],
+          "DUMMY0": [
+            0,
+            0,
+            1920,
+            1080,
+            false
+          ]
+        },
+        "observed_ms": 31.009,
+        "settled": {
+          "rect": [
+            0,
+            0,
+            3200,
+            1080
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 10,
+          "incomplete_samples": 0
+        }
+      },
+      {
+        "rect": [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        "override": true,
+        "pixel": "142130",
+        "points": 5,
+        "incomplete_samples": 0,
+        "label": "remove",
+        "monitors": {
+          "DUMMY0": [
+            0,
+            0,
+            1920,
+            1080,
+            true
+          ]
+        },
+        "observed_ms": 47.101,
+        "settled": {
+          "rect": [
+            0,
+            0,
+            1920,
+            1080
+          ],
+          "override": true,
+          "pixel": "142130",
+          "points": 5,
+          "incomplete_samples": 0
+        }
+      }
+    ],
+    "pixel_reads": 60
+  }
+}

@@ -471,6 +471,10 @@ func (d *Controller) pollJobs() {
 				d.finishClipboardView(result)
 				continue
 			}
+			if result.key == "sleep-status" {
+				d.finishSleepStatus(result)
+				continue
+			}
 			if result.key == "locker-status" {
 				d.finishLockerStatus(result)
 				continue

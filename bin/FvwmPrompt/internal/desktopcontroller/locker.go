@@ -29,15 +29,26 @@ type lockerStatus struct {
 	current  sessionservice.Snapshot
 }
 
-// Only the parent sees its child exit. Read status while it runs, without
-// taking the single interactive request slot or resubmitting a mutation.
+// At login the first status can precede the owner's asynchronous probe.
+// Its placeholder uses the session generation until discovery completes.
+func awaitingDiscovery(s *sessionservice.Snapshot) bool {
+	return s.Locker.State == "unavailable" && s.Locker.Generation == s.Generation
+}
+
+// Read status without taking the interactive slot or replaying a mutation.
 func (d *Controller) checkLockerStatus(now time.Time) {
 	s := d.session.snapshot
-	if s == nil || !d.ready || d.session.work != nil || now.Before(d.session.nextLockerCheck) ||
-		(s.Locker.State != "running" && s.Locker.State != "starting") {
+	if s == nil || !d.ready || d.session.work != nil || now.Before(d.session.nextLockerCheck) {
 		return
 	}
-	d.session.nextLockerCheck = now.Add(2 * time.Second)
+	if awaitingDiscovery(s) && d.system == "Linux" && d.session.discoveryChecks < 25 {
+		d.session.discoveryChecks++
+		d.session.nextLockerCheck = now.Add(time.Second)
+	} else if s.Locker.State == "running" || s.Locker.State == "starting" {
+		d.session.nextLockerCheck = now.Add(2 * time.Second)
+	} else {
+		return
+	}
 	d.submit("locker-status", func(ctx context.Context) (any, error) {
 		ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 		defer cancel()
@@ -53,8 +64,15 @@ func (d *Controller) finishLockerStatus(result job) {
 	s := d.session.snapshot
 	// A newer interactive reply, owner or attempt supersedes this read.
 	if !ok || result.err != nil || d.closed || d.session.work != nil ||
-		s == nil || s != status.observed || s.Generation != status.current.Generation ||
-		s.Locker.Generation != status.current.Locker.Generation {
+		s == nil || s != status.observed || s.Generation != status.current.Generation {
+		return
+	}
+	if awaitingDiscovery(s) && !awaitingDiscovery(&status.current) {
+		d.adoptSession(status.current)
+		d.showSession()
+		return
+	}
+	if s.Locker.Generation != status.current.Locker.Generation {
 		return
 	}
 	l := status.current.Locker

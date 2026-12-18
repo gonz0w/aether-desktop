@@ -13,6 +13,9 @@
 #include "libs/cJSON.h"
 #include "session_bus_guardian.h"
 #include "file_manager_bus.h"
+#include <poll.h>
+#include <sys/stat.h>
+#include <fcntl.h>
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -613,6 +616,21 @@ static const char *power_refusal(const char *permission)
 	return "failed";
 }
 
+/* FD3 is the read side of the original owned locker's lifetime pipe.
+ * Only its direct waiter retains a writer. Data, EOF, a missing descriptor
+ * or an error refuses submission. This is sequencing, not secure readiness.
+ */
+static bool suspend_locker_live(void)
+{
+	struct stat info;
+	struct pollfd gate = {.fd = 3, .events = POLLIN};
+	int flags = fcntl(3, F_GETFL);
+
+	return flags >= 0 && (flags & O_ACCMODE) == O_RDONLY &&
+	    fstat(3, &info) == 0 && S_ISFIFO(info.st_mode) &&
+	    poll(&gate, 1, 0) == 0;
+}
+
 static const char *power_request(DBusConnection *connection,
 	const struct power_observation *observed, size_t action,
 	const char **detail)
@@ -625,7 +643,8 @@ static const char *power_request(DBusConnection *connection,
 	dbus_error_init(&error);
 	*detail = "power_message_failed";
 	message = dbus_message_new_method_call(observed->owner, POWER_PATH,
-		POWER_INTERFACE, action == 0 ? "PowerOff" : "Reboot");
+		POWER_INTERFACE, action == 0 ? "PowerOff" :
+		action == 1 ? "Reboot" : "Suspend");
 	if (!message)
 		goto out;
 	dbus_message_set_auto_start(message, FALSE);
@@ -635,6 +654,12 @@ static const char *power_request(DBusConnection *connection,
 	/* Once submitted, loss/timeout/malformed replies cannot prove no action.
 	 * No error causes a native fallback or automatic replay.
 	 */
+	if (action == 2 && !suspend_locker_live())
+	{
+		state = "unavailable";
+		*detail = "owned_locker_lost_before_suspend";
+		goto out;
+	}
 	state = "outcome-unconfirmed";
 	*detail = "power_request_outcome_unconfirmed";
 	reply = dbus_connection_send_with_reply_and_block(connection, message,
@@ -692,9 +717,11 @@ static int power_main(int argc, char **argv)
 	if (request)
 	{
 		if (strcmp(argv[2], "poweroff") != 0 &&
-		    strcmp(argv[2], "reboot") != 0)
+		    strcmp(argv[2], "reboot") != 0 &&
+		    strcmp(argv[2], "suspend") != 0)
 			goto out;
-		action = strcmp(argv[2], "reboot") == 0 ? 1 : 0;
+		action = strcmp(argv[2], "suspend") == 0 ? 2 :
+			strcmp(argv[2], "reboot") == 0 ? 1 : 0;
 		if (!text_valid(argv[3], 255) || argv[3][0] != ':' ||
 		    !dbus_validate_bus_name(argv[3], NULL) ||
 		    strlen(argv[4]) != 32 ||

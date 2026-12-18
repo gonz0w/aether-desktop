@@ -40,6 +40,7 @@ type sessionControl struct {
 	message          string
 	lastNotification uint32
 	nextLockerCheck  time.Time
+	discoveryChecks  int
 	logout           *sessionLogout
 	confirmation     *sessionConfirmation
 }
@@ -115,7 +116,14 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 	if d.session.work != nil {
 		return errors.New("A session request is pending; refresh after it finishes")
 	}
+	automatic := verb == "auto-lock"
+	if automatic {
+		verb = "lock"
+	}
 	request := sessionservice.RequestMessage{Version: sessionservice.Version, Verb: verb}
+	if automatic {
+		request.LockProvider = "xsecurelock"
+	}
 	if verb == "notify-failure" {
 		request.Verb = "notify"
 	}
@@ -153,7 +161,19 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 		}
 		request.NotificationID = d.session.lastNotification
 	}
+	suspend := verb == "suspend"
+	// Preserve the parent refusal for portable and non-XSecureLock sessions.
+	// Never repurpose an existing manual lock as a suspend confirmation.
+	coordinate := suspend && d.sessionAction(verb).allowed
+	if suspend && !coordinate && d.session.snapshot.Power.Provider == "login1" && d.session.snapshot.Locker.Provider == "xsecurelock" {
+		return errors.New("Suspend requires an available locker and login1 permission")
+	}
 	if !d.submit("session-services", func(ctx context.Context) (any, error) {
+		if coordinate {
+			ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+			defer cancel()
+			return lockThenSuspend(ctx, request, sessionservice.Request)
+		}
 		ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 		defer cancel()
 		reply, err := sessionservice.Request(ctx, request)
@@ -239,6 +259,16 @@ func (d *Controller) finishSessionRequest(result job) {
 			d.session.message = "Preferences saved; live owner observed. Bus policy applies at next login."
 		default:
 			d.session.message = "Session status observed; application launch does not imply readiness."
+		}
+	}
+	if work.verb == "power-probe" && valid && d.auto.mode != "" && (d.auto.monitor == nil || d.auto.mode == "login1" && !d.auto.sleep && d.auto.sequence == "") {
+		d.auto.stop()
+	}
+	if work.verb == "suspend" {
+		if valid && reply.Outcome == "requested" {
+			d.auto.refreshPower = true
+		} else if work.record == nil {
+			fallback = "Suspend was not confirmed. Check Session and services before trying again."
 		}
 	}
 	if work.verb == "lock" && work.record == nil && failed {
@@ -349,6 +379,9 @@ func (d *Controller) showSession() error {
 	for _, row := range d.sessionProviderRows() {
 		add(row)
 	}
+	if status := d.auto.status(); status != "" {
+		add(status)
+	}
 	if d.session.message != "" {
 		add(d.session.message)
 	}
@@ -383,7 +416,7 @@ func (d *Controller) showSession() error {
 		lines = append(lines, `Button continue "Log out..." F3`, "Command "+prefix+"logout")
 	}
 	lines = append(lines, "Line expand", `Button continue "Probe power" F8`, "Command "+prefix+"power-reprobe")
-	for _, action := range []string{"lock", "poweroff", "reboot"} {
+	for _, action := range []string{"lock", "poweroff", "reboot", "suspend"} {
 		if d.sessionAction(action).allowed {
 			lines = append(lines, "Button continue "+quote(title(action)), "Command "+prefix+action)
 		}
@@ -430,7 +463,7 @@ func (d *Controller) sessionPanelControl(argument string) error {
 		return d.startSessionRequest("reprobe", nil)
 	case "power-reprobe":
 		return d.startSessionRequest("power-probe", nil)
-	case "poweroff", "reboot":
+	case "poweroff", "reboot", "suspend":
 		return d.confirmSessionAction(words[3])
 	case "lock":
 		d.lock()

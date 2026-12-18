@@ -1004,8 +1004,11 @@ session, press Super+L again. If the display stays blank, check the
 locker instructions before typing a password. Some lockers, including
 slock, accept input without displaying a prompt.
 No decorative lock window is presented as a security boundary.
-FVWM does not start a locker when the desktop is idle. Display blanking does
-not establish protection, and an explicit Lock request cannot confirm it.
+On owned Linux Slate sessions, if xsecurelock is the selected locker,
+`fvwm-lock-events` uses XSync IDLETIME to request Lock after 600 seconds.
+Set `FVWM_IDLE_LOCK_SECONDS` in the login environment to 0 to disable idle
+locking, or to 1..86400 for a timeout in seconds. Display blanking does not
+establish protection, and a Lock request cannot confirm it.
 A portable bundled authentication locker remains separate work. Session-menu
 power off and reboot require confirmation; denied requests are reported.
 Log out requests cooperative application shutdown as described below. Restart FVWM reloads it without closing
@@ -1081,8 +1084,8 @@ its callback identity.
   only of that remembered notification. A changed bus/server owner retires it.
 * *Probe power* (F8) rediscovers the fixed power and locker providers. It sends
   no power action and does not create a bus or activate a service.
-* *Lock*, *Poweroff* and *Reboot* buttons appear when their action is request-capable.
-  Poweroff and Reboot open confirmation. Suspend remains unavailable.
+* *Lock*, *Poweroff*, *Reboot* and *Suspend* appear when their action is
+  request-capable. Poweroff, Reboot and Suspend open confirmation.
 * *Log out...* (F3) opens confirmation and starts cooperative logout.
   *Cancel logout* (F4) stops further close requests while cancellation is available.
 * *Close* or Escape dismisses the panel. It does not cancel a logout already
@@ -1124,8 +1127,8 @@ inhibited, inhibitor-blocked
 and challenge-inhibitor-blocked. The menu explains availability, denial,
 authentication, inhibition or unknown state. Only yes permits PowerOff/Reboot.
 Permission and provider identity are checked again before sending
-interactive=false. Unknown or malformed capability replies refuse the action. Authentication and
-inhibitor management are not implemented; no inhibitor is bypassed.
+interactive=false. Unknown or malformed capability replies refuse the action.
+FVWM never bypasses an inhibitor or prompts for system authorization.
 
 Changing session_power first commits the shared preference, then applies it
 through the live owner handshake. The prior capabilities become unavailable
@@ -1160,11 +1163,18 @@ remains available. A Lock request is refused before clipboard capture is
 paused. Use *Probe power* again to discover an available provider, then
 explicitly request Lock.
 
-Coordinated suspend is unavailable. Its typed request is refused before any
-native power command or login1 Suspend method: this slice has no qualified
-secure-lock readiness witness, even when CanSuspend returns yes or a locker is
-running. Authentication, secure readiness, inhibitors and wider service/platform
-qualification remain separately owned.
+On owned Linux sessions with `-Dsession-dbus=enabled`, select `login1` for
+`session_power` in Session settings and use *Probe power* (F8). External sleep
+uses a delay inhibitor and PrepareForSleep to request Lock. If the service is
+unavailable or lost, or the delay times out, the OS may sleep without protection.
+Check *Session and services* for the idle timeout and sleep monitor.
+If sleep monitoring becomes unavailable, restore login1 and press F8
+to retry. Session Suspend requires CanSuspend yes and selected xsecurelock. After
+confirmation it starts normal Lock, then sends noninteractive login1 Suspend
+only after the same live child's startup callback and further checks. Missing
+acknowledgment, stale state or provider loss refuses the request without replay
+or native fallback. The callback does not establish secure readiness or protect
+against crashes. Clipboard capture remains disabled.
 
 === Cooperative logout
 

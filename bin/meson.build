@@ -190,6 +190,25 @@ fvwm_session_bus = executable(
     install_tag: 'session-startup',
 )
 
+# Linux owns XSync idle alarms and the optional login1 delay inhibitor.
+if host_machine.system() == 'linux'
+    lock_events_deps = [summary_depvals['x11'], summary_depvals['xext']]
+    lock_events_args = []
+    if session_dbus.found()
+        lock_events_deps += session_dbus
+        lock_events_args += '-DLOCK_EVENTS_DBUS'
+    endif
+    fvwm_lock_events = executable(
+        'fvwm-lock-events', 'lock_events.c',
+        include_directories: includedirs,
+        dependencies: lock_events_deps,
+        c_args: lock_events_args,
+        install: true,
+        install_dir: fvwm_moduledir,
+        install_tag: 'session-startup',
+    )
+endif
+
 # Browser-lived, file-only X11 clipboard and XDND owner. No bus/toolkit.
 fvwm_file_transfer = executable(
     'fvwm-file-transfer',

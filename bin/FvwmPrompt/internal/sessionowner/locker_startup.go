@@ -96,6 +96,9 @@ func withoutSleepLock(environment []string) []string {
 }
 
 func (state *serviceState) observeLockerExit(err error) {
+	if state.locker != nil {
+		state.locker.closeGate()
+	}
 	state.locker = nil
 	state.snapshot.Locker.State = "exited"
 	state.snapshot.Locker.RetryUnavailable = len(state.plans.Locker) == 0

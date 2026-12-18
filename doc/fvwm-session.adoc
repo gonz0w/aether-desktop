@@ -155,10 +155,10 @@ using an explicit inherited local address or the conventional existing socket.
 It never starts a system bus or activates login1. Bus GetId/GetNameOwner
 identify the bus and unique service owner. The fixed login1 Manager supplies
 CanPowerOff, CanReboot and CanSuspend observations.
-PowerOff/Reboot recheck permission and pinned bus/unique-owner identity, and
+PowerOff, Reboot and Suspend recheck permission and bus/owner identity, and
 send interactive=false only for yes. No, challenge, na, inhibited,
 inhibitor-blocked, challenge-inhibitor-blocked and unknown do not authorize a
-request. Authentication and inhibitor management are outside this provider.
+request. The separate lock monitor handles the sleep delay inhibitor.
 The compiled-disabled helper reports unavailable without libdbus linkage.
 
 Session and its menus report per-action capability and bounded request outcomes.
@@ -168,9 +168,11 @@ Refresh and explicitly probe before deciding whether to request again. The
 existing direct FVWM/external-session native fallback remains usable. Power
 and notification providers have independent failure state.
 
-The FVWM session does not start a locker when the desktop is idle. Display
-blanking does not establish that the desktop is protected. Manual Lock is
-an explicit request and cannot confirm protection.
+On owned Linux Slate sessions with xsecurelock selected, `fvwm-lock-events`
+uses XSync IDLETIME to request Lock after 600 seconds. Set
+`FVWM_IDLE_LOCK_SECONDS` in the login environment to 0 to disable idle locking,
+or 1..86400 to set the timeout in seconds. Display blanking and Lock requests
+do not confirm protection.
 
 In Slate, press Super+L or choose *Lock* in the Session menu. To return,
 wake the display and enter your account password in the locker, then press
@@ -213,11 +215,16 @@ callbacks leave startup unconfirmed. The observation expires with the child.
 Neither the callback nor process lifetime establishes continuous protection
 or authenticated unlock. Clipboard capture stays disabled.
 
-Coordinated suspend is explicitly unavailable. The parent refuses it before
-constructing a native power request or sending a Suspend method, regardless of
-backend capability or a running locker. This slice has no qualified positive
-secure-lock witness, authentication implementation or inhibitor coordination.
-See *FvwmDesktop*(1) for controls and *FvwmMFL*(1) for the typed public operations.
+With `-Dsession-dbus=enabled`, select `login1` for `session_power` in Session
+settings and use *Probe power* (F8). External sleep uses a delay inhibitor and
+PrepareForSleep to request Lock. If the service is unavailable or lost, or the
+delay times out, the OS may proceed without protection. Session Suspend requires
+CanSuspend yes and selected xsecurelock. After confirmation, it starts normal
+Lock and sends noninteractive login1 Suspend only after the same live child's
+startup callback and further checks. Missing acknowledgment, stale state or
+provider loss refuses the request without replay or native fallback. Secure
+readiness remains false; the callback gives no crash guarantee. Clipboard capture
+stays disabled. See *FvwmDesktop*(1) and *FvwmMFL*(1) for controls and operations.
 Full service, platform, physical-lock and release acceptance remain separate.
 
 == PRIVATE OWNER CONTROL

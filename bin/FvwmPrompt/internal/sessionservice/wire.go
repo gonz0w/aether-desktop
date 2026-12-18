@@ -190,10 +190,11 @@ func (r Reply) matchesResult(m RequestMessage) bool {
 	case "close":
 		return r.Outcome == "closed" && r.NotificationID == m.NotificationID
 	case "lock":
-		return r.Outcome == "started" && r.Status.Locker.State == "running"
+		return r.Outcome == "started" && r.Status.Locker.State == "running" &&
+			(m.LockProvider == "" || r.Status.Locker.Provider == m.LockProvider)
 	case "power-probe":
 		return r.Outcome == r.Status.Power.State && (r.Outcome == "ready" || r.Outcome == "unavailable" || r.Outcome == "failed")
-	case "poweroff", "reboot":
+	case "poweroff", "reboot", "suspend":
 		switch r.Outcome {
 		case "requested", "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
 			return r.Outcome == r.Status.Power.State && r.Status.Power.Generation == m.ProviderGeneration

@@ -493,6 +493,7 @@ func Run(input Config) int {
 		request.ctx = jobCtx
 		identity, count := services.identity, len(services.ids)
 		power, plans := services.snapshot.Power, services.plans
+		locker := services.locker
 		clip := services.clipboard
 		go func() {
 			if sessionservice.IsClipboardVerb(request.message.Verb) {
@@ -506,7 +507,7 @@ func Run(input Config) int {
 				}
 			}
 			if request.message.Verb == "power-probe" || sessionservice.IsPowerVerb(request.message.Verb) || request.message.Verb == "lock" {
-				result <- runProviderJob(request, cfg, power, plans)
+				result <- runProviderJob(request, cfg, power, plans, locker)
 			} else {
 				result <- runServiceJob(request, cfg, identity, count)
 			}

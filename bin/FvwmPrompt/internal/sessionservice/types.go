@@ -76,6 +76,7 @@ type RequestMessage struct {
 	Summary            string                 `json:"summary,omitempty"`
 	Body               string                 `json:"body,omitempty"`
 	NotificationID     uint32                 `json:"notification_id,omitempty"`
+	LockProvider       string                 `json:"lock_provider,omitempty"`
 	ProviderGeneration string                 `json:"provider_generation,omitempty"`
 	Clipboard          *clipboard.Request     `json:"clipboard,omitempty"`
 	ClipboardPage      *clipboard.PageRequest `json:"clipboard_page,omitempty"`
@@ -130,6 +131,9 @@ func (r RequestMessage) Validate() error {
 	}
 	if r.Verb != "configure" && r.Config != nil || r.Verb != "notify" && (r.Summary != "" || r.Body != "") || r.Verb != "close" && r.NotificationID != 0 {
 		return errors.New("fields do not belong to session verb")
+	}
+	if r.LockProvider != "" && (r.Verb != "lock" || r.LockProvider != "xsecurelock") {
+		return errors.New("invalid lock provider constraint")
 	}
 	if IsPowerVerb(r.Verb) {
 		if !Identity(r.ProviderGeneration) {

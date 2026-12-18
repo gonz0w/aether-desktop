@@ -1342,8 +1342,8 @@ callback was received within five seconds. An absent field means no such
 observation. Neither callback nor exit proves authenticated unlock.
 The parent retains its actual locker across desktop/controller and ordinary WM
 Restart, refuses duplicates while pending/running and does not terminate it on
-request loss, deadline or WM exit. Coordinated suspend remains unavailable
-before any command or Suspend method, including when CanSuspend returns yes.
+request loss, deadline or WM exit. Secure readiness remains false; startup does
+not guarantee protection against crashes.
 
 Without a known portable owner, the result reports unavailable with
 `service_lifecycle: false`; direct/custom and external XSMP paths remain usable.
@@ -1366,7 +1366,14 @@ The exact session targets are `session-status`, `session-reprobe`,
 `power-reprobe`, `poweroff`, `reboot`, `suspend` and `lock`. `power-status`
 observes the retained parent status; `power-reprobe` explicitly rediscovers the
 fixed providers without issuing a power action. `lock` requests the fixed parent
-locker. `suspend` produces an explicit secure-readiness refusal.
+locker. On owned Linux sessions, `suspend` requires login1 CanSuspend yes and
+selected xsecurelock. It starts normal Lock and sends noninteractive login1
+Suspend only after the same live child's startup callback and further checks.
+Missing acknowledgment, stale state or provider loss refuses the request without
+replay or native fallback. External sleep uses a delay inhibitor and
+PrepareForSleep when available; service loss or timeout can allow sleep without
+protection. Configure `session_power` as login1 in Session settings and use
+*Probe power* (F8); this requires `-Dsession-dbus=enabled`.
 
 An older session parent may omit the locker provider. Older clients with
 strict private decoders can reject replies containing the new field.

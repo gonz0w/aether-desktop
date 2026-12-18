@@ -65,6 +65,44 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 Linux automatic Lock and Suspend — #225
+
+[Installed verification](verification/VERIFICATION-2026-12-18-AUTOMATIC-LOCK.md)
+passed twice on idle, once on external sleep preparation and once
+from the confirmed Session menu. The final check required no F8
+after login. Four PAM returns reached the original window. A missing
+locker lifetime pipe and competing grabs each prevented submission.
+The private login1 fixture received exactly one Suspend. No machine
+slept. Both Linux labs stopped after account cleanup. Focused Go
+tests, native helper builds, Linux vet and rendered manuals passed.
+Keep #225 open for physical resume and wider provider qualification.
+
+On December 18 Cam replaced the December 14 idle restriction for
+XSecureLock on the owned Linux desktop. Enable practical idle and
+pre-sleep locking, disclose the limits and block FVWM suspend on
+locker failure. The earlier rule required continuous protection,
+which a startup report cannot prove. The new policy accepts that
+report for sequencing only. Keep secure readiness false, installed
+capture off and other providers and platforms unchanged.
+
+Lead owns the continuation of PR499 from 85e291ef2. A Slate user
+must be able to leave the desktop idle, unlock it, confirm Suspend
+with login1 and return to the running desktop. Handle external
+PrepareForSleep with a delay inhibitor when available. Test the
+real installed desktop and locker, idle reset, denial or missing
+acknowledgment, successful ordering, resume and repeat. Review the
+menu, confirmation, feedback and rendered instructions. No host
+power actions, personal logins, release or physical sleep claims.
+
+Use the two existing Linux labs serially, same resource limits as
+the manual check, private X and login1 fixture, 120 seconds per
+check and one diagnosed correction per failure. Stop on unexplained
+repeat. Lead owns up to 384 MiB each under
+`builddir/r1-auto-lock-20261218` and guest
+`/tmp/r1-auto-lock-20261218` through review. Preserve evidence,
+restore stopped labs, run focused Go and native checks, repository
+checks, separate review and signed delivery.
+
 ## R1 installed desktop Lock and return — #225
 
 [Installed check](verification/VERIFICATION-2026-12-18-MANUAL-DESKTOP-LOCK.md)

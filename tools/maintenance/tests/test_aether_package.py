@@ -65,6 +65,10 @@ class StageTests(unittest.TestCase):
         self.stage = self.root / 'stage'
         self.stage.mkdir()
         self.plan = package.plan()
+        self.dependencies = [
+            {'name': spec.split()[0], 'version': '2.1.12-stable'}
+            for spec in self.plan['target_development']]
+        self.write('dependencies', self.dependencies)
         self.write('installed', dict(enumerate(self.plan['files'])))
         self.write('machines', {'host': {'system': 'linux', 'cpu_family': 'x86_64',
                                           'endian': 'little'}})
@@ -133,3 +137,100 @@ class StageTests(unittest.TestCase):
             self.f.symlink_to(self.info)
             with self.assertRaisesRegex(ValueError, 'symlink'):
                 package.scan(self.stage, files, 'linux', 'x86_64')
+
+    def test_runtime_stage_and_selectors(self):
+        selectors = package.c_targets(self.plan)
+        self.assertEqual(len(set(selectors)), 24)
+        self.assertIn('fvwm3:executable', selectors)
+        self.assertTrue(all(s.endswith(':executable') for s in selectors))
+        runtime = package.runtime_files(self.plan)
+        self.assertEqual(len(runtime), 16)
+        self.assertEqual(set(self.plan['headless_probe']) - runtime.keys(),
+                         {'/usr/local/bin/FvwmCommand'})
+        self.assertEqual({v['kind'] for v in runtime.values()}, {'c', 'perl'})
+        with patch.object(package, 'scan', return_value={}) as scan:
+            receipt = package.inspect(self.root, self.stage, True, runtime_only=True)
+            self.assertTrue(receipt['observed']['runtime_only'])
+            self.assertEqual(scan.call_args.args[1], runtime)
+            self.assertFalse(receipt['qualified'])
+
+    def test_required_c_dependencies(self):
+        versions = package.c_versions(self.dependencies)
+        self.assertEqual(len(versions), 14)
+        self.assertEqual(versions['libevent'], '2.1.12-stable')
+        for rows in (self.dependencies[:-1], self.dependencies * 2,
+                     [dict(d, version='unknown') for d in self.dependencies]):
+            with self.assertRaises(ValueError):
+                package.c_versions(rows)
+        for name in ('libpng', 'xrandr', 'libevent'):
+            with self.assertRaisesRegex(ValueError, name):
+                package.c_versions([dict(d, version='1.0') if d['name'] == name
+                                    else d for d in self.dependencies])
+
+    def test_sysroot_needs_explicit_directories(self):
+        for root, dirs in [(None, ['/lib']), (self.root, [])]:
+            with self.assertRaisesRegex(ValueError, 'together'):
+                package.inspect(self.root, self.stage, True, sysroot=root, libdirs=dirs)
+
+
+class LibraryTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.lib = self.root / 'lib'
+        self.lib.mkdir()
+        self.files = {'/bin/wm': {'interpreter': '/lib/loader', 'needed': ['one.so']}}
+        self.header = b'\x7fELF\x02\x01' + bytes(12) + b'\x3e\x00' + bytes(44)
+        for name in ('loader', 'one.so', 'two.so'):
+            (self.lib / name).write_bytes(self.header)
+        self.deps = {'one.so': ['two.so'], 'two.so': ['one.so'], 'loader': []}
+
+    def reader(self, argv):
+        name = Path(argv[-1]).name
+        return ' Type: DYN (Shared object file)\n' + ''.join(
+            f' (NEEDED) Shared library: [{lib}]\n' for lib in self.deps[name])
+
+    def audit(self, dirs=('/lib',)):
+        with patch.object(package, 'tool', side_effect=self.reader):
+            return package.libraries(self.files, 'linux', 'x86_64', self.root, dirs)
+
+    def test_indirect_dependency_cycle_and_search_order(self):
+        first = self.root / 'first'
+        first.mkdir()
+        (first / 'two.so').write_bytes(self.header + b'extra')
+        libs = self.audit(('/first', '/lib'))
+        self.assertEqual(set(libs), {'/lib/loader', 'one.so', 'two.so'})
+        self.assertEqual(libs['two.so']['path'], '/first/two.so')
+        self.assertEqual(libs['two.so']['bytes'], 69)
+        (self.lib / 'two.so').unlink()
+        with self.assertRaisesRegex(ValueError, 'two.so'):
+            self.audit()
+
+    def test_loader_and_machine(self):
+        loader = self.lib / 'loader'
+        loader.write_bytes(bytes(64))
+        with self.assertRaisesRegex(ValueError, 'ELF'):
+            self.audit()
+        loader.unlink()
+        with self.assertRaisesRegex(ValueError, 'loader'):
+            self.audit()
+
+    def test_wrong_shared_object(self):
+        for extra in ('(SONAME) Library soname: [other.so]', '(FLAGS_1) Flags: PIE',
+                      '(NEEDED) Shared library: [../outside]', '(NEEDED) invalid'):
+            with self.subTest(extra=extra), patch.object(
+                    package, 'tool', return_value='Type: DYN\n' + extra):
+                with self.assertRaises(ValueError):
+                    package.linkage(self.lib / 'one.so', 'linux', library='one.so')
+
+    def test_target_only(self):
+        for d in ('../lib', '/lib/../lib', 'lib', '//lib'):
+            with self.assertRaises(ValueError):
+                self.audit((d,))
+        with self.assertRaises(ValueError):
+            package.libraries({}, 'aether', 'x86_64', Path('/'), ['/lib'])
+        (self.lib / 'one.so').unlink()
+        (self.lib / 'one.so').symlink_to(Path(__file__).resolve())
+        with self.assertRaisesRegex(ValueError, 'outside'):
+            self.audit()

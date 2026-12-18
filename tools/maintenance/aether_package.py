@@ -30,6 +30,11 @@ OPTIONS = {
 }
 # Meson CPU family, ELF e_machine and Go GOARCH use different vocabularies.
 CPUS = {'x86_64': (62, 'amd64'), 'aarch64': (183, 'arm64')}
+C_REQUIREMENTS = [
+    'fontconfig', 'ice', 'libevent >=2.0', 'x11 with XKB', 'xft', 'xrandr >=1.5',
+    'xt', 'xtrans', 'xext', 'libpng >=1.6.59', 'freetype2', 'xcursor', 'xrender',
+    'xfixes',
+]
 GO_MODULE = 'github.com/fvwmorg/FvwmPrompt'
 
 
@@ -117,10 +122,7 @@ def plan():
         'host_tools': ['C11 compiler for target', 'Meson >=1.5.1', 'Ninja',
                        'pkg-config', 'Python 3', 'Perl', 'sed', 'Asciidoctor',
                        REQUIREMENT],
-        'target_development': ['fontconfig', 'ice', 'libevent >=2.0',
-                               'x11 with XKB', 'xft', 'xrandr >=1.5', 'xt',
-                               'xtrans', 'xext', 'libpng >=1.6.59', 'freetype2',
-                               'xcursor', 'xrender', 'xfixes'],
+        'target_development': C_REQUIREMENTS,
         'external_runtime': ['X.Org', 'fonts', 'keymaps', 'terminal', 'Zsh',
                              'sh', 'Perl for compatibility helpers',
                              'gzip for compressed images when configured'],
@@ -130,6 +132,122 @@ def plan():
                            f'{prefix}/bin/FvwmCommand'],
         'files': files,
     }
+
+
+def c_targets(receipt):
+    # Meson also names the static library fvwm3. Only select executables.
+    return sorted(Path(path).name + ':executable'
+                  for path, entry in receipt['files'].items() if entry['kind'] == 'c')
+
+
+def runtime_files(receipt):
+    # Meson's runtime tag includes the configured Perl script in bindir.
+    # Freeze its members independently of the build we are checking.
+    names = {
+        'fvwm3', 'fvwm-root', 'fvwm-perllib', 'fvwm-image-svg-worker',
+        'FvwmAnimate', 'FvwmAuto', 'FvwmBacker', 'FvwmButtons', 'FvwmEvent',
+        'FvwmForm', 'FvwmIconMan', 'FvwmIdent', 'FvwmMFL', 'FvwmPager',
+        'FvwmRearrange', 'FvwmScript',
+    }
+    return {path: entry for path, entry in receipt['files'].items()
+            if Path(path).name in names}
+
+
+def c_versions(rows):
+    versions = {}
+    required = {spec.split()[0] for spec in C_REQUIREMENTS}
+    for row in rows:
+        name = row['name']
+        if name not in required:
+            continue
+        version = row['version']
+        if name in versions or not isinstance(version, str) or not re.fullmatch(
+                r'[0-9][A-Za-z0-9._+~-]{0,79}', version):
+            raise ValueError(f'conflicting or unknown Meson dependency: {name}')
+        versions[name] = version
+    missing = sorted(required - versions.keys())
+    if missing:
+        raise ValueError('missing Meson dependencies: ' + ', '.join(missing))
+    for spec in C_REQUIREMENTS:
+        if ' >=' not in spec:
+            continue
+        name, minimum = spec.split(' >=')
+        floor = tuple(map(int, minimum.split('.')))
+        actual = re.match(r'[0-9]+(?:\.[0-9]+)*', versions[name])[0]
+        parts = tuple(map(int, actual.split('.')))
+        if (parts + (0,) * len(floor))[:len(floor)] < floor:
+            raise ValueError(f'{spec} required, found {versions[name]}')
+    return versions
+
+
+def check_machine(path, cpu):
+    with path.open('rb') as stream:
+        header = stream.read(64)
+    if (len(header) != 64 or not header.startswith(b'\x7fELF\x02\x01')
+            or int.from_bytes(header[18:20], 'little') != CPUS[cpu][0]):
+        raise ValueError(f'{path}: expected little-endian ELF64 for {cpu}')
+
+
+def libraries(files, system, cpu, sysroot, libdirs):
+    """Resolve ELF names against an explicit, stationary target library tree."""
+    root = sysroot.resolve(strict=True)
+    if not root.is_dir() or (system != 'linux' and root == Path('/')):
+        raise ValueError('expected a dedicated target sysroot')
+
+    def target(name):
+        path = Path(name)
+        if (path.anchor != '/' or str(path) != name or '..' in path.parts):
+            raise ValueError(f'expected an absolute target path: {name}')
+        return root / path.relative_to('/')
+
+    def resolve(path):
+        try:
+            real = path.resolve(strict=True)
+        except FileNotFoundError as exc:
+            raise ValueError(f'missing target file or directory: {path}') from exc
+        if not real.is_relative_to(root):
+            raise ValueError(f'path outside sysroot: {path}')
+        return real
+
+    for directory in libdirs:
+        if not resolve(target(directory)).is_dir():
+            raise ValueError(f'expected target library directory: {directory}')
+
+    def locate(name):
+        if name.startswith('/'):
+            return name, resolve(target(name))
+        for directory in libdirs:
+            logical = str(Path(directory) / name)
+            candidate = target(logical)
+            if candidate.is_symlink() or candidate.exists():
+                return logical, resolve(candidate)
+        raise ValueError(f'missing target library: {name}')
+
+    result = {}
+    pending = set()
+
+    def require(entry):
+        pending.update(entry.get('needed', []))
+        if entry.get('interpreter'):
+            pending.add(entry['interpreter'])
+
+    for entry in files.values():
+        require(entry)
+    while pending:
+        name = min(pending)
+        pending.remove(name)
+        if name in result:
+            continue
+        if len(result) >= 256:
+            raise ValueError('too many target libraries')
+        logical, path = locate(name)
+        if not path.is_file():
+            raise ValueError(f'expected a target library: {logical}')
+        check_machine(path, cpu)
+        entry = linkage(path, system, library=name)
+        result[name] = dict(entry, path=logical, **file_identity(path))
+        require(entry)
+    return result
 
 
 def tool(command):
@@ -155,16 +273,28 @@ def go_info(path, package, system, arch):
     return dict(settings, version=version)
 
 
-def linkage(path, system):
+def linkage(path, system, library=None):
     text = tool(['readelf', '-W', '-h', '-l', '-d', str(path)])
     if not re.search(r'^\s*Type:\s+(EXEC|DYN)\b', text, re.M):
         raise ValueError(f'{path}: expected executable ELF')
+    if library:
+        if (not re.search(r'^\s*Type:\s+DYN\b', text, re.M)
+                or re.search(r'\(FLAGS_1\).*\bPIE\b', text)):
+            raise ValueError(f'{path}: expected a shared object')
+        # A loader can have several path aliases. NEEDED names, on the
+        # other hand, must agree with the object's declared identity.
+        if not library.startswith('/') and '(SONAME)' in text:
+            names = re.findall(r'\(SONAME\)\s+Library soname: \[([^\]]+)\]', text)
+            if names != [library]:
+                raise ValueError(f'{path}: expected SONAME {library}')
     if '(RPATH)' in text or '(RUNPATH)' in text:
         raise ValueError(f'{path}: unexpected runtime library search path')
     loaders = re.findall(r'\[Requesting program interpreter: ([^\]]+)\]', text)
     needed = re.findall(r'\(NEEDED\)\s+Shared library: \[([^\]]+)\]', text)
-    if any('/' in entry for entry in needed):
-        raise ValueError(f'{path}: dependency embeds a path')
+    if (len(loaders) > 1 or any(not name.startswith('/') for name in loaders)
+            or text.count('(NEEDED)') != len(needed)
+            or any('/' in entry or entry in ('.', '..') for entry in needed)):
+        raise ValueError(f'{path}: invalid interpreter or library name')
     if system == 'aether' and any('ld-linux' in lib or lib == 'libc.so.6'
                                   for lib in loaders + needed):
         raise ValueError(f'{path}: unexpected Linux loader or libc')
@@ -197,17 +327,13 @@ def scan(stage, files, system, cpu):
     missing = sorted(files.keys() - found.keys())
     if missing:
         raise ValueError(f'missing {len(missing)} files including {missing[0]}')
-    machine, arch = CPUS[cpu]
+    arch = CPUS[cpu][1]
     result = {}
     for name, path in sorted(found.items()):
         entry = dict(files[name], **file_identity(path))
         kind = entry['kind']
         if kind in ('go', 'c'):
-            with path.open('rb') as stream:
-                header = stream.read(64)
-            if (len(header) != 64 or not header.startswith(b'\x7fELF\x02\x01')
-                    or int.from_bytes(header[18:20], 'little') != machine):
-                raise ValueError(f'{name}: expected little-endian ELF64 for {cpu}')
+            check_machine(path, cpu)
             entry.update(linkage(path, system))
             if kind == 'go':
                 entry['go'] = go_info(path, entry['go_package'], system, arch)
@@ -226,7 +352,10 @@ def scan(stage, files, system, cpu):
     return result
 
 
-def inspect(build, stage, linux):
+def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
+    if (sysroot is None) != (not libdirs):
+        raise ValueError('supply --sysroot and --libdir together')
+
     def unique_keys(pairs):
         result = {}
         for key, value in pairs:
@@ -258,8 +387,15 @@ def inspect(build, stage, linux):
     installed = metadata('installed')
     if not isinstance(installed, dict) or sorted(installed.values()) != sorted(receipt['files']):
         raise ValueError('Meson install destinations differ from package plan')
-    receipt['observed'] = {'system': system, 'cpu': cpu, 'development_only': linux}
-    receipt['files'] = scan(stage.absolute(), receipt['files'], system, cpu)
+    receipt['observed'] = {
+        'system': system, 'cpu': cpu, 'development_only': linux,
+        'runtime_only': runtime_only, 'c_versions': c_versions(metadata('dependencies')),
+    }
+    files = runtime_files(receipt) if runtime_only else receipt['files']
+    receipt['files'] = scan(stage.absolute(), files, system, cpu)
+    if sysroot is not None:
+        receipt['observed']['library_dirs'] = list(libdirs)
+        receipt['libraries'] = libraries(receipt['files'], system, cpu, sysroot, libdirs)
     receipt['total_bytes'] = sum(row['bytes'] for row in receipt['files'].values())
     return receipt
 
@@ -268,15 +404,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('plan', help='print the expected inventory without a build')
+    commands.add_parser('c-targets', help='print Meson executable selectors for C programs')
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
     check.add_argument('--linux-development', action='store_true')
+    check.add_argument('--runtime-only', action='store_true',
+                       help='check only the incomplete Meson runtime tag')
+    check.add_argument('--sysroot', type=Path, help='audit ELF libraries under this root')
+    check.add_argument('--libdir', action='append', default=[],
+                       help='absolute library directory on target, in search order')
     args = parser.parse_args()
     try:
+        if args.action == 'c-targets':
+            print(' '.join(c_targets(plan())))
+            return
         result = plan() if args.action == 'plan' else inspect(
-            args.build, args.destdir, args.linux_development)
-    except (OSError, ValueError, KeyError, TypeError, RecursionError,
+            args.build, args.destdir, args.linux_development,
+            args.runtime_only, args.sysroot, args.libdir)
+    except (OSError, ValueError, KeyError, TypeError, RuntimeError,
             subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'package inventory: {exc}\n')
     print(json.dumps(result, indent=2, sort_keys=True))

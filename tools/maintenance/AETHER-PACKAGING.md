@@ -56,6 +56,44 @@ and supply target fonts, keymaps, X.Org and a graphical terminal separately.
 The notice hashes identify inputs for license review. They do not install
 the notices or establish complete dependency or license coverage.
 
+## Inspect the C runtime before target Go is available
+
+Use the same Meson setup above. The patched host Go SDK is still required
+for setup. Target Go can wait until the full build. From the source root,
+use a POSIX shell and a fresh `cstage` directory.
+
+```sh
+set -eu
+targets=$(python3 -B tools/maintenance/aether_package.py c-targets)
+meson compile -C b -j2 $targets
+meson install -C b --no-rebuild --tags runtime --destdir "$PWD/cstage"
+python3 -B tools/maintenance/aether_package.py inspect \
+    --build b --destdir cstage --linux-development --runtime-only
+```
+
+The unquoted `$targets` deliberately splits the 24 executable selectors.
+Meson's runtime tag stages 15 C programs including `fvwm3` and `FvwmMFL`,
+plus the `fvwm-perllib` script. The receipt marks this incomplete tree with
+`observed.runtime_only`. The planned headless probe also needs the Go
+`FvwmCommand` client. Keep this tree separate and inactive. Continue with
+the full install above using a fresh `stage` when target Go is ready.
+Both inspections check Meson's reported versions for 14 C dependencies.
+
+Optionally add `--sysroot PATH` and repeated `--libdir /target/path` arguments
+to audit the ELF loader and recursive shared libraries. Resolution uses only
+the explicitly ordered directories, with no host fallback. Keep the trusted
+sysroot stationary during inspection. Symlinks must resolve within it. Host `/`
+is allowed only for Linux development, for example with
+`--libdir /usr/lib/aarch64-linux-gnu` and matching libraries including libpng.
+Check the selected paths and hashes in `libraries` against the intended
+providers. The audit does not verify patch levels of runtime libraries,
+symbols, dynamically loaded plugins, script interpreters, licenses or ABI
+acceptance. Omit both options to skip the recursive check.
+
+A native stage requires a real cross file selecting `host_machine`, compiler,
+sysroot and pkg-config paths. Obtain those settings from the Aether SDK
+owner before attempting the cross build.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

@@ -1,5 +1,32 @@
 # Aether Desktop project tracker
 
+## PORT-01 — C build and offline library check
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#501](https://github.com/gonz0w/aether-desktop/pull/501) merged at
+`a561ed520cb70c17a93683a48d639741d05d95d0`. The integration lead owns
+`codex/aether-native-package`. Use Meson's existing C targets and runtime
+tag to stage the first WM and command module before target Go is available.
+Record the actual C dependency versions and check indirect ELF requirements
+against explicitly supplied target files. A direct library list misses
+transitive dependencies. Keep the full install and required host SDK intact.
+No OS edits, Go or X.Org port, package publication or native qualification.
+
+Accept with unit and negative controls, one network-disabled Linux build
+from #501, a C stage followed by a full install in that build, local checks
+and separate review. Correct explained failures incrementally, checkpoint
+unexplained repeats. The lead owns up to 160 MiB under
+`builddir/port52-native-20261218` and 2 GiB in the offline lab under
+`/tmp/port52-native-20261218`. Retire reproducible scratch after review,
+retaining compact evidence and any unresolved failures. Keep #52 open.
+
+[Linux C staging and dependency evidence](verification/PORT-01-C-2026-12-18.md)
+records all 24 C targets built before target Go, 16 runtime-tag files,
+134 full-stage files and 11 additional indirect libraries. Use the
+[C build procedure](../tools/maintenance/AETHER-PACKAGING.md) against
+the actual Aether sysroot when available. The Linux results leave native
+linkage, packaging, licensing and the #417 session probe pending.
+
 ## PORT-01 — first Aether package inventory
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52) on

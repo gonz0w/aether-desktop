@@ -1,5 +1,35 @@
 # Aether Desktop project tracker
 
+## PORT-01 — desktop C client libraries and packaging
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#504](https://github.com/gonz0w/aether-desktop/pull/504) merged at
+`1dea8e5f3a9e67c0afbe5281edd2f3f8693c585d`. The integration lead owns
+`codex/aether-c-package`. Reuse the six-library overlay and Aether's
+pinned XCB/Xau recipe read-only. Build the remaining desktop client
+providers for the first software profile, stage an offline SDK tree
+with notices, pkg-config metadata and an inventory, and test target
+consumer links. Cam owns Go, X.Org server and OS integration. No OS
+edits, X server build, guest execution or release publication.
+
+Accept on pinned sources, isolated cross-build and clean reproduction,
+target architecture, static link and loader checks, refusal tests,
+portable verification and separate review. Track real size and provider
+gaps explicitly. Correct explained failures incrementally and checkpoint
+unexplained repeats. The lead owns up to 768 MiB in
+`builddir/port52-c-package-20261218`. Retain pinned inputs, final
+overlay, receipts and diagnostics through the next #52 handoff. Retire
+rebuildable scratch after review.
+
+[Build and loader results](verification/PORT-01-CLIENTS-2026-12-18.md)
+cover all 14 first-profile C requirements. The staged FvwmMFL fits
+the ordinary loader. A combined X11 and Xft client exceeds the file,
+page and address limits before adding window-manager code. Carry
+this measured blocker to the Aether #417 development profile. Check
+the real linked manager, native socket and process behavior, font
+inputs and Go command path there. Keep #52 open for the complete
+offline package, license review, restart and installed session.
+
 ## PORT-01 — native libevent and fontconfig
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)

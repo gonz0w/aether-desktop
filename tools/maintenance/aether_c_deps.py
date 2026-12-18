@@ -88,8 +88,10 @@ def sdk_tools(sdk):
     return tools
 
 
-def unpack(inputs, name, work):
-    size, digest = (SOURCES | DESKTOP_SOURCES)[name]
+def unpack(inputs, name, work, pins=None):
+    if pins is None:
+        pins = SOURCES | DESKTOP_SOURCES
+    size, digest = pins[name]
     with (inputs / name).open('rb') as stream:
         data = stream.read(size + 1)
     if len(data) != size or hashlib.sha256(data).hexdigest() != digest:
@@ -125,17 +127,26 @@ def pkg_config(lib, desktop=False):
             ('expat', '2.11.0', 'expat', '', ''),
             ('fontconfig', '2.18.4', 'fontconfig', '', 'freetype2 expat'),
         ]
+    write_pc(pc, packages)
+
+
+def write_pc(pc, packages):
     for name, version, link, subdir, requires in packages:
+        flags = '-L${libdir} -l' + link if link else ''
         (pc / (name + '.pc')).write_text(
             'prefix=/usr\nlibdir=${prefix}/lib\nincludedir=${prefix}/include\n\n'
             f'Name: {name}\nDescription: Aether static {name}\nVersion: {version}\n'
-            f'Requires.private: {requires}\nLibs: -L${{libdir}} -l{link}\n'
+            f'Requires.private: {requires}\nLibs: {flags}\n'
             f'Cflags: -I${{includedir}}{subdir}\n')
 
 
 def check_link(elf, symbols, required=REQUIRED_SYMBOLS, *, size):
     if size > APPLICATION_BYTES:
         raise ValueError('linked probe exceeds Aether application file limit')
+    check_static(elf, symbols, required)
+
+
+def check_static(elf, symbols, required):
     if (not re.search(r'Type:\s+EXEC\b', elf)
             or not re.search(r'Machine:.*X86-64', elf)
             or 'INTERP' in elf or '(NEEDED)' in elf):

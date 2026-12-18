@@ -178,6 +178,63 @@ file limit. Repeat the [Aether parser checks](../../dev-docs/verification/PORT-0
 for mapped pages and address limits. No fonts or caches are supplied.
 The guest still needs configuration, font files and runtime checks.
 
+## Prepare the client SDK and partial module build
+
+Keep the six-library overlay from the desktop-libs build separate. Place
+these pinned archives in a client source directory before the offline build.
+
+- From <https://xorg.freedesktop.org/archive/individual/lib/>, obtain
+  `libX11-1.8.14.tar.gz`, `libXext-1.3.7.tar.gz`,
+  `libXrender-0.9.13.tar.gz`, `libXrandr-1.5.5.tar.xz`,
+  `libXfixes-6.0.2.tar.xz`, `libXcursor-1.2.3.tar.xz`,
+  `libXft-2.3.9.tar.xz`, `libXt-1.3.1.tar.xz`,
+  `libICE-1.1.2.tar.xz`, `libSM-1.2.6.tar.xz`,
+  `libXau-1.0.12.tar.xz` and `xtrans-1.6.0.tar.xz`.
+- From <https://xorg.freedesktop.org/archive/individual/proto/>, obtain
+  `xorgproto-2026.1.tar.xz`.
+- From <https://xcb.freedesktop.org/dist/>, obtain
+  `xcb-proto-1.17.0.tar.xz` and `libxcb-1.17.0.tar.xz`.
+
+Obtain the XCB build recipe with the development SDK from the OS owner.
+This run used Aether's local #247 development revision
+`523bce1f12cc7ea7aaf622baafe5655fa6212c15`. The public main branch did
+not yet supply these files. The builder checks the contents of `build.py`,
+`authority.c` and `xcb-link.c` before running the recipe in a private
+copy. Set `os_src`, `clients` and `stage` to absolute paths and choose
+a fresh output directory. Keep inputs stationary. Host generators use
+Python 3.11 or newer and `/usr/bin/clang`.
+
+```sh
+python3 -B tools/maintenance/aether_clients.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --overlay "$out" \
+    --x11-recipe "$os_src/userland/experiments/x11" \
+    --sources "$clients" --output "$stage"
+```
+
+The client overlay in `$stage/sysroot` includes the six earlier libraries,
+X11 client archives, headers, Xlib locale data and notices. Retain the
+base SDK for libc and startup objects. Use the staged metadata for static
+links, keeping host search paths empty.
+
+```sh
+PKG_CONFIG_LIBDIR="$stage/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$stage/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs x11 xt ice xtrans xext xft xrandr \
+        xcursor xrender xfixes libevent fontconfig freetype2 libpng
+```
+
+Only the command module is staged under `$stage/runtime`. The builder
+uses a private configuration for this module and records the installed
+path in `$stage/receipt.json`. The module requires the window manager's
+arguments and pipes. Never run the target files on the host.
+
+Check the images with the [host parser procedure](../../dev-docs/verification/PORT-01-CLIENTS-2026-12-18.md#repeat-the-loader-check).
+The combined X11 and Xft diagnostic exceeds the trial limits. Keep all
+four probes out of the runtime package. Go, the X.Org server, the full
+Meson build and guest session checks remain separate.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

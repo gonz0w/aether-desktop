@@ -362,3 +362,27 @@ to that prompt after supervisor loss. Require evidence across the
 whole transfer, including device changes and interruption during
 return, before considering installed use. Keep installed policy
 unchanged.
+
+## Recovery after takeover
+
+The [FreeBSD takeover trial](../verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.md)
+combines a prepared recovery launcher with a fresh system PAM
+transaction on an independent terminal. Retain the original process
+descriptor, tablet grab and client channel across the supervisor's
+death. Transfer no authentication verdict. Verify the bound server,
+stopped destination and active session before inviting recovery.
+Consume each new approval even on refusal.
+
+The successor detected changes to routing, permissions and account
+files after authentication. Keep full seat atomicity open. A process
+descriptor cannot make a previous observation of the keyboard mask
+part of the signal operation. Nor can a userspace lock serialize
+unrelated device, credential or VT changes. Require an authority
+that can hold those controls across validation and release, or
+revoke the return before any desktop output or input becomes
+available. A check after exposing a frame would be too late.
+
+Do not install this trial or use destructive teardown on a user's
+session. A pinned administrative terminal in a private lab still
+requires separate trust in that terminal and the host. It does not
+provide a local recovery path for someone at a locked display.

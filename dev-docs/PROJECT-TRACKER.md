@@ -65,6 +65,56 @@ history with author sign-off, independent review and specific merge authorizatio
 The update stays in review until these pass and main contains the approved source.
 No native validation, deployment or additional release authority is implied.
 
+## R1 recovery after takeover and seat validation — #225
+
+The [FreeBSD takeover](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.md)
+passed. The successor recovered the original server and refused
+changed keyboard routing, guard permissions and account state.
+Each spent approval was refused again. Fresh system PAM restored
+the original desktop with no deferred input. The independent SSH
+operator path passed from a cold boot with automated responses.
+The [human walkthrough](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.md#operator-walkthrough)
+is available on demand. Human confirmation is pending. Both guests
+stopped. Retain the verified 323 MiB local job through review and
+human verification. See [receipts](verification/VERIFICATION-2026-12-18-FREEBSD-TAKEOVER.json).
+
+Keep #225 open. The [release boundary](decisions/NATIVE-SAVER-AND-LOCK-2026-12-17.md#recovery-after-takeover)
+still needs an authority that keeps all seat predicates valid up
+to release. Rechecking userspace state does not provide that
+guarantee. Local prompt trust, unprepared supervisor loss, device
+changes, physical and platform checks remain open. No installed
+changes.
+
+Cam selected this on December 18. Lead owns draft PR498 from
+`e239aaede`. Reuse the FreeBSD ARM64 anchor layout. Kill the
+supervisor after transfer to stopped VT9. Require its successor
+to recover the original handles, reject stale authorization,
+authenticate afresh on the independent terminal and restore only
+the original desktop. Exercise late changes to actual seat state,
+including device and terminal controls. Check for an OS operation
+that covers every predicate. Do not claim atomicity from repeated
+checks. Preserve the guard on uncertainty. Require keyboard and
+tablet controls, zero deferred input, repaint, cleanup, signed
+review and separate accounting of human and automated results.
+
+The operator needs to start a private terminal walkthrough on
+demand, recognize takeover and rejection, retry and see the return
+and teardown result. Use a new disposable account only. Reuse the
+anchor admission, capacity, attempt and review rules. Lead owns
+`builddir/r1-seat-takeover-20261218` through review and manual
+verification. Allow one restricted guest at a time, one automated
+child and one separately started operator child, 16 GiB each,
+4 GiB guest scratch and 256 MiB retained host evidence. Keep the stopped,
+verified test image (up to 512 MiB allocated) as the on-demand
+walkthrough base through manual verification. Use QEMU temporary
+writes for one automated operator check and one human run, serially.
+Check the image and parents after exit. Retire the base only after
+the human check and verification of references and open files.
+Use 180 seconds per scenario and one diagnosed correction per failed
+stage. Stop at unexplained repeat. No host seat, installed change,
+kernel extension, deployment, adoption or merge. Codex CLI
+0.179.0-alpha.5.1, separate temper_reviewer Sol high requested.
+
 ## R1 final receiver loss and identity-bound resume — #225
 
 The [FreeBSD trials](verification/VERIFICATION-2026-12-18-FREEBSD-ANCHOR.md)

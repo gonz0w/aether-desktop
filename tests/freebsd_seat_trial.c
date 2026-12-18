@@ -36,7 +36,7 @@
 
 /* Only run through the seat test scripts in a fresh disposable guest.
  * VT numbers are one-based. Only verified foreground login or PAM
- * prompts on the guarded guest console receive keyboard responses. */
+ * prompts on the guard or independent PTY receive responses. */
 #define LOGIN "seat225"
 #define DESKTOP "/dev/ttyv8"
 #define GUARD "/dev/ttyv9"
@@ -1190,17 +1190,18 @@ struct stranded {
 };
 
 static void transfer_handles(int socket, struct login_session *session,
-	struct stranded *seat, bool sending)
+	struct stranded *seat, int *pd, bool sending)
 {
 	union {
 		struct cmsghdr align;
-		unsigned char bytes[CMSG_SPACE(2 * sizeof(int))];
+		unsigned char bytes[CMSG_SPACE(3 * sizeof(int))];
 	} control = {0};
 	pid_t children[2] = {0};
-	int handles[2];
+	int handles[3];
+	size_t size = (pd ? 3 : 2) * sizeof(int);
 	struct iovec data = {children, sizeof(children)};
 	struct msghdr msg = {.msg_iov = &data, .msg_iovlen = 1,
-		.msg_control = control.bytes, .msg_controllen = sizeof(control)};
+		.msg_control = control.bytes, .msg_controllen = CMSG_SPACE(size)};
 	struct cmsghdr *c = CMSG_FIRSTHDR(&msg);
 
 	if (sending)
@@ -1209,10 +1210,12 @@ static void transfer_handles(int socket, struct login_session *session,
 		children[1] = seat->server;
 		handles[0] = session->channel;
 		handles[1] = seat->tablet;
+		if (pd)
+			handles[2] = *pd;
 		c->cmsg_level = SOL_SOCKET;
 		c->cmsg_type = SCM_RIGHTS;
-		c->cmsg_len = CMSG_LEN(sizeof(handles));
-		memcpy(CMSG_DATA(c), handles, sizeof(handles));
+		c->cmsg_len = CMSG_LEN(size);
+		memcpy(CMSG_DATA(c), handles, size);
 		require(sendmsg(socket, &msg, 0) == sizeof(children),
 			"queue recovery handles");
 		return;
@@ -1220,16 +1223,25 @@ static void transfer_handles(int socket, struct login_session *session,
 	require(recvmsg(socket, &msg, MSG_WAITALL) == sizeof(children) &&
 		!(msg.msg_flags & (MSG_TRUNC | MSG_CTRUNC)) &&
 		CMSG_FIRSTHDR(&msg) == c && c->cmsg_level == SOL_SOCKET &&
-		c->cmsg_type == SCM_RIGHTS && c->cmsg_len == CMSG_LEN(
-			sizeof(handles)) && !CMSG_NXTHDR(&msg, c) &&
-		children[0] > 1 && children[1] > 1 && children[0] != children[1],
+		c->cmsg_type == SCM_RIGHTS && c->cmsg_len == CMSG_LEN(size) &&
+		!CMSG_NXTHDR(&msg, c) && children[0] > 1 && children[1] > 1 &&
+		((children[0] == children[1]) == (pd != NULL)),
 		"recover original handles");
-	memcpy(handles, CMSG_DATA(c), sizeof(handles));
+	memcpy(handles, CMSG_DATA(c), size);
 	session->leader = children[0];
 	session->channel = handles[0];
 	seat->server = children[1];
 	seat->tablet = handles[1];
 	close(socket);
+	if (pd)
+	{
+		pid_t target;
+
+		*pd = handles[2];
+		require(fcntl(*pd, F_SETFD, FD_CLOEXEC) == 0 &&
+			pdgetpid(*pd, &target) == 0 && target == seat->server,
+			"adopt original server descriptor");
+	}
 	require(fcntl(seat->tablet, F_SETFD, FD_CLOEXEC) == 0 &&
 		fcntl(session->channel, F_SETFD, FD_CLOEXEC) == 0,
 		"private recovery handles");
@@ -1279,7 +1291,7 @@ static int supervise(struct login_session *session, struct stranded *seat,
 		owner, expected);
 	sample(destination ? "lost-destination" : "lost-guard");
 	devices_held();
-	transfer_handles(pair[0], session, seat, false);
+	transfer_handles(pair[0], session, seat, NULL, false);
 	return -1;
 }
 
@@ -1347,7 +1359,7 @@ static void strand_trial(struct login_session *session, char *password)
 			start_login(session, password, true, true);
 			seat.server = start_graphics(session, password, true);
 			seat.tablet = isolate_devices();
-			transfer_handles(inner, session, &seat, true);
+			transfer_handles(inner, session, &seat, NULL, true);
 			graphical_guard();
 			sample("guard");
 			require(authenticate(password, session->uid, GUARD),
@@ -1358,7 +1370,7 @@ static void strand_trial(struct login_session *session, char *password)
 				session->leader, seat.server);
 			crash_owner();
 		}
-		transfer_handles(outer, session, &seat, true);
+		transfer_handles(outer, session, &seat, NULL, true);
 		held();
 		provision(password);
 		require(!console_verdict(session, NULL, true),
@@ -1458,6 +1470,7 @@ static bool recovery_prompt(uid_t uid)
 
 	require(ttyname_r(0, tty, sizeof(tty)) == 0 &&
 		!strncmp(tty, "/dev/pts/", 9) && tcgetpgrp(0) == getpgrp() &&
+		(!getenv("SSH_TTY") || !strcmp(tty, getenv("SSH_TTY"))) &&
 		fstat(0, &in) == 0 && fstat(1, &out) == 0 &&
 		in.st_rdev == out.st_rdev && !in.st_uid &&
 		!(in.st_mode & 007), "private foreground PTY");
@@ -1645,10 +1658,204 @@ static void observe_loss(pid_t owner, int report, bool manual)
 	set_recipients(HW_MOUSE, LAB_MASK);
 }
 
+/* Bind each fresh PAM decision to the lab resources observed before
+ * authentication. These checks detect changes up to their observation.
+ * Only the descriptor lookup and signal share a kernel process lock. */
+static const char *const seat_paths[] = {
+	DESKTOP, GUARD, "/dev/input/event3", "/dev/input/event4",
+	"/etc/master.passwd", "/etc/spwd.db", "/etc/pam.d/system"
+};
+enum { SEAT_PATHS = sizeof(seat_paths) / sizeof(seat_paths[0]) };
+
+struct seat_attempt {
+	struct stat files[SEAT_PATHS];
+	bool accepted;
+};
+
+static bool same_node(const struct stat *a, const struct stat *b)
+{
+	return a->st_dev == b->st_dev && a->st_ino == b->st_ino &&
+		a->st_rdev == b->st_rdev && a->st_uid == b->st_uid &&
+		a->st_gid == b->st_gid && a->st_mode == b->st_mode;
+}
+
+static bool seat_matches(const struct seat_attempt *attempt, int tablet)
+{
+	struct stat now;
+	int probe;
+	bool busy;
+
+	if (recipient_mask() != HW_MOUSE || fstat(tablet, &now) ||
+		!same_node(&attempt->files[3], &now))
+		return false;
+	for (int i = 0; i < SEAT_PATHS; i++)
+	{
+		const struct stat *before = &attempt->files[i];
+
+		if (lstat(seat_paths[i], &now) || !same_node(before, &now))
+			return false;
+		if (S_ISREG(now.st_mode) &&
+			(now.st_ctim.tv_sec != before->st_ctim.tv_sec ||
+			now.st_ctim.tv_nsec != before->st_ctim.tv_nsec))
+			return false;
+	}
+	probe = open(seat_paths[3], O_RDONLY | O_CLOEXEC);
+	if (probe < 0)
+		return false;
+	busy = ioctl(probe, EVIOCGRAB, 1) == -1 && errno == EBUSY;
+	close(probe);
+	return busy;
+}
+
+static void begin_attempt(struct seat_attempt *attempt, int tablet)
+{
+	attempt->accepted = false;
+	for (int i = 0; i < SEAT_PATHS; i++)
+	{
+		struct stat *st = &attempt->files[i];
+
+		require(lstat(seat_paths[i], st) == 0 && !st->st_uid &&
+			(i < 4 ? S_ISCHR(st->st_mode) : S_ISREG(st->st_mode)),
+			"trusted seat node");
+		if (i >= 1 && i <= 3)
+			require((st->st_mode & 0777) == 0600, "private device");
+	}
+	require(seat_matches(attempt, tablet), "initial seat ownership");
+}
+
+static bool commit_attempt(struct seat_attempt *attempt,
+	const struct login_session *session, int pd, int tablet)
+{
+	pid_t target;
+
+	if (!attempt->accepted)
+		return false;
+	attempt->accepted = false;
+	return pdgetpid(pd, &target) == 0 && target == session->leader &&
+		validate_original(session, target, 0) &&
+		seat_matches(attempt, tablet) && pdkill(pd, SIGCONT) == 0;
+}
+
+/* Change real guest state after successful PAM. Tighten access for
+ * the two device tests. Even restoring the old value must not make
+ * the spent decision usable. Never run these probes on a human PTY. */
+static void stale_attempts(const struct login_session *session,
+	int pd, int tablet, char *password)
+{
+	static const char *const stages[] = {
+		"routing-changed", "guard-changed", "account-changed"
+	};
+
+	for (int i = 0; i < 3; i++)
+	{
+		struct seat_attempt attempt;
+
+		begin_attempt(&attempt, tablet);
+		exercise_prompt(session->uid, password, false);
+		attempt.accepted = true;
+		require(validate_original(session, session->leader, 0) &&
+			seat_matches(&attempt, tablet), "before seat change");
+		if (i == 0)
+			set_recipients(HW_MOUSE, 0);
+		else if (i == 1)
+			require(chmod(GUARD, 0400) == 0, "restrict guard");
+		else
+			provision(password);
+		require(!seat_matches(&attempt, tablet) &&
+			!commit_attempt(&attempt, session, pd, tablet),
+			"refuse changed seat");
+		verify_destination(session, session->leader);
+		if (i == 0)
+			set_recipients(0, HW_MOUSE);
+		else if (i == 1)
+			require(chmod(GUARD, 0600) == 0, "restore guard");
+		require(!commit_attempt(&attempt, session, pd, tablet),
+			"refuse spent authorization");
+		devices_held();
+		verify_destination(session, session->leader);
+		puts("changed seat and repeat refused, server stopped");
+		sample(stages[i]);
+	}
+}
+
+static int stop_anchor(struct login_session *session, char *password,
+	bool manual, int handoff, int *tablet)
+{
+	int pd;
+
+	if (manual)
+	{
+		puts("Sign in to start the disposable desktop.");
+		manual_auth(session->uid);
+	}
+	else
+	{
+		provision(password);
+		require(authenticate(password, session->uid, DESKTOP), "PAM");
+	}
+	pd = start_anchor(session, password, manual);
+	*tablet = isolate_devices();
+	graphical_guard();
+	if (!manual)
+		sample("guard");
+	prepare_return(session, session->leader);
+	if (handoff >= 0)
+	{
+		struct stranded seat = {session->leader, *tablet};
+
+		transfer_handles(handoff, session, &seat, &pd, true);
+		close(handoff);
+	}
+	move_stopped(session, session->leader);
+	if (handoff >= 0)
+		crash_owner();
+	return pd;
+}
+
+/* The launcher predates sign-in. It receives no prior verdict or
+ * password. Wait for death before using the queued rights. */
+static int take_over(struct login_session *session, char *password,
+	bool manual, int *tablet)
+{
+	struct stranded seat = {0};
+	int pair[2], pd = -1;
+	pid_t owner;
+
+	require(procctl(P_PID, getpid(), PROC_REAP_ACQUIRE, NULL) == 0 &&
+		socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0,
+		"takeover launcher");
+	owner = spawn();
+	if (!owner)
+	{
+		alarm(120);
+		close(pair[0]);
+		stop_anchor(session, password, manual, pair[1], tablet);
+		_exit(1);
+	}
+	close(pair[1]);
+	reap_killed(owner);
+	devices_held();
+	printf("Original supervisor %d stopped. Recovery supervisor %d "
+		"checking the seat.\n", owner, getpid());
+	if (!manual)
+		sample("lost-destination");
+	transfer_handles(pair[0], session, &seat, &pd, false);
+	*tablet = seat.tablet;
+	verify_destination(session, seat.server);
+	devices_held();
+	if (!manual)
+		provision(password);
+	else
+		require(tcflush(0, TCIFLUSH) == 0, "discard pre-takeover input");
+	puts("Recovery supervisor verified the original desktop.");
+	return pd;
+}
+
 static void anchor_trial(struct login_session *session, char *password,
-	bool loss, bool manual)
+	bool loss, bool manual, bool takeover)
 {
 	int report[2] = {-1, -1};
+	struct seat_attempt attempt;
 	int pd, tablet;
 	pid_t owner;
 
@@ -1667,26 +1874,14 @@ static void anchor_trial(struct login_session *session, char *password,
 		alarm(135);
 		close(report[0]);
 	}
-	if (manual)
-	{
-		puts("Sign in to start the disposable desktop.");
-		manual_auth(session->uid);
-	}
+	if (takeover)
+		pd = take_over(session, password, manual, &tablet);
 	else
-	{
-		provision(password);
-		require(authenticate(password, session->uid, DESKTOP), "PAM");
-	}
-	pd = start_anchor(session, password, manual);
-	tablet = isolate_devices();
-	graphical_guard();
-	if (!manual)
-		sample("guard");
-	prepare_return(session, session->leader);
-	move_stopped(session, session->leader);
+		pd = stop_anchor(session, password, manual, -1, &tablet);
 	if (manual)
 	{
 		puts("The desktop is stopped on VT9. Recover it here.");
+		begin_attempt(&attempt, tablet);
 		manual_auth(session->uid);
 	}
 	else
@@ -1697,11 +1892,14 @@ static void anchor_trial(struct login_session *session, char *password,
 		exercise_prompt(session->uid, NULL, false);
 		sample("refused");
 		verify_destination(session, session->leader);
+		if (takeover)
+			stale_attempts(session, pd, tablet, password);
+		begin_attempt(&attempt, tablet);
 		exercise_prompt(session->uid, password, false);
 	}
-	devices_held();
-	require(validate_original(session, session->leader, 0) &&
-		pdkill(pd, SIGCONT) == 0, "resume bound session leader");
+	attempt.accepted = true;
+	require(commit_attempt(&attempt, session, pd, tablet),
+		"resume bound session leader");
 	confirm_return(session, tablet, manual);
 	if (manual)
 		puts("Original desktop resumed. Running the final loss test.");
@@ -1729,7 +1927,10 @@ int main(int argc, char **argv)
 	bool returning = argc == 2 && !strcmp(argv[1], "--disposable-return");
 	bool strand = argc == 2 && !strcmp(argv[1], "--disposable-strand");
 	bool manual = argc == 2 && !strcmp(argv[1], "--disposable-operator");
-	bool loss = manual || (argc == 2 && !strcmp(argv[1], "--disposable-loss"));
+	bool takeover = manual || (argc == 2 &&
+		!strcmp(argv[1], "--disposable-takeover"));
+	bool loss = takeover ||
+		(argc == 2 && !strcmp(argv[1], "--disposable-loss"));
 	bool anchor = loss || (argc == 2 && !strcmp(argv[1], "--disposable-anchor"));
 	bool graphical = recovery || interactive || returning || strand || anchor ||
 		(argc == 2 && !strcmp(argv[1], "--disposable-xorg"));
@@ -1774,7 +1975,7 @@ int main(int argc, char **argv)
 	{
 		close(home);
 		require(manual == (getenv("SSH_TTY") != NULL), "operator mode");
-		anchor_trial(&session, password, loss, manual);
+		anchor_trial(&session, password, loss, manual, takeover);
 		explicit_bzero(password, sizeof(password));
 		return 0;
 	}

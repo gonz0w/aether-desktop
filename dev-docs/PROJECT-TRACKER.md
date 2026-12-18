@@ -1,5 +1,34 @@
 # Aether Desktop project tracker
 
+## PORT-01 — native libevent and fontconfig
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#503](https://github.com/gonz0w/aether-desktop/pull/503) merged at
+`12a3d9744952892f40f789c65df0171ebb6e1e98`. The integration lead owns
+`codex/aether-event-fontconfig`. Build libevent and fontconfig with
+Expat and the existing image and font providers on the pinned Aether
+SDK. Extend the offline overlay with static archives, headers, notices
+and pkg-config metadata. Link separate event and font consumers so
+each can be checked against the native image limits. Preserve the
+original three-library recipe. Cam owns Go and X.Org. No OS edits,
+native execution, package publication or runtime qualification.
+
+Accept on verified inputs, isolated cross-build and clean reproduction,
+ELF and application parser checks, metadata and refusal controls, local
+verification and separate review. Correct explained failures incrementally,
+checkpoint unexplained repeats. The lead owns up to 384 MiB under
+`builddir/port52-event-fontconfig-20261218`. Reuse the previous #52 inputs
+read-only. Retain the new overlay, pinned inputs, receipts and diagnostics
+through the next #52 handoff. Retire disposable intermediates after review.
+
+[Build and loader evidence](verification/PORT-01-EVENT-FONTS-2026-12-18.md)
+records six reproducible archives and three accepted application images.
+Only the event probe also fits the ordinary profile. Keep #52 open.
+At the Aether integration checkpoint, measure the actual consumers with
+Cam's X.Org and Go inputs, then check event handling and font discovery
+with guest fonts and writable caches. Package and session acceptance
+remain with Aether #417 and #246.
+
 ## PORT-01 — native C image and font dependencies
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)

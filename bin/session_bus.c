@@ -276,7 +276,7 @@ static bool notification(DBusConnection *connection,
 	DBusError error;
 	DBusMessage *message, *reply = NULL;
 	DBusMessageIter iter, container;
-	const char *app = "FVWM-X", *empty = "";
+	const char *app = "Aether Desktop", *empty = "";
 	char plain[6145];
 	const char *escaped = plain;
 	dbus_uint32_t replacement = 0;

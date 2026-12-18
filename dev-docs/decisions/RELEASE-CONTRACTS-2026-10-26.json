@@ -2,6 +2,14 @@
   "schema_version": 1,
   "decision_date": "2026-10-26",
   "purpose": "Frozen three-release issue contracts. PROJECT-TRACKER.md owns live execution; GitHub mirrors these approved finite outcomes. This record is not a second independent status queue.",
+  "platform_amendment": {
+    "decision": "AETHER-DESKTOP-2026-12-18.md",
+    "supersedes": "Platform and architecture requirements in all original issue records below",
+    "production": ["aether-x86_64"],
+    "development_and_testing": ["linux"],
+    "retired_issues": [232, 233, 236],
+    "development_only_issues": [234]
+  },
   "releases": {
     "R1": {
       "title": "R1 — Configurable Desktop Lite",

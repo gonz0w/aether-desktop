@@ -1,14 +1,15 @@
-# FVWM-X project
+# Aether Desktop project
 
-FVWM-X modernizes FVWM3 into a responsive, dependable X11 desktop on Linux,
-FreeBSD and OpenBSD. Keep FVWM's efficient single-threaded window-manager core,
+Aether Desktop targets [Aether OS on x86_64](decisions/AETHER-DESKTOP-2026-12-18.md)
+exclusively for production. Linux is for development and testing.
+Keep FVWM's efficient single-threaded window-manager core,
 process-isolated modules and compatibility with existing configuration files.
 
 The [long-term desktop direction](decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
 explores how people can delegate work, take it back and reuse their own tools.
 Keep ordinary offline operation independent of AI. The
 [four interaction trials](PROJECT-TRACKER.md#human-and-agent-collaboration)
-are future intake. R1 and its acceptance criteria remain unchanged.
+are future intake. Desktop R1 must qualify its installed session on Aether.
 
 Current work, status and execution order belong to
 [PROJECT-TRACKER.md](PROJECT-TRACKER.md). This document records scope and the
@@ -78,9 +79,9 @@ Read the canonical [documentation and method maintenance](policy/documentation.m
 ### UI and UX guidance
 
 Cam selected the [UI and UX profile](policy/temper-ui-ux/profile.md) in
-[issue #414](https://github.com/gonz0w/fvwm-x/issues/414). Read it before changing
-FVWM-X desktop controls, their interactions and their user-facing help.
-Use the native control and evidence contracts for #57. [Current acceptance](https://github.com/gonz0w/fvwm-x/issues/57)
+[issue #414](https://github.com/gonz0w/aether-desktop/issues/414). Read it before changing
+Aether Desktop controls, their interactions and their user-facing help.
+Use the native control and evidence contracts for #57. [Current acceptance](https://github.com/gonz0w/aether-desktop/issues/57)
 
 Use the local design, verification, execution and review policy with the profile.
 Plan the affected task and help walkthrough in the owning issue. Reuse applicable
@@ -107,7 +108,7 @@ Read the canonical [codex routing and resources](policy/routing.md#terra-product
 
 ## Explicit policy selection
 
-The owner-selected modular adoption in [issue #282](https://github.com/gonz0w/fvwm-x/issues/282)
+The owner-selected modular adoption in [issue #282](https://github.com/gonz0w/aether-desktop/issues/282)
 uses root [policy.toml](../policy.toml) as the sole selected-module record. Use the [stage-specific guidance](#stage-specific-guidance) before work.
 Linked local contracts retain their existing applicability. PROJECT remains the entry point and retains
 its prior heading anchors as pointers to the canonical extracted clauses.

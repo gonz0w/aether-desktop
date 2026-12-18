@@ -544,7 +544,7 @@ def run(options):
         state.write_text(json.dumps(edited))
         before = state.read_bytes()
         form_key(window, b'F3')
-        wait_for_predicate('external edit refusal notice', lambda: 'FVWM-X' in named_windows(),
+        wait_for_predicate('external edit refusal notice', lambda: 'Aether Desktop' in named_windows(),
             time.monotonic() + 10, process=process)
         barrier()
         assert state.read_bytes() == before and editor_window() == window
@@ -697,7 +697,7 @@ def run(options):
                     time.monotonic() + 5, process=process)
                 assert launcher_opacity() == 85 and state.read_bytes() == saved
                 notice_window = wait_for_predicate('partial outcome notice mapped',
-                    lambda: named_windows().get('FVWM-X'),
+                    lambda: named_windows().get('Aether Desktop'),
                     time.monotonic() + 5, process=process)
                 nx, ny, nw, nh = client.geometry(notice_window)
                 assert 0 <= nx and 0 <= ny and nx + nw <= 1440 and ny + nh <= 900
@@ -839,7 +839,7 @@ def run(options):
         if shutil.which('xterm'):
             terminal = runtime.start('terminal', ['xterm', '-T', 'Terminal', '-fa', 'Monospace', '-fs', '11',
                 '-bg', '#202a31', '-fg', '#e5edf0', '-geometry', '76x23+100+120', '-e', '/bin/sh', '-c',
-                'printf "FVWM-X / Slate desktop\n\nFour palettes. Light, dark, automatic.\n\nSuper+Space   Applications\nSuper+Enter   Terminal\nSuper+D       Files\nPrint         Screenshot\n\n"; exec /bin/sh'], 'terminal.log', env)
+                'printf "Aether Desktop / Slate desktop\n\nFour palettes. Light, dark, automatic.\n\nSuper+Space   Applications\nSuper+Enter   Terminal\nSuper+D       Files\nPrint         Screenshot\n\n"; exec /bin/sh'], 'terminal.log', env)
             wait_for_predicate('terminal window', lambda: 'Terminal' in named_windows(),
                                time.monotonic() + 10, process=terminal)
             window = named_windows()['Terminal']

@@ -141,10 +141,10 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 			d.session.message = "Do not disturb: notification suppressed."
 			return nil
 		}
-		request.Summary = "FVWM-X notification test"
+		request.Summary = "Aether Desktop notification test"
 		request.Body = "The existing notification server received this test."
 	case "notify-failure":
-		request.Summary = "FVWM-X desktop service"
+		request.Summary = "Aether Desktop service"
 		request.Body = "A desktop service request failed. Open Session and services to inspect readiness."
 	case "close":
 		if d.session.lastNotification == 0 {

@@ -1,4 +1,10 @@
-# FVWM-X architecture
+# Aether Desktop architecture
+
+The [Aether OS integration plan](decisions/AETHER-DESKTOP-2026-12-18.md)
+defines the target boundary. The C core manages X11 windows. Go helpers and
+isolated modules implement desktop services. Aether will own the display,
+seat, authentication and process grants. Linux providers remain development
+fixtures until those native interfaces are available.
 
 Native layout uses `libs/ui_layout.c` for bounded row/grid policy. Opt-in Buttons
 content rows and Form collection viewports publish prepared native rectangles;
@@ -97,7 +103,7 @@ this scope. Concrete entry points and dependency profiles remain queued.
 | Window lifetime / stack | [add_window.c](../fvwm/add_window.c), [fvwm.h](../fvwm/fvwm.h), [initial_window_options.h](../fvwm/initial_window_options.h), [stack.c](../fvwm/stack.c) | Managed records, XID identities, transient relationships and ordering; initial-window options expose a complete layout only to startup/placement field consumers |
 | Geometry / input | [geometry.c](../fvwm/geometry.c), [move_resize.c](../fvwm/move_resize.c), [virtual.c](../fvwm/virtual.c), [interaction.c](../fvwm/interaction.c), [interaction_policy.c](../fvwm/interaction_policy.c) | Placement/constraints, shared Move/Resize/viewport readiness, checked button masks and cancellation. Audited service preserves borrowed monitor/window state; common final release waits use the same pump with 20-ms pointer fallback. Lifecycle/topology and image publication remain at outer unwind; viewport locally qualified; active menus reuse the audited owner with bounded motion and pure monotonic submenu timing; their separate checkpoint is locally qualified |
 | Monitors / scale | [FScreen.c](../libs/FScreen.c), [private refresh adapters](../libs/fscreen_adapters.h), [monitor_topology.c](../libs/monitor_topology.c), [monitor_scale.c](../libs/monitor_scale.c), [monitor_scale_config.c](../fvwm/monitor_scale_config.c), [geometry_transition.c](../libs/geometry_transition.c) | Committed topology, rational scale, ownership and transitions |
-| Style / rendering | [style.c](../fvwm/style.c), [update.c](../fvwm/update.c), [borders.c](../fvwm/borders.c), [Picture.c](../libs/Picture.c), [Flocale.c](../libs/Flocale.c) | Ordered styles, decorations and generation/scale-aware image/font resources; [update/barrier ownership](decisions/WINDOW-UPDATE-BARRIERS-2026-10-15.md), [actual-core style baseline](verification/VERIFICATION-2026-10-15-STYLE-PROFILE.md). [style_id_filter.c](https://github.com/gonz0w/fvwm-x/blob/4a65f590b5fbc1e92d243cf97edf253eab28b07c/fvwm/style_id_filter.c) conservatively rejects unique IDs within one simplification pass; it retains no rule pointers and moves no update barrier. [style_match.c](https://github.com/gonz0w/fvwm-x/blob/5d063475ba6ccfa61987f31079b42bdd719efb12/fvwm/style_match.c) prepares pointer-free selector metadata at rule publication and borrows window identities for one synchronous lookup; necessary-domain queries share lazy field hashes/lengths and compatibility representatives while preserving final matching and ordered precedence |
+| Style / rendering | [style.c](../fvwm/style.c), [update.c](../fvwm/update.c), [borders.c](../fvwm/borders.c), [Picture.c](../libs/Picture.c), [Flocale.c](../libs/Flocale.c) | Ordered styles, decorations and generation/scale-aware image/font resources; [update/barrier ownership](decisions/WINDOW-UPDATE-BARRIERS-2026-10-15.md), [actual-core style baseline](verification/VERIFICATION-2026-10-15-STYLE-PROFILE.md). [style_id_filter.c](https://github.com/gonz0w/aether-desktop/blob/4a65f590b5fbc1e92d243cf97edf253eab28b07c/fvwm/style_id_filter.c) conservatively rejects unique IDs within one simplification pass; it retains no rule pointers and moves no update barrier. [style_match.c](https://github.com/gonz0w/aether-desktop/blob/5d063475ba6ccfa61987f31079b42bdd719efb12/fvwm/style_match.c) prepares pointer-free selector metadata at rule publication and borrows window identities for one synchronous lookup; necessary-domain queries share lazy field hashes/lengths and compatibility representatives while preserving final matching and ordered precedence |
 | Private layout comparison | [contract](decisions/CLAY-LAYOUT-COMPARISON-2026-11-04.md) | Default-disabled, non-installed Buttons experiment; native layout remains the baseline and evaluation is pending. |
 | Private drawing comparison | [painter](../libs/graphics_eval.c), [policy](../libs/graphics_eval_policy.c), [prototype scope](decisions/DRAWING-COMPARISON-PROTOTYPE-2026-11-03.md), [observer contract](decisions/DRAWING-OBSERVER-CONTRACT-2026-11-04.md) | Default-disabled, non-installed Form/Buttons comparison; evaluation and adoption remain pending. |
 | Scoped text drawing | [Flocale.c](../libs/Flocale.c), [contract](../libs/Flocale.h), [real-X fixture](../tests/test_flocale_clip_x.c) | `flocale_draw_string_clipped` borrows font/string/GC synchronously, pairs the prepared rectangle with GC and Xft clipping, restores descriptor fields and clears its GC clip. Form fixed labels and Buttons titles retain geometry, background and resource ownership. No persistent GC clip is permitted on entry. |
@@ -878,8 +884,8 @@ packet contracts. See the [module-wait checkpoint](verification/VERIFICATION-202
 
 `ewmh.c` owns immutable scoped/ALL atom-ID and name indexes rebuilt with its existing atom
 initialization, paired static/dynamic work-area aggregation and immediate root
-client-list publication. [Atom index policy](https://github.com/gonz0w/fvwm-x/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_atom_index.c)
-retains duplicate priority; [client snapshot ownership](https://github.com/gonz0w/fvwm-x/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_client_list.c)
+client-list publication. [Atom index policy](https://github.com/gonz0w/aether-desktop/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_atom_index.c)
+retains duplicate priority; [client snapshot ownership](https://github.com/gonz0w/aether-desktop/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_client_list.c)
 keeps only operation-local IDs, with inline storage and checked growth/refusal.
 No window references survive these operations, and current query/property
 publication barriers remain with their existing owners.
@@ -897,9 +903,9 @@ zero-slack alignment can prove disjointness without changing the matcher,
 retained metadata or update ownership. Raw scans are bounded; uncertain larger
 patterns retain their records. [Anchor checkpoint](verification/VERIFICATION-2026-10-19-STYLE-ANCHORS.md).
 
-STYLE-01's [prepared matcher](https://github.com/gonz0w/fvwm-x/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.c) derives unescaped minimum
+STYLE-01's [prepared matcher](https://github.com/gonz0w/aether-desktop/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.c) derives unescaped minimum
 lengths, literal suffix spans and single-star classification from immutable
-selector strings. [Operation-local subjects](https://github.com/gonz0w/fvwm-x/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.h) lazily cache
+selector strings. [Operation-local subjects](https://github.com/gonz0w/aether-desktop/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.h) lazily cache
 byte lengths only when needed; fresh subjects reset them on identity changes.
 No managed record or selector string is retained across an operation. Escaped
 patterns retain `libs/wild.c`; unescaped families now use the spans/cursors below.
@@ -912,7 +918,7 @@ outer-call counters in policy/core probes. Its standalone real-client observer
 runs Xlib calls in a supervised worker; the controller retains bounded child
 teardown and automatic placement. Current status/evidence remain in the tracker.
 
-STYLE-01's [repeated-ID simplifier](https://github.com/gonz0w/fvwm-x/blob/122b03bf10f9c77fe17528636c692c938fd1951e/fvwm/style.c) reuses immutable selector fingerprints and
+STYLE-01's [repeated-ID simplifier](https://github.com/gonz0w/aether-desktop/blob/122b03bf10f9c77fe17528636c692c938fd1951e/fvwm/style.c) reuses immutable selector fingerprints and
 an 8-KiB operation-local filter with conservative first-occurrence bounds.
 `window_style.simplify_ordinal` is scratch for one pass; full record moves retain
 the destination position. No summary retains a pointer into a retired rule.
@@ -1185,11 +1191,11 @@ is idempotent across the status sweep and close watch, preserving other peers. `
 is an independent libSM peer for real authentication, automatic registration retry
 and response progression. This is separate from the future desktop session owner.
 
-Core record dependencies: [module_records.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/module_records.h) owns
+Core record dependencies: [module_records.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/module_records.h) owns
 complete module/input/store/deferred-packet layouts and access macros;
 [module_list.h](../fvwm/module_list.h) retains opaque public pointers and iterator
-state. [icon_boxes.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/icon_boxes.h) belongs to style/icon/window field
-consumers. [event_filter.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/event_filter.h) keeps property-event scratch
+state. [icon_boxes.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/icon_boxes.h) belongs to style/icon/window field
+consumers. [event_filter.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/event_filter.h) keeps property-event scratch
 arguments beside events.c. Exact code/data parity and measured dependencies
 are recorded in the [core-record report](verification/VERIFICATION-2026-10-20-CORE-RECORD-BOUNDARIES.md).
 

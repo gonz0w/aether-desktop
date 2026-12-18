@@ -834,10 +834,10 @@ def run(args, profile, run_root, scenario=None, display_initializer=None,
             assert not marker.exists(), 'superseded native application callback executed'
             evidence['stale_native_application_callback'] = dict(callback=old_activate,
                 before=stale_before, replacement=replaced)
-            notice = view.named('FVWM-X')
+            notice = view.named('Aether Desktop')
             if notice:
                 probe.command('WindowId %d Close' % notice)
-                wait_for_predicate('stale callback notice dismissed', lambda: not view.named('FVWM-X'),
+                wait_for_predicate('stale callback notice dismissed', lambda: not view.named('Aether Desktop'),
                     time.monotonic() + 5, process=core)
             closed()
 

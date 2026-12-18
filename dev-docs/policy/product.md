@@ -27,12 +27,10 @@ their existing scope. The owner changes required policy through the existing pro
   platform/configuration scope and the risk-based testing cadence. Future feature
   intake goes to later releases unless R1 scope is explicitly changed.
 - X11/XRandR 1.5+; no native Wayland backend or built-in compositor.
-- OpenBSD follows new releases on AMD64 and ARM64, with 8.0 the current
-  qualified baseline and 7.9 out of scope. Refresh fixed inputs and qualify
-  both architectures when advancing the baseline. Linux and FreeBSD remain
-  in scope; development snapshots do not substitute for release qualification.
-  See the
-  [baseline decision](../decisions/OPENBSD-8.0-BASELINE-2026-10-20.md).
+- [Cam’s December 18 decision](../decisions/AETHER-DESKTOP-2026-12-18.md)
+  makes x86_64 Aether OS the only production target for every release.
+  Keep Linux for development and testing. Retire BSD and the six-target
+  release matrix. Older platform requirements yield to this decision.
 - Authoritative window/X state stays in the core's single thread. Bound queues,
   event-loop work and interaction servicing; preserve dispatch/command order.
 - Scale FVWM-owned UI and geometry, not arbitrary application pixels. EWMH,
@@ -108,7 +106,7 @@ their existing scope. The owner changes required policy through the existing pro
   language rendering/input, and keep translations usable offline. Tooling and
   service choices remain proposed. See the
   [localization scope](../decisions/LOCALIZATION-POLISH-2026-10-08.md).
-- Follow the six-target [support matrix](../SUPPORT.md). Pure policy needs native
+- Follow the [platform requirements](../SUPPORT.md). Pure policy needs native
   tests; X-visible changes need real-X integration. Native Linux sanitizer execution
   and physical hardware/compositor qualification remain separate evidence gates,
   performed locally. GitHub hosts code/issues/PR review with Actions disabled.
@@ -150,7 +148,7 @@ new runtime work.
 
 ## Local contracts and simplicity
 
-C core/native primitives and the approved Go/Lua direction; X11 on Linux, FreeBSD and OpenBSD, existing FVWM configuration compatibility and single-threaded X authority. The current maintenance, dependency-retirement and risk-based test decisions in this project document remain authoritative.
+C core/native primitives and the approved Go/Lua direction; X11 on Aether OS, existing FVWM configuration compatibility and single-threaded X authority. The current maintenance, dependency-retirement and risk-based test decisions in this project document remain authoritative.
 
 Keep current languages, tools, dependencies and support decisions at their
 canonical local paths. Use the smallest implementation that meets current

@@ -10,7 +10,7 @@ their existing scope. The owner changes required policy through the existing pro
 
 The owner explicitly selected model-routed subagent implementation and directed
 all existing Temper adopters to be ready for it in
-[issue #196](https://github.com/gonz0w/fvwm-x/issues/196). This replaces the
+[issue #196](https://github.com/gonz0w/aether-desktop/issues/196). This replaces the
 previous read-only-review-only delegation allowance with bounded implementation
 delegation within already owner-accepted task scope. The lead must supply explicit
 file ownership, acceptance, policy, evidence, stop conditions and resource limits.
@@ -52,7 +52,7 @@ work retains accepted scope and evidence; future delegation follows this policy.
 ## Terra product routing update — 2026-10-27
 
 The owner authorized this workflow/model-routing update and integration after
-review in [the owning issue](https://github.com/gonz0w/fvwm-x/issues/272). Select `temper_product` with
+review in [the owning issue](https://github.com/gonz0w/aether-desktop/issues/272). Select `temper_product` with
 `gpt-6.1-terra` / `medium` from the recorded upstream pin. This adds product-facing
 work to the selected routes; the existing workflow, implementer, analyst and
 reviewer settings remain unchanged. The local role is

@@ -1,4 +1,4 @@
-# Contributing to FVWM-X
+# Contributing to Aether Desktop
 
 Use the pinned [method](.agent-temper/METHOD.md) with
 [local project policy](dev-docs/PROJECT.md) and the existing workflow below. Its bounded
@@ -46,19 +46,19 @@ Add the affected native checks:
 
 ```sh
 sh tests/run_on_linux.sh builddir/review-linux
-sh tests/run_on_bsd.sh builddir/review-bsd
 sh tests/run_native_gate.sh --go-clients builddir/review-go
 sh tests/run_native_gate.sh --sanitizers builddir/review-sanitizers
 ```
 
-Run native commands on the matching Linux/BSD environment. macOS may use the
+Run native commands on the matching development environment. macOS may use the
 qualified local QEMU/lab environments. Follow [support](dev-docs/SUPPORT.md),
-[BSD setup](dev-docs/BSD.md) and [local recipes](dev-docs/ci/README.md), including
+[historical BSD setup](dev-docs/BSD.md) and [local recipes](dev-docs/ci/README.md), including
 the patched PNG requirement. Normal PRs use affected checks on one incremental
 Linux profile, plus early affected-platform checks for sensitive changes.
 The full scripts above are acceptance recipes, not an every-PR checklist.
 Record the integration cycle and deferred gates; reuse valid unaffected evidence.
-Use separate build directories. Default-X tests require a disposable BSD VM.
+Use separate build directories. Aether OS x86_64 is the sole production target;
+see [support](dev-docs/SUPPORT.md) for pending installed acceptance.
 Keep the latest reusable build per active profile and only current review,
 failure, qualification and performance artifacts. Retire superseded owned
 copies at handoff or before the next build; see the
@@ -70,7 +70,7 @@ PR. Never replace unrun checks with a success status. Local hooks are bypassable
 GitHub does not enforce local test evidence. Actions and status publishers are
 not used. Leave PRs open for Cam (@gonz0w) to review and merge deliberately.
 
-Use `Refs gonz0w/fvwm-x#N` for broader or partial outcomes; use `Closes` only when
+Use `Refs gonz0w/aether-desktop#N` for broader or partial outcomes; use `Closes` only when
 merging satisfies every criterion of that specific issue. Keep one status and
 priority label, the milestone and Project fields consistent. A component merge
 does not close a broader release gate. Refresh the brief README status when a

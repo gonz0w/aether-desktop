@@ -113,7 +113,7 @@ def client_main(args):
         record('terminal-process')
         os.execv('/usr/bin/xterm', ['xterm', '-class', args.class_, '-name', args.instance,
             '-title', args.title, '-geometry', '48x10', '-e', '/bin/sh', '-c',
-            'printf "FVWM-X scratchpad terminal\\n"; exec /bin/sleep 120'])
+            'printf "Aether Desktop scratchpad terminal\\n"; exec /bin/sleep 120'])
     client = Client(os.environ['DISPLAY'])
     client.window = client.x.XCreateSimpleWindow(client.display, client.root,
         140, 120, 380, 180, 0, 0, 0x26343d)
@@ -146,7 +146,7 @@ def client_main(args):
                 client.window = None
                 break
             if client.x.XCheckTypedWindowEvent(client.display, client.window, 12, C.byref(event)):
-                text = ('FVWM-X fixture: ' + args.title).encode()
+                text = ('Aether Desktop fixture: ' + args.title).encode()
                 client.x.XDrawString(client.display, client.window, gc, 12, 28, text, len(text))
                 client.x.XSync(client.display, 0)
             time.sleep(.03)
@@ -294,10 +294,10 @@ def scene(**s):
         return window
 
     def dismiss_notice():
-        notice = view.named('FVWM-X')
+        notice = view.named('Aether Desktop')
         if notice:
             probe.command('WindowId %d Close' % notice)
-            wait('notice retired', lambda: not view.named('FVWM-X'))
+            wait('notice retired', lambda: not view.named('Aether Desktop'))
 
     def overview_open():
         probe.command('SendToModule FvwmDesktop overview')

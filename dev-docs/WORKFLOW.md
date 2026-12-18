@@ -125,7 +125,7 @@ major-feature/shared UI checkpoint. During development, use one profile only
 when needed to diagnose a concrete geometry/focus/rendering failure; do not
 require the theme set for each UI PR. Run the other profiles together at the
 shared checkpoint. Add affected
-BSD/font/backend checks where needed, without multiplying every compiler,
+font/backend checks where needed, without multiplying every compiler,
 install or OS run by all themes. Reuse built binaries and the existing session
 harness. Fix a regression and repeat affected checks only. The wider default
 theme/accessibility and release matrices retain their separate scope.
@@ -138,17 +138,17 @@ or a blocker on starting the next ordinary batch. Maintain the integrated
 reference, affected subsystems and missing coverage in the tracker. Select
 additional target/compiler/optional checks when accumulated changes or a
 concrete failure justify them; document the reason. Portable policy/refactor
-batches normally use one incremental Linux profile. Do not boot all six targets
-because a PR counter reached a number. Install/default-X checks follow changed
+batches normally use one incremental Linux profile. Expand platform checks when a change
+affects a target. Install/default-X checks follow changed
 installed or server-dependent contracts, not a new PR or moved helper.
 
-At milestone closure and before a release candidate, complete the full required
-support matrix: Linux/FreeBSD/OpenBSD on AMD64/ARM64, required compiler/feature
-profiles, native policy and real-X integration, staged installs, default BSD-X
-and applicable sanitizer/acceptance coverage. Reuse exact valid cycle evidence
-and run missing coverage; changing a PR/milestone label is not a reason to
-repeat an identical accepted gate. Native-CPU/hardware/toolkit/compositor gaps
-remain separate. No release qualification is inferred from focused PR passes.
+At milestone closure and before a release candidate, qualify Aether OS x86_64,
+the sole production target. Aether QEMU will use software X.Org with the authorized
+Rust display and input path. Native installed acceptance remains pending Aether
+#244 and #246; Go #411 and X.Org #247 remain with Cam. Continue Linux nested-X
+and sanitizer testing for development. BSD and the former six-target matrix are
+not required qualification. Reuse valid evidence and record outstanding checks;
+a focused PR pass does not establish release acceptance.
 
 Maintain a short cycle ledger in the tracker: integrated reference, merged
 feature PRs since it, affected subsystems, deferred gates and closure trigger.
@@ -379,7 +379,7 @@ only unfinished checks; storage cleanup does not require repeating valid tests.
 ## GitHub and local review
 
 The [approved hosting policy](decisions/LOCAL-REVIEW-GITHUB-2026-10-13.md) uses
-`gonz0w/fvwm-x` for code, issues and PR review with Actions disabled. All review,
+`gonz0w/aether-desktop` for code, issues and PR review with Actions disabled. All review,
 tests, lint and validation run locally. Keep one manual issue/Project mirror of
 the tracker, preserving its execution order and separate acceptance gates.
 Update README status when milestones or scope change; retain detail in linked

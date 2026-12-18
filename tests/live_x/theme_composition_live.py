@@ -726,7 +726,7 @@ def run(args, profile):
                             wait_for_predicate('v3 prior forms retired',
                                 lambda: 'Desktop settings' not in (
                                     named_windows())
-                                    and 'FVWM-X' not in named_windows(),
+                                    and 'Aether Desktop' not in named_windows(),
                                 time.monotonic() + 8, process=core)
 
                         def resolved_wallpaper():
@@ -1096,7 +1096,7 @@ def run(args, profile):
                             'preview-resource ' + snapshot['provider'] +
                             ' keep_wallpaper true\n').encode())
                         wait_for_predicate('unchanged projection refusal',
-                            lambda: named_windows().get('FVWM-X'),
+                            lambda: named_windows().get('Aether Desktop'),
                             time.monotonic() + 8, process=core)
                         barrier()
                         assert not any(title.startswith('Preview ')
@@ -1249,7 +1249,7 @@ def run(args, profile):
                             control.send(b'KillModule FvwmForm SlateNoticeForm\n')
                             barrier()
                             wait_for_predicate('preview notice retired',
-                                lambda: 'FVWM-X' not in named_windows(),
+                                lambda: 'Aether Desktop' not in named_windows(),
                                 time.monotonic() + 5, process=core)
 
                         def scalars():
@@ -1309,7 +1309,7 @@ def run(args, profile):
                                         return None
                                     overlaps = []
                                     for title, window in named_windows().items():
-                                        if title != 'Desktop settings' and title != 'FVWM-X' and not title.startswith('Preview '):
+                                        if title != 'Desktop settings' and title != 'Aether Desktop' and not title.startswith('Preview '):
                                             continue
                                         other = managed_frame(window)
                                         rect = bounds(other) if other else None
@@ -1389,7 +1389,7 @@ def run(args, profile):
                                 time.monotonic() + 10, process=core)
                             capture_form = None
                             if profile == 'classic-large':
-                                title = 'Desktop settings' if editor_expected else 'FVWM-X'
+                                title = 'Desktop settings' if editor_expected else 'Aether Desktop'
                                 capture_form = wait_for_predicate('existing returned capture Form',
                                     lambda: named_windows().get(title),
                                     time.monotonic() + 10, process=core)
@@ -1551,7 +1551,7 @@ def run(args, profile):
                             control.send(('SendToModule FvwmDesktop preview-' + setting + ' ' +
                                 snapshot['provider'] + ' ' + value + '\n').encode())
                             wait_for_predicate('explicit native refusal notice',
-                                lambda: named_windows().get('FVWM-X'),
+                                lambda: named_windows().get('Aether Desktop'),
                                 time.monotonic() + 10, process=core)
                             barrier()
                             assert not any('Preview ' + key_ in named_windows()
@@ -1783,20 +1783,20 @@ def run(args, profile):
                     before = state.read_bytes()
                     control.send(b'KillModule FvwmForm SlateNoticeForm\n')
                     wait_for_predicate('transition notice retired',
-                        lambda: 'FVWM-X' not in named_windows(),
+                        lambda: 'Aether Desktop' not in named_windows(),
                         time.monotonic() + 5, process=core)
                     for refused in ('preview-setting', 'preview-opacity'):
                         control.send(('SendToModule FvwmDesktop ' + refused + ' ' +
                             snapshot['provider'] + ' 70\n').encode())
                         wait_for_predicate(refused + ' high contrast refusal notice',
-                            lambda: named_windows().get('FVWM-X'),
+                            lambda: named_windows().get('Aether Desktop'),
                             time.monotonic() + 5, process=core)
                         barrier()
                         assert 'Preview menu opacity' not in named_windows()
                         assert opacity() == 100 and state.read_bytes() == before
                         control.send(b'KillModule FvwmForm SlateNoticeForm\n')
                         wait_for_predicate('refusal notice retired',
-                            lambda: 'FVWM-X' not in named_windows(),
+                            lambda: 'Aether Desktop' not in named_windows(),
                             time.monotonic() + 5, process=core)
                     change({'contrast': 'normal'})
                     assert_normal()

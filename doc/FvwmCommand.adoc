@@ -5,13 +5,13 @@
 :manname: FvwmCommand
 :manvolnum: 1
 :page-layout: base
-:mansource: FVWM-X
-:manmanual: FVWM-X Manual
+:mansource: Aether Desktop
+:manmanual: Aether Desktop Manual
 :revdate: 2026-10-23
 
 == NAME
 
-FvwmCommand - send commands to FVWM-X.
+FvwmCommand - send commands to Aether Desktop.
 
 == SYNOPSIS
 

@@ -1,6 +1,6 @@
 # Governance
 
-Cam (@gonz0w) maintains FVWM-X in the public `gonz0w/fvwm-x` repository.
+Cam (@gonz0w) maintains Aether Desktop in the public `gonz0w/aether-desktop` repository.
 [Public code and PR review](dev-docs/decisions/PUBLIC-HOSTING-2026-10-16.md)
 continue with local verification. Repository hosting does not authorize a
 release, service deployment, credential changes or upstream notifications.

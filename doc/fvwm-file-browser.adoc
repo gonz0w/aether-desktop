@@ -1,7 +1,7 @@
 = fvwm-file-browser(1)
 :doctype: manpage
-:manmanual: FVWM-X Manual
-:mansource: FVWM-X
+:manmanual: Aether Desktop Manual
+:mansource: Aether Desktop
 
 == NAME
 

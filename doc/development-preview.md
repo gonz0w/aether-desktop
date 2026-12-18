@@ -1,10 +1,10 @@
 # Development preview: native desktop controls and themes
 
-FVWM-X is in active development. These examples show native desktop controls
+Aether Desktop is in active development. These examples show native desktop controls
 and the optional file-browser prototype. The file manager and clipboard
 application remain in development. The [project tracker](../dev-docs/PROJECT-TRACKER.md)
 owns current status. The original live-update checkpoint in
-[PR #173](https://github.com/gonz0w/fvwm-x/pull/173) is retained in the earlier
+[PR #173](https://github.com/gonz0w/aether-desktop/pull/173) is retained in the earlier
 theme examples; newer sections record their own source identities.
 
 ## Independent component settings (in progress)
@@ -137,7 +137,7 @@ this passing case within the retained initial diagnostic run. The
 [current lifecycle completion](../dev-docs/verification/VERIFICATION-2026-11-07-AUTHORING-TAIL.md)
 qualifies replacement, preview recovery/conflict and closed-result retirement
 without repeating this capture. The original failures remain recorded.
-FVWM-X remains in development.
+Aether Desktop remains in development.
 
 ## Optional Lucide menu glyphs (in progress)
 
@@ -230,7 +230,7 @@ PNGs with their [Slate](screenshots/desktop-components-slate-dark.fvwm),
 and runtime preferences. These files record the live-X harness setup, including
 its temporary module directory, ConfigFvwmDefaults source and default-config
 root. Reproduce that setup with the [component fixture](../tests/live_x/theme_composition_live.py).
-For normal customization, start the shipped FVWM-X configuration and choose the
+For normal customization, start the shipped Aether Desktop configuration and choose the
 listed preferences in the component editor; keep the installation's module and
 configuration paths. The images show development snapshots, not accessibility
 or release acceptance.

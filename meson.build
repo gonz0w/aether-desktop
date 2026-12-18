@@ -203,7 +203,7 @@ int main(void)
         (sigaction)(SIGTERM, &action, 0);
 }
 ''', dependencies: syslibs, name: 'POSIX signal installation')
-    error('FVWM-X requires POSIX sigaction and sigemptyset')
+    error('Aether Desktop requires POSIX sigaction and sigemptyset')
 endif
 # End POSIX signal installation requirement.
 
@@ -873,7 +873,15 @@ summary(
     section: 'Directories',
 )
 
+platform_role = 'Unsupported'
+if host == 'aether' and host_machine.cpu_family() == 'x86_64'
+    platform_role = 'Production target (qualification pending)'
+elif host == 'linux'
+    platform_role = 'Development and testing only'
+endif
+
 environment_summary = {
+    'Aether Desktop': platform_role,
     'Build': build_machine.system(),
     'Build CPU Family': build_machine.cpu_family(),
     'Host CPU Family': host_machine.cpu_family(),

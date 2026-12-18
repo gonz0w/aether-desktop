@@ -390,10 +390,10 @@ def run(args, profile):
             received = [row['text'] for row in rows(native) if row['direction'] == 'in']
             assert old_callback in received, (old_callback, received[-32:])
             assert not marker.exists(), 'old mapped application action used a new publication'
-            notice = view.wait('FVWM-X')
+            notice = view.wait('Aether Desktop')
             command('WindowId ' + str(notice) + ' Close')
             wait_for_predicate('stale-action notice dismissed',
-                lambda: not view.named('FVWM-X'), time.monotonic() + 4,
+                lambda: not view.named('Aether Desktop'), time.monotonic() + 4,
                 process=core)
             hook_rows = [row['text'] for row in rows(native) if
                 row['direction'] == 'out' and 'DynamicPopDownAction' in row['text']]

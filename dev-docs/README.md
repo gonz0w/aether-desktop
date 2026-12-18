@@ -1,4 +1,4 @@
-# FVWM-X developer documentation
+# Aether Desktop developer documentation
 
 Start here for current project guidance. The tracker owns priorities and status;
 source/tests determine behavior. The former GSD system and inherited FVWM notes
@@ -22,8 +22,8 @@ restoring that documentation does not publish or requalify its runtime inputs.
 | [Documentation](DOCUMENTATION.md) | Standard document structure, man quality and lightweight HTML |
 | [Standards](STANDARDS.md) | Adopted protocols, coverage owners, independent tests and scoped conformance claims |
 | [Theme standards](THEME-STANDARDS.md) | Native accessibility guidance and measurable theme/configuration defaults |
-| [Support](SUPPORT.md) | Linux/FreeBSD/OpenBSD AMD64/ARM64 qualification |
-| [BSD](BSD.md) | Local BSD verification and source isolation |
+| [Support](SUPPORT.md) | Aether OS qualification and Linux development checks |
+| [BSD](BSD.md) | Historical BSD recipes and evidence |
 | [Security status](SECURITY-STATUS.md) | Current findings and remaining evidence |
 | [Package audit](DEPENDENCY-AUDIT-2026-10-05.md) | Actual packages, signed refresh and security qualification |
 | [Cleanup roadmap](CLEANUP-ROADMAP-2026-10-05.md) | Runtime cleanup, libraries and maintenance migration details |

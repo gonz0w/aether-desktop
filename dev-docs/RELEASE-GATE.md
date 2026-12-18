@@ -1,5 +1,10 @@
 # Final public-release gate
 
+Apply the [Aether Desktop decision](decisions/AETHER-DESKTOP-2026-12-18.md)
+to every candidate. Require installed x86_64 Aether evidence under #52 and
+#5, including the actual X.Org session, persistence and recovery. Linux
+development results and historical BSD runs cannot satisfy that gate.
+
 Current release structure: [R1/R2/R3 plan](decisions/RELEASE-PLAN-2026-10-26.md).
 #79 owns R1 acceptance; later releases have their own finite candidate gates.
 The user authorized planning, not publication.
@@ -36,15 +41,15 @@ or authorization to publish. Status: queued, pending the release decision.
 
 | Area | Required outcome | Existing owner / gap |
 | --- | --- | --- |
-| Project identity and attribution | Clear FVWM-X scope and relationship to FVWM heritage, preserved credits/licenses, correct repository/version/session identity and links. Deliberately retain or replace inherited badges, funding, support, release destinations and upstream notification behavior. | CI-01 / REPRO-01 plus the launch identity sweep |
+| Project identity and attribution | Clear Aether Desktop scope and relationship to FVWM heritage, preserved credits/licenses, correct repository/version/session identity and links. Deliberately retain or replace inherited badges, funding, support, release destinations and upstream notification behavior. | CI-01 / REPRO-01 plus the launch identity sweep |
 | Public README and demonstration | Real light/dark desktop screenshots, a short demonstration, supported platforms, installation, customization, project differentiators and an honest ready/experimental summary. Link user manuals and contributor entry points. | DOCS-01 plus public presentation |
 | Contributions and community | CONTRIBUTING entry point, conduct expectations, actual maintainer responsibilities/contact paths, support channels and useful issue/PR templates. Explain review/test expectations and offer well-scoped starter issues without promising unsupported response times. | DEVELOPERS/WORKFLOW plus public community files |
 | Security reporting | Public SECURITY policy, supported release/update policy, owned private reporting channel and disclosure process. Configure GitHub private reporting when the repository/maintainer are ready. Describe actual X11/security limits; do not claim a sandbox or protection that has not been verified. | Existing security backlog / SECURITY-STATUS plus public reporting policy |
 | Release artifacts and provenance | Tested source archive tied to the accepted commit, expected generated manuals/install contents, checksums, dependency/license inventory and release notes. Review signing/provenance with established ownership. Verify a clean archive can build/test/install with the intended offline/package profiles. | CI-01 / REPRO-01 / MAINT-02 / LIB / ARCHIVE-01 |
-| Install, trial and recovery | Verified recipes for supported Linux/FreeBSD/OpenBSD profiles, a safe isolated trial, clear dependencies/capabilities, reversible setup and upgrade/uninstall guidance. Verify actual installed desktop/session/manual behavior and preserve personal configuration. | COMPAT-01 / VERIFY-01 / SUPPORT / MAINT-02 plus newcomer walkthrough |
+| Install, trial and recovery | Verified recipes for the supported Aether OS profile, a safe isolated trial, clear dependencies/capabilities, reversible setup and upgrade/uninstall guidance. Verify actual installed desktop/session/manual behavior and preserve personal configuration. | COMPAT-01 / VERIFY-01 / SUPPORT / MAINT-02 plus newcomer walkthrough |
 | Manuals and lightweight HTML | Useful man coverage for installed commands/modules/options, correct defaults/examples, SEE ALSO links, portable roff rendering/lint and staged package inclusion. Keep HTML optional, static and derived from the same reviewed source. No separate website framework is required for release. | DOCS-01 / DOCUMENTATION / existing manifest and renderer |
 | Contributor's first hour | A tested clone → build → test → first bounded change walkthrough and a small native-module/configuration example. Explain architecture/ownership and relevant tests without requiring the whole historical archive. | MAINT-02 / DOCS-01 / ARCHITECTURE / DEVELOPERS |
-| Regression protection and support claims | Actual required native tests/sanitizers, relevant real-X and six-target gates, compatibility and dependency qualification. Review focused formatting/static analysis, doc links, man checks and safe example checks; distinguish remaining physical GPU/input/toolkit/compositor qualification from emulated evidence. | CI-01 / VERIFY-01 / COMPAT-01 / LIB / PERF-01 / SUPPORT |
+| Regression protection and support claims | Actual required native tests/sanitizers, relevant real-X and installed Aether gates, compatibility and dependency qualification. Review focused formatting/static analysis, doc links, man checks and safe example checks; distinguish remaining physical GPU/input/toolkit/compositor qualification from emulated evidence. | CI-01 / VERIFY-01 / COMPAT-01 / LIB / PERF-01 / SUPPORT |
 | Standards and accessible defaults | Assemble the pinned requirement/profile coverage register, independent protocol/capability evidence, default theme contrast/keyboard/layout/native rendering review and actual public HTML accessibility results. Close adopted required gaps before the release claim; state optional/delegated/unsupported limits. No blanket desktop/WCAG badge from token or source checks. | STANDARDS-01 / THEME-01 / A11Y-01 / DOCS-01 and implementation owners; [standards](STANDARDS.md), [theme policy](THEME-STANDARDS.md) |
 | Repository and release presentation | Clean source/package boundaries, no incidental core dumps/build/VM/cache data in release artifacts, accurate badges and links, concise release notes and public roadmap derived from the authoritative tracker. Preserve upstream Git history/credits and useful archived decisions rather than deleting provenance for appearance. | ARCHIVE-01 / REPRO-01 / DOCS-01 |
 
@@ -54,7 +59,7 @@ Review each idea for the first release or explicitly record its later scope.
 These are retained notes, not a demand to add runtime features after coding
 has finished or to defer existing required verification.
 
-- **Teach X11 through FVWM-X:** short code walkthroughs for managed windows,
+- **Teach X11 through Aether Desktop:** short code walkthroughs for managed windows,
   module packets, event order, style policy and mixed-DPI transitions.
 - **Publish measured improvements:** workloads, hardware, source revisions and
   before/after latency, memory, queue-work and X-request results. Reuse PERF-01

@@ -85,7 +85,7 @@ class Lifecycle:
         wait_for_predicate('module exit releases notification name', self.no_owner,
             time.monotonic() + 3, process=native.process)
         wait_for_predicate('module exit retires popup and center windows',
-            lambda: not native.popups() and not native.named('FVWM-X notifications'),
+            lambda: not native.popups() and not native.named('Aether Desktop notifications'),
             time.monotonic() + 3, process=native.process)
         native.control.echo('notify-owned-module-retired-core-live')
         return retired
@@ -316,7 +316,7 @@ def churn(lifecycle, evidence):
     assert native.status()['active'] == len(records)
     native.command('SendToModule FvwmNotify Focus')
     center = wait_for_predicate('departed-producer action center',
-        lambda: native.named('FVWM-X notifications'), time.monotonic() + 3,
+        lambda: native.named('Aether Desktop notifications'), time.monotonic() + 3,
         process=native.process)
     wait_for_predicate('departed-producer explicit center focus',
         lambda: native.focus() == center, time.monotonic() + 3,
@@ -343,7 +343,7 @@ def churn(lifecycle, evidence):
     native.popup(identifier)
     native.command('SendToModule FvwmNotify Focus')
     center = wait_for_predicate('live-producer action center',
-        lambda: native.named('FVWM-X notifications'), time.monotonic() + 3,
+        lambda: native.named('Aether Desktop notifications'), time.monotonic() + 3,
         process=native.process)
     wait_for_predicate('live-producer center focus', lambda: native.focus() == center,
         time.monotonic() + 3, process=native.process)
@@ -364,7 +364,7 @@ def teardown(lifecycle, evidence):
         actions=['old', 'Old action']) for index in range(3)]
     native.command('SendToModule FvwmNotify Focus')
     center = wait_for_predicate('center before owned teardown',
-        lambda: native.named('FVWM-X notifications'), time.monotonic() + 3,
+        lambda: native.named('Aether Desktop notifications'), time.monotonic() + 3,
         process=native.process)
     retired = lifecycle.stop()
     owner = lifecycle.start()

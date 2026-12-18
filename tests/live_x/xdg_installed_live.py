@@ -313,7 +313,7 @@ class Fixture:
         self.env.pop('FVWM_DESKTOP_WORKER', None)
         discovered = self.apps('installed-discovery')
         installed = [row for row in discovered if row['name'] ==
-            'FVWM-X File Browser (development)']
+            'Aether Desktop File Browser (development)']
         assert len(installed) == 1 and installed[0]['argv'] == [
             'fvwm-file-browser', '--reuse', '--'], installed
         assert installed[0]['startup']['notify'] is False, installed

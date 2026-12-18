@@ -263,7 +263,7 @@ static Window create_window(notify_ui *ui, bool passive)
 	class_hint.res_class = class_hint.res_name;
 	XSetClassHint(ui->display, window, &class_hint);
 	XStoreName(ui->display, window,
-	    passive ? "FvwmNotify popup" : "FVWM-X notifications");
+	    passive ? "FvwmNotify popup" : "Aether Desktop notifications");
 	XSetWMHints(ui->display, window, &hints);
 	if (passive)
 	{

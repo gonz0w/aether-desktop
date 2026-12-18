@@ -101,7 +101,7 @@ AddToFunc SlatePanel
 + I *SlateBar: (3x1, Id desk2, Title "3", Action GotoDesk 0 2)
 + I *SlateBar: (3x1, Id desk3, Title "4", Action GotoDesk 0 3)
 + I *SlateBar: (10x1, Title "$$$$[gt.Windows]", Action WindowList Monitor c c NoGeometry)
-+ I *SlateBar: (24x1, Id clock, Title "FVWM-X", Action SendToModule FvwmDesktop calendar)
++ I *SlateBar: (24x1, Id clock, Title "Aether Desktop", Action SendToModule FvwmDesktop calendar)
 + I *SlateBar: (8x1, Id tray, Title "$$$$[gt.Tray]", Disabled, Action SendToModule SlateTray ToggleAt $left $top $width $height)
 + I *SlateBar: (16x1, Id status, Title "$$$$[gt.System]", Action Menu SlateSystem Monitor c c)
 + I *SlateBar: (9x1, Id appearance, Title "Slate", Action Menu SlateAppearance Monitor c c)

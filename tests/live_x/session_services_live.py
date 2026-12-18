@@ -496,7 +496,7 @@ class Session:
         # retire the fixture notice through its advertised WM_DELETE path.
         self.command('WindowId ' + str(window) + ' Delete')
         wait_for_predicate('fallback notice cooperative cleanup',
-            lambda: self.named('FVWM-X') is None,
+            lambda: self.named('Aether Desktop') is None,
             time.monotonic() + 5, process=self.process)
         self.evidence.setdefault('notice_cleanup', []).append({
             'window': window, 'witness': 'core-engine WM_DELETE cleanup',
@@ -637,7 +637,7 @@ def focused_cases(session):
     s.wait_operation(status_refresh, 'completed')
     window = s.form('Session and services')
     s.key(window, 'F6')
-    fallback = s.form('FVWM-X')
+    fallback = s.form('Aether Desktop')
     # Capture production stacking before the pointer helper raises anything:
     # panel reconciliation must precede the new NeverFocus fallback notice.
     s.assert_notice_above_panel(fallback)

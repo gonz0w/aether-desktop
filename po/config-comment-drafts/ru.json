@@ -4,9 +4,9 @@
   "comments": [
     {
       "id": "baseline.summary",
-      "source_sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
-      "source": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes.",
-      "translation": "Базовая конфигурация FVWM-X: компоновка Slate, средство запуска по центру и четыре взаимозаменяемые цветовые палитры."
+      "source_sha256": "842687c2cad4bf5236d693981fac075135e81bb6f8e426fc0a0c2f0eb519f0cb",
+      "source": "Aether Desktop baseline: Slate layout, centered launcher, four interchangeable palettes.",
+      "translation": "Базовая конфигурация Aether Desktop: компоновка Slate, средство запуска по центру и четыре взаимозаменяемые цветовые палитры."
     },
     {
       "id": "baseline.personal-overrides",

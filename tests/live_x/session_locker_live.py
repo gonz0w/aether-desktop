@@ -76,9 +76,11 @@ def blank_savers(locker):
 
 def observe(s, generation, *, exiting, competing=False, provider='xsecurelock'):
     def refresh():
-        # The public desktop snapshot is cached until an explicit Refresh.
-        status = operation(s, 'power-status')
-        assert status['operation']['state'] == 'completed', status
+        # Refresh to see the startup callback. On exit, the desktop must
+        # restore Lock by itself, without an explicit power-status request.
+        if not exiting:
+            status = operation(s, 'power-status')
+            assert status['operation']['state'] == 'completed', status
         locker = s.status()['locker']
         assert locker['provider'] == provider, locker
         assert locker['generation'] == generation and not locker['secure_ready'], locker

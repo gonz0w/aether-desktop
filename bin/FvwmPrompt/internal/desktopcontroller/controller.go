@@ -40,6 +40,7 @@ type fileEntry struct {
 	directory  bool
 }
 type Controller struct {
+	auto                                     automaticLock
 	root, statePath, worker, capture, system string
 	png                                      bool
 	send                                     func(string) error
@@ -143,6 +144,7 @@ func (d *Controller) Close() {
 	d.appBinding.policy.Close()
 	d.systemBinding.policy.Close()
 	d.cancel()
+	d.auto.stop()
 	if d.native.slot != nil {
 		d.native.slot.close()
 		select {

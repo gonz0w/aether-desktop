@@ -22,6 +22,7 @@ import (
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopcheck"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopworker"
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionprovider"
 	"github.com/fvwmorg/FvwmPrompt/internal/startuplaunch"
 	"github.com/fvwmorg/FvwmPrompt/internal/xdgmenu"
 )
@@ -138,6 +139,10 @@ func (d *Controller) spawnStartup(argv []string, cwd string, startup *xdgmenu.St
 	slots := d.spawnSlots
 	go func() { _ = command.Wait(); <-slots }()
 }
+func (d *Controller) directLocker() []string {
+	plan, _ := sessionprovider.LockerPlan(d.system, exec.LookPath)
+	return plan
+}
 func (d *Controller) lock() {
 	if d.sessionOwnerExpected() {
 		if err := d.startSessionRequest("lock", nil); err != nil {
@@ -149,15 +154,12 @@ func (d *Controller) lock() {
 		d.notice("A lock request is already pending; protection is unconfirmed.")
 		return
 	}
-	path := found("xlock")
-	if path == "" {
-		path = found("slock")
-	}
-	if path == "" {
-		d.notice("No secure X11 locker is available. The screen has NOT been locked.")
+	plan := d.directLocker()
+	if len(plan) == 0 {
+		d.notice(d.missingLockerNotice())
 		return
 	}
-	command, err := d.startDetached([]string{path}, "")
+	command, err := d.startDetached(plan, "")
 	if err != nil {
 		d.notice("Could not start locker; the screen has NOT been locked: " + err.Error())
 		return
@@ -467,6 +469,14 @@ func (d *Controller) pollJobs() {
 			delete(d.jobs, result.key)
 			if result.key == clipboardViewJob {
 				d.finishClipboardView(result)
+				continue
+			}
+			if result.key == "sleep-status" {
+				d.finishSleepStatus(result)
+				continue
+			}
+			if result.key == "locker-status" {
+				d.finishLockerStatus(result)
 				continue
 			}
 			if result.key == "session-services" {

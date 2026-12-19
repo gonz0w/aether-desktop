@@ -122,3 +122,36 @@ func TestDisabledCaptureRefusesBeforeJobAdmission(t *testing.T) {
 		t.Fatal("disabled capture did not explain unavailability")
 	}
 }
+
+func TestDirectLinuxLockerMatchesSessionMenu(t *testing.T) {
+	d, _ := fixture(t)
+	bin := t.TempDir()
+	t.Setenv("FVWM_SESSION_CONTROL_SOCKET", "")
+	t.Setenv("PATH", bin)
+	if err := os.WriteFile(filepath.Join(bin, "xsecurelock"),
+		[]byte("#!/bin/sh\ntest \"$#\" = 0\n"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	for _, system := range []string{"FreeBSD", "OpenBSD"} {
+		d.system = system
+		if d.sessionMenu().Rows[2][1] != "Greyed" {
+			t.Fatalf("Linux-only provider enabled on %s", system)
+		}
+	}
+	d.system = "Linux"
+	if row := d.sessionMenu().Rows[2]; row[1] != "SendToModule FvwmDesktop lock" {
+		t.Fatal("missing direct Linux Lock action", row)
+	}
+	d.lock()
+	if !d.lockerPending {
+		t.Fatal("no direct launch")
+	}
+	select {
+	case err := <-d.lockerResult:
+		if err != nil {
+			t.Fatal("direct launch supplied owner callback", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("locker did not exit")
+	}
+}

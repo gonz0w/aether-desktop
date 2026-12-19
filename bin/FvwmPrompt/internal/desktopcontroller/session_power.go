@@ -53,13 +53,10 @@ func sessionOutcomeMessage(verb, outcome string) string {
 	if verb == "lock" {
 		return "Locker: " + shortSessionText(outcome, 32) + "; protection unconfirmed."
 	}
-	if verb == "suspend" {
-		return "Suspend unavailable: secure readiness unconfirmed."
-	}
 	if verb == "power-probe" {
 		return "Power probe complete. Check each action."
 	}
-	if verb == "poweroff" || verb == "reboot" {
+	if verb == "poweroff" || verb == "reboot" || verb == "suspend" {
 		switch outcome {
 		case "denied":
 			return title(verb) + " denied."
@@ -78,10 +75,10 @@ func sessionOutcomeMessage(verb, outcome string) string {
 // can receive a request, but executable presence says nothing about permission.
 // login1's explicit yes is the sole authorization for its power mutation.
 func (d *Controller) sessionAction(action string) sessionActionView {
-	if action == "suspend" {
+	s := d.session.snapshot
+	if action == "suspend" && (d.system != "Linux" || s == nil || s.Power.Provider != "login1" || s.Locker.Provider != "xsecurelock" || !d.sessionAction("lock").allowed) {
 		return sessionActionView{detail: "blocked, secure readiness unconfirmed"}
 	}
-	s := d.session.snapshot
 	if s == nil {
 		return sessionActionView{detail: "unavailable: session owner unobserved"}
 	}
@@ -119,6 +116,9 @@ func (d *Controller) sessionAction(action string) sessionActionView {
 			return sessionActionView{allowed: true, detail: "authorization unknown, can request"}
 		}
 		if c.Permission == "yes" {
+			if action == "suspend" {
+				return sessionActionView{allowed: true, detail: "Lock first with XSecureLock"}
+			}
 			return sessionActionView{allowed: true, detail: "available"}
 		}
 		switch c.Permission {
@@ -150,7 +150,7 @@ func (d *Controller) sessionProviderRows() []string {
 }
 func (d *Controller) sessionControlsIdentity() string {
 	text := ""
-	for _, action := range []string{"lock", "poweroff", "reboot"} {
+	for _, action := range []string{"lock", "poweroff", "reboot", "suspend"} {
 		text += fmt.Sprintf("%s:%t;", action, d.sessionAction(action).allowed)
 	}
 	return text
@@ -172,8 +172,11 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 		} else if action != "suspend" {
 			view.detail = "native request; permission unknown"
 			if action == "lock" {
-				if found("xlock") != "" || found("slock") != "" {
+				if plan := d.directLocker(); len(plan) != 0 {
+					view.detail = "protection unconfirmed"
 					command = "SendToModule FvwmDesktop lock"
+				} else {
+					view.detail = "no locker installed"
 				}
 			} else if d.workerAvailable() {
 				command = "SendToModule FvwmDesktop confirm " + action
@@ -213,10 +216,10 @@ func (d *Controller) confirmSessionAction(action string) error {
 		d.form("SlateSessionForm", []string{`Title "Session"`, "Line left", `Text "Confirm logout? Save your work first."`, "Line expand", `Button quit "Cancel" ^[`, "Command Nop", `Button quit "Logout"`, "Command SendToModule FvwmDesktop session logout"}, false)
 		return d.fatal
 	}
-	if action != "poweroff" && action != "reboot" {
+	if action != "poweroff" && action != "reboot" && action != "suspend" {
 		return errors.New("Unknown session confirmation")
 	}
-	if d.sessionOwnerExpected() && !d.sessionAction(action).allowed {
+	if (action == "suspend" || d.sessionOwnerExpected()) && !d.sessionAction(action).allowed {
 		return errors.New("Power capability unavailable; refresh Session and services")
 	}
 	d.dismissSessionConfirmation()

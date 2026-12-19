@@ -54,25 +54,15 @@ func NativePlan(system, action string, lookPath func(string) (string, error)) ([
 	return []string{path, flag, "now"}, nil
 }
 
-// LockerPlan discovers a fixed locker. Successful discovery, process start and
-// process lifetime never establish secure readiness for coordinated suspend.
-func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
-	for _, name := range []string{"xlock", "slock"} {
-		if path, err := resolve(lookPath, name); err == nil {
-			return []string{path}, nil
-		}
-	}
-	return nil, errors.New("no supported locker installed")
-}
-
-// OwnedLockerPlan adds the Linux provider whose callback the session parent
-// can observe. Existing direct-desktop and BSD locker selection stays separate.
-func OwnedLockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
-	if plan, err := LockerPlan(lookPath); err == nil {
-		return plan, nil
-	}
+// LockerPlan selects one foreground command for manual locking. Only the
+// session owner adds a startup callback. Discovery never proves protection.
+func LockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
+	names := []string{"xlock", "slock"}
 	if system == "Linux" {
-		if path, err := resolve(lookPath, "xsecurelock"); err == nil {
+		names = append(names, "xsecurelock")
+	}
+	for _, name := range names {
+		if path, err := resolve(lookPath, name); err == nil {
 			return []string{path}, nil
 		}
 	}

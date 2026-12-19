@@ -10,6 +10,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"os"
 	"strings"
 	"time"
 
@@ -76,6 +77,7 @@ func appendCommand(queue []byte, message string) ([]byte, error) {
 }
 
 type Options struct {
+	LockEvents                                                        string
 	Context                                                           context.Context
 	Root, StatePath, System, Worker, Capture, Browser, NativeSettings string
 	PNG                                                               bool
@@ -100,6 +102,8 @@ func Run(options Options) error {
 	defer d.Close()
 	d.browser.helper = options.Browser
 	d.native.helper = options.NativeSettings
+	d.auto.helper = options.LockEvents
+	d.auto.seconds = idleSeconds(os.Getenv("FVWM_IDLE_LOCK_SECONDS"))
 	d.emit(fmt.Sprintf("SET_MASK %d", regularDesktopMask))
 	d.emit(fmt.Sprintf("SET_MASK %d", coreReply|configSourceMessage))
 	d.emit("Send_ConfigInfo *FvwmDesktop")

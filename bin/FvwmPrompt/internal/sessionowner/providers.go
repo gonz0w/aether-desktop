@@ -17,6 +17,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -57,7 +58,7 @@ func ProviderDiscovery(environment []string, output io.Writer) error {
 	plans := providerPlans{}
 	plans.Poweroff, _ = sessionprovider.NativePlan(system, "poweroff", lookup)
 	plans.Reboot, _ = sessionprovider.NativePlan(system, "reboot", lookup)
-	plans.Locker, _ = sessionprovider.OwnedLockerPlan(system, lookup)
+	plans.Locker, _ = sessionprovider.LockerPlan(system, lookup)
 	return json.NewEncoder(output).Encode(plans)
 }
 
@@ -79,6 +80,10 @@ func validPlan(plan []string) bool {
 // boundedProviderChild retains the transient lease until actual Wait, including
 // after cancellation. started distinguishes refusal from uncertain submission.
 func boundedProviderChild(parent context.Context, cfg Config, path string, args ...string) (data []byte, started bool, err error) {
+	return boundedProviderChildFiles(parent, cfg, nil, path, args...)
+}
+
+func boundedProviderChildFiles(parent context.Context, cfg Config, files []*os.File, path string, args ...string) (data []byte, started bool, err error) {
 	cfg = defaults(cfg)
 	ctx, cancel := context.WithTimeout(parent, 4*time.Second)
 	defer cancel()
@@ -93,6 +98,9 @@ func boundedProviderChild(parent context.Context, cfg Config, path string, args 
 	}
 	command := cfg.Command(path, args...)
 	command.Env = cfg.Environment
+	if len(files) != 0 {
+		command.ExtraFiles = files
+	}
 	command.SysProcAttr = &syscall.SysProcAttr{Setpgid: true}
 	var output limitedServiceOutput
 	command.Stdout = &output
@@ -165,7 +173,7 @@ type powerHelperReply struct {
 	Capabilities []sessionservice.PowerCapability `json:"capabilities"`
 }
 
-func loginPower(ctx context.Context, cfg Config, observation sessionservice.PowerObservation, action string) (sessionservice.PowerObservation, bool, error) {
+func loginPower(ctx context.Context, cfg Config, observation sessionservice.PowerObservation, action string, gate ...*os.File) (sessionservice.PowerObservation, bool, error) {
 	if !filepath.IsAbs(cfg.BusHelperPath) || filepath.Clean(cfg.BusHelperPath) != cfg.BusHelperPath {
 		return observation, false, errors.New("optional power helper is not installed")
 	}
@@ -173,7 +181,14 @@ func loginPower(ctx context.Context, cfg Config, observation sessionservice.Powe
 	if action != "" {
 		args = []string{"power-request", action, observation.ServerOwner, observation.BusID}
 	}
-	data, started, err := boundedProviderChild(ctx, cfg, cfg.BusHelperPath, args...)
+	var files []*os.File
+	if action == "suspend" {
+		if runtime.GOOS != "linux" || len(gate) != 1 || gate[0] == nil {
+			return observation, false, errors.New("suspend requires a live owned locker gate")
+		}
+		files = gate
+	}
+	data, started, err := boundedProviderChildFiles(ctx, cfg, files, cfg.BusHelperPath, args...)
 	if err != nil {
 		return observation, started, err
 	}
@@ -205,6 +220,37 @@ type ownedLocker struct {
 	command *exec.Cmd
 	done    <-chan error
 	startup <-chan bool
+	// Only the original waiter retains the writer. The read endpoint is
+	// duplicated under this mutex for an admitted suspend worker.
+	gateMu sync.Mutex
+	gate   *os.File
+}
+
+func (locker *ownedLocker) duplicateGate() (*os.File, error) {
+	locker.gateMu.Lock()
+	defer locker.gateMu.Unlock()
+	if locker.gate == nil {
+		return nil, errors.New("owned locker gate unavailable")
+	}
+	syscall.ForkLock.RLock()
+	fd, err := unix.Dup(int(locker.gate.Fd()))
+	if err == nil {
+		unix.CloseOnExec(fd)
+	}
+	syscall.ForkLock.RUnlock()
+	if err != nil {
+		return nil, err
+	}
+	return os.NewFile(uintptr(fd), "suspend-locker-gate"), nil
+}
+
+func (locker *ownedLocker) closeGate() {
+	locker.gateMu.Lock()
+	defer locker.gateMu.Unlock()
+	if locker.gate != nil {
+		locker.gate.Close()
+		locker.gate = nil
+	}
 }
 
 func lockerProvider(plan []string) string {
@@ -238,6 +284,22 @@ func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, 
 		defer startup.child.Close()
 		args = append(append([]string(nil), args...), "--", cfg.SelfPath, LockerStartupArgument)
 	}
+	var gate, lifetime *os.File
+	if startup != nil {
+		var err error
+		gate, lifetime, err = os.Pipe()
+		if err != nil {
+			startup.parent.Close()
+			return nil, err
+		}
+	}
+	started := false
+	defer func() {
+		if !started && gate != nil {
+			gate.Close()
+			lifetime.Close()
+		}
+	}()
 	command := cfg.Command(plan[0], args...)
 	command.Env = cfg.Environment
 	if startup != nil {
@@ -265,7 +327,8 @@ func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, 
 	// From Start onward this record is delivered regardless of requester context.
 	// Exactly one waiter owns the child; no lifecycle path signals the locker.
 	done := make(chan error, 1)
-	locker := &ownedLocker{command: command, done: done}
+	started = true
+	locker := &ownedLocker{command: command, done: done, gate: gate}
 	if startup != nil {
 		observed := make(chan bool, 1)
 		locker.startup = observed
@@ -273,6 +336,9 @@ func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, 
 	}
 	go func() {
 		err := command.Wait()
+		if lifetime != nil {
+			lifetime.Close()
+		}
 		if startup != nil {
 			startup.parent.Close()
 		}
@@ -281,7 +347,7 @@ func startLocker(ctx context.Context, cfg Config, plan []string) (*ownedLocker, 
 	return locker, nil
 }
 
-func runProviderJob(request controlRequest, cfg Config, power sessionservice.PowerObservation, plans providerPlans) serviceJob {
+func runProviderJob(request controlRequest, cfg Config, power sessionservice.PowerObservation, plans providerPlans, lockers ...*ownedLocker) serviceJob {
 	job := serviceJob{request: request, outcome: "failed", power: power, plans: plans}
 	verb := request.message.Verb
 	if verb == "lock" {
@@ -326,14 +392,23 @@ func runProviderJob(request controlRequest, cfg Config, power sessionservice.Pow
 		}
 		return job
 	}
+	var gate *os.File
 	if verb == "suspend" {
-		job.outcome = "unavailable"
-		job.err = errors.New("coordinated suspend refused: secure locker readiness is unconfirmed")
-		return job
+		if power.Provider != "login1" || runtime.GOOS != "linux" || len(lockers) != 1 || lockers[0] == nil {
+			job.outcome = "unavailable"
+			job.err = errors.New("coordinated suspend refused: owned locker unavailable")
+			return job
+		}
+		gate, job.err = lockers[0].duplicateGate()
+		if job.err != nil {
+			job.outcome = "unavailable"
+			return job
+		}
+		defer gate.Close()
 	}
 	var started bool
 	if power.Provider == "login1" {
-		job.power, started, job.err = loginPower(request.ctx, cfg, power, verb)
+		job.power, started, job.err = loginPower(request.ctx, cfg, power, verb, gate)
 	} else {
 		plan := plans.Poweroff
 		if verb == "reboot" {

@@ -236,6 +236,35 @@ The [board](https://github.com/users/gonz0w/projects/6) groups this intake
 after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
 delivery scope through the release manifest and gate at selection.
 
+## Configurable native applications
+
+The owner requested [configuration-driven applications](decisions/NATIVE-APPLICATIONS-2026-12-13.md)
+on 2026-12-13. The roadmap lead owns this intake on
+`codex/native-app-intake`. The six items belong to R2 intake, Future
+features, P2 Backlog, Major, stage 06. Keep #456 first at the existing
+intake review. These proposals add no release gate or R1 work.
+
+| Item | First comparison when selected |
+| --- | --- |
+| [APPS-01 #470](https://github.com/gonz0w/fvwm-x/issues/470) | Begin with two small configurations for a project reader and a file inspector. Compare pane and tab layouts before extending controls. |
+| [VIEWS-01 #471](https://github.com/gonz0w/fvwm-x/issues/471) | Page trees and tables while preserving selection across updates. |
+| [DOCVIEW-01 #472](https://github.com/gonz0w/fvwm-x/issues/472) | Read, edit and compare revisions with shared text controls. |
+| [PAYLOAD-01 #473](https://github.com/gonz0w/fvwm-x/issues/473) | Compare local rendering with restricted data transfer using synthetic inputs. |
+| [ACTIONS-03 #474](https://github.com/gonz0w/fvwm-x/issues/474) | Exercise the same actions manually, in a saved recipe and with a simulated helper. |
+| [MAIL-01 #475](https://github.com/gonz0w/fvwm-x/issues/475) | Compare headless providers for a separate Aether application. Start with LibEtPan and measure equivalent profiles before adoption. |
+
+#471–#474 explore gaps under #470. Reuse #456–#459 and #462 where applicable.
+Require a reviewed private path before sharing sensitive data. #475 can
+compare libraries independently. Its later UI trial consumes only the
+controls and actions it needs. Keep mail logic in the application.
+Cam decides which proposals to adopt, revise or defer.
+
+Accept this planning batch after checking the [issue index](GITHUB-ROADMAP.md#configurable-native-applications),
+board fields and relationships, local links, whitespace, `make check`,
+separate review and signed integration. The issue checklists describe
+future work. No implementation, provider installation or native result
+is included.
+
 ## Maintenance — Temper 94c09a9
 
 Cam selected this guidance refresh on 2026-12-13. The Temper adoption agent
@@ -13058,7 +13087,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
 | R1 manuals and localization | After implementation, finish installed manuals and examples (#43) and stage-09 language review and release checks (#80) against the stable code and interfaces. |
-| R2 intake review | After #79, review [DESKTOP-02](#human-and-agent-collaboration) with Cam. #456 is the first proposed trial. Preserve the existing release gates. |
+| R2 intake review | After #79, review [DESKTOP-02](#human-and-agent-collaboration) and [APPS-01](#configurable-native-applications) with Cam. #456 is the first proposed trial. Preserve the existing release gates. |
 | R2 | Finish its finite source/runtime/tool-adoption/Perl retirement, measured optimization and worker-hardening manifests, then its release gate. |
 | R3 | Finish #55 developer-tool language retirement and eligible explicitly parked checkpoints, then its release gate. |
 

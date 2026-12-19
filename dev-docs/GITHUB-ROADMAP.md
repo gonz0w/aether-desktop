@@ -21,6 +21,19 @@ without changing the frozen release manifest.
 - [VOICE-01 #461](https://github.com/gonz0w/aether-desktop/issues/461) — Combine pointing with an optional spoken or typed command
 - [TEACH-01 #462](https://github.com/gonz0w/aether-desktop/issues/462) — Turn a demonstrated cover workflow into a reusable native tool
 
+## Configurable native applications
+
+[Tracker scope and pickup](PROJECT-TRACKER.md#configurable-native-applications).
+The first item groups the four shared capabilities. The mail evaluation
+is a separate consumer study.
+
+- [APPS-01 #470](https://github.com/gonz0w/fvwm-x/issues/470) — Assemble two native applications from shared controls and configuration
+- [VIEWS-01 #471](https://github.com/gonz0w/fvwm-x/issues/471) — Page, sort and expand native collections without losing selection
+- [DOCVIEW-01 #472](https://github.com/gonz0w/fvwm-x/issues/472) — Read, edit and compare documents with shared native text controls
+- [PAYLOAD-01 #473](https://github.com/gonz0w/fvwm-x/issues/473) — Keep private application data out of public desktop commands
+- [ACTIONS-03 #474](https://github.com/gonz0w/fvwm-x/issues/474) — Reuse typed application actions from shortcuts, tools and optional agents
+- [MAIL-01 #475](https://github.com/gonz0w/fvwm-x/issues/475) — Evaluate a lightweight headless mail provider for native application views
+
 ## Existing roadmap
 
 Library evaluations approved 2026-10-25 reuse #48/#54/#211/#46/#212/#81/#66/

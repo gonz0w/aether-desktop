@@ -1,0 +1,302 @@
+{
+  "base": "3aadc01bd953eb878354fc885970b244ed1343db",
+  "guest": "FreeBSD 15.1-RELEASE-p4 ARM64 HVF",
+  "server": "Xorg scfb VT9 800x600",
+  "secure_ready": false,
+  "graphical_return": false,
+  "interactive_password_entry": false,
+  "source_files": 2768,
+  "core_sha256": {
+    "b/fvwm3": "b90be08185bcca82f1b5232a31646c0b3ead656a952c973b5b12d2210dafcf94",
+    "b/config.h": "4dd3d28de720f1879a4551e88a0a3a8a1b9422444af5c2d32b425bf6fdf4593a",
+    "/usr/local/lib/xorg/modules/drivers/scfb_drv.so": "7d33bc8caec25e8823996b78b7b7d2a4832da65327c9d0e110179aa430735769",
+    "/usr/local/libexec/Xorg": "d9c3b56af4077e35d9e2aa439457fd8ebf45969accf7dfc2dd3dcdff4c78cc71"
+  },
+  "retained_sha256": {
+    "files.json": "56d8133bab3871feae15d98289b218bcc13a538f5bf3f3404b3165c875a9faf5",
+    "filtered.tgz": "af4b64cfee7ea45b3ef6a5be6195351cf3e721baa054faeb27c9a073a8c680d2",
+    "build.sh": "06a71bf15756fb98a962e8c515574c9df71795f47285408bb20d248f785b90a0",
+    "freebsd-arm64/status.json": "d6aea85c25dd461c18016371916dcc5628d222f0b529181a07e11526b244c9e2",
+    "freebsd-arm64/core.out": "a2d57db381bd47092c096903fc9e3da6ba3a70355528181c24a26dc220d520c9",
+    "freebsd-arm64/verify.out": "7b6f7a2e0092632d680257e4f33724296f3f1202f2aeebcde8606b041c33de6f",
+    "freebsd-arm64/resume.json": "fc56d4d89447645df3fa530eb72b91a92e8001a7df18649d8b163725e39cec85",
+    "freebsd-arm64/recheck.out": "eb2469dc0b68d7ac3c829b52cca92e17cf3f30b2bc5773011b6131a0cb271fb9",
+    "freebsd-arm64/corrected.json": "ec2acde019f6e4e08349b1f168a568868c7928f28f5bc1ba340f66d2f7da1efa",
+    "freebsd-arm64/trial.json": "d7ece68de6aa45c8ccbd016e50260e7f87dd19c6574fc020541b8ea9bd72bba4",
+    "freebsd-arm64/last.json": "505edd9b78450dc73af140d55e8cd04e630f3c01607cda972de30912d395972e",
+    "freebsd-arm64/lastcheck.out": "f76064a225e1c930ae47ba5b0d2a2cea39bb6adc43072228d692cfc6752d7fd9",
+    "freebsd-arm64/admission.out": "e0c32b89a7bc65de084fb4a45360459a9dd1c2aa4f6b9f976a0a8a311f4ee528"
+  },
+  "guest_admission": {
+    "result": "stopped before compile",
+    "frames": 0,
+    "session_log_sha256": "cc56928f3f0c89afb665e1c400d5f2111eebc99c302ffbdfa1b31f96cb70c2af",
+    "manifest_sha256": "a3d0fde9933822c14e64a4892d793765ec64235089a8853685755b5e00a642bf"
+  },
+  "first": {
+    "result": "failed: expected EACCES on own controlling terminal, child barrier failed",
+    "managed_keypresses": 0,
+    "xtest_deliveries": 1,
+    "sha256": {
+      "freebsd_seat_trial.c": "22a3912b2e257d00f5ceceaa36580396630c2aacaa7d674619e92159e467b37a",
+      "freebsd_seat_client.c": "2fe99e66e448c6a55919f80274015ac6e70b76d29130d8f23e66a7f95418bb03",
+      "freebsd_seat_graphics.sh": "f3ad76ce153b869ac2e54dff65b5316996aa350960638cc7ad32846a2ac25ec6",
+      "freebsd_seat_display.py": "987155c3449200be7cafc4fc0aa08dd4610575caaa797304900b2023d71d061e",
+      "trial.tgz": "d456245a22db429501bf4807184604cd15a26307b328e8c823de8994eaff1ef2",
+      "/usr/libexec/getty": "81b05935af3b9fea62864b3fb5e1ecfdf9d09fdb412837c270a5581ea5e5af0a",
+      "/usr/bin/login": "aebc6dd6304b13dde188825aff216ef87e449e0426c9cb4f7c7ee4589523ff68",
+      "/etc/pam.d/login": "36217cb5f6e8b0fad4eab39838dc23f1827ff4101206d336f69476292f3313a3",
+      "/etc/gettytab": "8cc817f12823d13623f7527408f686f7ededf49585075c0608e4fbc8acbeeabb",
+      "/etc/pam.d/system": "4cf6aa566d13d68f7a8511c43490583c2581ac005bc31e6a6527d39529b57ba2",
+      "/usr/lib/pam_unix.so": "24cd44cd1b8fc53579dc80cfb24a477395bce94824be204ffecfa187fdd855b6",
+      "../b/fvwm3": "b90be08185bcca82f1b5232a31646c0b3ead656a952c973b5b12d2210dafcf94",
+      "trial": "1f6eaf2bb39baaeb794d03899cb8aaf56adebb2909d8648525869f2c13924177",
+      "client": "51794631fda2ac8289f1d822620bb134ff4250acf6ae4469ade3774ec1838e2b",
+      "session.log": "1e500c3207f0da665965e72ef04916e27c9e1e562fae79dc4e2927c8574615d8",
+      "frames.jsonl": "5bc5834a9a44734efd07fc8bd1fa50c3f0bee06fa207d142804d70dabe9441f0"
+    },
+    "observations": [
+      {
+        "stage": "desktop",
+        "marker_pixels": 159888,
+        "alternate_pixels": 0,
+        "shift": true,
+        "username": false,
+        "rgb_sha256": "3f90ad4d9151ba71c55a0c41b9a8dddd3f43388e9b835b20ecd627c1365853ce"
+      },
+      {
+        "stage": "guard",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "denied",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "authenticated",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "authority-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "wm-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "clients-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "server-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "getty",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": true,
+        "rgb_sha256": "f74877927bfc671b3d2f785eec8d3a36e7367ecedd64afd914ec1acd4ace3a8a"
+      },
+      {
+        "stage": "login",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "f7d440b0f6e6b37e0db705e27f4c4f5f9e76db9c2c5add4abf04171145b7fe76"
+      },
+      {
+        "stage": "login-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "f7d440b0f6e6b37e0db705e27f4c4f5f9e76db9c2c5add4abf04171145b7fe76"
+      },
+      {
+        "stage": "retry-getty",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": true,
+        "rgb_sha256": "4bcdbfa1c8a78b573e0032d313739d0789f56163b1ea720dd6c9a25e4557d44d"
+      },
+      {
+        "stage": "retry-login",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "403390154ae18441f54dbb2fb000ce959ef33de5b12d1f445599a1db243c6a4b"
+      }
+    ]
+  },
+  "corrected": {
+    "result": "completed",
+    "managed_keypresses": 0,
+    "xtest_deliveries": 1,
+    "sha256": {
+      "freebsd_seat_trial.c": "c78a1dab66f0941f12905f4f71bae51f233d0bf0eb0050d153c25cee2b43bad9",
+      "freebsd_seat_client.c": "2fe99e66e448c6a55919f80274015ac6e70b76d29130d8f23e66a7f95418bb03",
+      "freebsd_seat_graphics.sh": "f3ad76ce153b869ac2e54dff65b5316996aa350960638cc7ad32846a2ac25ec6",
+      "freebsd_seat_display.py": "987155c3449200be7cafc4fc0aa08dd4610575caaa797304900b2023d71d061e",
+      "trial.tgz": "64761986be3c69fb28d2c5d4fd3fa77e6d50c64058dca310c061bbf1b0e12140",
+      "/usr/libexec/getty": "81b05935af3b9fea62864b3fb5e1ecfdf9d09fdb412837c270a5581ea5e5af0a",
+      "/usr/bin/login": "aebc6dd6304b13dde188825aff216ef87e449e0426c9cb4f7c7ee4589523ff68",
+      "/etc/pam.d/login": "36217cb5f6e8b0fad4eab39838dc23f1827ff4101206d336f69476292f3313a3",
+      "/etc/gettytab": "8cc817f12823d13623f7527408f686f7ededf49585075c0608e4fbc8acbeeabb",
+      "/etc/pam.d/system": "4cf6aa566d13d68f7a8511c43490583c2581ac005bc31e6a6527d39529b57ba2",
+      "/usr/lib/pam_unix.so": "24cd44cd1b8fc53579dc80cfb24a477395bce94824be204ffecfa187fdd855b6",
+      "../b/fvwm3": "b90be08185bcca82f1b5232a31646c0b3ead656a952c973b5b12d2210dafcf94",
+      "trial": "9e599b515bd6aa8c150363790af80eaaf270713152b41752aea41f9a2a17ddaa",
+      "client": "51794631fda2ac8289f1d822620bb134ff4250acf6ae4469ade3774ec1838e2b",
+      "session.log": "acd690402ae6ba45aab5c625b118f1f8010fdddb7dfc6bf6e3461b7c1d1ff046",
+      "frames.jsonl": "f30a61d69b6089e637f23a82067d9a0da62f541080a0d42b5b937b45571e6aa1"
+    },
+    "observations": [
+      {
+        "stage": "desktop",
+        "marker_pixels": 159888,
+        "alternate_pixels": 0,
+        "shift": true,
+        "username": false,
+        "rgb_sha256": "3f90ad4d9151ba71c55a0c41b9a8dddd3f43388e9b835b20ecd627c1365853ce"
+      },
+      {
+        "stage": "guard",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "denied",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "authenticated",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "authority-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "wm-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "clients-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "server-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "getty",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": true,
+        "rgb_sha256": "f74877927bfc671b3d2f785eec8d3a36e7367ecedd64afd914ec1acd4ace3a8a"
+      },
+      {
+        "stage": "login",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "f7d440b0f6e6b37e0db705e27f4c4f5f9e76db9c2c5add4abf04171145b7fe76"
+      },
+      {
+        "stage": "login-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "f7d440b0f6e6b37e0db705e27f4c4f5f9e76db9c2c5add4abf04171145b7fe76"
+      },
+      {
+        "stage": "retry-getty",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": true,
+        "rgb_sha256": "4bcdbfa1c8a78b573e0032d313739d0789f56163b1ea720dd6c9a25e4557d44d"
+      },
+      {
+        "stage": "retry-login",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "403390154ae18441f54dbb2fb000ce959ef33de5b12d1f445599a1db243c6a4b"
+      },
+      {
+        "stage": "fresh-session",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "username": false,
+        "rgb_sha256": "403390154ae18441f54dbb2fb000ce959ef33de5b12d1f445599a1db243c6a4b"
+      }
+    ]
+  }
+}

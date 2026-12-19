@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "case": "single",
+      "outcome": "lost without approval"
+    },
+    {
+      "case": "contention",
+      "outcome": "refused"
+    },
+    {
+      "case": "normal",
+      "outcome": "two approvals and observed return"
+    },
+    {
+      "case": "owner-death",
+      "outcome": "held after death, fresh approval and observed return"
+    },
+    {
+      "case": "keeper-death",
+      "outcome": "held after death, fresh approval and observed return"
+    },
+    {
+      "case": "both-dead",
+      "outcome": "lost without approval"
+    },
+    {
+      "case": "early",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "previous-attempt",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "wrong-challenge",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "denied",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "short",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "long",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "other-process",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "peer-gone",
+      "outcome": "held until fixture teardown"
+    },
+    {
+      "case": "expired",
+      "outcome": "held until fixture teardown"
+    }
+  ],
+  "binary_sha256": "05175d861e4a43dfa09da4c776dae18021bde7b98862960af4dfb523835be0ab",
+  "verifier": "synthetic",
+  "secure_ready": false,
+  "profile": "Linux ARM64 Xvfb 800x600x24",
+  "source_files": 231,
+  "input_sha256": {
+    "tests/live_x/geometry_transition_live.py": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+    "tests/live_x/live_x_harness.py": "5223b9b9c428cc1523bf8431c9e51f67e329b3f649200dca611cf00ec9fd7c2c",
+    "tests/live_x/lock_authority_live.py": "be8a180fccde78ab6b4e73c8cd86d7a4a11714d65f82b79b014f7a5e8ad39d75",
+    "tests/live_x/session_locker_live.py": "93f1f59457cf2d7cfa2b2e65572896d7f4f752a182fc10f4f60f03728af488d6",
+    "tests/lock_authority_trial.c": "936dcc20bca404e55c37d3040331575e440addff07345f92aba7e54fe29617c7"
+  },
+  "retained_sha256": {
+    "source.tgz": "3e7b1cf5d82e98825dcf7abb6da01b281dc4eb31f769893cacaab45b9b4c3f81",
+    "sources.sha256": "987a50f323ec3a9611cbb933d544465b317aff5518814389e812ff129f52755a",
+    "build.log": "6daaa882b3ad7e8bab7c13a5641a877aae270a35fd097b673abc4372b20bb4c8",
+    "run.log": "58dcfdaa4f2b5a93bb4de5add26ead5b0cc68127e8ba73d29f393342a2a08837"
+  }
+}

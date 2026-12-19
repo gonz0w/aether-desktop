@@ -1,0 +1,241 @@
+{
+  "base": "f3444df42cdb3f790f022b50174142fab390e958",
+  "guest": "FreeBSD 15.1-RELEASE-p4 ARM64 HVF",
+  "server": "Xorg 1.21.1.24 scfb VT9 800x600",
+  "secure_ready": false,
+  "source_files": 2765,
+  "core_sha256": {
+    "b/fvwm3": "65e9dbe1935b8f59b570f9da159a0ee863c80e362cf9286449e5cc526ab6928e",
+    "b/config.h": "f43ece204cb33b3d234009b0dbd5130c8560ae7e88844c774d38a250f088ee61",
+    "/usr/local/lib/xorg/modules/drivers/scfb_drv.so": "7d33bc8caec25e8823996b78b7b7d2a4832da65327c9d0e110179aa430735769",
+    "/usr/local/libexec/Xorg": "d9c3b56af4077e35d9e2aa439457fd8ebf45969accf7dfc2dd3dcdff4c78cc71"
+  },
+  "retained_sha256": {
+    "files.json": "93be14bbfd73198c91d104cc889d2eac95b8cfe59a35c57c8dfda81698a9e2e6",
+    "filtered.tgz": "a1ed789aaedc73fb76c47e95c95dec7aad9ac2b9eda9372afb822783d8578ab1",
+    "build.sh": "06a71bf15756fb98a962e8c515574c9df71795f47285408bb20d248f785b90a0",
+    "freebsd-arm64/status.json": "d495d4b49c3922910cf0080144889894410fbc6fcbb145ed5c9f47a17cb2eac3",
+    "freebsd-arm64/core.out": "d080fbfac63eaef36ab24fd632f0000f732f2307f4541c7a327fe6f74e8e9e0b"
+  },
+  "first": {
+    "sha256": {
+      "freebsd_seat_trial.c": "341515e01e04687a485c4384b6a1a4ee1eefd5681d972e982f87c228e767acdc",
+      "freebsd_seat_client.c": "507b90df787d9419e5f89d560ed1abbb785efe0d97303af308098a3ec6b6b412",
+      "freebsd_seat_graphics.sh": "5e792298e575de59da813c0619f541ac9250ad603b770d4507f0eb6295bcc6db",
+      "freebsd_seat_display.py": "9f9cb14baf3f7c9f2050db3d8fb9798f0937bbb712cc8265955fcdeb30d465e5",
+      "trial.tgz": "75bb0a93f59b2bb1bccccb9611ac5a67fdfb25fd9c444d522e0264edb351f0e5",
+      "/etc/pam.d/system": "4cf6aa566d13d68f7a8511c43490583c2581ac005bc31e6a6527d39529b57ba2",
+      "/usr/lib/pam_unix.so": "24cd44cd1b8fc53579dc80cfb24a477395bce94824be204ffecfa187fdd855b6",
+      "../b/fvwm3": "65e9dbe1935b8f59b570f9da159a0ee863c80e362cf9286449e5cc526ab6928e",
+      "trial": "25c9edaf919907135d03aa825ef669dff0b3ae81464316e76159c8a17a262776",
+      "client": "0ed811bebb0c205d847b51c864c6becefe6c590f55ca736cafd723c3bd01220c",
+      "session.log": "0844332aeed41b6458a2b6a19f15f328bec2b24d68b94e0424cba75b6e193b6a",
+      "frames.jsonl": "e7814f5c052e755951f6bcc401c9f9799cdc014324b80fd2652e66a6dc4ae82d"
+    },
+    "release_worker_interruptions": [
+      "before clear",
+      "after switch",
+      "after clear"
+    ],
+    "xtest_deliveries": 4,
+    "observed_usb_keypresses": 0,
+    "observations": [
+      {
+        "stage": "desktop",
+        "marker_pixels": 159888,
+        "shift": true,
+        "rgb_sha256": "3f90ad4d9151ba71c55a0c41b9a8dddd3f43388e9b835b20ecd627c1365853ce"
+      },
+      {
+        "stage": "guard",
+        "marker_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "before-clear",
+        "marker_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "returned",
+        "marker_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "after-switch",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "after-clear",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "activation-after-clear",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "last-guard",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "wm-dead",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "clients-dead",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "server-dead",
+        "marker_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      }
+    ]
+  },
+  "corrected": {
+    "sha256": {
+      "freebsd_seat_trial.c": "6932b8cfac993962ab839619a465bd9b7527dae6eecba94f96bd6bca78ce9236",
+      "freebsd_seat_client.c": "2fe99e66e448c6a55919f80274015ac6e70b76d29130d8f23e66a7f95418bb03",
+      "freebsd_seat_graphics.sh": "9224b2342773758ac2fb1108225a64f8712cb1d3e72642af93435fa3b5af042f",
+      "freebsd_seat_display.py": "d5e235d18f774a0bf5546f235c33dcbcfed507015983c2e41ae2d4f1def6c6f3",
+      "trial.tgz": "2afddcee54fe2c098ec4c6f3a4e1b7ab11ee60eed5246e9cf491320d6fd0e9e1",
+      "/etc/pam.d/system": "4cf6aa566d13d68f7a8511c43490583c2581ac005bc31e6a6527d39529b57ba2",
+      "/usr/lib/pam_unix.so": "24cd44cd1b8fc53579dc80cfb24a477395bce94824be204ffecfa187fdd855b6",
+      "../b/fvwm3": "65e9dbe1935b8f59b570f9da159a0ee863c80e362cf9286449e5cc526ab6928e",
+      "trial": "611798adace6b4a1588323b3343b2599f9ddfcf3ba57422e2eff3ea8f10c1fa5",
+      "client": "51794631fda2ac8289f1d822620bb134ff4250acf6ae4469ade3774ec1838e2b",
+      "session.log": "b1d581f740657e007d894e6b11e6cfdbdf9661e16ca36ef0023438ced49069e9",
+      "frames.jsonl": "ba9c290ac02c14dc67461f1052e59225e20408b060498007e8ec79ef6244dd65"
+    },
+    "release_worker_interruptions": [
+      "before clear",
+      "after switch",
+      "after clear"
+    ],
+    "xtest_deliveries": 4,
+    "observed_usb_keypresses": 0,
+    "observations": [
+      {
+        "stage": "desktop",
+        "marker_pixels": 159888,
+        "alternate_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "3f90ad4d9151ba71c55a0c41b9a8dddd3f43388e9b835b20ecd627c1365853ce"
+      },
+      {
+        "stage": "guard",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "before-clear",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "returned",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": true,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "returned-settled",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "returned-redrawn",
+        "marker_pixels": 0,
+        "alternate_pixels": 159888,
+        "shift": false,
+        "rgb_sha256": "8c997b5f9030f3a4760367555ae1c6b5ff8701b65fa823be52c8a20c737afe30"
+      },
+      {
+        "stage": "after-switch",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "switch-redrawn",
+        "marker_pixels": 159888,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "71daec0b906cfe547db205398dd3e3d6c4677ccdcc74cc29f2529e47e0662ef6"
+      },
+      {
+        "stage": "after-clear",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "activation-after-clear",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "activation-redrawn",
+        "marker_pixels": 0,
+        "alternate_pixels": 159888,
+        "shift": false,
+        "rgb_sha256": "8c997b5f9030f3a4760367555ae1c6b5ff8701b65fa823be52c8a20c737afe30"
+      },
+      {
+        "stage": "last-guard",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "wm-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "clients-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      },
+      {
+        "stage": "server-dead",
+        "marker_pixels": 0,
+        "alternate_pixels": 0,
+        "shift": false,
+        "rgb_sha256": "da3342a906223011aa68d5933e7ac4dab7079717820e37d9fda56a79603b49c7"
+      }
+    ]
+  }
+}

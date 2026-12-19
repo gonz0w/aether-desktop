@@ -70,6 +70,18 @@
 
 - [Portable session recovery](VERIFICATION-2026-10-30-SESSION-RECOVERY.md): shared lease across parent loss/native Restart, positive handoff and bounded direct-WM stop; focused Linux/race/sanitizer, actual FreeBSD descriptor/exec and retained broader acceptance.
 
+- [FreeBSD console login and graphical input](VERIFICATION-2026-12-18-FREEBSD-INTERACTIVE.md) records a working keyboard and tablet, two guarded X input checks and stock login through sign-out after graphical loss.
+
+- [FreeBSD guarded console recovery](VERIFICATION-2026-12-17-FREEBSD-GUARD-RECOVERY.md) covers two interrupted OS prompts, a fresh test session and same-UID terminal access on ARM64.
+
+- [FreeBSD graphical seat and interrupted release](VERIFICATION-2026-12-17-FREEBSD-GRAPHICAL-SEAT.md) records real Xorg/FVWM loss on ARM64, a failed release boundary, stale display and unresolved input checks.
+
+- [FreeBSD seat and authenticated return](VERIFICATION-2026-12-17-FREEBSD-SEAT.md) covers kernel VT isolation, controller loss, real PAM checks and stale login refusal in a disposable ARM64 guest.
+
+- [Independent lock holder trial](VERIFICATION-2026-12-17-LOCK-AUTHORITY.md) records single-process survival, unapproved return after total loss and synthetic verifier rejection cases.
+
+- [Native screensaver trial](VERIFICATION-2026-12-17-NATIVE-SAVER.md) compares server blanking and a private client under idle, renderer loss and output changes. Protection remains unconfirmed.
+
 - [Session providers and power coordination](VERIFICATION-2026-10-29-SESSION-PROVIDERS.md): eight related stories, one shared power policy, truthful permissions and retained manual locker; focused Linux/race/sanitizer, three themes and explicit remaining acceptance.
 
 - [PR299→PR305 core performance observation](PERFORMANCE-2026-10-29-SESSION-CORE.md): retained paired core samples, separate command/timer/CPU results and explicit size/RSS growth; no whole-desktop claim.

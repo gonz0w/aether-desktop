@@ -254,6 +254,10 @@ separate; the former public-helper output decision is still deferred.
 
 - [Fixed session providers and power requests](SESSION-POWER-PROVIDERS-2026-10-29.md): shared policy, confirmation identity and unconfirmed locker/suspend boundaries.
 
+- [Native screensaver and screen locking](NATIVE-SAVER-AND-LOCK-2026-12-17.md)
+  evaluates a separate saver and the protection evidence still needed
+  for LOCK-01. No provider or default change.
+
 - [Script selection owner and requestor checkpoint](SCRIPT-SELECTION-2026-10-31.md) — finite staged #22 scope and shared qualification.
 
 - [Current text index and matching policy](TEXT-INDEX-POLICY-2026-11-29.md): byte/scalar/assistive boundaries and outstanding grapheme/run adoption.

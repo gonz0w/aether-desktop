@@ -1,5 +1,56 @@
 # Aether Desktop project tracker
 
+## PORT-01 — installed desktop heap startup
+
+The integration lead continues [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on the existing draft #507 for the native startup failure in
+[Aether #435](https://github.com/gonz0w/Aether/issues/435). The original
+process build linked a service runtime whose map operations depended on
+starting worker threads. Pin the desktop runtime for the process build and
+retain the original measurement profile. Verify rejection of mismatches,
+cross-build both installed binaries, review the exact changes and hand the
+new pair to #435 for host and guest checks. No desktop source, Go, X.Org,
+deployment or release change. Keep earlier assets. The lead owns up to
+512 MiB under `builddir/port52-runtime-435`. Retain the pair and compact
+evidence through the next native handoff and retire disposable build tools
+after review.
+
+Seven packaging checks passed. The linked call-site check rejected the
+old pair and confirmed both rebuilt allocators read the current grant.
+The installed manager (3,739,592 bytes) and module (322,248 bytes) passed
+cached and staged loader checks. Three offline Aether guests passed the
+OpenZFS write and two cold entry checks. `fvwm3 -V` exited 0. Standalone
+`FvwmMFL` exited 1 as expected without its manager. Both cold guests
+reclaimed the application and service before clean shutdown. Keep #52
+and #417 open for a manager-driven session, sockets, display and packaging.
+
+## PORT-01 — native module process services
+
+Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+after [#506](https://github.com/gonz0w/aether-desktop/pull/506) and
+[Aether #419](https://github.com/gonz0w/Aether/pull/419) merged. The
+integration lead owns `codex/desktop-process-services` in both repositories
+from Desktop `39dbcd3ff970d9685cd372b0753fd15b400dec18` and public Aether
+`13c0da821f56cf251dc160d58e9178cf1c453930`. Link the actual manager and
+module to the opt-in native pipe, fork and exec client. Check their images
+and the C client exchange with the sys-init Owner on the host. Preserve
+the original measurement profile. Keep the live trial in
+[Aether #417](https://github.com/gonz0w/Aether/issues/417) open. Cam owns
+Go and X.Org. No guest, release, installation or deployment work.
+
+Use focused offline cross-builds and refusal checks with separate review.
+The lead owns 512 MiB under `builddir/port52-process-20261218` plus
+512 MiB of isolated OS scratch recorded in #417. Keep compact evidence
+and candidate binaries through the next handoff and remove build scratch
+after review. Preserve the original measurement inputs.
+
+[Host integration](verification/PORT-01-PROCESS-2026-12-18.md) matched
+the C client requests to the Rust Owner replies and checked two-way pipe
+traffic, copy, exec and failure handling. The relinked manager and module
+fit the opt-in loader at 994 and 93 pages. The native Owner fits with
+152 bytes of estimated stack headroom. Keep #52 open for the real engine,
+display and socket descriptors, scheduling, guest qualification and packaging.
+
 ## PORT-01 — native window manager and loader budget
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)
@@ -22,7 +73,7 @@ target binaries, inputs, receipts and diagnostics through the next #52
 handoff. Retire disposable builds and caches after review.
 
 [Two clean cross-builds](verification/PORT-01-WM-2026-12-18.md)
-reproduced both Meson programs. The current loader rejects fvwm3 at
+reproduced both Meson programs. The original loader rejected fvwm3 at
 3,713,016 bytes, 987 pages with stack and a page end of 0x5cb000.
 FvwmMFL fits. Only the packed format tested here carried both command
 vectors. The ordinary record rejects six module arguments.

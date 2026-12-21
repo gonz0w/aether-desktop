@@ -21,6 +21,9 @@ from aether_package import OPTIONS, plan
 from common import ROOT, fresh_output
 from source import file_identity
 
+# Aether's desktop mapping adapter works before pthread initialization and
+# reads the rebound memory grant after single-threaded fork.
+DESKTOP_RUNTIME = 'bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286'
 CLIENTS = '5b1a0bd79f441e949bc758a5885cf83261b6751f025dc85d5d6f5cecff6588e7'
 COMPILER_RT = 'dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229'
 BUILTINS = ('udivti3', 'udivmodti4', 'ashlti3')
@@ -117,7 +120,8 @@ debug = false
 
 def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
     tools = deps.sdk_tools(sdk)
-    deps.verify(runtime, deps.RUNTIME)
+    runtime_pin = DESKTOP_RUNTIME if process_sources else deps.RUNTIME
+    deps.verify(runtime, runtime_pin)
     sysroot = verify_overlay(clients, CLIENTS)
     support = work / 'support'
     support.mkdir()
@@ -169,7 +173,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
         mode = package['files'][path]['mode']
         dest.chmod(int(mode, 8))
         files[path] = dict(mode=mode, **file_identity(dest))
-    return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': deps.RUNTIME,
+    return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.CLIENT} if process_sources else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'config': file_identity(work / 'config.h'),

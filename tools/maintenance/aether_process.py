@@ -100,7 +100,8 @@ def inspect_client(sdk, binary, run):
     lock = json.loads((sdk / 'tools.lock.json').read_bytes())['tools']['objdump']
     tool = Path(lock['path'])
     deps.verify(tool, lock['sha256'])
-    routes = [('_start_c', '__wrap_main'), ('__wrap_main', 'aefd_shell_start'),
+    routes = [('aether_wait_syscall', 'getauxval'),
+              ('_start_c', '__wrap_main'), ('__wrap_main', 'aefd_shell_start'),
               ('__wrap_main', 'aefd_shell_ready'), ('__wrap_main', 'main'),
               ('__wrap_close', '__wrap___aether_io'),
               ('__wrap_read', '__wrap___aether_io'),

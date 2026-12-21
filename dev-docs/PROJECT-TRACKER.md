@@ -1,5 +1,29 @@
 # Aether Desktop project tracker
 
+## PORT-01 — installed desktop heap startup
+
+The integration lead continues [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on the existing draft #507 for the native startup failure in
+[Aether #435](https://github.com/gonz0w/Aether/issues/435). The original
+process build linked a service runtime whose map operations depended on
+starting worker threads. Pin the desktop runtime for the process build and
+retain the original measurement profile. Verify rejection of mismatches,
+cross-build both installed binaries, review the exact changes and hand the
+new pair to #435 for host and guest checks. No desktop source, Go, X.Org,
+deployment or release change. Keep earlier assets. The lead owns up to
+512 MiB under `builddir/port52-runtime-435`. Retain the pair and compact
+evidence through the next native handoff and retire disposable build tools
+after review.
+
+Seven packaging checks passed. The linked call-site check rejected the
+old pair and confirmed both rebuilt allocators read the current grant.
+The installed manager (3,739,592 bytes) and module (322,248 bytes) passed
+cached and staged loader checks. Three offline Aether guests passed the
+OpenZFS write and two cold entry checks. `fvwm3 -V` exited 0. Standalone
+`FvwmMFL` exited 1 as expected without its manager. Both cold guests
+reclaimed the application and service before clean shutdown. Keep #52
+and #417 open for a manager-driven session, sockets, display and packaging.
+
 ## PORT-01 — native module process services
 
 Cam selected [#52](https://github.com/gonz0w/aether-desktop/issues/52)

@@ -25,6 +25,19 @@ class NativeManagerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlay directory'):
             wm.verify_overlay(self.root, wm.CLIENTS)
 
+    def test_process_runtime_cannot_use_measurement_archive(self):
+        self.assertNotEqual(wm.DESKTOP_RUNTIME, wm.deps.RUNTIME)
+        archive = self.root / 'runtime.a'
+        archive.write_bytes(b'changed')
+        for sources, digest in ((None, wm.deps.RUNTIME),
+                                (self.root, wm.DESKTOP_RUNTIME)):
+            with patch.object(wm.deps, 'sdk_tools'), patch.object(
+                    wm.deps, 'verify', wraps=wm.deps.verify) as verify:
+                with self.assertRaisesRegex(ValueError, 'mismatched input'):
+                    wm.build(self.root, archive, self.root, self.root,
+                             self.root, self.root, sources)
+                verify.assert_called_once_with(archive, digest)
+
     def test_runtime_pin_precedes_extraction(self):
         source = self.root / 'wrong.tar.xz'
         source.write_bytes(b'wrong')

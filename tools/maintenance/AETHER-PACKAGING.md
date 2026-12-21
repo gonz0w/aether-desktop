@@ -280,17 +280,21 @@ These checks do not establish guest execution or full package acceptance.
 
 ### Link the native module process client
 
-For the process trial, use the same host tools, SDK, runtime, client overlay
-and compiler-rt source as above. Set `os_src` to the public Aether checkout
-at `d3dc3ba1eb9abed042dfcfc5f2c1b369bd8620e2` and `process_stage` to
-a fresh absolute output path. The SDK must include its sealed musl 1.2.6
-source archive. The original measurement build stays available by omitting
-`--process-sources`.
+For the process trial, use the same host tools, SDK, client overlay and
+compiler-rt source as above. Set `os_src` to the absolute path of the public
+Aether checkout with [#435](https://github.com/gonz0w/Aether/issues/435).
+Set `process_stage` to a fresh absolute output path. The SDK must include
+its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
+under `userland/build`. The manager needs its memory grant before any pthread
+service starts. After fork the child must use its own grant.
 
 ```sh
+rt="$os_src/userland/build/desktop-runtime"
+python3 -B "$os_src/userland/experiments/native-service-runtime/build.py" \
+    --sdk "$AETHER/.deps/native-current/sdk" --desktop --output "$rt"
 python3 -B tools/maintenance/aether_wm.py \
     --sdk "$AETHER/.deps/native-current/sdk" \
-    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --runtime "$rt/libaether_runtime.a" \
     --clients "$stage" --compiler-rt "$compiler_rt" \
     --process-sources "$os_src" --output "$process_stage"
 
@@ -299,6 +303,9 @@ python3 -B tools/maintenance/aether_wm.py \
     "$process_stage/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL")
 ```
 
+The process build verifies the desktop runtime pin and checks that
+`aether_wait_syscall` calls `getauxval` in both installed binaries.
+Omit `--process-sources` and use the original runtime for the measurement build.
 The helper checks the client source and header digest, compiles the
 descriptor adapters and stages musl's `_Fork` with Aether's child rebind
 and musl's own thread repair. It checks linked call sites in both programs
@@ -308,8 +315,9 @@ macOS tools listed in Aether's `docs/NATIVE-DESKTOP.md`.
 
 This trial accepts only the installed FvwmMFL path and the six-argument
 module invocation. The client routes descriptor I/O to the native service.
-A live session still needs display and socket descriptors, the filesystem
-engine and guest verification. See the [process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
+Separate cold entry checks passed through sys-init on OpenZFS. A live
+manager-driven session still needs display and socket descriptors and
+guest verification. See the [process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
 
 ## Aether handoff
 

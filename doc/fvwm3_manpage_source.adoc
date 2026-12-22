@@ -43,10 +43,12 @@ These are the command line options that are recognized by fvwm:
 Run the internal Aether process diagnostic. It requires the dedicated
 sys-init joint probe profile and its installed FvwmMFL module. The module
 uses its normal libevent poll listener and startup over an AF_UNIX stream
-and inherited pipes. The check sends a barrier request, returns a native
-FVWM reply packet and waits for the module to exit. It does not start a
-graphical session or execute commands through the window manager. This
-option is available only in the Aether process build.
+and inherited pipes. The check dispatches a `SetEnv` command and a barrier
+through FVWM's module command engine, checks the correlated reply and waits
+for the module to exit. It also checks socket inheritance across exec and
+the mode and removal of a volatile session socket node. This headless
+diagnostic does not start a graphical session. The option is available only
+in the Aether process build.
 
 *-i* | *--clientid* _id_::
 

@@ -11,6 +11,26 @@ static const char record[] = AETHER_IPC_REQUEST;
 static unsigned calls;
 static size_t offset;
 static int mode;
+static int inheritance;
+static unsigned closed_calls;
+
+int fcntl(int fd, int command, ...)
+{
+	assert(command == F_GETFD && (fd == 16 || fd == 2));
+	if (fd == 16)
+	{
+		errno = inheritance == 2 ? EIO : EBADF;
+		return inheritance == 1 ? 0 : -1;
+	}
+	return inheritance == 3 ? FD_CLOEXEC : 0;
+}
+
+int close(int fd)
+{
+	assert(fd == 2);
+	++closed_calls;
+	return inheritance == 4 ? -1 : 0;
+}
 
 ssize_t write(int fd, const void *data, size_t length)
 {
@@ -32,7 +52,8 @@ ssize_t write(int fd, const void *data, size_t length)
 		return length + 1;
 	if (length > 3)
 		length = 3;
-	assert(memcmp(data, record + offset, length) == 0);
+	const char *expected = inheritance ? AETHER_IPC_INHERITED : record;
+	assert(memcmp(data, expected + offset, length) == 0);
 	offset += length;
 	return length;
 }
@@ -95,6 +116,14 @@ int main(void)
 	mode = 1;
 	calls = 0;
 	assert(!aether_ipc_eof(2) && calls == 65536);
+	for (inheritance = 1; inheritance <= 5; ++inheritance)
+	{
+		mode = 0;
+		calls = closed_calls = 0;
+		offset = 0;
+		assert(aether_ipc_inherited_check(16, 2) == (inheritance == 5));
+		assert(closed_calls == (inheritance >= 4));
+	}
 	return 0;
 }
 #endif

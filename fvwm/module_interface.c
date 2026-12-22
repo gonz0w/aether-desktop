@@ -286,12 +286,6 @@ static int make_named_packet(
 	return length;
 }
 
-#ifdef AETHER_DESKTOP_IPC
-int fvwm_aether_reply_packet(unsigned long *packet, const char *reply)
-{
-	return make_named_packet(packet, MX_REPLY, reply, 3, 0UL, 0UL, 0UL);
-}
-#endif
 
 void SendName(
 	fmodule *module, unsigned long event_type,
@@ -706,6 +700,18 @@ void module_input_execute(struct fmodule_input *input)
 	/* A nested wait can receive more input; release capacity before dispatch. */
 	module_input_dequeue(input);
 	input->module->xactiveInputs++;
+#ifdef AETHER_DESKTOP_IPC
+	/* Only the installed startup check runs before opening a display.
+	 * Its commands have no window or pointer context. */
+	if (dpy == NULL)
+	{
+		ecc.type = EXCT_MODULE;
+		ecc.m.module = input->module;
+		exc = exc_create_context(&ecc, ECC_TYPE | ECC_MODULE);
+		flags = FUNC_DONT_DEFER;
+		goto dispatch;
+	}
+#endif
 	memset(&e, 0, sizeof(e));
 	if (XFindContext(dpy, input->window, FvwmContext,
 				 (caddr_t *)&ecc.w.fw) == XCNOENT)
@@ -746,6 +752,9 @@ void module_input_execute(struct fmodule_input *input)
 	exc = exc_create_context(
 		&ecc, ECC_TYPE | ECC_ETRIGGER | ECC_FW | ECC_W | ECC_WCONTEXT |
 		ECC_MODULE);
+#ifdef AETHER_DESKTOP_IPC
+dispatch:
+#endif
 	execute_function(NULL, exc, input->command, NULL, flags);
 	exc_destroy_context(exc);
 	input->module->xactiveInputs--;

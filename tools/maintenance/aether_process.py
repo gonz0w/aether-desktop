@@ -18,12 +18,13 @@ SOURCES = ([SERVICE / f'fd-{name}.c' for name in UNITS] +
            [SERVICE / 'aether_desktop_socket.h',
             SERVICE / 'native-trap-vendor.h', SERVICE / 'startup-identity-vendor.h',
             REBIND, Path('user/native-memory/adapter.h')])
-CLIENT = 'be3d9947f6e7079473a757a58079207163f34437010d770973c4b64b2786a73b'
+CLIENT = 'ba9eb04df399fbf9e994f1ff0dc7380cf8821eda1eb826c6157b9041a695ff00'
 MUSL = 'd585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a'
 WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
          'readv', 'writev', 'socket', 'socketpair', 'bind', 'listen',
          'connect', 'accept', 'accept4', 'send', 'recv', 'sendto',
-         'recvfrom', 'poll', 'ppoll', 'getsockopt', 'setsockopt')
+         'recvfrom', 'poll', 'ppoll', 'getsockopt', 'setsockopt',
+         'stat', 'lstat', 'chmod', 'unlink')
 
 
 def stage_client(root, dest):
@@ -106,6 +107,7 @@ def inspect_client(sdk, binary, run):
     routes = [('aether_wait_syscall', 'getauxval'),
               ('_start_c', '__wrap_main'), ('__wrap_main', 'aefd_shell_start'),
               ('__wrap_main', 'aefd_shell_ready'), ('__wrap_main', 'main'),
+              ('__wrap_main', 'aether_desktop_socket_restore'),
               ('__wrap_close', '__wrap___aether_io'),
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
@@ -117,6 +119,10 @@ def inspect_client(sdk, binary, run):
                        ('executeModuleDesperate', 'execvp'), ('execvp', 'execve'),
                        ('execve', 'aefd_exec'), ('module_receive_checked', '__wrap_read'),
                        ('FlushMessageQueue', '__wrap_write'),
+                       ('fvwm_aether_ipc_check', '__wrap_socketpair'),
+                       ('fvwm_aether_ipc_check', '__wrap_stat'),
+                       ('module_input_execute', 'execute_function'),
+                       ('CMD_Send_Reply', 'SendName'),
                        ('fvwm_aether_ipc_check', '__wrap_socket'),
                        ('fvwm_aether_ipc_check', '__wrap_connect')])
     else:
@@ -127,6 +133,7 @@ def inspect_client(sdk, binary, run):
                        ('evutil_accept4_', '__wrap_accept'),
                        ('evsig_init_', '__wrap_evutil_make_internal_pipe_'),
                        ('__wrap_evutil_make_internal_pipe_', '__wrap_socketpair'),
+                       ('main', '__wrap_chmod'), ('main', '__wrap_unlink'),
                        ('main', 'event_base_dispatch')])
     callers = ','.join(sorted({name for name, _ in routes}))
     assembly = run([tool, '-d', '--no-show-raw-insn',

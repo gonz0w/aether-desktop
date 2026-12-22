@@ -161,16 +161,18 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
             process.inspect_client(sdk, binary, run)
             needed.update({'__wrap_socket', 'aether_desktop_socket_read',
                            'aether_desktop_socket_write', 'aether_desktop_socket_close',
-                           'aether_ipc_mark',
+                           'aether_ipc_mark', 'aether_desktop_socket_restore',
                            '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
                            '__wrap_read', '__wrap_write', '__wrap_close'})
             if target == 'fvwm3':
-                needed.update({'__wrap_connect', 'waitpid',
+                needed.update({'__wrap_stat', '__wrap_socketpair', 'CMD_SetEnv',
+                               'CMD_Send_Reply', '__wrap_connect', 'waitpid',
                                '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
                                '__aether_fork_stage', 'copy_rebind', 'execvp',
                                'aefd_exec', 'aefd_desktop_arguments'})
             else:
-                needed.update({'__wrap_listen', '__wrap_bind', '__wrap_accept',
+                needed.update({'__wrap_chmod', '__wrap_unlink',
+                               '__wrap_listen', '__wrap_bind', '__wrap_accept',
                                '__wrap_socketpair', '__wrap_gettimeofday',
                                '__wrap_evutil_make_internal_pipe_', '__wrap_poll',
                                'event_base_new_with_config', 'event_base_get_method',

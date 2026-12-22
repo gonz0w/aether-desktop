@@ -19,6 +19,7 @@
  *
  */
 #include "config.h"
+#include "libs/aether_ipc_check.h"
 #include "fvwm/module_records.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -284,6 +285,13 @@ static int make_named_packet(
 	body[2] = length;
 	return length;
 }
+
+#ifdef AETHER_DESKTOP_IPC
+int fvwm_aether_reply_packet(unsigned long *packet, const char *reply)
+{
+	return make_named_packet(packet, MX_REPLY, reply, 3, 0UL, 0UL, 0UL);
+}
+#endif
 
 void SendName(
 	fmodule *module, unsigned long event_type,

@@ -1,5 +1,36 @@
 # Aether Desktop project tracker
 
+## PORT-01 — native stream descriptors and module packets
+
+After #508 and Aether #438 merged, Cam selected the next #52 and
+[Aether #31](https://github.com/gonz0w/Aether/issues/31) checkpoint.
+The lead owns `codex/desktop-unix-events` from Desktop `6b3e0d3` and
+Aether `95be34b`. [Aether #439](https://github.com/gonz0w/Aether/issues/439)
+owns the runtime work and execution record. Run the installed module's
+libevent listener and regular request callbacks using local AF_UNIX stream
+descriptors and readiness for both inherited pipes. Require standard
+startup commands, a correlated barrier, a native FVWM reply packet, EOF,
+child status, reclamation and verified OpenZFS export. Keep the probe
+headless and preserve ordinary startup, configuration and packet ABI.
+Go, X.Org, full graphical startup, deployment and release remain separate.
+Require focused host tests and cross-build, independent preboot and
+integration reviews, and fresh guarded guest media per #439. The lead
+owns 512 MiB under `builddir/port52-events-439`. Keep the matched pair
+and compact evidence through handoff. Retire temporary tools after review.
+
+The focused transfer and event adapter checks, 37 packaging tests,
+cross-build, link checks, Owner replays and loader passed. The first
+cold guest completed the protocol and both apps exited zero before the
+supervisor faulted during export. The exact error remains unknown. Aether
+changed only the joint shutdown window and added exit timing. A fresh
+reviewed 512 MiB pair passed with the same installed binaries. The writer
+halted at 5,494 ticks. The module and manager exited zero at 5,403 and
+5,405 ticks in the cold guest. The engine exported and exited zero at
+5,833 ticks. Halt at 5,834 ticks confirmed three reclaims. All eleven
+observations passed. See [the evidence](https://github.com/gonz0w/Aether/issues/439).
+Keep #52 and Aether #417 open for full command dispatch, filesystem
+socket endpoints, general client admission, display and packaging.
+
 ## PORT-01 — live manager and module IPC
 
 After #507 and Aether #436 merged, Cam selected the live process check

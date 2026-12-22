@@ -61,6 +61,7 @@ class NativeManagerTests(unittest.TestCase):
         self.assertEqual(cc[-3:], ['-nostdinc', '-I', str(sdk / 'stage/usr/include')])
         self.assertEqual(cross['host_machine']['system'], "'aether'")
         self.assertEqual(cross['properties']['needs_exe_wrapper'], 'true')
+        self.assertEqual(cross['properties']['aether_process'], 'false')
         self.assertEqual(cross['properties']['pkg_config_libdir'],
                          f"'{clients}/usr/lib/pkgconfig'")
         link = ast.literal_eval(cross['built-in options']['c_link_args'])
@@ -79,6 +80,7 @@ class NativeManagerTests(unittest.TestCase):
                                  run, ['process.o'])
         cross.read(path)
         flags = ast.literal_eval(cross['built-in options']['c_args'])
+        self.assertEqual(cross['properties']['aether_process'], 'true')
         self.assertIn('-DAETHER_DESKTOP_IPC', flags)
         self.assertIn('-I' + str(support / 'process' / wm.process.SERVICE), flags)
         self.assertIn(wm.process.SERVICE / 'aether_desktop_socket.h', wm.process.SOURCES)

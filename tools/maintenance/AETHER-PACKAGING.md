@@ -282,7 +282,7 @@ These checks do not establish guest execution or full package acceptance.
 
 For the process trial, use the same host tools, SDK, client overlay and
 compiler-rt source as above. Set `os_src` to the absolute path of the public
-Aether checkout with [#437](https://github.com/gonz0w/Aether/issues/437).
+Aether checkout with [#439](https://github.com/gonz0w/Aether/issues/439).
 Set `process_stage` to a fresh absolute output path. The SDK must include
 its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
 under `userland/build`. The manager needs its memory grant before any pthread
@@ -322,10 +322,18 @@ in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide
 for single-use media, review and boot. Only this process build links the
 headless diagnostic. Sys-init selects `fvwm3 --aether-ipc-check` and sets
 `AETHER_IPC_CHECK=1` for the module. The manager forks and execs the
-installed module with two inherited pipes. The module parses a barrier
-request from a private local stream, sends its ID through one pipe and
-awaits the manager's acknowledgement on the other before replying.
-The manager checks the reply, both EOFs and child exit status.
+installed module with two inherited pipes. The module uses its regular libevent
+listener and buffered callbacks. The manager verifies the environment,
+mask and startup frames before connecting to the AF_UNIX listener. It
+checks the greeting, submits a barrier and validates the Send_Reply
+command. The core packet encoder returns a native MX_REPLY. The manager
+requires the correlated processed result, both EOFs and child status.
+
+The process build uses Aether's nonblocking stream FDs and poll backend.
+An internal socket pair leaves both inherited pipes available for module
+traffic. Timers use CLOCK_MONOTONIC. FvwmMFL initializes wall-clock
+samples on failure because the current runtime lacks CLOCK_REALTIME.
+The joint mode skips filesystem locks, permissions and signal setup.
 
 To check short transfers and errors without a guest, use a fresh directory
 in `scratch` and the same public checkout in `os_src`.
@@ -338,9 +346,11 @@ clang -std=c11 -Wall -Wextra -Werror -DAETHER_DESKTOP_IPC \
 "$scratch/transfer"
 ```
 
-The stream uses private handles. The normal module packet protocol,
-AF_UNIX descriptors, libevent loop, Go client and X session still need
-integration.
+The Owner allows six endpoints in this session. Names are local to
+the authenticated pair, with up to 16 bytes including the leading slash.
+The diagnostic manager validates module commands without running the full
+command engine. Filesystem socket nodes, descriptor inheritance across
+exec, general clients, Go and graphical startup remain separate work.
 
 ## Aether handoff
 

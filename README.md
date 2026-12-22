@@ -1,18 +1,18 @@
 # Aether Desktop
 
-Aether Desktop is a lightweight, programmable X11 desktop for
-[Aether OS](https://github.com/gonz0w/Aether). Derived from FVWM3, it
-preserves FVWM 3.x configurations, commands and module names.
+Aether Desktop brings FVWM3 to [Aether OS](https://github.com/gonz0w/Aether).
+This lightweight X11 desktop preserves FVWM 3.x configurations, commands and module names.
 
 **Status:** In development for x86_64 Aether OS only.
 Use [Linux for development and testing](INSTALL.md) while the native
 [Go](https://github.com/gonz0w/Aether/issues/411) and
 [X.Org](https://github.com/gonz0w/Aether/issues/247) ports are underway.
-The [installed Aether session](https://github.com/gonz0w/Aether/issues/244)
-awaits qualification. Builds require Go.
+The [installed session](https://github.com/gonz0w/Aether/issues/244) awaits qualification.
+Builds require Go.
 
-The [roadmap](dev-docs/decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
-explores optional agents, voice, touch and reusable tools. Everyday work stays offline.
+Our [roadmap](dev-docs/GITHUB-ROADMAP.md#integrated-workstation) brings Zsh,
+OpenZFS and native packages together. You should be able to work offline,
+delegate selected tasks to agents and take over at any time.
 
 - [Session controls](doc/FvwmDesktop.adoc),
   scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).

@@ -56,6 +56,29 @@ and supply target fonts, keymaps, X.Org and a graphical terminal separately.
 The notice hashes identify inputs for license review. They do not install
 the notices or establish complete dependency or license coverage.
 
+## Compare an Aether development stage
+
+For the installed desktop work in [Aether #246](https://github.com/gonz0w/Aether/issues/246),
+use a private, stationary staging root. It contains
+`desktop-evidence/origins.json`, `desktop-evidence/payloads.json` and package
+files under `stage/<package>/usr/`. Set `root` to that directory and set
+`manifest_sha` and `payload_sha` to the independently reviewed SHA-256
+digests of the Origins manifest and payload receipt. Run from the source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py compare-stage \
+    --stage-root "$root" --manifest-sha256 "$manifest_sha" \
+    --payload-sha256 "$payload_sha"
+```
+
+The comparison checks the pinned receipts, the Desktop plan hash, and staged
+file hashes and modes. Its report lists matched and missing planned paths,
+additional staged paths and counts by kind. A match means the target path and
+mode agree with the plan. It does not establish ABI compatibility, equivalent
+builds or source identity, runtime behavior or package qualification. The
+comparison does not execute staged files. The development `go-command-client`
+has its own path and does not satisfy the planned `FvwmCommand` path.
+
 ## Inspect the C runtime before target Go is available
 
 Use the same Meson setup above. The patched host Go SDK is still required

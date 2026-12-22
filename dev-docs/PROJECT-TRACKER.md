@@ -1,5 +1,35 @@
 # Aether Desktop project tracker
 
+## PORT-01 — compare the installed development payload with the package plan
+
+For [#52](https://github.com/gonz0w/aether-desktop/issues/52) the integration
+lead owns `codex/desktop-package-coverage` from `ed8e1f8`. Compare the
+reviewed [Aether #246](https://github.com/gonz0w/Aether/issues/246)
+development stage with the Desktop inventory. Check the independently
+pinned Origins and payload receipts, package paths, modes and file hashes.
+Identify missing helpers and development-only programs by exact target
+path. Keep the Go command client distinct from FvwmCommand.
+
+Require rejection tests, review, a read-only comparison with the actual
+desktop stage and local repository checks. Keep up to 8 MiB of receipts
+under `builddir/port52-coverage` through review. Aether owns the source
+stage and guest trials. Leave package contents, the configuration contract,
+runtime qualification and release acceptance unchanged.
+
+The [offline comparison](../tools/maintenance/AETHER-PACKAGING.md#compare-an-aether-development-stage)
+verified all 139 files in 15 staged packages for the interactive terminal
+profile at Desktop `9c6308c`. Its plan hash matches the 134-file inventory
+at `ed8e1f8`. Only `fvwm3` and `FvwmMFL` match planned paths and modes.
+The 132 missing paths include 22 C programs, all 12 Go programs and three
+scripts. The 137 additional paths include the development Go client, Xvfb,
+display service, terminal and notices. Keep the full Go helpers, configuration,
+manuals, installed session and release qualification open.
+
+All 49 focused Aether tests and `make check` passed. Independent review
+confirmed the file digests and counts. A second comparison produced identical
+JSON and a wrong manifest pin failed without a report. The receipt has
+`qualified: false` and makes no claim about booting from the staged files.
+
 ## PORT-01 — installed socket filesystem and command dispatch
 
 Cam selected [Aether #444](https://github.com/gonz0w/Aether/issues/444)

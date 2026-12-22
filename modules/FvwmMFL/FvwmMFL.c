@@ -1834,6 +1834,11 @@ int main(int argc, char **argv)
 #ifdef AETHER_DESKTOP_IPC
 	if (aether_joint)
 	{
+		/* Exec must drop the CLOEXEC endpoint while retaining its peer.
+		 * Check before libevent can reuse either numeric descriptor. */
+		if (!aether_ipc_inherited_check(16, 17))
+			return 1;
+		aether_ipc_mark(172);
 		aether_ipc_mark(163);
 		socket_name = fxstrdup(AETHER_IPC_SERVICE);
 	}
@@ -1908,10 +1913,8 @@ int main(int argc, char **argv)
 	}
 	evconnlistener_set_error_cb(fmd_cfd, accept_error_cb);
 
-#ifdef AETHER_DESKTOP_IPC
-	if (!aether_joint)
-#endif
-		chmod(socket_name, 0600);
+	if (chmod(socket_name, 0600) < 0)
+		err(1, "Cannot protect module socket");
 
 #ifdef AETHER_DESKTOP_IPC
 	if (aether_joint)
@@ -1972,10 +1975,8 @@ int main(int argc, char **argv)
 	bufferevent_free(fc.input);
 	bufferevent_free(fc.output);
 	evconnlistener_free(fmd_cfd);
-#ifdef AETHER_DESKTOP_IPC
-	if (!aether_joint)
-#endif
-		unlink(socket_name);
+	if (unlink(socket_name) < 0)
+		err(1, "Cannot remove module socket");
 #ifdef AETHER_DESKTOP_IPC
 	if (aether_joint)
 		event_base_free(base);

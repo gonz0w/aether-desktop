@@ -4,15 +4,16 @@
 #ifdef AETHER_DESKTOP_IPC
 #include <aether_desktop_socket.h>
 #include <errno.h>
+#include <fcntl.h>
 #include <stddef.h>
 #include <string.h>
 #include <unistd.h>
 
 int fvwm_aether_ipc_check(void);
 int aether_event_pair_ready(void);
-int fvwm_aether_reply_packet(unsigned long *packet, const char *reply);
 void aether_ipc_mark(unsigned char mark);
 
+#define AETHER_IPC_INHERITED "inherited-444"
 #define AETHER_IPC_MODULE "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL"
 #define AETHER_IPC_SERVICE "/tmp/f"
 #define AETHER_IPC_REQUEST \
@@ -57,6 +58,14 @@ static inline int aether_ipc_eof(int endpoint)
 		return count == 0;
 	}
 	return 0;
+}
+/* Called before the module allocates any new descriptors after exec. */
+static inline int aether_ipc_inherited_check(int closed, int inherited)
+{
+	return fcntl(closed, F_GETFD) == -1 && errno == EBADF &&
+		fcntl(inherited, F_GETFD) == 0 &&
+		aether_ipc_transfer(inherited, (void *)AETHER_IPC_INHERITED,
+			sizeof(AETHER_IPC_INHERITED), 1) && close(inherited) == 0;
 }
 #endif
 #endif

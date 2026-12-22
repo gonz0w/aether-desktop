@@ -1,5 +1,35 @@
 # Aether Desktop project tracker
 
+## PORT-01 — installed socket filesystem and command dispatch
+
+Cam selected [Aether #444](https://github.com/gonz0w/Aether/issues/444)
+under #31 and Desktop #52 after #509, #510, Aether #440 and #443 merged.
+The integration lead owns `codex/desktop-socket-dispatch` from Desktop
+`83eb234` and public Aether `1c03d3e`. Require a surviving socket and a
+close-on-exec refusal, a protected /tmp socket inode, normal module
+dispatch with an observed SetEnv effect, correlated reply, EOF, wait and
+confirmed unlink. Keep the ordinary FVWM config and display path intact.
+Use focused C tests, pinned packaging and call sites, the matched loader,
+independent preboot and final review, clean export and three reclaims.
+The lead owns up to 512 MiB under `builddir/port52-dispatch-444`. Keep
+the installed pair and compact receipts. Retire disposable tools after
+review. Aether #444 owns guest media and execution limits.
+
+The 38 packaging tests, focused C controls, 206-target cross-build,
+linked call checks, Owner replays and loader passed. The first cold
+guest exposed a monitor lookup during literal command expansion before
+opening X. The corrected Aether build skips that lookup for literals
+without a display. A fresh reviewed 512 MiB pair passed all fourteen
+checks, including the real SetEnv effect and correlated reply. The
+writer halted at 5,017 ticks. FvwmMFL, fvwm3 and the engine exited zero
+at 4,873, 4,875 and 5,254 ticks on cold boot. Export and three reclaims
+completed by halt at 5,256. Both attempts are recorded in Aether #444.
+This exercises display-independent commands in the installed probe.
+
+[The development X.Org and Go exchange](https://github.com/gonz0w/Aether/issues/417#issuecomment-7930117075)
+ran in a separate diskless guest. Keep #52 open for the installed graphical
+session, helper inventory and qualification with [Aether #246](https://github.com/gonz0w/Aether/issues/246).
+
 ## PORT-01 — native stream descriptors and module packets
 
 After #508 and Aether #438 merged, Cam selected the next #52 and

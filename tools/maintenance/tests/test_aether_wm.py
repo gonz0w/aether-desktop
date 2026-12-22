@@ -99,6 +99,29 @@ class NativeManagerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing native process source'):
             wm.process.stage_client(source, self.root / 'redirected')
 
+    def test_session_socket_and_dispatch_routes(self):
+        self.assertTrue({'stat', 'lstat', 'chmod', 'unlink', 'socketpair'}
+                        <= set(wm.process.WRAPS))
+        sdk = self.root / 'sdk'
+        sdk.mkdir()
+        (sdk / 'tools.lock.json').write_text(
+            '{"tools":{"objdump":{"path":"objdump","sha256":"test"}}}')
+        with patch.object(wm.deps, 'verify'), patch.object(
+                wm.process, 'check_routes') as check:
+            for app, expected in [
+                ('fvwm3', {('module_input_execute', 'execute_function'),
+                           ('CMD_Send_Reply', 'SendName'),
+                           ('fvwm_aether_ipc_check', '__wrap_stat'),
+                           ('fvwm_aether_ipc_check', '__wrap_socketpair')}),
+                ('FvwmMFL', {('main', '__wrap_chmod'),
+                             ('main', '__wrap_unlink')}),
+            ]:
+                wm.process.inspect_client(sdk, self.root / app, Mock())
+                routes = set(check.call_args.args[1])
+                self.assertTrue(expected <= routes)
+                self.assertIn(('__wrap_main', 'aether_desktop_socket_restore'),
+                              routes)
+
     def test_process_client_requires_actual_call_sites(self):
         routes = [('pipe', 'aefd_context_pipe'), ('execvp', 'execve')]
         assembly = ('0001 <pipe>:\n  2: callq 0x3 <aefd_context_pipe>\n'

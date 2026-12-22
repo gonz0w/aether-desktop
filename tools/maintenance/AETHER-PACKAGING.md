@@ -322,18 +322,22 @@ in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide
 for single-use media, review and boot. Only this process build links the
 headless diagnostic. Sys-init selects `fvwm3 --aether-ipc-check` and sets
 `AETHER_IPC_CHECK=1` for the module. The manager forks and execs the
-installed module with two inherited pipes. The module uses its regular libevent
-listener and buffered callbacks. The manager verifies the environment,
-mask and startup frames before connecting to the AF_UNIX listener. It
-checks the greeting, submits a barrier and validates the Send_Reply
-command. The core packet encoder returns a native MX_REPLY. The manager
-requires the correlated processed result, both EOFs and child status.
+installed module with two inherited pipes and a socket pair. The module checks
+that one socket survives exec and the close-on-exec socket does not. It uses
+its regular libevent listener and buffered callbacks. The manager dispatches
+startup frames through FVWM's module command engine and checks the environment
+and masks before connecting. It submits `SetEnv` and a barrier, checks the
+environment change and receives the normal `Send_Reply` response. It requires
+the correlated processed result, both EOFs and child status.
 
 The process build uses Aether's nonblocking stream FDs and poll backend.
 An internal socket pair leaves both inherited pipes available for module
 traffic. Timers use CLOCK_MONOTONIC. FvwmMFL initializes wall-clock
 samples on failure because the current runtime lacks CLOCK_REALTIME.
-The joint mode skips filesystem locks, permissions and signal setup.
+The listener creates a socket node in the volatile session `/tmp` filesystem,
+sets mode 0600 and unlinks it on exit. The manager checks the node's type and
+mode, then confirms its removal. Joint mode skips filesystem locks and signal
+setup.
 
 To check short transfers and errors without a guest, use a fresh directory
 in `scratch` and the same public checkout in `os_src`.
@@ -346,11 +350,12 @@ clang -std=c11 -Wall -Wextra -Werror -DAETHER_DESKTOP_IPC \
 "$scratch/transfer"
 ```
 
-The Owner allows six endpoints in this session. Names are local to
-the authenticated pair, with up to 16 bytes including the leading slash.
-The diagnostic manager validates module commands without running the full
-command engine. Filesystem socket nodes, descriptor inheritance across
-exec, general clients, Go and graphical startup remain separate work.
+The Owner allows six endpoints in this session. Socket names are restricted
+to single-component `/tmp` paths of up to 16 bytes. The authenticated manager
+and its first module can inherit socket descriptors across fork and exec.
+The headless diagnostic admits only its selected commands because it has no
+display context. General clients, Go, graphical startup and release
+qualification retain separate acceptance.
 
 ## Aether handoff
 

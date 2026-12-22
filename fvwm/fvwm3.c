@@ -20,6 +20,7 @@
 #include "root_background.h"
 #include "libs/FProperty.h"
 #include "session_ready.h"
+#include "libs/aether_ipc_check.h"
 
 #include <stdio.h>
 #include <signal.h>
@@ -1692,6 +1693,10 @@ static void reopen_fd(int fd, char* mode, FILE *of)
 
 int main(int argc, char **argv)
 {
+#ifdef AETHER_DESKTOP_IPC
+	if (argc == 2 && strcmp(argv[1], "--aether-ipc-check") == 0)
+		return fvwm_aether_ipc_check();
+#endif
 	unsigned long valuemask;
 	XSetWindowAttributes attributes;
 	int i;

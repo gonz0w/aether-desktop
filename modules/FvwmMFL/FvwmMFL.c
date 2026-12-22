@@ -7,6 +7,7 @@
  */
 
 #include "config.h"
+#include "libs/aether_ipc_check.h"
 
 #include "fvwm/fvwm.h"
 
@@ -1785,6 +1786,11 @@ lock_fvwmmfl(void)
 
 int main(int argc, char **argv)
 {
+#ifdef AETHER_DESKTOP_IPC
+	const char *ipc = getenv("AETHER_IPC_CHECK");
+	if (ipc != NULL && strcmp(ipc, "1") == 0)
+		return mfl_aether_ipc_check(argc, argv);
+#endif
 	struct event_base     *base;
 	struct evconnlistener *fmd_cfd;
 	struct sockaddr_un    sin;

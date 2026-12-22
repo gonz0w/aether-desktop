@@ -67,6 +67,9 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=()):
           '-nostdinc', '-I', str(stage / 'usr/include')]
     flags = ['-D_GNU_SOURCE', '-Oz', '-fno-builtin', '-ffunction-sections',
              '-fdata-sections', f'-ffile-prefix-map={ROOT}=.', '-fstack-protector-strong']
+    if extra:
+        flags += ['-DAETHER_DESKTOP_IPC',
+                  '-I' + str(support / 'process' / process.SERVICE)]
     (support / 'config.h').write_text('/* Standalone TLS word only. */\n')
 
     def compile_one(source):
@@ -155,12 +158,17 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
         needed = deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'}
         if process_sources:
             process.inspect_client(sdk, binary, run)
-            needed.update({'__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
+            needed.update({'aether_socket_send', 'aether_socket_recv',
+                           'aether_socket_close', 'aether_ipc_mark',
+                           '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
                            '__wrap_read', '__wrap_write', '__wrap_close'})
             if target == 'fvwm3':
-                needed.update({'pipe', 'aefd_context_pipe', 'fork', '_Fork',
+                needed.update({'aether_socket_connect', 'waitpid',
+                               '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
                                '__aether_fork_stage', 'copy_rebind', 'execvp',
                                'aefd_exec', 'aefd_desktop_arguments'})
+            else:
+                needed.update({'aether_socket_listen', 'aether_socket_accept'})
         deps.check_static(elf, symbols, needed)
         paths = [p for p in package['headless_probe'] if Path(p).name == binary.name
                  and package['files'][p]['kind'] == 'c']

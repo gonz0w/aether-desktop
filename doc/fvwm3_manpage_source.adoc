@@ -38,6 +38,15 @@ without selecting a partial ancestor.
 
 These are the command line options that are recognized by fvwm:
 
+*--aether-ipc-check*::
+
+Run the internal Aether process diagnostic. It requires the dedicated
+sys-init joint probe profile and its installed FvwmMFL module. The check
+exercises inherited pipes, a private local stream and child exit without
+starting a display or reading desktop configuration. It does not start the
+general FvwmMFL server. This option is available only in the Aether process
+build.
+
 *-i* | *--clientid* _id_::
 
 This option is used when fvwm is started by a session manager. Should

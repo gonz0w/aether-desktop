@@ -11,13 +11,14 @@ CORE = ('client', 'facade', 'routing', 'table', 'write', 'pipe', 'replace',
         'session', 'redirect', 'native', 'context', 'startup', 'libc',
         'fork-frame', 'fork-stage', 'exec', 'desktop')
 UNITS = CORE + ('native-trap', 'startup-native', 'libc-bindings', 'fork-native',
-                'exec-native', 'desktop-native', 'desktop-io')
-REBIND = Path('user/native-connections/rebind.c')
+                'exec-native', 'desktop-native', 'desktop-io', 'desktop-socket')
+REBIND = Path('user/native-connections/desktop-rebind.c')
 SOURCES = ([SERVICE / f'fd-{name}.c' for name in UNITS] +
            [SERVICE / f'fd-{name}.h' for name in (*CORE, 'bindings', 'protocol')] +
-           [SERVICE / 'native-trap-vendor.h', SERVICE / 'startup-identity-vendor.h',
+           [SERVICE / 'aether_desktop_socket.h',
+            SERVICE / 'native-trap-vendor.h', SERVICE / 'startup-identity-vendor.h',
             REBIND, Path('user/native-memory/adapter.h')])
-CLIENT = '5f283fd90ec8a9d74fa86fa41fd36d2919d79d8b8f79fa1824ee3cdc227f7c3e'
+CLIENT = 'a0f973dd776fbe80b96b69856c3e2b88c021d4769c6ad47b7c922492dc695b99'
 MUSL = 'd585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a'
 WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
          'readv', 'writev')

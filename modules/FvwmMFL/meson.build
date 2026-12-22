@@ -1,6 +1,6 @@
 fvwm_mfl = executable(
     'FvwmMFL',
-    sources: ['FvwmMFL.c', 'stream.c', 'request.c'],
+    sources: ['FvwmMFL.c', 'stream.c', 'request.c', 'aether_ipc_check.c'],
     dependencies: all_compile_deps + [summary_depvals['libevent']],
     include_directories: includedirs,
     install_dir: fvwm_moduledir,

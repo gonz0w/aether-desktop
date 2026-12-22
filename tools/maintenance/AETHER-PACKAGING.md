@@ -282,7 +282,7 @@ These checks do not establish guest execution or full package acceptance.
 
 For the process trial, use the same host tools, SDK, client overlay and
 compiler-rt source as above. Set `os_src` to the absolute path of the public
-Aether checkout with [#435](https://github.com/gonz0w/Aether/issues/435).
+Aether checkout with [#437](https://github.com/gonz0w/Aether/issues/437).
 Set `process_stage` to a fresh absolute output path. The SDK must include
 its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
 under `userland/build`. The manager needs its memory grant before any pthread
@@ -315,9 +315,32 @@ macOS tools listed in Aether's `docs/NATIVE-DESKTOP.md`.
 
 This trial accepts only the installed FvwmMFL path and the six-argument
 module invocation. The client routes descriptor I/O to the native service.
-Separate cold entry checks passed through sys-init on OpenZFS. A live
-manager-driven session still needs display and socket descriptors and
-guest verification. See the [process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
+For the earlier separate cold entries see the
+[process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
+For the joint check, supply `--joint` when preparing the installed pool
+in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide
+for single-use media, review and boot. Only this process build links the
+headless diagnostic. Sys-init selects `fvwm3 --aether-ipc-check` and sets
+`AETHER_IPC_CHECK=1` for the module. The manager forks and execs the
+installed module with two inherited pipes. The module parses a barrier
+request from a private local stream, sends its ID through one pipe and
+awaits the manager's acknowledgement on the other before replying.
+The manager checks the reply, both EOFs and child exit status.
+
+To check short transfers and errors without a guest, use a fresh directory
+in `scratch` and the same public checkout in `os_src`.
+
+```sh
+touch "$scratch/config.h"
+clang -std=c11 -Wall -Wextra -Werror -DAETHER_DESKTOP_IPC \
+    -I"$scratch" -I. -I"$os_src/userland/experiments/filesystem-service" \
+    fvwm/test_aether_ipc_check.c -o "$scratch/transfer"
+"$scratch/transfer"
+```
+
+The stream uses private handles. The normal module packet protocol,
+AF_UNIX descriptors, libevent loop, Go client and X session still need
+integration.
 
 ## Aether handoff
 

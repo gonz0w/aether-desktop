@@ -72,6 +72,16 @@ class NativeManagerTests(unittest.TestCase):
         self.assertEqual(archive[:3], [tools['ar'], 'rcsD', support / 'builtins.a'])
         self.assertEqual([Path(p).stem for p in archive[3:]],
                          ['udivti3', 'udivmodti4', 'ashlti3'])
+        self.assertNotIn('-DAETHER_DESKTOP_IPC',
+                         ast.literal_eval(cross['built-in options']['c_args']))
+        with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+            path = wm.cross_file(work, tools, sdk, self.root / 'rt.a', clients,
+                                 run, ['process.o'])
+        cross.read(path)
+        flags = ast.literal_eval(cross['built-in options']['c_args'])
+        self.assertIn('-DAETHER_DESKTOP_IPC', flags)
+        self.assertIn('-I' + str(support / 'process' / wm.process.SERVICE), flags)
+        self.assertIn(wm.process.SERVICE / 'aether_desktop_socket.h', wm.process.SOURCES)
 
     def test_process_sources_must_match_including_headers(self):
         source = self.root / 'aether'

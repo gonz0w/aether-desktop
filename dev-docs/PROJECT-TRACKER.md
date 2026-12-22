@@ -1,5 +1,36 @@
 # Aether Desktop project tracker
 
+## PORT-01 — live manager and module IPC
+
+After #507 and Aether #436 merged, Cam selected the live process check
+under [Aether #437](https://github.com/gonz0w/Aether/issues/437) and #31.
+The integration lead owns `codex/desktop-live-ipc` at Desktop `ef4ed2a`
+and public Aether `423c63c`. Extend #52 with an opt-in headless exchange
+in the installed programs. Exercise the native fork, exec, both inherited
+pipes and a private local stream service with a parsed MFL request. Verify
+joint guest execution, child wait, clean reclamation and pool export under
+#437. Keep display, Go, X.Org, live graphical integration and release open.
+Preserve ordinary startup and configuration. Require focused host and
+cross-build checks, matched guest review and separate integration review.
+The lead owns up to 512 MiB under `builddir/port52-live-437`. Retain the
+installed pair and compact evidence through the next handoff. Retire
+temporary build tools after review and preserve all earlier work.
+
+The first cold run stopped at child exit 114 before exec. Aether's
+desktop fork adapter now handles the thread grant and the complete
+auxiliary vector. The matched build passed 37 packaging checks, the
+focused transfer test, static link checks, both Owner replays and the
+native loader checks. A fresh, separately reviewed 512 MiB Aether pair
+passed OpenZFS seed and readback at 4,993 ticks and the joint cold guest
+at 5,174 ticks. The installed manager (3,744,264 bytes) launched the
+module (325,344 bytes). Both exited zero after the barrier exchange.
+The manager observed EOF and collected the child. The filesystem engine
+exported cleanly and Aether reclaimed all three processes. See
+[the matched hashes and failure record](https://github.com/gonz0w/Aether/issues/437).
+This checks private stream handles and the real request parser. Keep
+#52 and Aether #417 open for ordinary FVWM packets, AF_UNIX descriptors,
+libevent readiness, the Go client, display and packaging.
+
 ## PORT-01 — installed desktop heap startup
 
 The integration lead continues [#52](https://github.com/gonz0w/aether-desktop/issues/52)

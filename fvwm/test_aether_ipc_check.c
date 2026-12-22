@@ -12,7 +12,7 @@ static unsigned calls;
 static size_t offset;
 static int mode;
 
-ssize_t aether_socket_send(int fd, const void *data, size_t length)
+ssize_t write(int fd, const void *data, size_t length)
 {
 	assert(fd == 2 && length > 0 && length <= 16);
 	++calls;
@@ -37,7 +37,7 @@ ssize_t aether_socket_send(int fd, const void *data, size_t length)
 	return length;
 }
 
-ssize_t aether_socket_recv(int fd, void *data, size_t length)
+ssize_t read(int fd, void *data, size_t length)
 {
 	assert(fd == 2 && length > 0 && length <= 16);
 	++calls;
@@ -72,7 +72,7 @@ int main(void)
 		calls = 0;
 		offset = 0;
 		assert(aether_ipc_transfer(2, (void *)record,
-			sizeof(record) - 1, 1, 1) == (mode == 0));
+			sizeof(record) - 1, 1) == (mode == 0));
 		assert(calls <= 65536);
 		if (mode == 1)
 			assert(calls == 65536);
@@ -81,20 +81,20 @@ int main(void)
 		calls = 0;
 		offset = 0;
 		assert(aether_ipc_transfer(2, buffer,
-			sizeof(buffer), 0, 1) == (mode == 0));
+			sizeof(buffer), 0) == (mode == 0));
 		if (mode == 0)
 		{
 			assert(memcmp(buffer, record, sizeof(buffer)) == 0);
-			assert(aether_ipc_eof(2, 1));
+			assert(aether_ipc_eof(2));
 		}
 	}
 	mode = 0;
 	calls = 0;
 	offset = 0;
-	assert(!aether_ipc_eof(2, 1));
+	assert(!aether_ipc_eof(2));
 	mode = 1;
 	calls = 0;
-	assert(!aether_ipc_eof(2, 1) && calls == 65536);
+	assert(!aether_ipc_eof(2) && calls == 65536);
 	return 0;
 }
 #endif

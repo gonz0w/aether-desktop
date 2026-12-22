@@ -18,10 +18,12 @@ SOURCES = ([SERVICE / f'fd-{name}.c' for name in UNITS] +
            [SERVICE / 'aether_desktop_socket.h',
             SERVICE / 'native-trap-vendor.h', SERVICE / 'startup-identity-vendor.h',
             REBIND, Path('user/native-memory/adapter.h')])
-CLIENT = 'a0f973dd776fbe80b96b69856c3e2b88c021d4769c6ad47b7c922492dc695b99'
+CLIENT = 'be3d9947f6e7079473a757a58079207163f34437010d770973c4b64b2786a73b'
 MUSL = 'd585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a'
 WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
-         'readv', 'writev')
+         'readv', 'writev', 'socket', 'socketpair', 'bind', 'listen',
+         'connect', 'accept', 'accept4', 'send', 'recv', 'sendto',
+         'recvfrom', 'poll', 'ppoll', 'getsockopt', 'setsockopt')
 
 
 def stage_client(root, dest):
@@ -114,10 +116,18 @@ def inspect_client(sdk, binary, run):
                        ('__aether_fork_stage', 'copy_rebind'),
                        ('executeModuleDesperate', 'execvp'), ('execvp', 'execve'),
                        ('execve', 'aefd_exec'), ('module_receive_checked', '__wrap_read'),
-                       ('FlushMessageQueue', '__wrap_write')])
+                       ('FlushMessageQueue', '__wrap_write'),
+                       ('fvwm_aether_ipc_check', '__wrap_socket'),
+                       ('fvwm_aether_ipc_check', '__wrap_connect')])
     else:
         routes.extend([('evbuffer_read', '__wrap_readv'),
-                       ('evbuffer_write_atmost', '__wrap_writev')])
+                       ('evbuffer_write_atmost', '__wrap_writev'),
+                       ('evconnlistener_new_bind', '__wrap_bind'),
+                       ('evutil_socket_', '__wrap_socket'),
+                       ('evutil_accept4_', '__wrap_accept'),
+                       ('evsig_init_', '__wrap_evutil_make_internal_pipe_'),
+                       ('__wrap_evutil_make_internal_pipe_', '__wrap_socketpair'),
+                       ('main', 'event_base_dispatch')])
     callers = ','.join(sorted({name for name, _ in routes}))
     assembly = run([tool, '-d', '--no-show-raw-insn',
                     '--disassemble-symbols=' + callers, binary], True)

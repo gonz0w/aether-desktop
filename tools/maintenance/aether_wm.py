@@ -102,6 +102,7 @@ ar = '{tools["ar"]}'
 pkg-config = '{pkg}'
 [properties]
 needs_exe_wrapper = true
+aether_process = {'true' if extra else 'false'}
 sys_root = '{clients}'
 pkg_config_libdir = '{clients}/usr/lib/pkgconfig'
 [host_machine]
@@ -158,17 +159,22 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
         needed = deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'}
         if process_sources:
             process.inspect_client(sdk, binary, run)
-            needed.update({'aether_socket_send', 'aether_socket_recv',
-                           'aether_socket_close', 'aether_ipc_mark',
+            needed.update({'__wrap_socket', 'aether_desktop_socket_read',
+                           'aether_desktop_socket_write', 'aether_desktop_socket_close',
+                           'aether_ipc_mark',
                            '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
                            '__wrap_read', '__wrap_write', '__wrap_close'})
             if target == 'fvwm3':
-                needed.update({'aether_socket_connect', 'waitpid',
+                needed.update({'__wrap_connect', 'waitpid',
                                '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
                                '__aether_fork_stage', 'copy_rebind', 'execvp',
                                'aefd_exec', 'aefd_desktop_arguments'})
             else:
-                needed.update({'aether_socket_listen', 'aether_socket_accept'})
+                needed.update({'__wrap_listen', '__wrap_bind', '__wrap_accept',
+                               '__wrap_socketpair', '__wrap_gettimeofday',
+                               '__wrap_evutil_make_internal_pipe_', '__wrap_poll',
+                               'event_base_new_with_config', 'event_base_get_method',
+                               'aether_event_pair_ready'})
         deps.check_static(elf, symbols, needed)
         paths = [p for p in package['headless_probe'] if Path(p).name == binary.name
                  and package['files'][p]['kind'] == 'c']

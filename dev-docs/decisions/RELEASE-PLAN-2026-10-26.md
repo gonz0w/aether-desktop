@@ -12,6 +12,12 @@ finish in R1 and implement accepted choices; evaluating a candidate does not
 force its adoption. Future feature requests enter R2/R3 intake unless the owner
 explicitly changes frozen R1 scope.
 
+The December 22 product direction makes an integrated, agentic Aether
+workstation the priority. Agent-ready actions and coordinated design are
+priorities alongside native desktop delivery. Optional providers and interaction
+trials remain future intake, with no new R1 gate. Aether OS R1 includes the
+installed desktop under [Aether #244](https://github.com/gonz0w/Aether/issues/244).
+
 [PROJECT-TRACKER.md](../PROJECT-TRACKER.md#execution-order) owns live execution.
 This decision and the [finite issue contracts](RELEASE-CONTRACTS-2026-10-26.json)
 supersede cleanup-first scheduling in the October 23/25 plans. Accepted M1-M4,

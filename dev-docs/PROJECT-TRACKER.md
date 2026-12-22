@@ -31,6 +31,33 @@ This checks private stream handles and the real request parser. Keep
 #52 and Aether #417 open for ordinary FVWM packets, AF_UNIX descriptors,
 libevent readiness, the Go client, display and packaging.
 
+## Integrated desktop OS
+
+Cam made a highly integrated, agentic desktop OS the product priority on
+2026-12-22. The integration lead owns this planning change on
+`codex/integrated-desktop-os` under [Aether #441](https://github.com/gonz0w/Aether/issues/441),
+PORT-01 #52 and DESKTOP-02 #455. Align both missions, release plans and
+backlogs with the [workstation outcomes](https://github.com/gonz0w/Aether/issues/442).
+Check links, the board, repository checks and both diffs. Require independent
+review and signed Desktop delivery. Keep the frozen release contracts,
+runtime drafts and Cam’s Go and X.Org work intact. Providers remain optional.
+Select each implementation separately.
+
+| Priority and owner | Next observable outcome |
+| --- | --- |
+| P1 · PORT-01 [#52](https://github.com/gonz0w/aether-desktop/issues/52) | Boot the installed session, open graphical Zsh, run a packaged tool, use two windows and recover the saved preference and home file after reboot. Keep serial recovery available. |
+| P1 · [#455 and #456](#human-and-agent-collaboration) | Design supported actions for manual and delegated use as interfaces change. At R2 intake, compare the same offline edit from the keyboard and a scripted caller with [Aether #399](https://github.com/gonz0w/Aether/issues/399). A late reply must preserve a newer manual edit. |
+| Follow-on · session and application owners | With [Aether packaging](https://github.com/gonz0w/Aether/issues/47), launch the same upstream editor from the menu and Zsh. Exercise file interchange, clipboard, focus and resize. Compare startup, input latency, memory and idle wakeups against #29 and #226. |
+| Follow-on · file and action owners | Expose a package plan and [OpenZFS recovery](https://github.com/gonz0w/Aether/issues/48) through supported actions. Preview what changes, try edits in a clone and restore one file without disturbing others. Test refusal, interruption and uncertain results. |
+
+Use the existing command engine for window actions. Keep inference and
+blocking work outside the window loop. Aether owns installation, session
+authority, storage changes, grants and revocation. Desktop presents the
+target, scope, progress, result, cancellation and recovery. Keep ordinary
+work usable offline without an agent. The follow-ons need selection with
+their service owners after R1. Reuse the [application action work](https://github.com/gonz0w/aether-desktop/issues/474)
+where applicable. See [execution order](#execution-order).
+
 ## PORT-01 — installed desktop heap startup
 
 The integration lead continues [#52](https://github.com/gonz0w/aether-desktop/issues/52)
@@ -288,7 +315,9 @@ Accept this planning batch after reconciling the issue index, board fields,
 order and dependencies, checking links and `make check`, independent review
 and signed integration. No runtime, release or provider adoption is included.
 
-These are **R2 intake** items in Future features, P2 Backlog, Major. At
+The [integrated OS priority](#integrated-desktop-os) promotes #455 and
+#456 to P1. #457–462 stay P2. All remain Major, Backlog in Future features
+for **Desktop R2 intake**. Coordinate with [Aether #398](https://github.com/gonz0w/Aether/issues/398). At
 the R1 handoff, review them in the order below. The next thread should
 finish the selected R1 work first. Start with the shared cover task when
 this intake is selected. Do not launch all the experiments in parallel.
@@ -13114,17 +13143,18 @@ FileManager1/default-role contracts retain their separate acceptance gates.
 
 ## Execution order
 
-**Current direction, 2026-12-18.** Apply the [Aether Desktop transition](#aether-desktop-transition)
-first. Continue the accepted R1 product work on Linux. The next porting
-task is #52’s target dependency and installed helper inventory. Coordinate
+**Current direction, 2026-12-22.** Follow the [integrated desktop priority](#integrated-desktop-os)
+and [Aether platform decision](#aether-desktop-transition). Complete the
+selected R1 work with #52 first for native integration. Carry the installed
+manager and module exchange into the Go client, package and visible session
 with Cam’s [Go](https://github.com/gonz0w/Aether/issues/411) and
-[X.Org](https://github.com/gonz0w/Aether/issues/247) ports. Use the
-[headless development session](https://github.com/gonz0w/Aether/issues/417)
-before visible [package acceptance](https://github.com/gonz0w/Aether/issues/246).
-Keep lock and power integration under #225 and #77. Desktop R1 needs
-installed Aether checks under #5 and #79. It feeds Aether OS R2.
-R2 desktop trials #455–462 coordinate with [OS #398](https://github.com/gonz0w/Aether/issues/398).
-No Linux or BSD release, six-target gate or new GPU prerequisite applies.
+[X.Org](https://github.com/gonz0w/Aether/issues/247) ports. Reuse the
+[headless development results](https://github.com/gonz0w/Aether/issues/417)
+for [installed acceptance](https://github.com/gonz0w/Aether/issues/246).
+Keep lock and power integration under #225 and #77. Desktop #5 and #79
+qualify the installed session independently. [Aether OS R1](https://github.com/gonz0w/Aether/issues/5)
+requires that desktop and persistent serial Zsh. Linux remains for development
+and testing. No BSD release, six-target gate or new GPU prerequisite applies.
 
 Retained scope, 2026-10-26: deliver the currently planned desktop
 capabilities in R1 with speed/low-memory profile acceptance. Complete only finite

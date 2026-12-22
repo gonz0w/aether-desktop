@@ -16,10 +16,13 @@ need no migration. Older screenshots and reports document earlier builds.
 
 ## Delivery across the two repositories
 
-Desktop R1 targets the installed software-rendered session that Aether
-plans to ship in [OS R2](https://github.com/gonz0w/Aether/issues/244).
-The OS keeps its persistent serial Zsh R1. Each project can work against
-the same test image before either release is approved.
+Desktop R1 targets the installed software-rendered session required for
+[Aether OS R1](https://github.com/gonz0w/Aether/issues/244), alongside
+persistent OpenZFS, serial Zsh and native package management. Each project
+retains independent acceptance and can work against the same test image.
+The December 22 integrated desktop direction supersedes the earlier OS R2
+placement. The goal is a cohesive workstation with a broad open-source
+software ecosystem, recoverable storage and human-controlled agents.
 
 1. **Prepare the package.** Desktop #52 inventories C and Go binaries,
    modules, configuration, manuals and offline dependencies with #11,
@@ -45,13 +48,15 @@ the same test image before either release is approved.
    shipped features, dependencies, accessibility, configuration, hardening
    and cost budgets. Record physical claims separately. Aether
    [R3](https://github.com/gonz0w/Aether/issues/245) owns RTX 3060 work.
-4. **Connect the optional agent trials.** After the existing release
-   handoff, #455–462 share an offline task with
+4. **Build agent-ready interactions.** Prioritize a shared selection and
+   action design in #456 with [Aether #399](https://github.com/gonz0w/Aether/issues/399).
+   After native milestones, #455–462 share an offline task with
    [Aether #398](https://github.com/gonz0w/Aether/issues/398).
    The desktop presents the selected input, proposed change, confirmation,
    takeover and handback. OS services enforce limited revocable grants,
    reject stale approvals and supervise helpers. Keep manual work usable
-   with agents disabled. No blanket X11 access or mandatory provider.
+   with agents disabled. Optional providers and the trials are not R1 release
+   gates. No blanket X11 access or mandatory provider.
 
 ## Development and retirement
 

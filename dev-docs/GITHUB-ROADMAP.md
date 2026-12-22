@@ -6,6 +6,16 @@ to every row. Desktop #52 supplies the package manifest for
 installed Aether acceptance. Linux is for development and testing only.
 #232, #233 and #236 are retired. #234 is Linux development work only.
 
+## Integrated workstation
+
+[Current priorities](PROJECT-TRACKER.md#integrated-desktop-os) make PORT-01
+[#52](https://github.com/gonz0w/aether-desktop/issues/52) P1 for the installed
+[Aether OS R1 desktop](https://github.com/gonz0w/Aether/issues/244).
+The [workstation plan](https://github.com/gonz0w/Aether/issues/442) connects
+that image to upstream application packaging, OpenZFS recovery and delegated
+actions. DESKTOP-02 #455 and ACTIONS-02 #456 are P1 for Desktop R2 intake.
+Start with #456 and [Aether #399](https://github.com/gonz0w/Aether/issues/399).
+
 ## Human and agent collaboration
 
 The [tracker](PROJECT-TRACKER.md#human-and-agent-collaboration) owns the

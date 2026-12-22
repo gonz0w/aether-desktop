@@ -5,11 +5,13 @@ exclusively for production. Linux is for development and testing.
 Keep FVWM's efficient single-threaded window-manager core,
 process-isolated modules and compatibility with existing configuration files.
 
-The [long-term desktop direction](decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
-explores how people can delegate work, take it back and reuse their own tools.
-Keep ordinary offline operation independent of AI. The
-[four interaction trials](PROJECT-TRACKER.md#human-and-agent-collaboration)
-are future intake. Desktop R1 must qualify its installed session on Aether.
+Aether Desktop is part of an integrated desktop OS with OpenZFS, Zsh and
+native package management. Its interfaces should let people and authorized
+agents use the same supported actions. People control what agents can access,
+review their proposals and take over. Keep ordinary offline operation independent
+of AI. The [desktop interaction direction](decisions/HUMAN-AGENT-DESKTOP-2026-12-13.md)
+and [tracker](PROJECT-TRACKER.md#human-and-agent-collaboration) guide future
+trials. Desktop R1 must qualify its installed session on Aether.
 
 Current work, status and execution order belong to
 [PROJECT-TRACKER.md](PROJECT-TRACKER.md). This document records scope and the

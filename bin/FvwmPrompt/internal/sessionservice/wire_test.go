@@ -152,3 +152,48 @@ func TestLockerProviderIdentityAndOlderObservations(t *testing.T) {
 		}
 	}
 }
+
+func TestLockProviderConstraintValidationAndResult(t *testing.T) {
+	identity := strings.Repeat("c", 32)
+	request := RequestMessage{Version: Version, Verb: "lock", Generation: identity, Operation: identity, LockProvider: "xsecurelock"}
+	if err := request.Validate(); err != nil {
+		t.Fatal(err)
+	}
+	reply := Reply{Outcome: "started", Status: Snapshot{Locker: LockerObservation{State: "running", Provider: "xsecurelock"}}}
+	if !reply.matchesResult(request) {
+		t.Fatal("constrained lock result refused")
+	}
+	reply.Status.Locker.Provider = "slock"
+	if reply.matchesResult(request) {
+		t.Fatal("different locker accepted")
+	}
+	request.LockProvider = "slock"
+	if request.Validate() == nil {
+		t.Fatal("unsupported constraint accepted")
+	}
+	request.LockProvider = "xsecurelock"
+	for _, verb := range []string{"status", "power-probe", "suspend"} {
+		request.Verb = verb
+		if verb == "suspend" {
+			request.ProviderGeneration = identity
+		}
+		if request.Validate() == nil {
+			t.Fatalf("constraint accepted on %s", verb)
+		}
+	}
+}
+
+func TestSuspendReplyMatchesPinnedPowerResult(t *testing.T) {
+	identity := strings.Repeat("c", 32)
+	request := RequestMessage{Verb: "suspend", ProviderGeneration: identity}
+	for _, outcome := range []string{"requested", "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed"} {
+		reply := Reply{Outcome: outcome, Status: Snapshot{Power: PowerObservation{State: outcome, Generation: identity}}}
+		if !reply.matchesResult(request) {
+			t.Fatal("valid suspend result refused", outcome)
+		}
+		reply.Status.Power.Generation = strings.Repeat("d", 32)
+		if reply.matchesResult(request) {
+			t.Fatal("changed power generation accepted", outcome)
+		}
+	}
+}

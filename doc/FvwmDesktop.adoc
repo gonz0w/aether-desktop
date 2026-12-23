@@ -971,7 +971,7 @@ No helper automatically invokes sudo or doas.
 
 In a direct/external session, native power requests retain their separate job
 identity; an audio job cannot replace them. Their existing native worker and
-controller-local xlock/slock fallback remain available. Owned-session requests
+controller-local locker fallback remain available. Owned-session requests
 use the parent provider described below. Duplicate or capacity-limited requests
 report refusal. Backend authorization remains with the operating system. A
 failed or uncertain submission never selects another provider or retries the
@@ -991,12 +991,24 @@ A terminal is detected from xterm, uxterm, or rxvt. Set FVWM_TERMINAL or the
 terminal option for another command. Terminal tools require a compatible
 -e option; no terminal is installed automatically.
 
-Lock looks for xlock, then slock. An owned Linux session also checks for
-xsecurelock if both are absent. If no supported locker is available,
+Lock looks for xlock, then slock. On Linux it also checks for xsecurelock
+if both are absent. If no supported locker is available,
 the Session menu disables Lock and a keyboard request reports unavailable
-protection. No decorative lock window is presented as a security boundary.
-FVWM does not start a locker when the desktop is idle. Display blanking does
-not establish protection, and an explicit Lock request cannot confirm it.
+protection. Press Super+L or choose *Lock* in the Session menu to start the locker.
+To return, wake the display and enter your account password in the locker,
+then press Enter. Your desktop and applications remain running. If the
+locker denies the password, try again. FVWM does not handle the password.
+If no locker is available, install a supported locker. In an owned session,
+open *Session and services* and press F8 (*Probe power*). In a direct
+session, press Super+L again. If the display stays blank, check the
+locker instructions before typing a password. Some lockers, including
+slock, accept input without displaying a prompt.
+No decorative lock window is presented as a security boundary.
+On owned Linux Slate sessions, if xsecurelock is the selected locker,
+`fvwm-lock-events` uses XSync IDLETIME to request Lock after 600 seconds.
+Set `FVWM_IDLE_LOCK_SECONDS` in the login environment to 0 to disable idle
+locking, or to 1..86400 for a timeout in seconds. Display blanking does not
+establish protection, and a Lock request cannot confirm it.
 A portable bundled authentication locker remains separate work. Session-menu
 power off and reboot require confirmation; denied requests are reported.
 Log out requests cooperative application shutdown as described below. Restart FVWM reloads it without closing
@@ -1072,8 +1084,8 @@ its callback identity.
   only of that remembered notification. A changed bus/server owner retires it.
 * *Probe power* (F8) rediscovers the fixed power and locker providers. It sends
   no power action and does not create a bus or activate a service.
-* *Lock*, *Poweroff* and *Reboot* buttons appear when their action is request-capable.
-  Poweroff and Reboot open confirmation. Suspend remains unavailable.
+* *Lock*, *Poweroff*, *Reboot* and *Suspend* appear when their action is
+  request-capable. Poweroff, Reboot and Suspend open confirmation.
 * *Log out...* (F3) opens confirmation and starts cooperative logout.
   *Cancel logout* (F4) stops further close requests while cancellation is available.
 * *Close* or Escape dismisses the panel. It does not cancel a logout already
@@ -1115,8 +1127,8 @@ inhibited, inhibitor-blocked
 and challenge-inhibitor-blocked. The menu explains availability, denial,
 authentication, inhibition or unknown state. Only yes permits PowerOff/Reboot.
 Permission and provider identity are checked again before sending
-interactive=false. Unknown or malformed capability replies refuse the action. Authentication and
-inhibitor management are not implemented; no inhibitor is bypassed.
+interactive=false. Unknown or malformed capability replies refuse the action.
+FVWM never bypasses an inhibitor or prompts for system authorization.
 
 Changing session_power first commits the shared preference, then applies it
 through the live owner handshake. The prior capabilities become unavailable
@@ -1138,7 +1150,9 @@ For an owned login, the session parent starts and observes at most one
 locker. Pending/running observation refuses duplicate admission and
 survives FvwmDesktop or ordinary FVWM Restart. Once started, the parent does not
 terminate the locker on requester loss, request deadline, controller restart or
-WM exit. XSecureLock can report startup through a one-time callback.
+WM exit. In an owned session, XSecureLock can report startup through a
+one-time callback. After the child exits, the menu enables Lock again if the
+latest discovery found a provider.
 Protection and secure readiness remain unconfirmed even after that callback.
 With no observed or intended owner,
 the controller retains its existing local locker fallback.
@@ -1149,11 +1163,18 @@ remains available. A Lock request is refused before clipboard capture is
 paused. Use *Probe power* again to discover an available provider, then
 explicitly request Lock.
 
-Coordinated suspend is unavailable. Its typed request is refused before any
-native power command or login1 Suspend method: this slice has no qualified
-secure-lock readiness witness, even when CanSuspend returns yes or a locker is
-running. Authentication, secure readiness, inhibitors and wider service/platform
-qualification remain separately owned.
+On owned Linux sessions with `-Dsession-dbus=enabled`, select `login1` for
+`session_power` in Session settings and use *Probe power* (F8). External sleep
+uses a delay inhibitor and PrepareForSleep to request Lock. If the service is
+unavailable or lost, or the delay times out, the OS may sleep without protection.
+Check *Session and services* for the idle timeout and sleep monitor.
+If sleep monitoring becomes unavailable, restore login1 and press F8
+to retry. Session Suspend requires CanSuspend yes and selected xsecurelock. After
+confirmation it starts normal Lock, then sends noninteractive login1 Suspend
+only after the same live child's startup callback and further checks. Missing
+acknowledgment, stale state or provider loss refuses the request without replay
+or native fallback. The callback does not establish secure readiness or protect
+against crashes. Clipboard capture remains disabled.
 
 === Cooperative logout
 
@@ -1192,7 +1213,7 @@ Super+Enter:: Terminal.
 Super+D:: Files.
 Super+P:: Run command.
 Super+A:: Action palette.
-Super+L:: Request an existing locker; protection remains unconfirmed.
+Super+L:: Request an existing locker. Protection remains unconfirmed.
 Super+1 through Super+4:: Select workspace.
 Ctrl+F1 through Ctrl+F4:: Select workspace.
 Alt+Tab:: Window list.

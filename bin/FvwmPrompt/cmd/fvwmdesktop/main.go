@@ -46,7 +46,7 @@ func helperBeside(directory, name string) string {
 			return command
 		}
 	}
-	if name == "fvwm-desktop-capture" {
+	if name == "fvwm-desktop-capture" || name == "fvwm-lock-events" {
 		// Meson keeps the C helper in bin, while Go executables live in
 		// bin/FvwmPrompt. Installed helpers remain adjacent and win above.
 		fallback := filepath.Join(directory, "..", name)
@@ -161,7 +161,8 @@ func run(ctx context.Context, args []string) error {
 	}
 	// The optional browser peer is checked only when its explicit action runs.
 	browser, _ := adjacent("fvwm-file-browser", "FVWM_FILE_BROWSER")
-	return desktopcontroller.Run(desktopcontroller.Options{Context: ctx, Root: environment("FVWM_DESKTOP_ROOT", filepath.Join(data, "default-config")), StatePath: filepath.Join(environment("FVWM_USERDIR", filepath.Join(home, ".fvwm")), "desktop-state.json"), System: system, Worker: worker, Capture: capture, Browser: browser, NativeSettings: nativeHelper, PNG: pngEnabled != "false", Input: input, Output: output})
+	events, _ := adjacent("fvwm-lock-events", "")
+	return desktopcontroller.Run(desktopcontroller.Options{Context: ctx, LockEvents: events, Root: environment("FVWM_DESKTOP_ROOT", filepath.Join(data, "default-config")), StatePath: filepath.Join(environment("FVWM_USERDIR", filepath.Join(home, ".fvwm")), "desktop-state.json"), System: system, Worker: worker, Capture: capture, Browser: browser, NativeSettings: nativeHelper, PNG: pngEnabled != "false", Input: input, Output: output})
 }
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGTERM, syscall.SIGINT, syscall.SIGHUP)

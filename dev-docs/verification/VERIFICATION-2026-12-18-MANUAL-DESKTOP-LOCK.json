@@ -1,0 +1,95 @@
+{
+  "base": "d4f2984d83b2d47f118a0f73c5f609a3a5e9d38c",
+  "files_sha256": {
+    "source.sha256": "844efdbcbc29093ec922dc8e26b6f69a93aa3f9034a0373080d62ac40aa90ecd",
+    "baseline.sha256": "e60c35a036c821e14ff0ee1be00a43827df323841f54ce94e97f0626b42a35fd",
+    "logs/install.sha256": "35010b277e9298c496ddea0ee1af560848b10915a6e05a9d88e49cee787f2fdd",
+    "candidate.tgz": "f9c2676193e46d57f2bbdc9f5ba4d7355401e9f5b855b2f034ebf8d667f55273",
+    "logs/test.log": "4e5710d24327827a8fbbe918cfaf9cf305ddb8a661873d9e2873509a1f288e94",
+    "first.log": "9c8beda919399cfbe54d49765107c6eb63e95226f84531f272c2afe2ffcd780d",
+    "corrected.py": "e12a2fd401823169ef0729952aff087423ed2e14a74c10118c5adb8440b66965",
+    "corrected.log": "5fe737e42fca672843c642a3da0ef6d05ecd8001a618a15b3201640a45e5be4e",
+    "regression.log": "4b020fd613eb01f1acee917464658b31c796fe29710a605d523b57d3fb1148b5"
+  },
+  "inputs_sha256": {
+    "/tmp/r1-manual-desktop-20261218/install/bin/fvwm-session": "600327197338ccf2c17e5cb84e762eba4025e6231d4f6db08e23247a70c697d3",
+    "/tmp/r1-manual-desktop-20261218/install/bin/fvwm3": "982bb80595f6495e8653afacbc81b21fffa6da8e055be5b8aed18326cde69023",
+    "/tmp/r1-manual-desktop-20261218/install/libexec/fvwm3/1.1.6/FvwmDesktop": "7f02d1e6f9e51332a970e344eff4c05fd318cf7bbc24289bda7ad24ac6cdf374",
+    "/tmp/r1-manual-desktop-20261218/install/libexec/fvwm3/1.1.6/FvwmMFL": "b4bd62960b3c0c0cf4348089999dce06881cb6514454d4018326c68e73b3f1bf",
+    "/usr/bin/xsecurelock": "8dc6407c2cbc6fce20400bd3b740d2146a1aa116d6a9a435da763d414da9b7f0",
+    "/usr/bin/sleep": "5b814cc93d7f2110d40c936f5f86a6135de783ae2a28afe25eabac4ecc25bf10",
+    "/tmp/r1-manual-desktop-20261218/src/tests/live_x/session_locker_live.py": "1148e1b5846fdc84588633cf8930ab86e3eaef06ab1741ece9429a6cdab6b114"
+  },
+  "manual": [
+    "xsecurelock\t1.9.0-1build1",
+    "8dc6407c2cbc6fce20400bd3b740d2146a1aa116d6a9a435da763d414da9b7f0  /usr/bin/xsecurelock",
+    "bb1d559a9407f73736d81cb5596c393518434de1f0903d07652a2f715d4566e2  /usr/libexec/xsecurelock/authproto_pam",
+    "b787b01c7e71c658fa9acb84cbe153f71786cf380af4b01ae9135210cdc0154d  /etc/pam.d/common-auth",
+    "display :0 uid 1001",
+    "installed Slate ready installed xsecurelock",
+    "locked Super+L wrapper 42 locker 102 window 8388609",
+    "PAM prompt ready",
+    "PAM conversation still active True",
+    "wrong response retained same locker and grabs",
+    "submitted guest response",
+    "same desktop accepted fresh input 42 8388609 locker exited 0, both grabs released",
+    "opening Session menu",
+    "locked Session menu wrapper 42 locker 127 window 8388609",
+    "submitted guest response",
+    "same desktop accepted fresh input 42 8388609 locker exited 0, both grabs released",
+    "two distinct attempts, clean exit",
+    "{\"adopted\": {\"pgrp_placeholde\": 6, \"sleep\": 2, \"FvwmDesktop\": 1, \"FvwmMFL\": 1, \"FvwmButtons\": 1}, \"driver\": 0, \"wall\": 8.733, \"cpu\": 0.7525, \"limit\": \"max 0\"}",
+    "temporary account removed"
+  ],
+  "regression": {
+    "competing-grabs": {
+      "generation": "6dbea9eddca8a04e77f51075280794a1",
+      "provider": "xsecurelock",
+      "state": "exited",
+      "detail": "Locker exit 1. Protection unconfirmed.",
+      "secure_ready": false
+    },
+    "retry": {
+      "locker": {
+        "generation": "e88176451afb597917784791b8b9ffea",
+        "provider": "xsecurelock",
+        "state": "running",
+        "detail": "Startup reported. Protection unconfirmed.",
+        "secure_ready": false,
+        "startup_acknowledged": true
+      },
+      "pid": 89,
+      "stable_blank_savers": [
+        [
+          95,
+          "58639886"
+        ]
+      ],
+      "grabs": "AlreadyGrabbed for keyboard and pointer",
+      "duplicate": "busy",
+      "suspend": "unavailable"
+    },
+    "provider-death": {
+      "generation": "e88176451afb597917784791b8b9ffea",
+      "provider": "xsecurelock",
+      "state": "exited",
+      "detail": "Locker exit 143. Protection unconfirmed.",
+      "secure_ready": false
+    },
+    "rediscovered-stand-in": {
+      "generation": "c46d33c8afc117d7914c675d1bb73007",
+      "provider": "xlock",
+      "state": "exited",
+      "detail": "Locker exit 0. Protection unconfirmed.",
+      "secure_ready": false
+    },
+    "missing-stand-in": {
+      "generation": "3a3ca9503fc112931ff84d545712357d",
+      "provider": "xlock",
+      "state": "failed",
+      "detail": "Locker start failed. Protection unconfirmed.",
+      "secure_ready": false
+    }
+  },
+  "regression_teardown": "{\"adopted\": {\"pgrp_placeholde\": 2, \"sleep\": 1, \"saver_multiplex\": 1, \"FvwmBacker\": 1, \"FvwmDesktop\": 1, \"FvwmEvent\": 2, \"FvwmMFL\": 1, \"FvwmForm\": 1, \"FvwmButtons\": 1}, \"driver\": 0, \"wall\": 6.894, \"cpu\": 0.8354, \"limit\": \"max 0\"}"
+}

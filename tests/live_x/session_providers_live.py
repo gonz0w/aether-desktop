@@ -432,6 +432,18 @@ def locker_cases(s, tools):
     record_case(s, 'retained-locker-and-suspend-refusal', retained)
 
 
+def check_suspend_gate(bus):
+    # Permission alone cannot allow Suspend without the lifetime pipe.
+    direct = bus.helper('power-probe')
+    assert direct['capabilities'][2]['permission'] == 'yes', direct
+    request = ('power-request', 'suspend', direct['server_owner'], direct['bus_id'])
+    before = bus.method_calls('Suspend')
+    refused = bus.helper(*request)
+    assert refused['state'] == 'unavailable', refused
+    assert refused['detail'] == 'owned_locker_lost_before_suspend', refused
+    assert bus.method_calls('Suspend') == before
+
+
 def login_cases(s, tools, bus):
     def absence():
         direct = bus.helper('power-probe')
@@ -467,6 +479,7 @@ def login_cases(s, tools, bus):
 
     def guarded_requests():
         log = bus.start()
+        check_suspend_gate(bus)
         direct = bus.helper('power-probe')
         initial = reprobe(s)
         # Direct helper probes verify both hidden transport guards. Public

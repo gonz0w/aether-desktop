@@ -272,3 +272,69 @@ func TestPowerPanelShowsFullOutcomeAndReprobeHint(t *testing.T) {
 		}
 	}
 }
+
+func TestLockerStatusRefreshAfterReturn(t *testing.T) {
+	d, commands := observedPowerFixture(t)
+	now := time.Now()
+	d.checkLockerStatus(now)
+	if len(d.jobs) != 0 {
+		t.Fatal("idle polling")
+	}
+	s := sessionSnapshot()
+	s.Locker.State, s.Locker.Provider = "running", "xsecurelock"
+	d.adoptSession(s)
+	d.checkLockerStatus(now)
+	d.checkLockerStatus(now.Add(time.Second))
+	if d.session.work != nil || len(d.jobs) != 1 || !d.cancelQueued("locker-status") {
+		t.Fatal("locker refresh blocked interactive requests or duplicated work")
+	}
+	d.checkLockerStatus(now.Add(time.Second))
+	if len(d.jobs) != 0 {
+		t.Fatal("poll rate exceeded")
+	}
+	exited := s
+	exited.Locker.State = "exited"
+	exited.Locker.Detail = sessionservice.LockerExitDetail(0)
+	stale := lockerStatus{d.session.snapshot, exited}
+	d.adoptSession(s)
+	d.finishLockerStatus(job{result: stale})
+	if d.sessionAction("lock").allowed {
+		t.Fatal("stale completion replaced a fresh observation")
+	}
+	status := lockerStatus{d.session.snapshot, exited}
+	status.current.Locker.Generation = strings.Repeat("e", 32)
+	d.finishLockerStatus(job{result: status})
+	status.current = exited
+	d.finishLockerStatus(job{result: status, err: errors.New("owner unavailable")})
+	if d.sessionAction("lock").allowed {
+		t.Fatal("failed read or unrelated generation re-enabled Lock")
+	}
+	*commands = nil
+	d.finishLockerStatus(job{result: status})
+	if d.sessionMenu().Rows[2][1] != "SendToModule FvwmDesktop lock" || d.session.snapshot.Locker.SecureReady || strings.Contains(literalCommands(t, *commands), "Locker stopped unexpectedly") {
+		t.Fatal("clean exit did not silently restore the manual action")
+	}
+	d.checkLockerStatus(now.Add(time.Minute))
+	if len(d.jobs) != 0 {
+		t.Fatal("continued polling after exit")
+	}
+	d.adoptSession(s)
+	exited.Locker.Detail = sessionservice.LockerExitDetail(1)
+	exited.Locker.RetryUnavailable = true
+	d.finishLockerStatus(job{result: lockerStatus{d.session.snapshot, exited}})
+	if d.sessionAction("lock").allowed || !strings.Contains(literalCommands(t, *commands), "Locker stopped unexpectedly") {
+		t.Fatal("lost failure warning or offered missing provider")
+	}
+}
+
+func TestLockerUnavailableShortcutNotice(t *testing.T) {
+	d, commands := observedPowerFixture(t)
+	s := sessionSnapshot()
+	s.Locker.State = "unavailable"
+	d.session.work = &sessionWork{verb: "lock"}
+	d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: s, Outcome: "unavailable", Error: "private"}, err: errors.New("private")})
+	text := literalCommands(t, *commands)
+	if !strings.Contains(text, "NOT been locked") || !strings.Contains(text, "xsecurelock") || !strings.Contains(text, "F8") {
+		t.Fatal("missing keyboard recovery instructions", text)
+	}
+}

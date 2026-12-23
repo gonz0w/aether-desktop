@@ -7,13 +7,13 @@ package sessionowner
 
 import (
 	"errors"
-	"fmt"
 	"net"
 	"os"
 	"strings"
 	"syscall"
 	"time"
 
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 	"golang.org/x/sys/unix"
 )
 
@@ -96,11 +96,14 @@ func withoutSleepLock(environment []string) []string {
 }
 
 func (state *serviceState) observeLockerExit(err error) {
+	if state.locker != nil {
+		state.locker.closeGate()
+	}
 	state.locker = nil
 	state.snapshot.Locker.State = "exited"
 	state.snapshot.Locker.RetryUnavailable = len(state.plans.Locker) == 0
 	state.snapshot.Locker.StartupAcknowledged = false
-	state.snapshot.Locker.Detail = fmt.Sprintf("Locker exit %d. Protection unconfirmed.", exitCode(err))
+	state.snapshot.Locker.Detail = sessionservice.LockerExitDetail(exitCode(err))
 }
 
 func (state *serviceState) fenceLockerExit() {

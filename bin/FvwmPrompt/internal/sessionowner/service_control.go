@@ -8,6 +8,7 @@ package sessionowner
 import (
 	"context"
 	"errors"
+	"runtime"
 
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 )
@@ -51,12 +52,17 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 		return false, state.reply("stale", "power provider observation is stale; refresh before confirming", 0)
 	}
 	if message.Verb == "suspend" {
-		return false, state.reply("unavailable", "coordinated suspend refused: secure locker readiness is unconfirmed", 0)
+		locker := state.snapshot.Locker
+		if runtime.GOOS != "linux" || state.locker == nil || locker.Provider != "xsecurelock" || locker.State != "running" || !locker.StartupAcknowledged || locker.Generation != message.Operation || state.snapshot.Power.Provider != "login1" {
+			return false, state.reply("unavailable", "coordinated suspend refused: secure locker readiness is unconfirmed", 0)
+		}
 	}
-	if message.Verb == "poweroff" || message.Verb == "reboot" {
+	if sessionservice.IsPowerVerb(message.Verb) {
 		i := 0
 		if message.Verb == "reboot" {
 			i = 1
+		} else if message.Verb == "suspend" {
+			i = 2
 		}
 		power := state.snapshot.Power
 		if power.State != "ready" || len(power.Capabilities) != 3 {
@@ -78,6 +84,9 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 	}
 	if busy {
 		return false, state.reply("busy", "a session service operation is already active", 0)
+	}
+	if message.Verb == "lock" && message.LockProvider != "" && lockerProvider(state.plans.Locker) != message.LockProvider {
+		return false, state.reply("unavailable", "requested locker provider is unavailable; refresh providers", 0)
 	}
 	// A probe can remove the next plan while the previous child runs.
 	// Preserve its exit and refuse before spending a token or pausing capture.

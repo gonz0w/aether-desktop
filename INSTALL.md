@@ -188,14 +188,31 @@ means request-capable with authorization unknown. The optional login1 provider
 retains per-action yes/no/challenge/na/inhibited/inhibitor-blocked/
 challenge-inhibitor-blocked observations; unknown refuses. Only explicit yes
 allows PowerOff/Reboot after permission and provider-identity rechecks, always
-with interactive=false. No authentication or inhibitor implementation is added.
+with interactive=false. No authentication implementation is added.
 Denied, lost or uncertain power submissions never fall back or replay.
 
-The login parent retains one actual xlock/slock child across controller and
+Manual Lock selects xlock, then slock, then xsecurelock on Linux, including
+in direct or external sessions. In Slate, press Super+L or choose Lock in the
+Session menu. Wake the display and enter your account password in the locker,
+then press Enter to return to your running desktop. If denied, try again.
+FVWM does not handle the password. If no locker is available, install a
+supported locker. In an owned session use Session and services → Probe power
+(F8) to discover it. In a direct session press Super+L again. Check the
+locker instructions if no prompt appears.
+
+The login parent retains one actual locker child across controller and
 ordinary WM Restart and does not terminate a started locker on request loss,
-deadline or WM exit. Process state reports protection unconfirmed. Coordinated
-suspend is unavailable before any native command or Suspend method because no
-qualified secure-readiness witness exists. Existing direct/external-session
+deadline or WM exit. Process state reports protection unconfirmed. On owned Linux
+Slate sessions using xsecurelock, idle locking defaults to 600 seconds. Set
+FVWM_IDLE_LOCK_SECONDS in the login environment to 0 to disable it, or 1..86400
+to choose a timeout. With -Dsession-dbus=enabled, select login1 for session_power
+in Session settings and use Probe power (F8). External sleep uses a delay
+inhibitor and PrepareForSleep to request locking; unavailable or lost service
+or a timeout can allow the OS to sleep without protection. Session Suspend
+requires CanSuspend yes and xsecurelock, confirmation, and the same live locker
+child’s startup callback before a noninteractive login1 request. A missing
+callback, stale state or provider loss refuses the request without replay or
+native fallback. This callback does not prove secure readiness. Existing direct/external-session
 native fallbacks remain available. These contracts do not establish physical
 lock protection, full service/platform coverage or release acceptance.
 

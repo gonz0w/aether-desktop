@@ -8,21 +8,23 @@
  * SCENARIO is a <=256-byte regular file with four whitespace-separated words:
  * poweroff-permission reboot-permission suspend-permission mode
  * Modes: normal, deny, challenge, inhibited, unknown, stall, stall-request,
- * loss, release.
- * Read it afresh per call; replace atomically to change permissions in flight.
+ * loss, release, prepare, resume.
+ * Read it afresh per call and loop; replace atomically to change permissions
+ * in flight.
  * --replace takes the name from an existing fixture (which allows replacement).
  * release drops the name after replying to the next capability query.
  * stall omits replies; stall-request omits only power request replies.
  * loss disconnects after observing a valid power request.
  * LOG is created exclusively with mode 0600; it records fixed method names and
  * interactive=false witnesses. This process never invokes a native power tool,
- * authentication agent, Suspend, arbitrary destination or arbitrary method.
+ * authentication agent, real power action or arbitrary destination/method.
  * The owner must also retain a finite external process watchdog for blocking
- * connect/authentication/kernel I/O. Dispatch has a 30-second lifetime.
+ * connect/authentication/kernel I/O. Dispatch has a 60-second lifetime.
  */
 #include "config.h"
 #include <dbus/dbus.h>
 #include <fcntl.h>
+#include <poll.h>
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -90,7 +92,7 @@ static bool scenario_read(const char *path, struct scenario *scenario)
 {
 	static const char *const modes[] = {
 		"normal", "deny", "challenge", "inhibited", "unknown", "stall",
-		"stall-request", "loss", "release"
+		"stall-request", "loss", "release", "prepare", "resume"
 	};
 	char data[258], extra;
 	struct stat st;
@@ -158,8 +160,80 @@ static void log_rejected(FILE *log, const char *member)
 	fflush(log);
 }
 
+static bool prepare_signal(DBusConnection *connection, bool preparing,
+	FILE *log)
+{
+	DBusMessage *signal = dbus_message_new_signal(FIXTURE_PATH,
+		FIXTURE_INTERFACE, "PrepareForSleep");
+	dbus_bool_t value = preparing;
+
+	if (!signal)
+		return false;
+	if (!dbus_message_append_args(signal, DBUS_TYPE_BOOLEAN, &value,
+	    DBUS_TYPE_INVALID))
+	{
+		dbus_message_unref(signal);
+		return false;
+	}
+	if (!send_reply(connection, signal))
+		return false;
+	fprintf(log, "PrepareForSleep %d\n", preparing ? 1 : 0);
+	fflush(log);
+	return true;
+}
+
+static bool inhibit(DBusConnection *connection, DBusMessage *message,
+	FILE *log, struct pollfd *inhibitor)
+{
+	const char *what, *who, *why, *mode;
+	DBusMessage *reply;
+	int pair[2];
+	bool sent;
+
+	if (!dbus_message_has_signature(message, "ssss") ||
+	    !dbus_message_get_args(message, NULL,
+		DBUS_TYPE_STRING, &what, DBUS_TYPE_STRING, &who,
+		DBUS_TYPE_STRING, &why, DBUS_TYPE_STRING, &mode,
+		DBUS_TYPE_INVALID) || strcmp(what, "sleep") != 0 ||
+	    strcmp(mode, "delay") != 0)
+		return reject(connection, message, DBUS_ERROR_INVALID_ARGS);
+	/* One retained delay lease suffices for this bounded serial fixture. */
+	if (inhibitor->fd >= 0 ||
+	    !dbus_connection_can_send_type(connection, DBUS_TYPE_UNIX_FD) ||
+	    pipe(pair) != 0)
+		return reject(connection, message, DBUS_ERROR_FAILED);
+	if (fcntl(pair[0], F_SETFD, FD_CLOEXEC) != 0 ||
+	    fcntl(pair[1], F_SETFD, FD_CLOEXEC) != 0)
+	{
+		close(pair[0]);
+		close(pair[1]);
+		return reject(connection, message, DBUS_ERROR_FAILED);
+	}
+	reply = dbus_message_new_method_return(message);
+	if (!reply || !dbus_message_append_args(reply, DBUS_TYPE_UNIX_FD,
+	    &pair[1], DBUS_TYPE_INVALID))
+	{
+		if (reply)
+			dbus_message_unref(reply);
+		close(pair[0]);
+		close(pair[1]);
+		return false;
+	}
+	sent = send_reply(connection, reply);
+	close(pair[1]);
+	if (!sent)
+	{
+		close(pair[0]);
+		return false;
+	}
+	inhibitor->fd = pair[0];
+	fputs("Inhibit sleep delay\n", log);
+	fflush(log);
+	return true;
+}
+
 static bool dispatch(DBusConnection *connection, DBusMessage *message,
-	const char *scenario_path, FILE *log)
+	const char *scenario_path, FILE *log, struct pollfd *inhibitor)
 {
 	static const char *const queries[3] = {
 		"CanPowerOff", "CanReboot", "CanSuspend"
@@ -220,7 +294,10 @@ static bool dispatch(DBusConnection *connection, DBusMessage *message,
 			}
 			return true;
 		}
-	if (strcmp(member, "PowerOff") == 0 || strcmp(member, "Reboot") == 0)
+	if (strcmp(member, "Inhibit") == 0)
+		return inhibit(connection, message, log, inhibitor);
+	if (strcmp(member, "PowerOff") == 0 || strcmp(member, "Reboot") == 0 ||
+	    strcmp(member, "Suspend") == 0)
 	{
 		dbus_bool_t interactive = TRUE;
 
@@ -259,6 +336,8 @@ int main(int argc, char **argv)
 	struct scenario scenario;
 	FILE *log = NULL;
 	int fd, result = 1;
+	struct pollfd inhibitor = {.fd = -1, .events = POLLIN};
+	bool preparing = false;
 	bool replace = argc == 6 && strcmp(argv[5], "--replace") == 0;
 
 	dbus_error_init(&error);
@@ -298,19 +377,43 @@ int main(int argc, char **argv)
 		bool keep;
 
 		if (clock_gettime(CLOCK_MONOTONIC, &now) != 0 ||
-		    now.tv_sec - start.tv_sec >= 30 ||
+		    now.tv_sec - start.tv_sec >= 60 ||
 		    !dbus_connection_read_write(connection, 100))
 			break;
+		if (inhibitor.fd >= 0)
+		{
+			if (poll(&inhibitor, 1, 0) < 0)
+				break;
+			if (inhibitor.revents & POLLHUP)
+			{
+				fputs("Inhibitor released\n", log);
+				fflush(log);
+				close(inhibitor.fd);
+				inhibitor.fd = -1;
+			}
+			else if (inhibitor.revents)
+				break;
+		}
+		if (scenario_read(argv[3], &scenario) &&
+		    ((strcmp(scenario.mode, "prepare") == 0 && !preparing) ||
+		     (strcmp(scenario.mode, "resume") == 0 && preparing)))
+		{
+			preparing = strcmp(scenario.mode, "prepare") == 0;
+			if (!prepare_signal(connection, preparing, log))
+				break;
+		}
 		message = dbus_connection_pop_message(connection);
 		if (!message)
 			continue;
 		count++;
-		keep = dispatch(connection, message, argv[3], log);
+		keep = dispatch(connection, message, argv[3], log, &inhibitor);
 		dbus_message_unref(message);
 		if (!keep)
 			break;
 	}
 out:
+	if (inhibitor.fd >= 0)
+		close(inhibitor.fd);
 	if (connection)
 	{
 		dbus_connection_close(connection);

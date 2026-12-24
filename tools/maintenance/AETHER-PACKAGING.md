@@ -38,7 +38,11 @@ the stage. `plan` lists expected paths, modes, Go packages, build and
 runtime inputs and source notices. In `inspect`, `observed` identifies
 the actual platform. Compare both runs against the same source snapshot.
 Inspection checks Meson options, destinations, staged files, modes and
-shipped defaults. It adds SHA-256, byte counts, ELF dependencies,
+shipped defaults. Full inspection also compares the 30 configuration
+files and two desktop entries with the source snapshot. The session
+launcher and communication example must use the configured paths under
+`/usr/local`. Inspect the package before applying local customizations.
+The report includes SHA-256, byte counts, ELF dependencies,
 interpreters and Go build identities. On failure read stderr, correct the
 inputs and repeat with a fresh stage. Do not install an unchecked tree.
 

@@ -336,6 +336,40 @@ def staged_paths(stage, files):
     return found
 
 
+def shipped_config_hash(name):
+    """Resolve the fixed inventory independently of Meson stage metadata."""
+    leaf = Path(name).name
+    if leaf == 'ConfigFvwmDefaults':
+        source = 'fvwm/' + leaf
+    elif leaf.startswith('ConfigFvwm'):
+        module = leaf.removeprefix('Config')
+        source = f'modules/{module}/{leaf}'
+    elif leaf.startswith('FvwmForm-'):
+        source = 'modules/FvwmForm/' + leaf
+    elif leaf.startswith('FvwmScript-'):
+        source = 'modules/FvwmScript/Scripts/' + leaf
+    elif leaf == 'fvwm-file-browser.desktop':
+        source = 'bin/FvwmPrompt/' + leaf
+    elif leaf == 'fvwm3.desktop':
+        source = 'contrib/xsession/' + leaf
+    else:
+        raise ValueError(f'{name}: unknown configuration source')
+
+    # Only these two files are configured for the fixed /usr/local profile.
+    if leaf in ('fvwm3.desktop', 'FvwmScript-ComExample'):
+        template = source_file(ROOT, source + '.in').read_bytes()
+        prefix = OPTIONS['prefix'].encode()
+        data = prefix + b'/' + OPTIONS['datadir'].encode()
+        if leaf == 'fvwm3.desktop':
+            content = template.replace(b'@datadir@', data).replace(
+                b'@bindir@', prefix + b'/' + OPTIONS['bindir'].encode())
+        else:
+            helper = data + b'/fvwm3/fvwm-script-ComExample'
+            content = template.replace(b'@COM_HELPER@', helper)
+        return hashlib.sha256(content).hexdigest()
+    return file_identity(source_file(ROOT, source))['sha256']
+
+
 def scan(stage, files, system, cpu, static=False):
     found = staged_paths(stage, files)
     arch = CPUS[cpu][1]
@@ -355,6 +389,9 @@ def scan(stage, files, system, cpu, static=False):
             if not re.fullmatch(rb'#!/(?:[^/\s]+/)*' + interpreter + rb'(?: -w)?\n', line):
                 raise ValueError(f'{name}: unexpected {kind} interpreter')
             entry['shebang'] = line.decode().rstrip()
+        elif kind in ('entry', 'config'):
+            if entry['sha256'] != shipped_config_hash(name):
+                raise ValueError(f'{name}: differs from shipped {kind}')
         elif kind == 'defaults':
             source = name.split('/share/fvwm3/', 1)[1]
             if entry['sha256'] != file_identity(source_file(ROOT, source))['sha256']:

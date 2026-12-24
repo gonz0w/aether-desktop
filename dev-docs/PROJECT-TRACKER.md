@@ -1,5 +1,44 @@
 # Aether Desktop project tracker
 
+## PORT-01 — own the visible manager launch
+
+The Desktop lead owns [#530](https://github.com/gonz0w/aether-desktop/issues/530)
+under [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-visible-argv` from `9c1c8e025`. Cam approved automatic
+placement and click focus for the visible session only. Desktop owns
+FVWM startup policy and desktop configuration. Supply the literal
+argument list and check a packed manager launch against the approved
+Linux fixture. Aether [#246](https://github.com/gonz0w/Aether/issues/246)
+and [#249](https://github.com/gonz0w/Aether/issues/249) own OS integration
+and guest execution. [Origins #53](https://github.com/gonz0w/Aether-origins/issues/53)
+owns packaging the inert launch input and building the terminal.
+Preserve the headless launch, one stock module, installed executables
+and existing endpoint limits.
+
+Take over the basic XCB frontend, font, state and state test from
+Aether `5e75e06` with its license. Require identical source bytes.
+The retained compact run covers the overlap, click, separate shells,
+exit and survivor checks. Keep the known bracketed-paste rendering
+correction separate from this launch selection.
+
+Require focused checks for the exact arguments and malformed records,
+local gates and separate review. Stop on the first unexpected result.
+No OS edits, guest, rebuild or changes to the selected terminal.
+Keep the prior lab evidence and inputs through handoff. Installed
+session and clean rendering acceptance remain open.
+
+The [v1 launch input](../tools/maintenance/AETHER-PACKAGING.md#verify-the-visible-manager-launch)
+matched the separate Origins copy. The v2 visible stage check requires
+this file and rejects the prior selection. All 85 Aether maintenance
+tests passed, including an independent packed fixture and rejection
+of substituted arguments. The transferred files matched the Aether
+source objects. The C11 terminal state test passed on the host.
+The [compact Linux run](verification/PORT-01-TERMINALS-2026-12-24.md#compact-placement-regression)
+used the same frontend source with host adapters. The selected state
+handler drops ESC and prints the following bracketed-paste bytes.
+Keep the real sys-init record and new package receipts as integration
+gates before guest execution.
+
 ## PORT-01 — verify the visible session package and endpoint budget
 
 The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

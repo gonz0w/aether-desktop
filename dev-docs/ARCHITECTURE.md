@@ -6,6 +6,12 @@ isolated modules implement desktop services. Aether will own the display,
 seat, authentication and process grants. Linux providers remain development
 fixtures until those native interfaces are available.
 
+Desktop owns the [visible FVWM launch input](../tools/maintenance/aether-visible-manager.argv)
+and [XCB terminal frontend](../aether/terminal/xcb-terminal.c). The frontend
+uses Aether's descriptor and PTY interfaces. Origins owns the package recipe.
+The [launch check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-visible-manager-launch)
+compares the record packed by sys-init with the Desktop policy.
+
 Native layout uses `libs/ui_layout.c` for bounded row/grid policy. Opt-in Buttons
 content rows and Form collection viewports publish prepared native rectangles;
 legacy geometry remains with each module.

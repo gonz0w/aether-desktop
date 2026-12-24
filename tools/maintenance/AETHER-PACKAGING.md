@@ -565,12 +565,64 @@ python3 -B tools/maintenance/aether_package.py verify-visible-stage \
     --manifest-sha256 "$manifest_sha" --payload-sha256 "$payload_sha"
 ```
 
-The command checks the process pair and every selected staged member,
-including notices. The six executable roles are Xvfb, fvwm3, FvwmMFL,
+The v2 report checks the process pair and every selected staged member,
+including notices. It requires the v1 launch input under `aether-desktop`
+at `/usr/local/share/fvwm3/aether-visible-manager.argv` with mode `0644`.
+The earlier 128-file stage lacks this input and fails the current check.
+The six executable roles are Xvfb, fvwm3, FvwmMFL,
 go-command-client, aether-display and aether-terminal. The visible
 session launches the terminal twice. A successful report has
 `qualified: false`. This inspection does not qualify a guest, endpoint
 behavior or Zsh.
+
+### Verify the visible manager launch
+
+The Desktop-owned `tools/maintenance/aether-visible-manager.argv` is the
+118-byte v1 launch input. It is inert ASCII with seven LF-terminated lines.
+Each line is one literal argument. Do not parse it as a shell command. The
+v1 SHA-256 is recorded in `aether_package.py`.
+
+```text
+/usr/local/bin/fvwm3
+-d
+:0
+-c
+ModulePath /usr/local/libexec/fvwm3/1.1.6
+-c
+Style * TileCascadePlacement, ClickToFocus
+```
+
+This input is for the visible session. FVWM starts one FvwmMFL from
+`SetRCDefaults`, so the arguments do not add another module launch. The
+headless launch retains its existing arguments. The
+[compact Linux regression](../../dev-docs/verification/PORT-01-TERMINALS-2026-12-24.md#compact-placement-regression)
+records the placement and focus results and their limits.
+
+Set `record` to a private, stationary 512-byte sys-init
+`launch.queryArguments` dump. Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-visible-argv \
+    --record "$record"
+```
+
+The check compares the complete packed record with the v1 arguments and the
+environment values `DISPLAY=:0`, `FVWM_USERDIR=/tmp/f` and
+`FVWMMFL_SOCKET_PATH=/tmp/f`. It checks counts, offsets, terminators and
+zero padding. Success prints a JSON report with `qualified: false` and
+the argument-file and record digests. Failure prints a diagnostic and no
+report. Check the record and the pinned argument file before retrying.
+This check does not run the manager or qualify an installed guest session.
+
+### Terminal source for the visible selection
+
+The [terminal sources](../../aether/terminal) and their BSD license came
+from Aether commit `5e75e06936dfed49740eef7de61d9e873def11ba` under
+`userland/experiments/x11` and the repository root respectively.
+Desktop maintains the XCB frontend, font, terminal state and state test.
+Origins builds the terminal against Aether's descriptor and PTY interfaces.
+This handoff preserves the selected executable. The basic renderer still
+shows fragments of Zsh's bracketed-paste controls in the compact lab.
 
 ## Aether handoff
 

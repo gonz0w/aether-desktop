@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import stat
+import struct
 import subprocess
 import sys
 
@@ -38,6 +39,7 @@ C_REQUIREMENTS = [
     'xfixes',
 ]
 INSTALLED_ABI = 'aether-installed-af-unix-v1'
+VISIBLE_ARGV_SHA256 = '9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a'
 GO_MODULE = 'github.com/fvwmorg/FvwmPrompt'
 
 
@@ -589,6 +591,46 @@ def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload
                 payload_sha256=payload_sha256, verified=verified)
 
 
+def visible_manager_argv():
+    """Read the frozen v1 input as literal arguments, never shell syntax."""
+    path = source_file(ROOT, 'tools/maintenance/aether-visible-manager.argv')
+    with path.open('rb') as stream:
+        data = stream.read(513)
+    if hashlib.sha256(data).hexdigest() != VISIBLE_ARGV_SHA256:
+        raise ValueError('visible manager argument file differs from v1')
+    argv = data.decode('ascii').splitlines()
+    manager, module, _ = plan()['headless_probe']
+    if argv[0] != manager or argv[4] != 'ModulePath ' + str(Path(module).parent):
+        raise ValueError('visible manager paths differ from the Desktop plan')
+    return argv
+
+
+def verify_visible_argv(record):
+    """Match the complete launch.queryArguments v1 record, including padding."""
+    info = record.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != 512:
+        raise ValueError('expected a private 512-byte manager launch record')
+    with record.open('rb') as stream:
+        data = stream.read(513)
+    argv = visible_manager_argv()
+    env = ['DISPLAY=:0', 'FVWM_USERDIR=/tmp/f', 'FVWMMFL_SOCKET_PATH=/tmp/f']
+    # Offsets in both tables are relative to the shared string area at 128.
+    expected = bytearray(512)
+    used = 0
+    for base, strings in ((16, argv), (56, env)):
+        for index, string in enumerate(strings):
+            field = string.encode('ascii') + b'\0'
+            struct.pack_into('<H', expected, base + 2 * index, used)
+            expected[128 + used:128 + used + len(field)] = field
+            used += len(field)
+    struct.pack_into('<4H', expected, 0, len(argv), len(env), used, 1)
+    if data != expected:
+        raise ValueError('packed launch differs from the visible manager contract')
+    return dict(schema='aether-desktop-visible-argv-v1', qualified=False,
+                argv=argv, argv_sha256=VISIBLE_ARGV_SHA256,
+                record_sha256=hashlib.sha256(data).hexdigest())
+
+
 def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256):
     """Check the visible selection without starting any staged program."""
     evidence = stage_root / 'desktop-evidence'
@@ -608,9 +650,18 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256)
         if row['mode'] == '0755':
             expected[source] = (row['package'], row['path'])
     owners = {owner for owner, _ in expected.values()}
+    launch = None
     programs = {}
     for entry in checked_stage_members(stage_root, members, hashes):
         source = entry['input']
+        if source == 'installed/aether-visible-manager.argv':
+            if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
+                    or entry['path'] != '/usr/local/share/fvwm3/aether-visible-manager.argv'
+                    or entry['sha256'] != VISIBLE_ARGV_SHA256):
+                raise ValueError('unexpected visible manager launch input')
+            visible_manager_argv()
+            launch = entry
+            continue
         if entry['mode'] == '0644':
             if entry['package'] not in owners or not source.startswith('notices/'):
                 raise ValueError(f'{source}: unexpected visible session data')
@@ -620,10 +671,12 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256)
         programs[source] = entry
     if programs.keys() != expected.keys():
         raise ValueError('incomplete visible session program selection')
-    return dict(schema='aether-desktop-visible-stage-v1', qualified=False,
+    if launch is None:
+        raise ValueError('missing visible manager launch input')
+    return dict(schema='aether-desktop-visible-stage-v2', qualified=False,
                 launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
                 payload_sha256=payload_sha256, verified=verified,
-                programs=programs, file_count=len(members))
+                programs=programs, manager_argv=launch, file_count=len(members))
 
 
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),
@@ -704,6 +757,8 @@ def main():
     visible.add_argument('--stage-root', type=Path, required=True)
     visible.add_argument('--manifest-sha256', required=True)
     visible.add_argument('--payload-sha256', required=True)
+    launch = commands.add_parser('verify-visible-argv', help='verify a packed visible manager launch')
+    launch.add_argument('--record', type=Path, required=True)
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
@@ -729,6 +784,8 @@ def main():
         elif args.action == 'verify-visible-stage':
             result = verify_visible_stage(args.candidate, args.stage_root,
                                           args.manifest_sha256, args.payload_sha256)
+        elif args.action == 'verify-visible-argv':
+            result = verify_visible_argv(args.record)
         elif args.action == 'plan':
             result = plan()
         else:

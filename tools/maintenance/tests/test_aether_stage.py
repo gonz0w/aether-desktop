@@ -365,6 +365,7 @@ class PairVerification(InstalledFixture):
 
 
 class VisibleStageVerification(InstalledFixture):
+    LAUNCH = 'installed/aether-visible-manager.argv'
     PROGRAMS = {
         'installed/fvwm3': ('aether-desktop', 'usr/local/bin/fvwm3'),
         'installed/FvwmMFL': ('fvwm-mfl', 'usr/local/libexec/fvwm3/1.1.6/FvwmMFL'),
@@ -396,6 +397,9 @@ class VisibleStageVerification(InstalledFixture):
         for source, (owner, target) in self.PROGRAMS.items():
             if source not in self.paths:
                 self.add_staged(owner, source, target, executable() + source.encode())
+        data = Path(package.__file__).with_name('aether-visible-manager.argv').read_bytes()
+        self.add_staged('aether-desktop', self.LAUNCH,
+                        'usr/local/share/fvwm3/aether-visible-manager.argv', data, '0644')
         self.seal()
 
     def stage_file(self, owner, row, data):
@@ -430,7 +434,8 @@ class VisibleStageVerification(InstalledFixture):
                 package.subprocess, 'run', side_effect=AssertionError('no execution')):
             report = self.verify()
             pair = super().verify()
-        self.assertEqual(report['schema'], 'aether-desktop-visible-stage-v1')
+        self.assertEqual(report['schema'], 'aether-desktop-visible-stage-v2')
+        self.assertEqual(report['manager_argv']['sha256'], package.VISIBLE_ARGV_SHA256)
         self.assertIs(report['qualified'], False)
         self.assertEqual(report['verified'], pair['verified'])
         self.assertEqual(report['manifest_sha256'], self.manifest_sha)
@@ -454,6 +459,21 @@ class VisibleStageVerification(InstalledFixture):
             package.main()
         self.assertNotEqual(error.exception.code, 0)
         self.assertEqual(output.getvalue(), '')
+
+    def test_resealed_launch_substitution_and_old_selection_are_rejected(self):
+        path = self.paths[self.LAUNCH]
+        path.write_bytes(path.read_bytes().replace(b'ClickToFocus', b'MouseFocus'))
+        self.payload['files'][self.LAUNCH] = digest(path.read_bytes())
+        self.seal()
+        self.reject()
+        path.unlink()
+        path.parent.rmdir()
+        path.parent.parent.rmdir()
+        del self.payload['files'][self.LAUNCH]
+        owner = next(p for p in self.manifest['packages'] if p['name'] == 'aether-desktop')
+        owner['files'] = [f for f in owner['files'] if f['input'] != self.LAUNCH]
+        self.seal()
+        self.reject()
 
     def test_additional_notice_is_counted_and_verified(self):
         source = 'notices/aether-terminal/COPYING'

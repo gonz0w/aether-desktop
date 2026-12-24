@@ -18,12 +18,12 @@ SOURCES = ([SERVICE / f'fd-{name}.c' for name in UNITS] +
            [SERVICE / 'aether_desktop_socket.h',
             SERVICE / 'native-trap-vendor.h', SERVICE / 'startup-identity-vendor.h',
             REBIND, Path('user/native-memory/adapter.h')])
-CLIENT = 'ba9eb04df399fbf9e994f1ff0dc7380cf8821eda1eb826c6157b9041a695ff00'
+CLIENT = '970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70'
 MUSL = 'd585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a'
 WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
          'readv', 'writev', 'socket', 'socketpair', 'bind', 'listen',
          'connect', 'accept', 'accept4', 'send', 'recv', 'sendto',
-         'recvfrom', 'poll', 'ppoll', 'getsockopt', 'setsockopt',
+         'recvfrom', 'poll', 'ppoll', 'ioctl', 'getsockopt', 'setsockopt',
          'stat', 'lstat', 'chmod', 'unlink')
 
 
@@ -112,7 +112,8 @@ def inspect_client(sdk, binary, run):
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
     if binary.name == 'fvwm3':
-        routes.extend([('fvwm_pipe_cloexec', 'pipe'), ('pipe', 'aefd_context_pipe'),
+        routes.extend([('_XDefaultIOError', '__wrap_ioctl'),
+                       ('fvwm_pipe_cloexec', 'pipe'), ('pipe', 'aefd_context_pipe'),
                        ('executeModuleDesperate', 'fork'), ('fork', '_Fork'),
                        ('_Fork', '__aether_fork_stage'), ('_Fork', '__post_Fork'),
                        ('__aether_fork_stage', 'copy_rebind'),
@@ -126,7 +127,8 @@ def inspect_client(sdk, binary, run):
                        ('fvwm_aether_ipc_check', '__wrap_socket'),
                        ('fvwm_aether_ipc_check', '__wrap_connect')])
     else:
-        routes.extend([('evbuffer_read', '__wrap_readv'),
+        routes.extend([('evbuffer_read', '__wrap_ioctl'),
+                       ('evbuffer_read', '__wrap_readv'),
                        ('evbuffer_write_atmost', '__wrap_writev'),
                        ('evconnlistener_new_bind', '__wrap_bind'),
                        ('evutil_socket_', '__wrap_socket'),

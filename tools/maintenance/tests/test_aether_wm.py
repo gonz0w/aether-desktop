@@ -100,7 +100,7 @@ class NativeManagerTests(unittest.TestCase):
             wm.process.stage_client(source, self.root / 'redirected')
 
     def test_session_socket_and_dispatch_routes(self):
-        self.assertTrue({'stat', 'lstat', 'chmod', 'unlink', 'socketpair'}
+        self.assertTrue({'stat', 'lstat', 'chmod', 'unlink', 'socketpair', 'ioctl'}
                         <= set(wm.process.WRAPS))
         sdk = self.root / 'sdk'
         sdk.mkdir()
@@ -109,11 +109,13 @@ class NativeManagerTests(unittest.TestCase):
         with patch.object(wm.deps, 'verify'), patch.object(
                 wm.process, 'check_routes') as check:
             for app, expected in [
-                ('fvwm3', {('module_input_execute', 'execute_function'),
+                ('fvwm3', {('_XDefaultIOError', '__wrap_ioctl'),
+                           ('module_input_execute', 'execute_function'),
                            ('CMD_Send_Reply', 'SendName'),
                            ('fvwm_aether_ipc_check', '__wrap_stat'),
                            ('fvwm_aether_ipc_check', '__wrap_socketpair')}),
-                ('FvwmMFL', {('main', '__wrap_chmod'),
+                ('FvwmMFL', {('evbuffer_read', '__wrap_ioctl'),
+                             ('main', '__wrap_chmod'),
                              ('main', '__wrap_unlink')}),
             ]:
                 wm.process.inspect_client(sdk, self.root / app, Mock())

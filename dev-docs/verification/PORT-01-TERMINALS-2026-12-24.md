@@ -132,3 +132,77 @@ under session-owner admission. The earlier development package path
 `/usr/local/bin/aether-terminal` does not select an installed image.
 The existing first-boot shell uses an owner-supplied argument record
 and a sealed Zsh image. No installed `/bin/zsh` lookup was assumed.
+
+## Visible selection and single observer
+
+For [Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249), the
+[visible stage check](../../tools/maintenance/AETHER-PACKAGING.md#verify-the-installed-visible-stage)
+used the retained single-launch candidate and Aether's private
+`zig-out/249-session/pkg`. Both evidence records matched their separate
+Origins and pkg-mgr source files byte for byte.
+
+| Record | SHA-256 |
+| --- | --- |
+| Origins installed visible manifest | `4e74ccd58e2cf833579d45cd0fef4b9d3fd45dd7c952024df4558420c6566955` |
+| pkg-mgr installed visible payload | `5c7ed54a62838f80ba9757d2d910ecdbc946c77ef6ed7b93ea06faed3d4cb573` |
+
+All 128 paths, modes and digests matched, including six x86_64
+executables and 122 notice files. The retained manager, module and
+two notices matched both selections with `verify-pair`. The new command
+rejected the old pins against the visible stage without emitting a
+report. The earlier four-program stage was unavailable for replay.
+The four-program rejection used a unit fixture.
+
+The visible socket owner needs exactly ten endpoints. Xvfb listens
+on `/tmp/X0` and serves FVWM and two instances of the terminal. MFL
+listens on `/tmp/f` and serves the Go observer. Each connection uses
+two ends. The two pending slots at Xvfb can hold both terminals once
+the manager connection has been accepted. Starting all three together
+can exhaust the queue. The display and PTYs do not add X clients.
+
+Reviewed Aether's `desktop_socket.rs` and the eight ordinary and nine
+visible host test results in `249-session/{ordinary,visible}.log`.
+The ordinary build keeps six endpoints. The visible test accepted
+the manager first, queued both terminals, exchanged data on all four
+connections and refused an eleventh endpoint. The tests denied sibling
+access and exercised retirement of terminal A while B remained usable.
+The host test controls call order. Installed startup must enforce it.
+
+### Compact placement regression
+
+Reused the Linux lab above with the basic XCB frontend from Aether
+`5e75e06`, a Linux display connection and forkpty adapter, `TERM=dumb`
+and Zsh 5.9.2 with `-f -i +m`. Only one MFL connection was open.
+It entered read-only mode before subscribing. The extra XTest client
+provided host instrumentation. This scene cannot measure guest socket use.
+
+With only `-c ModulePath …` and no installed `ConfigFvwmDefaults`,
+FVWM waited for manual placement. The framebuffer showed an outline
+at +160 +120 and neither shell started. The 65-second timeout left
+the harness waiting. The lead saved the framebuffer and logs and
+stopped the isolated container.
+
+Adding a single manager argument pair in the Linux fixture resolved
+the wait and allowed the user to raise each client by clicking it.
+
+```sh
+-c 'Style * TileCascadePlacement, ClickToFocus'
+```
+
+On the 320×240 display the decorated frames measured 274×190 at
+(0, 0) and (20, 40). Left clicks at (90, 38) and (106, 202) reached
+exposed client areas in this run. Check actual geometry and stacking
+before choosing points. Keyboard focus and the topmost window matched
+after each switch. Window 0x600000 used /dev/pts/0 and 0x800000 used
+/dev/pts/1. Both produced the expected output and exited zero. The
+second shell produced another result after the first closed. The
+basic renderer showed fragments of bracketed-paste escape sequences
+around the commands. Clean prompt rendering remains open.
+
+The lead retained the first capture under
+`builddir/port52-terminal/visible/compact` and the corrected run under
+`visible/auto` with `visible/auto.log`. Aether paused before the guest
+at the placement finding. The proposed argument pair is confined to
+the host test. Installed arguments, input, PTYs, rendering, shutdown
+and cold export remain unverified for this selection.

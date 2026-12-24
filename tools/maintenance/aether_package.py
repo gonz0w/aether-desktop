@@ -37,6 +37,7 @@ C_REQUIREMENTS = [
     'xt', 'xtrans', 'xext', 'libpng >=1.6.59', 'freetype2', 'xcursor', 'xrender',
     'xfixes',
 ]
+INSTALLED_ABI = 'aether-installed-af-unix-v1'
 GO_MODULE = 'github.com/fvwmorg/FvwmPrompt'
 
 
@@ -471,6 +472,21 @@ def stage_members(packages, hashes):
     return members
 
 
+def checked_stage_members(stage_root, members, hashes):
+    found = staged_paths(stage_root / 'stage', members)
+    for key, path in sorted(found.items()):
+        row = members[key]
+        target = row['path']
+        if path.stat().st_size > 128 * 1024 * 1024:
+            raise ValueError(f'{target}: oversized development input')
+        identity = file_identity(path)
+        if identity['sha256'] != hashes[row['input']]:
+            raise ValueError(f'{target}: staged digest mismatch')
+        if row['mode'] == '0755':
+            check_machine(path, 'x86_64')
+        yield dict(row, **identity)
+
+
 def compare_stage(stage_root, manifest_sha256, payload_sha256):
     """Compare exact paths and modes without executing staged programs."""
     evidence = stage_root / 'desktop-evidence'
@@ -493,22 +509,12 @@ def compare_stage(stage_root, manifest_sha256, payload_sha256):
         raise ValueError('invalid development source commit')
     hashes = payload.get('files')
     members = stage_members(manifest.get('packages'), hashes)
-    found = staged_paths(stage_root / 'stage', members)
     planned = inventory['files']
     matched, additional = {}, {}
-    for key, path in sorted(found.items()):
-        row = members[key]
-        target = row['path']
-        if path.stat().st_size > 128 * 1024 * 1024:
-            raise ValueError(f'{target}: oversized development input')
-        identity = file_identity(path)
-        if identity['sha256'] != hashes[row['input']]:
-            raise ValueError(f'{target}: staged digest mismatch')
-        if row['mode'] == '0755':
-            check_machine(path, 'x86_64')
-        entry = dict(row, **identity)
+    for entry in checked_stage_members(stage_root, members, hashes):
+        target = entry['path']
         if target in planned:
-            if planned[target]['mode'] != row['mode']:
+            if planned[target]['mode'] != entry['mode']:
                 raise ValueError(f'{target}: mode differs from Desktop plan')
             matched[target] = dict(entry, **planned[target])
         else:
@@ -526,14 +532,14 @@ def compare_stage(stage_root, manifest_sha256, payload_sha256):
                 matched=matched, missing=missing, additional=additional)
 
 
-def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload_sha256):
+def installed_inputs(candidate, manifest_path, manifest_sha256, payload_path, payload_sha256):
     """Verify four installed inputs against pinned selection and payload records."""
     if candidate.is_symlink() or not candidate.is_dir():
         raise ValueError('expected a private candidate directory')
     manifest = pinned_record(manifest_path, manifest_sha256,
                              'aether-desktop-development-v1')
     payload = pinned_record(payload_path, payload_sha256, 'aether-desktop-payloads-v1')
-    if manifest.get('launch_abi') != 'aether-installed-af-unix-v1':
+    if manifest.get('launch_abi') != INSTALLED_ABI:
         raise ValueError('expected the installed AF_UNIX launch profile')
     if payload.get('manifest_sha256') != manifest_sha256:
         raise ValueError('payload belongs to another manifest')
@@ -572,9 +578,52 @@ def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload
         if mode == '0755':
             check_machine(path, 'x86_64')
         verified[source] = dict(selected, **identity)
+    return verified, members, hashes
+
+
+def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload_sha256):
+    verified, _, _ = installed_inputs(candidate, manifest_path, manifest_sha256,
+                                      payload_path, payload_sha256)
     return dict(schema='aether-desktop-pair-v1', qualified=False,
-                launch_abi=manifest['launch_abi'], manifest_sha256=manifest_sha256,
+                launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
                 payload_sha256=payload_sha256, verified=verified)
+
+
+def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256):
+    """Check the visible selection without starting any staged program."""
+    evidence = stage_root / 'desktop-evidence'
+    if stage_root.is_symlink() or evidence.is_symlink():
+        raise ValueError('expected private installed stage directories')
+    verified, members, hashes = installed_inputs(
+        candidate, evidence / 'origins.json', manifest_sha256,
+        evidence / 'payloads.json', payload_sha256)
+    expected = {
+        'installed/Xvfb': ('xvfb-aether', '/usr/libexec/aether/Xvfb'),
+        'installed/go-command-client': (
+            'go-command-client', '/usr/libexec/aether/go-command-client'),
+        'installed/aether-display': ('aether-display', '/usr/libexec/aether/aether-display'),
+        'installed/aether-terminal': ('aether-terminal', '/usr/local/bin/aether-terminal'),
+    }
+    for source, row in verified.items():
+        if row['mode'] == '0755':
+            expected[source] = (row['package'], row['path'])
+    owners = {owner for owner, _ in expected.values()}
+    programs = {}
+    for entry in checked_stage_members(stage_root, members, hashes):
+        source = entry['input']
+        if entry['mode'] == '0644':
+            if entry['package'] not in owners or not source.startswith('notices/'):
+                raise ValueError(f'{source}: unexpected visible session data')
+            continue
+        if expected.get(source) != (entry['package'], entry['path']):
+            raise ValueError(f'{source}: unexpected visible session program')
+        programs[source] = entry
+    if programs.keys() != expected.keys():
+        raise ValueError('incomplete visible session program selection')
+    return dict(schema='aether-desktop-visible-stage-v1', qualified=False,
+                launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
+                payload_sha256=payload_sha256, verified=verified,
+                programs=programs, file_count=len(members))
 
 
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),
@@ -650,6 +699,11 @@ def main():
     pair.add_argument('--manifest-sha256', required=True)
     pair.add_argument('--payload', type=Path, required=True)
     pair.add_argument('--payload-sha256', required=True)
+    visible = commands.add_parser('verify-visible-stage', help='verify a staged visible session')
+    visible.add_argument('--candidate', type=Path, required=True)
+    visible.add_argument('--stage-root', type=Path, required=True)
+    visible.add_argument('--manifest-sha256', required=True)
+    visible.add_argument('--payload-sha256', required=True)
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
@@ -672,6 +726,9 @@ def main():
         elif args.action == 'verify-pair':
             result = verify_pair(args.candidate, args.manifest, args.manifest_sha256,
                                  args.payload, args.payload_sha256)
+        elif args.action == 'verify-visible-stage':
+            result = verify_visible_stage(args.candidate, args.stage_root,
+                                          args.manifest_sha256, args.payload_sha256)
         elif args.action == 'plan':
             result = plan()
         else:

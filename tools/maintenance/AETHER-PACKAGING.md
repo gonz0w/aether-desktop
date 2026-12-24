@@ -551,6 +551,27 @@ in a fresh output directory before retrying. A failure produces no report.
 Use `compare-stage` above for a development package tree and its Desktop
 plan pin. The installed launch manifest has a different contract.
 
+### Verify the installed visible stage
+
+Set `stage_root` to the separate installed visible pkg-mgr root. It must
+contain `desktop-evidence/origins.json`, `desktop-evidence/payloads.json`
+and `stage`. Use the retained `process_stage` and independently approved
+manifest and payload SHA-256 values as `manifest_sha` and `payload_sha`.
+Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-visible-stage \
+    --candidate "$process_stage" --stage-root "$stage_root" \
+    --manifest-sha256 "$manifest_sha" --payload-sha256 "$payload_sha"
+```
+
+The command checks the process pair and every selected staged member,
+including notices. The six executable roles are Xvfb, fvwm3, FvwmMFL,
+go-command-client, aether-display and aether-terminal. The visible
+session launches the terminal twice. A successful report has
+`qualified: false`. This inspection does not qualify a guest, endpoint
+behavior or Zsh.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

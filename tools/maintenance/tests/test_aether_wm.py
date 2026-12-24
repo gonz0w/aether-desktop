@@ -155,6 +155,13 @@ class NativeManagerTests(unittest.TestCase):
                            ('xcb_connect_to_display_with_auth_info', '__wrap_connect'),
                            ('xcb_connect_to_display_with_auth_info', 'xcb_connect_to_fd'),
                            ('xcb_connect_to_fd', 'fcntl'),
+                           ('xcb_connect_to_fd', '_xcb_out_send'),
+                           ('_xcb_out_send', '_xcb_conn_wait'),
+                           ('_xcb_conn_wait', '__wrap_poll'),
+                           ('_xcb_conn_wait', '__wrap_writev'),
+                           ('xcb_connect_to_fd', '_xcb_in_read_block'),
+                           ('_xcb_in_read_block', '__wrap_recv'),
+                           ('_xcb_in_read_block', '__wrap_poll'),
                            ('fcntl', 'aether_desktop_socket_fcntl'),
                            ('_XDefaultIOError', '__wrap_ioctl'),
                            ('module_input_execute', 'execute_function'),
@@ -180,6 +187,23 @@ class NativeManagerTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'missing native client'):
                 wm.process.check_routes(assembly.replace('0001 <pipe>:', change),
                                         routes)
+
+    def test_setup_needs_direct_transfer_and_startup_needs_callback(self):
+        routes = [('_start_c', '__wrap_main'), ('_start_c', '__libc_start_main'),
+                  ('_xcb_conn_wait', '__wrap_poll')]
+        assembly = ('0010 <_start_c>:\n'
+                    '  11: leaq 0x8(%rip), %rdi  # 0x20 <__wrap_main>\n'
+                    '  18: jmp 0x30 <__libc_start_main>\n'
+                    '0040 <_xcb_conn_wait>:\n  41: callq 0x50 <__wrap_poll>\n')
+        wm.process.check_routes(assembly, routes)
+        for old, new in [('callq 0x50', 'leaq 0x1(%rip), %rax # 0x50'),
+                         ('callq 0x50', 'callq *%rax # 0x50'),
+                         ('callq 0x50', 'jne 0x50'),
+                         ('%rdi', '%rcx'),
+                         ('jmp 0x30', 'movq %rax, %rsi # 0x30')]:
+            with self.subTest(new=new), self.assertRaisesRegex(
+                    ValueError, 'missing native client'):
+                wm.process.check_routes(assembly.replace(old, new), routes)
 
     def test_failed_build_does_not_publish_partial_stage(self):
         output = self.root / 'out'

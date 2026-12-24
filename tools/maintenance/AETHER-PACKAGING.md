@@ -412,7 +412,11 @@ Both programs wrap ioctl so Xlib and libevent can query FIONREAD.
 For Aether #415 rebuild the client overlay with the pinned X11 recipe.
 The updated libxcb initializes the complete Unix socket address before
 connect. The manager link checks follow XOpenDisplay through XCB to the
-wrapped connection and setup calls. They do not establish a live display.
+wrapped connect, setup request (poll and writev) and reply (recv and poll).
+The checks require direct calls or tail jumps in the pinned x86_64
+disassembly. For musl startup they check the manager or module entry
+callback address in the first argument register and the transfer to
+`__libc_start_main`. These checks do not establish a live display.
 Keep `cJSON-LICENSE.txt` beside the compiler runtime notice for pkg-mgr.
 Use the installed package pins with `--joint` to start FVWM on display :0.
 The following two-program diagnostic runs only without those package pins.

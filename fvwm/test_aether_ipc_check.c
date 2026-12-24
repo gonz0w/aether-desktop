@@ -105,6 +105,14 @@ int main(void)
 	char buffer[sizeof(record) - 1] = {0};
 
 	test_installed_module();
+	assert(aether_ipc_service_selected("/tmp/f", NULL));
+	assert(!aether_ipc_service_selected("/tmp/f", "1"));
+	assert(!aether_ipc_service_selected("/tmp/f", ""));
+	assert(!aether_ipc_service_selected(NULL, NULL));
+	assert(!aether_ipc_service_selected("", NULL));
+	assert(!aether_ipc_service_selected("/tmp/f/", NULL));
+	assert(!aether_ipc_service_selected("/tmp/f.extra", NULL));
+	assert(!aether_ipc_service_selected("/tmp/X0", NULL));
 	for (int stage = 102; stage <= 106; ++stage)
 	{
 #ifdef AETHER_STARTUP_DIAGNOSTICS

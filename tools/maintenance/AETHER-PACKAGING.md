@@ -435,6 +435,19 @@ callback address in the first argument register and the transfer to
 `__libc_start_main`. These checks do not establish a live display.
 Keep `cJSON-LICENSE.txt` beside the compiler runtime notice for pkg-mgr.
 Use the installed package pins with `--joint` to start FVWM on display :0.
+The installed services profile supplies `FVWMMFL_SOCKET_PATH=/tmp/f`
+without `AETHER_IPC_CHECK`. In this process build, the exact value names
+the Owner's socket. FvwmMFL binds it directly without pre-unlinking or
+opening a directory lock. The Owner enforces exclusive bind and role
+checks. The module sets mode 0600 and uses the poll backend.
+
+Each of X11 and the module service needs one listener and two connected
+endpoints. That consumes all six slots. The installed module has no
+signal subscriptions, so its pinned libevent adapter skips signal
+initialization. Recheck the initial invalid signal descriptors, teardown
+and signal usage before changing the backend or enabling subscriptions.
+Ordinary desktop builds retain their directory and lock handling.
+
 The following two-program diagnostic runs only without those package pins.
 
 For the joint check, supply `--joint` when preparing the installed pool
@@ -450,8 +463,8 @@ and masks before connecting. It submits `SetEnv` and a barrier, checks the
 environment change and receives the normal `Send_Reply` response. It requires
 the correlated processed result, both EOFs and child status.
 
-The process build uses Aether's nonblocking stream FDs and poll backend.
-An internal socket pair leaves both inherited pipes available for module
+The diagnostic uses Aether's nonblocking stream FDs and poll backend.
+Its internal socket pair leaves both inherited pipes available for module
 traffic. Timers use CLOCK_MONOTONIC. FvwmMFL initializes wall-clock
 samples on failure because the current runtime lacks CLOCK_REALTIME.
 The listener creates a socket node in the volatile session `/tmp` filesystem,

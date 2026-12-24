@@ -1809,6 +1809,8 @@ int main(int argc, char **argv)
 #ifdef AETHER_DESKTOP_IPC
 	const char *ipc = getenv("AETHER_IPC_CHECK");
 	aether_joint = ipc != NULL && strcmp(ipc, "1") == 0;
+	const bool native_socket = aether_joint ||
+		aether_ipc_installed_service();
 #endif
 	struct event_base     *base;
 	struct evconnlistener *fmd_cfd;
@@ -1840,6 +1842,11 @@ int main(int argc, char **argv)
 			return 1;
 		aether_ipc_mark(172);
 		aether_ipc_mark(163);
+	}
+	/* The Owner enforces exclusive bind. Never unlink before binding or
+	 * try to open a directory lock on the service endpoint. */
+	if (native_socket)
+	{
 		socket_name = fxstrdup(AETHER_IPC_SERVICE);
 	}
 	else
@@ -1859,7 +1866,7 @@ int main(int argc, char **argv)
 
 	/* Create new event base */
 #ifdef AETHER_DESKTOP_IPC
-	if (aether_joint)
+	if (native_socket)
 	{
 		struct event_config *config = event_config_new();
 		if (config == NULL)
@@ -1875,7 +1882,7 @@ int main(int argc, char **argv)
 		base = event_base_new_with_config(config);
 		event_config_free(config);
 		if (base && (strcmp(event_base_get_method(base), "poll") ||
-		    !aether_event_pair_ready()))
+		    (aether_joint && !aether_event_pair_ready())))
 		{
 			event_base_free(base);
 			return 1;
@@ -1889,7 +1896,7 @@ int main(int argc, char **argv)
 		return (1);
 	}
 #ifdef AETHER_DESKTOP_IPC
-	if (!aether_joint)
+	if (!native_socket)
 #endif
 		setup_signal_handlers(base);
 
@@ -1978,7 +1985,7 @@ int main(int argc, char **argv)
 	if (unlink(socket_name) < 0)
 		err(1, "Cannot remove module socket");
 #ifdef AETHER_DESKTOP_IPC
-	if (aether_joint)
+	if (native_socket)
 		event_base_free(base);
 #endif
 	/* Retain the locked inode: unlinking lets a new instance lock a

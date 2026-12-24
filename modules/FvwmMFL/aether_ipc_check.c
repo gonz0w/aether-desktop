@@ -10,8 +10,21 @@
 #include <time.h>
 #include <errno.h>
 
+struct event_base;
+int __real_evsig_init_(struct event_base *base);
+int __wrap_evsig_init_(struct event_base *base);
 int __wrap_evutil_make_internal_pipe_(int pair[2]);
 int __wrap_gettimeofday(struct timeval *out, void *zone);
+
+/* The installed service subscribes to no signals. X11 and MFL each
+ * need a listener and two connected ends, filling the Owner's six slots.
+ * The pinned event base initializes both signal descriptors to -1. */
+int __wrap_evsig_init_(struct event_base *base)
+{
+	if (aether_ipc_installed_service())
+		return 0;
+	return __real_evsig_init_(base);
+}
 
 /* poll_init in the pinned libevent ignores evsig_init_ failure. The
  * single-base diagnostic must check that the wakeup pair was created. */

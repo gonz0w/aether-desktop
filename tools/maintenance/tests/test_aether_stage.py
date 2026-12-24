@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Compare a pinned development stage without executing its programs."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import sys
@@ -207,6 +208,157 @@ class StageComparison(unittest.TestCase):
         receipt.rename(stored)
         receipt.symlink_to(stored)
         self.reject()
+
+
+class PairVerification(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory(prefix='aether-pair-')
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.candidate = self.root / 'candidate'
+        self.candidate.mkdir()
+        self.manifest_path = self.root / 'origins.json'
+        self.payload_path = self.root / 'payloads.json'
+        self.manifest = {'schema': 'aether-desktop-development-v1',
+                         'launch_abi': 'aether-installed-af-unix-v1',
+                         'packages': []}
+        self.payload = {'schema': 'aether-desktop-payloads-v1', 'files': {}}
+        self.add_file('aether-desktop', 'installed/fvwm3',
+                      'usr/local/bin/fvwm3', 'stage/usr/local/bin/fvwm3')
+        self.add_file('fvwm-mfl', 'installed/FvwmMFL',
+                      'usr/local/libexec/fvwm3/1.1.6/FvwmMFL',
+                      'stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL')
+        self.add_file('aether-desktop', 'notices/aether/cJSON-LICENSE.txt',
+                      'usr/share/licenses/fvwm/aether-desktop/cJSON-LICENSE.txt',
+                      'cJSON-LICENSE.txt', b'cJSON notice\n')
+        self.add_file('xvfb-aether', 'notices/aether/compiler-rt-LICENSE.TXT',
+                      'usr/share/licenses/aether/compiler-rt-LICENSE.TXT',
+                      'compiler-rt-LICENSE.TXT', b'compiler notice\n')
+        self.candidate.joinpath('receipt.json').write_text('ignored build receipt')
+        self.seal()
+
+    def add_file(self, owner, source, target, local, data=None):
+        selected = next((p for p in self.manifest['packages'] if p['name'] == owner), None)
+        if selected is None:
+            selected = {'name': owner, 'version': '1', 'depends': [], 'files': []}
+            self.manifest['packages'].append(selected)
+        mode = '0755' if data is None else '0644'
+        data = executable() if data is None else data
+        selected['files'].append({'path': target, 'input': source, 'mode': mode})
+        self.payload['files'][source] = digest(data)
+        path = self.candidate / local
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        path.chmod(0o755 if mode == '0755' else 0o600)
+
+    def seal(self):
+        manifest = encoded(self.manifest)
+        self.manifest_sha = digest(manifest)
+        self.payload['manifest_sha256'] = self.manifest_sha
+        payload = encoded(self.payload)
+        self.payload_sha = digest(payload)
+        self.manifest_path.write_bytes(manifest)
+        self.payload_path.write_bytes(payload)
+
+    def verify(self):
+        return package.verify_pair(self.candidate, self.manifest_path,
+                                   self.manifest_sha, self.payload_path,
+                                   self.payload_sha)
+
+    def reject(self):
+        with self.assertRaises((ValueError, OSError)):
+            self.verify()
+
+    def test_four_pinned_inputs_without_trusting_build_receipt(self):
+        with patch.object(package, 'tool', side_effect=AssertionError('no execution')):
+            report = self.verify()
+        self.assertEqual(report['schema'], 'aether-desktop-pair-v1')
+        self.assertFalse(report['qualified'])
+        self.assertEqual(set(report['verified']), set(self.payload['files']))
+        self.assertEqual(report['manifest_sha256'], self.manifest_sha)
+        self.assertEqual(report['payload_sha256'], self.payload_sha)
+        self.assertEqual(report, self.verify())
+
+    def test_pins_launch_profile_and_payload_binding(self):
+        for field in ('manifest_sha', 'payload_sha'):
+            value = getattr(self, field)
+            setattr(self, field, '0' * 64)
+            self.reject()
+            setattr(self, field, value)
+        self.manifest['launch_abi'] = 'another-profile'
+        self.seal()
+        self.reject()
+        self.manifest['launch_abi'] = 'aether-installed-af-unix-v1'
+        self.seal()
+        self.payload['manifest_sha256'] = '0' * 64
+        raw = encoded(self.payload)
+        self.payload_path.write_bytes(raw)
+        self.payload_sha = digest(raw)
+        self.reject()
+
+    def test_exact_owner_input_target_and_installed_mode(self):
+        owner = self.manifest['packages'][0]
+        row = owner['files'][0]
+        for subject, field, value in ((owner, 'name', 'other'),
+                                      (row, 'input', 'installed/other'),
+                                      (row, 'path', 'usr/local/bin/other'),
+                                      (row, 'mode', '0644')):
+            original = subject[field]
+            subject[field] = value
+            self.seal()
+            self.reject()
+            subject[field] = original
+
+    def test_changed_missing_extra_and_misplaced_candidates(self):
+        path = self.candidate / 'stage/usr/local/bin/fvwm3'
+        original = path.read_bytes()
+        path.write_bytes(original + b'drift')
+        self.reject()
+        path.write_bytes(original)
+        path.chmod(0o644)
+        self.reject()
+        path.chmod(0o755)
+        path.rename(self.candidate / 'fvwm3')
+        self.reject()
+        self.candidate.joinpath('fvwm3').rename(path)
+        extra = path.parent / 'extra'
+        extra.write_bytes(executable())
+        self.reject()
+
+    def test_elf_and_notice_drift(self):
+        path = self.candidate / 'stage/usr/local/bin/fvwm3'
+        path.write_bytes(b'not ELF\n')
+        self.payload['files']['installed/fvwm3'] = digest(path.read_bytes())
+        self.seal()
+        self.reject()
+        path.write_bytes(executable())
+        self.payload['files']['installed/fvwm3'] = digest(path.read_bytes())
+        self.seal()
+        self.candidate.joinpath('cJSON-LICENSE.txt').write_bytes(b'changed notice')
+        self.reject()
+
+    def test_links_and_oversized_input(self):
+        path = self.candidate / 'cJSON-LICENSE.txt'
+        stored = self.root / 'notice'
+        path.rename(stored)
+        path.symlink_to(stored)
+        self.reject()
+        path.unlink()
+        stored.rename(path)
+        with path.open('r+b') as stream:
+            stream.truncate(128 * 1024 * 1024 + 1)
+        self.reject()
+
+    def test_cli_failure_has_no_report(self):
+        args = ['aether_package.py', 'verify-pair', '--candidate', str(self.candidate),
+                '--manifest', str(self.manifest_path), '--manifest-sha256', '0' * 64,
+                '--payload', str(self.payload_path), '--payload-sha256', self.payload_sha]
+        with patch.object(sys, 'argv', args), patch.object(
+                sys, 'stdout', io.StringIO()) as output, patch.object(
+                sys, 'stderr', io.StringIO()), self.assertRaises(SystemExit) as error:
+            package.main()
+        self.assertNotEqual(error.exception.code, 0)
+        self.assertEqual(output.getvalue(), '')
 
 
 if __name__ == '__main__':

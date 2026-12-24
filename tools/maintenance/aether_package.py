@@ -485,6 +485,57 @@ def compare_stage(stage_root, manifest_sha256, payload_sha256):
                 matched=matched, missing=missing, additional=additional)
 
 
+def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload_sha256):
+    """Verify four installed inputs against pinned selection and payload records."""
+    if candidate.is_symlink() or not candidate.is_dir():
+        raise ValueError('expected a private candidate directory')
+    manifest = pinned_record(manifest_path, manifest_sha256,
+                             'aether-desktop-development-v1')
+    payload = pinned_record(payload_path, payload_sha256, 'aether-desktop-payloads-v1')
+    if manifest.get('launch_abi') != 'aether-installed-af-unix-v1':
+        raise ValueError('expected the installed AF_UNIX launch profile')
+    if payload.get('manifest_sha256') != manifest_sha256:
+        raise ValueError('payload belongs to another manifest')
+    hashes = payload.get('files')
+    members = stage_members(manifest.get('packages'), hashes)
+    inventory = plan()
+    binaries = {name: inventory['files'][name] for name in inventory['headless_probe']
+                if inventory['files'][name]['kind'] == 'c'}
+    found = staged_paths(candidate / 'stage', binaries)
+    expected = {
+        'notices/aether/cJSON-LICENSE.txt': (
+            'aether-desktop', '/usr/share/licenses/fvwm/aether-desktop/cJSON-LICENSE.txt',
+            '0644', candidate / 'cJSON-LICENSE.txt'),
+        'notices/aether/compiler-rt-LICENSE.TXT': (
+            'xvfb-aether', '/usr/share/licenses/aether/compiler-rt-LICENSE.TXT',
+            '0644', candidate / 'compiler-rt-LICENSE.TXT'),
+    }
+    owners = {'fvwm3': 'aether-desktop', 'FvwmMFL': 'fvwm-mfl'}
+    if {Path(name).name for name in binaries} != owners.keys():
+        raise ValueError('expected two planned C probe programs')
+    for target, path in found.items():
+        name = Path(target).name
+        expected['installed/' + name] = (owners[name], target, binaries[target]['mode'], path)
+    verified = {}
+    for source, (owner, target, mode, path) in sorted(expected.items()):
+        selected = members.get('/' + owner + target)
+        if selected != dict(package=owner, path=target, mode=mode, input=source):
+            raise ValueError(f'{source}: differs from the installed selection')
+        info = path.lstat()
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or not 0 < info.st_size <= 128 * 1024 * 1024):
+            raise ValueError(f'{source}: expected a private, bounded candidate file')
+        identity = file_identity(path)
+        if identity['sha256'] != hashes[source]:
+            raise ValueError(f'{source}: candidate digest mismatch')
+        if mode == '0755':
+            check_machine(path, 'x86_64')
+        verified[source] = dict(selected, **identity)
+    return dict(schema='aether-desktop-pair-v1', qualified=False,
+                launch_abi=manifest['launch_abi'], manifest_sha256=manifest_sha256,
+                payload_sha256=payload_sha256, verified=verified)
+
+
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
     if (sysroot is None) != (not libdirs):
         raise ValueError('supply --sysroot and --libdir together')
@@ -538,6 +589,12 @@ def main():
     compare.add_argument('--stage-root', type=Path, required=True)
     compare.add_argument('--manifest-sha256', required=True)
     compare.add_argument('--payload-sha256', required=True)
+    pair = commands.add_parser('verify-pair', help='verify the pinned installed pair and notices')
+    pair.add_argument('--candidate', type=Path, required=True)
+    pair.add_argument('--manifest', type=Path, required=True)
+    pair.add_argument('--manifest-sha256', required=True)
+    pair.add_argument('--payload', type=Path, required=True)
+    pair.add_argument('--payload-sha256', required=True)
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
@@ -554,6 +611,9 @@ def main():
             return
         if args.action == 'compare-stage':
             result = compare_stage(args.stage_root, args.manifest_sha256, args.payload_sha256)
+        elif args.action == 'verify-pair':
+            result = verify_pair(args.candidate, args.manifest, args.manifest_sha256,
+                                 args.payload, args.payload_sha256)
         elif args.action == 'plan':
             result = plan()
         else:

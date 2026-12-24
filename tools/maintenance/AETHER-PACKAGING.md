@@ -621,8 +621,11 @@ from Aether commit `5e75e06936dfed49740eef7de61d9e873def11ba` under
 `userland/experiments/x11` and the repository root respectively.
 Desktop maintains the XCB frontend, font, terminal state and state test.
 Origins builds the terminal against Aether's descriptor and PTY interfaces.
-This handoff preserves the selected executable. The basic renderer still
-shows fragments of Zsh's bracketed-paste controls in the compact lab.
+The selected executable at Desktop `2e33218b5` still shows fragments of
+Zsh's bracketed-paste controls in the compact lab. The
+[renderer correction](../../dev-docs/verification/PORT-01-TERMINALS-2026-12-24.md#bracketed-paste-display-follow-up)
+is a separate source revision. Keep the selected executable and its
+original source pin together until Origins selects a replacement.
 
 ## Aether handoff
 

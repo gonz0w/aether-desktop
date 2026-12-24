@@ -417,6 +417,13 @@ For Aether #415 rebuild the client overlay with the pinned X11 recipe.
 The updated libxcb initializes the complete Unix socket address before
 connect. The manager link checks follow XOpenDisplay through XCB to the
 wrapped connect, setup request (poll and writev) and reply (recv and poll).
+After setup, Xlib asks for the maximum request length. On a fresh
+connection with ordinary resource IDs, XCB queries `BIG-REQUESTS` before
+Xlib creates the default graphics context. This 20-byte QueryExtension
+request and 32-byte reply each exceed the installed 16-byte transfer
+limit. Check both the request flush and the queued reply reader. A
+setup write alone does not establish that the manager received the reply.
+
 The checks require direct calls or tail jumps in the pinned x86_64
 disassembly. For musl startup they check the manager or module entry
 callback address in the first argument register and the transfer to

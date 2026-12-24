@@ -169,6 +169,8 @@ class NativeManagerTests(unittest.TestCase):
                            ('fvwm_aether_ipc_check', '__wrap_stat'),
                            ('fvwm_aether_ipc_check', '__wrap_socketpair')}),
                 ('FvwmMFL', {('evbuffer_read', '__wrap_ioctl'),
+                             ('main', 'event_base_new_with_config'),
+                             ('__wrap_evsig_init_', 'evsig_init_'),
                              ('main', '__wrap_chmod'),
                              ('main', '__wrap_unlink')}),
             ]:

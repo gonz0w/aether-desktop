@@ -173,6 +173,8 @@ def inspect_client(sdk, binary, run):
                        ('evconnlistener_new_bind', '__wrap_bind'),
                        ('evutil_socket_', '__wrap_socket'),
                        ('evutil_accept4_', '__wrap_accept'),
+                       ('main', 'event_base_new_with_config'),
+                       ('__wrap_evsig_init_', 'evsig_init_'),
                        ('evsig_init_', '__wrap_evutil_make_internal_pipe_'),
                        ('__wrap_evutil_make_internal_pipe_', '__wrap_socketpair'),
                        ('main', '__wrap_chmod'), ('main', '__wrap_unlink'),

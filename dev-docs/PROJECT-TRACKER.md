@@ -1,5 +1,47 @@
 # Aether Desktop project tracker
 
+## PORT-01 — use the installed FvwmMFL service endpoint
+
+After [#523](https://github.com/gonz0w/aether-desktop/pull/523), the lead
+owns [#52](https://github.com/gonz0w/aether-desktop/issues/52) on
+`codex/52-installed-mfl-endpoint` from `7067e66ea`. Aether 434c9b3
+supplies `FVWMMFL_SOCKET_PATH=/tmp/f` to the installed services module
+without the headless probe flag. Its socket service expects that exact
+endpoint. Separate the native socket and poll setup from probe-only
+inheritance checks, observations and results. Preserve ordinary directory
+and lock handling, Owner restrictions, permissions and command dispatch.
+
+Require native selection tests, process cross-build, linked inspection,
+matching #523 manager, traffic and loader checks, local gates and separate
+review. The lead retains a second archived pair and logs in the same
+`builddir/port52-module` 1 GiB budget through Aether handoff. Reuse the
+verified overlay. Stop on unexplained differences. No OS edits, package
+selection, launch policy change or new guest. #246 owns the additional
+StartFunction invocation and any future guest selection.
+
+The initial endpoint build linked but still allocated libevent's unused
+signal pair. A temporary copy of Aether's socket tests reproduced -24
+on the next allocation with that pair. The installed exchange needs all
+six endpoints. Include the signal-free poll initialization in this
+endpoint fix. Keep the headless wakeup pair and other profiles intact.
+The first loader invocation duplicated the working directory and failed
+before reading the manager. Preserve that log and correct the fixture
+for the final candidate within the same budget.
+
+The final 206-step build reproduced #523's manager. The module is
+328,656 bytes with SHA-256
+`f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c`.
+The pinned pollops initializer at 0x245ab0 calls the signal wrapper at
+0x245ad1. It skips the pair only for the exact installed endpoint with
+the probe flag absent. The pinned event base initializes its signal
+descriptors to -1. No signal handler is installed for this path.
+
+Both C profiles, four host wrapper cases, eight socket-owner cases and
+67 focused Python tests passed. The corrected loader command passed
+host traffic and both loader modes with the existing clock fixture.
+The new module has not run in a guest. Keep #52 open for Aether #415
+and #246 to review the pair, select one launch and qualify the exchange.
+
 ## PORT-01 — resolve the installed FvwmMFL before fork
 
 After [#522](https://github.com/gonz0w/aether-desktop/pull/522) the lead

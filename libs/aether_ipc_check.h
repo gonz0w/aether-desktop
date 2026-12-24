@@ -18,6 +18,7 @@ static inline int fvwm_startup_failure_status(int stage)
 #include <errno.h>
 #include <fcntl.h>
 #include <stddef.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -43,6 +44,20 @@ static inline int aether_ipc_module_selected(
 	return !strcmp(name, AETHER_IPC_MODULE) ||
 		(path && !strcmp(path, AETHER_IPC_MODULE_DIR) &&
 		 !strcmp(name, "FvwmMFL"));
+}
+
+/* The installed Owner binds a single endpoint to the committed module.
+ * Other path values retain their ordinary directory semantics. */
+static inline int aether_ipc_service_selected(
+	const char *path, const char *probe)
+{
+	return !probe && path && !strcmp(path, AETHER_IPC_SERVICE);
+}
+
+static inline int aether_ipc_installed_service(void)
+{
+	return aether_ipc_service_selected(
+		getenv("FVWMMFL_SOCKET_PATH"), getenv("AETHER_IPC_CHECK"));
 }
 
 /* Every operation may make a short transfer. Empty reads before the exact

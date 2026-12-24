@@ -1,6 +1,18 @@
 #ifndef FVWM_AETHER_IPC_CHECK_H
 #define FVWM_AETHER_IPC_CHECK_H
 
+/* The supervisor can observe exit status without collecting stderr.
+ * Keep ordinary and packaged manager exits unchanged outside the probe. */
+static inline int fvwm_startup_failure_status(int stage)
+{
+#if defined(AETHER_DESKTOP_IPC) && defined(AETHER_STARTUP_DIAGNOSTICS)
+	return stage;
+#else
+	(void)stage;
+	return 1;
+#endif
+}
+
 #ifdef AETHER_DESKTOP_IPC
 #include <aether_desktop_socket.h>
 #include <errno.h>

@@ -29,12 +29,34 @@ Both builds passed the host traffic and two loader modes with the existing
 clock fixture. Linked branches show statuses 102–106. The old #415 receipt
 correctly rejected the changed manager. No guest ran.
 
-Hold integration for the concurrent XCB repair on
-`codex/52-installed-client-246`. Its staged pair matched the working
-payload `02118506` in a read-only comparison. It uses a different client
-overlay and manager. Preserve that selection. Once the display owner has
-the connection result, reconcile overlapping route checks and reassess
-the need for this diagnostic against the selected pair before merging.
+Cam selected reconciliation of [#517](https://github.com/gonz0w/aether-desktop/pull/517)
+with the XCB repair on `codex/52-installed-client-246`. The same lead owns
+the Desktop integration. Keep the repaired selection byte-identical by
+making the diagnostic an explicit process build option. Reuse the repaired
+client overlay, combine the linked route checks and replay the Unix opener.
+Require both builds, exact standard pair and notice matches against
+`02118506`, distinct diagnostic manager statuses, host loader checks,
+focused tests, repository checks and independent review. Aether retains
+its staging, selection and guest gates. Preserve both source worktrees.
+Keep one archived tree, both pairs and logs under `builddir/port52-517`
+through handoff within 1 GiB. Allow one correction for an explained
+fixture failure. Retain failure evidence and review caches at handoff.
+
+The #415 Unix opener replay passed with nonzero automatic storage.
+The first CLI invocation passed a Boolean to the output path check.
+The regression now covers both profiles and rejects output inside the
+process source tree. All 58 Python checks, both native C profiles and
+`make check lint` passed. Both 206-step builds passed the linked route,
+host traffic and two loader checks with the existing clock fixture.
+
+The standard receipt, both programs and both notices match the repaired
+selection exactly. The [pair check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-installed-process-pair)
+accepted the standard build against Origins `626066d5` and payload
+`02118506`. Only the diagnostic manager changed. Its receipt marks the
+option, its linked branches contain statuses 102–106 and the package
+check rejected it with no report. The diagnostic remains available if
+the manager exits again. No guest ran or package selection changed.
+The next installed exchange remains with Aether #415 and #246.
 
 ## PORT-01 — verify the installed package inputs
 

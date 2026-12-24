@@ -1684,18 +1684,6 @@ static void reopen_fd(int fd, char* mode, FILE *of)
 	return;
 }
 
-/* The installed Aether supervisor observes exit status even when it
- * cannot collect stderr. Keep the ordinary manager's failure status. */
-static int startup_failure_status(int stage)
-{
-#ifdef AETHER_DESKTOP_IPC
-	return stage;
-#else
-	(void)stage;
-	return 1;
-#endif
-}
-
 /***********************************************************************
  *
  *  Procedure:
@@ -2045,7 +2033,7 @@ int main(int argc, char **argv)
 	{
 		fvwm_debug(__func__, "can't open display %s",
 			   XDisplayName(display_name));
-		exit(startup_failure_status(102));
+		exit(fvwm_startup_failure_status(102));
 	}
 	Scr.screen= DefaultScreen(dpy);
 
@@ -2061,7 +2049,7 @@ int main(int argc, char **argv)
 	if (fcntl(x_fd, F_SETFD, 1) == -1)
 	{
 		fvwm_debug(__func__, "close-on-exec failed");
-		exit(startup_failure_status(103));
+		exit(fvwm_startup_failure_status(103));
 	}
 #endif
 
@@ -2106,7 +2094,7 @@ int main(int argc, char **argv)
 	{
 		fvwm_debug(__func__, "Screen %d is not a valid screen",
 			   (int)Scr.screen);
-		exit(startup_failure_status(104));
+		exit(fvwm_startup_failure_status(104));
 	}
 
 	{
@@ -2211,7 +2199,7 @@ int main(int argc, char **argv)
 	if (!PictureSetupWhiteAndBlack())
 	{
 		fvwm_debug(__func__, "Cannot allocate visual black/white colors");
-		exit(startup_failure_status(105));
+		exit(fvwm_startup_failure_status(105));
 	}
 
 	/* make a copy of the visual stuff so that XorPixmap can swap with root
@@ -2332,7 +2320,7 @@ int main(int argc, char **argv)
 	if (!image_async_start_core(dpy, Scr.NoFocusWin))
 	{
 		fprintf(stderr, "Cannot initialize asynchronous image loading\n");
-		return startup_failure_status(106);
+		return fvwm_startup_failure_status(106);
 	}
 
 	Scr.gray_bitmap =

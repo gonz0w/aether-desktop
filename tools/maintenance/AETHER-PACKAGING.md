@@ -218,13 +218,14 @@ these pinned archives in a client source directory before the offline build.
 - From <https://xcb.freedesktop.org/dist/>, obtain
   `xcb-proto-1.17.0.tar.xz` and `libxcb-1.17.0.tar.xz`.
 
-Obtain the XCB build recipe with the development SDK from the OS owner.
-This run used Aether's local #247 development revision
-`523bce1f12cc7ea7aaf622baafe5655fa6212c15`. The public main branch did
-not yet supply these files. The builder checks the contents of `build.py`,
-`authority.c` and `xcb-link.c` before running the recipe in a private
-copy. Set `os_src`, `clients` and `stage` to absolute paths and choose
-a fresh output directory. Keep inputs stationary. Host generators use
+Obtain the current #415 XCB build recipe with the development SDK from the
+OS owner. Its `build.py` includes the Unix socket address fix and has
+SHA-256 `a1fe1dd990112e82d548bdf0b8d22e426493ababf6f3cea13dc6080c5edb857b`.
+The earlier #247 recipe at `523bce1f12cc7ea7aaf622baafe5655fa6212c15`
+is historical and does not satisfy this pin. The builder checks the contents
+of `build.py`, `authority.c` and `xcb-link.c` before running the recipe in
+a private copy. Set `x11_src`, `clients` and `stage` to absolute paths.
+Choose a fresh output directory. Keep inputs stationary. Host generators use
 Python 3.11 or newer and `/usr/bin/clang`.
 
 ```sh
@@ -232,7 +233,7 @@ python3 -B tools/maintenance/aether_clients.py \
     --sdk "$AETHER/.deps/native-current/sdk" \
     --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
     --overlay "$out" \
-    --x11-recipe "$os_src/userland/experiments/x11" \
+    --x11-recipe "$x11_src/userland/experiments/x11" \
     --sources "$clients" --output "$stage"
 ```
 
@@ -260,7 +261,7 @@ session checks remain separate.
 
 ## Build and measure the native window manager
 
-Use the pinned SDK and runtime above and the #505 client output containing
+Use the pinned SDK and runtime above and the client output containing
 `sysroot`. Set `stage`, `compiler_rt` and `wm` to absolute paths, with a
 fresh `wm` output directory. The compiler runtime source is
 [compiler-rt-21.1.8.src.tar.xz](https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/compiler-rt-21.1.8.src.tar.xz),
@@ -306,13 +307,16 @@ These checks do not establish guest execution or full package acceptance.
 For the process trial, use the same host tools, SDK, client overlay and
 compiler-rt source as above. Set `os_src` to the absolute path of the public
 Aether checkout at [8e58516](https://github.com/gonz0w/Aether/commit/8e58516fdcd9838de9cbf69e17e6cc6e1fc81ced).
-Set `process_stage` to a fresh absolute output path. To reproduce the
-[#52 pair](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551),
-use `$PWD/builddir/port52-installed/candidate` from a clean source archive
-or a linked worktree. The version script emits `released` in both layouts.
-In a checkout with a `.git` directory it can embed a Git description instead.
-Changing the output depth can change source paths embedded in the manager.
-The SDK must include
+Set `process_stage` to a fresh absolute output path. The
+[#52 pair](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551)
+is historical and used the earlier client overlay. The #415 selection uses
+the repaired overlay above with the same descriptor client at `8e58516`.
+The historical replay used `$PWD/builddir/port52-installed/candidate`
+and the inputs linked in that record.
+The version script emits `released` from a clean source archive or linked
+worktree. In a checkout with a `.git` directory it can embed a Git
+description instead. Changing the output depth can change source paths
+embedded in the manager. The SDK must include
 its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
 under `userland/build`. The manager needs its memory grant before any pthread
 service starts. After fork the child must use its own grant.
@@ -336,8 +340,14 @@ The recorded loader check used the Aether test fixture with the missing
 `total_ticks` constant set to zero. If the unmodified loader fails to compile,
 report that separately from a failure to admit either image.
 
-The Aether process build reports these manager startup failures as exit
-statuses. Status 101 is the existing RandR initialization failure.
+For startup diagnostics, use a separate fresh output directory and add
+`--startup-diagnostics` to the `aether_wm.py` command above. The option
+requires `--process-sources`. Keep this diagnostic output separate from the
+selected package pair. The default process build returns status 1 for the
+failure branches below. Both builds retain status 101 for the existing RandR
+initialization failure.
+
+The diagnostic manager reports these startup failures as exit statuses.
 
 | Status | Observed failure |
 | --- | --- |
@@ -370,6 +380,10 @@ For the earlier separate cold entries see the
 For the four-program Aether #246 selection, use client digest
 `970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70`.
 Both programs wrap ioctl so Xlib and libevent can query FIONREAD.
+For Aether #415 rebuild the client overlay with the pinned X11 recipe.
+The updated libxcb initializes the complete Unix socket address before
+connect. The manager link checks follow XOpenDisplay through XCB to the
+wrapped connection and setup calls. They do not establish a live display.
 Keep `cJSON-LICENSE.txt` beside the compiler runtime notice for pkg-mgr.
 Use the installed package pins with `--joint` to start FVWM on display :0.
 The following two-program diagnostic runs only without those package pins.
@@ -406,6 +420,9 @@ clang -std=c11 -Wall -Wextra -Werror -DAETHER_DESKTOP_IPC \
     fvwm/test_aether_ipc_check.c -o "$scratch/transfer"
 "$scratch/transfer"
 ```
+
+Repeat with `-DAETHER_STARTUP_DIAGNOSTICS` in the compiler flags to check
+the diagnostic statuses alongside the same transfer and error cases.
 
 The Owner allows six endpoints in this session. Socket names are restricted
 to single-component `/tmp` paths of up to 16 bytes. The authenticated manager

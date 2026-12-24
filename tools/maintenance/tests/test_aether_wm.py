@@ -82,8 +82,47 @@ class NativeManagerTests(unittest.TestCase):
         flags = ast.literal_eval(cross['built-in options']['c_args'])
         self.assertEqual(cross['properties']['aether_process'], 'true')
         self.assertIn('-DAETHER_DESKTOP_IPC', flags)
+        self.assertNotIn('-DAETHER_STARTUP_DIAGNOSTICS', flags)
         self.assertIn('-I' + str(support / 'process' / wm.process.SERVICE), flags)
         self.assertIn(wm.process.SERVICE / 'aether_desktop_socket.h', wm.process.SOURCES)
+        with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+            path = wm.cross_file(work, tools, sdk, self.root / 'rt.a', clients,
+                                 run, ['process.o'], startup_diagnostics=True)
+        cross.read(path)
+        self.assertEqual(ast.literal_eval(cross['built-in options']['c_args']),
+                         flags + ['-DAETHER_STARTUP_DIAGNOSTICS'])
+
+    def test_startup_diagnostics_require_process_sources(self):
+        args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',
+                '--clients', 'clients', '--compiler-rt', 'rt.tar.xz',
+                '--output', str(self.root / 'out'), '--startup-diagnostics']
+        with patch.object(sys, 'argv', args), patch.object(sys, 'stderr') as stderr, \
+                patch.object(wm, 'build') as build:
+            with self.assertRaises(SystemExit):
+                wm.main()
+            build.assert_not_called()
+            self.assertIn('requires --process-sources', str(stderr.write.call_args))
+
+    def test_process_profile_keeps_output_separate(self):
+        args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',
+                '--clients', 'clients', '--compiler-rt', 'rt.tar.xz',
+                '--process-sources', str(self.root / 'os')]
+        for diagnostic in (False, True):
+            options = ['--startup-diagnostics'] if diagnostic else []
+            for parent in (self.root, self.root / 'os'):
+                output = parent / str(diagnostic)
+                argv = args + options + ['--output', str(output)]
+                with patch.object(sys, 'argv', argv), patch.object(sys, 'stderr'), \
+                        patch.object(wm, 'build', return_value={}) as build:
+                    if parent == self.root:
+                        wm.main()
+                        self.assertEqual(build.call_args.kwargs['startup_diagnostics'],
+                                         diagnostic)
+                    else:
+                        with self.assertRaises(SystemExit):
+                            wm.main()
+                        build.assert_not_called()
+                        self.assertFalse(output.exists())
 
     def test_process_sources_must_match_including_headers(self):
         source = self.root / 'aether'

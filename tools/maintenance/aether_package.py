@@ -2,8 +2,10 @@
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
-"""Plan the first Aether Desktop package or inspect a stationary Meson stage."""
+"""Plan Aether Desktop, inspect a Meson stage or compare a development stage."""
 import argparse
+from graphlib import TopologicalSorter
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -301,7 +303,7 @@ def linkage(path, system, library=None):
     return {'interpreter': loaders[0] if loaders else None, 'needed': sorted(needed)}
 
 
-def scan(stage, files, system, cpu):
+def staged_paths(stage, files):
     """Compare exact installed leaves. The caller owns a stationary private tree."""
     if stage.is_symlink() or not stage.is_dir():
         raise ValueError('expected a real DESTDIR directory')
@@ -327,6 +329,11 @@ def scan(stage, files, system, cpu):
     missing = sorted(files.keys() - found.keys())
     if missing:
         raise ValueError(f'missing {len(missing)} files including {missing[0]}')
+    return found
+
+
+def scan(stage, files, system, cpu):
+    found = staged_paths(stage, files)
     arch = CPUS[cpu][1]
     result = {}
     for name, path in sorted(found.items()):
@@ -352,17 +359,135 @@ def scan(stage, files, system, cpu):
     return result
 
 
+def unique_keys(pairs, source='Meson'):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f'duplicate {source} field: {key}')
+        result[key] = value
+    return result
+
+
+def pinned_record(path, digest, schema):
+    info = path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or info.st_size > 4 * 1024 * 1024):
+        raise ValueError(f'{path}: expected a private, bounded receipt')
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f'{path}: receipt digest mismatch')
+    record = json.loads(data, object_pairs_hook=lambda pairs: unique_keys(pairs, 'receipt'))
+    if not isinstance(record, dict) or record.get('schema') != schema:
+        raise ValueError(f'{path}: unexpected receipt schema')
+    return record
+
+
+def stage_members(packages, hashes):
+    """Project each package tree onto a single target namespace."""
+    if not isinstance(packages, list) or not 0 < len(packages) <= 64:
+        raise ValueError('invalid development package count')
+    if not isinstance(hashes, dict):
+        raise ValueError('expected payload file digests')
+    members, dependencies, targets, inputs = {}, {}, set(), set()
+    identifier = re.compile(r'[A-Za-z0-9][A-Za-z0-9._+-]*')
+    for package in packages:
+        if not isinstance(package, dict):
+            raise ValueError('invalid package record')
+        name = package.get('name')
+        if (any(not isinstance(s, str) or not identifier.fullmatch(s)
+                for s in (name, package.get('version'))) or name in dependencies):
+            raise ValueError('invalid or duplicate package identity')
+        requires = package.get('depends')
+        if (not isinstance(requires, list) or not all(isinstance(s, str) for s in requires)
+                or len(set(requires)) != len(requires)):
+            raise ValueError(f'{name}: invalid dependencies')
+        dependencies[name] = requires
+        files = package.get('files')
+        if not isinstance(files, list) or not files:
+            raise ValueError(f'{name}: expected staged members')
+        for item in files:
+            if not isinstance(item, dict) or item.get('mode') not in ('0644', '0755'):
+                raise ValueError(f'{name}: invalid file record')
+            source, target = item.get('input'), item.get('path')
+            for field in (source, target):
+                if (not isinstance(field, str) or len(field) > 4096 or field.count('/') > 128
+                        or not re.fullmatch(r'[A-Za-z0-9._+/-]+', field)
+                        or any(part in ('', '.', '..') for part in field.split('/'))):
+                    raise ValueError(f'{name}: unsafe member path')
+            if target in targets:
+                raise ValueError(f'duplicate target path: {target}')
+            targets.add(target)
+            inputs.add(source)
+            members[f'/{name}/{target}'] = dict(
+                package=name, path='/' + target, mode=item['mode'], input=source)
+    if any(dep not in dependencies for deps in dependencies.values() for dep in deps):
+        raise ValueError('missing development package dependency')
+    TopologicalSorter(dependencies).prepare()  # Reject cycles before reading staged bytes.
+    if any(str(parent) in targets for path in targets for parent in Path(path).parents):
+        raise ValueError('file and directory conflict across packages')
+    if inputs != hashes.keys():
+        raise ValueError('payload inputs differ from package manifest')
+    return members
+
+
+def compare_stage(stage_root, manifest_sha256, payload_sha256):
+    """Compare exact paths and modes without executing staged programs."""
+    evidence = stage_root / 'desktop-evidence'
+    if stage_root.is_symlink() or evidence.is_symlink():
+        raise ValueError('expected private development stage directories')
+    manifest = pinned_record(evidence / 'origins.json', manifest_sha256,
+                             'aether-desktop-development-v1')
+    payload = pinned_record(evidence / 'payloads.json', payload_sha256,
+                            'aether-desktop-payloads-v1')
+    if payload.get('manifest_sha256') != manifest_sha256:
+        raise ValueError('payload belongs to another manifest')
+    inventory = plan()
+    # Origins pins the exact stdout of the plan command, including the LF.
+    plan_sha = hashlib.sha256(render(inventory).encode()).hexdigest()
+    desktop = manifest.get('desktop')
+    if not isinstance(desktop, dict) or desktop.get('plan_sha256') != plan_sha:
+        raise ValueError('development manifest requires a different Desktop plan')
+    commit = desktop.get('commit')
+    if not isinstance(commit, str) or not re.fullmatch('[0-9a-f]{40}', commit):
+        raise ValueError('invalid development source commit')
+    hashes = payload.get('files')
+    members = stage_members(manifest.get('packages'), hashes)
+    found = staged_paths(stage_root / 'stage', members)
+    planned = inventory['files']
+    matched, additional = {}, {}
+    for key, path in sorted(found.items()):
+        row = members[key]
+        target = row['path']
+        if path.stat().st_size > 128 * 1024 * 1024:
+            raise ValueError(f'{target}: oversized development input')
+        identity = file_identity(path)
+        if identity['sha256'] != hashes[row['input']]:
+            raise ValueError(f'{target}: staged digest mismatch')
+        if row['mode'] == '0755':
+            check_machine(path, 'x86_64')
+        entry = dict(row, **identity)
+        if target in planned:
+            if planned[target]['mode'] != row['mode']:
+                raise ValueError(f'{target}: mode differs from Desktop plan')
+            matched[target] = dict(entry, **planned[target])
+        else:
+            additional[target] = entry
+    missing, counts = {}, {}
+    for target, item in planned.items():
+        group = counts.setdefault(item['kind'], dict(planned=0, matched=0, missing=0))
+        group['planned'] += 1
+        group['matched' if target in matched else 'missing'] += 1
+        if target not in matched:
+            missing[target] = item
+    return dict(schema='aether-desktop-coverage-v1', qualified=False,
+                manifest_sha256=manifest_sha256, payload_sha256=payload_sha256,
+                plan_sha256=plan_sha, desktop_commit=commit, by_kind=counts,
+                matched=matched, missing=missing, additional=additional)
+
+
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
     if (sysroot is None) != (not libdirs):
         raise ValueError('supply --sysroot and --libdir together')
-
-    def unique_keys(pairs):
-        result = {}
-        for key, value in pairs:
-            if key in result:
-                raise ValueError(f'duplicate Meson field: {key}')
-            result[key] = value
-        return result
 
     def metadata(key):
         path = build / 'meson-info' / ('intro-' + key + '.json')
@@ -400,11 +525,19 @@ def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
     return receipt
 
 
+def render(result):
+    return json.dumps(result, indent=2, sort_keys=True) + '\n'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('plan', help='print the expected inventory without a build')
     commands.add_parser('c-targets', help='print Meson executable selectors for C programs')
+    compare = commands.add_parser('compare-stage', help='compare a pinned Aether development stage')
+    compare.add_argument('--stage-root', type=Path, required=True)
+    compare.add_argument('--manifest-sha256', required=True)
+    compare.add_argument('--payload-sha256', required=True)
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
@@ -419,13 +552,17 @@ def main():
         if args.action == 'c-targets':
             print(' '.join(c_targets(plan())))
             return
-        result = plan() if args.action == 'plan' else inspect(
-            args.build, args.destdir, args.linux_development,
-            args.runtime_only, args.sysroot, args.libdir)
+        if args.action == 'compare-stage':
+            result = compare_stage(args.stage_root, args.manifest_sha256, args.payload_sha256)
+        elif args.action == 'plan':
+            result = plan()
+        else:
+            result = inspect(args.build, args.destdir, args.linux_development,
+                             args.runtime_only, args.sysroot, args.libdir)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError,
             subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'package inventory: {exc}\n')
-    print(json.dumps(result, indent=2, sort_keys=True))
+    sys.stdout.write(render(result))
 
 
 if __name__ == '__main__':

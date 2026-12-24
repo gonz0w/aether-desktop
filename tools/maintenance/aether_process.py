@@ -121,6 +121,24 @@ def inspect_client(sdk, binary, run):
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
     if binary.name == 'fvwm3':
+        # RandR initialization gates startup. XKB linkage alone cannot
+        # establish which keyboard mapping path the server supplied.
+        routes.extend([
+            ('main', 'FScreenInit'),
+            ('FScreenInit', 'XRRQueryExtension'),
+            ('FScreenInit', 'XRRQueryVersion'),
+            ('XRRQueryVersion', '_XReply'),
+            ('FScreenInit', 'FScreenRefreshTopology'),
+            ('main', 'FScreenSelect'),
+            ('FScreenSelect', 'XRRSelectInput'),
+            ('AddBinding', 'XkbKeycodeToKeysym'),
+            ('XkbKeycodeToKeysym', 'XkbUseExtension'),
+            ('XkbUseExtension', '_XReply'),
+            ('XkbKeycodeToKeysym', 'XkbGetMap'),
+            ('XkbGetMap', 'XkbGetUpdatedMap'),
+            ('XkbGetUpdatedMap', '_XReply'),
+            ('XkbGetUpdatedMap', '_XkbReadGetMapReply'),
+        ])
         # The first extension query uses the normal reply queue, unlike
         # the blocking setup reader. Check the flush and receive paths too.
         prefetch = 'xcb_prefetch_maximum_request_length'
@@ -164,6 +182,12 @@ def inspect_client(sdk, binary, run):
                        ('fvwm_aether_ipc_check', '__wrap_stat'),
                        ('module_input_execute', 'execute_function'),
                        ('CMD_Send_Reply', 'SendName'),
+                       ('CMD_Quit', 'Done'),
+                       ('Done', 'XCloseDisplay'),
+                       ('Done', 'module_kill_all'),
+                       ('module_kill_all', 'module_cleanup'),
+                       ('module_cleanup', 'module_destroy'),
+                       ('module_destroy', '__wrap_close'),
                        ('fvwm_aether_ipc_check', '__wrap_socket'),
                        ('fvwm_aether_ipc_check', '__wrap_connect')])
     else:
@@ -178,6 +202,9 @@ def inspect_client(sdk, binary, run):
                        ('evsig_init_', '__wrap_evutil_make_internal_pipe_'),
                        ('__wrap_evutil_make_internal_pipe_', '__wrap_socketpair'),
                        ('main', '__wrap_chmod'), ('main', '__wrap_unlink'),
+                       ('main', 'bufferevent_free'),
+                       ('main', 'evconnlistener_free'),
+                       ('main', 'event_base_free'),
                        ('main', 'event_base_dispatch')])
     callers = ','.join(sorted({name for name, _ in routes}))
     assembly = run([tool, '-d', '--no-show-raw-insn',

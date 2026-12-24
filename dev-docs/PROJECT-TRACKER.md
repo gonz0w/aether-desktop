@@ -1,5 +1,35 @@
 # Aether Desktop project tracker
 
+## PORT-01 — measure native C package coverage
+
+After [#517](https://github.com/gonz0w/aether-desktop/pull/517) merged at
+`6490a3b74`, the lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-native-c-inventory`. The installed guest depends on Aether
+#415 and #246. Independently measure which of the 24 planned C programs
+build with the repaired XCB overlay and measurement runtime. Compare the
+Meson destinations with the inventory. Check static x86_64 ELF, TLS,
+runtime symbols, file sizes and hashes. Identify any blocked targets
+without changing dependencies, runtime, installation or package selection.
+Keep Go, scripts, guest execution and release qualification separate.
+
+The lead owns one offline two-job build in `builddir/port52-c-inventory`
+within 1 GiB. Keep the receipts and failure evidence through review and
+handoff, then review disposable objects. Allow one explained incremental
+correction. Stop on unexplained repeats. Require source and evidence
+review, focused checks, repository checks and a signed delivery.
+
+Nine files exceed the application size limit. Check each image once
+with the unmodified Aether `e9f86d6` ELF parser on the host under the
+same budget. Record ordinary, application and desktop results separately.
+Do not run target code or infer launch authority from parser acceptance.
+
+The [native C inventory](verification/PORT-01-C-2026-12-24.md) matched
+all 24 planned destinations and static image checks. The three parsers
+accepted 5, 15 and 24 images respectively. Ten focused dependency tests
+and `make check lint` passed. Keep these measurement images separate from
+the installed process pair. Aether #411 owns the target Go runtime.
+The installed display and service exchange remain with #415 and #246.
+
 ## PORT-01 — distinguish installed manager startup failures
 
 After #516 the integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

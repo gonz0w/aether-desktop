@@ -305,8 +305,12 @@ These checks do not establish guest execution or full package acceptance.
 
 For the process trial, use the same host tools, SDK, client overlay and
 compiler-rt source as above. Set `os_src` to the absolute path of the public
-Aether checkout with [#439](https://github.com/gonz0w/Aether/issues/439).
-Set `process_stage` to a fresh absolute output path. The SDK must include
+Aether checkout at [8e58516](https://github.com/gonz0w/Aether/commit/8e58516fdcd9838de9cbf69e17e6cc6e1fc81ced).
+Set `process_stage` to a fresh absolute output path. To reproduce the
+[#52 pair](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551),
+use `$PWD/builddir/port52-installed/candidate` from a clean source root.
+Changing the output depth can change source paths embedded in the manager.
+The SDK must include
 its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
 under `userland/build`. The manager needs its memory grant before any pthread
 service starts. After fork the child must use its own grant.
@@ -326,6 +330,10 @@ python3 -B tools/maintenance/aether_wm.py \
     "$process_stage/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL")
 ```
 
+The recorded loader check used the Aether test fixture with the missing
+`total_ticks` constant set to zero. If the unmodified loader fails to compile,
+report that separately from a failure to admit either image.
+
 The process build verifies the desktop runtime pin and checks that
 `aether_wait_syscall` calls `getauxval` in both installed binaries.
 Omit `--process-sources` and use the original runtime for the measurement build.
@@ -340,6 +348,13 @@ This trial accepts only the installed FvwmMFL path and the six-argument
 module invocation. The client routes descriptor I/O to the native service.
 For the earlier separate cold entries see the
 [process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
+For the four-program Aether #246 selection, use client digest
+`970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70`.
+Both programs wrap ioctl so Xlib and libevent can query FIONREAD.
+Keep `cJSON-LICENSE.txt` beside the compiler runtime notice for pkg-mgr.
+Use the installed package pins with `--joint` to start FVWM on display :0.
+The following two-program diagnostic runs only without those package pins.
+
 For the joint check, supply `--joint` when preparing the installed pool
 in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide
 for single-use media, review and boot. Only this process build links the

@@ -131,6 +131,11 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
     support.mkdir()
     notice = out / 'compiler-rt-LICENSE.TXT'
     extract_runtime(compiler_rt, support, notice)
+    cjson = out / 'cJSON-LICENSE.txt'
+    header = (ROOT / 'libs/cJSON.c').read_bytes().split(b'*/', 1)
+    if len(header) != 2 or not header[0].startswith(b'/*\n  Copyright (c) 2009-2017 Dave Gamble'):
+        raise ValueError('unexpected cJSON license header')
+    cjson.write_bytes(header[0] + b'*/\n')
     # Keep host C flags, pkg-config search paths and user machine files out.
     env = dict(PATH=os.environ['PATH'], HOME=str(work), TMPDIR=str(work),
                LC_ALL='C', PYTHONDONTWRITEBYTECODE='1', GOTOOLCHAIN='local',
@@ -192,7 +197,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.CLIENT} if process_sources else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
-            'notice': file_identity(notice), 'config': file_identity(work / 'config.h'),
+            'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),
             'meson': run(['meson', '--version'], True).strip(),
             'ninja': run(['ninja', '--version'], True).strip(), 'files': files}
 

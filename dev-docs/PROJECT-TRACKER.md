@@ -1,5 +1,28 @@
 # Aether Desktop project tracker
 
+## PORT-01 — integrate the installed X11 process client
+
+After [#512](https://github.com/gonz0w/aether-desktop/pull/512) merged,
+the integration lead resumed [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-integrate-installed-client` from `079be2d0a`. Bring the reviewed
+`170034807` build changes from `codex/52-installed-client-246` into main.
+Keep the original worktree and receipts. Require the Aether `8e58516`
+client digest, linked FIONREAD routes for both programs, matching notices,
+loader evidence, focused tests, repository checks and separate review.
+Reuse the [independent rebuild](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551)
+if the build inputs match. Preserve FVWM configuration and package selection.
+Origins #26 owns selection and Aether #246 owns guest execution.
+
+The ioctl regression failed on the old wrapper list. All 49 focused tests
+and `make check lint` passed after integration. The build scripts and test
+match `170034807`. The lead verified the replay source digest, both linked
+calls, both executable hashes and both notices against the retained evidence.
+The earlier loader pass used the clock fixture documented in the
+[build guide](../tools/maintenance/AETHER-PACKAGING.md#link-the-native-module-process-client).
+The [installed boot](https://github.com/gonz0w/Aether/issues/246#issuecomment-8035404875)
+stopped at Xvfb. The [host listener check](https://github.com/gonz0w/Aether/issues/415#issuecomment-8038268510)
+leaves the next guest, graphical session and R1 qualification open.
+
 ## PORT-01 — compare the installed development payload with the package plan
 
 For [#52](https://github.com/gonz0w/aether-desktop/issues/52) the integration

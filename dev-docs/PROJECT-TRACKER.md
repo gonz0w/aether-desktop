@@ -408,6 +408,18 @@ The [board](https://github.com/users/gonz0w/projects/6) groups this intake
 after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
 delivery scope through the release manifest and gate at selection.
 
+## Maintenance — Temper d1c4200
+
+Cam selected this guidance update. The Temper lead owns
+`codex/temper-d1c4200`. [Issue #513](https://github.com/gonz0w/aether-desktop/issues/513)
+mirrors this item. Update workflow and verification references, provenance
+and checksums. Preserve R1 work, UI decisions, roles and existing gates.
+
+Check the source inventory, manifest, links and handoff. Require `make check`,
+the documentation hook, a signed commit with author sign-off, separate review
+and specific merge approval. Finish after verifying the integrated source.
+This grants no native or release qualification.
+
 ## Maintenance — Temper 94c09a9
 
 Cam selected this guidance refresh on 2026-12-13. The Temper adoption agent

@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Offline desktop inventory and stage rejection cases."""
+import io
 import json
 from pathlib import Path
 import sys
@@ -53,6 +54,23 @@ class InventoryTests(unittest.TestCase):
             with patch.object(package, 'tool', return_value=text + f' 0x02 ({tag}) [/tmp/b]'):
                 with self.assertRaises(ValueError):
                     package.linkage(Path('client'), 'linux')
+
+    def test_static_linkage_rejects_loader_and_shared_dependencies(self):
+        with patch.object(package, 'tool', return_value=' Type: DYN (Shared object file)\n'):
+            with self.assertRaises(ValueError):
+                package.linkage(Path('client'), 'aether', static=True)
+        text = ' Type: EXEC (Executable file)\n'
+        with patch.object(package, 'tool', return_value=text):
+            self.assertEqual(package.linkage(Path('client'), 'aether', static=True),
+                             {'interpreter': None, 'needed': []})
+        for extra in (' INTERP 0x000040\n', ' INTERP\n [Requesting program interpreter: ]\n',
+                      ' [Requesting program interpreter: /lib/aether-loader]\n',
+                      ' (NEEDED) Shared library: [libX11.so]\n',
+                      ' (NEEDED) malformed\n'):
+            with self.subTest(extra=extra), patch.object(package, 'tool',
+                                                        return_value=text + extra):
+                with self.assertRaises(ValueError):
+                    package.linkage(Path('client'), 'aether', static=True)
 
 
 class StageTests(unittest.TestCase):
@@ -171,6 +189,89 @@ class StageTests(unittest.TestCase):
         for root, dirs in [(None, ['/lib']), (self.root, [])]:
             with self.assertRaisesRegex(ValueError, 'together'):
                 package.inspect(self.root, self.stage, True, sysroot=root, libdirs=dirs)
+
+    def measurement_metadata(self):
+        self.write('machines', {'host': {'system': 'aether', 'cpu_family': 'x86_64',
+                                       'endian': 'little'}})
+        self.options = [dict(row, value=False) if row['name'] == 'mandoc' else row
+                        for row in self.options]
+        self.options += [{'name': 'default_library', 'value': 'static'},
+                         {'name': 'prefer_static', 'value': True}]
+        self.write('buildoptions', self.options)
+        self.destinations = {p: row for p, row in self.plan['files'].items()
+                             if row['kind'] != 'manual'}
+        self.write('installed', dict(enumerate(self.destinations)))
+        for name, row in package.runtime_files(self.plan).items():
+            path = self.stage / name.lstrip('/')
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.f.read_bytes() if row['kind'] == 'c'
+                             else b'#!/usr/bin/perl\n')
+            path.chmod(int(row['mode'], 8))
+
+    def test_measurement_runtime_exact_files_and_observed_options(self):
+        before = package.render(package.plan())
+        self.measurement_metadata()
+        with patch.object(package, 'tool', return_value=' Type: EXEC\n'):
+            receipt = package.inspect(self.root, self.stage, False, measurement_runtime=True)
+        self.assertFalse(receipt['qualified'])
+        self.assertTrue(receipt['observed']['runtime_only'])
+        self.assertTrue(receipt['observed']['measurement_runtime'])
+        self.assertFalse(receipt['options']['mandoc'])
+        self.assertTrue(receipt['options']['prefer_static'])
+        self.assertEqual(receipt['options']['default_library'], 'static')
+        self.assertEqual(set(receipt['files']), set(package.runtime_files(self.plan)))
+        self.assertEqual(len(receipt['observed']['c_versions']), 14)
+        self.assertEqual(len(self.destinations), 100)
+        self.assertEqual(package.render(package.plan()), before)
+        for runtime_only in (False, True):
+            with self.assertRaisesRegex(ValueError, 'mandoc'):
+                package.inspect(self.root, self.stage, False, runtime_only=runtime_only)
+
+    def test_measurement_profile_options_metadata_and_dependencies_stay_strict(self):
+        self.measurement_metadata()
+        for name, value in (('mandoc', True), ('default_library', 'shared'),
+                            ('prefer_static', False), ('png', 'disabled')):
+            index = next(i for i, row in enumerate(self.options) if row['name'] == name)
+            previous = self.options[index]['value']
+            self.options[index]['value'] = value
+            self.write('buildoptions', self.options)
+            with self.subTest(option=name), self.assertRaisesRegex(ValueError, name):
+                package.inspect(self.root, self.stage, False, measurement_runtime=True)
+            self.options[index]['value'] = previous
+        self.write('buildoptions', self.options)
+        self.write('installed', dict(enumerate(self.plan['files'])))
+        with self.assertRaisesRegex(ValueError, 'destinations'):
+            package.inspect(self.root, self.stage, False, measurement_runtime=True)
+        self.write('installed', dict(enumerate(self.destinations)))
+        self.write('dependencies', self.dependencies[:-1])
+        with self.assertRaisesRegex(ValueError, 'dependencies'):
+            package.inspect(self.root, self.stage, False, measurement_runtime=True)
+
+    def test_measurement_runtime_requires_aether_and_exclusive_mode(self):
+        self.measurement_metadata()
+        for linux, runtime_only in ((True, False), (False, True)):
+            with self.assertRaises(ValueError):
+                package.inspect(self.root, self.stage, linux, runtime_only=runtime_only,
+                                measurement_runtime=True)
+        self.write('machines', {'host': {'system': 'aether', 'cpu_family': 'aarch64',
+                                       'endian': 'little'}})
+        with self.assertRaises(ValueError):
+            package.inspect(self.root, self.stage, False, measurement_runtime=True)
+        args = ['aether_package.py', 'inspect', '--build', str(self.root),
+                '--destdir', str(self.stage), '--runtime-only', '--measurement-runtime']
+        with patch.object(sys, 'argv', args), patch.object(sys, 'stderr', io.StringIO()), \
+                self.assertRaises(SystemExit) as error:
+            package.main()
+        self.assertEqual(error.exception.code, 2)
+
+    def test_measurement_scan_rejects_shared_files_and_missing_runtime_member(self):
+        self.measurement_metadata()
+        with patch.object(package, 'tool', return_value=' Type: EXEC\n INTERP\n'):
+            with self.assertRaises(ValueError):
+                package.inspect(self.root, self.stage, False, measurement_runtime=True)
+        self.f.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing'):
+            package.inspect(self.root, self.stage, False, measurement_runtime=True)
 
 
 class LibraryTests(unittest.TestCase):

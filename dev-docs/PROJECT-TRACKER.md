@@ -1,5 +1,32 @@
 # Aether Desktop project tracker
 
+## PORT-01 — check the selected XCB terminal client
+
+The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-xcb-terminal` from `ede38487c`. Aether #246 selected the
+#249 seat and XCB terminal from `c4dd450`. Check whether the existing
+manager and module handle its two windows without xterm. Reuse #527's
+Linux binaries and harness with the actual client event loop and
+drawing code, replacing only the OS transport and PTY boundary in a
+private host fixture. Require title events, independent interactive
+Zsh PTYs, keyboard input, visible focus changes, continued survivor
+use and independent review. Inspect both 320×240 and 1280×800. Allow
+overlap on the small screen and verify the raised window.
+
+The lead retains the fixture and results under
+`builddir/port52-terminal/xcb` within the same 1 GiB budget through
+handoff. One offline two-size check with two explained corrections
+at most under #527's lab limits. Stop on unexplained differences.
+No Aether changes, package selection, native execution or new guest.
+
+The [selected XCB frontend](verification/PORT-01-TERMINALS-2026-12-24.md#follow-up-with-the-selected-aether-xcb-frontend)
+passed with Linux XCB and PTY adapters after using the existing host
+exception for three unused selection helpers. Both titles and IDs
+matched the Go parser. The compact frames overlap, so the test checked
+raising and focusing each one. The larger layout fits both. No Desktop
+binary change is indicated. The installed session still needs Aether's
+client admission, paired PTYs, framebuffer, input and recovery checks.
+
 ## PORT-01 — controlled export and two graphical shells
 
 The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

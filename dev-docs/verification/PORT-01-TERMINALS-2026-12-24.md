@@ -72,3 +72,63 @@ Keep the package selection and access rules intact until Aether
 selects the graphical clients and their resources. Native acceptance
 still needs the display and input path, terminal and PTY ownership,
 foreground Zsh, persistence and return to serial.
+
+## Follow-up with the selected Aether XCB frontend
+
+For [the seat handoff](https://github.com/gonz0w/Aether/issues/249),
+the same Linux manager and module handled two instances of the Aether
+terminal frontend without xterm. No change to the packaged FVWM or
+FvwmMFL is indicated by this client check. The Aether transport and
+seat still need native verification.
+
+The lead used `userland/experiments/socket-libc` from Aether
+`c4dd45045afb8c7178cb84186ab1d59cbff351b2`. The original
+`xcb-terminal.c` SHA-256 was
+`3ead3f569b90c9d378532e8ced0aee892a16cf773ed33be7cb02e1d89476041a`.
+The private Linux copy used `AETHER_DUAL_TERMINAL` and
+`AETHER_VT_TERMINAL`, without the separate menu grant loop.
+It retained the XCB window creation, key handling, drawing, VT state,
+font and event loop. The first compilation rejected three unused
+selection helpers. The host build then used the Aether test's
+`-Wno-unused-function` exception with GCC 13.3, C11, `-O2 -Wall -Wextra
+-Werror`, libxcb and libutil.
+
+The adapter used XCB's Linux display connection in place of the
+development socket named `x11` and omitted its poll wrapper. Each
+process used Linux `forkpty` in place of the native master operation,
+propagated the actual X ID through `WINDOWID`, set `TERM=vt100` and ran
+Zsh 5.9.2 with `-f -i +m`. It passed terminal size, acknowledged one
+input byte at a time and read at most seven output bytes per call.
+It checked normal shell exit before reporting end of stream.
+The dual entry requires one argument, with `argv[0]` set to
+`aether-terminal` or `aether-terminal-2`. An absolute executable path
+as that argument would fail its name check.
+
+The adapted #527 test paced XTEST input at five milliseconds per
+character and required the focused client to be last in
+`_NET_CLIENT_LIST_STACKING` before typing. Each client requested
+260×160 pixels. Both decorated frames measured 274×190.
+
+| Screen | Frame origins | Result |
+| --- | --- | --- |
+| 320×240 | (0, 0) and (20, 40) | Frames overlap. Raising either window exposed its prompt and output. |
+| 1280×800 | (0, 0) and (274, 0) | Both frames fit side by side. |
+
+The two sessions reported `0x600000` on `/dev/pts/0` and `0x800000`
+on `/dev/pts/1` at both sizes. After the first exit, the second shell
+answered again before exiting normally. The read-only observer saw
+the first title twice followed by the second. Both raw streams had
+SHA-256 `a3d44256f33fed149a5fef4e700bc035fd5de53c55b2e62629bb034a2c5158b2`
+and passed the same Go replay. The lead retained `adapt.py`, `host.h`,
+the generated host sources, both sets of logs and three captures per
+size under `builddir/port52-terminal/xcb`.
+
+The installed `-c ModulePath` profile does not start FvwmDesktop.
+The ordinary desktop's Super+Enter binding sends it a terminal action.
+Its controller can select an explicit `FVWM_TERMINAL` executable,
+but terminal tools append `-e` and arguments. The dual frontend
+above does not implement that interface. Keep the initial two clients
+under session-owner admission. The earlier development package path
+`/usr/local/bin/aether-terminal` does not select an installed image.
+The existing first-boot shell uses an owner-supplied argument record
+and a sealed Zsh image. No installed `/bin/zsh` lookup was assumed.

@@ -236,3 +236,50 @@ fragments. The narrow view displays only the tail of long command
 lines. This Linux check leaves the installed selection pinned to
 [Desktop #531](https://github.com/gonz0w/aether-desktop/pull/531).
 It does not qualify a new terminal package or guest.
+
+## Revised stage and packed manager record
+
+[Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52) and
+[#530](https://github.com/gonz0w/aether-desktop/issues/530) verified
+the [Origins #53](https://github.com/gonz0w/Aether-origins/issues/53)
+selection for [Aether #246](https://github.com/gonz0w/Aether/issues/246)
+and [#249](https://github.com/gonz0w/Aether/issues/249). This host-only
+check followed two earlier preflight stops involving a scratch directory
+and shell parsing of a Git reference. Neither produced a launch record.
+Cam authorized staging and record verification independently of the
+remaining OS build.
+
+The Desktop checkout had no tracked differences from
+`2e33218b5d92f0536dcf85307ea91d6a11e504c0` and matched its tree
+`4c3b6b54f1663535eef74b0e5fbde1654d0a1de4`. Origins supplied the
+visible selection at `773f18e7b2978ae1ec176b579281e6baa8bfcb2a`.
+Aether supplied `visible-pkg` and the actual sys-init `manager.bin`
+from `userland/build/visible249.09T5cHJ1`. The lead ran both
+[verification commands](../../tools/maintenance/AETHER-PACKAGING.md#verify-the-installed-visible-stage)
+before releasing the temporary stage for cleanup.
+
+| Input | SHA-256 |
+| --- | --- |
+| Origins visible manifest | `6d7c6d9afaa0de36e5b7f63472b611a53056714b15553ce3d02a1c04b587cb46` |
+| pkg-mgr payload receipt | `efbd0eea7f1d682089500313b1fed682142da1bbd21beb540facbb659663997c` |
+| Desktop manager argument file | `9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a` |
+| sys-init packed record | `0036e382511b95dce8243e420259891df5157046b8d645932ab52e2992fb3e38` |
+
+Both staged records matched their independent source files byte for
+byte. The v2 stage check passed all 129 files across six packages.
+The six executable rows and the four retained Desktop rows matched
+the earlier report exactly. The `aether-desktop` package supplied
+`/usr/local/share/fvwm3/aether-visible-manager.argv` with mode `0644`.
+Its 118 bytes matched the Desktop file.
+
+The v1 launch check matched all 512 bytes, including seven arguments,
+three environment entries, offsets, terminators and zero padding.
+The second `-c` follows the module path and passes
+`Style * TileCascadePlacement, ClickToFocus` as one argument.
+There is no additional module startup command.
+
+The lead retained `selection-v2.json`, `record-v1.json` and
+`manager-v1.bin` under `builddir/port52-visible`. This check verifies
+the host handoff. The selection still uses the terminal from #531.
+It excludes the separate #532 renderer correction. No guest ran and
+no installed display, input, shell or shutdown result follows from it.

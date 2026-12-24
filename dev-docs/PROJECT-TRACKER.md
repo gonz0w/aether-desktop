@@ -1,5 +1,33 @@
 # Aether Desktop project tracker
 
+## PORT-01 — check the revised visible stage and manager record
+
+The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+and [#530](https://github.com/gonz0w/aether-desktop/issues/530) on
+`codex/52-visible-receipts` from `9cfa88a41`. Cam authorized host-only
+staging and record verification after the earlier shell parsing stop.
+Stop on the next unexpected result. Use the frozen Desktop #531 tree
+for [Origins #53](https://github.com/gonz0w/Aether-origins/issues/53)
+and [Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249). Keep the separate
+#532 renderer fix out of the selection.
+
+Check all 129 staged files against independent receipt pins and compare
+the six programs and four retained Desktop inputs with the prior report.
+Require the literal argument file and complete sys-init record to agree.
+Retain compact reports under `builddir/port52-visible` within the existing
+16 MiB limit through handoff. Require independent review and local gates.
+No changes to the stage, runtime, OS, package or guest.
+
+Both [host checks](verification/PORT-01-TERMINALS-2026-12-24.md#revised-stage-and-packed-manager-record)
+passed on the actual pkg-mgr stage and sys-init dump. The six program
+identities and four retained Desktop inputs matched the earlier report.
+The revised selection adds the 118-byte launch file. The full 512-byte
+record matched. Results were returned to the OS owner before cleanup.
+This completes the Desktop host handoff. Installed execution, the two
+native PTYs, seat, serial handback and clean export remain open.
+The selected terminal predates the separately merged #532 correction.
+
 ## PORT-01 — keep Zsh mode switches off the terminal screen
 
 The lead owns [#530](https://github.com/gonz0w/aether-desktop/issues/530)

@@ -85,10 +85,26 @@ ssize_t read(int fd, void *data, size_t length)
 	return length;
 }
 
+static void test_installed_module(void)
+{
+	const char *dir = "/usr/local/libexec/fvwm3/1.1.6";
+
+	assert(aether_ipc_module_selected(dir, "FvwmMFL"));
+	assert(aether_ipc_module_selected(NULL, AETHER_IPC_MODULE));
+	assert(!aether_ipc_module_selected(NULL, "FvwmMFL"));
+	assert(!aether_ipc_module_selected("", "FvwmMFL"));
+	assert(!aether_ipc_module_selected("/tmp", "FvwmMFL"));
+	assert(!aether_ipc_module_selected(dir, "FvwmMFL.extra"));
+	assert(!aether_ipc_module_selected(dir, "./FvwmMFL"));
+	assert(!aether_ipc_module_selected(dir, "/tmp/FvwmMFL"));
+	assert(!aether_ipc_module_selected(dir, "FvwmPager"));
+}
+
 int main(void)
 {
 	char buffer[sizeof(record) - 1] = {0};
 
+	test_installed_module();
 	for (int stage = 102; stage <= 106; ++stage)
 	{
 #ifdef AETHER_STARTUP_DIAGNOSTICS

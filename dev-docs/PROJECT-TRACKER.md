@@ -1,5 +1,29 @@
 # Aether Desktop project tracker
 
+## PORT-01 — check shipped startup and module configuration
+
+After [#520](https://github.com/gonz0w/aether-desktop/pull/520), the lead
+owns [#52](https://github.com/gonz0w/aether-desktop/issues/52) on
+`codex/52-startup-config` from `68e6b4d18`. Extend the full stage check
+from the 12 default assets to all 30 configuration files and both desktop
+entries, including configured helper, icon and session paths. Keep the
+inventory and shipped files unchanged. Verify rejection of changed files
+and compare a private copy of the 44 Meson inputs and configured outputs
+from #518. Require local checks and separate review. The lead owns one
+temporary directory up to 32 MiB for this comparison, retired after the
+check with results retained here. No user configuration, guest, package
+selection or session behavior changes. This is independent of the cold
+boot failure and does not establish full installation or startup.
+
+All 34 altered-file cases passed inspection before the fix and were
+rejected after it. The 66 focused tests passed. A private fixture copied
+the 44 inputs and configured outputs from the retained Meson mapping
+with planned 0644 modes. All 285,985 bytes matched the expected files.
+The file report SHA-256 was
+`8588e6e5902a58d869bc43fb22fc22fdd8621931ea391b73a4c9654680798514`.
+Actual installation modes, Go helpers, manuals and the #246 guest exchange
+remain open.
+
 ## PORT-01 — trace the installed X11 setup request and reply
 
 The integration lead resumes [#52](https://github.com/gonz0w/aether-desktop/issues/52)

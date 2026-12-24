@@ -135,6 +135,43 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     package.scan(Path(dest), {name: files[name]}, 'linux', 'x86_64')
 
+    def test_configuration_and_launcher_drift(self):
+        files = self.plan['files']
+        for name, row in files.items():
+            if row['kind'] not in ('config', 'entry'):
+                continue
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as dest:
+                path = Path(dest) / name[1:]
+                path.parent.mkdir(parents=True)
+                path.write_text('Exec=/tmp/changed\n')
+                path.chmod(0o644)
+                with self.assertRaisesRegex(ValueError, 'differs from shipped'):
+                    package.scan(Path(dest), {name: row}, 'aether', 'x86_64')
+
+    def test_configured_session_and_helper(self):
+        templates = {
+            '/usr/local/share/xsessions/fvwm3.desktop': (
+                'contrib/xsession/fvwm3.desktop.in',
+                {'@bindir@': '/usr/local/bin', '@datadir@': '/usr/local/share'}),
+            '/usr/local/share/fvwm3/FvwmScript-ComExample': (
+                'modules/FvwmScript/Scripts/FvwmScript-ComExample.in',
+                {'@COM_HELPER@': '/usr/local/share/fvwm3/fvwm-script-ComExample'}),
+        }
+        for name, (source, values) in templates.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as dest:
+                path = Path(dest) / name[1:]
+                path.parent.mkdir(parents=True)
+                content = (package.ROOT / source).read_text()
+                for key, value in values.items():
+                    content = content.replace(key, value)
+                path.write_text(content)
+                path.chmod(0o644)
+                files = {name: self.plan['files'][name]}
+                package.scan(Path(dest), files, 'aether', 'x86_64')
+                path.write_text(content.replace('/usr/local/', '/usr/other/'))
+                with self.assertRaisesRegex(ValueError, 'differs from shipped'):
+                    package.scan(Path(dest), files, 'linux', 'x86_64')
+
     def test_mode_cpu_and_members(self):
         path = '/usr/local/bin/fvwm3'
         files = {path: self.plan['files'][path]}

@@ -1,5 +1,63 @@
 # Aether Desktop project tracker
 
+## PORT-01 — distinguish installed manager startup failures
+
+After #516 the integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-manager-startup` from `a75abbf7c`. The
+[cold run](https://github.com/gonz0w/Aether/issues/415#issuecomment-8039099283)
+stopped at manager exit 1. The trace cannot identify which branch ran.
+Use distinct failure statuses for the Aether process build at display
+open, descriptor setup, root, color and image initialization. Preserve
+ordinary exits, cleanup, launch arguments, IPC probe, and successful startup.
+Check the actual Xlib and XCB call sites. Keep guest selection, package
+pins, grants and X.Org changes outside this work.
+
+Require focused rejection tests, linked status and route inspection,
+the matched host loader, local checks and separate review. The lead owns
+one offline pair and host loader run under `builddir/port52-startup` with
+a 1 GiB limit. Allow one correction for an explained fixture failure.
+Keep the pair, logs and any failure evidence through Aether handoff.
+Review disposable caches then. Preserve the earlier installed selection.
+
+The route test failed on the old checks. All 56 focused tests and
+`make check lint` then passed. A C11 harness checked both status mappings.
+The first 206-step build embedded a Git description in both programs.
+Repeating with the archived source layout restored the exact module and
+both notices. Only the manager changed, to 3,749,752 bytes and SHA-256
+`679fd56b80a27a314a806bfb3cd6860ad7d7f16e6da34caff7e41f8d8dd0a4f7`.
+Both builds passed the host traffic and two loader modes with the existing
+clock fixture. Linked branches show statuses 102–106. The old #415 receipt
+correctly rejected the changed manager. No guest ran.
+
+Cam selected reconciliation of [#517](https://github.com/gonz0w/aether-desktop/pull/517)
+with the XCB repair on `codex/52-installed-client-246`. The same lead owns
+the Desktop integration. Keep the repaired selection byte-identical by
+making the diagnostic an explicit process build option. Reuse the repaired
+client overlay, combine the linked route checks and replay the Unix opener.
+Require both builds, exact standard pair and notice matches against
+`02118506`, distinct diagnostic manager statuses, host loader checks,
+focused tests, repository checks and independent review. Aether retains
+its staging, selection and guest gates. Preserve both source worktrees.
+Keep one archived tree, both pairs and logs under `builddir/port52-517`
+through handoff within 1 GiB. Allow one correction for an explained
+fixture failure. Retain failure evidence and review caches at handoff.
+
+The #415 Unix opener replay passed with nonzero automatic storage.
+The first CLI invocation passed a Boolean to the output path check.
+The regression now covers both profiles and rejects output inside the
+process source tree. All 58 Python checks, both native C profiles and
+`make check lint` passed. Both 206-step builds passed the linked route,
+host traffic and two loader checks with the existing clock fixture.
+
+The standard receipt, both programs and both notices match the repaired
+selection exactly. The [pair check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-installed-process-pair)
+accepted the standard build against Origins `626066d5` and payload
+`02118506`. Only the diagnostic manager changed. Its receipt marks the
+option, its linked branches contain statuses 102–106 and the package
+check rejected it with no report. The diagnostic remains available if
+the manager exits again. No guest ran or package selection changed.
+The next installed exchange remains with Aether #415 and #246.
+
 ## PORT-01 — verify the installed package inputs
 
 After [#515](https://github.com/gonz0w/aether-desktop/pull/515) merged,

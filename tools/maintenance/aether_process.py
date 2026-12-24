@@ -112,7 +112,13 @@ def inspect_client(sdk, binary, run):
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
     if binary.name == 'fvwm3':
-        routes.extend([('_XDefaultIOError', '__wrap_ioctl'),
+        xcb_open = 'xcb_connect_to_display_with_auth_info'
+        routes.extend([('main', 'XOpenDisplay'), ('XOpenDisplay', '_XConnectXCB'),
+                       ('_XConnectXCB', 'xcb_connect'), ('xcb_connect', xcb_open),
+                       (xcb_open, '__wrap_connect'), (xcb_open, 'xcb_connect_to_fd'),
+                       ('xcb_connect_to_fd', 'fcntl'),
+                       ('fcntl', 'aether_desktop_socket_fcntl'),
+                       ('_XDefaultIOError', '__wrap_ioctl'),
                        ('fvwm_pipe_cloexec', 'pipe'), ('pipe', 'aefd_context_pipe'),
                        ('executeModuleDesperate', 'fork'), ('fork', '_Fork'),
                        ('_Fork', '__aether_fork_stage'), ('_Fork', '__post_Fork'),

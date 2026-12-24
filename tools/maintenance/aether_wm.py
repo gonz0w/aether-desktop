@@ -24,7 +24,7 @@ from source import file_identity
 # Aether's desktop mapping adapter works before pthread initialization and
 # reads the rebound memory grant after single-threaded fork.
 DESKTOP_RUNTIME = 'bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286'
-CLIENTS = '5b1a0bd79f441e949bc758a5885cf83261b6751f025dc85d5d6f5cecff6588e7'
+CLIENTS = '491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411'
 COMPILER_RT = 'dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229'
 BUILTINS = ('udivti3', 'udivmodti4', 'ashlti3')
 TARGETS = {
@@ -55,7 +55,7 @@ def extract_runtime(archive, support, notice):
         raise ValueError('missing compiler-rt inputs')
 
 
-def cross_file(work, tools, sdk, runtime, clients, run, extra=()):
+def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False):
     support = work / 'support'
     stage = sdk / 'stage'
     # SDK first even on a case-insensitive host where the source directory
@@ -70,6 +70,8 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=()):
     if extra:
         flags += ['-DAETHER_DESKTOP_IPC',
                   '-I' + str(support / 'process' / process.SERVICE)]
+        if startup_diagnostics:
+            flags.append('-DAETHER_STARTUP_DIAGNOSTICS')
     (support / 'config.h').write_text('/* Standalone TLS word only. */\n')
 
     def compile_one(source):
@@ -122,7 +124,10 @@ debug = false
     return path
 
 
-def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
+def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
+          startup_diagnostics=False):
+    if startup_diagnostics and not process_sources:
+        raise ValueError('--startup-diagnostics requires --process-sources')
     tools = deps.sdk_tools(sdk)
     runtime_pin = DESKTOP_RUNTIME if process_sources else deps.RUNTIME
     deps.verify(runtime, runtime_pin)
@@ -148,7 +153,8 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
 
     extra = (process.compile_client(process_sources, support, sdk, tools, run)
              if process_sources else [])
-    cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra)
+    cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra,
+                       startup_diagnostics=startup_diagnostics)
     options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
                'freetype', 'xrender', 'xfixes', 'xcursor']
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
@@ -196,6 +202,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None):
         files[path] = dict(mode=mode, **file_identity(dest))
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.CLIENT} if process_sources else {}),
+            **({'startup_diagnostics': True} if startup_diagnostics else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),
             'meson': run(['meson', '--version'], True).strip(),
@@ -208,15 +215,21 @@ def main():
         parser.add_argument('--' + option, required=True, type=Path)
     parser.add_argument('--process-sources', type=Path,
                         help='opt in to the pinned Aether desktop process client')
+    parser.add_argument('--startup-diagnostics', action='store_true',
+                        help='distinguish process manager startup failures by exit status')
     args = parser.parse_args()
+    if args.startup_diagnostics and not args.process_sources:
+        parser.error('--startup-diagnostics requires --process-sources')
     try:
         inputs = [p.resolve() for p in (args.sdk, args.runtime, args.clients,
                                         args.compiler_rt)]
+        protected = [*inputs, inputs[1].parent]
         selected = {}
         if args.process_sources:
             selected['process_sources'] = args.process_sources.resolve()
-        if any(args.output.resolve().is_relative_to(p)
-               for p in [*inputs, inputs[1].parent, *selected.values()]):
+            protected.append(selected['process_sources'])
+            selected['startup_diagnostics'] = args.startup_diagnostics
+        if any(args.output.resolve().is_relative_to(p) for p in protected):
             raise ValueError('keep output outside the SDK, clients and runtime')
         with fresh_output(args.output, ROOT) as out:
             with tempfile.TemporaryDirectory(dir=out.parent) as work:

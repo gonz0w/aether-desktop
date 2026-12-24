@@ -23,9 +23,9 @@ from source import file_identity
 # Hash of the six-library sysroot inventory, independent of host tool paths
 # and the three probe files. Never consume a host-generated .pc or header.
 OVERLAY = 'a1b982a28a66afb4ce35e18704caa642f542945b584ed0c376f46c9ebefae31d'
-# Aether #247 client builder at 523bce1f12cc7ea7aaf622baafe5655fa6212c15.
+# Aether #247 client builder with the #415 Unix address fix.
 RECIPE = {
-    'build.py': '90f17a42b7930610a7f73e4207b2952d3cac80efce87adc80794b7239fe2bfec',
+    'build.py': 'a1fe1dd990112e82d548bdf0b8d22e426493ababf6f3cea13dc6080c5edb857b',
     'authority.c': '863619f54cce847efb3cc26f7f33a0fc6228459aaf05647896c63cdf6364daca',
     'xcb-link.c': 'fea3fe3d3366bf50e9c0d8d3479b1e9345b53bb011f5f61ec7a506c7b0ce93fd',
 }

@@ -88,6 +88,15 @@ ssize_t read(int fd, void *data, size_t length)
 int main(void)
 {
 	char buffer[sizeof(record) - 1] = {0};
+
+	for (int stage = 102; stage <= 106; ++stage)
+	{
+#ifdef AETHER_STARTUP_DIAGNOSTICS
+		assert(fvwm_startup_failure_status(stage) == stage);
+#else
+		assert(fvwm_startup_failure_status(stage) == 1);
+#endif
+	}
 	for (mode = 0; mode <= 4; ++mode)
 	{
 		calls = 0;

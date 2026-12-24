@@ -1,5 +1,34 @@
 # Aether Desktop project tracker
 
+## PORT-01 — inspect the native measurement runtime stage
+
+After [#518](https://github.com/gonz0w/aether-desktop/pull/518), the
+integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-measurement-runtime` from `3e521147e`. Reuse the retained
+build for a private Meson runtime-tag install. The measurement profile
+disables manuals and has 100 declared destinations. Keep the existing
+134-path full and runtime-only checks strict. Add an explicit inspection
+of the 15 static C programs and one Perl script for this profile.
+Require exact Meson metadata, modes, paths and machine checks, rejection
+tests, comparison against #518, local checks and independent review.
+Do not activate the stage, change package pins or claim target execution.
+
+The lead owns one offline stage and receipts in
+`builddir/port52-measurement-runtime` up to 96 MiB through review and
+handoff. No rebuild. Allow one explained fixture correction and retain
+failures. Go, manuals, the installed launch and guest remain separate.
+
+The [measurement inspection](../tools/maintenance/AETHER-PACKAGING.md#inspect-the-aether-measurement-runtime)
+matched all 100 declarations, 14 dependency versions and 16 runtime
+members (27,933,857 bytes). The 15 C hashes matched #518. The script
+expects `/usr/bin/perl`. Both standard profiles still refused the missing
+manuals. A new negative case caught acceptance of a shared object without
+a loader. The corrected profile requires EXEC. All 63 focused tests and
+`make check lint` passed. The receipt SHA-256 is
+`e8aa22cb9bba9bdaaeaa8112491844bdc9b90b6bdb6be4d72ebee73d206f3728`.
+Keep #52 open for Aether #411's target Go helpers, the full installation
+and Aether #415 and #246's reviewed service exchange.
+
 ## PORT-01 — measure native C package coverage
 
 After [#517](https://github.com/gonz0w/aether-desktop/pull/517) merged at

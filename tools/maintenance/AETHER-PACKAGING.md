@@ -117,6 +117,35 @@ A native stage requires a real cross file selecting `host_machine`, compiler,
 sysroot and pkg-config paths. Obtain those settings from the Aether SDK
 owner before attempting the cross build.
 
+### Inspect the Aether measurement runtime
+
+The [native C measurement](../../dev-docs/verification/PORT-01-C-2026-12-24.md)
+retains a separate Aether x86_64 build directory. To inspect its runtime tag,
+set `work` to that absolute build path and `stage` to a fresh absolute
+directory. Keep the stage private and inactive. Put an Aether-capable
+`readelf` on `PATH`. The recorded inspection used the pinned SDK's
+`llvm-readelf` through a local `readelf` symlink.
+
+Run the commands from the Desktop source root.
+
+```sh
+meson install -C "$work" --no-rebuild --tags runtime --destdir "$stage"
+python3 -B tools/maintenance/aether_package.py inspect \
+    --build "$work" --destdir "$stage" --measurement-runtime
+```
+
+This profile requires `mandoc=false`, `default_library=static` and
+`prefer_static=true`. It checks the 100 Meson install declarations without
+manuals and the exact runtime stage of 15 C programs and one Perl script.
+The C programs must have no dynamic dependencies. The standard full and
+`--runtime-only` inspections retain their manual requirements. Do not
+combine `--measurement-runtime` with `--runtime-only` or
+`--linux-development`.
+
+This inspection does not establish runtime or ABI compatibility, package
+qualification, or the provenance of process-enabled images. It does not
+authorize execution of the staged programs.
+
 ## Prepare the C image and font overlay
 
 Use the candidate native musl SDK and UTC v3 runtime selected by

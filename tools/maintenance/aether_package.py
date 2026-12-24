@@ -275,9 +275,10 @@ def go_info(path, package, system, arch):
     return dict(settings, version=version)
 
 
-def linkage(path, system, library=None):
+def linkage(path, system, library=None, static=False):
     text = tool(['readelf', '-W', '-h', '-l', '-d', str(path)])
-    if not re.search(r'^\s*Type:\s+(EXEC|DYN)\b', text, re.M):
+    image_type = re.search(r'^\s*Type:\s+(EXEC|DYN)\b', text, re.M)
+    if not image_type or (static and image_type.group(1) != 'EXEC'):
         raise ValueError(f'{path}: expected executable ELF')
     if library:
         if (not re.search(r'^\s*Type:\s+DYN\b', text, re.M)
@@ -300,6 +301,9 @@ def linkage(path, system, library=None):
     if system == 'aether' and any('ld-linux' in lib or lib == 'libc.so.6'
                                   for lib in loaders + needed):
         raise ValueError(f'{path}: unexpected Linux loader or libc')
+    if static and (needed or 'Requesting program interpreter:' in text
+                   or re.search(r'^\s*INTERP\b', text, re.M)):
+        raise ValueError(f'{path}: expected static ELF without interpreter or libraries')
     return {'interpreter': loaders[0] if loaders else None, 'needed': sorted(needed)}
 
 
@@ -332,7 +336,7 @@ def staged_paths(stage, files):
     return found
 
 
-def scan(stage, files, system, cpu):
+def scan(stage, files, system, cpu, static=False):
     found = staged_paths(stage, files)
     arch = CPUS[cpu][1]
     result = {}
@@ -341,7 +345,7 @@ def scan(stage, files, system, cpu):
         kind = entry['kind']
         if kind in ('go', 'c'):
             check_machine(path, cpu)
-            entry.update(linkage(path, system))
+            entry.update(linkage(path, system, static=static))
             if kind == 'go':
                 entry['go'] = go_info(path, entry['go_package'], system, arch)
         elif kind in ('perl', 'shell'):
@@ -536,7 +540,10 @@ def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload
                 payload_sha256=payload_sha256, verified=verified)
 
 
-def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
+def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),
+            measurement_runtime=False):
+    if measurement_runtime and (linux or runtime_only):
+        raise ValueError('measurement runtime requires Aether and its exclusive mode')
     if (sysroot is None) != (not libdirs):
         raise ValueError('supply --sysroot and --libdir together')
 
@@ -556,19 +563,30 @@ def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=()):
             or (not linux and cpu != 'x86_64')):
         raise ValueError(f'expected {system} host for selected package profile')
     options = unique_keys((row['name'], row['value']) for row in metadata('buildoptions'))
-    for name, value in OPTIONS.items():
+    expected_options = dict(OPTIONS)
+    if measurement_runtime:
+        expected_options.update(mandoc=False, default_library='static', prefer_static=True)
+    for name, value in expected_options.items():
         if type(options.get(name)) is not type(value) or options[name] != value:
             raise ValueError(f'Meson option {name} must be {value!r}')
     receipt = plan()
+    destinations = receipt['files']
+    if measurement_runtime:
+        destinations = {name: row for name, row in destinations.items()
+                        if row['kind'] != 'manual'}
+        receipt['options'] = {name: options[name] for name in expected_options}
     installed = metadata('installed')
-    if not isinstance(installed, dict) or sorted(installed.values()) != sorted(receipt['files']):
+    if not isinstance(installed, dict) or sorted(installed.values()) != sorted(destinations):
         raise ValueError('Meson install destinations differ from package plan')
     receipt['observed'] = {
         'system': system, 'cpu': cpu, 'development_only': linux,
-        'runtime_only': runtime_only, 'c_versions': c_versions(metadata('dependencies')),
+        'runtime_only': runtime_only or measurement_runtime,
+        'c_versions': c_versions(metadata('dependencies')),
     }
-    files = runtime_files(receipt) if runtime_only else receipt['files']
-    receipt['files'] = scan(stage.absolute(), files, system, cpu)
+    files = runtime_files(receipt) if runtime_only or measurement_runtime else receipt['files']
+    if measurement_runtime:
+        receipt['observed']['measurement_runtime'] = True
+    receipt['files'] = scan(stage.absolute(), files, system, cpu, static=measurement_runtime)
     if sysroot is not None:
         receipt['observed']['library_dirs'] = list(libdirs)
         receipt['libraries'] = libraries(receipt['files'], system, cpu, sysroot, libdirs)
@@ -599,8 +617,11 @@ def main():
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
     check.add_argument('--linux-development', action='store_true')
-    check.add_argument('--runtime-only', action='store_true',
-                       help='check only the incomplete Meson runtime tag')
+    profile = check.add_mutually_exclusive_group()
+    profile.add_argument('--runtime-only', action='store_true',
+                         help='check only the incomplete Meson runtime tag')
+    profile.add_argument('--measurement-runtime', action='store_true',
+                         help='check the static Aether runtime tag without manuals')
     check.add_argument('--sysroot', type=Path, help='audit ELF libraries under this root')
     check.add_argument('--libdir', action='append', default=[],
                        help='absolute library directory on target, in search order')
@@ -618,7 +639,8 @@ def main():
             result = plan()
         else:
             result = inspect(args.build, args.destdir, args.linux_development,
-                             args.runtime_only, args.sysroot, args.libdir)
+                             args.runtime_only, args.sysroot, args.libdir,
+                             measurement_runtime=args.measurement_runtime)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError,
             subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'package inventory: {exc}\n')

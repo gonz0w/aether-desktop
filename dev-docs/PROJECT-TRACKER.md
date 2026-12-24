@@ -1,5 +1,61 @@
 # Aether Desktop project tracker
 
+## PORT-01 — installed X11 setup and first extension query
+
+The integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-installed-x11-exchange` from `7ed10c0a7`. Coordinate with
+[Aether #415](https://github.com/gonz0w/Aether/issues/415#issuecomment-8040313416)
+and [#246](https://github.com/gonz0w/Aether/issues/246). Match the repaired
+manager to the installed selection. Follow XOpenDisplay beyond setup to
+the first extension query and reply in both retained managers. Exercise
+short transfers against a controlled host peer, check the guest evidence,
+run focused and repository checks and require separate review. No change
+to installed bytes, limits or grants. Aether owns the single separately
+reviewed trace pair and stops on the first unexpected result. No duplicate
+boot or retry. The host replay cannot qualify the installed exchange.
+
+The lead owns one private host fixture under `builddir/port52-query`,
+up to 64 MiB through handoff. Keep compact results here. Allow one
+explained fixture correction, stop on unexplained discrepancies and
+preserve failure evidence. Aether retains its own media and cleanup.
+
+The first repaired pair (`fac85617`, payload `02118506`) seeded and
+exported at 110,251 ticks. The cold run timed out at 180 seconds with
+slots 0, 1 and 3 admitted. Manager exit 1 did not recur. No module or Go
+client ran. The [#246 handoff](https://github.com/gonz0w/Aether/issues/246#issuecomment-8040658192)
+records the client-side checks. The new trace stage kept Origins
+`626066d5` and matched the standard #517 pair and both notices. Only
+Xvfb changed among the four programs in payload `c6615386`.
+
+The new manager route test failed before the change. All 67 focused tests
+passed. Both #517 pairs passed the linked checks, including the first
+extension query, flush and queued reply. The host fixture used the pinned
+libxcb and xcb-proto 1.17.0 sources and generated xproto, bigreq and
+xc_misc bindings. It passed an allocated desktop socket to
+`xcb_connect_to_fd`, generated the initial ID and queried the maximum
+request length. The real descriptor and vector adapters used a simulated
+Owner with a synthetic setup reply. After EAGAIN before each reply,
+limits of 16, 7 and 1 byte all yielded 65,535 words without BIG-REQUESTS
+and 262,144 with it. No real server or guest participated in that replay.
+
+The independently reviewed fresh offline 512 MiB pair
+`671eca2776aafa9ad0d7bdb1d8aaa9e2e1c76356118050e7ecdadf2e2ab40619`
+used the four checked images and 146 files. Seed exported with one
+reclaim at tick 102,261 in 1,218.42 wall seconds. Cold started from
+the guarded export. Slot 3 markers 221–237 confirmed Xtrans accept,
+setup output, a five-word QueryExtension, 32 reply bytes and at least
+256 dispatches. The repaired manager progressed beyond X11 setup.
+The cold guest **failed** at the 180-second deadline (180.097495 wall,
+180.096585 monotonic). Only slots 0, 1 and 3 were admitted. No terminal,
+module, Go exchange or cold export. Both guests stopped and were reaped.
+Canaries matched. No retry. Cold serial SHA-256
+`c710acf8949fa32b5ef62fce0c143307dab3fc47239e1e42894bc83e9b3a3073`.
+
+Keep #52 open. Trace normal module discovery before fork. The default
+`Module FvwmMFL` precedes the two installed command-line commands.
+The trace does not identify the final request or prove which FVWM
+startup step ran last. Aether retains #415 and #246 guest authority.
+
 ## PORT-01 — check shipped startup and module configuration
 
 After [#520](https://github.com/gonz0w/aether-desktop/pull/520), the lead

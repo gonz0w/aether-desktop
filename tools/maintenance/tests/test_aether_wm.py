@@ -178,6 +178,30 @@ class NativeManagerTests(unittest.TestCase):
                 self.assertIn(('__wrap_main', 'aether_desktop_socket_restore'),
                               routes)
 
+    def test_display_query_checks_request_and_reply_only_for_manager(self):
+        sdk = self.root / 'sdk'
+        sdk.mkdir()
+        (sdk / 'tools.lock.json').write_text(
+            '{"tools":{"objdump":{"path":"objdump","sha256":"test"}}}')
+        with patch.object(wm.deps, 'verify'), patch.object(
+                wm.process, 'check_routes') as check:
+            for name in ('fvwm3', 'FvwmMFL'):
+                run = Mock()
+                wm.process.inspect_client(sdk, self.root / name, run)
+                routes = check.call_args.args[1]
+                callers = run.call_args.args[0][-2].split('=')[1].split(',')
+                for edge in [
+                        ('XOpenDisplay', 'xcb_get_maximum_request_length'),
+                        ('xcb_prefetch_maximum_request_length', 'xcb_get_extension_data'),
+                        ('xcb_get_extension_data', 'xcb_query_extension'),
+                        ('xcb_query_extension', 'xcb_send_request'),
+                        ('xcb_query_extension_reply', 'xcb_wait_for_reply'),
+                        ('xcb_wait_for_reply', '_xcb_out_flush_to'),
+                        ('_xcb_conn_wait', '_xcb_in_read'),
+                        ('_xcb_in_read', '__wrap_recv')]:
+                    self.assertEqual(edge in routes, name == 'fvwm3', edge)
+                    self.assertEqual(edge[0] in callers, name == 'fvwm3', edge)
+
     def test_process_client_requires_actual_call_sites(self):
         routes = [('pipe', 'aefd_context_pipe'), ('execvp', 'execve')]
         assembly = ('0001 <pipe>:\n  2: callq 0x3 <aefd_context_pipe>\n'

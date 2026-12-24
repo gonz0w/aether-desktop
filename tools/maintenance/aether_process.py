@@ -121,6 +121,24 @@ def inspect_client(sdk, binary, run):
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
     if binary.name == 'fvwm3':
+        # The first extension query uses the normal reply queue, unlike
+        # the blocking setup reader. Check the flush and receive paths too.
+        prefetch = 'xcb_prefetch_maximum_request_length'
+        routes.extend([
+            ('XOpenDisplay', 'xcb_get_maximum_request_length'),
+            ('xcb_get_maximum_request_length', prefetch),
+            (prefetch, 'xcb_get_extension_data'),
+            ('xcb_get_extension_data', 'xcb_query_extension'),
+            ('xcb_query_extension', 'xcb_send_request'),
+            ('xcb_send_request', 'xcb_send_request_with_fds64'),
+            ('xcb_get_extension_data', 'xcb_query_extension_reply'),
+            ('xcb_query_extension_reply', 'xcb_wait_for_reply'),
+            ('xcb_wait_for_reply', '_xcb_out_flush_to'),
+            ('_xcb_out_flush_to', '_xcb_out_send'),
+            ('xcb_wait_for_reply', '_xcb_conn_wait'),
+            ('_xcb_conn_wait', '_xcb_in_read'),
+            ('_xcb_in_read', '__wrap_recv'),
+        ])
         xcb_open = 'xcb_connect_to_display_with_auth_info'
         routes.extend([('main', 'XOpenDisplay'), ('XOpenDisplay', '_XConnectXCB'),
                        ('_XConnectXCB', 'xcb_connect'), ('xcb_connect', xcb_open),

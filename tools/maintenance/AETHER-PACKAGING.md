@@ -407,7 +407,12 @@ Rust 1.98.0 with the `x86_64-unknown-none` target, Zig 0.16.0 and the
 macOS tools listed in Aether's `docs/NATIVE-DESKTOP.md`.
 
 This trial accepts only the installed FvwmMFL path and the six-argument
-module invocation. The client routes descriptor I/O to the native service.
+module invocation. The installed kernel lacks `access(X_OK)`. The process
+build resolves the exact installed FvwmMFL path, or the bare name when
+ModulePath is exactly `/usr/local/libexec/fvwm3/1.1.6`. Other lookups
+retain the usual search. Selection does not grant execution. The client
+validates the arguments and the Owner checks the sealed image and inherited
+pipes. The client routes descriptor I/O to the native service.
 For the earlier separate cold entries see the
 [process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
 For the four-program Aether #246 selection, use client digest

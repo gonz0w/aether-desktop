@@ -26,13 +26,24 @@ int aether_event_pair_ready(void);
 void aether_ipc_mark(unsigned char mark);
 
 #define AETHER_IPC_INHERITED "inherited-444"
-#define AETHER_IPC_MODULE "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL"
+#define AETHER_IPC_MODULE_DIR "/usr/local/libexec/fvwm3/1.1.6"
+#define AETHER_IPC_MODULE AETHER_IPC_MODULE_DIR "/FvwmMFL"
 #define AETHER_IPC_SERVICE "/tmp/f"
 #define AETHER_IPC_REQUEST \
 	"{\"version\":1,\"id\":\"joint-439\",\"method\":\"barrier\"}\n"
 #define AETHER_IPC_REPLY \
 	"{\"reply\":{\"version\":1,\"id\":\"joint-439\",\"status\":\"ok\"," \
 	"\"result\":{\"state\":\"processed\",\"asynchronous_completion\":\"unknown\"}}}"
+
+/* The installed process profile has one packaged module and no access(2).
+ * Select its exact name only. The Owner still decides whether exec is valid. */
+static inline int aether_ipc_module_selected(
+	const char *path, const char *name)
+{
+	return !strcmp(name, AETHER_IPC_MODULE) ||
+		(path && !strcmp(path, AETHER_IPC_MODULE_DIR) &&
+		 !strcmp(name, "FvwmMFL"));
+}
 
 /* Every operation may make a short transfer. Empty reads before the exact
  * record is complete are failures. The Owner schedules both authenticated

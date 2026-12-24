@@ -16,6 +16,9 @@
 #include "config.h"
 #include "fvwm/module_records.h"
 #include "libs/fd_safety.h"
+#ifdef AETHER_DESKTOP_IPC
+#include "libs/aether_ipc_check.h"
+#endif
 #include <errno.h>
 #ifdef HAVE_FCNTL_H
 #include <fcntl.h>
@@ -180,7 +183,17 @@ static fmodule *do_execute_module(
 	{
 		goto err_exit;
 	}
-	arg1 = searchPath(ModulePath, cptr, EXECUTABLE_EXTENSION, X_OK);
+#ifdef AETHER_DESKTOP_IPC
+	if (aether_ipc_module_selected(ModulePath, cptr))
+	{
+		arg1 = fxstrdup(AETHER_IPC_MODULE);
+	}
+	else
+#endif
+	{
+		arg1 = searchPath(
+			ModulePath, cptr, EXECUTABLE_EXTENSION, X_OK);
+	}
 	if (arg1 == NULL)
 	{
 		/* If this function is called in 'desparate' mode this means

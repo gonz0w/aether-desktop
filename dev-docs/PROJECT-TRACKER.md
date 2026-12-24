@@ -1,5 +1,38 @@
 # Aether Desktop project tracker
 
+## PORT-01 — resolve the installed FvwmMFL before fork
+
+After [#522](https://github.com/gonz0w/aether-desktop/pull/522) the lead
+owns [#52](https://github.com/gonz0w/aether-desktop/issues/52) from
+`8405c969d` on `codex/52-installed-module`. The
+[guest](https://github.com/gonz0w/Aether/issues/415#issuecomment-8041473647)
+reached at least 256 X requests without module admission. The normal
+module path calls `access(X_OK)` before fork. In the matched manager
+that invokes operation 0x10015, which Aether 434c9b3 returns as ENOSYS.
+The headless probe already uses the exact installed module path.
+
+Resolve only the existing packaged module in the process build. Preserve
+ordinary searches, command ordering, actual exec validation and Owner
+authority. Require focused positive and refusal tests, linked route
+inspection, cross-build, host traffic and loader, repository checks and
+independent review. No package reselection, extra guest or claim of
+the specific final guest operation. The lead owns one offline overlay,
+archived build, logs and host checks in `builddir/port52-module` up to
+1 GiB through handoff. Allow one explained fixture correction. Preserve
+failures and stop on unexplained differences.
+
+A host harness with the existing `searchPath` and ENOSYS for X_OK
+reproduced the refusal before pipe creation. Both native policy profiles
+then passed the fixed module and mismatch cases. The 206-step cross-build
+produced a 3,749,928-byte manager, SHA-256
+`02043dd2a3ae65857b3e883082b2e3c6719471f41230c06d3c0ba81e73afff16`.
+The module stayed at `252f50c9`. Disassembly confirmed both exact matches
+select the owned path copy at 0x380b48, while other names still call
+`searchPath`. Host traffic and both loader modes passed using the existing
+clock fixture. This unselected pair is not ready for a guest. The installed
+module still treats the Owner endpoint `/tmp/f` as a directory. Resolve
+that separately and coordinate the second StartFunction launch with #246.
+
 ## PORT-01 — installed X11 setup and first extension query
 
 The integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

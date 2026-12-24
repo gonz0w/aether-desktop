@@ -1,5 +1,39 @@
 # Aether Desktop project tracker
 
+## PORT-01 — verify the visible session package and endpoint budget
+
+The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-visible-selection` from `68b6c4cd7`. Coordinate with
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249) on the approved
+separate Origins selection through pkg-mgr. Verify the complete staged
+selection against independent pins and the retained Desktop programs
+and notices. Check the visible owner's ten endpoints, terminal launch
+order, role restrictions and exhaustion evidence. Preserve the existing
+four-program selection and six-endpoint owner.
+
+Require focused positive and rejection tests, the matching stage when
+available, local gates and separate review. Use read-only inputs. The
+lead retains compact receipts and host check logs up to 16 MiB under
+`builddir/port52-visible` through handoff. Stop on unexplained drift.
+Check compact Linux focus and raise with a single read-only MFL
+observer because a second stream exceeds the endpoint budget. Reuse
+the offline terminal lab, retaining up to 32 MiB under
+`builddir/port52-terminal/visible` through handoff within its 1 GiB
+limit. Allow one scene and up to two explained corrections.
+Aether alone owns package edits, guest preflight and the one reviewed
+trial under `zig-out/249-session`, stopping at the first unexpected
+result. No Desktop guest, new grants or expanded resource limits.
+
+The [selection and compact check](verification/PORT-01-TERMINALS-2026-12-24.md#visible-selection-and-single-observer)
+matched all 128 staged files and the retained pair. All 76 Aether
+maintenance tests passed. Aether's host tests covered the ten endpoints
+with both terminals queued after manager acceptance. ModulePath alone
+blocked on manual placement in Linux. Adding automatic placement and
+click focus in the fixture let both shells run with one read-only MFL
+observer. Escape fragments remain visible. Aether stopped before boot
+for the visible launch decision. Keep #52 open for installed acceptance.
+
 ## PORT-01 — check the selected XCB terminal client
 
 The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

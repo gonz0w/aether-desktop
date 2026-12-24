@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -210,7 +211,7 @@ class StageComparison(unittest.TestCase):
         self.reject()
 
 
-class PairVerification(unittest.TestCase):
+class InstalledFixture(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory(prefix='aether-pair-')
         self.addCleanup(temp.cleanup)
@@ -269,6 +270,8 @@ class PairVerification(unittest.TestCase):
         with self.assertRaises((ValueError, OSError)):
             self.verify()
 
+
+class PairVerification(InstalledFixture):
     def test_four_pinned_inputs_without_trusting_build_receipt(self):
         with patch.object(package, 'tool', side_effect=AssertionError('no execution')):
             report = self.verify()
@@ -359,6 +362,205 @@ class PairVerification(unittest.TestCase):
             package.main()
         self.assertNotEqual(error.exception.code, 0)
         self.assertEqual(output.getvalue(), '')
+
+
+class VisibleStageVerification(InstalledFixture):
+    PROGRAMS = {
+        'installed/fvwm3': ('aether-desktop', 'usr/local/bin/fvwm3'),
+        'installed/FvwmMFL': ('fvwm-mfl', 'usr/local/libexec/fvwm3/1.1.6/FvwmMFL'),
+        'installed/Xvfb': ('xvfb-aether', 'usr/libexec/aether/Xvfb'),
+        'installed/go-command-client': ('go-command-client',
+                                        'usr/libexec/aether/go-command-client'),
+        'installed/aether-display': ('aether-display', 'usr/libexec/aether/aether-display'),
+        'installed/aether-terminal': ('aether-terminal', 'usr/local/bin/aether-terminal'),
+    }
+
+    def setUp(self):
+        super().setUp()
+        self.stage_root = self.root / 'selection'
+        self.evidence = self.stage_root / 'desktop-evidence'
+        self.evidence.mkdir(parents=True)
+        self.manifest_path = self.evidence / 'origins.json'
+        self.payload_path = self.evidence / 'payloads.json'
+        self.paths = {}
+        locals_ = {
+            'installed/fvwm3': 'stage/usr/local/bin/fvwm3',
+            'installed/FvwmMFL': 'stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL',
+            'notices/aether/cJSON-LICENSE.txt': 'cJSON-LICENSE.txt',
+            'notices/aether/compiler-rt-LICENSE.TXT': 'compiler-rt-LICENSE.TXT',
+        }
+        for selected in self.manifest['packages']:
+            for row in selected['files']:
+                data = self.candidate.joinpath(locals_[row['input']]).read_bytes()
+                self.stage_file(selected['name'], row, data)
+        for source, (owner, target) in self.PROGRAMS.items():
+            if source not in self.paths:
+                self.add_staged(owner, source, target, executable() + source.encode())
+        self.seal()
+
+    def stage_file(self, owner, row, data):
+        path = self.stage_root / 'stage' / owner / row['path']
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        path.chmod(int(row['mode'], 8))
+        self.paths[row['input']] = path
+
+    def add_staged(self, owner, source, target, data, mode='0755'):
+        selected = next((p for p in self.manifest['packages'] if p['name'] == owner), None)
+        if selected is None:
+            selected = dict(name=owner, version='1', depends=[], files=[])
+            self.manifest['packages'].append(selected)
+        row = dict(input=source, path=target, mode=mode)
+        selected['files'].append(row)
+        self.payload['files'][source] = digest(data)
+        self.stage_file(owner, row, data)
+
+    def verify(self):
+        return package.verify_visible_stage(self.candidate, self.stage_root,
+                                            self.manifest_sha, self.payload_sha)
+
+    def cli(self, manifest_sha=None):
+        return ['aether_package.py', 'verify-visible-stage', '--candidate',
+                str(self.candidate), '--stage-root', str(self.stage_root),
+                '--manifest-sha256', manifest_sha or self.manifest_sha,
+                '--payload-sha256', self.payload_sha]
+
+    def test_exact_visible_programs_and_pair_without_execution(self):
+        with patch.object(package, 'tool', side_effect=AssertionError('no execution')), patch.object(
+                package.subprocess, 'run', side_effect=AssertionError('no execution')):
+            report = self.verify()
+            pair = super().verify()
+        self.assertEqual(report['schema'], 'aether-desktop-visible-stage-v1')
+        self.assertIs(report['qualified'], False)
+        self.assertEqual(report['verified'], pair['verified'])
+        self.assertEqual(report['manifest_sha256'], self.manifest_sha)
+        self.assertEqual(report['payload_sha256'], self.payload_sha)
+        self.assertIs(type(report['file_count']), int)
+        self.assertEqual(report['file_count'], len(self.paths))
+        expected = {source: dict(package=owner, input=source, path='/' + target,
+                    mode='0755', bytes=self.paths[source].stat().st_size,
+                    sha256=self.payload['files'][source])
+                    for source, (owner, target) in self.PROGRAMS.items()}
+        self.assertEqual(report['programs'], expected)
+
+    def test_cli_success_and_bad_pin_without_report(self):
+        with patch.object(sys, 'argv', self.cli()), patch.object(
+                sys, 'stdout', io.StringIO()) as output:
+            package.main()
+        self.assertEqual(json.loads(output.getvalue()), self.verify())
+        with patch.object(sys, 'argv', self.cli('0' * 64)), patch.object(
+                sys, 'stdout', io.StringIO()) as output, patch.object(
+                sys, 'stderr', io.StringIO()), self.assertRaises(SystemExit) as error:
+            package.main()
+        self.assertNotEqual(error.exception.code, 0)
+        self.assertEqual(output.getvalue(), '')
+
+    def test_additional_notice_is_counted_and_verified(self):
+        source = 'notices/aether-terminal/COPYING'
+        self.add_staged('aether-terminal', source,
+                        'usr/share/licenses/aether-terminal/COPYING', b'notice\n', '0644')
+        self.seal()
+        report = self.verify()
+        self.assertEqual(report['file_count'], len(self.paths))
+        self.assertEqual(set(report['programs']), set(self.PROGRAMS))
+        self.paths[source].write_bytes(b'changed\n')
+        self.reject()
+
+    def test_each_program_has_exact_owner_path_input_and_mode(self):
+        for source, (owner, _) in self.PROGRAMS.items():
+            selected = next(p for p in self.manifest['packages'] if p['name'] == owner)
+            row = next(row for row in selected['files'] if row['input'] == source)
+            original = self.paths[source]
+            for field in ('owner', 'path', 'input', 'mode'):
+                with self.subTest(source=source, field=field):
+                    subject = selected if field == 'owner' else row
+                    key = 'name' if field == 'owner' else field
+                    value = subject[key]
+                    subject[key] = '0644' if field == 'mode' else value + '-other'
+                    changed = None
+                    if field == 'owner':
+                        old = self.stage_root / 'stage' / owner
+                        changed = old.with_name(subject[key])
+                        old.rename(changed)
+                    elif field == 'path':
+                        changed = original.with_name(original.name + '-other')
+                        original.rename(changed)
+                    elif field == 'input':
+                        self.payload['files'][subject[key]] = self.payload['files'].pop(value)
+                    else:
+                        original.chmod(0o644)
+                    self.seal()
+                    self.reject()
+                    if changed is not None:
+                        changed.rename(old if field == 'owner' else original)
+                    elif field == 'input':
+                        self.payload['files'][value] = self.payload['files'].pop(subject[key])
+                    else:
+                        original.chmod(0o755)
+                    subject[key] = value
+                    self.seal()
+
+    def test_headless_pair_remains_valid_but_visible_selection_rejects_it(self):
+        for source in ('installed/aether-display', 'installed/aether-terminal'):
+            owner, _ = self.PROGRAMS[source]
+            self.manifest['packages'] = [p for p in self.manifest['packages']
+                                         if p['name'] != owner]
+            del self.payload['files'][source]
+            shutil.rmtree(self.stage_root / 'stage' / owner)
+        self.seal()
+        self.assertFalse(super().verify()['qualified'])
+        self.reject()
+
+    def test_extra_selected_or_orphan_executable_is_rejected(self):
+        path = self.stage_root / 'stage/aether-terminal/usr/local/bin/unlisted'
+        path.write_bytes(executable())
+        path.chmod(0o755)
+        self.reject()
+        path.unlink()
+        self.add_staged('aether-terminal', 'installed/extra',
+                        'usr/local/bin/extra', executable())
+        self.seal()
+        self.reject()
+
+    def test_candidate_and_each_staged_member_must_match(self):
+        for name in ('stage/usr/local/bin/fvwm3', 'cJSON-LICENSE.txt'):
+            path = self.candidate / name
+            data = path.read_bytes()
+            path.write_bytes(data + b'drift')
+            self.reject()
+            path.write_bytes(data)
+        for source, path in self.paths.items():
+            with self.subTest(source=source):
+                data = path.read_bytes()
+                path.write_bytes(data + b'drift')
+                self.reject()
+                path.write_bytes(data)
+
+    def test_non_elf_program_even_with_matching_digest_is_rejected(self):
+        source = 'installed/aether-terminal'
+        self.paths[source].write_bytes(b'not ELF\n')
+        self.payload['files'][source] = digest(b'not ELF\n')
+        self.seal()
+        self.reject()
+
+    def test_stage_mode_link_missing_file_and_pins_are_checked(self):
+        source = 'installed/aether-display'
+        path = self.paths[source]
+        path.chmod(0o644)
+        self.reject()
+        path.chmod(0o755)
+        stored = self.root / 'stored-display'
+        path.rename(stored)
+        self.reject()
+        path.symlink_to(stored)
+        self.reject()
+        path.unlink()
+        stored.rename(path)
+        for field in ('manifest_sha', 'payload_sha'):
+            original = getattr(self, field)
+            setattr(self, field, '0' * 64)
+            self.reject()
+            setattr(self, field, original)
 
 
 if __name__ == '__main__':

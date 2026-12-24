@@ -308,7 +308,9 @@ compiler-rt source as above. Set `os_src` to the absolute path of the public
 Aether checkout at [8e58516](https://github.com/gonz0w/Aether/commit/8e58516fdcd9838de9cbf69e17e6cc6e1fc81ced).
 Set `process_stage` to a fresh absolute output path. To reproduce the
 [#52 pair](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551),
-use `$PWD/builddir/port52-installed/candidate` from a clean source root.
+use `$PWD/builddir/port52-installed/candidate` from a clean source archive
+or a linked worktree. The version script emits `released` in both layouts.
+In a checkout with a `.git` directory it can embed a Git description instead.
 Changing the output depth can change source paths embedded in the manager.
 The SDK must include
 its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
@@ -333,6 +335,23 @@ python3 -B tools/maintenance/aether_wm.py \
 The recorded loader check used the Aether test fixture with the missing
 `total_ticks` constant set to zero. If the unmodified loader fails to compile,
 report that separately from a failure to admit either image.
+
+The Aether process build reports these manager startup failures as exit
+statuses. Status 101 is the existing RandR initialization failure.
+
+| Status | Observed failure |
+| --- | --- |
+| 102 | `XOpenDisplay` returned no display |
+| 103 | Setting close-on-exec on the X descriptor failed. This check is present only with `HAVE_X11_FD`. |
+| 104 | The root window was `None` |
+| 105 | Allocating visual black and white colors failed |
+| 106 | Initializing asynchronous image loading failed |
+
+These statuses identify the branch reached. They do not establish the
+underlying cause. Other statuses, including 1, can have multiple causes.
+Linked Xlib and XCB call-site checks do not establish a successful display
+handshake. Preserve the run evidence and use the applicable guest review
+and execution limits before another attempt.
 
 The process build verifies the desktop runtime pin and checks that
 `aether_wait_syscall` calls `getauxval` in both installed binaries.

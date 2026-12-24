@@ -109,7 +109,15 @@ class NativeManagerTests(unittest.TestCase):
         with patch.object(wm.deps, 'verify'), patch.object(
                 wm.process, 'check_routes') as check:
             for app, expected in [
-                ('fvwm3', {('_XDefaultIOError', '__wrap_ioctl'),
+                ('fvwm3', {('main', 'XOpenDisplay'),
+                           ('XOpenDisplay', '_XConnectXCB'),
+                           ('_XConnectXCB', 'xcb_connect'),
+                           ('xcb_connect', 'xcb_connect_to_display_with_auth_info'),
+                           ('xcb_connect_to_display_with_auth_info', '__wrap_connect'),
+                           ('xcb_connect_to_display_with_auth_info', 'xcb_connect_to_fd'),
+                           ('xcb_connect_to_fd', 'fcntl'),
+                           ('fcntl', 'aether_desktop_socket_fcntl'),
+                           ('_XDefaultIOError', '__wrap_ioctl'),
                            ('module_input_execute', 'execute_function'),
                            ('CMD_Send_Reply', 'SendName'),
                            ('fvwm_aether_ipc_check', '__wrap_stat'),

@@ -1,5 +1,42 @@
 # Aether Desktop project tracker
 
+## PORT-01 — coordinate the installed session with serial Zsh
+
+The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-serial-handoff` from `eca09b477`. Keep Desktop pinned to
+`2e33218b5d92f0536dcf85307ea91d6a11e504c0` for
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249). Reuse the verified
+129-file selection and packed manager record. Preserve the original
+checkout, binaries and notices. No package changes or Desktop guest.
+
+Review the serial-first memory evidence, the single filesystem
+owner and the handoff of the six selected programs. Distinguish the
+host planner from boot integration. Aether owns OS changes and the
+one seed and cold run after independent review. Cam allows corrected
+source lookups. Stop on the first unexpected build, test, review or
+guest result. Record the evidence reached and remaining acceptance.
+Require local gates and separate review for the Desktop handoff.
+Keep the existing reports under `builddir/port52-visible` within
+16 MiB through handoff. Aether retains guest and preflight artifacts.
+
+The initial AF07 assumption failed contract review. Cam approved
+resuming with one AF09 provider, the existing serial `/pkg` and
+`/home` grants and no new root grant. Resolve the six selected roles
+inside the provider and check compatibility with the seeded pool
+before guest review. The existing stop and review gates still apply.
+
+The [serial handoff evidence](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md)
+records two host planner cases and the six verified program identities.
+The actual 352-byte role manifest matched the Desktop reference and
+the manager arguments remained identical. Aether's three modeled
+provider tests, nine controls and five program tests passed.
+Native review then stopped on unsafe digest calls in the policy
+crate. The initial host checks did not enforce that production
+restriction. No native build or guest ran at this checkpoint.
+Keep #52 open for the bridge correction, seeded pool, live memory
+mapping, graphical input and shells, serial handback and export.
+
 ## PORT-01 — check the revised visible stage and manager record
 
 The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

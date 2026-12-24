@@ -1,0 +1,261 @@
+{
+  "clients": "491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411",
+  "compiler_rt": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+  "files": {
+    "/usr/local/bin/fvwm-root": {
+      "bytes": 1453880,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-root",
+      "sha256": "9701556a40ca7f2d40eec64ae981291b24b2ec9fdc03c8d9388b96a9dedebda9"
+    },
+    "/usr/local/bin/fvwm3": {
+      "bytes": 3713112,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "fvwm3",
+      "sha256": "8998118b2d2acd4e0b3c8ef38ca6756b54a2becdc3049f73d35edfa8a2dab3a7"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmAnimate": {
+      "bytes": 1499328,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmAnimate/FvwmAnimate",
+      "sha256": "a540ac08c2be1925ea1a5143a5b217b1ccb911fc5e60f03344781ec9f623a0e1"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmAuto": {
+      "bytes": 71008,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": true
+      },
+      "product": "modules/FvwmAuto/FvwmAuto",
+      "sha256": "2c0d7b841e558eddb0a07b6ea61e41e7f826241e482e042576277bc7cade0480"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmBacker": {
+      "bytes": 1225496,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmBacker/FvwmBacker",
+      "sha256": "31a9c888ade02b61210bd5ec004449e835d7124f88eb6c8bb024811f69c93e68"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+      "bytes": 2863296,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmButtons/FvwmButtons",
+      "sha256": "b678c7077bcf10d61cc36ad77e63425cd31e01e377def8759d2c25577a6997c8"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmEvent": {
+      "bytes": 75280,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": true
+      },
+      "product": "modules/FvwmEvent/FvwmEvent",
+      "sha256": "f492931f3d8ab80d2e2c273345e38ef1b59596e6a6b6c8e2c5175296246e9554"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmForm": {
+      "bytes": 2977176,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmForm/FvwmForm",
+      "sha256": "0b82abcc54836d6366523c8d956143b042c377a47e4345d125be3d4379c809bb"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmIconMan": {
+      "bytes": 2827696,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmIconMan/FvwmIconMan",
+      "sha256": "0f8a9c74aa2087fdd452c486534724d7b70071806ea5bb16c9952531d1f46afb"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmIdent": {
+      "bytes": 2742120,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmIdent/FvwmIdent",
+      "sha256": "61c4bef4b97bda6359572e67dc20fba1ee2766ea18a4ac13e34e50a51cf77686"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": {
+      "bytes": 305008,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": true
+      },
+      "product": "modules/FvwmMFL/FvwmMFL",
+      "sha256": "70796379f7238218787641bb808b8164b0fed24ba28ea4bca089d7fa7fee2d05"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmPager": {
+      "bytes": 2802488,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmPager/FvwmPager",
+      "sha256": "7296c60a0de38b564138242722d99e5fa2e6372b146ed8424913ecf990d379db"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmPinboard": {
+      "bytes": 2740344,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmPinboard/FvwmPinboard",
+      "sha256": "54a4a0395f26c50d54d39cc907360a22110dc5b28fca7bff6d15fcff599b321d"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmRearrange": {
+      "bytes": 1091536,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmRearrange/FvwmRearrange",
+      "sha256": "8d99fb2c1445d4af8621dd3e51c726d24cd6742c394c16212fa9c04e6f8b3b52"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmScript": {
+      "bytes": 2946184,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmScript/FvwmScript",
+      "sha256": "4a224158c67627a02fb07a1e0668c2b595dab92ffb475914e0798d5e0991fe74"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmTray": {
+      "bytes": 2820224,
+      "parser_acceptance": {
+        "application": false,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "modules/FvwmTray/FvwmTray",
+      "sha256": "6a5356036e0272609f7e5a02be1f87c63937716f363f776477e7a7213f68b5b2"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture": {
+      "bytes": 1096744,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-clipboard-capture",
+      "sha256": "0655f078c8c1f5263d544bc1d4cd50fc04b1e2fde57888831e0790dca61030ef"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture": {
+      "bytes": 1328520,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-desktop-capture",
+      "sha256": "e05cda62faf738e1bbe67912294637b3780723337b61d41eb791c97379444c30"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-file-transfer": {
+      "bytes": 1086792,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-file-transfer",
+      "sha256": "3934890258431d1d78c4dadbcc3906e66789ddd9a3844e31e5fd57c71af24158"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": {
+      "bytes": 1324296,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-image-svg-worker",
+      "sha256": "d97edc96e10376fdf0047972278833ab5db1c5742c60c1f1ee4d0ecec3c790dc"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings": {
+      "bytes": 1063792,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-native-settings",
+      "sha256": "ce87d225193e13e1a89ce0226913dbf2417fa8aec72fb9d19df7b8d06368df22"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus": {
+      "bytes": 31360,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": true
+      },
+      "product": "bin/fvwm-session-bus",
+      "sha256": "14973d8262199b24ca7138657da8b4218ec7f10d6f5b829c28d516bad23dcfab"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal": {
+      "bytes": 28304,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": true
+      },
+      "product": "bin/fvwm-settings-portal",
+      "sha256": "04152cc69107840f916782d014313c6d09f4dd1ba51406ee524dd112f922ffcd"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-startup-launch": {
+      "bytes": 1052272,
+      "parser_acceptance": {
+        "application": true,
+        "desktop": true,
+        "ordinary": false
+      },
+      "product": "bin/fvwm-startup-launch",
+      "sha256": "ca3e0897a6d6c4446ad200aa8e04cfc187be9bae584b09985e0082c293b8991d"
+    }
+  },
+  "meson": "1.9.1",
+  "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+  "parser": {
+    "path": "kernel/native_elf.zig",
+    "sha256": "db8db2fce8ca0f00e1d46faab09aa3239379f0f2036c98999d98f525aed22649",
+    "source": "e9f86d62c68d75e86405e9fb90096aeeb6cf0e91"
+  },
+  "process_client": false,
+  "qualified": false,
+  "runtime": "693518d97acafe99f427cae5b42b5cc7aea7f0e8656c17f185fc8c24a0e06150",
+  "schema": "aether-desktop-c-measurement-v1",
+  "sdk": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+  "source": "6490a3b748f00e3a7a2607e94e627b2066beb3d5",
+  "target": "x86_64-aether",
+  "total_bytes": 39166256
+}

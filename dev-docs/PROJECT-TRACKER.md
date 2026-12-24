@@ -1,5 +1,28 @@
 # Aether Desktop project tracker
 
+## PORT-01 — verify the installed package inputs
+
+After [#515](https://github.com/gonz0w/aether-desktop/pull/515) merged,
+the integration lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-installed-pair-check` from `7449761d1`. The installed manifest
+has a launch ABI and no development plan pin. Keep the development check
+strict. Compare the two staged programs and two notices from the process
+build with the pinned [installed selection](https://github.com/gonz0w/Aether/issues/246#issuecomment-8035404875).
+Check target paths, owners, modes and payload hashes offline. Reject wrong
+pins, misplaced or changed files and wrong launch profiles without a report.
+Require focused tests, a read-only replay of the selected four inputs,
+local checks and separate review. Leave other packages, guest execution,
+license approval and R1 qualification with their existing owners.
+
+The [pair check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-installed-process-pair)
+matched the independent rebuild against both #246 and
+[the later #415 selection](https://github.com/gonz0w/Aether/issues/415#issuecomment-8039099283).
+Both used Origins `626066d5`. Payloads `9241b8c8` and `78debf54` matched all
+four Desktop inputs. A wrong payload pin failed with empty stdout. All 56
+focused tests and `make check lint` passed. The latest guest exited at
+FVWM status 1 before module admission. Trace manager startup and display
+open before any further guest selection. Aether owns the consumed media.
+
 ## PORT-01 — integrate the installed X11 process client
 
 After [#512](https://github.com/gonz0w/aether-desktop/pull/512) merged,

@@ -395,6 +395,36 @@ The headless diagnostic admits only its selected commands because it has no
 display context. General clients, Go, graphical startup and release
 qualification retain separate acceptance.
 
+### Verify the installed process pair
+
+Compare the process build's two staged programs and two notices with the
+installed selection before handing them off. Use a private, stationary
+`process_stage` from the build above. Set `manifest` and `payload` to the
+installed Origins manifest and payload receipt. Set `manifest_sha` and
+`payload_sha` to their independently reviewed SHA-256 digests. The
+[Aether #246 selection](https://github.com/gonz0w/Aether/issues/246#issuecomment-8035404875)
+records one such pair of digests. Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-pair \
+    --candidate "$process_stage" --manifest "$manifest" \
+    --manifest-sha256 "$manifest_sha" --payload "$payload" \
+    --payload-sha256 "$payload_sha"
+```
+
+The command checks the installed launch profile and the selected files'
+package owners, target paths, modes and hashes. On success it prints a JSON
+report with `qualified: false`. It checks the staged `fvwm3` and `FvwmMFL`
+and the cJSON and compiler runtime notices. It does not execute those files
+or verify the build receipt. Other packages, license approval, guest behavior
+and release qualification need their own checks.
+
+If the command fails, read its diagnostic and check the selected manifest,
+independent pins and candidate paths. Restore the intended inputs or rebuild
+in a fresh output directory before retrying. A failure produces no report.
+Use `compare-stage` above for a development package tree and its Desktop
+plan pin. The installed launch manifest has a different contract.
+
 ## Aether handoff
 
 Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)

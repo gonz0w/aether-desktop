@@ -1,5 +1,64 @@
 # Aether Desktop project tracker
 
+## PORT-01 — controlled export and two graphical shells
+
+The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+from `f4993856b` on `codex/52-terminal-session`. Coordinate the existing
+[Aether #415](https://github.com/gonz0w/Aether/issues/415) controlled
+shutdown with [#246](https://github.com/gonz0w/Aether/issues/246).
+Verify the pinned pair, Go result, ordered stops, five reclaims and
+cold export against Aether's evidence. Aether alone owns the single
+shutdown trial under `zig-out/415-shutdown`. Stop on unexpected results.
+
+Prepare the Desktop side of the visible handoff independently. Use a
+private Linux Xvfb with real FVWM, one default FvwmMFL and two xterms
+running interactive Zsh. Require distinct managed window identities
+and matching module notifications, keyboard input to each shell and
+continued use after one closes. Preserve the installed package, seat
+authority and serial recovery. No OS edits, new Aether run or native
+qualification. Require local checks, focused nested X and separate
+review. The lead retains a private offline build, logs and evidence in
+`builddir/port52-terminal` up to 1 GiB through handoff. Limit the Linux
+lab to two CPUs, 2 GiB RAM and 15 minutes per build or fixture, one
+build and one focused run with up to two explained fixture corrections
+per step. Stop on repeated unexplained failures.
+
+The installed Xvfb source selects 320×240 with built-in fonts. The
+initial Linux 1280×800 scene cannot establish whether two windows fit
+there. Check both frame rectangles in one final two-size run against
+the same binaries. Retain both captures, replay each event stream with
+Aether's host Go parser and stop on a failed layout. This checks test
+geometry only. Preserve normal workstation sizing.
+
+The [Linux two-shell checkpoint](verification/PORT-01-TERMINALS-2026-12-24.md)
+passed with Zsh 5.9.2 after moving the build from the case-insensitive
+mount to private Linux storage. The initial scene subscribed before
+selecting read-only mode. The corrected fixture checks the Go client's
+order and both retirements. Both final sizes passed the frame checks,
+keyboard and survivor tests, visual review and host Go parser replay.
+The Linux fixture does not wait for module exit. Keep native display,
+input, PTY and shell admission with Aether's session owners.
+
+**Controlled shutdown and cold pool export passed.** The Aether owner
+consumed one reviewed 512 MiB pair
+`d8188fc1abb99704b9a41eaf33124aa68ef64ddbcf3201107f70817752fefb87`.
+The four installed images and 146-file snapshot matched #525. The lead
+checked the staged hashes, package pins, claim, both serial hashes,
+results and export chain. Seed exported in 1,149.552 wall seconds and
+halted at tick 98,619. Cold passed in 111.464 seconds under the existing
+180-second limit. Xvfb reached markers 221–237. The Go client exited
+zero at tick 9,949. Sys-init stopped the manager, module and Xvfb
+with kind 3, detail 143. Slots 2, 3, 4 and 1 were reclaimed in order.
+The filesystem exited zero at tick 10,526. Slot 0 was reclaimed and
+the guest halted at tick 10,528 with five reclaims and block pass.
+
+The cold export started from the seed's stopped identity and matched
+the final stopped disk SHA-256
+`4e47b64cb68267ff3740d04e6773ef36f6f16156a83f02596c194e95fd4efff3`.
+Outside-region canaries matched. No retry, cooperative Quit or reopen
+of this final export. Keep #52 open for the native visible session,
+saved preference and home file after reboot, and serial recovery.
+
 ## PORT-01 — check installed display initialization
 
 After #525 the lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

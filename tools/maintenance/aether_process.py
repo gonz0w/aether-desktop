@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+import re
 
 import aether_c_deps as deps
 
@@ -85,15 +86,22 @@ def compile_client(root, support, sdk, tools, run):
 
 
 def check_routes(assembly, routes):
-    """Require references at the calling function, not just linked symbols."""
+    """Check pinned x86_64 objdump output, including folded tail calls."""
+    direct = re.compile(r'\s*[0-9a-f]+:\s+(?:callq?|jmpq?)\s+0x[0-9a-f]+ '
+                        r'<([^>+]+)(?:\+0x[0-9a-f]+)?>')
+    # musl passes main as the first argument to __libc_start_main.
+    callback = re.compile(r'\s*[0-9a-f]+:\s+leaq\s+-?0x[0-9a-f]+\(%rip\), '
+                          r'%rdi\s+# 0x[0-9a-f]+ <__wrap_main>')
     missing = set(routes)
     caller = None
     for line in assembly.splitlines():
         if line.endswith('>:') and ' <' in line:
             caller = line.split(' <', 1)[1][:-2]
-        elif line.endswith('>') and ' <' in line:
-            target = line.rsplit(' <', 1)[1][:-1].split('+', 1)[0]
-            missing.discard((caller, target))
+        elif caller == '_start_c' and callback.fullmatch(line):
+            missing.discard((caller, '__wrap_main'))
+        elif match := direct.fullmatch(line):
+            if (caller, match[1]) != ('_start_c', '__wrap_main'):
+                missing.discard((caller, match[1]))
     if missing:
         raise ValueError(f'missing native client references: {sorted(missing)}')
 
@@ -105,7 +113,8 @@ def inspect_client(sdk, binary, run):
     tool = Path(lock['path'])
     deps.verify(tool, lock['sha256'])
     routes = [('aether_wait_syscall', 'getauxval'),
-              ('_start_c', '__wrap_main'), ('__wrap_main', 'aefd_shell_start'),
+              ('_start_c', '__wrap_main'), ('_start_c', '__libc_start_main'),
+              ('__wrap_main', 'aefd_shell_start'),
               ('__wrap_main', 'aefd_shell_ready'), ('__wrap_main', 'main'),
               ('__wrap_main', 'aether_desktop_socket_restore'),
               ('__wrap_close', '__wrap___aether_io'),
@@ -117,6 +126,13 @@ def inspect_client(sdk, binary, run):
                        ('_XConnectXCB', 'xcb_connect'), ('xcb_connect', xcb_open),
                        (xcb_open, '__wrap_connect'), (xcb_open, 'xcb_connect_to_fd'),
                        ('xcb_connect_to_fd', 'fcntl'),
+                       ('xcb_connect_to_fd', '_xcb_out_send'),
+                       ('_xcb_out_send', '_xcb_conn_wait'),
+                       ('_xcb_conn_wait', '__wrap_poll'),
+                       ('_xcb_conn_wait', '__wrap_writev'),
+                       ('xcb_connect_to_fd', '_xcb_in_read_block'),
+                       ('_xcb_in_read_block', '__wrap_recv'),
+                       ('_xcb_in_read_block', '__wrap_poll'),
                        ('fcntl', 'aether_desktop_socket_fcntl'),
                        ('_XDefaultIOError', '__wrap_ioctl'),
                        ('fvwm_pipe_cloexec', 'pipe'), ('pipe', 'aefd_context_pipe'),

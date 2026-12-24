@@ -1,5 +1,36 @@
 # Aether Desktop project tracker
 
+## PORT-01 — trace the installed X11 setup request and reply
+
+The integration lead resumes [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+from `55c5fcf74` on `codex/52-xcb-setup-routes`. The last
+[cold trace](https://github.com/gonz0w/Aether/issues/415#issuecomment-8039099283)
+ends with manager status 1 before module admission. Check both retained
+#517 pairs through XCB setup send, wait, receive and reply polling.
+Distinguish direct calls and tail jumps from address references, preserving
+musl's startup callback. Require negative fixtures, pinned disassembly,
+receipt hashes, local checks and separate review. Reuse existing files
+read-only with in-memory inspection. Stop on unexplained route differences.
+No package selection, guest retry, new grants or live handshake claim.
+
+The original pinned libxcb 1.17.0 Unix opener reproduced a failure on
+the host. A temporary copy of Aether's `test_xcb_display_connect` fixture
+recorded the result, errno and service call count around `__wrap_connect`.
+With Clang `-ftrivial-auto-var-init=pattern` the original returned EINVAL
+before any connect request. With zero fill it reached the fake service.
+The #517 overlay's opener reached the service exactly once under both
+fills and the fixture checked the mapped `/tmp/X0` path. This isolates a
+padding-dependent failure mode. The failed guest's stack bytes are unknown.
+
+The old route check accepted five incorrect instruction variants. After
+the fix all 64 focused tests passed. The pinned SDK objdump confirmed
+both retained #517 managers call through the XCB setup writev, recv and
+poll wrappers. Both managers and both modules matched their receipts
+and passed the startup callback and remaining route checks. No binaries
+changed. Keep #52 open for the separately reviewed installed exchange
+under [Aether #415](https://github.com/gonz0w/Aether/issues/415) and
+[Aether #246](https://github.com/gonz0w/Aether/issues/246).
+
 ## PORT-01 — inspect the native measurement runtime stage
 
 After [#518](https://github.com/gonz0w/aether-desktop/pull/518), the

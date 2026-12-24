@@ -166,9 +166,18 @@ class NativeManagerTests(unittest.TestCase):
                            ('_XDefaultIOError', '__wrap_ioctl'),
                            ('module_input_execute', 'execute_function'),
                            ('CMD_Send_Reply', 'SendName'),
+                           ('CMD_Quit', 'Done'),
+                           ('Done', 'XCloseDisplay'),
+                           ('Done', 'module_kill_all'),
+                           ('module_kill_all', 'module_cleanup'),
+                           ('module_cleanup', 'module_destroy'),
+                           ('module_destroy', '__wrap_close'),
                            ('fvwm_aether_ipc_check', '__wrap_stat'),
                            ('fvwm_aether_ipc_check', '__wrap_socketpair')}),
                 ('FvwmMFL', {('evbuffer_read', '__wrap_ioctl'),
+                             ('main', 'bufferevent_free'),
+                             ('main', 'evconnlistener_free'),
+                             ('main', 'event_base_free'),
                              ('main', 'event_base_new_with_config'),
                              ('__wrap_evsig_init_', 'evsig_init_'),
                              ('main', '__wrap_chmod'),
@@ -193,6 +202,20 @@ class NativeManagerTests(unittest.TestCase):
                 routes = check.call_args.args[1]
                 callers = run.call_args.args[0][-2].split('=')[1].split(',')
                 for edge in [
+                        ('main', 'FScreenInit'),
+                        ('FScreenInit', 'XRRQueryExtension'),
+                        ('FScreenInit', 'XRRQueryVersion'),
+                        ('XRRQueryVersion', '_XReply'),
+                        ('FScreenInit', 'FScreenRefreshTopology'),
+                        ('main', 'FScreenSelect'),
+                        ('FScreenSelect', 'XRRSelectInput'),
+                        ('AddBinding', 'XkbKeycodeToKeysym'),
+                        ('XkbKeycodeToKeysym', 'XkbUseExtension'),
+                        ('XkbUseExtension', '_XReply'),
+                        ('XkbKeycodeToKeysym', 'XkbGetMap'),
+                        ('XkbGetMap', 'XkbGetUpdatedMap'),
+                        ('XkbGetUpdatedMap', '_XReply'),
+                        ('XkbGetUpdatedMap', '_XkbReadGetMapReply'),
                         ('XOpenDisplay', 'xcb_get_maximum_request_length'),
                         ('xcb_prefetch_maximum_request_length', 'xcb_get_extension_data'),
                         ('xcb_get_extension_data', 'xcb_query_extension'),
@@ -202,7 +225,8 @@ class NativeManagerTests(unittest.TestCase):
                         ('_xcb_conn_wait', '_xcb_in_read'),
                         ('_xcb_in_read', '__wrap_recv')]:
                     self.assertEqual(edge in routes, name == 'fvwm3', edge)
-                    self.assertEqual(edge[0] in callers, name == 'fvwm3', edge)
+                    self.assertEqual(edge[0] in callers,
+                                     name == 'fvwm3' or edge[0] == 'main', edge)
 
     def test_process_client_requires_actual_call_sites(self):
         routes = [('pipe', 'aefd_context_pipe'), ('execvp', 'execve')]

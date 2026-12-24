@@ -1,5 +1,38 @@
 # Aether Desktop project tracker
 
+## PORT-01 — check installed display initialization
+
+After #525 the lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-installed-display` from `8ad84df60`. For Aether #246,
+trace the manager's RandR and keyboard calls and distinguish required
+startup results from optional paths. Extend the process link checks
+and test manager-only selection. Require focused tests, pinned inspection
+of the retained standard, diagnostic and installed binaries, local
+checks and independent review. Stop on unexplained differences. Use
+read-only inputs and in-memory disassembly. No new builds, package
+changes, guests, input injection or visible display claims.
+
+During this inspection Aether #415 requested the same installed pair's
+normal Quit and EOF handoff for #246. Include the linked teardown calls
+and source constraints in this check. Preserve the read-only client,
+Owner controls and current package. No shutdown request or export test.
+
+Two route tests failed before implementation. All 67 focused tests
+then passed. The SDK's pinned disassembler checked the receipt-matched
+installed pair and both #517 managers. The first #517 module inspection
+failed because that module predates #524's signal wrapper. Both #517
+profiles carry the same old module. Both were rejected for that missing
+call alone. Keep the current wrapper requirement.
+
+The [installed exchange](https://github.com/gonz0w/Aether/issues/415#issuecomment-8043677793)
+reached module launch after [RandR initialization](../libs/FScreen.c#L1139).
+This requires version 1.5 or later and the initial topology commit,
+which allows a root-sized fallback. XKB calls are linked. Actual map
+replies, drawing and input delivery remain open. The
+[teardown handoff](../tools/maintenance/AETHER-PACKAGING.md#installed-session-teardown)
+records the read-only Go connection, deferred pipe closure and why
+module status alone cannot establish EOF. No new guest or live teardown.
+
 ## PORT-01 — review the installed single launch
 
 The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

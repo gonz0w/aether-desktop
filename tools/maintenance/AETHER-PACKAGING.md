@@ -429,6 +429,14 @@ request and 32-byte reply each exceed the installed 16-byte transfer
 limit. Check both the request flush and the queued reply reader. A
 setup write alone does not establish that the manager received the reply.
 
+Before the default module launch, `FScreenInit` requires RandR 1.5 or
+later and a committed initial topology. It exits with status 101 on
+failure. A root-sized fallback can satisfy this check. The manager link
+checks cover the version query and reply, topology refresh and event
+selection. They also follow key binding lookup through XKB extension
+and map requests to their reply readers. A successful startup cannot
+tell us which keyboard map was used or demonstrate input delivery.
+
 The checks require direct calls or tail jumps in the pinned x86_64
 disassembly. For musl startup they check the manager or module entry
 callback address in the first argument register and the transfer to
@@ -448,7 +456,27 @@ initialization. Recheck the initial invalid signal descriptors, teardown
 and signal usage before changing the backend or enabling subscriptions.
 Ordinary desktop builds retain their directory and lock handling.
 
-The following two-program diagnostic runs only without those package pins.
+### Installed session teardown
+
+The installed Go client selects read-only mode. That connection cannot
+issue `Quit`. Preserve the four replies and client close. Any subsequent
+shutdown needs an authorized session action. The ordinary FVWM `Quit`
+command enters `Done` synchronously. Keep the X server available through
+display close. Do not expect a barrier reply after Quit.
+
+The manager retires its modules before exiting. When a module command
+is still executing, the input reference can defer pipe closure past
+`module_cleanup`. The process owner must release the manager's pipe ends
+on exit. FvwmMFL needs the resulting input EOF and permission to remove
+its socket during teardown. The installed module skips signal handlers.
+Its event loop can also stop on an error or timeout and return zero
+after cleanup. Check EOF and resource retirement independently of exit
+status. Linked cleanup calls alone cannot establish a clean shutdown
+or filesystem export.
+
+### Two-program diagnostic
+
+Run this diagnostic only without the four-program package pins.
 
 For the joint check, supply `--joint` when preparing the installed pool
 in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide

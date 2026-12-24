@@ -578,6 +578,38 @@ manager and verifies a correlated, read-only topology query. Check
 `probe/results.json` and the exit status. It does not exercise the full
 configured login session or Aether seat permissions.
 
+### Check two graphical Zsh sessions on Linux
+
+Use a private Linux development installation with Xvfb, XTEST, xterm,
+Zsh, `tee`, procfs and the X11 test dependencies. Build FVWM with an
+absolute prefix for this test. Install FvwmMFL in the compiled module
+directory under that prefix. The default module starts before the
+command-line `ModulePath` setting, so a relocated stage alone is
+insufficient. Run from the Desktop source root with a fresh output
+directory and set `prefix` to the configured installation prefix.
+
+```sh
+timeout 75 python3 -B tests/live_x/aether_terminal_live.py \
+    --fvwm "$prefix/bin/fvwm3" \
+    --mfl "$prefix/libexec/fvwm3/$(cat .current-version)/FvwmMFL" \
+    --zsh "$(command -v zsh)" --artifacts-dir "$PWD/terminal-check"
+```
+
+The default display is 1280×800. For the installed Xvfb test geometry,
+repeat with `--compact` and a different output directory. That test
+stacks the windows on a 320×240 display. Both use built-in X fonts.
+Check `evidence.json` for a pass and `terminals.xwd` for two complete
+frames. Compare the two managed IDs with the `window_name` events in
+`window-events.jsonl` for
+`Aether Terminal` and `Aether Terminal 2`. A repeated title update for
+one window cannot establish the second session. Verify input in both
+shells and continued use of the survivor after the first shell exits.
+If startup fails, check the module path and X server log before running
+again. This test uses Linux PTYs and xterm. Aether still needs its own
+terminal, display and input owners, installed Zsh and serial recovery.
+
+### Development image boundary
+
 The Aether development image's [AETC0003 ALP1 description](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/sys-init/docs/DEVELOPMENT-IMAGE.md)
 describes a single program, not a multi-file package. The
 [offline base profile](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/pkg-mgr/docs/OFFLINE-BASE.md)

@@ -1,5 +1,66 @@
 # Aether Desktop project tracker
 
+## PORT-01 — review the installed single launch
+
+The lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+from `6e4935d9c` on `codex/52-single-launch`. Check the startup order,
+reproduce the manager and module once from merged source, compare the
+reviewed package and inspect the installed result. Keep the existing
+overlay and candidate read-only. The lead retains up to 512 MiB under
+`builddir/port52-single-launch` for this independent build through
+handoff. Stop on unexplained drift. Require local checks and separate
+review of the record.
+
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) owns the
+argument change. [#415](https://github.com/gonz0w/Aether/issues/415)
+owns selection and the only authorized fresh installed seed and cold
+run under `zig-out/415-mfl`. Require the traced X server, one module,
+Go exchange and service liveness within the existing 180 seconds.
+Stop on the first unexpected result. No Desktop guest, OS edits,
+configuration changes or visible seat qualification in this batch.
+
+`ModulePath` starts at `FVWM_MODULEDIR` in
+[builtins.c](../fvwm/builtins.c#L120). The linked directory matches
+`/usr/local/libexec/fvwm3/1.1.6`. [SetRCDefaults](../fvwm/fvwm3.c#L1300)
+requests FvwmMFL before [command-line processing](../fvwm/fvwm3.c#L2345).
+The [module launcher](../fvwm/module_list.c#L260) supplies the executable,
+write and read descriptors, `none`, window `0` and root context `8`.
+The services argument record keeps `-d :0` and one `-c ModulePath`
+command, suppressing the startup-file search without adding a second
+launch to StartFunction. The older fixture retains seven arguments.
+
+The clean 206-step archive build reproduced the complete #524 candidate
+byte for byte, including the [handoff receipt](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8041764838).
+`aether_package.py verify-pair` matched the Origins input and staged
+manifest `626066d5` against pkg-mgr and staged payload
+`b632962ee5fadda8a0ed811641e98185a0837c99f53fbf1aba569487cf36cda7`.
+Both notices matched. Direct stage hashes matched the new manager
+`02043dd2` and module `f408c1c2`, unchanged Xvfb `f0a82fb4` and Go
+client `f7298403`. These checks establish package identity only.
+
+Desktop and Aether reviewers cleared the handoff before boot. The
+single-use claim matched the reviewed 512 MiB pair
+`7b6fb05832145a6223d64fd37922065453ac7d58dcfdb027ef5c62faed5ec08d`
+with 146 files. The seed passed in 1,270.012 wall seconds, exported and
+halted at tick 105,759 with one reclaim. The export receipt matched the
+pristine disk, pair and seed result. Both serial hashes matched.
+
+**Installed headless exchange passed** in 113.970 wall seconds. Slots
+0, 1 and 3 started. Xvfb markers 221–236 preceded the single slot 2
+admission. Marker 237 confirmed at least 256 requests. The supervisor
+admitted Go in slot 4 after module replacement and listener readiness.
+The pinned client checked the greeting and four replies, exited zero
+and was reclaimed. The desktop exit marker recorded tick 10,778.
+The filesystem, manager, module and X server remained live. Cold serial
+SHA-256 `4a2e62a0d91ca82cb49e335bb409874b1b80eec3b8dc61b0e167cd06c8f7e2f2`.
+
+Aether stopped and reaped both guests. The stopped disk canaries
+matched. No retry, cold export or whole-session shutdown. The combined
+repairs cleared the earlier timeout without isolating a single cause.
+Keep #52 open for the visible seat, graphical Zsh, packaged tools,
+two-window use, persistence and serial recovery. Coordinate peer loss
+and reconnect with #415 and the installed session with #246.
+
 ## PORT-01 — use the installed FvwmMFL service endpoint
 
 After [#523](https://github.com/gonz0w/aether-desktop/pull/523), the lead

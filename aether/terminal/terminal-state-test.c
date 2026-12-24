@@ -2,8 +2,39 @@
 #include <assert.h>
 #include "terminal-state.h"
 #include "terminal-font.h"
+
+static void feed(struct terminal *t, const char *text)
+{
+    while (*text)
+        terminal_byte(t, *text++);
+}
+
+static void test_paste_controls(void)
+{
+    struct terminal a = {0}, b = {0};
+    terminal_size(&a, 32, 2);
+    terminal_size(&b, 32, 2);
+    feed(&a, "zsh% \033[?20");
+    feed(&b, "other[?2004h");
+    terminal_size(&a, 33, 2);
+    feed(&a, "04hprint ok\033[?2004l\r\nok");
+    assert(!memcmp(a.cells[0], "zsh% print ok ", 14));
+    assert(!memcmp(a.cells[1], "ok ", 3));
+    assert(a.x == 2 && a.y == 1);
+    assert(!memcmp(b.cells[0], "other[?2004h ", 13));
+
+    /* A near miss must leave the next escape available for a new match. */
+    feed(&a, "\033[?2004x\033[?\033[?2004h\033[?2004l!");
+    assert(!memcmp(a.cells[1], "ok[?2004x[?! ", 13));
+    assert(a.x == 12 && a.y == 1);
+    feed(&a, "\033[?2004\rA");
+    assert(a.cells[1][0] == 'A' && a.x == 1);
+    assert(!memcmp(&a.cells[1][12], "[?2004", 6));
+}
+
 int main(void)
 {
+    test_paste_controls();
     struct {
         unsigned before;
         struct terminal t;

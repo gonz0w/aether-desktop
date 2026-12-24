@@ -6,6 +6,7 @@
 #define TERM_ROWS 50
 struct terminal {
     unsigned cols, rows, x, y, caps;
+    unsigned paste_prefix;
     unsigned pending;
     unsigned char keys[64];
     unsigned char cells[TERM_ROWS][TERM_COLS], dirty[TERM_ROWS][TERM_COLS];
@@ -62,7 +63,7 @@ static void terminal_line(struct terminal *t)
     t->y = t->rows - 1;
     memset(t->dirty, 1, sizeof t->dirty);
 }
-static void terminal_byte(struct terminal *t, unsigned char b)
+static void terminal_put(struct terminal *t, unsigned char b)
 {
     t->dirty[t->y][t->x] = 1;
     if (b == '\r')
@@ -75,7 +76,7 @@ static void terminal_byte(struct terminal *t, unsigned char b)
     } else if (b == '\t') {
         unsigned spaces = 8 - t->x % 8;
         while (spaces--)
-            terminal_byte(t, ' ');
+            terminal_put(t, ' ');
     } else if (b >= 32) {
         t->cells[t->y][t->x] = b < 127 ? b : '?';
         if (++t->x == t->cols) {
@@ -85,6 +86,30 @@ static void terminal_byte(struct terminal *t, unsigned char b)
     }
     t->dirty[t->y][t->x] = 1;
 }
+
+static void terminal_byte(struct terminal *t, unsigned char b)
+{
+    /* Zsh toggles bracketed paste around each prompt. The eight bytes
+     * can never arrive in one seven-byte PTY read. */
+    static const unsigned char prefix[] = "\033[?2004";
+    unsigned matched = t->paste_prefix;
+    if (matched < sizeof prefix - 1 && b == prefix[matched]) {
+        ++t->paste_prefix;
+        return;
+    }
+    t->paste_prefix = 0;
+    if (matched == sizeof prefix - 1 && (b == 'h' || b == 'l'))
+        return;
+
+    /* Restore unrelated text using the basic renderer's ESC handling. */
+    for (unsigned i = 0; i < matched; ++i)
+        terminal_put(t, prefix[i]);
+    if (b == prefix[0])
+        t->paste_prefix = 1;
+    else
+        terminal_put(t, b);
+}
+
 /* X.Org's development keymap maps set-1 scan codes to scan+8.
  * Fixed US layout, ASCII only, no terminal escape-key claims. */
 static unsigned terminal_key(struct terminal *t, unsigned key, unsigned state)

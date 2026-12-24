@@ -1,5 +1,31 @@
 # Aether Desktop project tracker
 
+## PORT-01 — keep Zsh mode switches off the terminal screen
+
+The lead owns [#530](https://github.com/gonz0w/aether-desktop/issues/530)
+under [#52](https://github.com/gonz0w/aether-desktop/issues/52) on
+`codex/530-bracketed-paste` from `2e33218b5`. A Zsh user should see
+the prompt, commands and output without fragments of the bracketed-paste
+enable and disable sequences. Handle split reads and preserve ordinary
+text, unmatched sequences, key handling and independent terminal state.
+No clipboard feature, general VT parser or package change. Keep Origins
+#53 and Aether #246/#249 on the frozen #531 inputs. Verify their
+revised stage and packed record separately when supplied.
+
+Require the focused C regression and one offline 320×240 Linux replay
+of both shells, click focus, first exit and survivor. Inspect the frames,
+run local gates and obtain separate review. Stop on unexplained failure.
+The lead retains the isolated worktree at `/private/tmp/desktop-530-paste`
+and test evidence in `builddir/port52-terminal/paste` in the original
+lab through handoff, up to 16 MiB of new evidence within its 1 GiB cap.
+No guest or edits to the pinned checkout or other projects.
+
+The [paste regression and compact replay](verification/PORT-01-TERMINALS-2026-12-24.md#bracketed-paste-display-follow-up)
+passed after reproducing the prompt mismatch in the old state handler.
+All three captures lost the mode fragments. The installed selection
+still uses the original frontend. A new package requires a separate
+selection and installed check.
+
 ## PORT-01 — own the visible manager launch
 
 The Desktop lead owns [#530](https://github.com/gonz0w/aether-desktop/issues/530)

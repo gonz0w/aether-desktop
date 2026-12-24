@@ -206,3 +206,33 @@ The lead retained the first capture under
 at the placement finding. The proposed argument pair is confined to
 the host test. Installed arguments, input, PTYs, rendering, shutdown
 and cold export remain unverified for this selection.
+
+## Bracketed-paste display follow-up
+
+[Desktop #530](https://github.com/gonz0w/aether-desktop/issues/530)
+reproduced the problem with the C11 state test against the source from
+`2e33218b5`. The first line differed from the expected `zsh% print ok`
+because the renderer discarded ESC and displayed the following bytes.
+The PTY returns at most seven bytes per read. Each eight-byte mode switch
+therefore crosses a read boundary.
+
+The terminal now recognizes ESC followed by `[?2004h` or `[?2004l`
+without drawing it or moving the cursor. It retains a partial match
+across reads and resize in that terminal. On mismatch it sends the
+prefix through the existing renderer and checks the next byte for a
+new ESC. Plain text containing `[?2004h` still appears. This change
+does not implement clipboard transfer or general VT support.
+
+The same test passed after the change with `cc -std=c11 -Wall -Wextra
+-Werror`. The offline Linux replay reused the compact fixture above
+and the same host adapter with the updated state header. Both windows
+received focus and rose on click. Zsh 5.9.2 ran on /dev/pts/0 and
+/dev/pts/1. Both exited zero. The second produced survivor output
+after the first exited. No unexpected X errors were recorded.
+
+The two shell captures and the survivor capture under
+`builddir/port52-terminal/paste/auto` show prompts without the mode
+fragments. The narrow view displays only the tail of long command
+lines. This Linux check leaves the installed selection pinned to
+[Desktop #531](https://github.com/gonz0w/aether-desktop/pull/531).
+It does not qualify a new terminal package or guest.

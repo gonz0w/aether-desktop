@@ -1,0 +1,98 @@
+# Installed Desktop and the serial filesystem owner
+
+[Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52) uses
+the [verified visible selection](PORT-01-TERMINALS-2026-12-24.md#revised-stage-and-packed-manager-record)
+for [Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249). Desktop remains
+at `2e33218b5d92f0536dcf85307ea91d6a11e504c0`. The later renderer
+correction is outside this selection.
+
+## Serial-first reservation
+
+The old serial and graphics planners could choose the same usable RAM
+when each received the complete firmware map. Aether's host planner
+`planVisible` reserves 64 MiB for serial first. It removes that interval
+from the map used for graphics, which reserves 128 pages for its own
+supervisor and zero pages for a second filesystem engine.
+
+Aether recorded two passing cases under `zig-out/249-disjoint/record.md`
+using the `visible serial` filter on `kernel/desktop_vm_tests.zig`.
+They cover an unaligned start, the remaining tail, a separate high
+range, exact fit, exhaustion and an overlapping map. The planner leaves
+the original map unchanged. These results concern physical allocation.
+Live boot must also preserve the serial virtual mappings when binding
+the graphical supervisor.
+
+## Filesystem contract
+
+The existing AF07 reader looks up an executable name relative to the
+verified dataset root. The serial AF09 client receives `/pkg` and
+`/home`. Its first binding would resolve the same name under `/pkg`.
+This mismatch stopped the initial review. Cam approved a single AF09
+provider that resolves the fixed executable roles internally, retaining
+both original serial grants. Neither client needs the dataset root.
+
+## Desktop reference for the six roles
+
+The saved Desktop `selection-v2.json` supplies these identities in
+the order used by Aether's `check-desktop-program.py`. Two terminal
+launches share one executable identity.
+
+| Role | Installed file | Bytes |
+| --- | --- | ---: |
+| manager | `/usr/local/bin/fvwm3` | 3,749,928 |
+| module | `/usr/local/libexec/fvwm3/1.1.6/FvwmMFL` | 328,656 |
+| xserver | `/usr/libexec/aether/Xvfb` | 1,361,552 |
+| goclient | `/usr/libexec/aether/go-command-client` | 28,410 |
+| display | `/usr/libexec/aether/aether-display` | 5,824 |
+| terminal | `/usr/local/bin/aether-terminal` | 155,664 |
+
+The six files total 5,630,034 bytes. Each fits the 5 MiB per-image
+limit. This sum does not measure resident memory. For an independent
+comparison, start with `AEDSK003` and eight zero bytes. Append each
+role as eight zero-padded ASCII bytes, its length as a little-endian
+64-bit integer, its 32 digest bytes and eight zero bytes. The expected
+352-byte record has SHA-256
+`baced57737af3eb0f268cc8c82afbcee6f75ce5e8ddc55371047c517aa600e5a`.
+This value is derived from the retained stage report. It cannot prove
+that the filesystem returned or the graphical owner accepted those bytes.
+
+## Rebuilt package comparison
+
+Aether supplied `zig-out/249-af09/{stage.log,roles.json,roles.bin}`
+from the rebuilt pkg-mgr snapshot. The Desktop lead independently
+decoded the header and six rows of the 352-byte binary and compared
+the tags, sizes, digests and zero padding against the reference above.
+Every field matched and the observed SHA-256 equaled the expected
+value. The JSON record matched all six role, path, length and digest
+tuples. The stage log matched the six-package set, 129-file count
+and both original pins. This comparison used the saved reports and
+the rebuilt role records. The earlier full stage check remains the
+source for the notice and launch-file comparisons.
+
+## AF09 host results
+
+Aether's `zig-out/249-af09/relay.log` records three provider tests,
+nine launch controls and five installed program tests. The provider
+test used the actual staged executables with a modeled filesystem.
+Before delegating the two serial grants, the provider verified all
+six images. Reads used role IDs 1 through 6 and aligned offsets.
+With a 4,096-byte maximum, the six files require 1,378 reads in total.
+The test checked the returned bytes and zero tail, unchanged grants,
+no mutations and a clean disconnect.
+
+The other provider tests refused short or changed files, wrong peers
+and grants, invalid roles, bad offsets and requests after disconnect.
+The Desktop lead compared the new `manager.bin` byte for byte with
+the previous packed record. It matched. These checks do not exercise
+the cold OpenZFS reader, the graphical supervisor or guest lifecycle.
+
+## Native policy review
+
+Aether stopped before the first native engine build. Production
+forbids unsafe Rust in the filesystem policy crate, while the initial
+role verifier there called an external digest routine using unsafe
+blocks. The host test build omitted the restriction. Its results
+establish the modeled transfer only. Native integration requires a
+safe policy interface to the existing bridge and checks with the
+production restrictions enabled.

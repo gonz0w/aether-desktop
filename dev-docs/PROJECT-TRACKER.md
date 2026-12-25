@@ -74,6 +74,36 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — identify clipboard formats and pages
+
+The Desktop lead selected [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+with [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-metadata` from `9cd93404f`. Cam directed Desktop
+to file OS dependencies in Aether and continue independent Desktop work.
+Park #52 at `2e33218b` pending [first PTY output](https://github.com/gonz0w/Aether/issues/464).
+No OS work or guest runs here.
+
+A person managing clipboard history should recognize the formats in
+each row, the slots shown and whether an empty page has a successor.
+Use only validated metadata. Preserve focus, exact item actions,
+disabled and locked states, the CLI wire format and the capture default.
+Check every format combination, page boundaries and the manuals against
+the generated Form. Require affected compilation, local static checks
+and separate review. Queue live paging, assistive labels, pinning and
+enlarged text for the shared Linux UI checkpoint. Keep both owners open.
+
+The focused controller regressions reproduced numeric labels, the
+zero-based first slot and an empty page past the last slot after a
+capacity change. The revised Form uses fixed format names and inclusive
+ranges. Refresh starts at the first page if the old offset is outside
+the new capacity. A reply with a different slot count is refused.
+The desktopcontroller Clipboard tests passed on macOS ARM64 with Go
+1.27 after granting the offline toolchain access to its build cache.
+Go vet passed for clipboard and desktopcontroller. Python syntax,
+formatting, whitespace and repository checks passed. Manual source
+review covered both commands. Asciidoctor was unavailable. Rendered
+manuals and live Form checks remain pending.
+
 ## PORT-01 — verify AF09 engine reproducibility
 
 The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

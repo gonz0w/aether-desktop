@@ -47,8 +47,15 @@ When *FvwmDesktop*(1) is running, open its native metadata manager with:
 SendToModule FvwmDesktop clipboard-history
 ....
 
-The window shows only numeric identifiers, representation, byte count and pin
-state. It uses the same private session endpoint and exact-reference controls
+The window shows an item number, format names, combined encoded byte count and
+pin state. A row can read `Item 101, Text + PNG + URIs, 4096 bytes, unpinned`.
+Only available formats appear, in the order Text, PNG, URIs.
+Each page shows at most sixteen configured slots, with a one-based inclusive
+slot range. An empty page with more slots shows a hint to press F2 for the next
+page. The command's *--offset* remains zero-based and its representation
+remains a numeric mask, as described below.
+
+The window uses the same private session endpoint and exact-reference controls
 as this command. Arrows focus a row; F3 pins, F4 unpins, F8 removes, and F5
 refreshes. F1/F2 page through configured slots when available. F9 opens a clear
 confirmation; F10 confirms and Escape cancels. Escape in the main window closes

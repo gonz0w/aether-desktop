@@ -1008,10 +1008,13 @@ Open the native metadata manager with:
 SendToModule FvwmDesktop clipboard-history
 ....
 
-The window lists at most sixteen configured history slots per page. Each row
-shows an opaque item number, representation number, encoded byte count and pin
-state. It does not show clipboard text, images, previews, source titles or
-content-derived search labels. This manager does not enable capture, start a
+The window lists at most sixteen configured history slots per page. Its slot
+range uses one-based inclusive numbers. Each row shows an opaque item number,
+the available formats, their combined encoded byte count and pin state. For
+example, a row can read `Item 101, Text + PNG + URIs, 4096 bytes, unpinned`.
+The window lists only available formats, in the order Text, PNG, URIs.
+It hides clipboard text, images, previews, source titles or content-derived
+search labels. This manager does not enable capture, start a
 history owner, restore an item to CLIPBOARD or change protection and lock policy.
 The ordinary installed session still reports capture as disabled until its
 separate integration is qualified.
@@ -1026,7 +1029,8 @@ clearing. Escape in the main window closes the manager. F5 refreshes metadata.
 
 Unavailable actions are omitted from the window. Disabled, locked,
 unknown-lock and unavailable owners remain explicit; Refresh and Close still
-work. A page can be empty even when later configured slots contain items.
+work. A page can be empty even when later configured slots contain items. An
+empty page with more slots shows a hint to press F2 for the next page.
 Metadata is a point-in-time observation. A stale reference, stale session or
 changed owner is refused. Press F5 to refresh before another action. Closing or
 replacing a page retires its callbacks. Failed or uncertain mutations are not

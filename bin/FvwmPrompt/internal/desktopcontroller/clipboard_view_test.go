@@ -314,11 +314,11 @@ func TestClipboardViewRefusalLateCompletionAndClearConfirmation(t *testing.T) {
 	}
 }
 
-func TestClipboardViewOnlyPresentsNumericMetadataAndAvailability(t *testing.T) {
+func TestClipboardViewOnlyPresentsMetadataAndAvailability(t *testing.T) {
 	d, commands := fixture(t)
 	view := clipboardReadyView(t, d)
 	text := strings.Join(*commands, "\n")
-	for _, want := range []string{"History metadata", "List history 72 8", "ListVersioned", "Item 101; representation 1; 12 bytes; unpinned", "clipboard-control", "Pin focused (F3)"} {
+	for _, want := range []string{"History metadata", "List history 72 8", "ListVersioned", "Item 101, Text, 12 bytes, unpinned", "clipboard-control", "Pin focused (F3)"} {
 		if !strings.Contains(text, want) {
 			t.Fatal("missing usable metadata UI", want, text)
 		}
@@ -588,4 +588,78 @@ func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) 
 			}
 		})
 	}
+}
+
+func TestClipboardHistoryFormatRows(t *testing.T) {
+	d, commands := fixture(t)
+	view := clipboardReadyView(t, d)
+	for i, name := range []string{"Text", "PNG", "Text + PNG", "URIs", "Text + URIs", "PNG + URIs", "Text + PNG + URIs"} {
+		*commands = nil
+		item := &view.page.Items[0]
+		item.Representation = uint64(i + 1)
+		item.Ref.Item = ^uint64(0)
+		item.Length = 32768
+		d.showClipboardView()
+		want := "Item 18446744073709551615, " + name + ", 32768 bytes, unpinned"
+		text := strings.Join(*commands, "\n")
+		if len(want) > 72 || !strings.Contains(text, want) || !strings.Contains(text, "Item 102, Text, 24 bytes, pinned") {
+			t.Fatalf("format %d: missing or oversized row %q in %s", i+1, want, text)
+		}
+	}
+}
+
+func TestClipboardSingleByteLabel(t *testing.T) {
+	item := clipboardViewPage().Items[0]
+	item.Length = 1
+	if got := clipboardItemLabel(item); got != "Item 101, Text, 1 byte, unpinned" {
+		t.Fatal(got)
+	}
+}
+
+func TestClipboardSlotRanges(t *testing.T) {
+	caps := clipboardViewCapabilities(t)
+	page := clipboardViewPage()
+	check := func(want string) {
+		t.Helper()
+		if got := clipboardMetadataMessage(clipboardMetadataResult{caps: &caps, page: &page}); got != want {
+			t.Fatalf("got %q, want %q", got, want)
+		}
+	}
+	check("Slots 1-16 of 32. 2 items on this page.")
+	page.Items = nil
+	check("Slots 1-16 of 32. No items here. F2 for more slots.")
+	page.Offset, page.Next, page.Complete = 16, 32, true
+	check("Slots 17-32 of 32. No items here.")
+	page.Slots, page.Next = 17, 17
+	page.Items = []clipboard.Descriptor{{Slot: 16}}
+	check("Slot 17 of 17. 1 item on this page.")
+}
+
+func TestClipboardRefreshAfterOwnerShrinksToOffset(t *testing.T) {
+	caps, page := clipboardViewCapabilities(t), clipboardViewPage()
+	next := clipboardReplySequence(t)
+	request := func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+		reply := next(m)
+		switch m.Verb {
+		case "clipboard-status":
+			reply.ClipboardCapabilities = &caps
+		case "clipboard-list":
+			if m.ClipboardPage.Offset != 0 {
+				t.Fatalf("requested past last slot: %d", m.ClipboardPage.Offset)
+			}
+			reply.ClipboardPage = &page
+		}
+		return reply, nil
+	}
+	result, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{offset: 32})
+	if err != nil || result.page == nil || result.page.Offset != 0 {
+		t.Fatal(result, err)
+	}
+	// A valid page in isolation can still describe a different capacity.
+	page.Slots = 48
+	next = clipboardReplySequence(t)
+	if got, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{}); err == nil || got.page != nil {
+		t.Fatal("accepted mismatched slot count", got, err)
+	}
+
 }

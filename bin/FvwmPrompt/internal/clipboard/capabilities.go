@@ -16,11 +16,12 @@ const MaxPage = 16
 // CaptureFormats lists the original targets in native capture order.
 const CaptureFormats = "UTF8_STRING,image/png,text/uri-list"
 
+// Descriptor representation bits follow native capture order.
 const (
-	formatUTF8 uint64 = 1 << iota
-	formatPNG
-	formatURI
-	formatMask = formatUTF8 | formatPNG | formatURI
+	FormatUTF8 uint64 = 1 << iota
+	FormatPNG
+	FormatURI
+	formatMask = FormatUTF8 | FormatPNG | FormatURI
 )
 const (
 	ActionList uint64 = 1 << iota

@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class VerificationProfileTests(unittest.TestCase):
-    def check_profile(self, platform):
+    def check_profile(self):
         with tempfile.TemporaryDirectory(prefix='fvwm-profile-') as directory:
             root = Path(directory)
             commands = root / 'commands'
@@ -27,8 +27,7 @@ import json, os, pathlib, sys
 name=pathlib.Path(sys.argv[0]).name
 args=sys.argv[1:]
 if name=='uname':
-    print('8.0' if args == ['-r'] else os.environ['PROFILE_PLATFORM'])
-if name=='sysctl': print('OpenBSD 8.0 (GENERIC.MP) #1')
+    print('Linux')
 if name=='meson':
     with open(os.environ['PROFILE_LOG'], 'a') as log:
         log.write(json.dumps({'args':args, 'pkg_config_path':os.environ.get('PKG_CONFIG_PATH')})+'\\n')
@@ -43,15 +42,9 @@ if name=='meson':
         (path/'share/xsessions/fvwm3.desktop').touch()
 ''')
             fake.chmod(0o755)
-            for name in ['uname', 'meson', 'cc', 'readelf', 'file', 'python3', 'sysctl']:
+            for name in ['uname', 'meson', 'cc', 'readelf', 'file', 'python3']:
                 (commands / name).symlink_to(fake.name)
-            # BSD prepends its standard program directories. Invoke the copied
-            # entry point with those directories absent from this fixture's
-            # prefix so the recording Meson is selected on every host.
-            script = ROOT / 'tests' / ('run_on_linux.sh' if platform == 'Linux'
-                                      else 'run_on_bsd.sh')
-            text = script.read_text().replace(
-                'PATH="/usr/local/bin:/usr/X11R6/bin:$PATH"', 'PATH="$PATH"')
+            text = (ROOT / 'tests/run_on_linux.sh').read_text()
             local_script = root / 'entry.sh'
             local_script.write_text(text)
             # The public wrappers delegate beside themselves. Keep that real
@@ -61,7 +54,7 @@ if name=='meson':
                 (ROOT / 'tests/run_native_gate.sh').read_bytes())
             env = os.environ.copy()
             env.update(PATH=str(commands)+':'+os.environ['PATH'],
-                       PROFILE_PLATFORM=platform, PROFILE_LOG=str(root/'calls'))
+                       PROFILE_LOG=str(root/'calls'))
             env.pop('FVWM_PNG_SECURITY_BACKPORT', None)
             env.pop('CC', None)
             for attempt in range(2):
@@ -84,10 +77,7 @@ if name=='meson':
             self.assertIn('--clearcache', setup[1]['args'])
 
     def test_linux(self):
-        self.check_profile('Linux')
-
-    def test_bsd(self):
-        self.check_profile('OpenBSD')
+        self.check_profile()
 
 
 if __name__ == '__main__':

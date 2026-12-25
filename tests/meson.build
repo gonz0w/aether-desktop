@@ -1,3 +1,5 @@
+linux_live_x = host == 'linux' and get_option('live-x-tests')
+
 if layout_eval_enabled
     clay_layout_eval_test = executable(
         'test-clay-layout-eval', 'test_clay_layout_eval.c',
@@ -34,8 +36,6 @@ test('graphics-eval-records', py,
     args: [files('test_graphics_eval_records.py')], timeout: 30)
 test('graphics-eval-fixture-receipt', py,
     args: [files('test_graphics_eval_fixture.py')], timeout: 30)
-test('graphics-eval-bsd-observation', py,
-    args: [files('test_graphics_eval_bsd.py')], timeout: 30)
 
 if graphics_eval_enabled
     graphics_eval_x_probe = executable(
@@ -54,7 +54,7 @@ test('command-catalog-contract', py, args: [files('test_command_catalog.py')],
 test('lucide-asset-contract', py, args: [files('test_lucide_assets.py')],
     timeout: 30)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-com-example-xvfb', py,
         args: [files('live_x/script_com_example_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl, '--script', fvwm_script,
@@ -66,7 +66,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('directory-menu-xvfb', py,
         args: [files('live_x/directory_menu_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -76,7 +76,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('xlock-menu-xvfb', py,
         args: [files('live_x/xlock_menu_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -87,10 +87,8 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
     )
 endif
 
-test('bsd-default-x-contract', py, args: [files('test_bsd_default_x.py')],
-    timeout: 180)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('command-client-xvfb', py,
         args: [files('live_x/command_client_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -107,14 +105,14 @@ test('native-gate-contract', py, args: [files('test_native_gate.py')],
 test('resource-profile-report', py, args: [files('test_profile_report.py')],
     timeout: 60)
 
-if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x and libpng.found()
     test('config-origin-xvfb', py,
         args: [files('live_x/config_origin_live.py'), '--build', meson.project_build_root(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'config-origin'],
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
             fvwm_form, fvwm_desktop_capture, fvwm_backer, fvwm_buttons,
             fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 240)
     test('browser-continuity-xvfb', py,
         args: [files('live_x/browser_continuity_live.py'),
@@ -123,7 +121,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_file_browser, fvwm_form,
             fvwm_desktop, fvwm_desktop_worker, fvwm_desktop_capture,
             fvwm_backer, fvwm_buttons, fvwm_event],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 480)
     test('native-layout-xvfb', py,
         args: [files('live_x/native_layout_live.py'), '--build', meson.project_build_root(),
@@ -131,7 +129,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_file_browser, fvwm_form,
             fvwm_desktop, fvwm_desktop_worker, fvwm_desktop_capture,
             fvwm_backer, fvwm_buttons, fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 240)
     test('desktop-inspector-xvfb', py,
         args: [files('live_x/inspector_live.py'), '--build', meson.project_build_root(),
@@ -139,7 +137,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
             fvwm_form, fvwm_desktop_capture, fvwm_backer, fvwm_buttons,
             fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 300)
     test('session-services-xvfb', py,
         args: [files('live_x/session_services_live.py'),
@@ -149,7 +147,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
             fvwm_session_bus, fvwm_desktop_worker, fvwm_form,
             fvwm_desktop_capture, fvwm_backer, fvwm_buttons,
             fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 240)
     test('theme-composition-xvfb', py,
         args: [files('live_x/theme_composition_live.py'),
@@ -158,7 +156,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
             fvwm_form, fvwm_desktop_capture,
             fvwm_backer, fvwm_buttons, fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180)
     test('settings-complete-preview-xvfb', py,
         args: [files('live_x/theme_composition_live.py'),
@@ -167,7 +165,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
             fvwm_form, fvwm_desktop_capture, fvwm_svg_worker,
             fvwm_backer, fvwm_buttons, fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 480)
     test('theme-contrast-xvfb', py,
         args: [files('live_x/theme_composition_live.py'),
@@ -176,11 +174,11 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
             fvwm_form, fvwm_desktop_capture,
             fvwm_backer, fvwm_buttons, fvwm_event, fvwm_pager, fvwm_iconman],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 300)
 endif
 
-if get_option('live-x-tests') and libpng.found() and librsvg.found() and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x and libpng.found() and librsvg.found()
     test('named-menu-icons-xvfb', py,
         args: [files('live_x/named_menu_icons_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -189,7 +187,7 @@ if get_option('live-x-tests') and libpng.found() and librsvg.found() and host_ma
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'named-menu-icons'],
         depends: [fvwm3, fvwm_mfl, fvwm_menu_desktop, fvwm_menu_directory,
             fvwm_svg_worker, fvwm_desktop_capture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
     if get_option('lucide-menu-icons')
         test('lucide-menu-icons-xvfb', py,
@@ -201,7 +199,7 @@ if get_option('live-x-tests') and libpng.found() and librsvg.found() and host_ma
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'lucide-menu-icons'],
             depends: [fvwm3, fvwm_mfl, fvwm_menu_desktop, fvwm_menu_directory,
                 fvwm_svg_worker, fvwm_desktop_capture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 120)
     endif
 endif
@@ -219,13 +217,13 @@ test('go-sdk-recipe-contract', py,
     args: [files('test_go_sdk_recipe.py')],
     timeout: 60,
 )
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('ewmh-inventory-xvfb', py,
         args: [files('live_x/ewmh_inventory_live.py'),
                '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                '--ewmh-source', meson.project_source_root() / 'fvwm/ewmh.c',
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/ewmh-inventory'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 endif
@@ -242,7 +240,7 @@ test('protocol-metadata', py,
 )
 test('utility-contracts', py, args: [files('test_utility_contracts.py')])
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('prompt-protocol-xvfb', py,
         args: [files('live_x/prompt_protocol_live.py'),
                '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -251,7 +249,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--perllib', meson.project_source_root() / 'perllib',
                '--module-library', meson.project_build_root() / 'perllib/Module.pm',
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/prompt-protocol'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 endif
@@ -467,21 +465,21 @@ test('settings-snapshot', py, args: [files('test_settings_snapshot.py')])
 test('responsiveness-profile-evidence', py,
     args: [files('test_responsiveness_profile.py')])
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'picture-visual-xvfb', py,
         args: [files('live_x/picture_visual_live.py'),
             '--probe', picture_visual_test.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'picture-visual'],
         depends: [picture_visual_test],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 45,
     )
     test(
         'display-ownership-xvfb', py,
         args: [files('live_x/display_ownership_live.py'),
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'display-ownership'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 45,
     )
     test(
@@ -490,7 +488,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--fvwm', fvwm3.full_path(), '--mfl', fvwm_mfl.full_path(),
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'json-utf8'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 35,
     )
     test(
@@ -501,7 +499,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'scheduler-dispatch',
         ],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -542,7 +540,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'clipboard-capture'],
             depends: [clipboard_capture_probe, fvwm_clipboard_capture,
                 clipboard_failure_capture, clipboard_deadline_capture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 75,
         )
     endif
@@ -591,7 +589,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         ],
         depends: [selection_probe, content_selection_probe, selection_observer_probe,
             fvwm3, fvwm_mfl, fvwm_script, fvwm_form],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -611,7 +609,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'x-error-handler',
         ],
         depends: [x_error_handler_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -623,7 +621,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--installed-modules', get_option('prefix') / fvwm_moduledir,
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'desktop',
         ],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         depends: [fvwm3, fvwm_mfl, fvwm_backer, fvwm_buttons, fvwm_event, fvwm_form,
             fvwm_desktop, fvwm_desktop_worker],
         is_parallel: false,
@@ -701,7 +699,7 @@ module_command_write_test = executable(
 )
 test('module-command-write', module_command_write_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     rearrange_signal_probe = executable(
         'rearrange-signal-probe',
         ['rearrange_signal_probe.c', '../modules/FvwmRearrange/FvwmRearrange.c'],
@@ -723,7 +721,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'rearrange-signal',
         ],
         depends: [rearrange_signal_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -736,13 +734,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'rearrange-monitor',
         ],
         depends: [rearrange_signal_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     backer_signal_probe = executable(
         'backer-signal-probe',
         ['backer_signal_probe.c', '../modules/FvwmBacker/FvwmBacker.c',
@@ -763,7 +761,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'backer-signal',
         ],
         depends: [backer_signal_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -814,7 +812,7 @@ test('event-transport', py,
     timeout: 60,
 )
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     ident_packet_fixture = executable(
         'ident-packet-fixture', 'ident_packet_fixture.c',
         include_directories: includedirs,
@@ -824,7 +822,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/ident_transport_live.py'), '--module', fvwm_ident,
                '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'ident-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -833,7 +831,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--module', meson.project_build_root() / 'modules/FvwmPager/FvwmPager',
                '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'pager-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -841,14 +839,14 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/ident_transport_live.py'), '--partial-only',
                '--module', fvwm_ident, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'ident-partial'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test('iconman-partial-xvfb', py,
         args: [files('live_x/module_partial_live.py'), '--kind', 'iconman',
                '--module', fvwm_iconman, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'iconman-partial'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 
@@ -856,7 +854,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/module_partial_live.py'), '--kind', 'iconman', '--service-only',
                '--module', fvwm_iconman, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'iconman-service'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 
@@ -864,14 +862,14 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/ident_transport_live.py'), '--service-only',
                '--module', fvwm_ident, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'ident-service'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 
     test('ident-config-xvfb', py,
         args: [files('live_x/ident_config_live.py'), '--module', fvwm_ident,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'ident-config'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -879,28 +877,28 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/iconman_transport_live.py'),
                '--module', fvwm_iconman, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'iconman-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('buttons-keyboard-xvfb', py,
         args: [files('live_x/buttons_keyboard_live.py'),
                '--module', fvwm_buttons, '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'buttons-keyboard'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90)
 
     test('buttons-transport-xvfb', py,
         args: [files('live_x/buttons_transport_live.py'),
                '--module', fvwm_buttons,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'buttons-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('script-transport-xvfb', py,
         args: [files('live_x/script_transport_live.py'),
                '--module', fvwm_script,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
 endif
@@ -1301,7 +1299,7 @@ test(
     args: [files('live_x/pinboard_live.py'), '--self-test'],
 )
 
-if get_option('live-x-tests') and host_machine.system() == 'linux'
+if linux_live_x
     dl_dependency = cc.find_library('dl', required: true)
     xrr_query_fault_preload = shared_library(
         'xrr-query-fault-preload',
@@ -1528,26 +1526,9 @@ if get_option('live-x-tests') and host_machine.system() == 'linux'
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['freebsd', 'openbsd']
-    test(
-        'bsd-x-session',
-        py,
-        args: [
-            files('live_x/geometry_transition_live.py'),
-            '--smoke',
-            '--fvwm', fvwm3.full_path(),
-            '--mfl', fvwm_mfl.full_path(),
-            '--artifacts-dir',
-            meson.current_build_dir() / 'live-x-artifacts' / 'bsd-session',
-        ],
-        depends: [fvwm3, fvwm_mfl],
-        suite: 'bsd-x',
-        is_parallel: false,
-        timeout: 90,
-    )
-endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and libpng.found()
+
+if linux_live_x and libpng.found()
     resource_cache_probe = executable(
         'test-resource-cache-x',
         'test_resource_cache_x.c',
@@ -1566,20 +1547,20 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'resource-cache',
         ],
         depends: resource_cache_probe,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('mfl-request-xvfb', py,
         args: [files('live_x/mfl_request_live.py'),
             '--fvwm', fvwm3.full_path(), '--mfl', fvwm_mfl.full_path(),
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'mfl-request'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 120,
     )
@@ -1589,7 +1570,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'mfl-preview'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test('mfl-core-state-xvfb', py,
@@ -1598,7 +1579,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'mfl-core-state'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test('mfl-operations-xvfb', py,
@@ -1609,7 +1590,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 'live-x-artifacts' / 'mfl-operations'],
         depends: [fvwm3, fvwm_mfl, fvwm_desktop_worker],
         env: desktop_worker_env,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test('mfl-settings-xvfb', py,
@@ -1620,13 +1601,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 'live-x-artifacts' / 'mfl-settings'],
         depends: [fvwm3, fvwm_mfl, fvwm_desktop_worker],
         env: desktop_worker_env,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 120,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'mfl-stream-xvfb', py,
         args: [
@@ -1637,13 +1618,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'mfl-stream',
         ],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 90,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'configure-merge-xvfb', py,
         args: [
@@ -1654,13 +1635,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'configure-merge',
         ],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     property_probe = executable(
         'test-property-x', 'test_property_x.c',
         include_directories: includedirs,
@@ -1677,7 +1658,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'legacy-property',
         ],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -1697,7 +1678,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'compatibility',
         ],
         depends: [fvwm3, fvwm_mfl, module_fd_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -1712,13 +1693,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'hardening',
         ] + (iconv.found() ? [] : ['--without-ewmh-names']),
         depends: [fvwm3, fvwm_mfl, property_probe, module_fd_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and sm.found()
+if linux_live_x and sm.found()
     session_callback_probe = executable(
         'test-session-callbacks', 'test_session_callbacks.c',
         include_directories: includedirs,
@@ -1794,7 +1775,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         ],
         depends: [fvwm3, fvwm_mfl, session_probe, session_client_probe,
                   module_fd_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -1803,7 +1784,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--module', fvwm_buttons, '--session-probe', session_probe,
                '--fvwm', fvwm3,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'buttons-session'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('script-session-xvfb', py,
@@ -1811,94 +1792,94 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--module', fvwm_script, '--session-probe', session_probe,
                '--fvwm', fvwm3,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-session'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
 endif
 
 # Module transport/UI coverage does not require session management.
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-packet-xvfb', py,
         args: [files('live_x/script_transport_live.py'), '--packet-only',
                '--module', fvwm_script,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-packet'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-transport-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-transport'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-input-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--input-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-input'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-button-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--button-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-button'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-fields-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--fields-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-fields'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-data-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--data-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-data'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-arrays-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--arrays-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-arrays'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-geometry-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--geometry-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-geometry'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-command-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--command-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-command'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-history-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--history-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-history'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-service-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--service-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-service'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('buttons-service-xvfb', py,
         args: [files('live_x/module_partial_live.py'), '--kind', 'buttons',
                '--service-only', '--module', fvwm_buttons,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'buttons-service'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     foreach kind : ['buttons', 'iconman']
@@ -1907,35 +1888,35 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                    '--packet-only', '--module', kind == 'buttons' ? fvwm_buttons : fvwm_iconman,
                    '--fixture', ident_packet_fixture,
                    '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / (kind + '-packet')],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 60)
     endforeach
 
     test('pager-layout-xvfb', py,
         args: [files('live_x/pager_layout_live.py'), '--module', fvwm_pager, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'pager-layout'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('pager-startup-xvfb', py,
         args: [files('live_x/pager_startup_live.py'), '--module', fvwm_pager,
                '--limit', get_option('pager-max-desks').to_string(),
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'pager-startup'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('pager-packet-xvfb', py,
         args: [files('live_x/module_partial_live.py'), '--kind', 'pager',
                '--packet-only', '--module', fvwm_pager, '--fixture', ident_packet_fixture,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'pager-packet'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('pager-service-xvfb', py,
         args: [files('live_x/module_partial_live.py'), '--kind', 'pager',
                '--service-only', '--module', fvwm_pager,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'pager-service'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     foreach name : ['buttons', 'pager']
@@ -1943,7 +1924,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             args: [files('live_x/module_partial_live.py'), '--kind', name,
                    '--module', meson.project_build_root() / 'modules' / ('Fvwm' + (name == 'buttons' ? 'Buttons' : 'Pager')) / ('Fvwm' + (name == 'buttons' ? 'Buttons' : 'Pager')),
                    '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / (name + '-partial')],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false,
             timeout: 60,
         )
@@ -1953,14 +1934,14 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         args: [files('live_x/script_transport_live.py'), '--partial-only',
                '--module', fvwm_script,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-partial'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
     test('form-partial-xvfb', py,
         args: [files('live_x/form_transport_live.py'), '--partial-only',
                '--module', fvwm_form,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'form-partial'],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 
 endif
@@ -1991,7 +1972,7 @@ interaction_policy_test = executable(
 )
 test('interaction-policy', interaction_policy_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     frame_sync_producer = executable(
         'frame-sync-producer', 'frame_sync_producer.c',
         include_directories: includedirs,
@@ -2101,7 +2082,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--mfl', fvwm_mfl, '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-logging'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test('status-stream-xvfb', py,
@@ -2109,7 +2090,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--mfl', fvwm_mfl, '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'status-stream'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 70,
     )
     if host_machine.system() == 'linux'
@@ -2141,7 +2122,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--artifacts-dir', meson.current_build_dir() /
                    'live-x-artifacts' / 'expose-redraw'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 50,
     )
     core_readiness_fixture = executable(
@@ -2162,7 +2143,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'core-readiness'],
         depends: core_readiness_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 45,
     )
     style_index_retention_fixture = executable(
@@ -2185,7 +2166,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'style-index-retention'],
         depends: style_index_retention_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     style_index_maintenance_fixture = executable(
@@ -2208,7 +2189,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'style-index-maintenance'],
         depends: style_index_maintenance_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     style_command_owner_fixture = executable(
@@ -2229,7 +2210,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'style-command-owner'],
         depends: style_command_owner_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     style_update_work_fixture = executable(
@@ -2249,7 +2230,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'style-update-work'],
         depends: style_update_work_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     window_update_fixture = executable(
@@ -2269,7 +2250,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'window-update'],
         depends: window_update_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 45,
     )
     window_tree_fixture = executable(
@@ -2288,7 +2269,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'window-tree'],
         depends: window_tree_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 45,
     )
     ewmh_state_fixture = executable(
@@ -2322,7 +2303,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'ewmh-state'],
         depends: ewmh_state_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     style_profile_fixture = executable(
@@ -2351,7 +2332,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'style-profile'],
         depends: style_profile_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     expose_service_fixture = executable(
@@ -2372,7 +2353,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--artifacts-dir', meson.current_build_dir() /
                    'live-x-artifacts' / 'expose-service'],
         depends: expose_service_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 40,
     )
     atom_batch_fixture = executable(
@@ -2391,7 +2372,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--fvwm', atom_batch_fixture.full_path(),
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'atom-batch'],
         depends: atom_batch_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 40,
     )
     exec_startup_probe = executable(
@@ -2428,7 +2409,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-sync'],
         depends: module_sync_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     module_startup_producer = executable(
@@ -2459,7 +2440,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-startup'],
         depends: [module_startup_fixture, module_startup_producer],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     stack_subtree_fixture = executable(
@@ -2478,7 +2459,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-subtree'],
         depends: stack_subtree_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 
@@ -2498,7 +2479,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-rank'],
         depends: stack_rank_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     stack_window_list_fixture = executable(
@@ -2520,7 +2501,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-window-list'],
         depends: stack_window_list_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_layer_storage_fixture = executable(
@@ -2542,7 +2523,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-layer-storage'],
         depends: stack_layer_storage_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_override_storage_fixture = executable(
@@ -2562,7 +2543,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-override-storage'],
         depends: stack_override_storage_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_batch_fixture = executable(
@@ -2582,7 +2563,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-batch'],
         depends: stack_batch_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_restack_fixture = executable(
@@ -2602,7 +2583,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-restack'],
         depends: stack_restack_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     module_constructor_fixture = executable(
@@ -2623,7 +2604,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-constructor'],
         depends: module_constructor_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     module_packet_fixture = executable(
@@ -2642,7 +2623,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-packet'],
         depends: module_packet_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     module_iteration_fixture = executable(
@@ -2661,7 +2642,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-iteration'],
         depends: module_iteration_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     module_storage_fixture = executable(
@@ -2681,7 +2662,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-storage'],
         depends: module_storage_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_retirement_fixture = executable(
@@ -2701,7 +2682,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-retirement'],
         depends: stack_retirement_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_parent_fixture = executable(
@@ -2721,7 +2702,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-parent'],
         depends: stack_parent_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180,
     )
     stack_redirection_fixture = executable(
@@ -2741,7 +2722,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-redirection'],
         depends: stack_redirection_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     stack_query_fixture = executable(
@@ -2763,7 +2744,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-query'],
         depends: stack_query_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     parent_chain_fixture = executable(
@@ -2783,7 +2764,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'parent-chain'],
         depends: parent_chain_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     client_identity_fixture = executable(
@@ -2803,7 +2784,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'client-identity'],
         depends: client_identity_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test(
@@ -2813,7 +2794,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'module-output'],
         depends: module_output_fixture,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test(
@@ -2823,7 +2804,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'raise-unmanaged'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
     test(
@@ -2833,7 +2814,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'parent-layer'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
     )
     test(
@@ -2843,7 +2824,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'layer-boundary'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
     )
     test(
@@ -2853,7 +2834,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'stack-layer'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
     )
     interaction_x_probe = executable(
@@ -2874,7 +2855,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             meson.current_build_dir() / 'live-x-artifacts' / 'interaction-cancellation',
         ],
         depends: [fvwm3, fvwm_mfl, interaction_x_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 120,
     )
@@ -2974,13 +2955,13 @@ script_property_module_probe = executable(
         '-Wl,--wrap=ChooseFunction', '-Wl,--wrap=free'],
 )
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-property-owner-xvfb', py,
         args: [files('live_x/script_property_owner_live.py'), '--module',
             script_property_module_probe, '--require-ownership',
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-property-owner'],
         depends: script_property_module_probe,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90)
 endif
 
@@ -3018,7 +2999,7 @@ iconman_metadata_owner_probe = executable(
     c_args: ['-UNDEBUG', '-DMETADATA_ICONMAN'],
     link_args: metadata_owner_wraps,
 )
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('module-metadata-owner-xvfb', py,
         args: [files('live_x/module_metadata_owner_live.py'),
             '--script', script_metadata_owner_probe,
@@ -3028,7 +3009,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'module-metadata-owner'],
         depends: [script_metadata_owner_probe, ident_metadata_owner_probe,
             iconman_metadata_owner_probe, ident_packet_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
 endif
 
@@ -3073,7 +3054,7 @@ if host_machine.system() == 'linux'
     test('script-process-fault', script_process_fault_test, timeout: 60)
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-process-xvfb',
         py,
@@ -3081,7 +3062,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-process'],
         depends: fvwm_script,
         is_parallel: false,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90,
     )
 endif
@@ -3136,12 +3117,12 @@ script_selection_owner_api = executable(
     c_args: ['-UNDEBUG'],
 )
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-message-xvfb', py,
         args: [files('live_x/script_message_live.py'), '--module', fvwm_script,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-message'],
         depends: fvwm_script,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
     test('script-selection-owner-xvfb', py,
         args: [files('live_x/script_selection_owner_live.py'),
@@ -3149,7 +3130,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                '--api-probe', script_selection_owner_api,
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-selection-owner'],
         depends: [fvwm_script, script_selection_owner_api],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
 endif
 
@@ -3226,14 +3207,14 @@ script_base_lifecycle_probe = executable(
     c_args: ['-UNDEBUG', '-fno-builtin-free'],
 )
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-base-owner-xvfb', py,
         args: [files('live_x/script_base_owner_live.py'), '--module',
             script_base_lifecycle_probe, '--color-probe', color_status_test,
             '--artifacts-dir',
             meson.current_build_dir() / 'live-x-artifacts' / 'script-base-owner'],
         depends: [script_base_lifecycle_probe, color_status_test],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
 endif
 
@@ -3257,12 +3238,12 @@ script_widget_owner_test = executable(
 )
 test('script-widget-owner', script_widget_owner_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-widget-owner-xvfb', py,
         args: [files('live_x/script_widget_owner_live.py'), '--module', fvwm_script,
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-widget-owner'],
         depends: fvwm_script,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90)
 endif
 
@@ -3280,12 +3261,12 @@ script_icon_owner_test = executable(
 )
 test('script-icon-owner', script_icon_owner_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('script-icon-xvfb', py,
         args: [files('live_x/script_icon_live.py'), '--module', fvwm_script,
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-icon'],
         depends: fvwm_script,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60)
 endif
 
@@ -3298,7 +3279,7 @@ script_execution_test = executable(
 )
 test('script-execution', script_execution_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-execution-xvfb', py,
         args: [
@@ -3308,7 +3289,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-execution',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 60,
     )
@@ -3322,7 +3303,7 @@ script_storage_test = executable(
 )
 test('script-storage', script_storage_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-storage-xvfb', py,
         args: [
@@ -3332,7 +3313,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-storage',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 90,
     )
@@ -3354,7 +3335,7 @@ script_widget_math_test = executable(
 )
 test('script-widget-math', script_widget_math_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-text-list-xvfb', py,
         args: [
@@ -3365,7 +3346,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-text-list',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90, is_parallel: false,
     )
     test(
@@ -3378,7 +3359,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-widgets',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90, is_parallel: false,
     )
 endif
@@ -3408,7 +3389,7 @@ colorset_api_test = executable(
 )
 test('colorset-api', colorset_api_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     colorset_probe = executable(
         'colorset-probe', 'colorset_probe.c',
         include_directories: includedirs,
@@ -3425,7 +3406,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'colorset',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script, colorset_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 180, is_parallel: false,
     )
 endif
@@ -3440,7 +3421,7 @@ script_fifo_test = executable(
 )
 test('script-fifo', script_fifo_test, timeout: 60)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-fifo-xvfb', py,
         args: [
@@ -3450,7 +3431,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-fifo',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 120, is_parallel: false,
     )
 endif
@@ -3515,7 +3496,7 @@ image_xbm_test = executable(
 )
 test('image-xbm', image_xbm_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     image_input_probe = executable(
         'test-image-input-x', 'test_image_input_x.c',
         include_directories: includedirs,
@@ -3534,7 +3515,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'image-input',
         ],
         depends: [image_input_probe, fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: 120,
     )
@@ -3564,7 +3545,7 @@ image_process_test = executable(
 )
 test('image-process', image_process_test, timeout: 20)
 
-if librsvg.found() and get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if librsvg.found() and linux_live_x
     test(
         'image-svg-isolation-xvfb', py,
         args: [
@@ -3574,7 +3555,7 @@ if librsvg.found() and get_option('live-x-tests') and host_machine.system() in [
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'image-svg',
         ],
         depends: [image_input_probe, fvwm3, fvwm_mfl, fvwm_svg_worker],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false,
         timeout: get_option('image-svg-timeout') * 2 + 60,
     )
@@ -3622,7 +3603,7 @@ font_geometry_x_test = executable(
     c_args: ['-UNDEBUG'],
 )
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     flocale_clip_probe = executable(
         'test-flocale-clip-x', 'test_flocale_clip_x.c',
         include_directories: includedirs,
@@ -3644,13 +3625,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'flocale-clip',
             ] + clip_case[1],
             depends: flocale_clip_probe,
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             timeout: 60, is_parallel: false,
         )
     endforeach
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-geometry-xvfb', py,
         args: [
@@ -3662,7 +3643,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-geometry',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script, font_geometry_x_test],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 180, is_parallel: false,
     )
 endif
@@ -3675,7 +3656,7 @@ font_shadow_test = executable(
 )
 test('font-shadow', font_shadow_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'font-shadow-consumers-xvfb', py,
         args: [
@@ -3688,7 +3669,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script, fvwm_pager,
             fvwm_form, fvwm_buttons, fvwm_iconman, fvwm_ident],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 240, is_parallel: false,
     )
 endif
@@ -3703,7 +3684,7 @@ image_process_async_test = executable(
 )
 test('image-process-async', image_process_async_test, timeout: 25)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     picture_argb_probe = executable(
         'test-picture-argb-x', 'test_picture_argb_x.c',
         include_directories: includedirs,
@@ -3718,12 +3699,12 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--probe', picture_argb_probe.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'picture-argb'],
         depends: picture_argb_probe,
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 150, is_parallel: false,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found()
+if linux_live_x and librsvg.found()
     image_async_worker_fixture = executable(
         'image-async-worker-fixture',
         ['image_async_worker_fixture.c', '../libs/image_svg_protocol.c',
@@ -3747,7 +3728,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--worker', image_async_worker_fixture.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'picture-async'],
         depends: [picture_async_probe, image_async_worker_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 120, is_parallel: false,
     )
 endif
@@ -3770,7 +3751,7 @@ image_async_wait_test = executable(
 )
 test('image-async-wait', image_async_wait_test, timeout: 15)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found()
+if linux_live_x and librsvg.found()
     image_async_core_probe = executable(
         'test-image-async-core-x',
         ['test_image_async_core_x.c', '../fvwm/image_async.c',
@@ -3788,12 +3769,12 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--worker', image_async_worker_fixture.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'image-async-core'],
         depends: [image_async_core_probe, image_async_worker_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90, is_parallel: false,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     image_owner_probe = executable(
         'image-owner-probe', 'image_owner_probe.c',
         include_directories: includedirs,
@@ -3808,13 +3789,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 '--probe', image_owner_probe.full_path(),
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'image-owners'],
             depends: [fvwm3, fvwm_mfl, image_owner_probe],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 45,
         )
     endif
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found()
+if linux_live_x and librsvg.found()
     if libpng.found()
         image_colorset_fixture = executable(
             'fvwm-image-colorset-fixture', 'image_colorset_start.c',
@@ -3842,7 +3823,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 '--worker', image_async_worker_fixture.full_path(),
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'decor-image-owner'],
             depends: [decor_image_probe, image_async_worker_fixture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
         test(
@@ -3855,7 +3836,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'image-colorsets'],
             depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
                 image_async_worker_fixture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
         foreach scene, options : {
@@ -3874,7 +3855,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                         scene] + options,
                 depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
                     image_async_worker_fixture, fvwm_form, fvwm_buttons],
-                suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+                suite: 'live-x',
                 is_parallel: false, timeout: 45,
             )
         endforeach
@@ -3891,7 +3872,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                         'live-x-artifacts' / ('image-startup-' + depth.to_string())],
                 depends: [fvwm3, fvwm_mfl, image_owner_probe,
                     image_async_worker_fixture],
-                suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+                suite: 'live-x',
                 is_parallel: false, timeout: 90,
             )
         endforeach
@@ -3907,7 +3888,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                     'live-x-artifacts' / 'button-release-common'],
             depends: [fvwm3, fvwm_mfl, image_owner_probe,
                 image_async_worker_fixture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: get_option('image-svg-timeout') + 60,
         )
         test(
@@ -3947,7 +3928,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                     'live-x-artifacts' / 'image-mini'],
             depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
                 image_async_worker_fixture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
         foreach profile : ['synthetic', 'real']
@@ -3960,7 +3941,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                     '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / ('image-decor-' + profile)] + (profile == 'real' ? ['--real'] : []),
                 depends: [image_colorset_fixture, fvwm_mfl,
                     image_async_worker_fixture, fvwm_svg_worker],
-                suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+                suite: 'live-x',
                 is_parallel: false, timeout: 90,
             )
         endforeach
@@ -3974,13 +3955,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                     'live-x-artifacts' / 'image-menu'],
             depends: [image_colorset_fixture, fvwm_mfl,
                 image_async_worker_fixture],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
     endif
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found() and libpng.found()
+if linux_live_x and librsvg.found() and libpng.found()
         foreach depth : [24, 8]
             test(
                 'image-file-icon-' + depth.to_string() + '-xvfb', py,
@@ -3994,13 +3975,13 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
                         'live-x-artifacts' / ('image-file-icon-' + depth.to_string())],
                 depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
                     image_async_worker_fixture],
-                suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+                suite: 'live-x',
                 is_parallel: false, timeout: 90,
             )
         endforeach
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found()
+if linux_live_x and librsvg.found()
     root_image_probe = executable(
         'test-root-image-x', 'test_root_image_x.c',
         objects: fvwm3.extract_all_objects(recursive: false),
@@ -4017,12 +3998,12 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--worker', image_async_worker_fixture.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'root-image-owner'],
         depends: [root_image_probe, image_async_worker_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd'] and librsvg.found()
+if linux_live_x and librsvg.found()
     cursor_image_link_args = ['-Wl,--wrap=main', '-Wl,--wrap=fork',
         '-Wl,--wrap=XCreatePixmapCursor']
     if xrender.found()
@@ -4044,7 +4025,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--worker', image_async_worker_fixture.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'cursor-image-owner'],
         depends: [cursor_image_probe, image_async_worker_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
     )
     test(
@@ -4054,7 +4035,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--worker', image_async_worker_fixture.full_path(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'cursor-image-core'],
         depends: [cursor_image_probe, image_async_worker_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 90,
         env: {'XCURSOR_CORE': '1'},
     )
@@ -4107,7 +4088,7 @@ image_effect_protocol_test = executable(
 )
 test('image-effect-protocol', image_effect_protocol_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     image_effect_probe = executable(
         'test-image-effect-x', 'test_image_effect_x.c',
         include_directories: includedirs,
@@ -4124,12 +4105,12 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'image-effect'],
         depends: [image_effect_probe, fvwm_svg_worker],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90, is_parallel: false,
     )
 endif
 
-if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x and libpng.found()
     if not librsvg.found()
         image_colorset_fixture = executable(
             'fvwm-image-colorset-fixture', 'image_colorset_start.c',
@@ -4160,7 +4141,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
             '--artifacts-dir', meson.current_build_dir() /
                 'live-x-artifacts' / 'colorset-revision'],
         depends: [colorset_revision_probe, fvwm_svg_worker],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 90, is_parallel: false,
     )
     image_effect_worker_fixture = executable(
@@ -4186,7 +4167,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
                 'image-colorset-effects-' + effect_depth.to_string()],
         depends: [image_colorset_fixture, fvwm_mfl, image_owner_probe,
             image_effect_worker_fixture, fvwm_svg_worker],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 40 + get_option('image-effect-timeout'),
     )
     endforeach
@@ -4398,7 +4379,7 @@ pager_shape_test = executable(
 )
 test('pager-shape', pager_shape_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test(
         'script-modal-xvfb', py,
         args: [
@@ -4409,7 +4390,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'script-modal',
         ],
         depends: [fvwm3, fvwm_mfl, fvwm_script],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         timeout: 180, is_parallel: false,
     )
 endif
@@ -4474,8 +4455,6 @@ test('ci-asset-contract', py, args: [files('test_ci_assets.py')],
     timeout: 30)
 test('ci-png-contract', py, args: [files('test_ci_png.py')],
     timeout: 30)
-test('qemu-bsd-contract', py, args: [files('test_qemu_bsd.py')],
-    timeout: 60)
 
 # Client snapshots own IDs only; allocation refusal leaves their prefix intact.
 ewmh_state_policy_test = executable(
@@ -4489,14 +4468,14 @@ ewmh_state_policy_test = executable(
 )
 test('ewmh-state-policy', ewmh_state_policy_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     foreach lifetime_case : ['selection', 'classification', 'wait']
         test('function-lifetime-' + lifetime_case + '-xvfb', py,
             args: [files('live_x/function_lifetime_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                 '--case', lifetime_case,
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/function-lifetime' / lifetime_case],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 45,
         )
     endforeach
@@ -4512,25 +4491,25 @@ manager_selection_test = executable(
 )
 test('manager-selection', manager_selection_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('manager-ownership-xvfb', py,
         args: [files('live_x/manager_ownership_live.py'),
             '--fvwm', fvwm3, '--mfl', fvwm_mfl,
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/manager-ownership'],
         depends: [fvwm3, fvwm_mfl],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 60,
     )
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     foreach manager_case : ['announcement', 'replacement', 'failure']
         test('manager-handoff-' + manager_case + '-xvfb', py,
             args: [files('live_x/manager_handoff_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                 '--case', manager_case,
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/manager-handoff' / manager_case],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
     endforeach
@@ -4543,14 +4522,14 @@ ewmh_desktop_policy_test = executable(
 )
 test('ewmh-desktop-policy', ewmh_desktop_policy_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     foreach desktop_case : ['count', 'current', 'arrays']
         test('desktop-publication-' + desktop_case + '-xvfb', py,
             args: [files('live_x/desktop_publication_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                 '--case', desktop_case,
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/desktop-publication' / desktop_case],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
     endforeach
@@ -4564,33 +4543,33 @@ ewmh_workarea_policy_test = executable(
 )
 test('ewmh-workarea-policy', ewmh_workarea_policy_test)
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     foreach workarea_case : ['publication', 'revocation', 'bounds']
         test('workarea-' + workarea_case + '-xvfb', py,
             args: [files('live_x/workarea_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                 '--case', workarea_case,
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/workarea' / workarea_case],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 90,
         )
     endforeach
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     foreach manager_case : ['values', 'multiple', 'admission', 'refusal']
         test('manager-targets-' + manager_case + '-xvfb', py,
             args: [files('live_x/manager_targets_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                 '--case', manager_case,
                 '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/manager-targets' / manager_case],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 60,
         )
     endforeach
 endif
 
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     if libpng.found()
         test('action-palette-xvfb', py,
             args: [files('live_x/action_palette_live.py'),
@@ -4692,7 +4671,7 @@ buttons_picture_owner_probe = executable(
     link_args: ['-Wl,--wrap=main', '-Wl,--wrap=PCacheFvwmPicture',
         '-Wl,--wrap=PDestroyFvwmPicture', '-Wl,--wrap=XMapWindow'],
 )
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('module-resource-owner-xvfb', py,
         args: [files('live_x/module_resource_owner_live.py'),
             '--ident', ident_resource_owner_probe,
@@ -4701,7 +4680,7 @@ if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'module-resource-owner'],
         depends: [ident_resource_owner_probe, buttons_picture_owner_probe,
             ident_packet_fixture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
 endif
 
@@ -4753,14 +4732,14 @@ animate_drawing_owner_probe = executable(
         '-Wl,--wrap=SendText', '-Wl,--wrap=SendUnlockNotification',
         '-Wl,--wrap=SendFinishedStartupNotification'],
 )
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     test('module-drawing-owner-xvfb', py,
         args: [files('live_x/module_drawing_owner_live.py'),
             '--pager', pager_drawing_owner_probe,
             '--animate', animate_drawing_owner_probe,
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'module-drawing-owner'],
         depends: [pager_drawing_owner_probe, animate_drawing_owner_probe],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 120)
 endif
 
@@ -4808,7 +4787,7 @@ module_ui_scale_probe = executable(
     link_with: libfvwm3,
     c_args: ['-UNDEBUG'],
 )
-if get_option('live-x-tests') and host_machine.system() == 'linux'
+if linux_live_x
     test('module-ui-scale-xorg-dummy', py,
         args: [files('live_x/module_ui_scale_live.py'),
             '--build', meson.project_build_root(),
@@ -4831,7 +4810,7 @@ form_scale_refuse_probe = executable(
     link_args: ['-Wl,--wrap=FlocaleLoadFontAtScale'],
 )
 
-if get_option('live-x-tests') and host_machine.system() == 'linux' and libpng.found()
+if linux_live_x and libpng.found()
     test('viewport-scale-xorg-dummy', py,
         args: [files('live_x/viewport_scale_live.py'),
             '--build', meson.project_build_root(),
@@ -4925,13 +4904,13 @@ tray_client = executable(
     build_by_default: false,
 )
 
-if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x and libpng.found()
     test('tray-xvfb', py,
         args: [files('live_x/tray_live.py'),
             '--build', meson.project_build_root(),
             '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'tray'],
         depends: [fvwm3, fvwm_mfl, fvwm_tray, tray_client, fvwm_desktop_capture],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180)
     test('tray-bar-xvfb', py,
         args: [files('live_x/tray_bar_live.py'),
@@ -4940,7 +4919,7 @@ if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['
         depends: [fvwm3, fvwm_mfl, fvwm_tray, tray_client,
             fvwm_desktop_capture, fvwm_desktop, fvwm_desktop_worker,
             fvwm_session, fvwm_buttons, fvwm_form],
-        suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+        suite: 'live-x',
         is_parallel: false, timeout: 180)
 endif
 
@@ -5019,7 +4998,7 @@ if session_dbus.found()
         include_directories: includedirs,
         build_by_default: false,
     )
-    if get_option('live-x-tests') and libpng.found() and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+    if linux_live_x and libpng.found()
         test('tray-modern-xvfb', py,
             args: [files('live_x/tray_modern_live.py'),
                 '--build', meson.project_build_root(),
@@ -5027,7 +5006,7 @@ if session_dbus.found()
             depends: [fvwm3, fvwm_mfl, fvwm_tray, tray_client,
                 tray_sni_client, fvwm_desktop_capture, fvwm_desktop,
                 fvwm_desktop_worker, fvwm_session, fvwm_buttons, fvwm_form],
-            suite: host_machine.system() == 'linux' ? 'live-x' : 'bsd-x',
+            suite: 'live-x',
             is_parallel: false, timeout: 240)
     endif
 endif
@@ -5158,7 +5137,7 @@ workspace_docking_policy_test = executable(
 test('workspace-docking-policy', workspace_docking_policy_test)
 
 # Exact production text baseline for TEXT-01; evaluation only, not installed.
-if get_option('live-x-tests') and host_machine.system() in ['linux', 'freebsd', 'openbsd']
+if linux_live_x
     text_flocale_probe = executable(
         'text-flocale-x', 'text_eval/flocale_x.c',
         include_directories: includedirs,

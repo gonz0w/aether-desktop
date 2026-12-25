@@ -52,7 +52,7 @@ sh tests/run_native_gate.sh --sanitizers builddir/review-sanitizers
 
 Run native commands on the matching development environment. macOS may use the
 qualified local QEMU/lab environments. Follow [support](dev-docs/SUPPORT.md),
-[historical BSD setup](dev-docs/BSD.md) and [local recipes](dev-docs/ci/README.md), including
+[local recipes](dev-docs/ci/README.md), including
 the patched PNG requirement. Normal PRs use affected checks on one incremental
 Linux profile, plus early affected-platform checks for sensitive changes.
 The full scripts above are acceptance recipes, not an every-PR checklist.

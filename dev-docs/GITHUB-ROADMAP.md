@@ -3,8 +3,8 @@
 [Current platform direction](decisions/AETHER-DESKTOP-2026-12-18.md) applies
 to every row. Desktop #52 supplies the package manifest for
 [Aether #246](https://github.com/gonz0w/Aether/issues/246). #5 and #79 require
-installed Aether acceptance. Linux is for development and testing only.
-#232, #233 and #236 are retired. #234 is Linux development work only.
+installed Aether acceptance. Keep Linux only for testing.
+#232, #233 and #236 are retired. #234 is Linux test work only.
 
 ## Integrated workstation
 

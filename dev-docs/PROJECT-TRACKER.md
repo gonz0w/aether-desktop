@@ -1,5 +1,26 @@
 # Aether Desktop project tracker
 
+## [#537](https://github.com/gonz0w/aether-desktop/issues/537) — retire obsolete platforms
+
+Desktop lead on codex/r1-platform-retirement from f460bb85e while #52
+waits. Cam authorized removal of obsolete platform support and
+consolidation of live guides. Ship only x86_64 Aether. Retain Linux solely
+for testing until equivalent Aether coverage is ready. Remove retired BSD
+runners, packaging, build and runtime branches with their obsolete checks.
+Preserve shared safeguards, configuration compatibility, attribution,
+historical results, offline dependencies and pinned 2e33218b inputs. No OS
+edits, guest runs or release qualification. Require local repository
+checks, affected build and test coverage, link review and separate review.
+Lead owns isolated builddir/retire and ephemeral Linux test output up to 2
+GiB combined through review, then discard scratch and keep compact
+results.
+
+The [platform checks](verification/PLATFORM-RETIREMENT-2026-12-25.md)
+cover Meson target selection, Linux compilation, Xvfb, affected Go
+packages and local tooling. Keep native Aether qualification and the
+shared runtime checkpoint open. The historical platform receipts are
+available in [history](history/retired-platforms).
+
 ## PORT-01 — check the supervisor trace and visible integration
 
 The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
@@ -13990,7 +14011,12 @@ FileManager1/default-role contracts retain their separate acceptance gates.
 
 ## Execution order
 
-**Current direction, 2026-12-22.** Follow the [integrated desktop priority](#integrated-desktop-os)
+**2026-12-25 update.** Cam selected [#537](https://github.com/gonz0w/aether-desktop/issues/537)
+while #52 awaits the OS handoff. Keep the installed pair pinned to
+`2e33218b`. Resume #52 after cleanup. Earlier platform matrices and
+BSD follow-ups below are historical.
+
+**Integrated desktop direction, 2026-12-22.** Follow the [integrated desktop priority](#integrated-desktop-os)
 and [Aether platform decision](#aether-desktop-transition). Complete the
 selected R1 work with #52 first for native integration. Carry the installed
 manager and module exchange into the Go client, package and visible session
@@ -14000,8 +14026,7 @@ with Cam’s [Go](https://github.com/gonz0w/Aether/issues/411) and
 for [installed acceptance](https://github.com/gonz0w/Aether/issues/246).
 Keep lock and power integration under #225 and #77. Desktop #5 and #79
 qualify the installed session independently. [Aether OS R1](https://github.com/gonz0w/Aether/issues/5)
-requires that desktop and persistent serial Zsh. Linux remains for development
-and testing. No BSD release, six-target gate or new GPU prerequisite applies.
+requires that desktop and persistent serial Zsh. Use Linux only for testing. No BSD release, six-target gate or new GPU prerequisite applies.
 
 Retained scope, 2026-10-26: deliver the currently planned desktop
 capabilities in R1 with speed/low-memory profile acceptance. Complete only finite

@@ -1652,13 +1652,9 @@ peer_same_user(int fd)
 	socklen_t length = sizeof(credentials);
 	return getsockopt(fd, SOL_SOCKET, SO_PEERCRED, &credentials, &length) == 0 &&
 		length == sizeof(credentials) && credentials.uid == getuid();
-#elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__)
-	uid_t uid;
-	gid_t gid;
-	return getpeereid(fd, &uid, &gid) == 0 && uid == getuid();
 #else
 	(void)fd;
-	/* Other platforms still require the private directory and nonce. */
+	/* The fallback requires the private directory and nonce. */
 	return true;
 #endif
 }
@@ -1683,9 +1679,6 @@ listener_open(struct ft_runtime *r, const char *path)
 	if (r->listener < 0 || !nonblocking(r->listener))
 		return false;
 	address.sun_family = AF_UNIX;
-#if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__)
-	address.sun_len = sizeof(address);
-#endif
 	strcpy(address.sun_path, path);
 	if (bind(r->listener, (struct sockaddr *)&address, sizeof(address)))
 		return false;

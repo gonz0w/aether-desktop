@@ -21,25 +21,23 @@ func tools(paths map[string]string) func(string) (string, error) {
 }
 
 func TestNativeFixedPlans(t *testing.T) {
-	for _, system := range []string{"Linux", "FreeBSD", "OpenBSD"} {
-		for _, action := range []string{"poweroff", "reboot"} {
-			for _, systemctl := range []bool{false, true} {
-				paths := map[string]string{"shutdown": "/sbin/shutdown"}
-				if systemctl {
-					paths["systemctl"] = "/usr/bin/systemctl"
-				}
-				flag := "-r"
-				if action == "poweroff" {
-					flag = "-p"
-				}
-				want := []string{"/sbin/shutdown", flag, "now"}
-				if system == "Linux" && systemctl {
-					want = []string{"/usr/bin/systemctl", action}
-				}
-				got, err := NativePlan(system, action, tools(paths))
-				if err != nil || !reflect.DeepEqual(got, want) {
-					t.Fatalf("%s %s: %q %v", system, action, got, err)
-				}
+	for _, action := range []string{"poweroff", "reboot"} {
+		for _, systemctl := range []bool{false, true} {
+			paths := map[string]string{"shutdown": "/sbin/shutdown"}
+			if systemctl {
+				paths["systemctl"] = "/usr/bin/systemctl"
+			}
+			flag := "-r"
+			if action == "poweroff" {
+				flag = "-p"
+			}
+			want := []string{"/sbin/shutdown", flag, "now"}
+			if systemctl {
+				want = []string{"/usr/bin/systemctl", action}
+			}
+			got, err := NativePlan("Linux", action, tools(paths))
+			if err != nil || !reflect.DeepEqual(got, want) {
+				t.Fatalf("%s: %q %v", action, got, err)
 			}
 		}
 	}
@@ -47,11 +45,11 @@ func TestNativeFixedPlans(t *testing.T) {
 
 func TestUnsafeAndMissingPlansRefuse(t *testing.T) {
 	for _, path := range []string{"", "shutdown", "./shutdown", "/sbin/../sbin/shutdown", "/sbin/shutdown\x00", "/sbin/shutdown\n"} {
-		if _, err := NativePlan("FreeBSD", "poweroff", tools(map[string]string{"shutdown": path})); err == nil {
+		if _, err := NativePlan("Linux", "poweroff", tools(map[string]string{"shutdown": path})); err == nil {
 			t.Fatalf("accepted path %q", path)
 		}
 	}
-	for _, pair := range [][2]string{{"Other", "poweroff"}, {"Linux", "suspend"}, {"Linux", "poweroff; id"}} {
+	for _, pair := range [][2]string{{"Other", "poweroff"}, {"FreeBSD", "poweroff"}, {"OpenBSD", "reboot"}, {"Aether", "poweroff"}, {"Linux", "suspend"}, {"Linux", "poweroff; id"}} {
 		if _, err := NativePlan(pair[0], pair[1], func(string) (string, error) {
 			t.Fatal("unsupported request reached discovery")
 			return "", nil
@@ -87,7 +85,7 @@ func TestLockerDiscoveryIsLiteralAndSafe(t *testing.T) {
 }
 
 func TestOwnedLockerCallbackProviderIsLinuxFallback(t *testing.T) {
-	for _, system := range []string{"Linux", "FreeBSD", "OpenBSD"} {
+	for _, system := range []string{"Linux", "Other"} {
 		paths := map[string]string{"xsecurelock": "/usr/bin/xsecurelock"}
 		plan, err := OwnedLockerPlan(system, tools(paths))
 		if system == "Linux" {

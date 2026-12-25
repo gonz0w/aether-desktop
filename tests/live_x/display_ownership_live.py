@@ -9,12 +9,10 @@ import argparse
 import json
 from pathlib import Path
 import shutil
-import sys
 import time
 
 from geometry_transition_live import Client
-from live_x_harness import (HarnessRuntime, start_display_server,
-                           wait_for_predicate, wait_for_randr)
+from live_x_harness import HarnessRuntime, start_display_server
 
 
 def run(artifact):
@@ -39,47 +37,6 @@ def run(artifact):
         client = Client(displays[2]["display"])
         client.close()
         evidence["other_runtime_survives_owned_teardown"] = "passed"
-        if sys.platform.startswith("openbsd"):
-            class RacingRuntime(HarnessRuntime):
-                raced = False
-                rival_display = None
-
-                def start(self, name, argv, log_name, environment=None,
-                          pass_fds=()):
-                    if (Path(argv[0]).name == "Xvfb" and not self.raced):
-                        self.raced = True
-                        self.rival_display = argv[1]
-                        rival = runtimes[1].start(
-                            "owned-rival", argv, "rival.log", environment)
-                        lock = Path("/tmp/.X" + argv[1][1:] + "-lock")
-
-                        def rival_owns_lock():
-                            try:
-                                return int(lock.read_text()) == rival.process.pid
-                            except (OSError, ValueError):
-                                return False
-
-                        deadline = time.monotonic() + 10
-                        wait_for_predicate("owned rival lock", rival_owns_lock,
-                                           deadline, process=rival)
-                        wait_for_randr(runtimes[1], argv[1], deadline)
-                    return super().start(name, argv, log_name, environment,
-                                         pass_fds)
-
-            race = RacingRuntime(prefix="fvwm-display-race-")
-            runtimes.append(race)
-            _, display = start_display_server(
-                race, "Xvfb", ["Xvfb", "-screen", "0", "80x60x24", "-noreset"],
-                "race.log", time.monotonic() + 10)
-            assert race.raced and display != race.rival_display
-            diagnostics = list(race.root.glob("race-occupied-*.log"))
-            assert diagnostics and all(log.stat().st_size for log in diagnostics)
-            for log in race.root.glob("*.log"):
-                shutil.copy2(log, artifact / ("2-" + log.name))
-            race.close()
-            client = Client(race.rival_display)
-            client.close()
-            evidence["raced_slot_refusal_preserves_other_owner"] = "passed"
     finally:
         for index, runtime in enumerate(runtimes):
             for log in runtime.root.glob("*.log"):

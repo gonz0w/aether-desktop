@@ -88,11 +88,7 @@ image_process_nonblock(int fd)
 static bool
 image_process_memory_limit(uint64_t bytes)
 {
-#if defined(__OpenBSD__)
-	const int resource = RLIMIT_DATA;
-#else
 	const int resource = RLIMIT_AS;
-#endif
 	struct rlimit limit;
 	rlim_t requested = (rlim_t)bytes;
 

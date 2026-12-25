@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"syscall"
 	"testing"
 )
@@ -31,9 +30,6 @@ func TestSingleTargetDoesNotScanSiblingsAndSupportsRoot(t *testing.T) {
 func TestSingleTargetLiteralMissingSymlinkAndStale(t *testing.T) {
 	dir := t.TempDir()
 	name := "literal\xff ' $[x];\n"
-	if runtime.GOOS == "darwin" {
-		name = "literal ' $[x];\n"
-	}
 	path := []byte(filepath.Join(dir, name))
 	if err := os.WriteFile(string(path), []byte("old"), 0600); err != nil {
 		t.Fatal(err)

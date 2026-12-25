@@ -119,7 +119,7 @@ contracts or accumulated risk; complete full acceptance at milestone/release
 boundaries. Local macOS
 uses emulated Linux verification where appropriate. Native Linux ASan/UBSan
 CI remains separate; configured workflows or emulated passes are not that result.
-The [BSD harness](BSD.md) is historical, not a qualification requirement. Run appropriate tests once, then broaden
+Run appropriate tests once, then broaden
 when failures, new changes or unresolved concerns justify it.
 Use the [batch cadence](WORKFLOW.md#implementation-batches-and-test-cadence):
 separate source review, repository/static checks and necessary affected

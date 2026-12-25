@@ -17,11 +17,7 @@
 #include <unistd.h>
 
 #define TEST_MEMORY (128ULL * 1048576ULL)
-#if defined(__OpenBSD__)
-#define TEST_RESOURCE RLIMIT_DATA
-#else
 #define TEST_RESOURCE RLIMIT_AS
-#endif
 
 static bool fail_limit, unbounded_limit;
 static unsigned limit_reads;

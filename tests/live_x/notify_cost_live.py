@@ -237,7 +237,7 @@ def run(options):
             'Owned private broker contribution is not a whole-desktop budget.',
             'Loaded file mappings are observed paths, not a complete package/license inventory.',
             'Finite workload/idle ticks do not establish an absolute performance guarantee.',
-            'Linux /proc/pidfd observation does not qualify BSD or physical/native CPU execution.']}
+            'Linux /proc/pidfd observation does not qualify Aether or physical/native CPU execution.']}
     runtime = HarnessRuntime(prefix='fvwm-notify-cost-')
     native = lifecycle = None
     observers = []

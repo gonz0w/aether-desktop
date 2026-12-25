@@ -17,8 +17,8 @@
 #if !defined(CONTENT_REGION_PROBE) || defined(CONTENT_PAYLOAD_TEST)
 #error Regional observation requires its direct-syscall test-only entry
 #endif
-#if !defined(__linux__) && !defined(__FreeBSD__) && !defined(__OpenBSD__)
-#error Regional observation is limited to the authorized guest platforms
+#if !defined(__linux__)
+#error Regional observation is limited to the Linux test guest
 #endif
 
 /* Uninstalled, non-forking synthetic child. The guest supervisor owns local

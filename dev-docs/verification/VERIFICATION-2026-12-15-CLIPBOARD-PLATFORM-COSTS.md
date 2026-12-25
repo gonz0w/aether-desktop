@@ -64,7 +64,7 @@ memory require different measurements.
 
 Linux and FreeBSD ran on private overlays of stopped guests.
 OpenBSD used pinned offline images with the
-[BSD runner](../../tools/maintenance/qemu_bsd.py). Each successful job
+[BSD runner](https://github.com/gonz0w/aether-desktop/blob/f460bb85e79c035e38234fe2216cfcde968a9d6e/tools/maintenance/qemu_bsd.py). Each successful job
 returned ten records. Guest input hashes matched the source bundles,
 and sample hashes matched the guest logs. All guests exited cleanly.
 The warm bases and backing chains retained their recorded identities.

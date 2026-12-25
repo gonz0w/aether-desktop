@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"runtime"
 	"strings"
 	"testing"
 
@@ -179,9 +178,6 @@ func TestFileRoleWorkerReclassifiesAndRevalidatesLiteralTarget(t *testing.T) {
 	root, apps, associations := directoryRoleWorkerFixture(t)
 	executable := classifierFixture(t, "output", "text/plain\n")
 	name := "selected '$[exec.touch];`\n\xff"
-	if runtime.GOOS == "darwin" {
-		name = "selected '$[exec.touch];`\n"
-	}
 	path := filepath.Join(root, name)
 	if err := os.WriteFile(path, []byte("plain text"), 0600); err != nil {
 		t.Fatal(err)

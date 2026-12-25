@@ -15,7 +15,7 @@ DOCS-01 manual-quality work retains its placement.
 ## Developer document structure
 
 - Stable guides: README, PROJECT, DEVELOPERS, ARCHITECTURE, WORKFLOW,
-  DOCUMENTATION, STANDARDS, THEME-STANDARDS, SUPPORT/BSD and current
+  DOCUMENTATION, STANDARDS, THEME-STANDARDS, SUPPORT and current
   security/package guides.
 - PROJECT-TRACKER owns status and order; detailed cleanup/optimization roadmaps
   expand acceptance rather than create separate queues.
@@ -36,8 +36,7 @@ packaging and manual manifests together when other names change.
 
 Verify examples against supported commands. Check long options, literal paths,
 tables, narrow terminal wrapping, non-ASCII text and references in actual roff
-output. Render relevant pages with mandoc on BSD and appropriate Linux man
-tooling; classify warnings by cause rather than claiming that every inherited
+output. Render relevant pages with appropriate Linux man tooling; classify warnings by cause rather than claiming that every inherited
 formatter diagnostic is a defect. Stage the package and verify manual coverage,
 destinations and optional-component inclusion. No network asset may be necessary
 to read installed documentation.

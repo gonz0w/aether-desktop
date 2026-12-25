@@ -1,14 +1,14 @@
 # Aether Desktop
 
-Aether Desktop brings FVWM3 to [Aether OS](https://github.com/gonz0w/Aether).
-This lightweight X11 desktop preserves FVWM 3.x configurations, commands and module names.
+Aether Desktop brings FVWM3 to [Aether OS](https://github.com/gonz0w/Aether),
+preserving FVWM 3.x configurations and commands.
 
 **Status:** Targeting x86_64 Aether OS only.
-[Develop on Linux](INSTALL.md). Builds require Go.
+[Linux testing](INSTALL.md) continues pending equivalent Aether coverage.
+Builds require Go.
 [Go](https://github.com/gonz0w/Aether/issues/411) and
 [X.Org](https://github.com/gonz0w/Aether/issues/247) ports continue.
-One [installed headless trial](https://github.com/gonz0w/Aether/issues/415)
-passed with Xvfb, FVWM, FvwmMFL and Go.
+An [installed headless trial](https://github.com/gonz0w/Aether/issues/415) passed.
 [Graphical session](https://github.com/gonz0w/Aether/issues/244) and
 release qualification remain open.
 

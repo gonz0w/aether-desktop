@@ -3,8 +3,8 @@
 Aether OS x86_64 is the sole production target. The planned QEMU session uses
 software X.Org with the authorized Rust display and input path. Native installed
 acceptance is pending Aether #244 and #246; Go #411 and X.Org #247 remain
-with Cam. Linux remains a development and test platform, including nested-X
-and sanitizer testing. Native Wayland remains outside scope.
+with Cam. Use Linux only for tests, including nested X and sanitizer
+checks, until Aether can run them. Native Wayland remains outside scope.
 
 RandR 1.5+ framebuffer servers without monitor topology use the root-sized
 `FVWM-X-Root` monitor; real RandR topology replaces it when available.
@@ -56,16 +56,16 @@ Current priorities and decisions live in [PROJECT-TRACKER.md](PROJECT-TRACKER.md
 The [2026-10-04 verification](verification/VERIFICATION-2026-10-04.md) adds bounded MFL stream
 transport and configure-request regression evidence to the existing matrix.
 
-Shared native setup now lives in `tests/run_native_gate.sh`; Linux/BSD wrappers
-retain their entry points. Its Linux `--sanitizers` profile keeps installation
+Shared Linux setup lives in `tests/run_native_gate.sh`; the Linux wrapper
+retains its entry point. Its Linux `--sanitizers` profile keeps installation
 separate from instrumented tests. See [CI candidates and upkeep](ci/README.md)
 and the [affected test-infrastructure checkpoint](verification/VERIFICATION-2026-10-12-COVERAGE-CI.md).
 These local results do not establish unrun native release sanitizer or hardware
 qualification. Hosted CI is not required; preserve the same evidence standards.
 
-The optional `tests/run_native_gate.sh --go-clients` gate and authenticated
-`tests/run_bsd_default_x.py --disposable-vm` driver are locally qualified on the
-six-target matrix; see the [client-profile/default-X report](verification/VERIFICATION-2026-10-12-CI-PROFILES.md).
+The optional `tests/run_native_gate.sh --go-clients` gate runs on Linux. The
+[client-profile/default-X report](verification/VERIFICATION-2026-10-12-CI-PROFILES.md)
+retains its original historical platform scope.
 Preserve these historical results separately from native sanitizer checks.
 GitHub Actions is disabled under the [local-review decision](decisions/LOCAL-REVIEW-GITHUB-2026-10-13.md).
 
@@ -128,8 +128,7 @@ the caller; the result also records the observed OS and architecture. The
 fixture uses private X and D-Bus resources, exercises actual installed-module
 protocol and keyboard controls, and preserves failure evidence. It does not by
 itself qualify a full installed desktop, physical hardware, assistive provider
-or release profile. BSD default-server instructions are in [BSD.md](BSD.md);
-the [installed acceptance report](verification/VERIFICATION-2026-10-30-NOTIFICATION-ACCEPTANCE.md)
+or release profile. The [installed acceptance report](verification/VERIFICATION-2026-10-30-NOTIFICATION-ACCEPTANCE.md)
 records the scope and target-specific results.
 
 ## Performance observations
@@ -345,10 +344,7 @@ Run from the corresponding source root. Replace the execution label with
 The fixture owns a private session bus and display. It independently observes
 both StatusNotifier dialects, menu callbacks, late replies, owner loss, bounded
 capacity, keyboard focus, client geometry, containment and explicit bus recovery.
-`--display` selects an already owned disposable display instead. On BSD the
-existing authenticated `tests/run_bsd_default_x.py --tray-only` driver runs the
-same portable cases on its default Xorg server; Linux process-authenticated
-extras remain explicitly unavailable there.
+`--display` selects an already owned disposable display instead.
 
 Executable overrides (`--tray`, `--buttons`, `--fvwm`, `--mfl`, `--form`,
 `--desktop`, `--worker`, `--session`) let the gate select current installed or

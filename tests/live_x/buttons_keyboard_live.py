@@ -244,7 +244,7 @@ def run(args):
                 return rgb(pixels(shown, left + 10, top + 10, 1, 1)[0])
 
             def near(actual, expected):
-                # Actual BSD default displays can use RGB565. Compare RGB
+                # Test displays can use RGB565. Compare RGB
                 # values within quantisation, rather than assuming pixel ABI.
                 return all(abs(((actual >> shift) & 255) -
                     ((expected >> shift) & 255)) <= 8 for shift in (0, 8, 16))

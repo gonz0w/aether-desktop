@@ -10,14 +10,16 @@ from unittest.mock import patch
 import platform_costs as collector
 
 
-def database(rows='shared\t1.0\t100\nextra\t2.0\t50\n',
-             deps='extra\tshared\n', licenses='shared\tBSD2CLAUSE\n'):
-    db = collector.FreeBSD.__new__(collector.FreeBSD)
-    db.packages = collector.parse_freebsd(rows, deps, licenses)
+def database(deps='extra\tshared\n'):
+    db = debian([])
     db.owners = {}
-    db.runner = None
-    db.identifiers = {n + '-' + p['version']: n
-                      for n, p in db.packages.items()}
+    for name, size in [('shared', 100), ('extra', 50)]:
+        db.packages[name] = dict(name=name, version='1.0', architecture='arm64',
+            installed_size_kib=size, depends='', pre_depends='', provides='')
+        db.names[name] = [name]
+    for line in deps.splitlines():
+        name, dependency = line.split('\t')
+        db.packages[name]['depends'] += dependency + ','
     return db
 
 
@@ -26,7 +28,7 @@ class PackageRecords(unittest.TestCase):
         db = database(deps='extra\tshared\nshared\textra\n')
         value = collector.closure(db, ['extra'])
         self.assertEqual(value['packages'], ['extra', 'shared'])
-        self.assertEqual(value['installed_size_bytes'], 150)
+        self.assertEqual(value['installed_size_bytes'], 150 * 1024)
         self.assertEqual(len(value['edges']), 2)
         db = database()
         baseline = dict(binary='Form', binary_bytes=30,
@@ -39,8 +41,8 @@ class PackageRecords(unittest.TestCase):
                 bytes=7, host_file_identity=[1, 2])])
         value = collector.compare(candidate, baseline, db)
         self.assertEqual(value['incremental_packages'], ['extra'])
-        self.assertEqual(value['incremental_package_bytes'], 50)
-        self.assertEqual(value['full_candidate_package_bytes'], 150)
+        self.assertEqual(value['incremental_package_bytes'], 50 * 1024)
+        self.assertEqual(value['full_candidate_package_bytes'], 150 * 1024)
         self.assertEqual(value['incremental_runtime_file_bytes'], 7)
         self.assertEqual(value['binary_bytes_delta'], 15)
 
@@ -49,34 +51,9 @@ class PackageRecords(unittest.TestCase):
         value = collector.closure(db, ['extra', 'unknown-root'])
         self.assertEqual(value['status'], 'partial')
         self.assertEqual(value['installed_size_bytes'], None)
-        self.assertEqual(value['unresolved'], ['missing', 'unknown-root'])
-        self.assertEqual(value['observed_package_bytes'], 50)
-
-    def test_owner_uses_whole_name_version(self):
-        db = database('lib-with-hyphens\t1.2_3\t50\n', '', '')
-        with tempfile.TemporaryDirectory() as directory:
-            file = Path(directory) / 'library.so'
-            file.write_bytes(b'synthetic fixture')
-            with patch.object(collector, 'command', return_value=dict(
-                    returncode=0, stdout='lib-with-hyphens-1.2_3\n')):
-                self.assertEqual(db.owner(file)['packages'],
-                                 ['lib-with-hyphens'])
-            db.owners.clear()
-            with patch.object(collector, 'command', return_value=dict(
-                    returncode=0, stdout='lib-with-hyphens-unknown\n')):
-                with self.assertRaises(RuntimeError):
-                    db.owner(file)
-
-    def test_license_rows_and_invalid_framing(self):
-        db = database(licenses='shared\tBSD2CLAUSE\nshared\tMIT\n')
-        self.assertEqual(db.packages['shared']['licenses'],
-                         ['BSD2CLAUSE', 'MIT'])
-        for rows, deps in [('bad\t1\t-1\n', ''),
-                           ('bad\t1\t1\nbad\t1\t2\n', ''),
-                           ('bad\t1\t1\n', 'absent\tbad\n')]:
-            with self.subTest(rows=rows, deps=deps):
-                with self.assertRaises(RuntimeError):
-                    collector.parse_freebsd(rows, deps, '')
+        self.assertEqual(sorted(row['requested'] for row in value['unresolved']),
+                         ['missing', 'unknown-root'])
+        self.assertEqual(value['observed_package_bytes'], 50 * 1024)
 
     def test_output_guard_and_file_limit(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -3,7 +3,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
-"""Bounded installed XDG acceptance on Linux, FreeBSD and OpenBSD.
+"""Bounded installed XDG acceptance on Linux.
 
 The runner supplies an actual Meson --prefix install, current built core/MFL,
 xdg_installed_client.c and the unchanged startup_notification_client.c producer.

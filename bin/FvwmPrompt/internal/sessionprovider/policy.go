@@ -35,13 +35,11 @@ func NativePlan(system, action string, lookPath func(string) (string, error)) ([
 	if action != "poweroff" && action != "reboot" {
 		return nil, errors.New("unsupported power action")
 	}
-	if system != "Linux" && system != "FreeBSD" && system != "OpenBSD" {
+	if system != "Linux" {
 		return nil, errors.New("unsupported power platform")
 	}
-	if system == "Linux" {
-		if path, err := resolve(lookPath, "systemctl"); err == nil {
-			return []string{path, action}, nil
-		}
+	if path, err := resolve(lookPath, "systemctl"); err == nil {
+		return []string{path, action}, nil
 	}
 	path, err := resolve(lookPath, "shutdown")
 	if err != nil {
@@ -66,7 +64,7 @@ func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
 }
 
 // OwnedLockerPlan adds the Linux provider whose callback the session parent
-// can observe. Existing direct-desktop and BSD locker selection stays separate.
+// can observe. Direct-desktop locker selection remains separate.
 func OwnedLockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
 	if plan, err := LockerPlan(lookPath); err == nil {
 		return plan, nil

@@ -68,3 +68,17 @@ testing only. #41 owns Aether worker capabilities and #231/#235 cover the
 actual Aether toolchain and installed artifacts. Preserve source, historical
 evidence and failed results. This decision removes no backend code and
 authorizes no publication or claim of a working native port.
+
+## Platform retirement on December 25
+
+Cam authorized [#537](https://github.com/gonz0w/aether-desktop/issues/537)
+to remove the retired platform code and tooling. This supersedes the
+earlier source retention limit. Meson accepts x86_64 Aether and Linux
+test builds. A machine running the build tools can use another OS.
+Use [Linux tests](../ci/README.md) only until Aether has equivalent
+coverage. A Linux result cannot qualify a shipped desktop.
+
+Keep the offline Go vendor tree, upstream licenses and historical
+evidence. Preserve FVWM configuration, installed names and existing
+failure behavior where the Aether service is unavailable. The reviewed
+guest inputs for #52 stay at `2e33218b`.

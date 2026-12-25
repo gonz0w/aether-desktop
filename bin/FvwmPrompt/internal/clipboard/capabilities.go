@@ -227,6 +227,24 @@ func (p Page) Validate(request PageRequest) error {
 	return nil
 }
 
+// ValidateForOwner binds a page to the ready capabilities observed before
+// listing. Each length covers all formats of one item. Slots are read at
+// different times, so their sum need not represent a single live total.
+func (p Page) ValidateForOwner(request PageRequest, owner Capabilities) error {
+	if err := p.Validate(request); err != nil {
+		return err
+	}
+	if owner.Validate() != nil || owner.State != "ready" || owner.Epoch != p.Epoch || owner.Limits.Items != p.Slots {
+		return errors.New("clipboard page differs from observed owner")
+	}
+	for _, item := range p.Items {
+		if item.Length > owner.Limits.PerItem {
+			return errors.New("clipboard item exceeds configured byte limit")
+		}
+	}
+	return nil
+}
+
 // Page observes at most MaxPage configured slots; it never grants a payload
 // lease or promises a transaction across concurrent capture/expiry. Mutations
 // still use each exact reference. Any blocked observation discards this page.

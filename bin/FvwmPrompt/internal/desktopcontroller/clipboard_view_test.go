@@ -662,6 +662,13 @@ func TestClipboardRefreshAfterOwnerShrinksToOffset(t *testing.T) {
 		t.Fatal("accepted mismatched slot count", got, err)
 	}
 
+	page.Slots = 32
+	caps.Limits.PerItem, caps.Limits.Total = 16, 512
+	next = clipboardReplySequence(t)
+	if got, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{}); err == nil || got.page != nil {
+		t.Fatal("accepted item over configured byte limit", got, err)
+	}
+
 }
 
 func TestClipboardFilterCycle(t *testing.T) {

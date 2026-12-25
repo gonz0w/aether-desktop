@@ -141,7 +141,7 @@ func TestTransportFailurePrintsNoPartialMetadata(t *testing.T) {
 }
 
 func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
-	for _, failure := range []string{"capability-token", "capability-owner", "page-loss", "page-token", "page-owner"} {
+	for _, failure := range []string{"capability-token", "capability-owner", "page-loss", "page-token", "page-owner", "page-capacity", "page-item-limit"} {
 		t.Run(failure, func(t *testing.T) {
 			var out, diag bytes.Buffer
 			var verbs []string
@@ -153,6 +153,10 @@ func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
 				r := metadataReply(request)
 				if request.Verb == "clipboard-status" {
 					caps := readyCapabilities()
+					if failure == "page-item-limit" {
+						caps.Limits.PerItem = 8
+						caps.Limits.Total = 256
+					}
 					r.ClipboardCapabilities = &caps
 					if failure == "capability-token" {
 						r.Operation = request.Operation
@@ -168,6 +172,13 @@ func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
 				page := clipboard.Page{Version: 1, Epoch: 19, Next: 16, Slots: 32}
 				r.ClipboardPage = &page
 				switch failure {
+				case "page-capacity":
+					page.Slots = 24
+				case "page-item-limit":
+					page.Items = []clipboard.Descriptor{
+						{Slot: 1, Ref: clipboard.Ref{Epoch: 19, Item: 1, Generation: 1}, Representation: 1, Length: 8, Deadline: 100},
+						{Slot: 2, Ref: clipboard.Ref{Epoch: 19, Item: 2, Generation: 1}, Representation: 7, Length: 9, Deadline: 101},
+					}
 				case "page-loss":
 					return r, errors.New("private endpoint lost")
 				case "page-token":
@@ -207,5 +218,36 @@ func TestUncertainMutationKeepsExactReferenceAndNeverReplays(t *testing.T) {
 	})
 	if code != 1 || out.Len() != 0 || strings.Join(verbs, ",") != "status,clipboard" || !strings.Contains(diag.String(), "session control request failed") || strings.Contains(diag.String(), "private endpoint") {
 		t.Fatalf("code%d verbs%v out%q err%q", code, verbs, out.String(), diag.String())
+	}
+}
+
+func TestListEndAndPastEnd(t *testing.T) {
+	for _, offset := range []string{"32", "33"} {
+		var out, diag bytes.Buffer
+		pages := 0
+		code := run([]string{"list", "--offset", offset}, &out, &diag, func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+			r := metadataReply(m)
+			switch m.Verb {
+			case "status":
+				return identityReply(), nil
+			case "clipboard-status":
+				caps := readyCapabilities()
+				r.ClipboardCapabilities = &caps
+			case "clipboard-list":
+				pages++
+				r.ClipboardPage = &clipboard.Page{Version: 1, Epoch: 19, Offset: 32, Next: 32, Slots: 32, Complete: true}
+			default:
+				t.Fatal("unexpected request", m)
+			}
+			return r, nil
+		})
+		if offset == "32" {
+			var p clipboard.Page
+			if code != 0 || pages != 1 || json.Unmarshal(out.Bytes(), &p) != nil || !p.Complete || p.Next != 32 || len(p.Items) != 0 {
+				t.Fatal(code, pages, out.String(), diag.String())
+			}
+		} else if code != 1 || pages != 0 || out.Len() != 0 || diag.Len() == 0 {
+			t.Fatal(code, pages, out.String(), diag.String())
+		}
 	}
 }

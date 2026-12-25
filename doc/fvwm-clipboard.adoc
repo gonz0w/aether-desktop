@@ -89,9 +89,12 @@ remain separate work.
   fewer items than the limit when slots are empty. Use the returned page
   position to continue. A slot is a page position, not an item identity.
   Each invocation requests one page from the session that reported the
-  capabilities. If the session changes or the request token expires during
-  that read, the command fails without printing a partial page. Run *list*
-  again to start a fresh observation.
+  capabilities. An offset equal to the configured slot count returns an empty,
+  complete page when the owner is ready and the request succeeds. A larger
+  offset is refused before a page is requested. If the session changes or the
+  request token expires during the read, the command fails without printing a
+  partial page. The client does not retry automatically. Run *list* again to
+  start a fresh observation.
 
 *pin* | *unpin* | *remove*::
   Act on the exact item reference supplied by *--epoch*, *--item* and
@@ -130,7 +133,10 @@ Each returned item has an exact epoch/item/generation reference, representation,
 encoded byte count, native deadline and pin state. Native deadlines are
 monotonic milliseconds, not Unix timestamps. Pages are observations rather than
 payload leases or transactions: capture and expiry can change history between
-requests. A refused or blocked page contains no item descriptors.
+requests. A refused or blocked page contains no item descriptors. The window
+and command both reject an observation if its owner epoch, configured slot
+count or per-item size is inconsistent with the ready owner. They publish no
+partial rows and do not retry the observation automatically.
 
 The representation is a numeric mask. Bit 1 denotes UTF8_STRING, bit 2
 denotes image/png and bit 4 denotes text/uri-list. Add the bits for an item

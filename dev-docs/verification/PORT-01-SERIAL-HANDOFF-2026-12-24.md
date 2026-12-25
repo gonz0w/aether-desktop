@@ -144,3 +144,79 @@ The first serial runtime host check stopped during compilation.
 Its command supplied the 35,888-byte probe executable where the
 host check expected the 32-byte digest of the assembled development
 reference. No serial runtime tests ran in that attempt.
+
+## Serial trace reconciliation on 2026-12-25
+
+Aether supplied the raw 32-byte digest of the 337,948-byte development
+bundle. The reference SHA-256 was
+`e2718e03712440dbb7b78a5b83ba84dff5e6959b345030b3b6658bcc82de043d`.
+The host check compiled. In `zig-out/249-playable.bYLLYxYN/record.md`,
+28 tests passed and one failed. The missing filesystem loan had
+already produced error `-5` and cleared the 4,096-byte workspace.
+The test expected only the handoff and abort calls.
+
+The Desktop lead traced the two earlier calls through Aether's
+`sys-init/prototypes/native-filesystem-session` sources.
+`development_runtime.rs` emits `AETHER DESKTOP CONSOLE v=1` followed
+by LF before requesting handoff. In `hash_runtime.rs`, the emitter
+splits those 27 bytes into writes of 16 and 11 bytes. The test double
+in `development_containment_tests.rs` records zero for each serial
+write. The corrected test checks the complete message and the exact
+sequence `[0, 0, 0x28018, 0x2801c]`, including a single abort.
+
+Aether's `zig-out/249-handoff.rBboLONI/host.sh` selected the same
+digest. Its `host.log` records 29 runtime checks (9 filtered),
+18 command and filesystem checks and one installed cache check (7 filtered),
+all passing. This resolves the host trace discrepancy. It does
+not exercise a live filesystem loan.
+
+## Rebuilt visible selection
+
+Aether rebuilt the visible package in `userland/build/visible249.KfKd7kEe`.
+The handoff directory's `stage.log` records the checks for the X server,
+descriptor archive, Go client, display service and terminal. Origins
+`6d7c6d9a` and pkg-mgr receipt `efbd0eea` selected six packages.
+
+The Desktop lead ran [verify-visible-stage](../../tools/maintenance/AETHER-PACKAGING.md)
+from the unchanged `2e33218b` tree against `visible-pkg` and the retained
+process pair. All 129 files passed, including notices and the seven
+manager arguments. The output matched `builddir/port52-visible/selection-v2.json`
+byte for byte (SHA-256
+`4321c9e54af484318da4245fd1a9cc7e519f221600df25aca93bcc5d13ba870c`).
+
+The same run's `check.sh` used the staged files. The Desktop lead
+checked `relay.log` and the mixed positive and negative cases in
+`desktop_installed_tests.rs`. Three AF09 provider checks, ten
+control checks and six image checks passed. The model borrowed
+one page without a filesystem handle. It staged the six roles,
+including two loads of the same terminal image, and rejected short
+or altered transfers before sealing. This covers image delivery
+on the host. It does not demonstrate two live PTYs.
+
+The pinned Desktop `verify-visible-argv` output matched
+`builddir/port52-visible/record-v1.json`. The new 512-byte
+`manager.bin` matched the retained `manager-v1.bin` exactly
+(SHA-256 `0036e382511b95dce8243e420259891df5157046b8d645932ab52e2992fb3e38`).
+
+## Seed build and launch order
+
+Aether's `seed.py` checked the 157-entry snapshot against the AF09
+digest above. In `seed.log` the writer used 8,074,896 of 8,388,608
+bytes and the supervisor used 2,448 of 49,152 bytes. The Desktop lead
+confirmed the SHA-256 of the assembled 8,089,798-byte `seed/native-c.bin`
+as `e26dba5e693928679b841680d63180a1edc8f8bae905d99f1ecdac7bd46fe242`.
+
+The serial owner must finish both terminal image transfers before
+either graphical shell acquires a filesystem view. The supervisor
+calls `relay_visible` before `begin_dual` in `development_runtime.rs`.
+In `userland/experiments/filesystem-service/query-files.rs`,
+`visible_read` rejects outstanding child views, pending operations
+or an active ticket. Preserve manager acceptance before terminal
+startup and keep the AF09 grants limited to `/pkg` and `/home`.
+
+The structural loader reported 2,031 pages in `seed-engine.log`.
+In `admission.sh` and `admission.log`, two kernel host tests passed.
+`parseDesktop` accepted the assembled seed envelope and `Upload.seal`
+accepted all six staged executables. Neither test ran guest code.
+Combined kernel integration, independent candidate review, live
+pool import, graphical interaction and shutdown remain open.

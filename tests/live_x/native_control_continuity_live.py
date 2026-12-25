@@ -546,6 +546,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     listing = next(n for n in first['controls'] if n['role'] == int(assistive.Atspi.Role.LIST))
     assert listing['name'] == 'History metadata', listing
     assert len(listing['rows']) == 1
+    assert ', Text, ' in listing['rows'][0], listing
     assert str(len(CLIPBOARD_PATTERNS[0])) + ' bytes' in listing['rows'][0]
     result['controls'].append(first)
     if capture:
@@ -570,7 +571,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     result['metadata'].append(metadata)
     wait_for_predicate('pinned native metadata row', lambda:
         (items if (items := clipboard_rows(assistive)) and
-         '; pinned' in items[0] else None), time.monotonic() + 6, process=core)
+         ', pinned' in items[0] else None), time.monotonic() + 6, process=core)
     # Replay the actual old native command, rather than inventing its token or
     # selection encoding. The retired view must not submit it to the C owner.
     retired = wait_for_predicate('recorded native pin command', lambda:
@@ -606,7 +607,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         time.monotonic() + 6, process=process)
     result['metadata'].append(metadata)
     wait_for_predicate('unpinned native metadata row', lambda:
-        (items if (items := clipboard_rows(assistive)) and '; unpinned' in items[0] else None),
+        (items if (items := clipboard_rows(assistive)) and ', unpinned' in items[0] else None),
         time.monotonic() + 6, process=core)
     first_ref = metadata['items'][0]['ref']
     view.key('F8')

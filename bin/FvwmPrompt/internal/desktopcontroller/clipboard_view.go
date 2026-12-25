@@ -129,12 +129,13 @@ func runClipboardMetadata(ctx context.Context, request clipboardMetadataRequeste
 	}
 	// A changed owner may have fewer configured slots. Refresh reads a valid
 	// page without transferring any prior item reference to that owner.
-	if work.offset > result.caps.Limits.Items {
+	if work.offset >= result.caps.Limits.Items {
 		work.offset = 0
 	}
 	pageRequest := clipboard.PageRequest{Epoch: result.caps.Epoch, Offset: work.offset, Limit: clipboard.MaxPage}
 	reply, err := call(sessionservice.RequestMessage{Verb: "clipboard-list", ClipboardPage: &pageRequest})
-	if err != nil || reply.ClipboardPage == nil || reply.ClipboardPage.Validate(pageRequest) != nil {
+	if err != nil || reply.ClipboardPage == nil || reply.ClipboardPage.Validate(pageRequest) != nil ||
+		reply.ClipboardPage.Slots != result.caps.Limits.Items {
 		return result, errors.New("Clipboard page unavailable; Refresh to retry")
 	}
 	copy := *reply.ClipboardPage
@@ -282,8 +283,46 @@ func clipboardMetadataMessage(result clipboardMetadataResult) string {
 	if result.page == nil || result.page.Result != clipboard.OK {
 		return "History page refused; Refresh before an item action."
 	}
-	return fmt.Sprintf("Slots %d-%d of %d; %d metadata items on this page.",
-		result.page.Offset, result.page.Next, result.page.Slots, len(result.page.Items))
+	// The protocol uses a zero-based, half-open range. Show both endpoints
+	// as inclusive slot numbers, even when some slots are empty.
+	p := result.page
+	slots := fmt.Sprintf("Slots %d-%d of %d.", p.Offset+1, p.Next, p.Slots)
+	if p.Next == p.Offset+1 {
+		slots = fmt.Sprintf("Slot %d of %d.", p.Next, p.Slots)
+	}
+	switch len(p.Items) {
+	case 0:
+		if !p.Complete {
+			return slots + " No items here. F2 for more slots."
+		}
+		return slots + " No items here."
+	case 1:
+		return slots + " 1 item on this page."
+	default:
+		return fmt.Sprintf("%s %d items on this page.", slots, len(p.Items))
+	}
+}
+
+func clipboardItemLabel(item clipboard.Descriptor) string {
+	var formats []string
+	if item.Representation&clipboard.FormatUTF8 != 0 {
+		formats = append(formats, "Text")
+	}
+	if item.Representation&clipboard.FormatPNG != 0 {
+		formats = append(formats, "PNG")
+	}
+	if item.Representation&clipboard.FormatURI != 0 {
+		formats = append(formats, "URIs")
+	}
+	unit := "bytes"
+	if item.Length == 1 {
+		unit = "byte"
+	}
+	pin := "unpinned"
+	if item.Pinned {
+		pin = "pinned"
+	}
+	return fmt.Sprintf("Item %d, %s, %d %s, %s", item.Ref.Item, strings.Join(formats, " + "), item.Length, unit, pin)
 }
 
 func clipboardViewFocus(value string, rows int) (int, error) {
@@ -402,12 +441,7 @@ func (d *Controller) showClipboardView() {
 				if item.Ref == view.focus {
 					focus = i
 				}
-				pinned := "unpinned"
-				if item.Pinned {
-					pinned = "pinned"
-				}
-				label := fmt.Sprintf("Item %d; representation %d; %d bytes; %s", item.Ref.Item, item.Representation, item.Length, pinned)
-				lines = append(lines, "ListItem off "+quote(label))
+				lines = append(lines, "ListItem off "+quote(clipboardItemLabel(item)))
 			}
 			if len(view.page.Items) != 0 {
 				lines = append(lines, fmt.Sprintf("ListFocus %d", focus+1))

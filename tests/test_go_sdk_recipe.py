@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SdkRecipeTests(unittest.TestCase):
-    recipe = 'bsd-go-sdk.sh'
-    sdk_directory = 'builddir-bsd-go-sdk'
-    evidence_directory = 'builddir-bsd'
+    recipe = 'linux-go-sdk.sh'
+    sdk_directory = 'builddir/go-sdk'
+    evidence_directory = 'builddir'
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix='fvwm-go-sdk-')
@@ -26,8 +26,8 @@ class SdkRecipeTests(unittest.TestCase):
         tools.mkdir()
         uname = tools / 'uname'
         uname.write_text('#!' + sys.executable + '\nimport os,sys\n'
-                         'print(os.environ.get("SDK_TEST_SYSTEM", "OpenBSD") '
-                         'if sys.argv[1] == "-s" else os.environ.get("SDK_TEST_ARCH", "arm64"))\n')
+                         'print(os.environ.get("SDK_TEST_SYSTEM", "Linux") '
+                         'if sys.argv[1] == "-s" else os.environ.get("SDK_TEST_ARCH", "aarch64"))\n')
         uname.chmod(0o755)
         self.env = dict(os.environ, PATH=str(tools) + os.pathsep + os.environ['PATH'])
         self.archive = self.root / 'sdk.tgz'
@@ -53,7 +53,7 @@ class SdkRecipeTests(unittest.TestCase):
 
     def test_existing_sdk_preserved(self):
         sdk = self.root / self.sdk_directory
-        sdk.mkdir()
+        sdk.mkdir(parents=True)
         marker = sdk / 'owner'
         marker.write_text('existing compiler')
         result = self.run_recipe()
@@ -64,20 +64,6 @@ class SdkRecipeTests(unittest.TestCase):
         self.env['SDK_TEST_SYSTEM'] = 'OtherOS'
         self.run_recipe()
         self.assertFalse((self.root / self.sdk_directory).exists())
-
-
-class LinuxSdkRecipeTests(SdkRecipeTests):
-    recipe = 'linux-go-sdk.sh'
-    sdk_directory = 'builddir/go-sdk'
-    evidence_directory = 'builddir'
-
-    def setUp(self):
-        super().setUp()
-        self.env.update(SDK_TEST_SYSTEM='Linux', SDK_TEST_ARCH='aarch64')
-
-    def test_existing_sdk_preserved(self):
-        (self.root / 'builddir').mkdir()
-        super().test_existing_sdk_preserved()
 
 
 if __name__ == '__main__':

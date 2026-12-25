@@ -3,7 +3,7 @@
 Apply the [Aether Desktop decision](decisions/AETHER-DESKTOP-2026-12-18.md)
 to every candidate. Require installed x86_64 Aether evidence under #52 and
 #5, including the actual X.Org session, persistence and recovery. Linux
-development results and historical BSD runs cannot satisfy that gate.
+test results and historical BSD runs cannot satisfy that gate.
 
 Current release structure: [R1/R2/R3 plan](decisions/RELEASE-PLAN-2026-10-26.md).
 #79 owns R1 acceptance; later releases have their own finite candidate gates.

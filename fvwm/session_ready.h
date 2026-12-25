@@ -11,7 +11,7 @@ int session_ready_take(void);
  * Refusal never unlocks it; the inherited-fd close loop closes refused fds. */
 int session_lease_take(void);
 
-/* Retain FD5's private writable lifetime FIFO, accepting BSD O_RDWR ends.
+/* Retain FD5's private writable lifetime FIFO.
  * Remove its private marker immediately and protect ordinary exec children. */
 int session_bus_lifetime_take(void);
 

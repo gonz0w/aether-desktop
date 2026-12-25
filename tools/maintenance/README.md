@@ -98,21 +98,9 @@ Versioned relationships are checked. Unsupported architecture restrictions,
 ambiguous providers and missing dependencies fail. Sizes convert declared KiB
 to bytes; Recommends and Suggests are outside this dependency scope.
 
-`openbsd_package_costs.parse_snapshot(records)` accepts a complete dictionary
-keyed by installed package identifier. Each row contains raw `contents`,
-`requiring`, `required_by` and `size` fields. The first three capture
-`+CONTENTS`, `+REQUIRING` and `+REQUIRED_BY`; the latter two may be `None` when
-their database files are absent. Size is the integer line returned by
-`pkg_info -q -s` for that one package. Forward and reverse dependencies must
-agree, all targets must exist and the packing-list identity must match. Full
-installed identifiers encode version/flavor and serve as exact graph keys and
-version identities. The helper does not execute packing-list instructions or
-reimplement package-spec matching. Its byte totals are package-tool estimates.
-Actual OpenBSD capture qualification remains in the owning verification record.
-
-Both adapters bound input and graph work and use only Python's standard
-library. Keep database/library/owner identities and base/private-file costs
-with the capture; a validated graph alone does not prove installed ownership.
+The Debian adapter bounds input and graph work and uses Python's standard
+library. Keep database, library and owner identities and base/private-file costs
+with the capture. A validated graph alone does not prove installed ownership.
 
 `build.py` uses argv subprocess calls, drains diagnostic output in bounded
 chunks, and returns the failed command's exit status even in verbose mode.
@@ -241,26 +229,11 @@ qualification.
 
 ### CI asset preflight
 
-`ci_assets.py` materializes CI-01's recorded AnyVM/BSD release inputs into a
-fresh private directory without executing or decompressing them. It validates
-fixed size/SHA256 values for downloads and cache hits, refuses linked/nonregular
-or shared cache files, and bounds each acquisition worker with a total deadline.
-It uses Python's standard library and the existing fresh-output owner. See
-[usage and provider limits](../../dev-docs/ci/README.md) and the
-[six-target checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-13-CI-ASSETS.md).
-It is a developer preflight, not an installed runtime helper or proof of passing
-Actions, VM boot or upstream provider cache enforcement.
-
-### Default BSD server diagnostics
-
-`tests/run_bsd_default_x.py --server-only` separates server readiness and
-authentication from WM/application fixtures. Independent repetition retains
-failed attempts and cancellation; installed server/module hashes, patch inventory
-and final teardown logs identify what ran. The owned QEMU runner's optional
-`--reboot-after-prepare` requires a changed validated native boot identity.
-The [OpenBSD comparison recipes](../../dev-docs/ci/README.md) apply signed updates
-only in a fresh owned image. Ordinary jobs keep their existing lifecycle; no
-WM rebuild or new runtime dependency is required for these diagnostic checks.
+`ci_assets.py` materializes the pinned PNG source in a fresh private directory.
+It validates fixed size and SHA-256 values for downloads and cache hits,
+refuses linked or nonregular files and bounds each acquisition worker. See
+[Linux preparation](../../dev-docs/ci/README.md). A dependency preflight does
+not prove a passing VM, sanitizer or release gate.
 
 ### Initial candidate evidence
 
@@ -309,5 +282,5 @@ It parses `GOVERSION` from the actual executable with automatic toolchain
 selection disabled. Missing, old or prerelease compilers fail configuration;
 the Go-disabled option was retired in M1. It is not an installer: builds use
 vendored inputs with module/toolchain downloads disabled.
-The separate [BSD verification SDK recipe](../../dev-docs/ci/bsd-go-sdk.sh) is
-explicit disposable-job preparation, with fixed official archive hashes.
+The [Linux SDK recipe](../../dev-docs/ci/README.md) prepares a fixed compiler
+for disposable test jobs.

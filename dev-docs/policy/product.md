@@ -29,7 +29,7 @@ their existing scope. The owner changes required policy through the existing pro
 - X11/XRandR 1.5+; no native Wayland backend or built-in compositor.
 - [Cam’s December 18 decision](../decisions/AETHER-DESKTOP-2026-12-18.md)
   makes x86_64 Aether OS the only production target for every release.
-  Keep Linux for development and testing. Retire BSD and the six-target
+  Keep Linux only for testing until Aether has equivalent coverage. Retire BSD and the six-target
   release matrix. Older platform requirements yield to this decision.
 - Authoritative window/X state stays in the core's single thread. Bound queues,
   event-loop work and interaction servicing; preserve dispatch/command order.

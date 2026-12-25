@@ -145,8 +145,8 @@ disable independent portable/system power providers.
 == POWER AND MANUAL LOCK
 
 The default portable provider resolves fixed native commands through conservative
-absolute PATH roots. Linux prefers installed systemctl, otherwise shutdown;
-FreeBSD and OpenBSD use shutdown. Installed means request-capable with unknown
+absolute PATH roots. Linux prefers installed systemctl, otherwise shutdown.
+Aether power integration is pending. Installed means request-capable with unknown
 authorization; discovery never executes a power request to test permission.
 No arbitrary provider, executable path or argument registry is accepted.
 

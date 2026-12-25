@@ -1,6 +1,6 @@
 # Proposals and decisions
 
-- [Aether Desktop](AETHER-DESKTOP-2026-12-18.md) supersedes earlier platform scope for all releases. Target x86_64 Aether OS for production and use Linux for development and testing.
+- [Aether Desktop](AETHER-DESKTOP-2026-12-18.md) supersedes earlier platform scope for all releases. Target x86_64 Aether OS for production and use Linux only for testing.
 
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 

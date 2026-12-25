@@ -17,12 +17,6 @@
 #include <string.h>
 #include <sys/resource.h>
 #include <sys/wait.h>
-#if defined(__FreeBSD__) || defined(__OpenBSD__)
-#include <sys/sysctl.h>
-#endif
-#ifdef __FreeBSD__
-#include <sys/user.h>
-#endif
 #include <time.h>
 #include <unistd.h>
 
@@ -762,7 +756,7 @@ static void representation_tests(const char *path, struct producer producer)
 		"and whole-item refusal passed");
 }
 
-#if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
+#if defined(__linux__)
 struct process_cost {
 	unsigned long long rss, locked, voluntary, involuntary, cpu_us;
 	bool locked_available;
@@ -794,41 +788,8 @@ static struct process_cost process_cost(pid_t pid)
 	}
 	assert(!ferror(input) && fclose(input) == 0 && found == 15);
 	result.locked_available = true;
-#else
-	struct kinfo_proc info = {0};
-	size_t length = sizeof(info);
-#ifdef __FreeBSD__
-	int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid};
-#else
-	int mib[] = {CTL_KERN, KERN_PROC, KERN_PROC_PID, pid,
-		sizeof(info), 1};
 #endif
 
-	assert(sysctl(mib, sizeof(mib) / sizeof(mib[0]), &info,
-		&length, NULL, 0) == 0 && length == sizeof(info));
-	long page = sysconf(_SC_PAGESIZE);
-
-	assert(page > 0);
-#ifdef __FreeBSD__
-	assert(info.ki_pid == pid && info.ki_rssize >= 0);
-	result.rss = (unsigned long long)info.ki_rssize * page / 1024;
-	result.voluntary = info.ki_rusage.ru_nvcsw;
-	result.involuntary = info.ki_rusage.ru_nivcsw;
-	result.cpu_us = (unsigned long long)info.ki_rusage.ru_utime.tv_sec *
-		1000000 + info.ki_rusage.ru_utime.tv_usec +
-		(unsigned long long)info.ki_rusage.ru_stime.tv_sec * 1000000 +
-		info.ki_rusage.ru_stime.tv_usec;
-#else
-	assert(info.p_pid == pid && info.p_uvalid && info.p_vm_rssize >= 0);
-	result.rss = (unsigned long long)info.p_vm_rssize * page / 1024;
-	result.voluntary = info.p_uru_nvcsw;
-	result.involuntary = info.p_uru_nivcsw;
-	result.cpu_us = (unsigned long long)info.p_uutime_sec * 1000000 +
-		info.p_uutime_usec +
-		(unsigned long long)info.p_ustime_sec * 1000000 + info.p_ustime_usec;
-#endif
-	/* The BSD process snapshots do not expose Linux VmLck's byte count. */
-#endif
 	return result;
 }
 

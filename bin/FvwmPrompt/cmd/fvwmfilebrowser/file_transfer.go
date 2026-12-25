@@ -103,7 +103,7 @@ func (b *browser) startTransfer() {
 	if _, err = rand.Read(nonce); err != nil {
 		return
 	}
-	// A short /tmp directory avoids the smaller BSD sockaddr_un limit. MkdirTemp
+	// A short /tmp directory keeps the socket path bounded. MkdirTemp
 	// creates 0700. Only socket/token/epoch metadata crosses core configuration;
 	// URI payloads stay on the inherited private helper pipe.
 	dir, err := os.MkdirTemp("/tmp", "fvwm-ft-")

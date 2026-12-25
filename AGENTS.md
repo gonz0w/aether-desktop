@@ -29,8 +29,8 @@ instructions; retired GSD plans and graph data are historical references.
 
 ## Architecture and compatibility
 
-- Target X11/XRandR 1.5+ on x86_64 Aether OS only. Linux remains available
-  for development and testing. Follow the [platform decision](dev-docs/decisions/AETHER-DESKTOP-2026-12-18.md)
+- Target X11/XRandR 1.5+ on x86_64 Aether OS only. Use Linux only for
+  tests until Aether can run equivalent checks. Follow the [platform decision](dev-docs/decisions/AETHER-DESKTOP-2026-12-18.md)
   over older platform requirements. BSD checks are historical.
   No native Wayland backend or built-in compositor.
 - Keep authoritative X/window state single-threaded in the core; preserve

@@ -424,8 +424,8 @@ snapshot reconciliation as F5, preserving drafts, surviving selection and the
 native window. Events do not extend the user's five-minute idle deadline.
 
 One separate observer child owns one directory descriptor and one native event
-queue. Linux uses inotify on the already observed directory through procfs;
-FreeBSD and OpenBSD use a kqueue directory vnode filter. Filesystem opens,
+queue. Linux uses inotify on the already observed directory through procfs.
+Aether uses manual fallback until a native watcher is available. Filesystem opens,
 registration and event reads stay outside the browser/WM loops. The observer
 emits at most two change notices per second; the browser coalesces them into one
 dirty flag and admits at most one background rescan per second. Navigation and
@@ -434,8 +434,7 @@ queues application side effects. A dirty flag waits until that worker is free.
 
 Notifications are advisory. The browser performs a complete rescan after watch
 registration and every 30 seconds while watching, including when no native event
-arrives. This covers missed changes and child metadata changes not reported by a
-BSD directory vnode filter. No per-entry or recursive watches are opened.
+arrives. This covers missed changes and child metadata changes. No per-entry or recursive watches are opened.
 While an observer is active or restarting, the browser samples its bounded
 state every 100 milliseconds for startup, debounce, lease and reconciliation
 work. This sampler stops when watching is off and the observer has exited, or

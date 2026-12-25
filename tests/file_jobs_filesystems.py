@@ -5,7 +5,7 @@
 # (at your option) any later version.
 """Provision small, private native filesystem fixtures inside an owned guest.
 
-Requires root on Linux/FreeBSD/OpenBSD. Never mounts a disk or device. Evidence
+Requires root on Linux. Never mounts a disk or device. Evidence
 records each command; cleanup refuses a changed ownership marker or live mount.
 """
 import argparse
@@ -59,7 +59,7 @@ def validate(root):
     state = json.loads(marker.read_text())
     if state.get('scope') != SCOPE or state.get('root') != str(root) or state.get('identity') != actual:
         raise RuntimeError('filesystem fixture ownership does not match')
-    if state.get('system') not in ('Linux', 'FreeBSD', 'OpenBSD'):
+    if state.get('system') != 'Linux':
         raise RuntimeError('unsupported fixture system')
     for name in state['mounted']:
         if name not in ('writable', 'readonly'):
@@ -69,8 +69,8 @@ def validate(root):
 
 def prepare(parent):
     system = platform.system()
-    if os.geteuid() != 0 or system not in ('Linux', 'FreeBSD', 'OpenBSD'):
-        raise RuntimeError('requires root in an owned Linux/BSD test guest')
+    if os.geteuid() != 0 or system != 'Linux':
+        raise RuntimeError('requires root in an owned Linux test guest')
     parent = Path(parent).resolve(strict=True)
     root = Path(tempfile.mkdtemp(prefix='fvwm-filejobs-fs-', dir=parent))
     state = dict(scope=SCOPE, root=str(root), identity=identity(root),
@@ -80,32 +80,8 @@ def prepare(parent):
         for name in ('writable', 'readonly'):
             path = root / name
             path.mkdir(mode=0o700)
-            if system == 'OpenBSD' and name == 'readonly':
-                seed = root / 'seed'
-                seed.mkdir(mode=0o700)
-                (seed / MARKER).write_text('FVWM-FILEJOBS readonly-fs\n')
-                # -P populates before the final read-only mount. Updating an
-                # mfs:PID mount through generic mount treats PID as a filename.
-                before_mounts = run(state, 'mount').splitlines()
-                try:
-                    run(state, 'mount_mfs', '-s', '16384', '-P', str(seed),
-                        '-o', 'ro', 'swap', str(path))
-                finally:
-                    after_mounts = run(state, 'mount').splitlines()
-                    # mount_mfs -P uses an internal temporary mount. Retain
-                    # any unexpected residue rather than claiming cleanup.
-                    state['unexpected_mounts'] = [line for line in after_mounts
-                        if line not in before_mounts and
-                        ' on ' + str(path) + ' ' not in line]
-                    save(state)
-            elif system == 'OpenBSD':
-                run(state, 'mount_mfs', '-s', '16384', 'swap', str(path))
-            else:
-                options = ('size=8m,nosuid,nodev,noexec' if system == 'Linux'
-                           else 'size=8m,nosuid,noexec')
-                # FreeBSD tmpfs rejects nodev; these fixtures create no devices.
-                run(state, 'mount', '-t', 'tmpfs', '-o', options,
-                    'tmpfs', str(path))
+            run(state, 'mount', '-t', 'tmpfs', '-o',
+                'size=8m,nosuid,nodev,noexec', 'tmpfs', str(path))
             state['mounted'].append(name)
             save(state)
             if path.stat().st_dev == root.stat().st_dev:
@@ -117,33 +93,23 @@ def prepare(parent):
             key = 'OTHER' if name == 'other' else 'FULL'
             state['environment']['FVWM_FILEJOBS_TEST_' + key + '_FS'] = str(path)
         readonly = root / 'readonly'
-        if system != 'OpenBSD':
-            (readonly / MARKER).write_text('FVWM-FILEJOBS readonly-fs\n')
-        else:
-            identity(readonly)
-            if (stat.S_IMODE(readonly.stat().st_mode) != 0o700 or
-                (readonly / MARKER).read_text() != 'FVWM-FILEJOBS readonly-fs\n' or
-                state.get('unexpected_mounts')):
-                raise RuntimeError('populated readonly MFS identity differs')
-        if system == 'Linux':
-            # Use the syscall flags directly: a mount frontend can reapply
-            # an inherited SELinux context option that remount does not accept.
-            libc = ctypes.CDLL(None, use_errno=True)
-            libc.mount.argtypes = [ctypes.c_char_p, ctypes.c_char_p,
-                                   ctypes.c_char_p, ctypes.c_ulong,
-                                   ctypes.c_void_p]
-            libc.mount.restype = ctypes.c_int
-            flags = 32 | 4096 | 1 | 2 | 4 | 8
-            status = libc.mount(None, os.fsencode(readonly), None, flags, None)
-            error = ctypes.get_errno() if status else 0
-            state['commands'].append(dict(syscall='mount', target=str(readonly),
-                flags=['MS_REMOUNT', 'MS_BIND', 'MS_RDONLY', 'MS_NOSUID',
-                       'MS_NODEV', 'MS_NOEXEC'], exit=status, errno=error))
-            save(state)
-            if status:
-                raise OSError(error, os.strerror(error), str(readonly))
-        elif system == 'FreeBSD':
-            run(state, 'mount', '-u', '-o', 'ro', str(readonly))
+        (readonly / MARKER).write_text('FVWM-FILEJOBS readonly-fs\n')
+        # Use the syscall flags directly: a mount frontend can reapply
+        # an inherited SELinux context option that remount does not accept.
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.mount.argtypes = [ctypes.c_char_p, ctypes.c_char_p,
+                               ctypes.c_char_p, ctypes.c_ulong,
+                               ctypes.c_void_p]
+        libc.mount.restype = ctypes.c_int
+        flags = 32 | 4096 | 1 | 2 | 4 | 8
+        status = libc.mount(None, os.fsencode(readonly), None, flags, None)
+        error = ctypes.get_errno() if status else 0
+        state['commands'].append(dict(syscall='mount', target=str(readonly),
+            flags=['MS_REMOUNT', 'MS_BIND', 'MS_RDONLY', 'MS_NOSUID',
+                   'MS_NODEV', 'MS_NOEXEC'], exit=status, errno=error))
+        save(state)
+        if status:
+            raise OSError(error, os.strerror(error), str(readonly))
         state['environment']['FVWM_FILEJOBS_TEST_READONLY_FS'] = str(readonly)
         state['status'] = 'ready'
         save(state)
@@ -157,8 +123,6 @@ def prepare(parent):
 def cleanup(root):
     state = validate(root)
     root = Path(state['root'])
-    if state.get('unexpected_mounts'):
-        raise RuntimeError('unexpected MFS population mount retained for guest shutdown')
     for name in list(reversed(state['mounted'])):
         path = root / name
         # Refuse a replacement mountpoint or a path redirected by a symlink.

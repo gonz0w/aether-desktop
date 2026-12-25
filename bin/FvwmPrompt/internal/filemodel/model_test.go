@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"runtime"
 	"testing"
 
 	"github.com/fvwmorg/FvwmPrompt/internal/collection"
@@ -116,9 +115,6 @@ func TestInvalidFilenameBytes(t *testing.T) {
 	root := t.TempDir()
 	name := string([]byte{'b', 0xff})
 	if err := os.WriteFile(filepath.Join(root, name), nil, 0600); err != nil {
-		if runtime.GOOS == "darwin" {
-			t.Skip("host filesystem rejects non-UTF-8 filename; native Linux/BSD gate owns this case")
-		}
 		t.Fatal(err)
 	}
 	s, err := Scan(root, false)

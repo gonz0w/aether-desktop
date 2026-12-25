@@ -8,7 +8,7 @@ The socket peer stands in for Form and sends metadata, not human gestures.
 Controller admit/complete commands simulate job admission/completion; this is
 never browser, actual Form input, filesystem mutation or installed UI evidence.
 Selection bytes and XDND replies come from real independent X11 clients and the
-actual helper. No helper event/reply is fabricated. Linux/FreeBSD/OpenBSD only.
+actual helper. No helper event/reply is fabricated. Linux only.
 """
 import argparse
 import base64
@@ -1179,8 +1179,8 @@ def main():
     parser.add_argument('--config-header', type=Path,
         help='matching generated config.h, required if not beside helper build')
     args = parser.parse_args()
-    if not sys.platform.startswith(('linux', 'freebsd', 'openbsd')):
-        parser.error('native fixture execution supports Linux/FreeBSD/OpenBSD only')
+    if not sys.platform.startswith('linux'):
+        parser.error('native fixture execution supports Linux only')
     args.helper = args.helper.resolve(strict=True)
     args.artifacts_dir = args.artifacts_dir.resolve()
     args.artifacts_dir.mkdir(parents=True, exist_ok=False)

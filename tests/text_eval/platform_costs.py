@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License, version 2 or later.
-"""Bounded Debian/FreeBSD installed-cost observations for two named ELF files.
+"""Bounded Debian installed-cost observations for two named ELF files.
 
 No installation, network, candidate execution or complete-toolchain inference.
-FreeBSD pkg-query(8): %sb installed bytes, %dn dependency name, %L license.
 """
 import argparse
 import json
@@ -25,7 +24,6 @@ LIMIT = 2 * 1024 * 1024
 TOTAL = 16 * 1024 * 1024
 PACKAGE_LIMIT = 4096
 FILE_LIMIT = 512 * 1024 * 1024
-NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9+_.-]*')
 
 
 def command(argv, budget=LIMIT):
@@ -84,37 +82,6 @@ def checked_file(path):
     if not path.is_file() or path.stat().st_size > FILE_LIMIT:
         raise RuntimeError('missing/oversized regular file: ' + str(path))
     return path
-
-
-def parse_freebsd(packages, dependencies, licenses):
-    result = {}
-    for line in packages.splitlines():
-        row = line.split('\t')
-        if len(row) != 3:
-            raise RuntimeError('invalid pkg installed-metadata framing')
-        name, version, size = row
-        if (not NAME.fullmatch(name) or len(name) > 256 or not version or
-                len(version) > 256 or any(c.isspace() or ord(c) < 32
-                for c in version) or not size.isascii() or
-                not size.isdigit() or int(size) > (1 << 63) - 1 or
-                name in result or len(result) >= PACKAGE_LIMIT):
-            raise RuntimeError('invalid/duplicate/oversized pkg metadata')
-        result[name] = dict(name=name, version=version,
-            installed_size_bytes=int(size), dependencies=[], licenses=[])
-    if not result:
-        raise RuntimeError('empty installed package database')
-    for source, field in ((dependencies, 'dependencies'),
-                          (licenses, 'licenses')):
-        for line in source.splitlines():
-            row = line.split('\t')
-            if len(row) != 2 or row[0] not in result:
-                raise RuntimeError('invalid pkg relation framing/parent')
-            if row[1] and (field != 'dependencies' or NAME.fullmatch(row[1])):
-                if row[1] not in result[row[0]][field]:
-                    result[row[0]][field].append(row[1])
-            elif row[1]:
-                raise RuntimeError('invalid pkg dependency name')
-    return result
 
 
 class Debian(costs.Debian):
@@ -192,61 +159,6 @@ class Debian(costs.Debian):
         return dict(direct, virtual_unresolved=reasons)
 
 
-class FreeBSD:
-    def __init__(self, out, runner=None):
-        rows = []
-        self.runner = runner
-        for name, query in (('packages', '%n\t%v\t%sb'),
-                            ('dependencies', '%n\t%dn'),
-                            ('licenses', '%n\t%L')):
-            run = (runner or command)(['pkg', 'query', '-a', query])
-            write(out, 'pkg-' + name + '.json', run)
-            if run['returncode'] != 0:
-                raise RuntimeError('pkg metadata unavailable: ' + name)
-            rows.append(run['stdout'])
-        self.packages = parse_freebsd(*rows)
-        self.owners = {}
-        self.identifiers = {n + '-' + p['version']: n
-                            for n, p in self.packages.items()}
-        if len(self.identifiers) != len(self.packages):
-            raise RuntimeError('ambiguous pkg name-version identifiers')
-
-    def closure(self, roots):
-        pending, seen, edges, unresolved = list(roots), set(), [], []
-        while pending:
-            name = pending.pop()
-            if name in seen:
-                continue
-            if name not in self.packages:
-                unresolved.append(name)
-                continue
-            seen.add(name)
-            for dependency in self.packages[name]['dependencies']:
-                if len(edges) >= 16384:
-                    raise RuntimeError('package edge bound exceeded')
-                edges.append({'parent': name, 'dependency': dependency})
-                pending.append(dependency)
-        return dict(roots=roots, packages=sorted(seen), edges=edges,
-                    unresolved=sorted(set(unresolved)),
-                    status='partial' if unresolved else
-                    'complete for specified installed package roots')
-
-    def owner(self, path):
-        path = checked_file(path)
-        if str(path) not in self.owners:
-            run = (self.runner or command)(['pkg', 'which', '-q', str(path)])
-            lines = run['stdout'].splitlines()
-            names = [self.identifiers[v] for v in lines
-                     if v in self.identifiers]
-            if (run['returncode'] not in (0, 1) or len(lines) > 1 or
-                    (run['returncode'] == 0 and len(names) != 1) or
-                    (run['returncode'] == 1 and lines)):
-                raise RuntimeError('unresolved pkg which identity/framing')
-            self.owners[str(path)] = dict(packages=names, queries=[run],
-                status='owned' if names else 'unowned; base/private unknown')
-        return self.owners[str(path)]
-
-
 def package_bytes(db, names):
     sizes = [p.get('installed_size_bytes',
                    None if p.get('installed_size_kib') is None else
@@ -267,13 +179,6 @@ def closure(db, roots):
 
 def inventory(path, db):
     value = costs.inventory(checked_file(path), db)
-    header = str(path) + ':'
-    if (platform.system() == 'FreeBSD' and
-            value['loader']['stdout'].splitlines()[:1] == [header]):
-        # FreeBSD ldd's main-file heading is not a failed library resolution.
-        value['unresolved_runtime_paths'] = [p for p in
-            value['unresolved_runtime_paths'] if p != header]
-        value['ignored_loader_header'] = header
     value['runtime_resolution_complete'] = (
         value['readelf']['returncode'] == 0 and
         (value['loader']['returncode'] == 0 or
@@ -345,10 +250,9 @@ def run(args):
         if len(args.build_root) > PACKAGE_LIMIT:
             raise RuntimeError('specified build roots exceed 4096')
         system = platform.system()
-        if system not in ('Linux', 'FreeBSD'):
-            raise RuntimeError('requires Debian Linux or FreeBSD pkg metadata')
-        db = Debian(out) if system == 'Linux' else FreeBSD(
-            out, bounded_command)
+        if system != 'Linux':
+            raise RuntimeError('requires Debian Linux package metadata')
+        db = Debian(out)
         if len(db.packages) > PACKAGE_LIMIT:
             raise RuntimeError('installed package count exceeds 4096')
         baseline = inventory(args.baseline.resolve(strict=True), db)
@@ -367,14 +271,10 @@ def run(args):
             set(candidate['runtime_package_closure']['packages']) |
             set(baseline['runtime_package_closure']['packages']))
         write(out, 'packages.json', {n: db.packages[n] for n in names})
-        if system == 'Linux':
-            existing = sum(p.stat().st_size for p in out.rglob('*')
-                           if p.is_file())
-            budget = max(0, min(LIMIT, TOTAL - existing - 2 * LIMIT))
-            licenses = costs.copy_licenses(out, db, names, budget)
-        else:
-            licenses = {n: dict(licenses=db.packages[n]['licenses'],
-                status='installed pkg license metadata only') for n in names}
+        existing = sum(p.stat().st_size for p in out.rglob('*')
+                       if p.is_file())
+        budget = max(0, min(LIMIT, TOTAL - existing - 2 * LIMIT))
+        licenses = costs.copy_licenses(out, db, names, budget)
         write(out, 'licenses.json', licenses)
         compiler = shutil.which('cc')
         result['compiler'] = dict(status='unavailable') if not compiler else {

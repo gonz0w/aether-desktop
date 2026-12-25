@@ -114,7 +114,7 @@ static void
 property_wipe_reply(unsigned char *reply, unsigned long items, int format,
     size_t maximum)
 {
-#if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
+#ifdef __linux__
 	size_t wire_unit, native_unit, ceiling = (maximum + 3) / 4 * 4;
 
 	if (!reply || (format != 8 && format != 16 && format != 32))
@@ -150,7 +150,7 @@ FPropertyConsume8(Display *display, Window window, Atom property, Atom type,
 		limits.min_bytes > limits.max_bytes ||
 		limits.max_bytes > FPROPERTY_TEXT_MAX_BYTES)
 		return result;
-#if !defined(__linux__) && !defined(__FreeBSD__) && !defined(__OpenBSD__)
+#ifndef __linux__
 	return FPROPERTY_UNSUPPORTED;
 #endif
 	long units = (long)(limits.max_bytes / 4 + (limits.max_bytes % 4 != 0));

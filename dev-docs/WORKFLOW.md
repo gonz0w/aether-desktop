@@ -146,7 +146,7 @@ At milestone closure and before a release candidate, qualify Aether OS x86_64,
 the sole production target. Aether QEMU will use software X.Org with the authorized
 Rust display and input path. Native installed acceptance remains pending Aether
 #244 and #246; Go #411 and X.Org #247 remain with Cam. Continue Linux nested-X
-and sanitizer testing for development. BSD and the former six-target matrix are
+and sanitizer checks until Aether has equivalent coverage. BSD and the former six-target matrix are
 not required qualification. Reuse valid evidence and record outstanding checks;
 a focused PR pass does not establish release acceptance.
 
@@ -282,7 +282,7 @@ superseded owned artifacts needs no new exception or per-directory approval;
 actual access controls and other-resource permissions still apply. This rule
 changes storage retention, not test coverage, result history or release gates.
 
-The QEMU runner's [storage preflight](ci/README.md#qemu-storage-preflight)
+The retained [storage preflight](ci/README.md#qemu-storage-preflight)
 implements the owner's 2026-11-12 prevention request before new VM-sized output.
 It does not perform retention deletion or restart paused product work.
 
@@ -307,7 +307,7 @@ trigger another guest boot or delay an implementation PR. Record it as due until
 that observation completes. This is checkpoint upkeep, not a scheduled background
 job.
 
-Use `tests/compare_performance.py` on one quiet Linux development profile with
+Use `tests/compare_performance.py` on one quiet Linux test profile with
 already built reference/current binaries. It alternates three paired runs of
 the existing idle/title/resize profiler and keeps raw samples, achieved load,
 command/timer median and p95, CPU, Linux peak RSS and `size` output. The same
@@ -369,8 +369,6 @@ task, but context management alone does not require installing a framework.
 See [official skills documentation](https://developers.openai.com/plugins/concepts/skills)
 and [plugin architecture](https://developers.openai.com/plugins/concepts/plugins).
 
-For owned OpenBSD QEMU checks, place the current verification tree on /home
-when /tmp is constrained; a conventional source-tree path can be a symlink.
 Apply the [current-artifact rule](#current-artifacts-and-retention), including
 to predecessor builds and VM copies. Verify a necessary current tree before
 removing its sole original during a move. Record capacity failures and resume

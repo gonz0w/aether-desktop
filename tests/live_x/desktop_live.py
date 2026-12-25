@@ -241,7 +241,7 @@ def run(options):
             barrier_id += 1
             token = 'desktop-applied-' + str(barrier_id)
             connection.send(('SendToModule FvwmDesktop barrier ' + token + '\n').encode())
-            # Theme painting on emulated BSD is setup, not a latency gate.
+            # Theme painting under emulation is setup, not a latency gate.
             previous_timeout = connection.socket.gettimeout()
             connection.socket.settimeout(15)
             try:

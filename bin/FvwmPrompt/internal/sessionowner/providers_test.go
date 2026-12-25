@@ -289,9 +289,7 @@ func TestDiscoveryDoesNotExecuteAndUsesAbsoluteRoots(t *testing.T) {
 	if runtime.GOOS == "linux" && (len(plans.Poweroff) != 2 || plans.Poweroff[0] != filepath.Join(directory, "systemctl")) {
 		t.Fatal(plans)
 	}
-	if (runtime.GOOS == "freebsd" || runtime.GOOS == "openbsd") && (len(plans.Poweroff) != 3 || plans.Poweroff[1] != "-p") {
-		t.Fatal(plans)
-	}
+
 }
 
 func TestParentRetainsLockerAcrossCoreExecAndExit(t *testing.T) {

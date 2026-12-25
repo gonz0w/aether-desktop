@@ -37,7 +37,7 @@ def module_probe(directory, log_path):
             inherited = fd
     # Occupy vacant low slots with our own storage. A descriptor opened later
     # by the parent must never be advertised as a transfer to this child.
-    # Leave descriptors for receipts under OpenBSD's smaller default limit.
+    # Leave descriptors for receipts under a small open-file limit.
     soft_limit = resource.getrlimit(resource.RLIMIT_NOFILE)[0]
     last_slot = min(128, soft_limit - 8)
     for _ in range(128):

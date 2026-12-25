@@ -26,8 +26,8 @@ git archive --format=tar.gz "$candidate" > "$run/verification-source.tgz"
 
 Require an empty status listing before freezing. The distribution archive
 and its `archive.json` belong to the offline source qualification. Use the
-separate Git archive for QEMU jobs that need the committed developer
-recipes and pin files. Record SHA-256 for the exact archive and script
+separate Git archive for tests that need the committed verification
+recipes and fixtures. Record SHA-256 for the exact archive and script
 bytes used by each job.
 
 Use the release, compiler, package and X prerequisites in
@@ -36,7 +36,7 @@ Stage installed outputs privately. Record architecture, acceleration,
 compiler, SDK, effective features, installed paths and binary hashes.
 Emulated results keep their execution labels.
 
-## Run the Linux development profiles
+## Run the Linux test profiles
 
 On each selected Linux host, use the admitted Go SDK and patched PNG
 environment from the [Linux preparation recipe](README.md). Run the

@@ -33,8 +33,8 @@ func lockerPolicyFixture(t *testing.T) (*serviceState, Config, string, string) {
 	directory := t.TempDir()
 	log := filepath.Join(directory, "launches")
 	for _, name := range []string{"xlock", "slock"} {
-		// OpenBSD sh needs an external printf. Use its built-in echo for
-		// these two fixed names and return the marker write's exit status.
+		// Use the shell builtin with these fixed names so the fixture
+		// needs no executable beyond the selected locker.
 		script := "#!/bin/sh\necho " + name + " >> \"$FVWM_LOCKER_POLICY_LOG\"\n"
 		if err := os.WriteFile(filepath.Join(directory, name), []byte(script), 0700); err != nil {
 			t.Fatal(err)

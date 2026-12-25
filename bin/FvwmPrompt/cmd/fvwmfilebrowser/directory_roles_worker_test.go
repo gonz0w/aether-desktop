@@ -11,7 +11,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -122,9 +121,6 @@ func TestDirectoryRoleWorkerFreshSelectionAndRawTarget(t *testing.T) {
 	root, apps, associations := directoryRoleWorkerFixture(t)
 	executable, _ := os.Executable()
 	name := "folder '$[value];`\n\xff"
-	if runtime.GOOS == "darwin" {
-		name = "folder '$[value];`\n"
-	}
 	folder := filepath.Join(root, name)
 	if err := os.Mkdir(folder, 0700); err != nil {
 		t.Fatal(err)

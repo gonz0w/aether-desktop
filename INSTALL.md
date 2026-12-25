@@ -1,7 +1,7 @@
 Installation Instructions
 =========================
 
-These instructions cover **Linux development and testing**. Aether OS on
+These instructions cover **Linux test builds**. Aether OS on
 x86_64 is the sole production target. The [native package and session](https://github.com/gonz0w/Aether/issues/246)
 still require Go and X.Org on Aether. Keep the existing `fvwm3` paths and
 configuration when trying Aether Desktop.
@@ -75,8 +75,7 @@ sets the source language, not the supported compiler baseline. See the
 Use a checksum-verified private SDK when OS packages lag; system packages need
 not change. Bootstrap/install the SDK explicitly before configuring Aether Desktop. Disposable Linux
 jobs can use `sh dev-docs/ci/linux-go-sdk.sh` followed by
-`. builddir/go-sdk-environment.sh`; BSD jobs use `bsd-go-sdk.sh` and
-`builddir-bsd/go-sdk-environment.sh`. These explicit preparation recipes fetch
+`. builddir/go-sdk-environment.sh`. This explicit preparation recipe fetches
 fixed checksum-verified SDKs; configure/build never performs that fetch.
 
 ## Optional dependencies
@@ -182,7 +181,7 @@ Dependency, service-protocol and production qualification for the optional
 adapter remain open. It does not provide a notification server, tray, bundled authentication locker, session
 restoration or complete D-Bus desktop integration.
 
-Portable power needs no libdbus: fixed Linux systemctl/shutdown or BSD shutdown
+On Linux, portable power needs no libdbus. The fixed systemctl and shutdown
 commands are discovered through conservative absolute PATH roots. Installation
 means request-capable with authorization unknown. The optional login1 provider
 retains per-action yes/no/challenge/na/inhibited/inhibitor-blocked/
@@ -276,7 +275,7 @@ SVG decoding uses the installed private `fvwm-image-svg-worker` executable.
 The default total deadline is 5 seconds and the worker memory limit is 1024
 MiB. Set `-Dimage-svg-timeout=N` (1–60 seconds) and
 `-Dimage-svg-memory-limit=N` (128–4096 MiB) to change these finite defaults.
-Linux and FreeBSD use the address-space limit; OpenBSD uses the data limit.
+On Linux the worker uses the address-space limit.
 Stricter inherited limits remain in force. The worker refuses startup if it
 cannot set and verify its limits. Relative SVG images and rendering options
 retain their existing behavior within these bounds.
@@ -322,7 +321,7 @@ and vendor advisory in the build profile. Do not use it for an unpatched or
 unverified package. The legacy API floor of 1.2 applies only with this assertion.
 See the [dependency audit](dev-docs/DEPENDENCY-AUDIT-2026-10-05.md).
 
-The Linux/BSD verification entry points honor an explicit `PKG_CONFIG_PATH`
+The Linux verification entry points honor an explicit `PKG_CONFIG_PATH`
 before system paths. A private patched library also needs its runtime library
 path, such as `LD_LIBRARY_PATH`, when running staged binaries. The entry points
 clear cached dependency lookups on reconfiguration. To assert an audited vendor
@@ -417,10 +416,8 @@ Platform verification
 Aether OS x86_64 is the sole production target. Aether QEMU will use software
 X.Org with the authorized Rust display and input path. Native installed
 acceptance remains pending Aether #244 and #246; Go #411 and X.Org #247
-remain with Cam. Linux is a development and test platform, including nested-X
-and sanitizer testing. BSD and the former six-target matrix are not release
-qualification requirements. See [support](dev-docs/SUPPORT.md); the
-[BSD guide](dev-docs/BSD.md) retains historical recipes.
+remain with Cam. Linux remains a test platform, including nested-X and sanitizer
+testing, until Aether provides equivalent coverage. See [support](dev-docs/SUPPORT.md).
 
 The optional Meson setting `-Dcolorset-limit=65536` raises the per-process
 colorset count limit above the default 4096. The core and bundled modules use

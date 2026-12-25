@@ -957,17 +957,15 @@ format. Module queues, packets and generated menus remain bounded; child program
 do not inherit the module protocol descriptors.
 
 Linux CPU/RAM counters come from /proc, and battery/link state from /sys.
-FreeBSD and OpenBSD counters use sysctl and base utilities. RAM accounting is
-used RAM including caches on BSD, and excludes available/reclaimable RAM on
-Linux; the values are not directly comparable. Network status reports active
-interfaces, not a guarantee of Internet access. Missing sensors show as not
+Linux RAM accounting excludes available and reclaimable RAM. Network status
+reports active interfaces, not a guarantee of Internet access. Missing sensors show as not
 reported; no battery is fabricated for a desktop machine.
 
-Sound keys and menu actions use sndioctl on OpenBSD, mixer on FreeBSD, or an
-already installed amixer on Linux. If the backend is absent, the sound menu
-is disabled. Network information uses ifconfig or an existing ip command.
-Settings needing privileges remain the operating system's responsibility.
-No helper automatically invokes sudo or doas.
+Sound keys and menu actions use an already installed amixer on Linux. If the
+backend is absent, the sound menu is disabled. Aether metrics, audio and power
+integration remain pending. Settings needing privileges remain the operating
+system's responsibility.
+No helper automatically invokes sudo.
 
 In a direct/external session, native power requests retain their separate job
 identity; an audio job cannot replace them. Their existing native worker and
@@ -1102,7 +1100,7 @@ is provided. See *fvwm-session*(1) for adapter and ownership limits.
 === Power and manual lock
 
 The default *session_power=portable* selects fixed native tools. Linux uses an
-installed systemctl, otherwise shutdown; FreeBSD and OpenBSD use shutdown.
+installed systemctl, otherwise shutdown. Aether power integration is pending.
 Discovery searches conservative absolute PATH roots. Installed tools are
 request-capable with authorization unknown; discovery never issues a power
 action to test permission. Requests use the operating system's existing policy.

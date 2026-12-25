@@ -53,7 +53,10 @@ func ProviderDiscovery(environment []string, output io.Writer) error {
 		}
 		return "", errors.New("fixed provider executable unavailable")
 	}
-	system := map[string]string{"linux": "Linux", "freebsd": "FreeBSD", "openbsd": "OpenBSD"}[runtime.GOOS]
+	var system string
+	if runtime.GOOS == "linux" {
+		system = "Linux"
+	}
 	plans := providerPlans{}
 	plans.Poweroff, _ = sessionprovider.NativePlan(system, "poweroff", lookup)
 	plans.Reboot, _ = sessionprovider.NativePlan(system, "reboot", lookup)

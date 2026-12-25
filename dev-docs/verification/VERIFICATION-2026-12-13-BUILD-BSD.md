@@ -25,9 +25,9 @@ prepare and install. No Linux rebuild or AMD64 execution.
 
 The OpenBSD runner verified the pinned image and firmware in its
 local cache. Guest preparation used the normal signed package path,
-the [OpenBSD Meson helper](../ci/openbsd-package.sh), the
-[pinned Go SDK](../ci/bsd-go-sdk.sh) and the
-[private PNG build](../ci/bsd-prepare-core.sh). Query the guest's
+the [OpenBSD Meson helper](https://github.com/gonz0w/aether-desktop/blob/f460bb85e79c035e38234fe2216cfcde968a9d6e/dev-docs/ci/openbsd-package.sh), the
+[pinned Go SDK](https://github.com/gonz0w/aether-desktop/blob/f460bb85e79c035e38234fe2216cfcde968a9d6e/dev-docs/ci/bsd-go-sdk.sh) and the
+[private PNG build](https://github.com/gonz0w/aether-desktop/blob/f460bb85e79c035e38234fe2216cfcde968a9d6e/dev-docs/ci/bsd-prepare-core.sh). Query the guest's
 8.0 aarch64 catalog with `pkg_info -Q` for meson, ninja, cmake and
 muon. Installing the CMake metapackage in that disposable guest
 added twelve packages including the core, manuals and dependencies.

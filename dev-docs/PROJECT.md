@@ -1,7 +1,7 @@
 # Aether Desktop project
 
 Aether Desktop targets [Aether OS on x86_64](decisions/AETHER-DESKTOP-2026-12-18.md)
-exclusively for production. Linux is for development and testing.
+exclusively for production. Keep Linux only for tests until Aether can run equivalent checks.
 Keep FVWM's efficient single-threaded window-manager core,
 process-isolated modules and compatibility with existing configuration files.
 

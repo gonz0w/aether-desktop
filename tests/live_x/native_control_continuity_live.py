@@ -551,6 +551,25 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     result['controls'].append(first)
     if capture:
         result['capture'] = capture()
+    # Each filter replaces the Form. Wait for its accessible state and focus
+    # before sending another key, including recovery from an empty list.
+    for key, label, count in [('F6', 'Text filter.', 1),
+                              ('F6', 'PNG filter.', 0),
+                              ('F7', 'Clear history (F9)', 1)]:
+        view.key(key)
+        tree = assistive.wait(CLIPBOARD_TITLE, lambda current:
+            any(n.get_name().startswith(label) for n in current[2]) and
+            any(n.get_role() == assistive.Atspi.Role.LIST and
+                n.get_child_count() == count for n in current[2]))
+        names = {n.get_name() for n in tree[2]}
+        if key == 'F6':
+            assert 'Clear history (F9)' not in names and 'Show all (F7)' in names
+        if not count:
+            assert 'Remove focused (F8)' not in names
+        target = view.wait(CLIPBOARD_TITLE)
+        wait_for_predicate('filtered clipboard focus', lambda: view.within(target),
+            time.monotonic() + 4, process=core)
+        result['controls'].append(assistive.record(CLIPBOARD_TITLE))
     # Pages advance through configured slots, not the number of live items.
     # The second page is empty but still a genuine supported page.
     view.key('F2')

@@ -36,9 +36,44 @@ type clipboardMetadataView struct {
 	caps                                      *clipboard.Capabilities
 	page                                      *clipboard.Page
 	focus                                     clipboard.Ref
+	filter                                    clipboardFilter
 	confirm                                   bool
 	deadline                                  time.Time
 	wantRefresh                               bool
+}
+
+type clipboardFilter int
+
+const (
+	historyAll clipboardFilter = iota
+	historyText
+	historyPNG
+	historyURIs
+	historyPinned
+)
+
+var clipboardFilterNames = [...]string{"All", "Text", "PNG", "URIs", "Pinned"}
+
+func (f clipboardFilter) next() clipboardFilter {
+	return (f + 1) % clipboardFilter(len(clipboardFilterNames))
+}
+
+// Rendering and callbacks must resolve the same visible row to the same
+// exact reference. Keep the original, validated page intact for Show all.
+func (view *clipboardMetadataView) rows() []clipboard.Descriptor {
+	if view.filter == historyAll {
+		return view.page.Items
+	}
+	var rows []clipboard.Descriptor
+	for _, item := range view.page.Items {
+		if view.filter == historyPinned && item.Pinned ||
+			view.filter == historyText && item.Representation&clipboard.FormatUTF8 != 0 ||
+			view.filter == historyPNG && item.Representation&clipboard.FormatPNG != 0 ||
+			view.filter == historyURIs && item.Representation&clipboard.FormatURI != 0 {
+			rows = append(rows, item)
+		}
+	}
+	return rows
 }
 
 // Workers retain value-only identities, never the event-loop-owned view/page.
@@ -381,6 +416,31 @@ func (d *Controller) clipboardControl(argument string) error {
 	if view.page == nil || view.page.Result != clipboard.OK || view.caps == nil || view.caps.State != "ready" {
 		return errors.New("Clipboard metadata unavailable; Refresh before an action")
 	}
+	rows := view.rows()
+	if verb == "filter" || verb == "show-all" {
+		if verb == "show-all" && view.filter == historyAll {
+			return errors.New("All formats already shown")
+		}
+		if len(rows) > 0 {
+			if len(words) != 3 {
+				return errors.New("Missing clipboard focus")
+			}
+			index, err := clipboardViewFocus(words[2], len(rows))
+			if err != nil {
+				return err
+			}
+			view.focus = rows[index].Ref
+		} else if len(words) != 2 {
+			return errors.New("Unexpected clipboard focus")
+		}
+		if verb == "show-all" {
+			view.filter = historyAll
+		} else {
+			view.filter = view.filter.next()
+		}
+		d.showClipboardView()
+		return nil
+	}
 	if len(words) == 2 {
 		switch verb {
 		case "previous":
@@ -394,6 +454,9 @@ func (d *Controller) clipboardControl(argument string) error {
 			}
 			return d.refreshClipboardView(view.page.Next, nil)
 		case "clear":
+			if view.filter != historyAll {
+				return errors.New("Show all items before clearing history")
+			}
 			view.confirm = true
 			d.showClipboardView()
 			return nil
@@ -402,11 +465,11 @@ func (d *Controller) clipboardControl(argument string) error {
 	if len(words) != 3 || verb != "pin" && verb != "unpin" && verb != "remove" {
 		return errors.New("Unknown clipboard metadata action")
 	}
-	index, err := clipboardViewFocus(words[2], len(view.page.Items))
+	index, err := clipboardViewFocus(words[2], len(rows))
 	if err != nil {
 		return err
 	}
-	ref := view.page.Items[index].Ref
+	ref := rows[index].Ref
 	view.focus = ref
 	request := clipboard.Request{Verb: clipboard.Pin, Ref: ref}
 	if verb == "pin" {
@@ -432,18 +495,27 @@ func (d *Controller) showClipboardView() {
 			"Line left", `Button continue "Cancel (Esc)" ^[`, callback+"cancel-clear",
 			`Button continue "Clear history (F10)" F10`, callback+"confirm-clear")
 	} else {
-		lines = append(lines, "Line left", "Text "+quote(view.message), "Line left", `Text "History metadata"`,
-			"Line left", "List history 72 8", "ListViewport 8 1", "ListVersioned")
 		ready := d.clipboardView.work == nil && view.page != nil && view.page.Result == clipboard.OK
+		var rows []clipboard.Descriptor
+		lines = append(lines, "Line left", "Text "+quote(view.message))
+		if ready {
+			rows = view.rows()
+			if view.filter != historyAll {
+				summary := fmt.Sprintf("%s filter. %d of %d items shown. F7 to show all.", clipboardFilterNames[view.filter], len(rows), len(view.page.Items))
+				lines = append(lines, "Line left", "Text "+quote(summary))
+			}
+		}
+		lines = append(lines, "Line left", `Text "History metadata"`,
+			"Line left", "List history 72 8", "ListViewport 8 1", "ListVersioned")
 		focus := 0
 		if ready {
-			for i, item := range view.page.Items {
+			for i, item := range rows {
 				if item.Ref == view.focus {
 					focus = i
 				}
 				lines = append(lines, "ListItem off "+quote(clipboardItemLabel(item)))
 			}
-			if len(view.page.Items) != 0 {
+			if len(rows) != 0 {
 				lines = append(lines, fmt.Sprintf("ListFocus %d", focus+1))
 			}
 		}
@@ -463,7 +535,7 @@ func (d *Controller) showClipboardView() {
 			button("Next page (F2)", "F2", "next", false)
 		}
 		button("Refresh (F5)", "F5", "refresh", false)
-		if ready && len(view.page.Items) != 0 {
+		if ready && len(rows) != 0 {
 			lines = append(lines, "Line left")
 			button("Pin focused (F3)", "F3", "pin", true)
 			button("Unpin focused (F4)", "F4", "unpin", true)
@@ -471,7 +543,12 @@ func (d *Controller) showClipboardView() {
 		}
 		lines = append(lines, "Line left")
 		if ready {
-			button("Clear history (F9)", "F9", "clear", false)
+			button("Cycle filter (F6)", "F6", "filter", len(rows) > 0)
+			if view.filter == historyAll {
+				button("Clear history (F9)", "F9", "clear", false)
+			} else {
+				button("Show all (F7)", "F7", "show-all", len(rows) > 0)
+			}
 		}
 		button("Close (Esc)", "^[", "close", false)
 		lines = append(lines, "Line left", `Text "Arrows: focus item. F1/F2: page. F5: refresh. Esc: close."`)

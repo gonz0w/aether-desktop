@@ -55,9 +55,15 @@ slot range. An empty page with more slots shows a hint to press F2 for the next
 page. The command's *--offset* remains zero-based and its representation
 remains a numeric mask, as described below.
 
+Press F6 to cycle the current page through All, Text, PNG, URIs and Pinned,
+then back to All. The window shows the active filter and matching count. An
+item with several formats matches each format it contains. F1/F2 change pages
+and F5 refreshes while keeping the filter. F7 shows all items on the current
+page. Reopening the window resets the filter to All.
+
 The window uses the same private session endpoint and exact-reference controls
-as this command. Arrows focus a row; F3 pins, F4 unpins, F8 removes, and F5
-refreshes. F1/F2 page through configured slots when available. F9 opens a clear
+as this command. Arrows focus a row; F3 pins, F4 unpins and F8 removes. To
+clear history, press F7 first if the list is filtered. F9 opens a clear
 confirmation; F10 confirms and Escape cancels. Escape in the main window closes
 it and returns focus by the existing FVWM policy.
 

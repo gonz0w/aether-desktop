@@ -8,7 +8,9 @@ covers the same checks. See [platform support](SUPPORT.md) and the
 
 [Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52) remains
 open. Keep the installed inputs at `2e33218b`. The [host checks](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md)
-cover package selection, launch records and seed admission. Aether
+cover package selection, launch records and seed admission. The
+[reproducibility report](verification/PORT-01-AF09-2026-12-25.md) records
+matching AF09 engines and seed payloads for pair `cec2abd9`. Aether
 owns the integrated candidate and the single reviewed guest run.
 Keep graphical Zsh, persistence and clean shutdown acceptance open.
 
@@ -17,9 +19,8 @@ Keep graphical Zsh, persistence and clean shutdown acceptance open.
 
 ## Execution order
 
-**2026-12-25 update.** Cam selected [#537](https://github.com/gonz0w/aether-desktop/issues/537)
-while #52 awaits the OS handoff. Keep the installed pair pinned to
-`2e33218b`. Resume #52 after cleanup. Earlier platform matrices and
+**2026-12-25 update.** Resume #52 after completing [#537](https://github.com/gonz0w/aether-desktop/issues/537)
+with the installed pair pinned to `2e33218b`. Earlier platform matrices and
 BSD follow-ups below are historical.
 
 **Integrated desktop direction, 2026-12-22.** Follow the [integrated desktop priority](#integrated-desktop-os)
@@ -72,6 +73,22 @@ without automatically running every OS; preserve full milestone/release coverage
 Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
+
+## PORT-01 — verify AF09 engine reproducibility
+
+The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-af09-reproducibility` from `13ae04199`. Compare the
+retained package and supervisor receipts with the AF09 builds for
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249). Record how far
+the integrated candidate and reviewed run progress. Require local
+checks and separate review before merging evidence.
+
+Keep the installation at `2e33218b` and preserve the existing Desktop
+receipts and notices. Aether owns the builds, compact logs, independent
+candidate review and single seed and cold pair. Stop on the first
+unexpected build, test, review or guest result. No Desktop builds,
+payload edits or guest execution by Desktop.
 
 ## [#537](https://github.com/gonz0w/aether-desktop/issues/537) — retire obsolete platforms
 

@@ -74,6 +74,32 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — filter history by format or pin state
+
+The Desktop lead continues [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+on `codex/62-history-filters` from `f7b354ab8`. Help people find text,
+PNG, URI and pinned items within each bounded metadata page. F6 cycles
+filters and F7 returns to all items. Preserve the filter across page
+changes and refresh. Show the active filter and matching count. A
+filtered list must never clear hidden items or act on a different
+reference. Preserve disabled and locked states, capture defaults and
+private payload boundaries. No free-text query, content indexing, new
+protocol, OS change or guest run.
+
+Check generated Form controls, actions after filtering, stale callbacks,
+empty results, navigation and both help pages. Require affected Go checks,
+static checks and separate review. Add the keyboard and accessible row
+walkthrough to the shared Linux UI checkpoint with PR542. Keep the wider
+consumer and installed-session checks open.
+
+Go 1.27 on macOS ARM64 passed the focused Clipboard controller tests.
+The generated Form tests cover mixed formats, stale callbacks, exact
+filtered actions, hidden clear, zero matches, focus recovery, paging
+and refresh. Go vet passed for clipboard and desktopcontroller. Go
+formatting, Python syntax, whitespace and repository checks passed.
+Both manual sources match the shortcuts. The Linux assistive walkthrough
+now exercises F6 twice and F7. Execution and man rendering remain queued.
+
 ## CLIPBOARD-01 — identify clipboard formats and pages
 
 The Desktop lead selected [#62](https://github.com/gonz0w/aether-desktop/issues/62)

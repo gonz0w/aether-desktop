@@ -1019,13 +1019,20 @@ history owner, restore an item to CLIPBOARD or change protection and lock policy
 The ordinary installed session still reports capture as disabled until its
 separate integration is qualified.
 
-Use the arrow keys to focus a metadata row. F1 and F2 move to the previous and
-next pages when available. F3 pins the focused item; F4 unpins it; F8 removes
-it. These actions use the exact displayed owner epoch, item and generation,
-not the slot position or an item from a newer page. Pinning does not extend
-expiry or bypass retention budgets. F9 opens a separate clear confirmation;
+Press F6 to cycle the current page through All, Text, PNG, URIs and Pinned,
+then back to All. The window shows the active filter and matching count. An
+item with several formats matches each format it contains. Use F1 or F2 to
+inspect another page, or F5 to refresh. The active filter remains in effect.
+Press F7 to show all items on the current page. Reopening the window resets
+the filter to All.
+
+Use the arrow keys to focus a metadata row. F3 pins the focused item; F4
+unpins it; F8 removes it. These actions use the exact displayed owner epoch,
+item and generation, not the slot position or an item from a newer page.
+Pinning does not extend expiry or bypass retention budgets. To clear history,
+first press F7 if the list is filtered. F9 opens a separate clear confirmation;
 press F10 to confirm that owner's history, or Escape to return without
-clearing. Escape in the main window closes the manager. F5 refreshes metadata.
+clearing. Escape in the main window closes the manager.
 
 Unavailable actions are omitted from the window. Disabled, locked,
 unknown-lock and unavailable owners remain explicit; Refresh and Close still

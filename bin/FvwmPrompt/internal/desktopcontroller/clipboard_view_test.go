@@ -663,3 +663,146 @@ func TestClipboardRefreshAfterOwnerShrinksToOffset(t *testing.T) {
 	}
 
 }
+
+func TestClipboardFilterCycle(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.page.Items[1].Representation = clipboard.FormatPNG | clipboard.FormatURI
+	original := append([]clipboard.Descriptor(nil), v.page.Items...)
+	d.showClipboardView()
+	for _, tc := range []struct {
+		name string
+		want uint64
+	}{
+		{"Text", 101}, {"PNG", 102}, {"URIs", 102}, {"Pinned", 102}, {"All", 0},
+	} {
+		old := v.token
+		*commands = nil
+		if err := d.clipboardControl(old + " filter " + clipboardFocusPacket(len(v.rows()), 0)); err != nil {
+			t.Fatal(err)
+		}
+		text := strings.Join(*commands, "\n")
+		if old == v.token || d.clipboardView.work != nil || !reflect.DeepEqual(v.page.Items, original) || !strings.Contains(text, "Cycle filter (F6)") {
+			t.Fatal("filter did not replace only the view", tc.name)
+		}
+		if err := d.clipboardControl(old + " remove " + clipboardFocusPacket(1, 0)); err == nil {
+			t.Fatal("stale action accepted")
+		}
+		if tc.want == 0 {
+			if len(v.rows()) != 2 || !strings.Contains(text, "Clear history (F9)") || strings.Contains(text, "Show all (F7)") {
+				t.Fatal(text)
+			}
+			continue
+		}
+		if len(v.rows()) != 1 || v.rows()[0].Ref.Item != tc.want || strings.Count(text, "ListItem off") != 1 ||
+			!strings.Contains(text, tc.name+" filter. 1 of 2 items shown.") ||
+			!strings.Contains(text, "Show all (F7)") || strings.Contains(text, "Clear history (F9)") {
+			t.Fatal(tc.name, text)
+		}
+		if err := d.clipboardControl(v.token + " clear"); err == nil || v.confirm {
+			t.Fatal("clear admitted on filtered view")
+		}
+	}
+}
+
+func TestClipboardFilteredExactAction(t *testing.T) {
+	for _, verb := range []string{"pin", "unpin", "remove"} {
+		t.Run(verb, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			v.filter = historyPinned
+			*commands = nil
+			d.showClipboardView()
+			if !strings.Contains(strings.Join(*commands, "\n"), " "+verb+" x$(history:Base64)") {
+				t.Fatal("missing filtered action")
+			}
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(2, 1)); err == nil {
+				t.Fatal("hidden index admitted")
+			}
+			want := v.page.Items[1].Ref
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(1, 0)); err != nil {
+				t.Fatal(err)
+			}
+			w := d.clipboardView.work
+			if w == nil || w.action == nil || w.action.Ref != want {
+				t.Fatal("action used unfiltered index", w)
+			}
+			d.closeClipboardView()
+		})
+	}
+}
+
+func TestClipboardFilterNoMatchesAndRecovery(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	token := v.token
+	for _, bad := range []string{"filter", "filter xBAD", "show-all " + clipboardFocusPacket(2, 0)} {
+		if err := d.clipboardControl(token + " " + bad); err == nil || v.token != token {
+			t.Fatal("accepted", bad)
+		}
+	}
+	for i := 0; i < 2; i++ {
+		*commands = nil
+		if err := d.clipboardControl(v.token + " filter " + clipboardFocusPacket(2, 1)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	text := strings.Join(*commands, "\n")
+	for _, label := range []string{"PNG filter. 0 of 2 items shown.", "Next page (F2)", "Show all (F7)", " show-all"} {
+		if !strings.Contains(text, label) {
+			t.Fatal(label, text)
+		}
+	}
+	for _, bad := range []string{"ListItem off", " focused (", "Clear history", "$(history:Base64)"} {
+		if strings.Contains(text, bad) {
+			t.Fatal(bad, text)
+		}
+	}
+	if err := d.clipboardControl(v.token + " show-all " + clipboardFocusPacket(2, 0)); err == nil {
+		t.Fatal("accepted unexpected focus")
+	}
+	*commands = nil
+	if err := d.clipboardControl(v.token + " show-all"); err != nil || !strings.Contains(strings.Join(*commands, "\n"), "ListFocus 2") {
+		t.Fatal("focus lost after reset", err)
+	}
+}
+
+func TestClipboardFilterSurvivesPageAndRefresh(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.filter = historyPinned
+	d.showClipboardView()
+	caps := clipboardViewCapabilities(t)
+	next := clipboardReplySequence(t)
+	d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+		r := next(m)
+		switch m.Verb {
+		case "clipboard-status":
+			r.ClipboardCapabilities = &caps
+		case "clipboard-list":
+			p := clipboardViewPage()
+			if m.ClipboardPage.Offset == 16 {
+				p.Offset, p.Next, p.Complete = 16, 32, true
+				p.Items = nil
+			}
+			r.ClipboardPage = &p
+		}
+		return r, nil
+	}
+	for _, verb := range []string{"next", "refresh", "previous"} {
+		if err := d.clipboardControl(v.token + " " + verb); err != nil {
+			t.Fatal(err)
+		}
+		if err := d.clipboardControl(v.token + " filter"); err == nil {
+			t.Fatal("filter while pending")
+		}
+		*commands = nil
+		finishClipboardQueued(t, d)
+		if v.filter != historyPinned || !strings.Contains(strings.Join(*commands, "\n"), "Pinned filter.") {
+			t.Fatal(verb, v.message)
+		}
+		if (verb == "previous") != (len(v.rows()) == 1) {
+			t.Fatal(verb, v.rows())
+		}
+	}
+}

@@ -96,3 +96,51 @@ blocks. The host test build omitted the restriction. Its results
 establish the modeled transfer only. Native integration requires a
 safe policy interface to the existing bridge and checks with the
 production restrictions enabled.
+
+## AF09 bridge and seed layout review
+
+Aether moved the digest calls into `filesystem_bridge`. The host
+checks and the native build now share the rule forbidding unsafe
+Rust in the policy, service and activation crates. The revised host
+checks passed all three relay tests, nine controls and five program
+tests. Aether recorded these results in `relay.log` under
+`zig-out/249-bridge.f7cHQVYC`.
+
+The Desktop lead compared that directory's `roles.json`, `roles.bin`,
+`manager.bin`, `visible-stage.log` and `engine.log` against the
+[retained selection](PORT-01-TERMINALS-2026-12-24.md#revised-stage-and-packed-manager-record).
+The six installed paths, lengths and digests matched. The binary
+manifest matched the previous 352 bytes, including role order and
+padding. The packed manager record was identical. The 129-file
+stage and the engine used the same Origins and pkg-mgr pins.
+
+| Artifact | Size or count | SHA-256 |
+| --- | ---: | --- |
+| Snapshot including package state | 157 files | `2b349cc0620b4496b0406a2361e250fd01d2f463ec582cf3a707e508e3aabb3a` |
+| Linked native development engine | 5,306,704 bytes | `06ec15ab59a25c73e66e27ce6204e9812f7aab99e6bbedfb318690682ad1f2d3` |
+
+The independent provider review found no blocker in the bridge
+or the seed layout. The writer and reader target
+`testpool_zstd/x86_64`. The package tree uses `/usr` and `/var`.
+The six executables use mode `0755`, with directory mode `0700`
+and UID and GID 1000. AF09 checks the fixed paths and file identities
+inside the provider before it prepares the serial client's `/pkg`
+and `/home` grants. The engine retains the limits of 8,192 requests
+and 80 mutations. The layout review and native link alone cannot
+establish that a cold boot imports the seeded pool.
+
+## Serial supervisor preflight
+
+The native supervisor linked with the relay enabled. Aether recorded
+the following sizes in the bridge run's `record.md`.
+
+| Resource | Used bytes | Limit in bytes | Remaining bytes |
+| --- | ---: | ---: | ---: |
+| Supervisor image | 133,504 | 135,168 | 1,664 |
+| Runtime | 24,392 | 32,768 | 8,376 |
+| Stack | 15,152 | 16,384 | 1,232 |
+
+The first serial runtime host check stopped during compilation.
+Its command supplied the 35,888-byte probe executable where the
+host check expected the 32-byte digest of the assembled development
+reference. No serial runtime tests ran in that attempt.

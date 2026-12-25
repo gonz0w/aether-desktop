@@ -1,5 +1,29 @@
 # Aether Desktop project tracker
 
+## PORT-01 — check the supervisor trace and visible integration
+
+The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-supervisor-trace` from `97b0e6f53`. Reconcile the serial
+trace with Aether's runtime and host evidence. Record the last verified
+visible integration step and any stop. Require separate review and
+local checks before merging this evidence. Keep the Desktop selection
+at `2e33218b`, including the existing receipts and notices. No payload,
+package or OS edits, Desktop builds or guest execution by Desktop.
+
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249) retain the logs
+and own combined preflight, independent review and the single seed
+and cold pair. Stop at the first unexpected build, test, review
+or guest result. Require live import, two independent graphical Zsh
+sessions, serial handback and clean export for visible acceptance.
+
+The [trace reconciliation](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md#serial-trace-reconciliation-on-2026-12-25)
+accounts for both serial writes. The 48 supervisor suite checks,
+19 provider, control and image checks and two kernel host checks
+passed. The 129-file stage and packed record matched. The seed
+fits. Combined integration and independent candidate review remain
+open. No guest ran at this checkpoint.
+
 ## PORT-01 — review the AF09 provider and seeded pool
 
 The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

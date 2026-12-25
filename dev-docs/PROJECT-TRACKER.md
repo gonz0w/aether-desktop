@@ -1,5 +1,32 @@
 # Aether Desktop project tracker
 
+## PORT-01 — review the AF09 provider and seeded pool
+
+The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)
+on `codex/52-af09-provider` from `3b7e1540e`. Compare the revised
+provider evidence with the six program identities, launch record
+and package pins retained for Desktop `2e33218b`. Record how far
+[Aether #246](https://github.com/gonz0w/Aether/issues/246) and
+[#249](https://github.com/gonz0w/Aether/issues/249) get with seeded
+pool compatibility and the reviewed guest. Require separate review
+and local checks. Preserve the original checkout, executable inputs
+and notices. No Desktop builds, package changes or guest execution.
+
+Aether owns the provider, native integration, independent preflight
+and the single seed and cold pair. Preserve the serial grants and
+the first unexpected build, test, review or guest stop. Source lookup
+corrections are allowed. Aether retains the run evidence. Use the
+existing Desktop reports within the prior 16 MiB limit through handoff.
+
+The [AF09 bridge review](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md#af09-bridge-and-seed-layout-review)
+passed with the shared production restrictions. All 17 host checks
+passed. The six role identities and packed manager record matched.
+The native AF09 engine linked and the serial supervisor fit its
+limits. Independent provider review covered the seed layout only.
+The first serial host check passed the wrong input to the compiler
+and stopped before testing. Live import, combined preflight and
+the reviewed guest pair remain open. No guest ran at this checkpoint.
+
 ## PORT-01 — coordinate the installed session with serial Zsh
 
 The Desktop lead owns [#52](https://github.com/gonz0w/aether-desktop/issues/52)

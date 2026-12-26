@@ -149,7 +149,11 @@ def exercise(view, control, colors, out, result):
     def selected(index):
         rows = pixels(view, *menu)
         result['row_colors'] = [counts(rows, i).most_common(3) for i in range(3)]
-        return rows if counts(rows, index)[accent] > len(rows[0])*3 else None
+        # X can expose the selection fill before drawing its text.
+        selected_row = counts(rows, index)
+        if selected_row[accent] > len(rows[0]) * 3 and selected_row[active]:
+            return rows
+        return None
 
     accent, muted, normal, active = (int(colors[k][1:], 16)
                                     for k in ('accent', 'muted', 'text', 'on_accent'))

@@ -80,6 +80,45 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — populated application launchers
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-populated-launcher` from `c370bfb27`. Exercise the 20 to
+21 entry page boundary using private desktop files and the shipped
+Super+Space launcher. Verify keyboard navigation, selection, dismissal,
+rendered labels, appearance and scaling. Cover paged lists across eight
+palette and mode pairs at 1×, 1.25×, 1.5× and 2× and a flat control.
+Require Linux Xvfb receipts, visual inspection, static checks and separate
+review. Exclude real launches, user data, installation, OS and guest work.
+
+Lead owns offline `desktop75-list` for 30 minutes through export with
+two CPUs, 3 GiB RAM and 4 GiB private scratch. Retain selected evidence
+and keep `builddir/theme75/populated` under 32 MiB through review
+(679 GiB free). One focused probe, one matrix and at most two diagnosed
+corrections. Preserve evidence and replan on repeated unexplained failure.
+
+Checkpoint after the two probe corrections. The original height bound
+excluded the flat menu. At 2×, glyphs interrupted the narrow padding
+sample. The first matrix preserved the complete Studio 20 selection but
+counted text as gaps even with full-width scanlines. Preserve the patch,
+failed frames and logs. Pause populated execution at its limit.
+
+## THEME-01 — selection paint at fractional scales
+
+Desktop lead owns the independent #75 scaling check on
+`codex/75-scale-selection` from `c370bfb27` in the same lab and
+storage budget. Preserve the keyboard route and contrast thresholds.
+Require visual inspection, static checks and separate review. The
+1.5× Slate light selection contained only its background in the captured
+row. Lead will require both paint layers within the existing deadline
+and compare one corrected 32-profile scale run with retained frames.
+Stop on an unexplained result. Keep populated evidence separate.
+
+[Both paint layers](verification/THEME-SCALE-2026-12-26.md#selection-paint)
+appeared within the existing deadline. All 32 scale profiles passed.
+All 64 frames matched retained hashes. The populated check remains
+paused independently. No product change or installed qualification.
+
 ## THEME-01 — launcher startup publication
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

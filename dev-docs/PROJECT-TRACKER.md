@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — replace a palette rule without losing working callbacks
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-palette-reload` from `978dc513d`. Validate an explicitly
+selected local rule in a disposable process before publishing immutable
+source. Exercise every supported palette and appearance combination
+using synthetic values. Preserve the old generation on failure, suppress
+retired results on success and check panic, exhaustion, cancellation,
+reentry and cleanup in focused Linux tests. Require static checks and
+independent review. No file discovery, configuration execution, installed
+entry point, UI change, engine adoption or OS work. Native limits remain
+with [Aether #481](https://github.com/gonz0w/Aether/issues/481).
+
+The lead owns offline Linux lab `desktop50-reload` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/reload` logs (8 MiB, 698 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [Linux replacement checks](verification/LUA-RELOAD-2026-12-26.md)
+passed. Five failed Lua replacements preserved pending work. A valid
+replacement retired the prior completion. The supervisor also discarded
+a panic peer's reply. Next exercise event delivery and explicit shutdown
+across replacement. Production selection and #50 remain open.
+
 ## LUA-01 — inspect a palette suggestion in a nested X session
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

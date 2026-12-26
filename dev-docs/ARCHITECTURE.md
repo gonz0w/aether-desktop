@@ -86,7 +86,10 @@ this scope. The [palette callback policy](../bin/FvwmPrompt/internal/desktopsett
 keeps one host ticket and returns only a settings validation request.
 The [provider](../bin/FvwmPrompt/internal/desktopcontroller/ipc.go) checks
 the original target at dispatch. The [one-shot job](../bin/FvwmPrompt/internal/desktopcontroller/palette_job.go)
-runs a [fixed test worker](../tests/lua_eval/palette) off the owner loop.
+runs a [disposable test worker](../tests/lua_eval/palette) off the owner loop.
+A separate [replacement check](verification/LUA-RELOAD-2026-12-26.md)
+executes trusted candidate source on synthetic inputs. Only a successful
+check can retire the current rule and publish the copied source.
 Engine adoption and installed startup remain queued.
 
 | Area | Source entry points | Responsibility |

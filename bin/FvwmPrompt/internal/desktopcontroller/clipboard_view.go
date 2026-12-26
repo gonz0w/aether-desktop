@@ -258,6 +258,17 @@ func (d *Controller) finishClipboardView(completed job) {
 		return
 	}
 	work.cancel()
+	result, ok := completed.result.(clipboardMetadataResult)
+	// The session token is consumed even if the view has since closed
+	// or queued another read. Advance only the observation we started
+	// from, never a newer or different owner. Reuse
+	// normal confirmation invalidation without importing unrelated state.
+	if s := d.session.snapshot; ok && completed.err == nil && s != nil &&
+		s.Generation == result.generation && s.Operation == result.initialOperation {
+		next := *s
+		next.Operation = result.operation
+		d.adoptSession(next)
+	}
 	view := d.clipboardView.view
 	if view == nil {
 		return
@@ -265,16 +276,6 @@ func (d *Controller) finishClipboardView(completed job) {
 	if work.view != view.id || view.wantRefresh {
 		_ = d.refreshClipboardView(view.offset, nil)
 		return
-	}
-	result, ok := completed.result.(clipboardMetadataResult)
-	// Even disabled discovery consumes a session token. Advance only the
-	// observation we started from, never a newer or different owner. Reuse
-	// normal confirmation invalidation without importing unrelated state.
-	if s := d.session.snapshot; ok && completed.err == nil && s != nil &&
-		s.Generation == result.generation && s.Operation == result.initialOperation {
-		next := *s
-		next.Operation = result.operation
-		d.adoptSession(next)
 	}
 	view.page, view.caps = nil, nil
 	view.generation, view.operation = "", ""

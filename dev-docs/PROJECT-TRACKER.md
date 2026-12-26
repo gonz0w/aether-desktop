@@ -80,6 +80,25 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — keep session commands current across view changes
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-session-token` from `ed5389f53`. A completed history
+request can consume the session token before its result reaches Desktop.
+Retain that change when the panel closes, reopens or queues Refresh.
+Retire stale confirmations without publishing old rows or overwriting
+a newer session. Keep failed replies, direct fallback, capture policy
+and OS inputs unchanged. Require focused lifecycle regressions, vet,
+affected build, repository checks and independent review. Queue race and
+live interaction for the next shared clipboard checkpoint.
+
+Close, reopen and queued Refresh reproduced a stale token and retained
+confirmation before repair. Nine focused controller tests passed after
+repair, including later owner and operation changes, incomplete replies
+and a second metadata read. Offline controller vet and the FvwmDesktop
+build passed. No clipboard payload or live provider was used.
+
 ## SESSION-02 — shared provider checks for PR557–560
 
 The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)

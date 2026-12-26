@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Launcher spacing and opacity](THEME-DENSITY-2026-12-26.md) covers 32 settled profiles and an early startup finding.
+
 - [Scaled menus](THEME-SCALE-2026-12-26.md) compares eight theme variants across four monitor scales.
 
 - [Launcher opacity unit](THEME-OPACITY-2026-12-26.md) verifies the percent label in the full settings editor.

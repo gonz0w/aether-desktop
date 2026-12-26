@@ -41,6 +41,25 @@ PROFILES = ('slate-dark', 'dune-light', 'classic-large')
 COUNTERS = ('invalidations', 'started', 'published', 'rejected')
 
 
+def desktop_bindings(control, token):
+    control.send(('SendToModule FvwmDesktop bindings ' + token + '\n').encode())
+    deadline = time.monotonic() + 5
+    result = {}
+    while time.monotonic() < deadline:
+        message = control.record().get('echo', {}).get('message', '')
+        if message.startswith('FVWM_BINDINGS_1 ' + token + ' '):
+            _, _, domain, encoded = message.split()
+            assert domain in ('settings', 'apps', 'system')
+            assert domain not in result
+            entry = json.loads(bytes.fromhex(encoded))
+            assert entry['policy']['sources'] <= 8
+            assert entry['policy']['identity_bytes'] <= 2560
+            result[domain] = entry
+            if len(result) == 3:
+                return result
+    raise AssertionError('desktop binding diagnostics unavailable')
+
+
 def worker_proxy(real, directory, browser=False):
     """Gate original bytes, then execute the real isolated filesystem worker."""
     root = Path(directory)
@@ -235,22 +254,7 @@ def run(args, profile):
                 nonlocal serial
                 serial += 1
                 token = 'binding-stat-%d' % serial
-                control.send(('SendToModule FvwmDesktop bindings ' + token + '\n').encode())
-                deadline = time.monotonic() + 5
-                result = {}
-                while time.monotonic() < deadline:
-                    message = control.record().get('echo', {}).get('message', '')
-                    if message.startswith('FVWM_BINDINGS_1 ' + token + ' '):
-                        _, _, domain, encoded = message.split()
-                        assert domain in ('settings', 'apps', 'system')
-                        assert domain not in result
-                        entry = json.loads(bytes.fromhex(encoded))
-                        assert entry['policy']['sources'] <= 8
-                        assert entry['policy']['identity_bytes'] <= 2560
-                        result[domain] = entry
-                        if len(result) == 3:
-                            return result
-                raise AssertionError('desktop binding diagnostics unavailable')
+                return desktop_bindings(control, token)
 
             def settled_desktop():
                 state = desktop()

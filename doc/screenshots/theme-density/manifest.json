@@ -1,0 +1,650 @@
+{
+  "inputs": {
+    "tests/live_x/native_bindings_live.py": "98faaf7884c56f60ff813aa354595e25fc6a730005dcd6060be87e3603ce1fa9",
+    "tests/live_x/theme_menu_live.py": "1701548eef7bf5c0b8060ceb890fb1f71ef74cdec43b1b2bb2670858172d78de",
+    "tests/meson.build": "f4e8805eaea335f95a51359069c1bde192fe7ca175e75deecab4ddaf47955ca7",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "1efc0ce3cfd3b15d76cb5583088fc3dfbb5e439422295b0b5acd97ed883690d5",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "b918ffccd8bdffe8b288dcaae7b01a55028bfee26609c9c9a3f4e282da380f80",
+    "out75/modules/FvwmForm/FvwmForm": "616cb0ddd5dcdbb5e7e49e2312b4e8bf440a17e35e698da31b46eeb30f10a646",
+    "out75/modules/FvwmBacker/FvwmBacker": "aa83de027f3423ec2f0197a274460f6aec10b8379377d39f2517a4ae84601299",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8"
+  },
+  "ratio_order": [
+    "normal",
+    "selected",
+    "fill"
+  ],
+  "profiles": {
+    "slate-light": {
+      "compact-opaque": {
+        "sha256": "781fec95108d3d76801ef08c6a3f67fb4359ce7bee75112b3bbf11473a4087df",
+        "background": "#f6f8f8",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.03302,
+          5.89193,
+          5.52746
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "fa4f222c4d56624ea96fda7903bfae1ea162c1397ccc134aa915e4e704a7f265",
+        "background": "#f6f8f8",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.03302,
+          5.89193,
+          5.52746
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "4ebfe3c4587b5fd09383dc32354901340580f2b08872fb0d423cf55433a95ba3",
+        "background": "#f5f8f8",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.01099,
+          5.89193,
+          5.51734
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "30cf1b0483f1c9b6292f20cc3269bf5721159da8e96bf2c7039286b120bf42ce",
+        "background": "#f5f8f8",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.01099,
+          5.89193,
+          5.51734
+        ]
+      }
+    },
+    "slate-dark": {
+      "compact-opaque": {
+        "sha256": "9500f645a71af4cd333cf64088357d6551fc0508e323f5d89501fc4b0ead5024",
+        "background": "#202a31",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.3202,
+          7.08178,
+          6.27822
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "8a91d8d7a505d07e45b4a0476528bea8a736bb4b9d955e01bd6531058f84b113",
+        "background": "#202a31",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.3202,
+          7.08178,
+          6.27822
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "530babc3f8ef197716a4c0e78f7dc62ecae5994e19a4127ccff712420916ce26",
+        "background": "#1f2931",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.46915,
+          7.08178,
+          6.35412
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "669edf6cffad34e8eddcc90810001923a5eb5ca850edbe7434bb7151ed5ada71",
+        "background": "#1f2931",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.46915,
+          7.08178,
+          6.35412
+        ]
+      }
+    },
+    "dune-light": {
+      "compact-opaque": {
+        "sha256": "fd754d5fface35807ceef8bcc8f55bd65aaa2c4b3d726d5c61cdc027e6f72c9f",
+        "background": "#faf6ee",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.98274,
+          6.0075,
+          5.57316
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "03fc40f70a00808d11d0edb0a7884e5107a470172b7a338e1aa0876a9aa861b5",
+        "background": "#faf6ee",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.98274,
+          6.0075,
+          5.57316
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "cbf543815bab9606c1a7ce0f69bae719b0236816fcf47a7deac0bc14ec3d4f2c",
+        "background": "#f9f5ec",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.87105,
+          6.0075,
+          5.52122
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "c9355a6850c2a95c76aa43bd70172491afc1456a9a821eca2be7632b0082ab39",
+        "background": "#f9f5ec",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.87105,
+          6.0075,
+          5.52122
+        ]
+      }
+    },
+    "dune-dark": {
+      "compact-opaque": {
+        "sha256": "7427ccd0a835e71c03b670d929489efaf33c774162cada3e9cae16948cfb2268",
+        "background": "#2b2825",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.15354,
+          6.93412,
+          6.33742
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "208470d782f5d5afa036f9e590aade3edec503597538e4b0dcf35ae2af1b3861",
+        "background": "#2b2825",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.15354,
+          6.93412,
+          6.33742
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "afa8ffa7ed1cd5081ba463cb4479c6a6b399d7e9f3f67665c381e2af2288fd4e",
+        "background": "#2a2724",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          12.31527,
+          6.93412,
+          6.42175
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "ecb34305b690ce9fbbf8eb73b30c9ae7387a401b700dbac77f97aadabb0de56c",
+        "background": "#2a2724",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          12.31527,
+          6.93412,
+          6.42175
+        ]
+      }
+    },
+    "grove-light": {
+      "compact-opaque": {
+        "sha256": "5b4acd1299f4acedb5c104a93e32619e430bbbbfcb16c779135ab7f52ecce7dd",
+        "background": "#f6f8ef",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.0561,
+          6.02072,
+          5.61703
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "7a4186342bbd437d088c1dc89adbf2b4f1d225a93dc43539c1f17e8a6cbbe4c7",
+        "background": "#f6f8ef",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.0561,
+          6.02072,
+          5.61703
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "2e82f97c952d74cf9ce512666557c801bac226bd2c5df94f40c21b41170c6e84",
+        "background": "#f5f8ee",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.02909,
+          6.02072,
+          5.60331
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "d77161d0431b70fecd91fab06f30a4853d32e33cbf626f402e58671818ef2dd0",
+        "background": "#f5f8ee",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.02909,
+          6.02072,
+          5.60331
+        ]
+      }
+    },
+    "grove-dark": {
+      "compact-opaque": {
+        "sha256": "528c0742dfe5ae3c69b4fc39f34b980380b3d57d164eb4bfdd520c3f538a5242",
+        "background": "#24322a",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.31448,
+          8.17201,
+          7.04192
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "d73dfdb902ac920545c75448270954c941cdc23ffb492c6e4b999a69a78114d5",
+        "background": "#24322a",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.31448,
+          8.17201,
+          7.04192
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "794f28d561c066d4e2ffefa13178d7d8638f373ddd439662df15d5e73a9fe3d1",
+        "background": "#233129",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.47493,
+          8.17201,
+          7.14178
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "8b49e66b42cda3698ad7a113b05bf61fef3904d81e02acd919778265bd217451",
+        "background": "#233129",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.47493,
+          8.17201,
+          7.14178
+        ]
+      }
+    },
+    "ink-light": {
+      "compact-opaque": {
+        "sha256": "c02eaf1cb867cfa2a172bee061468e31da4dfec2265b5f269e33b21cbb7589ea",
+        "background": "#f7f9fd",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          10.90189,
+          6.3855,
+          6.05815
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "03a462c0b8309f49102f8c48de4723aa3beb36ce7959a17f884c67eda4755e93",
+        "background": "#f7f9fd",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          10.90189,
+          6.3855,
+          6.05815
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "749307ba36fcff365f0aae4129e36fd878642769b5c6b9a67a8dcc30d33d3d6b",
+        "background": "#f6f8fc",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          10.80762,
+          6.3855,
+          6.00577
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "be9765a049688cd13a72ddbd2c87dfa922d3fa89a995be7902631764a4d6def9",
+        "background": "#f6f8fc",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          10.80762,
+          6.3855,
+          6.00577
+        ]
+      }
+    },
+    "ink-dark": {
+      "compact-opaque": {
+        "sha256": "64b314fb37894c3076d45e64a22044492840a4abcd084be1eda65b77fe99bc23",
+        "background": "#222d3d",
+        "opacity": 100,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.82648,
+          8.22496,
+          7.25183
+        ]
+      },
+      "comfortable-opaque": {
+        "sha256": "cb3c93c23285d4261b953e030bd269ac949d9efd1f0f3473ba45b7287da741ed",
+        "background": "#222d3d",
+        "opacity": 100,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.82648,
+          8.22496,
+          7.25183
+        ]
+      },
+      "compact-tinted": {
+        "sha256": "518929ff4a48ac245d7b899c6177982f15c4b4bef28e1aec8e7a63287c307ef2",
+        "background": "#212c3c",
+        "opacity": 94,
+        "size": [
+          287,
+          324
+        ],
+        "positions": [
+          299,
+          275,
+          251
+        ],
+        "ratios": [
+          11.98971,
+          8.22496,
+          7.35192
+        ]
+      },
+      "comfortable-tinted": {
+        "sha256": "1d9ec3236891209a5bfc156b33be5ea7eb55b823e95ca66966492d5f9238df9f",
+        "background": "#212c3c",
+        "opacity": 94,
+        "size": [
+          287,
+          428
+        ],
+        "positions": [
+          395,
+          363,
+          331
+        ],
+        "ratios": [
+          11.98971,
+          8.22496,
+          7.35192
+        ]
+      }
+    }
+  },
+  "early_frame_sha256": "9994772a1fb7e25eee411e938a68c8ecec46e8960fe72bd1b060bc95adfd1e10"
+}

@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Saved appearance](THEME-SAVED-2026-12-26.md) covers grouped Apply, Preview, cancellation and single-setting Save.
+
 - [Appearance editor](THEME-EDITOR-2026-12-26.md) covers keyboard focus, Defaults and cancellation in three themes.
 
 - [Rendered menu selection](THEME-MENU-2026-12-26.md) covers keyboard activation, disabled rows and enlarged opaque menus.

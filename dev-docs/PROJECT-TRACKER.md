@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — saved appearance checkpoint
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-saved-appearance` from `4188cdf7e`. Exercise the real editor
+with private preferences. Check Apply, reopening, chooser, Preview,
+cancellation, single-key Save and disk contents against FvwmDesktop
+help. Require focused Linux X evidence, visual inspection, source
+checks and separate review. Exclude personal files, OS, installation
+and wider acceptance.
+
+Lead owns offline `desktop75-save` for 30 minutes through export,
+two CPUs, 3 GiB RAM, 4 GiB scratch. Keep local receipts in
+`builddir/theme75/preferences` within 16 MiB through review (687 GiB
+free), retaining selected evidence. Allow one focused run and two
+diagnosed corrections. Stop on repeated unexplained failure.
+
+[Saved appearance checks](verification/THEME-SAVED-2026-12-26.md)
+passed after adding the core-owned background and its worker to the
+fixture. Apply saved Dune light. Preview Cancel restored the theme
+and kept the draft. Save changed only the palette to Grove. The menu
+and editor regressions passed. Keep #75 open for launcher, remaining
+surfaces and target acceptance.
+
 ## THEME-01 — appearance editor checkpoint
 
 The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

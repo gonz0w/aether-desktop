@@ -80,6 +80,25 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — preserve the result of pending history actions
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-pending-outcome` from `265d9dddd`. People pinning,
+unpinning, removing or clearing items need to see any refusal or uncertain
+result before refreshing. While this view has an action pending, keep
+Close available and withhold Refresh. Preserve refresh during reads and
+on a replacement view, exact references and metadata-only operation.
+Require focused tests, help, vet, build, static checks and independent
+review. Queue live UI, rendered help and race checks with PR562. No
+new providers, installed capture, payload operations or OS changes.
+
+F5 superseded all four pending outcomes before repair. Twelve focused
+controller tests passed after repair. The submitting panel keeps Close
+and restores Refresh after completion. Reopening starts one fresh read
+after the previous action completes. Controller vet and the offline
+FvwmDesktop build passed. Only simulated metadata operations ran.
+
 ## CLIPBOARD-01 — keep session commands current across view changes
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

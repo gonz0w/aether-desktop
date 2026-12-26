@@ -1095,3 +1095,82 @@ func TestClipboardLateSessionToken(t *testing.T) {
 		})
 	}
 }
+
+func TestClipboardPendingActionOutcome(t *testing.T) {
+	for _, verb := range []string{"pin", "unpin", "remove", "clear"} {
+		t.Run(verb, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			*commands = nil
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(2, 1)); err != nil {
+				t.Fatal(err)
+			}
+			if verb == "clear" {
+				*commands = nil
+				if err := d.clipboardControl(v.token + " confirm-clear"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			pending := v.token
+			text := strings.Join(*commands, "\n")
+			if strings.Contains(text, "F5") || strings.Contains(text, pending+" refresh") ||
+				!strings.Contains(text, "Close (Esc)") || !strings.Contains(text, pending+" close") {
+				t.Error("pending action offered Refresh or lost Close")
+			}
+			if err := d.clipboardControl(pending + " refresh"); err == nil || v.wantRefresh || v.token != pending {
+				t.Error("refresh superseded a pending action")
+			}
+			if !d.cancelQueued(clipboardViewJob) {
+				t.Fatal("missing action")
+			}
+			*commands = nil
+			result := clipboardMetadataResult{}
+			var err error
+			want := "refused or stale"
+			switch verb {
+			case "pin", "clear":
+				err = errors.New("Clipboard action outcome unconfirmed; Refresh before another action")
+				want = "outcome unconfirmed"
+			case "remove":
+				result.action = &clipboard.Reply{Result: clipboard.OK}
+				err = errors.New("failed metadata read")
+				want = "action completed"
+			default:
+				result.action = &clipboard.Reply{Result: clipboard.Stale}
+			}
+			d.finishClipboardView(job{result: result, err: err})
+			if d.clipboardView.work != nil || len(d.queue) != 0 || !strings.Contains(v.message, want) || v.page != nil {
+				t.Fatal("lost action result or queued extra work", v.message)
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), v.token+" refresh") || d.clipboardControl(v.token+" refresh") != nil || d.clipboardView.work == nil || d.clipboardView.work.action != nil {
+				t.Fatal("explicit recovery did not start a read")
+			}
+		})
+	}
+}
+
+func TestClipboardPendingActionReplacement(t *testing.T) {
+	d, _ := fixture(t)
+	v := clipboardReadyView(t, d)
+	if err := d.clipboardControl(v.token + " remove " + clipboardFocusPacket(2, 1)); err != nil {
+		t.Fatal(err)
+	}
+	// A submitted action can finish after Close. Reopening waits for it
+	// before reading current metadata, without displaying its outcome.
+	d.queue = nil
+	if err := d.clipboardControl(v.token + " close"); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.openClipboardHistory(); err != nil {
+		t.Fatal(err)
+	}
+	next := d.clipboardView.view
+	if err := d.clipboardControl(next.token + " refresh"); err != nil {
+		t.Fatal(err)
+	}
+	delete(d.jobs, clipboardViewJob)
+	d.finishClipboardView(job{result: clipboardMetadataResult{}, err: errors.New("old action")})
+	if len(d.queue) != 1 || d.clipboardView.work == nil || d.clipboardView.work.action != nil || d.clipboardView.work.view != next.id || strings.Contains(next.message, "old action") {
+		t.Fatal("replacement did not start one fresh read")
+	}
+}

@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — private archive destinations
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-private-destination` from `27673e6ce`. Use the
+[frozen fixtures](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
+with the Go adapters in a fresh private Linux test directory only.
+Require exact readback, no overwrite or merge, cancellation, rollback
+of partial work, preserved unrelated contents, local static checks and
+separate review. Exclude shared trees, concurrent writers, arbitrary
+archives, browser and OS changes, production adoption and crash recovery.
+
+The lead owns offline lab `desktop81-dest` (two CPUs, 3 GiB RAM,
+4 GiB scratch through export) and `builddir/file81/destination`
+(8 MiB through review, 690 GiB free). One focused checkpoint with
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+[Private destination results](verification/ARCHIVE-DESTINATION-2026-12-26.md)
+passed three tests with 19 subtests across both formats. Existing
+destinations survived. Cancellation and failures removed owned paths
+and reported incomplete cleanup without deleting unrelated contents.
+Keep #81 open for R1 candidate decisions. No production extraction,
+shared-directory guarantee, installed qualification or OS dependency.
+
 ## FILE-ADVANCED-01 — bounded libarchive comparison
 
 The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)

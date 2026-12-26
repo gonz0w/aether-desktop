@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Matched Lua costs](LUA-COST-2026-12-26.md) compares the same palette rule and lists adoption gaps.
+
 - [Lua source and instruction limits](LUA-SOURCE-2026-12-26.md) checks parser pressure and protected calls.
 
 - [Disposable Lua worker](LUA-DISPOSABLE-2026-12-26.md) covers real palette callbacks, cancellation and cleanup on Linux.

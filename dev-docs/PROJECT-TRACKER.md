@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — compare pinned worker costs and adoption gaps
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-engine-costs` from `fb5d14ee1`. Measure both pinned
+engines with the same palette rule, callback count, libraries and
+observation points. Compare startup, repeated work, idle CPU, resident
+memory, linkage and build inputs. Review maintenance and adoption gaps
+and recommend the next integration profile. Require repeatable offline
+Linux evidence, static checks and separate review. Exclude engine
+adoption, packaging, installed runs, user scripts and OS changes.
+
+The lead owns offline Linux lab `desktop50-cost` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/cost` (8 MiB, 702 GiB free). Keep
+compact receipts through review and retire the lab after export.
+Allow one comparison and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [matched comparison](verification/LUA-COST-2026-12-26.md) passed
+ten Linux pairs. Official Lua had lower median CPU and RSS. Keep
+Shopify/go-lua `91a00493ef08` for the next Linux X11 integration
+experiment because its existing disposable worker already reaches
+settings validation. Keep production selection, fault containment,
+native limits ([Aether #481](https://github.com/gonz0w/Aether/issues/481))
+and installed acceptance open.
+
 ## LUA-01 — source and instruction limits in the disposable worker
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

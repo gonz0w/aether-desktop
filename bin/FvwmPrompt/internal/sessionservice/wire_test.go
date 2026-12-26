@@ -152,3 +152,64 @@ func TestLockerProviderIdentityAndOlderObservations(t *testing.T) {
 		}
 	}
 }
+
+func TestSessionBusReplyConsistency(t *testing.T) {
+	generation, token := strings.Repeat("a", 32), strings.Repeat("b", 32)
+	for _, test := range []struct {
+		verb, outcome, bus, server string
+		quiet, valid               bool
+	}{
+		{"status", "ready", "failed", "unavailable", false, true},
+		{"reprobe", "ready", "failed", "unavailable", false, false},
+		{"reprobe", "ready", "ready", "unavailable", false, true},
+		{"notify", "suppressed", "failed", "unavailable", true, true},
+		{"notify", "sent", "ready", "ready", false, true},
+		{"notify", "sent", "ready", "ready", true, false},
+		{"notify", "sent", "failed", "ready", false, false},
+		{"notify", "sent", "ready", "unavailable", false, false},
+		{"close", "closed", "ready", "ready", true, true},
+		{"close", "closed", "ready", "failed", false, false},
+		{"close", "closed", "failed", "ready", false, false},
+	} {
+		req := RequestMessage{Version: Version, Verb: test.verb, Generation: generation, Operation: strings.Repeat("c", 32)}
+		s := Snapshot{Version: Version, Generation: generation, Operation: token, ActiveBusPolicy: "reuse",
+			Config: Config{Power: "portable", Notifications: "external", Bus: "reuse", DND: test.quiet},
+			Locker: LockerObservation{Generation: generation, State: "unavailable"},
+			Power:  PowerObservation{Provider: "portable", Generation: generation, State: "unavailable"}}
+		for _, action := range []string{"poweroff", "reboot", "suspend"} {
+			s.Power.Capabilities = append(s.Power.Capabilities, PowerCapability{Action: action, Permission: "unknown"})
+		}
+		for _, name := range []string{"core", "scan", "bus", "notifications", "applications"} {
+			s.Items = append(s.Items, Item{ID: name, Ownership: "borrowed", State: "ready"})
+		}
+		s.Items[2].State, s.Items[3].State, s.Items[3].Operation = test.bus, test.server, token
+		reply := Reply{Version: Version, Generation: generation, Operation: token, Status: s, Outcome: test.outcome}
+		if test.verb == "notify" {
+			req.Summary = "test"
+		}
+		if test.verb == "close" {
+			req.NotificationID = 7
+		}
+		if test.outcome == "sent" || test.outcome == "closed" {
+			reply.NotificationID = 7
+		}
+		if req.Validate() != nil || s.Validate() != nil {
+			t.Fatalf("invalid fixture %+v", test)
+		}
+		check := func(name string, want bool) {
+			t.Helper()
+			got, err := checkedReply(req, reply)
+			if (err == nil) != want || !want && got.Version != 0 {
+				t.Errorf("%s %+v accepted=%v", name, test, err == nil)
+			}
+		}
+		check("base", test.valid)
+		if test.valid && reply.NotificationID != 0 {
+			reply.Status.Items[3].Operation = ""
+			check("missing server identity", false)
+			reply.Status.Items[3].Operation = token
+			reply.Status.Config.Notifications = "off"
+			check("disabled", false)
+		}
+	}
+}

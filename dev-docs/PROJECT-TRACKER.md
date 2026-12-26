@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — check adapter results against the returned session status
+
+The Desktop lead continues [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+from `e85b13f8d` on `codex/77-session-reply-consistency`. Prevent a
+successful notification or refresh from reaching the panel alongside
+a contradictory owner observation. Include owned-bus loss during final
+reply assembly. Preserve ordinary status during outages, quiet suppression,
+close while quiet, independent providers and a healthy bus with no server.
+Keep the protocol shape, UI, OS and installed inputs unchanged.
+
+Require focused producer and reader regressions, affected builds, vet,
+repository checks and independent review. Queue live service replacement
+and logout with PR546 and PR549. No installed acceptance claim.
+
+The retained `session_bus_results` fixtures reproduced ten inconsistent
+wire successes and three late successes at final reply assembly. The
+corrected checks passed including ordinary status, suppression during
+loss, closing in quiet mode, real fixture sends and closes after recovery
+and refresh without a notification provider. Both packages passed vet.
+The session, Desktop and clipboard commands built offline. Repository
+checks passed. A failed reply never causes an automatic retry.
+
 ## SESSION-02 — bind Close own notice to the observed notification
 
 The Desktop lead continues [#77](https://github.com/gonz0w/aether-desktop/issues/77)

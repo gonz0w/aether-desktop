@@ -734,3 +734,26 @@ func TestGuardianWaitDoesNotWaitForDescendantStderr(t *testing.T) {
 		t.Fatalf("descendant was not still alive holding inherited FD2: %v", err)
 	}
 }
+
+func TestBusLossAtFinalReply(t *testing.T) {
+	for _, outcome := range []string{"ready", "sent", "closed"} {
+		cfg := defaults(Config{Environment: serviceEnvironment(t, sessionservice.Config{Power: "portable", Bus: "off", Notifications: "external"})})
+		state, err := newServices(&cfg, &reporter{output: io.Discard})
+		if err != nil {
+			t.Fatal(err)
+		}
+		state.adoptProbe(busReply{BusID: "fixture", ServerOwner: ":1.27"}, "owned")
+		var id uint32
+		if outcome != "ready" {
+			id = 7
+		}
+		state.bus = endedTestBus()
+		reply := state.finishBusSuccess(outcome, id)
+		if reply.Outcome != "failed" || reply.Error == "" || reply.NotificationID != 0 || len(state.ids) != 0 || reply.Status.Items[2].State != "failed" {
+			t.Errorf("late %s result survived final loss", outcome)
+		}
+		if status := state.reply("ready", "", 0); status.Outcome != "ready" || status.Error != "" {
+			t.Fatal("ordinary status unavailable")
+		}
+	}
+}

@@ -1,6 +1,7 @@
 {
+  "initial_surface_harness": "2e4660066a66718a1ac51d63e5eb9b06122136c5310672734e515dd55a2bcdf9",
   "inputs": {
-    "tests/live_x/native_surface_acceptance_live.py": "2e4660066a66718a1ac51d63e5eb9b06122136c5310672734e515dd55a2bcdf9",
+    "tests/live_x/native_surface_acceptance_live.py": "ac72048e566e71806c4add9f84782dd8f3ee34f131c784bcfc331b3a5dd0965b",
     "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
     "tests/live_x/theme_matrix_live.py": "fd27674c7619f81f0e778f3037c19a546fe3c9add445a7c6edc5a30d7e852d75",
     "tests/live_x/theme_menu_live.py": "21d8231cc73afcbafac1518ff23455a15831e7acf759ff29f4dcff5eb5784c5c",
@@ -34,6 +35,7 @@
   ],
   "profiles": {
     "slate-dark-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -74,6 +76,7 @@
       }
     },
     "slate-dark-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -114,6 +117,7 @@
       }
     },
     "slate-dark-compact-high": {
+      "run": "repair",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -135,12 +139,12 @@
         "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
       },
       "frames": {
-        "bar-applications": "7f7763dc0c255b47057a3cc659ff565e0f413805a8f8ae8f87331509bd55eae0",
-        "bar-session": "6519a8b3de3983f66b53b5b60209837f4308820f37840508d8379da29b852e82",
-        "inspector-all": "da0d649fdc2ef758c0ba0e3656f666d56122774e065e2b5f6037e82691ef104c",
-        "inspector-applied": "83e9373a29db81d812c5664753fc8db7f4049c9cb17f273389ad9d5543fbbe88",
-        "inspector-focus": "488b91e4a2536ad1e52942df88ac2bc4587adf717e3aa9be46f928d45c3250a2",
-        "inspector-settings": "c4c642f254ece0465b5c67320824e044930604fcf623273ca8d2499f6c138b6b",
+        "bar-applications": "f1542a23ea24550880c5b42befa2a84111ef01ae893b03470be64e5c17e8ada6",
+        "bar-session": "2f9af0ac95ef81bbbc4b8377be16932751917d6db149652101d45b2fef15ea6f",
+        "inspector-all": "9200da08eabe616fe74d71880c35d7a5766af92d19c675c0f8d6573d4436fda6",
+        "inspector-applied": "2e31bd22b777b58158a24dfdbf9f56277c49ac12e1841c7d88fcd3948cfb8676",
+        "inspector-focus": "80df8970e783cd391fba77b61c276728913842c0e966886b6e5efe9613976859",
+        "inspector-settings": "8a6c9eb3418fcc84da131eb4c9763f007828395e860b6a794cf9faed84b69cb7",
         "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
         "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
         "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
@@ -149,11 +153,12 @@
         "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
         "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
         "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
-        "session-menu": "0393a317b4ad6ef3d166d011d914676c773a35092708eb64cd6b6934a7642442",
+        "session-menu": "fbce0d1a387c989468bee566475842dde101fbc209e0cedcc0c8b59a7a36f49b",
         "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
       }
     },
     "slate-dark-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -194,6 +199,7 @@
       }
     },
     "slate-dark-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -234,6 +240,7 @@
       }
     },
     "slate-dark-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -274,6 +281,7 @@
       }
     },
     "slate-light-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -314,6 +322,7 @@
       }
     },
     "slate-light-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -354,6 +363,7 @@
       }
     },
     "slate-light-compact-high": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -394,6 +404,7 @@
       }
     },
     "slate-light-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -434,6 +445,7 @@
       }
     },
     "slate-light-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -474,6 +486,7 @@
       }
     },
     "slate-light-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
       "bar_height": 36,
@@ -514,6 +527,7 @@
       }
     },
     "dune-dark-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -554,6 +568,7 @@
       }
     },
     "dune-dark-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -594,6 +609,7 @@
       }
     },
     "dune-dark-compact-high": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -634,6 +650,7 @@
       }
     },
     "dune-dark-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -674,6 +691,7 @@
       }
     },
     "dune-dark-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -714,6 +732,7 @@
       }
     },
     "dune-dark-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -754,6 +773,7 @@
       }
     },
     "dune-light-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -794,6 +814,7 @@
       }
     },
     "dune-light-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -834,6 +855,7 @@
       }
     },
     "dune-light-compact-high": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -874,6 +896,7 @@
       }
     },
     "dune-light-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -914,6 +937,7 @@
       }
     },
     "dune-light-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -954,6 +978,7 @@
       }
     },
     "dune-light-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
       "bar_height": 36,
@@ -994,6 +1019,7 @@
       }
     },
     "grove-dark-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1034,6 +1060,7 @@
       }
     },
     "grove-dark-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1074,6 +1101,7 @@
       }
     },
     "grove-dark-compact-high": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1114,6 +1142,7 @@
       }
     },
     "grove-dark-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1154,6 +1183,7 @@
       }
     },
     "grove-dark-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1194,6 +1224,7 @@
       }
     },
     "grove-dark-comfortable-high": {
+      "run": "repair",
       "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1215,12 +1246,12 @@
         "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
       },
       "frames": {
-        "bar-applications": "4a838c25740027de1d5683437061177c2e2a26150b76e8d79d95bb313884ab08",
-        "bar-session": "3dc97fb526e2497102cbe7b6459eae2f8e05deab2e69f477d13aae911da96c36",
-        "inspector-all": "ccb0821351ad0a5fa2f0cba5da7d206ff667e35e415ec656fc17865dd1437a96",
-        "inspector-applied": "00c0c90967f7b0bc2e0d0aac68267797d4d6f9bf5d46ffc472621786af06ccc0",
-        "inspector-focus": "3c8b5764763f7e6289a6d7a7dfd6351357bba3922f279fcc0bf0c1e5f19a8edb",
-        "inspector-settings": "96a7310fb7e05ad86d11101cb79e6e095e5c1629fb3cca057bbf015d99976f66",
+        "bar-applications": "7bb66ce78f70a8863f0a957986d6b59bcd95c9b6147904608bd2307e8c608ad3",
+        "bar-session": "53db9d6274ecf58ff95b40f366521b2e5497b5f39207b632321579d354cb542f",
+        "inspector-all": "698f03a31f6b0d8bc7a85bbbdabd36458ceaabdabb47c2719521e9a761d8f359",
+        "inspector-applied": "9e8d0e9a8c764768ba8a226533809457e217a29ab475bf4ce9ac683a143da46d",
+        "inspector-focus": "a92928a362c8da598133772251df73ebeb16d2139a6543965488efc8bc39c87e",
+        "inspector-settings": "084cfe0f1aa77a89fcb1800548be2106511ff69979d2a10ff9398a97927eff03",
         "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
         "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
         "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
@@ -1229,11 +1260,12 @@
         "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
         "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
         "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
-        "session-menu": "e723df59f9de221e248c005d79c484eb0878eced0c95858900e7bcbc986703dd",
+        "session-menu": "cceac51e97aa49ba5729d91128b64973d2cece8412f4eeb8cafce201280b1340",
         "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
       }
     },
     "grove-light-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1274,6 +1306,7 @@
       }
     },
     "grove-light-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1314,6 +1347,7 @@
       }
     },
     "grove-light-compact-high": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1354,6 +1388,7 @@
       }
     },
     "grove-light-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1394,6 +1429,7 @@
       }
     },
     "grove-light-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1434,6 +1470,7 @@
       }
     },
     "grove-light-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
       "bar_height": 36,
@@ -1474,6 +1511,7 @@
       }
     },
     "ink-dark-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1514,6 +1552,7 @@
       }
     },
     "ink-dark-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1554,6 +1593,7 @@
       }
     },
     "ink-dark-compact-high": {
+      "run": "repair",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1575,12 +1615,12 @@
         "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
       },
       "frames": {
-        "bar-applications": "f343f429a35d6403e8907c2638b50eeb2497e3de82903d20d325008acb061bd4",
-        "bar-session": "d7280756710ad6f98e7e4f6003adf49c0d3139a628d14944deff0eb67701f79d",
-        "inspector-all": "64c59cc168a77e0e85b3f613445b20c1fb0f0772688206df31da5df9001a6240",
-        "inspector-applied": "d4a957883499dc38c60df7c6e236659ab627a0cd4fc7cca322ceba6567c5c81b",
-        "inspector-focus": "12b6e80bbf72b3ca43d7c73356e1fe61bbe6cecc1817d2d586e6a7f62d94eb0c",
-        "inspector-settings": "33318b18b08e9d3d7c4f97a1a5c777c5937606f88a1e4ac449e2d49d1d797c60",
+        "bar-applications": "06b1b16f78fb681266772b1442a8cb89f96b89b862c26361293677dc60bad14d",
+        "bar-session": "8c4f9cdd350ef6571621647668e5ddda28b338296d208434a07c44bce86db0e9",
+        "inspector-all": "bef3f4a23e3ecf24eeb9b1d53527c398c6173ea704a6db5f8997e5c995252f5a",
+        "inspector-applied": "d81e889e38add1ed20d41b05c69d0475d348a2a646377a7f34db1987307f0a59",
+        "inspector-focus": "3032fbf4415d7479055a85d41c80a8e07441bfda520fb4c11de589135f1d4c9b",
+        "inspector-settings": "9e29510b989f3a1688d0bddd66db56d0b97edd35bdacfa28a53f4b2d0a17e351",
         "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
         "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
         "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
@@ -1589,11 +1629,12 @@
         "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
         "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
         "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
-        "session-menu": "35212df9154deaf0ab29f408d86cc9c6d2922df34c52ce4f524061c0dc4fff29",
+        "session-menu": "5243a58b97a31ecc32203fa55bde463622a908cdd27ca95944701fcb96e7292d",
         "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
       }
     },
     "ink-dark-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1634,6 +1675,7 @@
       }
     },
     "ink-dark-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1674,6 +1716,7 @@
       }
     },
     "ink-dark-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1714,6 +1757,7 @@
       }
     },
     "ink-light-compact-opaque": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1754,6 +1798,7 @@
       }
     },
     "ink-light-compact-tinted": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1794,6 +1839,7 @@
       }
     },
     "ink-light-compact-high": {
+      "run": "repair",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1815,12 +1861,12 @@
         "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
       },
       "frames": {
-        "bar-applications": "0651f08a3c1a78f198bbe4cf0dd1957988483e42332af5d8d039bc230dc4a3fa",
-        "bar-session": "3ab65dbb55425cfe3d9c3ca0394633e40c33e0002400f1b6b66cb06cfd2e1d65",
-        "inspector-all": "33f81f0ca067e638986b666445bdc8a816be274c23805e0c6cc8980a12205ad7",
-        "inspector-applied": "9839903f61c6f67c30bbfb9265c2846c7b0eb4119c9d1e771d9879cf8e761a70",
-        "inspector-focus": "27159642d0dc37be1cca98e53222d860200e62781b25276b7692214929b17419",
-        "inspector-settings": "7f9e0f9f6f8797ebe0d69492dbae148be06b6b2e6a7a13cfa16a5e757233927e",
+        "bar-applications": "44d80d9133dcfd8a6f64eece44e47133c3575f91541eacefdc59354ad962b9cd",
+        "bar-session": "8fe1e7fa870aa8b5a2b7c0e2ff040f6634eb6efdbfa4042ef3b310c8c61f9312",
+        "inspector-all": "e6e687622b2ab0bcccc35cc4ce01eaf9aed3df0ee96d9dfc854b92e91d2cac52",
+        "inspector-applied": "e46d73d7935bea853378f563831bb5976616f39aca7fdf1745c872fd65479445",
+        "inspector-focus": "aa853e0d327e18c7bbffa87856348c40aee9db4631e876abb98ef60b1a2671bb",
+        "inspector-settings": "ec5fc55bb4616713d355c9d9a250ecb9f220ed2c5993e01192c17c3b7b88218b",
         "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
         "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
         "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
@@ -1829,11 +1875,12 @@
         "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
         "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
         "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
-        "session-menu": "17e40904a816d39684da11d2bc24962e84106c00c0378da718a48cd16b4eb562",
+        "session-menu": "246715b6d7574715a3c403699efab46e2d65187be61138ac1a17a2c6d79c34ed",
         "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
       }
     },
     "ink-light-comfortable-opaque": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1874,6 +1921,7 @@
       }
     },
     "ink-light-comfortable-tinted": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,
@@ -1914,6 +1962,7 @@
       }
     },
     "ink-light-comfortable-high": {
+      "run": "matrix",
       "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
       "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
       "bar_height": 36,

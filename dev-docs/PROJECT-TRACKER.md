@@ -99,7 +99,9 @@ Preserve failures and stop on repeated unexplained results.
 
 [All 48 Linux cases passed](verification/THEME-LINUX-2026-12-26.md)
 after correcting the private module path and waiting for the final
-Session status. Keep #75 open for shortened service messages,
+Session status. Review caught four blank menu highlights. Excluding
+border pixels and repeating those four cases cleared the finding.
+Keep #75 open for shortened service messages,
 high contrast disabled cues, Picom, screen reader and physical review.
 No new OS dependency surfaced.
 

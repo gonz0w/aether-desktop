@@ -92,6 +92,16 @@ label before measuring. The initial install-path lookup warning remains.
 The build omits FvwmEvent and its workspace and topology hooks.
 Direct AT-SPI queries worked despite cache and action-name warnings.
 
+Independent review found four early high contrast menu captures.
+The border matched the text color and satisfied the ink count while
+the highlighted label was still blank. The corrected test excludes
+five columns on each side. Slate dark compact, Grove dark comfortable
+and both Ink compact modes passed again. A separate pixel audit of
+all 48 final menus found at least 16 solid on-accent pixels inside
+each highlight. The manifest identifies 44 original cases as
+`matrix` with the initial surface harness hash and four replacements
+as `repair` with the final source hash. Product binaries were identical.
+
 The palette matrix covers launcher density preferences and control
 states at 1440 × 1200, 24-bit Xvfb, 1×. See the earlier checks for
 [launcher spacing](THEME-DENSITY-2026-12-26.md),

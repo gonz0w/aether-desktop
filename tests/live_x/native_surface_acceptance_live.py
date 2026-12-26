@@ -158,7 +158,9 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             if menu:
                 # Home can paint the highlight before its label reaches X.
                 band = [row for row in rows if row.count(fill) > attr.width // 2]
-                if len(band) < 24 or sum(row.count(ink) for row in band) < 12:
+                # In high contrast the border can match the label ink.
+                # Only count lettering inside the highlighted band.
+                if len(band) < 24 or sum(row[5:-5].count(ink) for row in band) < 12:
                     return None
             return rows
 

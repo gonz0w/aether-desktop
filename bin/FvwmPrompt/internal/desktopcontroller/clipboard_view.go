@@ -400,7 +400,8 @@ func (d *Controller) clipboardControl(argument string) error {
 		d.showClipboardView()
 		return nil
 	}
-	if verb == "refresh" && len(words) == 2 {
+	// Pending and unavailable forms have no list focus to retain.
+	if verb == "refresh" && len(words) == 2 && (view.page == nil || view.page.Result != clipboard.OK) {
 		return d.refreshClipboardView(view.offset, nil)
 	}
 	if d.clipboardView.work != nil {
@@ -424,7 +425,11 @@ func (d *Controller) clipboardControl(argument string) error {
 		return errors.New("Clipboard metadata unavailable; Refresh before an action")
 	}
 	rows := view.rows()
-	if verb == "filter" || verb == "show-all" || verb == "limits" {
+	switch verb {
+	case "refresh", "clear", "filter", "show-all", "limits":
+		if verb == "clear" && view.filter != historyAll {
+			return errors.New("Show all items before clearing history")
+		}
 		if verb == "limits" && view.caps.Validate() != nil {
 			return errors.New("History limits unavailable")
 		}
@@ -444,6 +449,10 @@ func (d *Controller) clipboardControl(argument string) error {
 			return errors.New("Unexpected clipboard focus")
 		}
 		switch verb {
+		case "refresh":
+			return d.refreshClipboardView(view.offset, nil)
+		case "clear":
+			view.confirm = true
 		case "limits":
 			view.limits = true
 		case "show-all":
@@ -466,13 +475,6 @@ func (d *Controller) clipboardControl(argument string) error {
 				return errors.New("Already at the final history page")
 			}
 			return d.refreshClipboardView(view.page.Next, nil)
-		case "clear":
-			if view.filter != historyAll {
-				return errors.New("Show all items before clearing history")
-			}
-			view.confirm = true
-			d.showClipboardView()
-			return nil
 		}
 	}
 	if len(words) != 3 || verb != "pin" && verb != "unpin" && verb != "remove" {
@@ -578,7 +580,7 @@ func (d *Controller) showClipboardView() {
 		if ready && !view.page.Complete {
 			button("Next page (F2)", "F2", "next", false)
 		}
-		button("Refresh (F5)", "F5", "refresh", false)
+		button("Refresh (F5)", "F5", "refresh", len(rows) > 0)
 		if ready && len(rows) != 0 {
 			lines = append(lines, "Line left")
 			button("Pin focused (F3)", "F3", "pin", true)
@@ -590,7 +592,7 @@ func (d *Controller) showClipboardView() {
 			button("Cycle filter (F6)", "F6", "filter", len(rows) > 0)
 			button("History limits (F11)", "F11", "limits", len(rows) > 0)
 			if view.filter == historyAll {
-				button("Clear history (F9)", "F9", "clear", false)
+				button("Clear history (F9)", "F9", "clear", len(rows) > 0)
 			} else {
 				button("Show all (F7)", "F7", "show-all", len(rows) > 0)
 			}

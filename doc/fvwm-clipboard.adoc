@@ -58,8 +58,10 @@ remains a numeric mask, as described below.
 Press F6 to cycle the current page through All, Text, PNG, URIs and Pinned,
 then back to All. The window shows the active filter and matching count. An
 item with several formats matches each format it contains. F1/F2 change pages
-and F5 refreshes while keeping the filter. F7 shows all items on the current
-page. Reopening the window resets the filter to All.
+and F5 refreshes while keeping the filter. After refresh, focus stays on the
+same item if it is still displayed. Otherwise, focus moves to the first visible
+row, if any. F7 shows all items on the current page. Reopening the window
+resets the filter to All.
 
 On a ready history page, press F11 for History limits. The read-only view
 shows the configured number of slots, combined encoded bytes allowed per item,
@@ -72,8 +74,9 @@ to the same page, filter and focused item. Press F5 from the list to refresh.
 The window uses the same private session endpoint and exact-reference controls
 as this command. Arrows focus a row; F3 pins, F4 unpins and F8 removes. To
 clear history, press F7 first if the list is filtered. F9 opens a clear
-confirmation; F10 confirms and Escape cancels. Escape in the main window closes
-it and returns focus by the existing FVWM policy.
+confirmation; F10 confirms and Escape cancels. Canceling returns to the focused
+row. Escape in the main window closes it and returns focus by the existing FVWM
+policy.
 
 Disabled, blocked, unavailable and empty states are explicit. The window does
 not enable capture, show content or previews, search protected data, or restore

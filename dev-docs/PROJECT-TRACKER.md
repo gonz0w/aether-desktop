@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — preserve focus on refresh and canceled clear
+
+The Desktop lead continues [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-history-focus` from `cd8950505`. Keep keyboard focus on the
+same visible reference after F5 and after F9 followed by Escape.
+Use the existing versioned Form callback. A replacement in the same
+slot must not inherit focus by position. Reject stale or malformed
+input, preserve filtered and empty pages, no-owner refresh and the
+distinct F10 confirmation. Keep metadata-only scope, capture defaults,
+OS and installed inputs unchanged.
+
+Require focused controller regressions, generated Form and help review,
+offline compilation, static checks and independent review. Queue live
+keyboard, accessibility and rendered help at the next shared clipboard
+checkpoint. The installed lock and storage gates remain open.
+
+The retained `clipboard_history_focus` tests first showed that
+populated forms accepted F5 and F9 without a focus packet. The fixed
+controller tests passed for a moved item, reused slot, filtered page,
+canceled clear, invalid input and empty, blocked and unavailable states.
+The generated Form uses the displayed list's reference for both controls.
+The manual source walkthrough, vet, offline FvwmDesktop build and
+repository checks passed. No live X or installed result is claimed.
+
 ## SESSION-02 — avoid launching the staged MFL twice
 
 The Desktop lead follows up on [#77](https://github.com/gonz0w/aether-desktop/issues/77)

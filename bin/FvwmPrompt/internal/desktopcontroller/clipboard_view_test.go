@@ -1022,3 +1022,76 @@ func TestClipboardRefreshWithoutRows(t *testing.T) {
 		})
 	}
 }
+
+func TestClipboardLateSessionToken(t *testing.T) {
+	for _, mode := range []string{"close", "reopen", "refresh", "new-operation", "new-owner", "failed"} {
+		t.Run(mode, func(t *testing.T) {
+			d, _ := observedPowerFixture(t)
+			next := clipboardReplySequence(t)
+			d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				reply := next(m)
+				if m.Verb == "clipboard-status" {
+					caps := clipboard.DisabledCapabilities()
+					reply.ClipboardCapabilities, reply.Outcome = &caps, caps.State
+				}
+				return reply, nil
+			}
+			if err := d.openClipboardHistory(); err != nil {
+				t.Fatal(err)
+			}
+			// Finish the worker before the close or refresh callback, leaving
+			// its result waiting for the controller's completion handler.
+			j := d.jobs[clipboardViewJob]
+			d.queue = nil
+			value, err := j.run(d.ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want := value.(clipboardMetadataResult).operation
+			switch mode {
+			case "refresh":
+				if err := d.clipboardControl(d.clipboardView.view.token + " refresh"); err != nil {
+					t.Fatal(err)
+				}
+			case "reopen":
+				if err := d.openClipboardHistory(); err != nil {
+					t.Fatal(err)
+				}
+			default:
+				d.closeClipboardView()
+			}
+			s := d.session.snapshot
+			switch mode {
+			case "new-operation":
+				s.Operation = newID(16)
+				want = s.Operation
+			case "new-owner":
+				s.Generation = newID(16)
+				want = s.Operation
+			case "failed":
+				err = errors.New("incomplete reply")
+				want = s.Operation
+			}
+			keepConfirmation := want == s.Operation
+			if e := d.confirmSessionAction("poweroff"); e != nil {
+				t.Fatal(e)
+			}
+			delete(d.jobs, clipboardViewJob)
+			d.finishClipboardView(job{result: value, err: err})
+			if d.session.snapshot.Operation != want || (d.session.confirmation != nil) != keepConfirmation {
+				t.Error("late result left the wrong session token or confirmation")
+			}
+			if mode == "refresh" || mode == "reopen" {
+				if d.clipboardView.view.caps != nil || d.clipboardView.work == nil || len(d.queue) != 1 {
+					t.Fatal("late metadata published or replacement read missing")
+				}
+				finishClipboardQueued(t, d)
+				if d.session.snapshot.Operation != d.clipboardView.view.operation || d.session.snapshot.Operation == want {
+					t.Fatal("replacement read did not advance the session again")
+				}
+			} else if d.clipboardView.view != nil || len(d.queue) != 0 {
+				t.Fatal("closed view revived")
+			}
+		})
+	}
+}

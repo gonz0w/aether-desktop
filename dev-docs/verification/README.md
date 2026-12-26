@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Shopify appearance rule](LUA-SHOPIFY-2026-12-26.md) verifies the pinned source module, editable example and provider behavior.
 - [Complete Lua worker costs](LUA-WORKER-COST-2026-12-26.md) compares launch, CPU, memory and waiting for input across both engines.
 - [Lua snapshot comparison](LUA-SNAPSHOT-2026-12-26.md) covers upstream corrections, numeric branches and worker recovery.
 - [Lua maintenance review](LUA-MAINTENANCE-2026-12-26.md) maps upstream fixes to the worker and identifies the next comparison revision.

@@ -1,6 +1,6 @@
 # Proposals and decisions
 
-- [Proposed R1 Lua engine and scripting limits](LUA-ENGINE-PROPOSAL-2026-12-26.md) records the candidate, migration scope and pending adoption gates.
+- [R1 Lua engine and scripting limits](LUA-ENGINE-2026-12-26.md) selects Shopify/go-lua for palette validation and retains the installation gates.
 
 - [Aether Desktop](AETHER-DESKTOP-2026-12-18.md) supersedes earlier platform scope for all releases. Target x86_64 Aether OS for production and use Linux only for testing.
 

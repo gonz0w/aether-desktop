@@ -54,8 +54,11 @@ Engine selection and user-script loading remain open.
 Use a disposable offline ARM64 Linux checkout with Go 1.27.2, GCC,
 two CPUs and 3 GiB RAM. Stage the verified Shopify download cache
 under `/tmp/proxy/github.com/!shopify/go-lua/@v`. Start at the checkout
-root. The first subshell creates module files only in the disposable
-copy of the probe directory.
+root. The original run generated its module files in scratch. For current
+sources use the [checked-in module](../../tests/lua_eval/palette/go.mod)
+and [verified sums](../../tests/lua_eval/palette/go.sum). The original
+hash below predates the Go 1.22 module directive. To reproduce the
+previous scratch setup, use the [pre-pin checkout and instructions](https://github.com/gonz0w/aether-desktop/blob/c9c80aaad85f4bfb8db5a82a162d4a3717983e7f/dev-docs/verification/LUA-DISPOSABLE-2026-12-26.md#reproduction).
 
 ```sh
 set -eu
@@ -64,10 +67,6 @@ export GOTOOLCHAIN=local GOPROXY=off
 cd tests/lua_eval/palette
 set -eu
 export GOPROXY=file:///tmp/proxy CGO_ENABLED=0
-go mod init github.com/fvwmorg/FvwmPrompt/paletteprobe
-go mod edit -require=github.com/fvwmorg/FvwmPrompt@v0.0.0 -replace=github.com/fvwmorg/FvwmPrompt=../../../bin/FvwmPrompt
-go mod edit -require=github.com/Shopify/go-lua@v0.0.0-20261217191530-91a00493ef08
-printf '%s\n' 'github.com/Shopify/go-lua v0.0.0-20261217191530-91a00493ef08 h1:buYniz9DbCFJTqCqbMexUnZTABncpivQfYomyeIuseo=' 'github.com/Shopify/go-lua v0.0.0-20261217191530-91a00493ef08/go.mod h1:M4CxjVc/1Nwka5atBv7G/sb7Ac2BDe3+FxbiT9iVNIQ=' >go.sum
 go build -mod=readonly -trimpath -o /tmp/palette-worker .
 go mod verify
 go vet -mod=readonly .

@@ -1,0 +1,54 @@
+= Try an appearance rule from the source checkout
+
+If you used FvwmPerl to choose a look at startup, try a narrower task.
+This example suggests a palette from the current appearance. It runs in
+a source checkout without connecting to a session or changing settings.
+
+Use only trusted local code. Preflight executes the rule. Select a regular
+file directly. The driver rejects a symbolic link at the final path.
+Do not use clipboard contents, settings or remote data as code.
+
+The rule in link:appearance.lua[appearance.lua] suggests `ink` for dark
+and `dune` for light. For `auto`, it keeps the current palette. Valid
+palette names are `slate`, `dune`, `grove` and `ink`. The rule must
+return a valid name for all twelve combinations.
+
+== Try and edit the rule
+
+On a Linux test host, start at the repository root. You need the approved Go
+compiler and a prepopulated module cache containing the pinned dependencies.
+These commands disable module downloads and automatic toolchain selection. The
+private temporary directory holds the worker and a copy of the rule.
+
+[source,sh]
+----
+work=$(mktemp -d /tmp/desktop-palette.XXXXXXXX) || exit 1
+export GOTOOLCHAIN=local GOPROXY=off
+cp doc/examples/lua/appearance.lua "$work/appearance.lua"
+(cd tests/lua_eval/palette && \
+    CGO_ENABLED=0 go build -mod=readonly -trimpath -o "$work/worker" .)
+(cd tests/lua_eval/palette/try_palette && \
+    CGO_ENABLED=0 go run -mod=readonly main.go \
+    "$work/worker" "$work/appearance.lua" slate dark)
+----
+
+The last command prints `ink`. Edit the copy at `$work/appearance.lua`
+and change the dark choice from `ink` to `grove`. Run the last command again.
+It should print `grove`. To check automatic mode, run the same command with
+`slate auto` as its last two arguments. It should print `slate`.
+
+The driver checks the selected rule on synthetic inputs before requesting
+a proposal. Try an invalid palette name in the copy, such as
+`violet`, and run it again.
+The driver exits nonzero without a proposal. Restore a valid name and rerun the
+check. These operations use the copied file and do not save or apply a desktop
+preference. Remove the private temporary directory when you have finished.
+
+This experiment supports the selected Lua 5.2 subset for synchronous
+callbacks. It does not open standard libraries, load files, run commands or
+keep globals between evaluations. FvwmPerl features such as random wallpaper,
+filesystem enumeration, command generation and a persistent Perl session have
+no equivalent in this interface. Keep those workflows until their own
+migration and acceptance work is complete. See the
+link:../../../dev-docs/decisions/LUA-ENGINE-2026-12-26.md[engine decision]
+for the pending resource, installation and integration gates.

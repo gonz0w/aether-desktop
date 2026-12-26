@@ -608,7 +608,24 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
          str(len(CLIPBOARD_PATTERNS[0])) + ' bytes' in items[0] else None),
         time.monotonic() + 6, process=core)
     before = len(desktop_commands(records))
+    # Hold only the first successful Pin acknowledgment. The fixture
+    # releases its owner mutex before signaling that the action applied.
+    held = root / 'pin-held'
+    (root / 'hold-pin').touch(exist_ok=False)
     view.key('F3')
+    wait_for_predicate('fixture holding applied Pin reply', held.exists,
+        time.monotonic() + 3, process=process)
+    try:
+        pending = assistive.wait(CLIPBOARD_TITLE, lambda tree:
+            any('Clipboard action pending' in n.get_name() for n in tree[2]))
+        buttons = [n.get_name() for n in pending[2]
+                   if n.get_role() == assistive.Atspi.Role.PUSH_BUTTON]
+        assert buttons == ['Close (Esc)'], buttons
+        result['pending_buttons'] = buttons
+        if capture:
+            result['pending_capture'] = capture()
+    finally:
+        held.unlink()
     metadata = wait_for_predicate('native exact item pinned', lambda:
         (value if (value := page()) and value['items'] and value['items'][0]['pinned'] else None),
         time.monotonic() + 6, process=process)
@@ -832,6 +849,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     evidence['checks'].extend(['real native clipboard metadata captured and named',
         'text and empty PNG filters, limits, return and reset',
         'configured-slot next/previous page with empty page',
+        'pending Pin exposes only Close before acknowledgment',
         'exact-reference pin/unpin/remove and stale-reference refusal',
         'clear confirmation cancellation/commit',
         'locked/unavailable controls and keyboard caller return'])

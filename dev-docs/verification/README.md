@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Pending clipboard actions](CLIPBOARD-PENDING-2026-12-26.md) records Pin feedback, recovery and command diagnostics on Linux.
+
 - [Session provider checks](SESSION-PROVIDERS-2026-12-26.md) covers manual lock, power, recovery and module startup on Linux.
 
 - [Clipboard focus and action checks](CLIPBOARD-FOCUS-2026-12-26.md) covers two-row keyboard focus, canceled clear, invalid CLI input and locked history.

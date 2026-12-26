@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — verify pending actions in the native panel
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-pending-clipboard-checkpoint` from `9cd689ba1`. For PR562–565
+hold one successful Pin reply in the private test fixture after releasing
+the owner mutex. Observe the pending window through AT-SPI and verify
+Close without Refresh, then release and inspect the pinned item. Check
+three UI profiles, mixed formats, scoped race tests, manual rendering,
+screenshots, static checks and separate review. No production delays,
+installed capture, OS work or guest.
+
+The lead owns one offline Linux lab `desktop62-pending` with two CPUs,
+3 GiB RAM and 4 GiB scratch. Over 700 GiB free. Limit exported logs
+and captures to 64 MiB in `builddir/pending62` through review. Reuse
+one incremental build and allow up to two diagnosed corrections. Stop
+on repeated unexplained failure and retire only this lab after export.
+
+The [pending action checkpoint](verification/CLIPBOARD-PENDING-2026-12-26.md)
+passed three profiles, direct accessibility queries, mixed-format
+actions, four scoped race packages and rendered manuals. Product review
+confirmed the pending message and sole Close button. The 15 earlier
+captures matched. Retain installed capture and OS acceptance as open.
+
 ## CLIPBOARD-01 — explain uncertain command outcomes
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

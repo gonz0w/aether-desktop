@@ -200,6 +200,15 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 					}
 				}
 				native.Unlock()
+				// Let the UI driver inspect the pending Form after a real
+				// pin, without delaying the owner or holding its mutex.
+				if reply.Outcome == "applied" && request.Clipboard != nil &&
+					request.Clipboard.Verb == clipboard.Pin && request.Clipboard.Value == 1 {
+					if err := holdPinReply(ctx, root); err != nil {
+						serveErrors <- err
+						return
+					}
+				}
 				_ = sessionservice.WriteReply(connection, reply)
 			}()
 		}
@@ -285,6 +294,33 @@ func TestNativeClipboardViewFixture(t *testing.T) {
 			}
 			writeJSON("control-result-"+strconv.FormatUint(serial, 10)+".json", map[string]any{"serial": serial, "operation": control.Operation,
 				"success": reply.Result == clipboard.OK, "mode": reply.Mode})
+		}
+	}
+}
+
+func holdPinReply(ctx context.Context, root string) error {
+	held := filepath.Join(root, "pin-held")
+	if err := os.Rename(filepath.Join(root, "hold-pin"), held); err != nil {
+		if os.IsNotExist(err) {
+			return nil
+		}
+		return err
+	}
+	wait, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+	tick := time.NewTicker(10 * time.Millisecond)
+	defer tick.Stop()
+	for {
+		select {
+		case <-wait.Done():
+			return errors.New("timed out waiting for pending Pin inspection")
+		case <-tick.C:
+			if _, err := os.Stat(held); err != nil {
+				if os.IsNotExist(err) {
+					return nil
+				}
+				return err
+			}
 		}
 	}
 }

@@ -165,6 +165,14 @@ func (r Reply) ValidateFor(request Request) error {
 	if r.Ref.Epoch != request.Ref.Epoch {
 		return errors.New("clipboard reply has another owner epoch")
 	}
+	// The native owner handles Clear and lifecycle controls before its
+	// lock check. Only unlocked item operations can succeed past it.
+	if r.Result == OK && (request.Verb == Pin || request.Verb == Remove) && r.Mode != Unlocked {
+		return errors.New("clipboard item action succeeded without unlocked access")
+	}
+	if r.Result == Empty && (request.Verb != List || r.Mode != Unlocked) {
+		return errors.New("unexpected clipboard empty slot result")
+	}
 	if request.Verb == List {
 		if (r.Result == OK) != (r.Ref.Item != 0) || r.Ref.Item != 0 && r.Mode != Unlocked {
 			return errors.New("invalid clipboard list acknowledgment")

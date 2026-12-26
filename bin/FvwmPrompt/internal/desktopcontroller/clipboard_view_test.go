@@ -536,7 +536,7 @@ func TestClipboardClearCapturesDisplayedEpochAndRetiresConfirmation(t *testing.T
 }
 
 func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) {
-	for _, mode := range []string{"unchanged-token", "changed-session", "inconsistent-token", "refresh-failed"} {
+	for _, mode := range []string{"unchanged-token", "changed-session", "inconsistent-token", "locked-success", "refresh-failed"} {
 		t.Run(mode, func(t *testing.T) {
 			next := clipboardReplySequence(t)
 			calls, mutations := 0, 0
@@ -566,6 +566,9 @@ func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) 
 					mutations++
 					reply.Outcome = "applied"
 					reply.Clipboard = &clipboard.Reply{Sequence: 7, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}
+					if mode == "locked-success" {
+						reply.Clipboard.Mode = clipboard.Locked
+					}
 				default:
 					if message.Verb != "status" {
 						t.Fatal("unexpected follow-up", message)
@@ -582,6 +585,10 @@ func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) 
 			if mode == "refresh-failed" {
 				if mutations != 1 || calls != 4 || result.action == nil || result.action.Result != clipboard.OK {
 					t.Fatal("lost applied result or replayed mutation", result, calls, mutations)
+				}
+			} else if mode == "locked-success" {
+				if mutations != 1 || calls != 3 || result.action != nil {
+					t.Fatal("locked success accepted or replayed", calls, mutations)
 				}
 			} else if mutations != 0 || calls != 2 {
 				t.Fatal("invalid observation admitted mutation", calls, mutations)

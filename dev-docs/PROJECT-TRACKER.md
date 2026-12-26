@@ -19,6 +19,12 @@ Keep graphical Zsh, persistence and clean shutdown acceptance open.
 
 ## Execution order
 
+**Desktop pickup.** [Aether #464](https://github.com/gonz0w/Aether/issues/464)
+tracks the missing PTY output for #52. Keep the installed selection
+pinned. Continue independent Desktop work with the clipboard consumers
+under #62 and #71. PR542 and PR543 added format labels, page navigation
+fixes and metadata filters. Installed capture remains disabled.
+
 **2026-12-25 update.** Resume #52 after completing [#537](https://github.com/gonz0w/aether-desktop/issues/537)
 with the installed pair pinned to `2e33218b`. Earlier platform matrices and
 BSD follow-ups below are historical.
@@ -73,6 +79,29 @@ without automatically running every OS; preserve full milestone/release coverage
 Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
+
+## RETENTION-01 — check clipboard pages against owner limits
+
+The Desktop lead owns [#71](https://github.com/gonz0w/aether-desktop/issues/71)
+with [#62](https://github.com/gonz0w/aether-desktop/issues/62) on
+`codex/71-clipboard-page-limits` from `45be79ce0`. A person listing
+history in the window or CLI must receive only metadata consistent with
+the ready owner's epoch, slot count and per-item limit. Refuse the whole
+invalid observation without retry. Reject CLI offsets beyond capacity
+before requesting a page. Preserve end offsets, valid empty pages and
+blocked results. This changes no protocol, storage, capture or OS policy.
+
+Require focused CLI and Form regressions, shared policy tests, help review,
+static checks and separate review. Preserve the live UI and integration
+checkpoint and both open issues.
+
+The CLI fixture reproduced a mismatched slot count, an oversized second
+item and a page request beyond capacity. The controller fixture accepted
+an oversized item too. After the shared check, the CLI suite, focused
+controller and clipboard policy tests and vet for all three packages
+passed offline with Go 1.27 on macOS ARM64. Formatting, whitespace and
+repository checks passed. The manual source covers both boundary offsets
+and recovery. Rendered help and installed integration remain pending.
 
 ## CLIPBOARD-01 — filter history by format or pin state
 

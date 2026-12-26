@@ -169,8 +169,7 @@ func runClipboardMetadata(ctx context.Context, request clipboardMetadataRequeste
 	}
 	pageRequest := clipboard.PageRequest{Epoch: result.caps.Epoch, Offset: work.offset, Limit: clipboard.MaxPage}
 	reply, err := call(sessionservice.RequestMessage{Verb: "clipboard-list", ClipboardPage: &pageRequest})
-	if err != nil || reply.ClipboardPage == nil || reply.ClipboardPage.Validate(pageRequest) != nil ||
-		reply.ClipboardPage.Slots != result.caps.Limits.Items {
+	if err != nil || reply.ClipboardPage == nil || reply.ClipboardPage.ValidateForOwner(pageRequest, *result.caps) != nil {
 		return result, errors.New("Clipboard page unavailable; Refresh to retry")
 	}
 	copy := *reply.ClipboardPage

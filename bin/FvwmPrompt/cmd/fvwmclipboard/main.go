@@ -161,12 +161,15 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		if caps.State != "ready" {
 			return emit(caps, false)
 		}
+		if opt.offset.value > caps.Limits.Items {
+			return fail(errors.New("offset exceeds configured clipboard slots"))
+		}
 		pageRequest := clipboard.PageRequest{Epoch: caps.Epoch, Offset: opt.offset.value, Limit: opt.limit.value}
 		reply, err := call(sessionservice.RequestMessage{Verb: "clipboard-list", ClipboardPage: &pageRequest})
 		if err != nil {
 			return fail(err)
 		}
-		if reply.ClipboardPage == nil || reply.ClipboardPage.Validate(pageRequest) != nil {
+		if reply.ClipboardPage == nil || reply.ClipboardPage.ValidateForOwner(pageRequest, *caps) != nil {
 			return fail(errors.New("invalid clipboard page reply"))
 		}
 		return emit(reply.ClipboardPage, reply.ClipboardPage.Result == clipboard.OK)

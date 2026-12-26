@@ -156,3 +156,36 @@ func TestUnobservedStatusDoesNotClaimNativeExit(t *testing.T) {
 	default:
 	}
 }
+
+func TestConfiguredPageMatchesReadyOwner(t *testing.T) {
+	limits := Limits{Items: 4, PerItem: 8, Total: 8, Mapped: 65536, Locked: 32768, Lifetime: 1000}
+	owner := Capabilities{Version: MetadataVersion, State: "ready", Reason: "ready", Mode: Unlocked, Epoch: 19, Limits: &limits, SupportedActions: MetadataActions, ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: CaptureFormats, XlibReplyMax: 32768}
+	req := PageRequest{Epoch: 19, Limit: 4}
+	p := Page{Version: MetadataVersion, Epoch: 19, Slots: 4, Next: 4, Complete: true, Items: []Descriptor{
+		{Slot: 0, Ref: Ref{19, 1, 1}, Length: 8, Representation: 7, Deadline: 100},
+		{Slot: 2, Ref: Ref{19, 2, 1}, Length: 8, Representation: 1, Deadline: 200},
+	}}
+	if err := p.ValidateForOwner(req, owner); err != nil {
+		t.Fatal(err)
+	}
+	other := owner
+	other.Epoch++
+	for _, bad := range []Capabilities{other, DisabledCapabilities(), {State: "ready"}} {
+		if p.ValidateForOwner(req, bad) == nil {
+			t.Fatal("accepted unrelated or missing owner", bad)
+		}
+	}
+	p.Items[1].Length++
+	if p.ValidateForOwner(req, owner) == nil {
+		t.Fatal("accepted oversized second item")
+	}
+	p.Items = nil
+	p.Next, p.Result, p.Complete = 0, Blocked, false
+	if err := p.ValidateForOwner(req, owner); err != nil {
+		t.Fatal("lost blocked observation", err)
+	}
+	p.Result = OK
+	if p.ValidateForOwner(req, owner) == nil {
+		t.Fatal("lost page progression check")
+	}
+}

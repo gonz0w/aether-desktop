@@ -80,6 +80,47 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — narrow displays, scripts and menu interactions
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-narrow-scripts` from `e2df59f27`. Verify keyboard access
+on narrower screens, additional writing systems, rendered menu states,
+pointer selection, disabled behavior and recovery in one PR. Exercise
+synthetic labels and private actions only. Preserve command order,
+focus, appearance and configuration. Use test-only fonts where available
+and distinguish glyph coverage from shaping. Require representative
+inspection, local Linux Xvfb, static checks and separate review.
+Exclude OS or package edits, guests, user data and release qualification.
+
+Lead owns offline `desktop75-narrow` for 45 minutes through export.
+Use two CPUs, 3 GiB RAM, 4 GiB scratch and up to 128 MiB under
+`builddir/theme75/narrow` for test fonts and receipts (679 GiB free).
+Retain selected evidence and hashes. Discard temporary font inputs
+after review. Probe endpoints and font coverage before one shared
+checkpoint. Allow four diagnosed fixture or product corrections.
+Stop on repeated unexplained failure and preserve the first evidence.
+
+The 800 × 600 probe showed undersized Chinese glyphs at 2×.
+The primary Xft font scales in pixels but the fallback match reused
+its unscaled point size. Include a focused fallback advance, ink and
+cache regression plus the affected rendering path in this batch.
+Use the lab package index to verify Noto CJK before extracting to
+private scratch. Exercise 640 × 480 menu gestures separately.
+
+Probe results. Arabic, Hebrew and both Chinese labels reached the
+correct private actions. The focused Xft check failed with constant
+28-pixel advances. Matching fallback pixels gave 28, 36, 42, 56 and
+28 pixels across 1×, 1.25×, 1.5×, 2× and return. Check page width
+growth as well as bounds. Include held pointer, drag over disabled,
+release, disabled click, keyboard return and cancellation in all
+32 gesture profiles alongside the two 32-case writing-system suites.
+
+The [narrow-screen checkpoint](verification/THEME-NARROW-2026-12-26.md)
+passed all 96 new and 96 regression cases plus focused font checks.
+Keep #75 open for remaining control states, physical and assistive
+input and installed qualification. Full language and text contracts
+remain with #80 and #54. No OS dependency surfaced.
+
 ## THEME-01 — short screens and localized application labels
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
@@ -111,8 +152,8 @@ regressions at the shared checkpoint.
 [64 short-screen cases](verification/THEME-SHORT-2026-12-26.md) passed
 with 128 private selections and 32 Session comparisons. The large-display
 and startup checks also passed. The launcher manual now describes More
-and application page links. Keep #75 open for narrow screens, additional
-scripts and states, physical and assistive input and installed acceptance.
+and application page links. See the narrow-screen and
+additional script results above for follow-up.
 Full translation work remains under #80. No new OS dependency.
 
 ## THEME-01 — populated application launchers

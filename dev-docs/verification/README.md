@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Narrow menus and fallback scaling](THEME-NARROW-2026-12-26.md) covers four writing samples, pointer gestures and the Xft size repair.
+
 - [Short-screen launcher navigation](THEME-SHORT-2026-12-26.md) checks More, localized application names, fallback and Session access.
 
 - [Populated launchers](THEME-POPULATED-2026-12-26.md) check 20 and 21 applications and 32 paged profiles.

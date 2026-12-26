@@ -120,6 +120,78 @@ def pointer_targets(view, control, open_menu, closed, wait, first, last, accent,
     result['pointer_square_px'] = side
 
 
+def menu_gestures(view, control, open_menu, closed, wait, colors, out, result):
+    """Exercise real pointer grabs rather than inferring hits from geometry."""
+    accent, active, muted = (int(colors[k][1:], 16) for k in ('accent', 'on_accent', 'muted'))
+    gestures = result['gestures'] = {}
+
+    def move(index):
+        w, width, height = menu
+        a = view.attributes(w)
+        assert a and 0 <= a.x <= result['screen'][0] - width
+        assert 0 <= a.y <= result['screen'][1] - height
+        view.pointer.motion(a.x + width // 2, a.y + (2 * index + 1) * height // 6)
+
+    def painted(index):
+        rows = pixels(view, *menu)
+        h = len(rows)
+        sample = Counter(p for row in rows[h*index//3+3:h*(index+1)//3-3] for p in row[3:-3])
+        if index == 1:
+            if sample[muted] and not any(row.count(accent) > menu[1] // 2 for row in rows):
+                return rows
+        elif sample.most_common(1)[0][0] == accent and sample[active]:
+            return rows
+
+    def record(name, index):
+        rows = wait(name, lambda: painted(index))
+        gestures[name] = capture(out / (name + '.png'), rows)
+
+    def fence():
+        control.send(b'Echo gesture-complete\n')
+        deadline = time.monotonic() + 5
+        while time.monotonic() < deadline:
+            message = control.record().get('echo', {}).get('message')
+            assert message not in ('role-first', 'role-last'), message
+            if message == 'gesture-complete':
+                return
+        raise AssertionError('gesture fence missing')
+
+    menu = open_menu()
+    move(0)
+    record('hover', 0)
+    view.pointer.button(True)
+    try:
+        record('held', 0)
+        move(1)
+        record('unavailable', 1)
+        move(2)
+        record('drag', 2)
+    finally:
+        view.pointer.button(False)
+    control.expect_echo('role-last')
+    closed()
+    fence()
+
+    menu = open_menu()
+    move(0)
+    wait('first row before disabled click', lambda: painted(0))
+    move(1)
+    wait('disabled row', lambda: painted(1))
+    view.pointer.button(True)
+    view.pointer.button(False)
+    closed()
+    fence()
+
+    menu = open_menu()
+    move(2)
+    wait('reopened hover', lambda: painted(2))
+    view.key('Home')
+    record('keyboard', 0)
+    view.key('Escape')
+    closed()
+    fence()
+
+
 def exercise(view, control, colors, out, result):
     def wait(label, predicate):
         return wait_for_predicate(label, predicate, time.monotonic() + 5, process=view.core)
@@ -192,6 +264,8 @@ def exercise(view, control, colors, out, result):
         assert all(abs(a - e * .94) <= 2 for a, e in zip(actual, expected)), result
     if 'scale_quarters' in result:
         pointer_targets(view, control, open_menu, closed, wait, first, last, accent, result)
+    if 'screen' in result:
+        menu_gestures(view, control, open_menu, closed, wait, colors, out, result)
     del result['row_colors']
 
 
@@ -671,7 +745,7 @@ def early_launcher(view, control, gate, out, result):
 
 
 def run(build, directory, palette, appearance, large=False, editor=None, quarters=None,
-        profile=None, startup=False, entries=0, language=None):
+        profile=None, startup=False, entries=0, language=None, dimensions=None):
     if quarters:
         directory = directory / f'q{quarters}'
         directory.mkdir(parents=True, exist_ok=True)
@@ -685,8 +759,11 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
     screen = '1280x900x24' if editor else '800x600x24'
     if language:
         import theme_short_launcher as short
-        screen = '%dx%dx24' % short.SCREEN
-        result.update(language=language, screen=short.SCREEN)
+        dimensions = dimensions or short.SCREEN
+        result['language'] = language
+    if dimensions:
+        screen = '%dx%dx24' % dimensions
+        result['screen'] = dimensions
     elif entries:
         screen = '2560x1800x24'
     with HarnessRuntime(prefix='theme75-') as runtime:
@@ -865,6 +942,8 @@ if __name__ == '__main__':
         raise SystemExit(module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:],
                                       pause_launcher=sys.argv[1] == '--proxy'))
     parser = argparse.ArgumentParser()
+    parser.add_argument('--gestures', action='store_true')
+    parser.add_argument('--scripts', choices=('rtl', 'cjk'))
     parser.add_argument('--short', action='store_true')
     parser.add_argument('--populated', action='store_true')
     parser.add_argument('--startup', action='store_true')
@@ -882,6 +961,28 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.gestures or args.scripts:
+        import theme_short_launcher as short
+        languages = ('ar', 'he') if args.scripts == 'rtl' else ('zh_CN', 'zh_TW')
+        if args.scripts:
+            short.require_fonts(languages)
+        for i, palette in enumerate(('slate', 'dune', 'grove', 'ink')):
+            for j, appearance in enumerate(('light', 'dark')):
+                widths = []
+                for quarters in (4, 5, 6, 8):
+                    if args.gestures:
+                        run(build, directory, palette, appearance, quarters=quarters,
+                            dimensions=(640, 480))
+                    else:
+                        size = run(build, directory, palette, appearance, editor='launcher',
+                                   entries=21, quarters=quarters, language=languages[(i + j) % 2],
+                                   dimensions=(800, 600))
+                        widths.append(size[0])
+                if args.scripts:
+                    # The first page is dominated by the localized label.
+                    # Growing only its numeric prefix leaves the page too narrow.
+                    assert widths[-1] * 2 >= widths[0] * 3, widths
+        raise SystemExit(0)
     if args.short:
         import theme_short_launcher as short
         languages = list(short.LABELS)

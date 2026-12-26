@@ -19,14 +19,40 @@ LABELS = {
 }
 
 
+# Additional XDG fixtures. No translations are installed by these checks.
+SCRIPTS = {
+    'ar': 'محرر المستندات والعروض',
+    'he': 'עורך מסמכים ומצגות',
+    'zh_CN': '文档和演示文稿编辑器',
+    'zh_TW': '文件與簡報編輯器',
+}
+
+
+def require_fonts(languages):
+    import shutil
+    import subprocess
+
+    if not shutil.which('fc-list'):
+        print('fc-list required for script coverage')
+        raise SystemExit(77)
+    for language in languages:
+        charset = ' '.join(f'{ord(c):x}' for c in sorted(set(SCRIPTS[language])) if not c.isspace())
+        faces = subprocess.check_output(
+            ['fc-list', '-f', '%{family}\n', ':charset=' + charset], timeout=5)
+        if not faces.strip():
+            print('No font covering the fixture for', language)
+            raise SystemExit(77)
+
+
 def applications(apps, markers, count, language):
     markers.mkdir()
     names = []
+    label = (LABELS | SCRIPTS)[language]
     for number in range(1, count + 1):
         # The untranslated middle entry must fall back to Name. All other
         # default labels sort in reverse order relative to the local ones.
         fallback = f'{number:02d} Project notes' if number == 10 else f'Default {99-number}'
-        name = f'{number:02d} {LABELS[language]}'
+        name = f'{number:02d} {label}'
         localized = '' if number == 10 else f'Name[{language}]={name}\n'
         names.append(name if localized else fallback)
         (apps / f'app-{number}.desktop').write_text(
@@ -47,11 +73,20 @@ def exercise(view, colors, out, result, markers, pixels, capture, ratio):
                 found[w] = (w, a.width, a.height)
         return found
 
+    screen = result['screen']
+
+    def bounds(menu):
+        w, width, height = menu
+        a = view.attributes(w)
+        assert a and 0 <= a.x <= screen[0] - width and 0 <= a.y <= screen[1] - height
+        return [a.x, a.y]
+
     def open_root():
         view.pointer.motion(30, 30)
         view.chord('space')
         menu, = wait('short launcher', menus).values()
         wait('launcher grab', view.pointer.grabbed)
+        result['root_geometry'] = [*bounds(menu), *menu[1:]]
         return menu
 
     def child(parent):
@@ -86,11 +121,9 @@ def exercise(view, colors, out, result, markers, pixels, capture, ratio):
 
         rows, top, bottom = wait(name + ' selection', painted)
         digest = capture(out / (name + '.png'), rows)
-        a = view.attributes(w)
-        assert a and 0 <= a.x <= SCREEN[0] - width and 0 <= a.y <= SCREEN[1] - height
         assert bottom - top + 1 >= 6 * result['scale_quarters']
         assert ratio(active, accent) >= 4.5
-        frame = dict(size=[width, height], origin=[a.x, a.y], band=[top, bottom],
+        frame = dict(size=[width, height], origin=bounds(menu), band=[top, bottom],
                      selected_ratio=ratio(active, accent), sha256=digest)
         if name != 'last':
             ordinary = rows[:top] if last else rows[bottom + 1:]

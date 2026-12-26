@@ -7842,6 +7842,8 @@ scale and committed monitor geometry in actual pixels.  A module must opt in
 to use that metadata for its own UI; it does not scale arbitrary client pixels.
 Effective factors are recomputed when RandR topology is committed, using the
 initial scale configuration.
+When the primary Xft font has a pixel size, fallback glyph matching requests
+that scaled pixel size. Actual glyph metrics depend on the available fonts.
 
 *MonitorScaleFallback* _factor_::
 	Sets the initial global fallback, using the same canonical factor

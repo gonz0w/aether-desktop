@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — source and instruction limits in the disposable worker
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-palette-source-budgets` from `b2638a53f`. Bound the fixed
+probe's source before parsing. Check compile-only behavior, invalid
+input and parser pressure, then verify that protected calls cannot turn
+instruction exhaustion into a successful proposal. Require a focused
+Linux worker check, provider handoff, static checks and separate review.
+No new input channel, user scripts, installed code, engine selection or
+OS changes. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+retains process limits.
+
+The lead owns offline Linux lab `desktop50-source` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/source` logs (8 MiB, 702 GiB free).
+Keep compact receipts through review and retire the lab after export.
+Allow one focused checkpoint and two diagnosed corrections. Stop on
+repeated unexplained failure.
+
+The [worker limits check](verification/LUA-SOURCE-2026-12-26.md) passed
+ten compiler cases, eight child cases and all three provider modes.
+Instruction exhaustion terminated only the disposable process. Next
+compare the pinned engines' fit against the adoption criteria, including
+remaining maintenance, isolation and integration gaps. Keep #50 open.
+
 ## LUA-01 — disposable palette callback
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

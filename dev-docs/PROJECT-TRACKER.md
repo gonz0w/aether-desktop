@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — compare isolated Go archive adapters
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-go-archives` from `79812d1dc`. Implement the [frozen
+comparison](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
+for Go 1.27.2 USTAR and ZIP Store. Check ordered listing, creation,
+independent readback, extraction to memory, refusals, cancellation and
+repeated costs. Require matching fixtures, Linux tests, static checks
+and separate review. No untrusted inputs, filesystem extraction, live
+browser change, OS work, new dependency or product selection.
+
+The lead owns offline Linux lab `desktop81-go` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/file81/go` receipts (8 MiB, 694 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+[Go results](verification/ARCHIVE-GO-2026-12-26.md) cover eight
+independent readbacks, 16 tests with 109 subtests and 120 timing
+samples. An incomplete first copy failed vet. Completed sources matched
+by hash and passed. Keep #81 open. Next compare supervised GNU tar,
+then libarchive with matching development inputs. Full process costs,
+private filesystem tests and candidate decisions remain open.
+
 ## FILE-ADVANCED-01 — freeze the R1 comparison
 
 The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)

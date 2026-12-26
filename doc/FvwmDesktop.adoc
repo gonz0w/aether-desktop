@@ -1026,6 +1026,14 @@ inspect another page, or F5 to refresh. The active filter remains in effect.
 Press F7 to show all items on the current page. Reopening the window resets
 the filter to All.
 
+On a ready history page, press F11 for History limits. The read-only view
+shows the configured number of slots, combined encoded bytes allowed per item,
+total payload limit and maximum retention window. History is session-only
+and separate from the current clipboard selection. Pinned items
+still expire, and items added later may expire sooner. The view contains no
+payload or item actions and does not enable capture. Press Escape to return
+to the same page, filter and focused item. Press F5 from the list to refresh.
+
 Use the arrow keys to focus a metadata row. F3 pins the focused item; F4
 unpins it; F8 removes it. These actions use the exact displayed owner epoch,
 item and generation, not the slot position or an item from a newer page.

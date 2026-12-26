@@ -813,3 +813,84 @@ func TestClipboardFilterSurvivesPageAndRefresh(t *testing.T) {
 		}
 	}
 }
+
+func TestClipboardHistoryLimitsReadOnly(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.filter = historyText
+	v.caps.Limits.PerItem = 4096
+	v.caps.Limits.Total = 8192
+	v.caps.Limits.Lifetime = 1234
+	d.showClipboardView()
+	initial := v.token
+	if !strings.Contains(strings.Join(*commands, "\n"), initial+" limits x$(history:Base64)") {
+		t.Fatal("missing focused limits callback")
+	}
+	if err := d.clipboardControl(initial + " limits xBAD"); err == nil {
+		t.Fatal("accepted bad focus")
+	}
+	*commands = nil
+	if err := d.clipboardControl(initial + " limits " + clipboardFocusPacket(2, 1)); err != nil {
+		t.Fatal(err)
+	}
+	text := strings.Join(*commands, "\n")
+	for _, line := range []string{"History slots: 32", "Bytes per item across all formats: 4096", "Total payload bytes: 8192", "Maximum retention window: 1234 milliseconds", "Pinned items still expire.", "Back (Esc)"} {
+		if !strings.Contains(text, line) {
+			t.Fatal(line, text)
+		}
+	}
+	if strings.Contains(text, "ListItem") || strings.Count(text, ": Button ") != 1 || v.token == initial {
+		t.Fatal(text)
+	}
+	token := v.token
+	for _, bad := range []string{"back extra", "refresh", "clear", "confirm-clear", "filter", "remove " + clipboardFocusPacket(2, 0)} {
+		if err := d.clipboardControl(token + " " + bad); err == nil || d.clipboardView.work != nil || v.token != token {
+			t.Fatal(bad)
+		}
+	}
+	*commands = nil
+	if err := d.clipboardControl(token + " back"); err != nil || v.filter != historyText || !strings.Contains(strings.Join(*commands, "\n"), "ListFocus 2") || d.clipboardView.work != nil {
+		t.Fatal("lost original filtered row", err)
+	}
+	if err := d.clipboardControl(token + " back"); err == nil {
+		t.Fatal("accepted stale back")
+	}
+}
+
+func TestClipboardHistoryLimitsEmptyAndUnavailable(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.page.Items = nil
+	*commands = nil
+	d.showClipboardView()
+	if !strings.Contains(strings.Join(*commands, "\n"), v.token+" limits\n") {
+		t.Fatal("empty page needs a focus-free callback")
+	}
+	if err := d.clipboardControl(v.token + " limits"); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.clipboardControl(v.token + " back"); err != nil {
+		t.Fatal(err)
+	}
+	v.caps.Limits = nil
+	if err := d.clipboardControl(v.token + " limits"); err == nil {
+		t.Fatal("missing limits accepted")
+	}
+	v.page = nil
+	for _, state := range []string{"blocked", "disabled", "unavailable"} {
+		v.caps.State = state
+		*commands = nil
+		d.showClipboardView()
+		if err := d.clipboardControl(v.token + " limits"); err == nil || strings.Contains(strings.Join(*commands, "\n"), "History limits") {
+			t.Fatal(state)
+		}
+	}
+}
+
+func TestClipboardHistoryWindowUnits(t *testing.T) {
+	for ms, want := range map[uint64]string{1: "1 millisecond", 1000: "1 second", 90000: "90 seconds", 60000: "1 minute", 600000: "10 minutes", ^uint64(0): "18446744073709551615 milliseconds"} {
+		if got := historyWindow(ms); got != want {
+			t.Fatal(ms, got)
+		}
+	}
+}

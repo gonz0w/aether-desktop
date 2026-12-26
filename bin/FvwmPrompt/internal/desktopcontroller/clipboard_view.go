@@ -37,7 +37,7 @@ type clipboardMetadataView struct {
 	page                                      *clipboard.Page
 	focus                                     clipboard.Ref
 	filter                                    clipboardFilter
-	confirm                                   bool
+	confirm, limits                           bool
 	deadline                                  time.Time
 	wantRefresh                               bool
 }
@@ -392,6 +392,14 @@ func (d *Controller) clipboardControl(argument string) error {
 		d.closeClipboardView()
 		return nil
 	}
+	if view.limits {
+		if verb != "back" || len(words) != 2 {
+			return errors.New("Return to history before taking an action")
+		}
+		view.limits = false
+		d.showClipboardView()
+		return nil
+	}
 	if verb == "refresh" && len(words) == 2 {
 		return d.refreshClipboardView(view.offset, nil)
 	}
@@ -416,7 +424,10 @@ func (d *Controller) clipboardControl(argument string) error {
 		return errors.New("Clipboard metadata unavailable; Refresh before an action")
 	}
 	rows := view.rows()
-	if verb == "filter" || verb == "show-all" {
+	if verb == "filter" || verb == "show-all" || verb == "limits" {
+		if verb == "limits" && view.caps.Validate() != nil {
+			return errors.New("History limits unavailable")
+		}
 		if verb == "show-all" && view.filter == historyAll {
 			return errors.New("All formats already shown")
 		}
@@ -432,9 +443,12 @@ func (d *Controller) clipboardControl(argument string) error {
 		} else if len(words) != 2 {
 			return errors.New("Unexpected clipboard focus")
 		}
-		if verb == "show-all" {
+		switch verb {
+		case "limits":
+			view.limits = true
+		case "show-all":
 			view.filter = historyAll
-		} else {
+		default:
 			view.filter = view.filter.next()
 		}
 		d.showClipboardView()
@@ -479,6 +493,23 @@ func (d *Controller) clipboardControl(argument string) error {
 	return d.refreshClipboardView(view.offset, &request)
 }
 
+// Keep the owner's exact ceiling, including subsecond windows, without
+// converting the unsigned millisecond count to a narrower time.Duration.
+func historyWindow(ms uint64) string {
+	for _, unit := range []struct {
+		size  uint64
+		label string
+	}{{60000, "minute"}, {1000, "second"}, {1, "millisecond"}} {
+		if ms%unit.size == 0 {
+			if ms == unit.size {
+				return "1 " + unit.label
+			}
+			return fmt.Sprintf("%d %ss", ms/unit.size, unit.label)
+		}
+	}
+	return ""
+}
+
 func (d *Controller) showClipboardView() {
 	view := d.clipboardView.view
 	if view == nil {
@@ -489,7 +520,21 @@ func (d *Controller) showClipboardView() {
 	closeCommand := "CloseCommand SendToModule FvwmDesktop clipboard-control " + view.token + " close"
 	lines := []string{`Title "Clipboard history metadata"`, "Colorset 0", "ItemColorset 12", closeCommand,
 		"Line left", `Text "Clipboard text and previews are not shown."`}
-	if view.confirm {
+	if view.limits {
+		l := view.caps.Limits
+		for _, line := range []string{
+			"History limits",
+			fmt.Sprintf("History slots: %d", l.Items),
+			fmt.Sprintf("Bytes per item across all formats: %d", l.PerItem),
+			fmt.Sprintf("Total payload bytes: %d", l.Total),
+			"Maximum retention window: " + historyWindow(l.Lifetime),
+			"Pinned items still expire. Later items may expire sooner.",
+			"History ends at logout. The current selection is separate.",
+		} {
+			lines = append(lines, "Line left", "Text "+quote(line))
+		}
+		lines = append(lines, "Line left", `Button continue "Back (Esc)" ^[`, callback+"back")
+	} else if view.confirm {
 		lines = append(lines, "Line left", `Text "Clear this session's history for the displayed owner?"`,
 			"Line left", `Button continue "Cancel (Esc)" ^[`, callback+"cancel-clear",
 			`Button continue "Clear history (F10)" F10`, callback+"confirm-clear")
@@ -543,6 +588,7 @@ func (d *Controller) showClipboardView() {
 		lines = append(lines, "Line left")
 		if ready {
 			button("Cycle filter (F6)", "F6", "filter", len(rows) > 0)
+			button("History limits (F11)", "F11", "limits", len(rows) > 0)
 			if view.filter == historyAll {
 				button("Clear history (F9)", "F9", "clear", false)
 			} else {

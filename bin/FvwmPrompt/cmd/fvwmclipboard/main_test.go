@@ -141,7 +141,7 @@ func TestTransportFailurePrintsNoPartialMetadata(t *testing.T) {
 }
 
 func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
-	for _, failure := range []string{"capability-token", "capability-owner", "page-loss", "page-token", "page-owner", "page-capacity", "page-item-limit"} {
+	for _, failure := range []string{"capability-token", "capability-owner", "page-loss", "page-token", "page-owner", "page-capacity", "page-item-limit", "duplicate-ref"} {
 		t.Run(failure, func(t *testing.T) {
 			var out, diag bytes.Buffer
 			var verbs []string
@@ -174,10 +174,13 @@ func TestMetadataContinuationStopsWithoutReplayOrPartialOutput(t *testing.T) {
 				switch failure {
 				case "page-capacity":
 					page.Slots = 24
-				case "page-item-limit":
+				case "page-item-limit", "duplicate-ref":
 					page.Items = []clipboard.Descriptor{
 						{Slot: 1, Ref: clipboard.Ref{Epoch: 19, Item: 1, Generation: 1}, Representation: 1, Length: 8, Deadline: 100},
 						{Slot: 2, Ref: clipboard.Ref{Epoch: 19, Item: 2, Generation: 1}, Representation: 7, Length: 9, Deadline: 101},
+					}
+					if failure == "duplicate-ref" {
+						page.Items[1].Ref = page.Items[0].Ref
 					}
 				case "page-loss":
 					return r, errors.New("private endpoint lost")

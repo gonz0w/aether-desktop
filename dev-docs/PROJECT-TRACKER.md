@@ -80,6 +80,24 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — require distinct item references within each page
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-distinct-history-refs` from `ad568a7b1`. Reject repeated
+owner, item and generation tuples across slots before returning a
+history page to the panel or CLI. Preserve sparse pages and different
+generations observed during replacement. Check bounded validation,
+no partial output or automatic retry, affected builds, static checks
+and independent review. Queue live and race coverage with PR562–563.
+No capture, payload, wire format, installed input or OS changes.
+
+The validator, panel worker and CLI accepted duplicate targets before
+repair. Nine focused host tests passed afterward, including a repeated
+first and last reference on a full page, distinct generations and no
+partial CLI output. Offline vet and builds of FvwmDesktop, fvwm-session
+and fvwm-clipboard passed. No live clipboard was used.
+
 ## CLIPBOARD-01 — preserve the result of pending history actions
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

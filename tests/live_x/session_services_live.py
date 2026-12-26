@@ -743,6 +743,65 @@ def focused_cases(session):
         'witness': 'actual WM_DELETE + client destroy + owned wrapper wait status'}
 
 
+def notification_keys(session, original):
+    """Observe native panel input independently of the operation API."""
+    title = 'Session and services'
+
+    def buttons(window):
+        return sum(1 for child in session.children(window)
+                   if (attrs := session.attrs(child)) and attrs.map_state == 2
+                   and attrs.all_event_masks & (1 << 2))
+
+    def observe(attempts, visible, expected_buttons):
+        item = next(item for item in session.status()['items']
+                    if item['id'] == 'notifications')
+        if item['attempts'] < attempts:
+            return None
+        assert item['attempts'] == attempts and item['operation'] == original['operation'], item
+        panels = session.named_windows(title)
+        if (item['state'] == 'ready' and len(panels) == 1
+                and buttons(panels[0]) == expected_buttons
+                and len(session.named_windows('FvwmNotify popup')) == int(visible)):
+            return item
+        return None
+
+    session.command('SendToModule FvwmDesktop session-panel')
+    session.wait_operation(session.operation('session-status'), 'completed')
+    window = session.form(title)
+    baseline = buttons(window)
+    assert baseline and not session.named_windows('FvwmNotify popup')
+    session.key(window, 'F6')
+    sent = wait_for_predicate('F6 popup and close control',
+        lambda: observe(original['attempts'] + 1, True, baseline + 1),
+        time.monotonic() + 6, process=session.process)
+    session.capture('notice-sent.png')
+    # Refresh must preserve this notice even though it consumes a new
+    # session control token. Wait for the bus probe before sending F7.
+    def bus_attempts():
+        return next(item for item in session.status()['items']
+                    if item['id'] == 'bus')['attempts']
+
+    prior = bus_attempts()
+    session.key(session.form(title), 'F5')
+    wait_for_predicate('F5 bus reprobe', lambda: bus_attempts() > prior,
+        time.monotonic() + 5, process=session.process)
+    session.wait_operation(session.operation('session-status'), 'completed')
+    wait_for_predicate('same notice after F5',
+        lambda: observe(sent['attempts'], True, baseline + 1),
+        time.monotonic() + 5, process=session.process)
+    assert bus_attempts() == prior + 1
+    session.key(session.form(title), 'F7')
+    closed = wait_for_predicate('F7 popup and close control retired',
+        lambda: observe(sent['attempts'] + 1, False, baseline),
+        time.monotonic() + 6, process=session.process)
+    session.capture('notice-closed.png')
+    dismiss_panel(session)
+    return {'attempts': [original['attempts'], sent['attempts'], closed['attempts']],
+            'buttons': [baseline, baseline + 1, baseline],
+            'refresh_attempts': [prior, prior + 1],
+            'captures': session.evidence['captures']}
+
+
 def optional_bus_cases(options, runtime, out):
     evidence = {'status': 'skipped', 'reason': 'optional bus fixture not requested'}
     if not options.optional_bus:
@@ -805,6 +864,7 @@ def optional_bus_cases(options, runtime, out):
                 lambda: observe_server('ready'),
                 time.monotonic() + 10, process=notification_server)
             assert original['ownership'] == 'borrowed', original
+            keys = notification_keys(session, original) if options.native_notify else None
             identifier = session.operation('notification-test')
             sent = session.wait_operation(identifier, 'completed')
             assert sent['result']['outcome'] == 'sent', sent
@@ -851,7 +911,7 @@ def optional_bus_cases(options, runtime, out):
             if borrowed:
                 assert borrowed.poll() is None, 'session stopped a borrowed bus'
             results[mode] = {'status': 'passed', 'bus': bus_item,
-                'original_provider': original,
+                'original_provider': original, 'native_keys': keys,
                 'notify': sent, 'close': closed, 'dnd': suppressed,
                 'borrowed_bus_survives_session': borrowed.poll() is None if borrowed else None,
                 'provider_absent_after_stop': absent,
@@ -865,7 +925,14 @@ def optional_bus_cases(options, runtime, out):
                 stopped = json.loads(probe.stdout)
                 assert stopped['state'] in ['failed', 'unavailable'], stopped
                 results[mode]['owned_bus_stopped_after_session'] = stopped
+        except BaseException as error:
+            session.evidence.update(status='failed', type=type(error).__name__,
+                                    message=str(error))
+            raise
         finally:
+            if session.evidence['status'] == 'running':
+                session.evidence['status'] = results[mode]['status']
+                session.evidence['cases'][mode] = results[mode]
             session.close()
         if mode == 'reuse' and results[mode]['status'] == 'passed':
             lost_out = out / 'optional-lost-bus'
@@ -887,6 +954,12 @@ def optional_bus_cases(options, runtime, out):
                 assert lost.process.poll() == 0
                 results['borrowed-loss'] = {'status': 'passed', 'bus': failed_bus,
                     'desktop_alive_after_loss': True, 'wrapper_exit_status': 0}
+                lost.evidence['cases']['borrowed-loss'] = results['borrowed-loss']
+                lost.evidence['status'] = 'passed'
+            except BaseException as error:
+                lost.evidence.update(status='failed', type=type(error).__name__,
+                                     message=str(error))
+                raise
             finally:
                 lost.close()
     return {'status': 'passed' if all(item['status'] == 'passed' for item in results.values())

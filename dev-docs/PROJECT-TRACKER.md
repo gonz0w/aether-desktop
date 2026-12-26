@@ -80,6 +80,32 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — exercise native notification controls
+
+The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+on `codex/77-live-notification-controls` from `320c7e32a`. Exercise the
+Session panel's F6 and F7, healthy refresh, loss and replacement on
+borrowed and owned private buses and logout for PR546, PR549 and PR550.
+Use the existing Linux Xvfb walkthrough and native notification server.
+Check the help, inspect captures, run affected Go race checks, static
+checks and separate review. No installed changes or guest execution.
+
+The lead owns one disposable offline Linux container `desktop77-live`
+(two CPUs, 3 GiB RAM, 4 GiB scratch), with up to 64 MiB exported to
+`builddir/session77`. Free space was 706 GiB. Use one build and up to
+three walkthroughs with diagnosed corrections. Stop on repeated unexplained
+failure, retain compact evidence through review and remove only this
+container after export. Preserve unrelated labs.
+
+The [shared Linux checkpoint](verification/SESSION-NOTIFICATIONS-2026-12-26.md)
+passed both bus modes, F6, F5, F7, replacement, three fallback and logout
+profiles, scoped Go race checks and manual rendering. Product review
+inspected 16 captures. After correcting unfinished child reports, all
+three optional receipts agreed with the aggregate. Keep #77 open for
+remaining session and installed qualification. OS dependencies remain
+[Aether #465](https://github.com/gonz0w/Aether/issues/465) and
+[Aether #468](https://github.com/gonz0w/Aether/issues/468).
+
 ## SESSION-02 — check adapter results against the returned session status
 
 The Desktop lead continues [#77](https://github.com/gonz0w/aether-desktop/issues/77)

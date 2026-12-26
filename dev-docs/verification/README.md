@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Session notification controls](SESSION-NOTIFICATIONS-2026-12-26.md) covers native F6, F5 and F7, bus loss, replacement and logout on Linux.
+
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
 
 - [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.

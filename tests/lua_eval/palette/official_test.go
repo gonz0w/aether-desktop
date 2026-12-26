@@ -49,3 +49,19 @@ func TestOfficialInstructionLimit(t *testing.T) {
 		t.Fatalf("expected silent budget exit, got %v %q", err, output.String())
 	}
 }
+
+// These arithmetic cases depend on the official Lua version. Keep them
+// separate from the language subset shared with the Go interpreter.
+func TestOfficialNumericBranches(t *testing.T) {
+	for _, tc := range []struct{ name, source string }{
+		{"nan-limit", "for n=2, 0/0, -2 do return 'slate' end; return 'ink'"},
+		{"signed-zero", "if 1/(-0.0 - 0) < 0 then return 'ink' end; return 'slate'"},
+		{"hex-float", "if 0x1.8p2 == 6 then return 'ink' end; return 'slate'"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if p, err := proposalFor(newEngine(), tc.source, "grove", "light"); err != nil || p != "ink" {
+				t.Fatal("wrong numeric branch", p, err)
+			}
+		})
+	}
+}

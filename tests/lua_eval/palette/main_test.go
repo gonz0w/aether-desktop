@@ -113,3 +113,41 @@ func TestPaletteReplacementFrames(t *testing.T) {
 		}
 	}
 }
+
+func TestPaletteLanguageBranches(t *testing.T) {
+	const event = `{"version":1,"event":"appearance","script":"1","id":"1","palette":"grove","appearance":"light"}`
+	const reply = `{"action":"validate","id":"1","palette":"grove","script":"1","version":1}`
+	for _, tc := range []struct {
+		name, source string
+		accept       bool
+	}{
+		{"table-growth", `local p=...; local t={}
+			for i=1,64 do t[i]=p end
+			return t[64]`, true},
+		{"tail-varargs", `local function pick(n,...)
+			if n==0 then return ... end
+			return pick(n-1,...)
+		end
+		return pick(12,...)`, true},
+		{"nested-error", `local function descend(n,...)
+			if n==0 then local missing=nil; return missing+1 end
+			local value=descend(n-1,...)
+			return value
+		end
+		return descend(8,...)`, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for _, src := range []string{tc.source, "local p=...; return p"} {
+				var output bytes.Buffer
+				err := dispatch([]string{"--callback-v1"}, bytes.NewReader(replacementFrame(src, event)), &output)
+				if src == tc.source && !tc.accept {
+					if err == nil || output.Len() != 0 {
+						t.Fatal("failed rule produced output", err, output.String())
+					}
+				} else if err != nil || output.String() != reply {
+					t.Fatal("unexpected callback", err, output.String())
+				}
+			}
+		})
+	}
+}

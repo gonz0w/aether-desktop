@@ -21,8 +21,8 @@ least four scanlines. It records the vertical positions before Return.
 Return dismissed the menus and released the pointer grab. The full
 670 × 622 editor took focus. The saved Auto choice and effective
 Dark override are both visible. The launcher opacity field shows
-94 beside empty parentheses. The missing percent sign needs a
-separate correction.
+94 beside empty parentheses. This baseline precedes the
+[opacity label correction](THEME-OPACITY-2026-12-26.md).
 
 ![Full preferences editor on Slate dark](../../doc/screenshots/theme-launcher-editor.png)
 

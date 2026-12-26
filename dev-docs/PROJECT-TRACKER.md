@@ -80,6 +80,27 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — launcher opacity unit
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-opacity-unit` from `307f6d2b0`. Correct the missing unit
+seen in the launcher walkthrough. Require a readable percent label at
+the editor's 94 input, a focused Go regression, rendered comparison,
+help consistency, static checks and separate review. Preserve label
+filtering, numeric range, callbacks and settings format. No OS or
+installation work.
+
+Reuse the lead's offline `desktop75-save` within its original 30 minutes,
+two CPUs, 3 GiB RAM and 4 GiB scratch. Local receipts at
+`builddir/theme75/opacity` stay under 16 MiB through review (683 GiB
+free). Retain selected evidence. One focused regression cycle, up to
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+The [opacity regression](verification/THEME-OPACITY-2026-12-26.md)
+failed on the original label. Spelling out percent passed the settings
+package and the launcher walkthrough. The full editor displays the unit
+beside 94. Keep wider #75 coverage open.
+
 ## THEME-01 — launcher access checkpoint
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

@@ -1,6 +1,6 @@
 # This program is free software under the GNU General Public License,
 # version 2 or (at your option) any later version.
-"""Independent readback of the Go adapter's four known-good fixtures."""
+"""Independent readback of known-good Go and native fixtures."""
 
 import hashlib
 import io

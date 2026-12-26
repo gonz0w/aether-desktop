@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — shipped role contrast
+
+The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-theme-roles` from `612dc48b9`. Freeze the current colorsets
+for users reading menus, titles, panels and forms, including disabled
+items and focus marks. Check opaque roles, bootstrap parity and the
+default tint model across shipped variants. Reproduce any numerical
+failure before restoring only affected shipped token values from the
+[previous review](verification/VERIFICATION-2026-10-06-STANDARDS-THEME.md).
+Preserve Slate, personal overrides, layout, command order and defaults
+for effects. No user file, OS, toolkit or renderer changes. Require
+focused Linux policy checks, static gates and separate review. Queue
+actual nested-X pixels and interaction at the shared theme checkpoint.
+
+The lead owns offline lab `desktop75-roles` (two CPUs, 3 GiB RAM,
+4 GiB scratch through export) and `builddir/theme75/roles` logs
+(8 MiB through review, 690 GiB free). One focused regression and up
+to two diagnosed corrections. Stop on repeated unexplained failures.
+
+[Role results](verification/THEME-ROLES-2026-12-26.md) reproduced
+two light disabled menu failures under the default tint model. Restored
+only the Grove and Ink muted colors. Ten focused tests and 36 subtests
+passed. Keep #75 open. Queue actual pixels, controls, fallback and
+keyboard checks in the shared theme checkpoint. No OS dependency.
+
 ## FILE-ADVANCED-01 — R1 evaluation complete
 
 Cam deferred [all eight candidates](decisions/FILE-CANDIDATES-2026-12-26.md)

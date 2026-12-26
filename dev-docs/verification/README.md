@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Shipped theme roles](THEME-ROLES-2026-12-26.md) checks 16 controller variants and the Grove and Ink menu corrections.
+
 - [Private archive destinations](ARCHIVE-DESTINATION-2026-12-26.md) checks conflicts, disk results, cancellation and rollback.
 - [Bounded libarchive comparison](ARCHIVE-NATIVE-2026-12-26.md) records both formats, interoperability limits and process costs.
 - [libarchive inputs](ARCHIVE-INPUTS-2026-12-26.md) verifies matching packages and identifies the ZIP descriptor difference.

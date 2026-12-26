@@ -80,6 +80,42 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — freeze the R1 comparison
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-file-candidates` from `6e196b23f`. Assess the eight
+candidate groups against the current browser, identify decision gates
+and define one finite archive comparison. Verify the shared input
+and refusal cases in an isolated Go fixture. Require source checks,
+focused Linux tests, static checks and independent review. No production
+feature decision, filesystem mutation, package, UI, Aether or guest work.
+
+The lead owns offline Linux lab `desktop81-base` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/file81/baseline` logs (8 MiB, 698 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+Freeze the existing browser with no archive action as baseline.
+Compare Go 1.27.2 archive/tar and archive/zip, libarchive13t64
+3.7.2-2ubuntu0.9 and GNU tar 1.35+dfsg-3ubuntu0.4 where applicable.
+No ZIP utility is present in the lab. Use USTAR and stored ZIP for
+the common regular-file profile. Test ordered relative ASCII paths,
+payload lengths and SHA-256 content against a shared manifest before
+measuring list/create/extract. No metadata restoration. The limits are
+256 files, 100 bytes per path, eight components, 1 MiB per file and
+4 MiB total output. Refuse links, special entries, duplicate names,
+file/parent conflicts, invalid paths and size mismatches. Use empty,
+small mixed, count and byte boundaries, overflow, cancellation and
+malformed inputs. This checkpoint covers the format-independent
+manifest only. No decoder, extraction or provider is selected.
+
+The [eight candidate assessments](decisions/FILE-CANDIDATES-2026-12-26.md)
+remain proposals. The [shared fixture](verification/ARCHIVE-MANIFEST-2026-12-26.md)
+passed seven tests with 42 subtests. Next run the isolated Go USTAR and
+stored ZIP comparison against these inputs. Keep utility and libarchive
+comparisons, production decisions and #81 open.
+
 ## LUA-01 — isolate the offline build ID input
 
 Cam requested resolution of [Desktop #50](https://github.com/gonz0w/aether-desktop/issues/50)
@@ -3329,7 +3365,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | FILE-JOBS-01 | Done / #68 closed by merged PR290; finite job/UI and support coverage qualified | Second file-manager checkpoint: owned create-folder/rename/copy/move/link/trash/restore and explicit permanent-delete jobs, progress/cancel/conflict decisions and per-item/final outcomes. Define cross-filesystem, symlink, partial failure/cleanup and metadata guarantees; no silent trash-to-delete fallback or implied undo. Stage 6 after browser/action and process/ownership contracts; native filesystem plus real-X responsiveness/teardown and six-target gates. See file-manager scope. |
 | DESKTOP-ICONS-01 | Done / #64 closed by merged PR291; finite support closeout qualified | Third checkpoint: optional persistent pinboard using the qualified collection/actions, keyboard access, movable references and monitor/work-area/scale-aware placement. Removing a pin preserves its target; actual Desktop-directory mutation waits for FILE-JOBS-01. Preserve root menus, wallpaper ownership, stacking/workspaces and other desktop managers. Stage 6 after browser primitives; native real-X restart/hotplug/mixed-scale/input gates. See file-manager scope. |
 | FILE-INTEGRATION-01 | Done / #67 closed by merged PR330 | All four frozen criteria have source-bound component evidence, including 55/55 installed-service groups after Q67 D1/D2. [Q67 report](verification/VERIFICATION-2026-11-01-Q67-NOBUS.md). Final release integration remains separately owned; no later core/content or protected clipboard qualification inferred. |
-| FILE-ADVANCED-01 | P2 / deferred candidates | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
+| FILE-ADVANCED-01 | R1 / [candidate assessment](decisions/FILE-CANDIDATES-2026-12-26.md) pending decision | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
 | CONTENT-01 | P2 / [four primitive criteria qualified](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) on Linux ARM64 | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
 | RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
 | STORE-01 | P2 / active, allocator comparison, Linux Q1, six guest cost profiles and [session protection review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md) complete. Production protection, persistence and release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |

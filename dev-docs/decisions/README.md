@@ -1,5 +1,7 @@
 # Proposals and decisions
 
+- [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) assesses eight groups and defines the archive evaluation.
+
 - [R1 Lua engine and scripting limits](LUA-ENGINE-2026-12-26.md) selects Shopify/go-lua for palette validation and retains the installation gates.
 
 - [Aether Desktop](AETHER-DESKTOP-2026-12-18.md) supersedes earlier platform scope for all releases. Target x86_64 Aether OS for production and use Linux only for testing.

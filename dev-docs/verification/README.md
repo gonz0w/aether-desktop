@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Archive manifest](ARCHIVE-MANIFEST-2026-12-26.md) defines shared input bounds and format-independent controls.
+
 - [Offline Shopify build](LUA-INPUTS-2026-12-26.md) isolates the missing header and checks the original binary and reply.
 - [Shopify appearance rule](LUA-SHOPIFY-2026-12-26.md) verifies the pinned source module, editable example and provider behavior.
 - [Complete Lua worker costs](LUA-WORKER-COST-2026-12-26.md) compares launch, CPU, memory and waiting for input across both engines.

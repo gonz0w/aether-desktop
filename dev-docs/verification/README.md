@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Launcher opacity unit](THEME-OPACITY-2026-12-26.md) verifies the percent label in the full settings editor.
+
 - [Keyboard launcher route](THEME-LAUNCHER-2026-12-26.md) follows Super+Space through Appearance to the full editor.
 
 - [Saved appearance](THEME-SAVED-2026-12-26.md) covers grouped Apply, Preview, cancellation and single-setting Save.

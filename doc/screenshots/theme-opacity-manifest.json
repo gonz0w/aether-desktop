@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "bin/FvwmPrompt/internal/desktopsettings/policy.go": "f8834fa6347a3fb7a02e4d37de8cde5b30f3b80777b93d3f35398ccaef214ed4",
+    "bin/FvwmPrompt/internal/desktopsettings/policy_test.go": "9c7abc8b2cd7685603ce0fbf1a78908daa86b5b4bdd67e6ed99a750c02df8b07",
+    "tests/live_x/theme_menu_live.py": "e87bea44cffe909b7d5151e85dee03ef0d950f5e3391d15d1786bc0d96b8dce6",
+    "tests/meson.build": "da0a224af88d93b8f2e3a20e798c803e4b4eb68af1d6b4acdd9c50af630f7573",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "692eeeac4e44a51c5c4aa8e99fc09508dafcd996d2f65c7f2e80982395819a97",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "c7006e5340f5e9a63f2c4900ee3218633f2ddf214062d1a027c7b36568b8a78e",
+    "out75/modules/FvwmForm/FvwmForm": "616cb0ddd5dcdbb5e7e49e2312b4e8bf440a17e35e698da31b46eeb30f10a646",
+    "out75/modules/FvwmBacker/FvwmBacker": "aa83de027f3423ec2f0197a274460f6aec10b8379377d39f2517a4ae84601299",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8"
+  },
+  "files": {
+    "appearance": "theme-launcher-appearance.png",
+    "edit": "theme-launcher-edit.png",
+    "editor": "theme-opacity-editor.png"
+  },
+  "result": {
+    "status": "passed",
+    "palette": "slate",
+    "appearance": "dark",
+    "large_opaque": false,
+    "task": "launcher",
+    "observer_unexpected_x_errors": [],
+    "observer_retired_windows": 0,
+    "appearance_positions": [
+      395,
+      363,
+      331
+    ],
+    "captures": {
+      "appearance": "3768ad56956f969d539e570d78959fb35275b7628eea78fec5c7a4d1d24ae7f1",
+      "edit": "f9199c91fc96ad6cc10070223e191e045c2eaf8b36d36631ded953f30ba3750c",
+      "editor": "1f72256afec8f3bed856ab336e98d2a412887d06df9bc676fe2ba9f9a04aa07b"
+    },
+    "edit_positions": [
+      651,
+      619,
+      585,
+      553,
+      521,
+      489
+    ],
+    "size": [
+      670,
+      622
+    ]
+  }
+}

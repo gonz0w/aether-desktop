@@ -93,7 +93,7 @@ var registry = []Setting{
 		Minimum:     0,
 		Maximum:     100,
 		Group:       "effects",
-		Description: "Launcher opacity (%)"},
+		Description: "Launcher opacity (percent)"},
 	{Key: "wallpaper_palette",
 		Type:        "enum",
 		Default:     "follow",

@@ -13,9 +13,11 @@ Run once with --build BUILD --artifacts-dir NEW --profiles slate-dark dune-light
 classic-large. Preserve failures; one diagnosed repair is the owner's limit.
 Use --surfaces inspector bar to resume only those surfaces in a new artifact
 directory; omitted surfaces receive no fresh result from that run.
+Add --theme-states to compare rendered controls and accessible transitions.
 Generic stale/absence/scale cases reuse their separately recorded evidence.
 """
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
@@ -122,6 +124,45 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         return wait_for_predicate(label, predicate, time.monotonic() + seconds,
                                   process=core)
 
+    def render(window, phase, previous=None, minimum=3, menu=False, left=0):
+        from theme_menu_live import CONFIG, capture as save, pixels, ratio
+
+        attr = view.attributes(window)
+        assert attr and attr.map_state == 2
+
+        if menu:
+            palettes = json.loads((CONFIG / 'palettes.json').read_text())
+            colors = (palettes['dune']['light'] if profile == 'dune-light'
+                      else palettes['slate']['dark'])
+            fill, ink = (int(colors[k][1:], 16) for k in ('accent', 'on_accent'))
+            assert ratio(fill, ink) >= 4.5
+
+        def read():
+            rows = pixels(view, window, attr.width, attr.height)
+            if menu:
+                # Home can paint the highlight before its label reaches X.
+                band = [row for row in rows if row.count(fill) > attr.width // 2]
+                if len(band) < 24 or sum(row.count(ink) for row in band) < 12:
+                    return None
+            return rows
+
+        rows = bounded(phase + ' painted', read)
+        assert any(pixel != rows[0][0] for row in rows for pixel in row), phase
+        path = args.artifacts_dir / profile / (phase + '.png')
+        result.setdefault('renders', {})[phase] = {
+            'size': [attr.width, attr.height], 'sha256': save(path, rows)}
+        if previous is not None:
+            assert len(rows) == len(previous) and len(rows[0]) == len(previous[0])
+            changes = Counter((a, b) for old, new in zip(previous, rows)
+                              for a, b in zip(old[left:], new[left:]) if a != b)
+            assert changes, phase
+            (a, b), count = changes.most_common(1)[0]
+            contrast = ratio(a, b)
+            result['renders'][phase]['transition'] = {
+                'from': f'{a:06x}', 'to': f'{b:06x}', 'pixels': count, 'ratio': contrast}
+            assert count >= 12 and contrast >= minimum, (phase, count, contrast)
+        return rows
+
     def opened(title):
         window = view.wait(title)
         bounded(title + ' automatically focused', lambda: view.within(window))
@@ -174,6 +215,21 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         entry = {'entry': 'shipped Super+' + key, 'window': window,
                  'initial': snapshot(assistive, title)}
         result['surfaces'][title] = entry
+        if args.theme_states:
+            token = 'zzzznomatchzzzz'
+            type_ascii(token)
+            bounded(title + ' unmatched query', lambda: text(query) == token)
+            view.key('F3')
+            empty = assistive.wait(title, lambda t: any(
+                n.get_role() == assistive.Atspi.Role.LIST and n.get_name() == 'Matches'
+                and n.get_child_count() == 0 for n in t[2]))
+            bounded(title + ' empty publication acknowledged', palette_state)
+            assert has(assistive, query, 'FOCUSED')
+            entry['empty'] = sample(assistive, one(assistive, empty, 'LIST', 'Matches'))
+            render(window, surface + '-empty')
+            for _ in token:
+                view.key('BackSpace')
+            bounded(title + ' editable after no matches', lambda: text(query) == '')
         type_ascii(QUERY)
         bounded(title + ' native query text', lambda: text(query) == QUERY)
         activate(assistive, one(assistive, tree, 'PUSH_BUTTON', 'Filter (F3)'))
@@ -187,13 +243,26 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         listing = one(assistive, tree, 'LIST', 'Matches')
         row = listing.get_child_at_index(0)
         assert row is not None and row.get_role() == assistive.Atspi.Role.LIST_ITEM
+        if args.theme_states:
+            assert has(assistive, query, 'FOCUSED')
+            assert not has(assistive, row, 'FOCUSED')
+            query_image = render(window, surface + '-query')
         view.key('Tab')
+        if args.theme_states:
+            bounded(title + ' focus leaves query', lambda:
+                has(assistive, row, 'FOCUSED') and not has(assistive, query, 'FOCUSED'))
+            entry['before_space'] = sample(assistive, row)
+            assert not entry['before_space']['states']['SELECTED']
+            focus_image = render(window, surface + '-focus', query_image)
         view.key('space')
         bounded(title + ' actual selected focused caller row', lambda:
             has(assistive, row, 'SELECTED') and has(assistive, row, 'FOCUSED'))
         assert has(assistive, row, 'SELECTABLE')
         entry['selected'] = snapshot(assistive, title)
-        entry['capture'] = capture()
+        if args.theme_states:
+            render(window, surface + '-selected', focus_image, minimum=4.5)
+        else:
+            entry['capture'] = capture()
         before = len(desktop_commands(records))
         activate(assistive, one(assistive, tree, 'PUSH_BUTTON', 'Activate (Enter)'))
         returned(title)
@@ -215,7 +284,7 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         # This binding invokes the existing command. It makes no menu-entry claim.
         probe.command('Key F9 A 4 SendToModule FvwmDesktop inspect all')
         view.chord('F9')
-        opened(INSPECTOR)
+        inspector = opened(INSPECTOR)
 
         def inspection_page(filter_value, previous=None):
             lines = probe.snapshot()
@@ -259,6 +328,23 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         entry['filter_traversal'] = []
         assert focused.get_role() == assistive.Atspi.Role.RADIO_BUTTON
         assert focused.get_name() == 'All' and has(assistive, focused, 'CHECKED')
+        if args.theme_states:
+            original = render(inspector, 'inspector-all')
+            view.key('Tab')
+            second = focused_control(focused.path)
+            assert second.get_name() == 'Settings'
+            assert has(assistive, focused, 'CHECKED') and not has(assistive, second, 'CHECKED')
+            moved = render(inspector, 'inspector-focus', original)
+            for choice in (second, focused):
+                if choice == focused:
+                    view.chord('Tab', 'Shift_L')
+                    assert focused_control(second.path).path == focused.path
+                view.key('space')
+                bounded('exclusive ' + choice.get_name(), lambda:
+                    [n.path for n in choices if has(assistive, n, 'CHECKED')] == [choice.path]
+                    and has(assistive, choice, 'FOCUSED'))
+                if choice == second:
+                    render(inspector, 'inspector-settings', moved)
         # Choice and Input controls share native source-order Tab traversal. Observe
         # every actual focus transition instead of repairing focus on the Input.
         for step in range(16):
@@ -280,7 +366,10 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             node.get_name() == 'Filter' and text(node) == FILTER for node in tree[2]))
         opened(INSPECTOR)
         entry['applied'] = snapshot(assistive, INSPECTOR)
-        entry['capture'] = capture()
+        if args.theme_states:
+            render(view.wait(INSPECTOR), 'inspector-applied')
+        else:
+            entry['capture'] = capture()
         view.key('Escape')
         returned(INSPECTOR)
         entry['returned_focus'] = view.focus()
@@ -323,9 +412,13 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         assert has(assistive, applications, 'ENABLED')
         entry = {'entry': 'shipped Super+F6', 'keyboard_status': status,
             'focused': snapshot(assistive, 'SlateBar'),
-            'capture': capture(), 'disabled_controls': [sample(assistive, node)
+            'capture': None if args.theme_states else capture(), 'disabled_controls': [sample(assistive, node)
                 for node in tree[2] if not has(assistive, node, 'ENABLED')]}
         result['surfaces']['SlateBar'] = entry
+        if args.theme_states:
+            check_bar(assistive, tree, view, bar, bounded, render, entry)
+            evidence['checks'].append('disabled Tray refusals, target extents, bidirectional '
+                                      'bar traversal and Session menu Escape')
         # The shipped disabled button titled Tray is a command record, distinct
         # from embedded b_Tray records excluded by the optional Buttons profile.
         before = mapped_root_windows(view)
@@ -343,8 +436,59 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             'two Escape caller return')
 
 
+def check_bar(assistive, tree, view, bar, bounded, render, entry):
+    api = assistive.Atspi
+    tray = one(assistive, tree, 'PUSH_BUTTON', 'Tray')
+    assert not any(has(assistive, tray, state) for state in
+                   ('ENABLED', 'SENSITIVE', 'FOCUSABLE', 'FOCUSED'))
+    assert api.Action.get_n_actions(tray) == 1
+    assert not api.Action.do_action(tray, 0)
+    assert not api.Component.grab_focus(tray)
+    enabled = [n for n in tree[2] if has(assistive, n, 'ENABLED')]
+    assert enabled[-1].path == tree[2][-1].path
+    assert enabled[0].get_name() == 'Applications'
+    assert enabled[-1].get_name() == 'Session'
+    entry['targets'] = []
+    for node in tree[2]:
+        rect = api.Component.get_extents(node, api.CoordType.SCREEN)
+        target = [node.get_name(), rect.x, rect.y, rect.width, rect.height]
+        assert rect.width >= 24 and rect.height >= 24, target
+        assert 0 <= rect.x <= 1440 - rect.width and 0 <= rect.y <= 1200 - rect.height, target
+        if entry['targets']:
+            previous = entry['targets'][-1]
+            assert rect.x >= previous[1] + previous[3], target
+        entry['targets'].append(target)
+
+    def focused(node):
+        bounded('unique bar focus ' + node.get_name(), lambda:
+            [n.path for n in tree[2] if has(assistive, n, 'FOCUSED')] == [node.path])
+
+    focused(enabled[0])
+    first = render(bar, 'bar-applications')
+    for node in enabled[1:]:
+        view.key('Tab')
+        focused(node)
+    # Exclude the live clock and resource usage from the focus comparison.
+    assert view.attributes(bar).x == 0
+    render(bar, 'bar-session', first, left=entry['targets'][-1][1])
+    before = mapped_root_windows(view)
+    activate(assistive, enabled[-1])
+    menus = bounded('Session opens', lambda: mapped_root_windows(view) - before)
+    assert len(menus) == 1
+    view.key('Home')
+    render(next(iter(menus)), 'session-menu', menu=True)
+    view.key('Escape')
+    bounded('Session returns to bar', lambda:
+        not (mapped_root_windows(view) - before) and view.within(bar))
+    focused(enabled[-1])
+    for node in reversed(enabled[:-1]):
+        view.chord('Tab', 'Shift_L')
+        focused(node)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--theme-states', action='store_true')
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--profiles', nargs='+', choices=PROFILES,

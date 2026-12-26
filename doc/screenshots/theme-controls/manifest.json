@@ -1,0 +1,817 @@
+{
+  "inputs": {
+    "tests/live_x/native_surface_acceptance_live.py": "1db096a9b26fd4d43f9c5f2f0812406f50fd74c8b4f3f35e3acb602b19b52207",
+    "tests/live_x/native_control_continuity_live.py": "d98e3e03828ccff0de6ef59461780aa2c729f0cc400748d119ff3477dadaaf80",
+    "tests/live_x/theme_menu_live.py": "21d8231cc73afcbafac1518ff23455a15831e7acf759ff29f4dcff5eb5784c5c",
+    "tests/live_x/inspector_live.py": "1a16ae267e409c1c3e8002d653316fb5c1d84d472dbb3233a270d388ca93424e",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out75/fvwm3": "00bb194913d93281476b23369121b578f6f716ce2fc6d271a597455db490f89f",
+    "out75/modules/FvwmForm/FvwmForm": "dba8f8e2d95b1217c388625dc0364716827c24effba155012758ba5ab2d89e29",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/modules/FvwmButtons/FvwmButtons": "b67ac036daa0faa185b33ccc1bc094498968c0845abec61b8d69017e2afe9bb5",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "55a4fb76c4fd08b7dc56b3467c94f1169d7bac8d97c99e91a85ae645c78dc52b",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "b98fe6d03dd8196a7ab31fab82783b8136d5cc9c40b4b53419a422564b3f6a79"
+  },
+  "profiles": {
+    "classic-large": {
+      "frames": {
+        "palette-empty": {
+          "size": [
+            980,
+            634
+          ],
+          "sha256": "d43f16b4b652e72826c9cbc71cf552f76189b717ca8e8ea78bdac1ae3bfee861"
+        },
+        "palette-query": {
+          "size": [
+            980,
+            634
+          ],
+          "sha256": "711379618d9f595d683ae25ee3d739bb357c58f1d57019fb246eda1e21f65557"
+        },
+        "palette-focus": {
+          "size": [
+            980,
+            634
+          ],
+          "sha256": "421def9c217d23df93ee577d1343be9f24ccfec81c859d06115f2b6d4ee4b7e2",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 1942,
+            "ratio": 10.788292399481064
+          }
+        },
+        "palette-selected": {
+          "size": [
+            980,
+            634
+          ],
+          "sha256": "45e90ee43710a3104842ab06550218282a80bbd94205323120f0ad860c3b019a",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 23960,
+            "ratio": 10.788292399481064
+          }
+        },
+        "overview-empty": {
+          "size": [
+            1241,
+            739
+          ],
+          "sha256": "30f8d0cf2c6c67a05b73cece999289c59117509af4cd3da532f0123ccf072254"
+        },
+        "overview-query": {
+          "size": [
+            1241,
+            739
+          ],
+          "sha256": "5c48586a8235dca1401c652fccdf942476bf0061a711fabeaf0eed344cde6ca8"
+        },
+        "overview-focus": {
+          "size": [
+            1241,
+            739
+          ],
+          "sha256": "5906b52af5d8374efd8c7909755fa8c2ace741afa6fd97c07af418d32cd2dad5",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 2454,
+            "ratio": 10.788292399481064
+          }
+        },
+        "overview-selected": {
+          "size": [
+            1241,
+            739
+          ],
+          "sha256": "67d2cd04470dd45fe87bc47fd57d3f8b06c6710c0b30cd71b079ab2f6dfb4f62",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 30125,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-all": {
+          "size": [
+            1106,
+            559
+          ],
+          "sha256": "9f21a73fac62888f95a4e82ce1b5516b8aa92883c45bcae7bd60d7b5ab143812"
+        },
+        "inspector-focus": {
+          "size": [
+            1106,
+            559
+          ],
+          "sha256": "42db902989de820829c61c5f2835a8a2ccb3c9111d9b4a1bf3f5fc9572b01d81",
+          "transition": {
+            "from": "e5edf0",
+            "to": "26343d",
+            "pixels": 120,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-settings": {
+          "size": [
+            1106,
+            559
+          ],
+          "sha256": "2128c05102a510d942b4ff740b1f302f9fd815cd439ad7be2c8c65435a9faa45",
+          "transition": {
+            "from": "e5edf0",
+            "to": "26343d",
+            "pixels": 68,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-applied": {
+          "size": [
+            1106,
+            559
+          ],
+          "sha256": "7d95da8af12c88f51dca9e17375698d6c913c04caca0caba2480eccfde2ee245"
+        },
+        "bar-applications": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "2744bd4c42c147460180bf2b23559e91fb06940438aef3769deea2589c138b25"
+        },
+        "bar-session": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "82652fef667d96fa14d97305739b600ae19418398ed2ff471f7a5268d2f93fc7",
+          "transition": {
+            "from": "202a31",
+            "to": "e5edf0",
+            "pixels": 338,
+            "ratio": 12.320203839524467
+          }
+        },
+        "session-menu": {
+          "size": [
+            699,
+            458
+          ],
+          "sha256": "88a763d8562f27ba4b0fc04302ebfcd3780d9153349b193cc0847517f60be3a6"
+        }
+      },
+      "bar_targets": [
+        [
+          "Applications",
+          0,
+          0,
+          221,
+          36
+        ],
+        [
+          "1",
+          221,
+          0,
+          34,
+          36
+        ],
+        [
+          "2",
+          255,
+          0,
+          34,
+          36
+        ],
+        [
+          "3",
+          289,
+          0,
+          35,
+          36
+        ],
+        [
+          "4",
+          324,
+          0,
+          34,
+          36
+        ],
+        [
+          "Windows",
+          358,
+          0,
+          141,
+          36
+        ],
+        [
+          "Sat 26 Dec  23:04",
+          499,
+          0,
+          325,
+          36
+        ],
+        [
+          "Tray",
+          824,
+          0,
+          92,
+          36
+        ],
+        [
+          "CPU 5  RAM 1.8G",
+          916,
+          0,
+          276,
+          36
+        ],
+        [
+          "Slate",
+          1192,
+          0,
+          109,
+          36
+        ],
+        [
+          "Session",
+          1301,
+          0,
+          139,
+          36
+        ]
+      ],
+      "disabled": [
+        {
+          "path": "/org/a11y/atspi/accessible/n9",
+          "name": "Tray",
+          "role": 43,
+          "states": {
+            "VISIBLE": true,
+            "SHOWING": true,
+            "ENABLED": false,
+            "SENSITIVE": false,
+            "FOCUSABLE": false,
+            "FOCUSED": false,
+            "EDITABLE": false,
+            "SELECTABLE": false,
+            "SELECTED": false,
+            "CHECKED": false
+          },
+          "actions": [
+            "activate"
+          ]
+        }
+      ],
+      "checks": [
+        "Action palette: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "Window and workspace overview: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "inspector initial checked Choice focus and native Tab traversal to editable Filter; real Apply produces new completed filtered snapshot; Escape return",
+        "disabled Tray refusals, target extents, bidirectional bar traversal and Session menu Escape",
+        "shipped bar named command roles and keyboard enabled/focused states; real assistive Applications menu; two Escape caller return"
+      ],
+      "children": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "x_errors": []
+    },
+    "dune-light": {
+      "frames": {
+        "palette-empty": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "8c30e4c01c3a1927b2b97da263eed395a745a721c06dee18bfb0cc22dc59129c"
+        },
+        "palette-query": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "1d11d3df8bea1ffae57d49eeb0278e3a973a2df503d5be518f75e135a7d85462"
+        },
+        "palette-focus": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "e322f3cfc2dcd760c3aff15e6047c259ca273f8675f41c25832a62b751431a86",
+          "transition": {
+            "from": "eee5d9",
+            "to": "38302b",
+            "pixels": 1084,
+            "ratio": 10.361020267320736
+          }
+        },
+        "palette-selected": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "83a46b18563b65a356495089fd953da06b25298434336f01c908cf1ce819dfc0",
+          "transition": {
+            "from": "eee5d9",
+            "to": "38302b",
+            "pixels": 7081,
+            "ratio": 10.361020267320736
+          }
+        },
+        "overview-empty": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "88af21404ca7914237715ececb9920e9b61dfbab8831ca5df258bbfab7e32c3b"
+        },
+        "overview-query": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "774d5fdbaf4b672982eaab1e2d8e0d7efd4bd28816e7b1a264a10f2f6d79fba6"
+        },
+        "overview-focus": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "65195622a23c0f774f25166ad46618c3cc44a351d928cccd8ac299bba580ebdf",
+          "transition": {
+            "from": "eee5d9",
+            "to": "38302b",
+            "pixels": 1303,
+            "ratio": 10.361020267320736
+          }
+        },
+        "overview-selected": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "a3aa237b855524dbed8c0df55f6c3f38fb5e3727ab5f397f9e8c24ab5d882381",
+          "transition": {
+            "from": "eee5d9",
+            "to": "38302b",
+            "pixels": 8525,
+            "ratio": 10.361020267320736
+          }
+        },
+        "inspector-all": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "b4f7e7ac62cd956a298fcb83dd7d0d38ea3d93a7e5af9e582195e9118dd3738e"
+        },
+        "inspector-focus": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "7e03392214517df873d7b2473ee702105c29a5e0d23513e0c2871e7efa2b2a8f",
+          "transition": {
+            "from": "38302b",
+            "to": "eee5d9",
+            "pixels": 68,
+            "ratio": 10.361020267320736
+          }
+        },
+        "inspector-settings": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "ded65216194652e20c71eb616cccd21e95e4d0a4c94bb0f441f140910deb9aeb",
+          "transition": {
+            "from": "38302b",
+            "to": "eee5d9",
+            "pixels": 32,
+            "ratio": 10.361020267320736
+          }
+        },
+        "inspector-applied": {
+          "size": [
+            524,
+            364
+          ],
+          "sha256": "dab781416c4a76e1e84fe8666dde496d73bd675f8fa6620267f9b0955150e2a7"
+        },
+        "bar-applications": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "05ebb67ba5ce84ebf601f77f62810914f3f515c7ecff45f3f8040ad1b418d860"
+        },
+        "bar-session": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "29c76829994fa60d78bc6eae6f22c515541aaeb9b2047b99c269cf9185150722",
+          "transition": {
+            "from": "faf6ee",
+            "to": "38302b",
+            "pixels": 328,
+            "ratio": 11.98273654623892
+          }
+        },
+        "session-menu": {
+          "size": [
+            359,
+            328
+          ],
+          "sha256": "535487500dc0f50abacd7163cb9f326680628695877d606334adbbc584c83030"
+        }
+      },
+      "bar_targets": [
+        [
+          "Applications",
+          0,
+          0,
+          189,
+          36
+        ],
+        [
+          "1",
+          189,
+          0,
+          43,
+          36
+        ],
+        [
+          "2",
+          232,
+          0,
+          44,
+          36
+        ],
+        [
+          "3",
+          276,
+          0,
+          44,
+          36
+        ],
+        [
+          "4",
+          320,
+          0,
+          43,
+          36
+        ],
+        [
+          "Windows",
+          363,
+          0,
+          151,
+          36
+        ],
+        [
+          "Sat 26 Dec  23:04",
+          514,
+          0,
+          318,
+          36
+        ],
+        [
+          "Tray",
+          832,
+          0,
+          104,
+          36
+        ],
+        [
+          "CPU --  RAM 1.6G",
+          936,
+          0,
+          252,
+          36
+        ],
+        [
+          "Dune",
+          1188,
+          0,
+          118,
+          36
+        ],
+        [
+          "Session",
+          1306,
+          0,
+          134,
+          36
+        ]
+      ],
+      "disabled": [
+        {
+          "path": "/org/a11y/atspi/accessible/n9",
+          "name": "Tray",
+          "role": 43,
+          "states": {
+            "VISIBLE": true,
+            "SHOWING": true,
+            "ENABLED": false,
+            "SENSITIVE": false,
+            "FOCUSABLE": false,
+            "FOCUSED": false,
+            "EDITABLE": false,
+            "SELECTABLE": false,
+            "SELECTED": false,
+            "CHECKED": false
+          },
+          "actions": [
+            "activate"
+          ]
+        }
+      ],
+      "checks": [
+        "Action palette: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "Window and workspace overview: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "inspector initial checked Choice focus and native Tab traversal to editable Filter; real Apply produces new completed filtered snapshot; Escape return",
+        "disabled Tray refusals, target extents, bidirectional bar traversal and Session menu Escape",
+        "shipped bar named command roles and keyboard enabled/focused states; real assistive Applications menu; two Escape caller return"
+      ],
+      "children": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "x_errors": []
+    },
+    "slate-dark": {
+      "frames": {
+        "palette-empty": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "fbceb552c8b401611854a1e20c34a8757712297534eaf00afa81687aeee2aec9"
+        },
+        "palette-query": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "11e320792459b26106e5ac8b3725513a594ed45f65691d534259f2b1496bfab3"
+        },
+        "palette-focus": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "16e1c70e19f417177216390fafe4c785b9cc68b080aeb89c2b9e95d3c94c9e24",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 1084,
+            "ratio": 10.788292399481064
+          }
+        },
+        "palette-selected": {
+          "size": [
+            564,
+            413
+          ],
+          "sha256": "09c3b437ebadef6bd4cdf89e8a7682c77b20f6b04129878b215a5af49e15b2cc",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 7081,
+            "ratio": 10.788292399481064
+          }
+        },
+        "overview-empty": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "ba12ceb77769c0848970ac50bd02c7ac2da08b40f03a4cec63011692bd9a7a99"
+        },
+        "overview-query": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "35522bb5c8acf0509af1886b468515127c824cf051c310b41367f1e36030a21c"
+        },
+        "overview-focus": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "fce7881b13f5495a32bec74e680f56701585754d8c79535f0e517b1d1797a1e3",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 1303,
+            "ratio": 10.788292399481064
+          }
+        },
+        "overview-selected": {
+          "size": [
+            679,
+            492
+          ],
+          "sha256": "d75c498d5969582e6c81249d412078e05007316b4b3a242a821b18797b7810ce",
+          "transition": {
+            "from": "26343d",
+            "to": "e5edf0",
+            "pixels": 8525,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-all": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "fcf68644b71f9b2fffab11c3a8ae04a9c3ef2babf66aa3ed97c2bc85b85acfab"
+        },
+        "inspector-focus": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "8051b441e4e2b1f38ca68d3a0e8d8e8d171deb3bfe664f844dbc716e6341410e",
+          "transition": {
+            "from": "e5edf0",
+            "to": "26343d",
+            "pixels": 68,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-settings": {
+          "size": [
+            536,
+            364
+          ],
+          "sha256": "3151ff4b0685d6a95af9967e7e74267b13036b3ddffb4c21bd428019c6f967fc",
+          "transition": {
+            "from": "e5edf0",
+            "to": "26343d",
+            "pixels": 32,
+            "ratio": 10.788292399481064
+          }
+        },
+        "inspector-applied": {
+          "size": [
+            524,
+            364
+          ],
+          "sha256": "8760219237bc0302025411e55fc3ca661a6ae3611c76bd502724e3e2b83a073f"
+        },
+        "bar-applications": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "e732a0222a8f87e69db076f884fcd832e2a50c290b10c3c870337168902eae41"
+        },
+        "bar-session": {
+          "size": [
+            1440,
+            36
+          ],
+          "sha256": "25492a64cb1e51698fc22b3f3c715627a9a2b0d9388f796586e569b9048c1bdb",
+          "transition": {
+            "from": "202a31",
+            "to": "e5edf0",
+            "pixels": 328,
+            "ratio": 12.320203839524467
+          }
+        },
+        "session-menu": {
+          "size": [
+            359,
+            328
+          ],
+          "sha256": "b595259e0ffb6745883b9b38d1c6356ec43fbd8bdf69fe6967f50126b91e8eec"
+        }
+      },
+      "bar_targets": [
+        [
+          "Applications",
+          0,
+          0,
+          189,
+          36
+        ],
+        [
+          "1",
+          189,
+          0,
+          44,
+          36
+        ],
+        [
+          "2",
+          233,
+          0,
+          43,
+          36
+        ],
+        [
+          "3",
+          276,
+          0,
+          44,
+          36
+        ],
+        [
+          "4",
+          320,
+          0,
+          44,
+          36
+        ],
+        [
+          "Windows",
+          364,
+          0,
+          150,
+          36
+        ],
+        [
+          "Sat 26 Dec  23:04",
+          514,
+          0,
+          319,
+          36
+        ],
+        [
+          "Tray",
+          833,
+          0,
+          105,
+          36
+        ],
+        [
+          "CPU --  RAM 1.5G",
+          938,
+          0,
+          252,
+          36
+        ],
+        [
+          "Slate",
+          1190,
+          0,
+          116,
+          36
+        ],
+        [
+          "Session",
+          1306,
+          0,
+          134,
+          36
+        ]
+      ],
+      "disabled": [
+        {
+          "path": "/org/a11y/atspi/accessible/n9",
+          "name": "Tray",
+          "role": 43,
+          "states": {
+            "VISIBLE": true,
+            "SHOWING": true,
+            "ENABLED": false,
+            "SENSITIVE": false,
+            "FOCUSABLE": false,
+            "FOCUSED": false,
+            "EDITABLE": false,
+            "SELECTABLE": false,
+            "SELECTED": false,
+            "CHECKED": false
+          },
+          "actions": [
+            "activate"
+          ]
+        }
+      ],
+      "checks": [
+        "Action palette: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "Window and workspace overview: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+        "inspector initial checked Choice focus and native Tab traversal to editable Filter; real Apply produces new completed filtered snapshot; Escape return",
+        "disabled Tray refusals, target extents, bidirectional bar traversal and Session menu Escape",
+        "shipped bar named command roles and keyboard enabled/focused states; real assistive Applications menu; two Escape caller return"
+      ],
+      "children": {
+        "Xvfb": 0,
+        "session-bus": 0,
+        "accessibility-launcher": 0,
+        "core": 0
+      },
+      "x_errors": []
+    }
+  }
+}

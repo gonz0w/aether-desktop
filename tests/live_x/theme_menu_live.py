@@ -55,7 +55,7 @@ AddToFunc StartFunction I Module FvwmMFL
 
 
 def pixels(view, window, width, height):
-    assert 0 < width <= 1280 and 0 < height <= 1800
+    assert 0 < width <= 1440 and 0 < height <= 1800
     assert width * height <= 1280 * 900
     image = view.x.XGetImage(view.d, window, 0, 0, width, height, C.c_ulong(-1).value, 2)
     assert image

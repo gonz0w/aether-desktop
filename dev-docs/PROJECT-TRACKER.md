@@ -80,6 +80,27 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — launcher access checkpoint
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-launcher-appearance` from `edf49b691`. Verify the documented
+Super+Space binding, keyboard selection of Appearance and Edit saved
+preferences, editor focus, dismissal and unchanged private settings.
+Use shipped launcher code with isolated discovery. Require native Linux
+X captures, visual inspection, static checks and separate review.
+Exclude external app launches, personal settings, OS and installation.
+
+Reuse the lead's offline `desktop75-save` within its original 30 minutes,
+two CPUs, 3 GiB RAM and 4 GiB scratch. Local receipts under
+`builddir/theme75/launcher` are limited to 16 MiB through review
+(687 GiB free). Retain selected evidence. One focused run and up to
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+The [launcher path](verification/THEME-LAUNCHER-2026-12-26.md) passed
+on Slate dark. The full editor renders an empty pair of parentheses
+for the launcher opacity unit. Track the label separately under #75.
+Keep the other themes, real application lists and installed checks open.
+
 ## THEME-01 — saved appearance checkpoint
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

@@ -157,12 +157,19 @@ def editor_config(modules, palette, appearance, contrast):
     defaults = [line for line in (CONFIG / 'desktop.fvwm').read_text().splitlines()
                 if line.startswith(('Style * ', 'Style Slate*Form ', '*FvwmFormDefault: '))]
     assert any(line.startswith('*FvwmFormDefault: Font ') for line in defaults)
-    if contrast == 'saved':
+    if contrast in ('saved', 'launcher'):
         desktop = (CONFIG / 'desktop.fvwm').read_text().replace('\\\n', ' ')
         options = [line for line in desktop.splitlines()
                    if line.startswith(('MenuStyle * FVWM,', 'CopyMenuStyle * SlateLauncherStyle',
                                        'MenuStyle SlateLauncherStyle ItemFormat'))]
         assert len(options) == 3
+        if contrast == 'launcher':
+            commands = [line for line in desktop.splitlines() if line in (
+                'DestroyFunc SlateLauncher', 'AddToFunc SlateLauncher',
+                '+ I Menu SlateLauncherMenu Monitor c c', 'Silent Key Space A 4 SlateLauncher')]
+            assert len(commands) == 4
+            options.extend([*commands, f'*FvwmDesktop: palette {palette}',
+                            f'*FvwmDesktop: appearance {appearance}'])
         options.extend(line for line in desktop.splitlines() if line.startswith('*FvwmBacker:'))
         options.append('AddToFunc StartFunction I Module FvwmBacker')
     else:
@@ -362,6 +369,80 @@ def saved_preferences(view, rpc, state, out, result):
     assert state.read_bytes() == kept and effective('reopened', 'grove') == seen
 
 
+def launcher(view, colors, state, out, result):
+    def wait(label, predicate):
+        return wait_for_predicate(label, predicate, time.monotonic() + 8, process=view.core)
+
+    def mapped(exclude=None):
+        for w in view.children(view.client.root):
+            if w != exclude:
+                a = view.attributes(w)
+                if a and a.map_state == 2 and a.save_under and a.width > 20:
+                    return w, a.width, a.height
+        return None
+
+    def select(menu, name, steps):
+        # Count up from the end so application discovery cannot shift the route.
+        accent = int(colors['accent'][1:], 16)
+
+        def highlight():
+            rows = pixels(view, *menu)
+            fill = [y for y, row in enumerate(rows) if row.count(accent) > menu[1] // 2]
+            # A centered popup can already highlight a row under the pointer.
+            # Wait for End to reach the bottom before counting upward.
+            if len(fill) >= 4 and (max(fill) >= menu[2] - 6 if previous is None
+                                   else max(fill) < previous):
+                return min(fill), rows
+            return None
+
+        previous = None
+        for key in ['End'] + ['Up'] * steps:
+            view.key(key)
+            try:
+                previous, rows = wait(name + ' highlight ' + key, highlight)
+            except Exception:
+                capture(out / (name + '-failed.png'), pixels(view, *menu))
+                raise
+            result.setdefault(name + '_positions', []).append(previous)
+        result.setdefault('captures', {})[name] = capture(out / (name + '.png'), rows)
+
+    assert not state.exists()
+    view.pointer.motion(30, 30)
+    view.chord('space')
+    main = wait('launcher mapped', mapped)
+    wait('launcher grab', view.pointer.grabbed)
+    select(main, 'appearance', 2)
+    view.key('Right')
+    submenu = wait('appearance mapped', lambda: mapped(main[0]))
+    select(submenu, 'edit', 5)
+    view.key('Return')
+    wait('launcher dismissed', lambda: not mapped() and not view.pointer.grabbed())
+    title = 'Desktop settings'
+    editor = wait('editor opened', lambda: view.named(title))
+    wait('editor focused', lambda: view.within(editor))
+
+    def painted():
+        a = view.attributes(editor)
+        rows = pixels(view, editor, a.width, a.height)
+        counts = Counter(p for row in rows for p in row)
+        bg, fg = (int(colors[k][1:], 16) for k in ('raised', 'text'))
+        if counts[bg] > a.width * a.height // 3 and counts[fg] >= 100:
+            return rows
+        return None
+
+    rows = wait('editor painted', painted)
+    result['size'] = [len(rows[0]), len(rows)]
+    result['captures']['editor'] = capture(out / 'editor.png', rows)
+    view.key('Escape')
+    wait('editor dismissed', lambda: not view.named(title))
+    view.chord('space')
+    wait('launcher reopened', mapped)
+    wait('launcher grabbed again', view.pointer.grabbed)
+    view.key('Escape')
+    wait('launcher cancelled', lambda: not mapped() and not view.pointer.grabbed())
+    assert not state.exists()
+
+
 def run(build, directory, palette, appearance, large=False, editor=None):
     out = directory / (f'{palette}-{appearance}' + ('-large' if large else ''))
     out.mkdir(parents=True)
@@ -382,18 +463,24 @@ def run(build, directory, palette, appearance, large=False, editor=None):
             config = runtime.root / 'config'
             if editor:
                 (modules / 'FvwmForm').symlink_to(build / 'modules/FvwmForm/FvwmForm')
-                if editor == 'saved':
+                if editor in ('saved', 'launcher'):
                     (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
                 config.write_text(editor_config(modules, palette, appearance, editor))
                 if editor == 'saved':
                     result = dict(status='failed', task='saved preferences')
+                elif editor == 'launcher':
+                    result['task'] = 'launcher'
                 else:
                     result['contrast'] = editor
             else:
                 config.write_text(menu_config(modules, palette, appearance, large))
             env = runtime.environment(dict(DISPLAY=display, FVWM_USERDIR=str(user),
                 FVWMMFL_SOCKET_PATH=str(runtime.root), FVWM_DESKTOP_ROOT=str(CONFIG)))
-            if editor == 'saved':
+            if editor == 'launcher':
+                data = runtime.root / 'empty-data'
+                data.mkdir()
+                env.update(XDG_DATA_HOME=str(data), XDG_DATA_DIRS=str(data))
+            if editor in ('saved', 'launcher'):
                 # Solid backgrounds also use the private image worker.
                 env['FVWM_IMAGE_SVG_WORKER'] = str(build / 'bin/fvwm-image-svg-worker')
             core = runtime.start('core', [str(build / 'fvwm3'), '-d', display,
@@ -415,6 +502,8 @@ def run(build, directory, palette, appearance, large=False, editor=None):
             colors = json.loads((CONFIG / 'palettes.json').read_text())[palette][appearance]
             if editor == 'saved':
                 saved_preferences(view, rpc, user / 'desktop-state.json', out, result)
+            elif editor == 'launcher':
+                launcher(view, colors, user / 'desktop-state.json', out, result)
             elif editor:
                 assert not (user / 'desktop-state.json').exists()
                 exercise_editor(view, colors, out, result)
@@ -447,6 +536,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--launcher', action='store_true')
     parser.add_argument('--saved', action='store_true')
     parser.add_argument('--editor', action='store_true')
     args = parser.parse_args()
@@ -456,6 +546,9 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.launcher:
+        run(build, directory, 'slate', 'dark', editor='launcher')
+        raise SystemExit(0)
     if args.saved:
         run(build, directory, 'dune', 'light', editor='saved')
         raise SystemExit(0)

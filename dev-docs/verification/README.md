@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Keyboard launcher route](THEME-LAUNCHER-2026-12-26.md) follows Super+Space through Appearance to the full editor.
+
 - [Saved appearance](THEME-SAVED-2026-12-26.md) covers grouped Apply, Preview, cancellation and single-setting Save.
 
 - [Appearance editor](THEME-EDITOR-2026-12-26.md) covers keyboard focus, Defaults and cancellation in three themes.

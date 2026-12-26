@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Palette events and shutdown](LUA-EVENTS-2026-12-26.md) covers event bursts, validation and supervisor teardown.
 - [Palette rule replacement](LUA-RELOAD-2026-12-26.md) covers worker failure, generation changes and pending callbacks.
 
 - [Lua palette suggestions in X11](LUA-X11-2026-12-26.md) covers live settings validation and keyboard dismissal.

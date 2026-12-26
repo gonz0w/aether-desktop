@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — coalesce palette events and shut down workers
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-palette-events` from `0729f8315`. Bound pending appearance
+events across rule replacement and drain both supervisors on explicit
+shutdown. Require focused Linux race and worker checks, static checks
+and independent review. No installed subscription, UI change, automatic
+execution, engine adoption or OS work. Native limits remain with
+[Aether #481](https://github.com/gonz0w/Aether/issues/481).
+
+The lead owns offline Linux lab `desktop50-events` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/events` logs (8 MiB, 698 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [event checkpoint](verification/LUA-EVENTS-2026-12-26.md) passed.
+Thirteen host tests under race detection covered coalescing, rule
+replacement, shutdown and validation through the settings provider.
+Next compare the candidate engines against the remaining #50 acceptance
+criteria before selecting an installed runtime. Keep #50 open.
+
 ## LUA-01 — replace a palette rule without losing working callbacks
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

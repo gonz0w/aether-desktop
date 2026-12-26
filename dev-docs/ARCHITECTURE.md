@@ -90,6 +90,10 @@ runs a [disposable test worker](../tests/lua_eval/palette) off the owner loop.
 A separate [replacement check](verification/LUA-RELOAD-2026-12-26.md)
 executes trusted candidate source on synthetic inputs. Only a successful
 check can retire the current rule and publish the copied source.
+The [event owner](../bin/FvwmPrompt/internal/desktopcontroller/palette_events.go)
+retains only the latest validated observation while a retired callback
+drains. [Shutdown](verification/LUA-EVENTS-2026-12-26.md) cancels both
+supervisors and signals when both have finished.
 Engine adoption and installed startup remain queued.
 
 | Area | Source entry points | Responsibility |

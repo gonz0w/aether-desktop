@@ -466,6 +466,11 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         panel = opened(title)
         status = one(assistive, tree, 'LABEL', 'No session owner (direct/external login).')
         assert has(assistive, status, 'SHOWING')
+        labels = [n.get_name() for n in tree[2] if n.get_role() == assistive.Atspi.Role.LABEL]
+        assert not any(label.endswith(('...', '…')) for label in labels), labels
+        assert 'Session request unavailable. Apps still run.' in labels, labels
+        assert 'Poweroff: session owner unavailable' in labels, labels
+        result['session_labels'] = labels
         for name in ('Close', 'Refresh', 'Settings'):
             button = one(assistive, tree, 'PUSH_BUTTON', name)
             assert has(assistive, button, 'ENABLED')
@@ -515,7 +520,7 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
                 for node in tree[2] if not has(assistive, node, 'ENABLED')]}
         result['surfaces']['SlateBar'] = entry
         if args.theme_states:
-            check_bar(assistive, tree, view, bar, bounded, render, entry)
+            check_bar(assistive, tree, view, bar, bounded, render, entry, profile)
             evidence['checks'].append('disabled Tray refusals, target extents, bidirectional '
                                       'bar traversal and Session menu Escape')
         # The shipped disabled button titled Tray is a command record, distinct
@@ -535,7 +540,7 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             'two Escape caller return')
 
 
-def check_bar(assistive, tree, view, bar, bounded, render, entry):
+def check_bar(assistive, tree, view, bar, bounded, render, entry, profile):
     api = assistive.Atspi
     tray = one(assistive, tree, 'PUSH_BUTTON', 'Tray')
     assert not any(has(assistive, tray, state) for state in
@@ -582,7 +587,10 @@ def check_bar(assistive, tree, view, bar, bounded, render, entry):
     menus = bounded('Session opens', lambda: mapped_root_windows(view) - before)
     assert len(menus) == 1
     view.key('Home')
-    render(next(iter(menus)), 'session-menu', menu=True)
+    menu = next(iter(menus))
+    rows = render(menu, 'session-menu', menu=True)
+    if profile in matrix.PROFILES:
+        matrix.session_navigation(view, menu, rows, profile, bounded, entry)
     view.key('Escape')
     bounded('Session returns to bar', lambda:
         not (mapped_root_windows(view) - before) and view.within(bar))

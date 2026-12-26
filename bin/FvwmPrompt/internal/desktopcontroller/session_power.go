@@ -142,10 +142,27 @@ func (d *Controller) sessionProviderRows() []string {
 	}
 	rows := []string{fmt.Sprintf("Power: saved %v; live %s", d.saved["session_power"], provider)}
 	for _, action := range []string{"poweroff", "reboot", "suspend", "lock"} {
-		rows = append(rows, title(action)+": "+d.sessionAction(action).detail)
+		rows = append(rows, title(action)+": "+sessionPanelActionDetail(d.sessionAction(action).detail))
 	}
 	return rows
 }
+
+// Preserve full provider reasons outside the fixed-width UI projection.
+func sessionPanelActionDetail(detail string) string {
+	switch detail {
+	case "unavailable: session owner unobserved":
+		return "session owner unavailable"
+	case "unavailable: policy handshake pending":
+		return "waiting for settings confirmation"
+	case "Refresh before retry; protection unconfirmed":
+		return "Refresh first, protection unconfirmed"
+	case "inhibited (challenge-inhibitor-blocked)":
+		return "inhibited, authentication required"
+	default:
+		return detail
+	}
+}
+
 func (d *Controller) sessionControlsIdentity() string {
 	text := ""
 	for _, action := range []string{"lock", "poweroff", "reboot"} {
@@ -177,7 +194,7 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 				command = "SendToModule FvwmDesktop confirm " + action
 			}
 		}
-		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + view.detail), command})
+		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + sessionPanelActionDetail(view.detail)), command})
 	}
 	probe := "Greyed"
 	if d.session.snapshot != nil {

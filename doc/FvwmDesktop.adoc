@@ -1094,6 +1094,8 @@ its callback identity.
   owner is already known. If an expected owner is unavailable, use Refresh to
   retry the observation. A direct or external login reports no session owner.
   Refresh does not create a replacement bus or automatically retry an action.
+  If the status request is unavailable, the panel explains that applications
+  keep running.
 * *Settings* (F2) opens the four-key saved session editor. Apply (F3) saves;
   Defaults (F2) changes only its draft; Cancel leaves preferences unchanged.
 * *Test notification* (F6) sends fixed plain text to an existing server when

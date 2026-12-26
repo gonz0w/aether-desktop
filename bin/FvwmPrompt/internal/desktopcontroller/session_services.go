@@ -182,7 +182,7 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 		return errors.New("Desktop service is busy; no session request was sent")
 	}
 	d.session.work = &sessionWork{verb: verb, config: cfg, record: record}
-	d.session.message = "Session request pending; readiness is unconfirmed."
+	d.session.message = "Session request pending. Please wait."
 	d.showSession()
 	return nil
 }
@@ -228,7 +228,7 @@ func (d *Controller) finishSessionRequest(result job) {
 				d.sessionSettingsChanged(false)
 			}
 		}
-		d.session.message = "Session request unavailable; desktop and applications remain running."
+		d.session.message = "Session request unavailable. Apps still run."
 		if sessionPowerWork(work.verb) {
 			d.session.message = "Provider outcome unknown. No retry."
 			if !uncertain {
@@ -236,7 +236,7 @@ func (d *Controller) finishSessionRequest(result job) {
 			}
 		}
 		if work.verb == "configure" {
-			d.session.message = "Preferences saved; live application unavailable. Refresh to retry."
+			d.session.message = "Saved. Live changes unconfirmed. Refresh."
 		}
 		if work.verb == "notify" || work.verb == "notify-failure" {
 			fallback = "Notification unavailable; this local notice is the fallback."
@@ -294,7 +294,7 @@ func (d *Controller) finishSessionRequest(result job) {
 	if valid && d.session.configure && (work.verb != "configure" || work.config != d.requestedSessionConfig()) {
 		d.session.configure = false
 		if err := d.startSessionRequest("configure", nil); err != nil {
-			d.session.message = "Preferences saved; live application unavailable. Refresh to retry."
+			d.session.message = "Saved. Live changes unconfirmed. Refresh."
 		} else {
 			// The pending panel is already reconciled. A NeverFocus fallback
 			// must follow it so the panel cannot cover the new notice.
@@ -318,7 +318,7 @@ func (d *Controller) startSessionPanel() error {
 	d.emit("Style SlateSessionPanelForm FPGrabFocus, FPReleaseFocus")
 	if d.session.work == nil {
 		if err := d.startSessionRequest("status", nil); err != nil {
-			d.session.message = "Session owner unavailable; desktop remains usable."
+			d.session.message = "Session owner unavailable. Apps keep running."
 		} else {
 			return d.fatal // startSessionRequest published the pending view.
 		}

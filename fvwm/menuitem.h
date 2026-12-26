@@ -59,6 +59,8 @@ typedef struct MenuItem
 	char *label[MAX_MENU_ITEM_LABELS];
 	/* width of label[i] */
 	int label_offset[MAX_MENU_ITEM_LABELS];
+	/* Space before the first label, fixed during menu layout. */
+	int disabled_gap;
 	/* strlen(label[i]) */
 	int label_strlen[MAX_MENU_ITEM_LABELS];
 

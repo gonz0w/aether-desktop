@@ -103,6 +103,17 @@ sample. The first matrix preserved the complete Studio 20 selection but
 counted text as gaps even with full-width scanlines. Preserve the patch,
 failed frames and logs. Pause populated execution at its limit.
 
+Cam authorized one revised populated matrix after the checkpoint.
+Resume from `704c46ac7` in the same bounded lab. Use the outside
+highlight edges and same-frame foreground. Retain the earlier failed
+samples. Stop on failure without another matrix.
+
+The [revised matrix](verification/THEME-POPULATED-2026-12-26.md)
+passed the 20-entry control and all 32 paged profiles. No launch
+marker, saved state or unexpected observer X errors. Keep #75 open
+for short-screen continuation, longer localized names, remaining
+interaction states and installed acceptance. No OS dependency found.
+
 ## THEME-01 — selection paint at fractional scales
 
 Desktop lead owns the independent #75 scaling check on
@@ -116,8 +127,7 @@ Stop on an unexplained result. Keep populated evidence separate.
 
 [Both paint layers](verification/THEME-SCALE-2026-12-26.md#selection-paint)
 appeared within the existing deadline. All 32 scale profiles passed.
-All 64 frames matched retained hashes. The populated check remains
-paused independently. No product change or installed qualification.
+All 64 frames matched retained hashes. The populated check resumed separately above. No product change or installed qualification.
 
 ## THEME-01 — launcher startup publication
 

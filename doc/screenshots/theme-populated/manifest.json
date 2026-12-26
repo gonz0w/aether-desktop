@@ -1,0 +1,1191 @@
+{
+  "inputs": {
+    "tests/live_x/theme_menu_live.py": "82fb73f4e6aecf059463da70bbadc858828e0d1b2c4751633c5d3bd2c480b2b0",
+    "tests/live_x/native_module_proxy.py": "69c62e01d9d54b748928fc090781296377d8b910ac054a85dae576ec592c9c12",
+    "tests/live_x/native_bindings_live.py": "98faaf7884c56f60ff813aa354595e25fc6a730005dcd6060be87e3603ce1fa9",
+    "tests/meson.build": "0fa3a2e7e1a5a44c98eb88c4cf80e89c7bffe8d7f5feaa9dccaebcbd5efd8c90",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "3175a9b78b2422d34b7294d9c85a3532e9b2bef122630f2363a83907b273e3a8",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "9f9252f0ac5b3210054a4e00efd7cf0203ab79fc987d33a40203b2a208bf3b7f",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "06e4b2270dcafecdbd21ec66374db7c5341c4da89340390d75c91855fd36eb36"
+  },
+  "profiles": {
+    "flat-slate-dark-q4": {
+      "entries": 20,
+      "pages": [
+        {
+          "image": "flat-slate-dark-q4-SlateLauncherMenu.png",
+          "menu": "SlateLauncherMenu",
+          "size": [
+            309,
+            1066
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "d790ab18c573ac2bbfe91c71782afea01b1d9863c119610aaa705b6bc2032ee0",
+          "normal_ratio": 12.78359933413528
+        }
+      ]
+    },
+    "dune-dark-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-dark-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "241d2313287a6d88b8c508c603e1a41e8c8613afcbf7179cb9a99da88bad5d9f",
+          "normal_ratio": 12.638641422049373
+        },
+        {
+          "image": "dune-dark-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 5.788516760354683,
+          "sha256": "5b8875961181a9a620deac1675b99df71b98e708fe7ff7d55f681e7beef14314"
+        }
+      ]
+    },
+    "dune-light-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-light-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "539998d33dbb31853cfe1ddae55e849d89dac90580193ae96cf8905022a99a13",
+          "normal_ratio": 10.549441639125495
+        },
+        {
+          "image": "dune-light-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 5.162132479683242,
+          "sha256": "fe51bbf951956cc22cb732f69891dfd857d67e53a1b46b25a7ae81ed16b888c6"
+        }
+      ]
+    },
+    "grove-dark-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-dark-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "7fc08dd85b185532aa932de4f75e51c4dc27a3d124b195ad6fdd53f8088a1820",
+          "normal_ratio": 11.797937414634795
+        },
+        {
+          "image": "grove-dark-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 6.221627145840619,
+          "sha256": "9b462ad71d3df0dbf8fc937b42c837a4c2b0b6adf6cb3f07d45f39ccde825aaa"
+        }
+      ]
+    },
+    "grove-light-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-light-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "026dbc51e7958625100ad9063affb6b1f36f9c418f2d06f1746ba196d1f5053e",
+          "normal_ratio": 9.755686771854288
+        },
+        {
+          "image": "grove-light-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 5.207076689924615,
+          "sha256": "43de91f01671dcef42d589c8e4ee965e98252e57b0a94ecce65345dcbd8c37ed"
+        }
+      ]
+    },
+    "ink-dark-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-dark-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "4febdf8642ad65067749f3f9a2d9b3a1b50422e7f1bcfb54b53f9a994c47d5f3",
+          "normal_ratio": 12.307733631004776
+        },
+        {
+          "image": "ink-dark-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 6.465430611061973,
+          "sha256": "93728ceeed3c5f74327a429ee6aab437369e950154cc6f92f7ef159a50deed79"
+        }
+      ]
+    },
+    "ink-light-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-light-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "717fe18624d23df77a7600d81eb436dc95577b44bf2b114cadc1c21fd8934074",
+          "normal_ratio": 9.558539397970291
+        },
+        {
+          "image": "ink-light-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.597349170617256,
+          "sha256": "82bebff73750c0669416d4520b10f65189422e41e6291cebca7f3bb2ac438701"
+        }
+      ]
+    },
+    "slate-dark-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-dark-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "d88678fd8b7d7ad3f452209ca59d97cc704e389c7769f34e24ca030b644420af",
+          "normal_ratio": 12.78359933413528
+        },
+        {
+          "image": "slate-dark-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 5.672697832419346,
+          "sha256": "055496efad2b6da24c3309d9f0b478dc3e7f35432850caaa8cee2492ac97416a"
+        }
+      ]
+    },
+    "slate-light-q4": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-light-q4-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            183,
+            680
+          ],
+          "band": [
+            647,
+            678
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "54a3c0df8663b6c324da44f0d2b979f68d007c05965de89802378c6b2232d557",
+          "normal_ratio": 10.620525675290365
+        },
+        {
+          "image": "slate-light-q4-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            183,
+            72
+          ],
+          "band": [
+            39,
+            70
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 5.115508319689899,
+          "sha256": "4c0a62f66e758f8d3556916f2544afb2d030274fbfb51ee2611691d3f36d6791"
+        }
+      ]
+    },
+    "dune-dark-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-dark-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "0f5530eb327a2262e852a1b3debf58b8def960c228376bc085a54d7b91ad8d7e",
+          "normal_ratio": 12.638641422049373
+        },
+        {
+          "image": "dune-dark-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 5.788516760354683,
+          "sha256": "5b8114b41a294794c1096150b19ffd45a759357ba63b04d51eba2bd550f23ac5"
+        }
+      ]
+    },
+    "dune-light-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-light-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "5749ce15d77e67e00b54c9962df38689b96eaaffee4e2e3393f183a8fd0e5598",
+          "normal_ratio": 10.549441639125495
+        },
+        {
+          "image": "dune-light-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 5.162132479683242,
+          "sha256": "32a8cbdd676a3f14e9f1fadb3a5a53d0fec6453054e87512428c7407bf1a22c1"
+        }
+      ]
+    },
+    "grove-dark-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-dark-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "906ffcc5a06be45c6db4b6d9ee48ce0816b5441e9e975bfe8a99ef4e13253745",
+          "normal_ratio": 11.797937414634795
+        },
+        {
+          "image": "grove-dark-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 6.221627145840619,
+          "sha256": "643df9b5022d83e81c981aeace8a3e900e9d984f70192c37da2f67cd5505d49c"
+        }
+      ]
+    },
+    "grove-light-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-light-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "2afb47f34b9e26b77f3796a9015f258a2d252a0a470bbcf8ac5ac336d9d91892",
+          "normal_ratio": 9.755686771854288
+        },
+        {
+          "image": "grove-light-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 5.207076689924615,
+          "sha256": "46abaed8cf4633a550c41eb6081dde5eda188e493398694cf91a151f4f723c7b"
+        }
+      ]
+    },
+    "ink-dark-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-dark-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "3d158447d465ffae870b3cd8e9c9c47675635d0fda96b7baa328ac5866620af2",
+          "normal_ratio": 12.307733631004776
+        },
+        {
+          "image": "ink-dark-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 6.465430611061973,
+          "sha256": "03fe9cb770e99a1e08bd1e1539f3586daf15285fb8d54ef94701205864218c51"
+        }
+      ]
+    },
+    "ink-light-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-light-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "e988b9fa6f1fedaccaa65715e8955e1d1d428f7d0701e192ec3936fea1adf603",
+          "normal_ratio": 9.558539397970291
+        },
+        {
+          "image": "ink-light-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.597349170617256,
+          "sha256": "5a93030662b6c02a498de643710c1cee860e0132acce4f464c81229743bdfa22"
+        }
+      ]
+    },
+    "slate-dark-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-dark-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "21a97b0b797ece734606a2be2fd09dd604a0bc0fdee28daa73d5faad00e215b7",
+          "normal_ratio": 12.78359933413528
+        },
+        {
+          "image": "slate-dark-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 5.672697832419346,
+          "sha256": "0bb88bfcd82d446341a307f31754ab36322e30c0094707f2f9a6b799d8635f8b"
+        }
+      ]
+    },
+    "slate-light-q5": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-light-q5-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            231,
+            785
+          ],
+          "band": [
+            747,
+            783
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "c39e08ecf21328177fe3632aabfdd518a0794fc22f2372b69bf742b9b60b3bac",
+          "normal_ratio": 10.620525675290365
+        },
+        {
+          "image": "slate-light-q5-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            231,
+            82
+          ],
+          "band": [
+            44,
+            80
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 5.115508319689899,
+          "sha256": "e819e17f772d2319b4286b76736b5a90875d087988de0972fe46f4216bac2298"
+        }
+      ]
+    },
+    "dune-dark-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-dark-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "4393bd303d98b3c0fd221b18dbff452047dccd4cfe0f1cd37c62852b53f556e2",
+          "normal_ratio": 12.638641422049373
+        },
+        {
+          "image": "dune-dark-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "defc65bf8a25b7a17a72a13d2aa3a7ef5e915b59777e017a97c09ef030c60336"
+        }
+      ]
+    },
+    "dune-light-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-light-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "ab3490e11ecb7fecd68757bba02bf2ec3914fdcfc1fb9f05250ffd8f1fd79d0a",
+          "normal_ratio": 10.549441639125495
+        },
+        {
+          "image": "dune-light-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "9f7bd5a40451ebf8128fb79207fa3d895ad0ad21004de1a8fd61837a4de84b2a"
+        }
+      ]
+    },
+    "grove-dark-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-dark-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "aa9e9aeaf64c89eb3e364eb3cc9052ab176127059ad9ef190b95a1ea3d758d5a",
+          "normal_ratio": 11.797937414634795
+        },
+        {
+          "image": "grove-dark-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "6e21320ab0a6efa125f355e2c1d222f800469619f09a7590ddff93f11cccb69f"
+        }
+      ]
+    },
+    "grove-light-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-light-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "f5ba2c886f23c5e8d04865f570efd0b555922433e1ee76763562d74a222c087c",
+          "normal_ratio": 9.755686771854288
+        },
+        {
+          "image": "grove-light-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "205d50af8e36702507585ec1a74c60b2841cdb9da828551df18447de725b793f"
+        }
+      ]
+    },
+    "ink-dark-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-dark-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "1e1ee9a7e8e8d5fd718cca30f55e4766584bd8d6a012f79efb2cb989b4f83abb",
+          "normal_ratio": 12.307733631004776
+        },
+        {
+          "image": "ink-dark-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "3515ccbc02c4794d3384edea7c5a44d4562525bf06526f61554dd0b48aa03f77"
+        }
+      ]
+    },
+    "ink-light-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-light-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "9089cb2b000f7c3ba8769af80377731a227538be792f6a3c9a3b4fa1c4d88595",
+          "normal_ratio": 9.558539397970291
+        },
+        {
+          "image": "ink-light-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "7e03d069c49360acce94e7e57176a7e02158d016851c2e769369ea80cc386c9b"
+        }
+      ]
+    },
+    "slate-dark-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-dark-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "33de24e71eae51ff877dda1d2463d1a148cc13ea92b91c7a5e2f6912e8f45f2b",
+          "normal_ratio": 12.78359933413528
+        },
+        {
+          "image": "slate-dark-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "d83696dd84ef5ebb1829ce115c93b12ca7ef811162f976e2aa926a647711431d"
+        }
+      ]
+    },
+    "slate-light-q6": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-light-q6-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            274,
+            850
+          ],
+          "band": [
+            808,
+            847
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "c1ffca7ee1675e67925c304faef953d574bb819af9f55e23c9e1dca670bd6222",
+          "normal_ratio": 10.620525675290365
+        },
+        {
+          "image": "slate-light-q6-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            274,
+            90
+          ],
+          "band": [
+            48,
+            87
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "b034471857c19d6cea8f34f1f0a3967c5f57edc26a503593c13c8886da09587a"
+        }
+      ]
+    },
+    "dune-dark-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-dark-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "4c76b05fe15a4a3256b5f61f14f5d1497aa144e1b06f00969682e5052d63590f",
+          "normal_ratio": 12.638641422049373
+        },
+        {
+          "image": "dune-dark-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 6.934119372988389,
+          "fill_ratio": 6.590373416264814,
+          "sha256": "e97240596c74fa7ca26410ca73e62b4aa382d28daa27c15f397139f0eeca841d"
+        }
+      ]
+    },
+    "dune-light-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "dune-light-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "4a2bb900566e3835bc35b0d718b6ad82c17ee27b9a2f18fb9964c8a1b6599a5d",
+          "normal_ratio": 10.549441639125495
+        },
+        {
+          "image": "dune-light-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 6.00750275229465,
+          "fill_ratio": 4.906539845377335,
+          "sha256": "ddb206a00809119a7efc474dfcf2fec4ac32d51355af3105bf8c02b8ffb4c474"
+        }
+      ]
+    },
+    "grove-dark-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-dark-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "a5b16194f1ab4b41fdb4a5f91c5d27d9b3fba39b94510ed67df707f93f8a978f",
+          "normal_ratio": 11.797937414634795
+        },
+        {
+          "image": "grove-dark-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 8.172008490732818,
+          "fill_ratio": 7.34281504424032,
+          "sha256": "6dbfefba7740176c12fb4189092dbcf17f4e13e480d04b04f18cdfa3d441df11"
+        }
+      ]
+    },
+    "grove-light-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "grove-light-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "7c1bcc10126f355b4642e1a4f0701ea7b26a504f280bb6cc08074dce107f69f7",
+          "normal_ratio": 9.755686771854288
+        },
+        {
+          "image": "grove-light-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 6.020723833564123,
+          "fill_ratio": 4.956356475640876,
+          "sha256": "7899a2cf0757944ab5b0ec914311444765085c667ac7c176b6481a48cad55d13"
+        }
+      ]
+    },
+    "ink-dark-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-dark-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "98e5915c8f5616c06cdc76c82c15833bdf784e368b654564d94fe7cd5ec5c06f",
+          "normal_ratio": 12.307733631004776
+        },
+        {
+          "image": "ink-dark-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 8.224961731891169,
+          "fill_ratio": 7.546928040635144,
+          "sha256": "b760d5eaf29658f659b302f5d89f0fed257a315131114ac3be8cae2f0d264948"
+        }
+      ]
+    },
+    "ink-light-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "ink-light-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "3a04d74984c5fc46cb98996243b455cb9441e3929c51d84954adde04a0a0f1c8",
+          "normal_ratio": 9.558539397970291
+        },
+        {
+          "image": "ink-light-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 6.385495586014771,
+          "fill_ratio": 5.311657247915226,
+          "sha256": "069e4302299b91436cf6e6aa4fb3a015783fe4ef0283e05b89df9f88349a1aaa"
+        }
+      ]
+    },
+    "slate-dark-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-dark-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "bd1cfce61629cb7209ca46a4763ee82f86c2c9e502b0a7fe1ea9da2916403ca1",
+          "normal_ratio": 12.78359933413528
+        },
+        {
+          "image": "slate-dark-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 7.081778770840406,
+          "fill_ratio": 6.51436038147439,
+          "sha256": "0455aa1707387de4a04c5c60e7edd217d8a6207f871be10103879a62b8e664f7"
+        }
+      ]
+    },
+    "slate-light-q8": {
+      "entries": 21,
+      "pages": [
+        {
+          "image": "slate-light-q8-SlateApps0.png",
+          "menu": "SlateApps0",
+          "size": [
+            362,
+            1039
+          ],
+          "band": [
+            988,
+            1036
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "512b814285d914bc7c5c4baaefb109b12722d6edb23ff9d436e0881ed30ac588",
+          "normal_ratio": 10.620525675290365
+        },
+        {
+          "image": "slate-light-q8-SlateApps1.png",
+          "menu": "SlateApps1",
+          "size": [
+            362,
+            108
+          ],
+          "band": [
+            57,
+            105
+          ],
+          "selected_ratio": 5.891925163399908,
+          "fill_ratio": 4.878623754120145,
+          "sha256": "377109b9982d353c745b4bd8572dadc069dc1a53f9c5d56b038f8eefe67617e8"
+        }
+      ]
+    }
+  }
+}

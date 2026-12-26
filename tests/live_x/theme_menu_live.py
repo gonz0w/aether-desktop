@@ -55,7 +55,8 @@ AddToFunc StartFunction I Module FvwmMFL
 
 
 def pixels(view, window, width, height):
-    assert 0 < width <= 1280 and 0 < height <= 900
+    assert 0 < width <= 1280 and 0 < height <= 1800
+    assert width * height <= 1280 * 900
     image = view.x.XGetImage(view.d, window, 0, 0, width, height, C.c_ulong(-1).value, 2)
     assert image
     try:
@@ -539,6 +540,93 @@ def launcher(view, colors, state, out, result):
     assert not state.exists()
 
 
+def populated_launcher(view, colors, gate, out, result, names):
+    from native_bindings_live import menu_rows
+
+    def wait(label, predicate):
+        return wait_for_predicate(label, predicate, time.monotonic() + 6, process=view.core)
+
+    def mapped(exclude=None):
+        for w in view.children(view.client.root):
+            if w != exclude:
+                a = view.attributes(w)
+                if a and a.map_state == 2 and a.save_under and a.width > 20:
+                    return w, a.width, a.height
+
+    # Check discovery order and page membership before exercising the menus.
+    root = 'SlateLauncherMenu'
+    pages = [root] if len(names) == 20 else ['SlateApps0', 'SlateApps1']
+    if pages != [root]:
+        links = [c for c in menu_rows(gate, root) if ' Popup SlateApps' in c]
+        assert links == [f'AddToMenu {root} "{names[i * 20]} ..." Popup {page}'
+                         for i, page in enumerate(pages)], links
+    actions = [c for page in pages for c in menu_rows(gate, page) if ' launch-bound ' in c]
+    assert len(actions) == len(names), actions
+    for i, (action, name) in enumerate(zip(actions, names)):
+        prefix = f'AddToMenu {pages[i // 20]} "{name}" SendToModule FvwmDesktop launch-bound '
+        assert action.startswith(prefix), action
+        assert action.endswith(f' {i}'), action
+
+    result['entries'] = len(names)
+    result['pages'] = []
+    accent, active, text = (int(colors[k][1:], 16) for k in ('accent', 'on_accent', 'text'))
+    for index, page in enumerate(pages):
+        view.pointer.motion(30, 30)
+        view.chord('space')
+        main = wait('populated launcher', mapped)
+        wait('launcher grabbed', view.pointer.grabbed)
+        view.key('Home')
+        menu = main
+        if page != root:
+            if index:
+                view.key('Down')
+            view.key('Right')
+            menu = wait(page, lambda: mapped(main[0]))
+            view.key('End')
+
+        def highlighted():
+            # Submenu glyphs can start inside the first eight columns.
+            # Measure the whole row and retain that same frame for review.
+            rows = pixels(view, *menu)
+            band = [y for y, row in enumerate(rows) if row.count(accent) > menu[1] // 2]
+            if not band:
+                return None
+            top, bottom = band[0], band[-1]
+            # Letters can cover most of a scanline inside the selection.
+            # Use its outside edges and wait for the text in this frame.
+            if page == root:
+                if top >= menu[2] // 10:
+                    return None
+            elif bottom < menu[2] - 6:
+                return None
+            if any(active in row for row in rows[top:bottom + 1]):
+                return (top, bottom), rows
+
+        (top, bottom), rows = wait('application highlight', highlighted)
+        digest = capture(out / (page + '.png'), rows)
+        selected = Counter(p for row in rows[top:bottom + 1] for p in row)
+        assert selected.most_common(1)[0][0] == accent and selected[active]
+        height = bottom - top + 1
+        assert height >= 6 * result['scale_quarters'], height
+        # Distinguish the full page from the last single entry.
+        if page != root:
+            assert (menu[2] > 20 * height) == (index == 0)
+        normal = rows[bottom + 1:] if page == root else rows[:top]
+        bg = Counter(p for row in normal for p in row).most_common(1)[0][0]
+        sample = dict(menu=page, size=menu[1:], band=[top, bottom],
+                      selected_ratio=ratio(active, accent), fill_ratio=ratio(accent, bg),
+                      sha256=digest)
+        assert sample['selected_ratio'] >= 4.5 and sample['fill_ratio'] >= 3, sample
+        if index == 0:
+            assert any(text in row for row in normal)
+            sample['normal_ratio'] = ratio(text, bg)
+            assert sample['normal_ratio'] >= 4.5
+            result['size'] = menu[1:]
+        result['pages'].append(sample)
+        view.key('Escape')
+        wait('application list dismissed', lambda: not mapped() and not view.pointer.grabbed())
+
+
 def early_launcher(view, control, gate, out, result):
     def wait(label, predicate):
         return wait_for_predicate(label, predicate, time.monotonic() + 6, process=view.core)
@@ -577,10 +665,10 @@ def early_launcher(view, control, gate, out, result):
     wait('early launcher dismissed', lambda: not menus() and not view.pointer.grabbed())
 
 
-def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None, startup=False):
+def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None, startup=False, entries=0):
     if quarters:
         directory = directory / f'q{quarters}'
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
     if profile:
         density, transparent = profile
         directory = directory / (density + ('-tinted' if transparent else '-opaque'))
@@ -589,6 +677,8 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
     out.mkdir(parents=True)
     result = dict(status='failed', palette=palette, appearance=appearance, large_opaque=large)
     screen = '1280x900x24' if editor else '800x600x24'
+    if entries:
+        screen = '2560x1800x24'
     with HarnessRuntime(prefix='theme75-') as runtime:
         core = errors = client = None
         gate = runtime.root / 'gate'
@@ -602,21 +692,25 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
             modules.mkdir()
             (modules / 'FvwmMFL').symlink_to(build / 'modules/FvwmMFL/FvwmMFL')
             desktop = build / 'bin/FvwmPrompt/FvwmDesktop'
-            if startup:
+            if startup or entries:
                 gate.mkdir()
                 script = modules / 'FvwmDesktop'
                 script.write_text('#!/bin/sh\nexec ' + shlex.join([
-                    sys.executable, str(Path(__file__).resolve()), '--proxy',
+                    sys.executable, str(Path(__file__).resolve()), '--proxy' if startup else '--record',
                     str(desktop), str(gate)]) + ' "$@"\n')
                 script.chmod(0o700)
             else:
                 (modules / 'FvwmDesktop').symlink_to(desktop)
             config = runtime.root / 'config'
+            scale = ''
+            if quarters:
+                factor = f'{quarters / 4:g}'
+                scale = f'MonitorScaleFallback {factor}\nMonitorScale "screen" {factor}\n'
             if editor:
                 (modules / 'FvwmForm').symlink_to(build / 'modules/FvwmForm/FvwmForm')
                 if editor in ('saved', 'launcher'):
                     (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
-                body = editor_config(modules, palette, appearance, editor)
+                body = scale + editor_config(modules, palette, appearance, editor)
                 if startup:
                     shipped = (CONFIG / 'desktop.fvwm').read_text()
                     body += shipped[shipped.index('DestroyMenu SlateLauncherMenu'):
@@ -633,16 +727,21 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                 else:
                     result['contrast'] = editor
             else:
-                scale = ''
-                if quarters:
-                    factor = f'{quarters / 4:g}'
-                    scale = f'MonitorScaleFallback {factor}\nMonitorScale "screen" {factor}\n'
                 config.write_text(scale + menu_config(modules, palette, appearance, large))
             env = runtime.environment(dict(DISPLAY=display, FVWM_USERDIR=str(user),
                 FVWMMFL_SOCKET_PATH=str(runtime.root), FVWM_DESKTOP_ROOT=str(CONFIG)))
             if editor == 'launcher':
-                data = runtime.root / 'empty-data'
+                data = runtime.root / ('populated-data' if entries else 'empty-data')
                 data.mkdir()
+                if entries:
+                    apps = data / 'applications'
+                    apps.mkdir()
+                    marker = runtime.root / 'unexpected-launch'
+                    names = [f'Studio {i:02d} – Project notes' for i in range(1, entries + 1)]
+                    for i in reversed(range(entries)):
+                        (apps / f'app-{i}.desktop').write_text(
+                            '[Desktop Entry]\nType=Application\nName=' + names[i] +
+                            '\nExec=/usr/bin/touch ' + str(marker) + '\n')
                 env.update(XDG_DATA_HOME=str(data), XDG_DATA_DIRS=str(data))
             if editor in ('saved', 'launcher'):
                 # Solid backgrounds also use the private image worker.
@@ -695,7 +794,11 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                     root = pixels(view, client.root, 1, 1)[0][0]
                     result['root'] = f'#{root:06x}'
                     assert result['root'] == colors['background'], result
-                launcher(view, colors, user / 'desktop-state.json', out, result)
+                if entries:
+                    populated_launcher(view, colors, gate, out, result, names)
+                    assert not marker.exists() and not (user / 'desktop-state.json').exists()
+                else:
+                    launcher(view, colors, user / 'desktop-state.json', out, result)
                 if startup:
                     # While discovery completes the previous menu includes
                     # one extra disabled pending row above the fixed entries.
@@ -737,10 +840,12 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['--proxy']:
+    if sys.argv[1:2] in (['--proxy'], ['--record']):
         from native_module_proxy import module_proxy
-        raise SystemExit(module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:], pause_launcher=True))
+        raise SystemExit(module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:],
+                                      pause_launcher=sys.argv[1] == '--proxy'))
     parser = argparse.ArgumentParser()
+    parser.add_argument('--populated', action='store_true')
     parser.add_argument('--startup', action='store_true')
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
@@ -756,6 +861,17 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.populated:
+        run(build, directory / 'flat', 'slate', 'dark', editor='launcher', entries=20, quarters=4)
+        for palette in ('slate', 'dune', 'grove', 'ink'):
+            for appearance in ('light', 'dark'):
+                previous = (0, 0)
+                for quarters in (4, 5, 6, 8):
+                    size = run(build, directory, palette, appearance, editor='launcher',
+                               entries=21, quarters=quarters)
+                    assert all(a < b for a, b in zip(previous, size)), (previous, size)
+                    previous = size
+        raise SystemExit(0)
     if args.startup:
         run(build, directory, 'slate', 'dark', editor='launcher', startup=True)
         raise SystemExit(0)

@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — supervised GNU tar
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-gnu-tar` from `9c8941442`. Compare the pinned GNU tar
+utility on the [frozen fixtures](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
+Require bounded supervised processes, exact manifests, independent
+readback, refusal and deadline tests, repeated costs, local static
+gates and separate review. Private synthetic creation inputs only.
+Exclude filesystem extraction, user archives, product changes,
+installation and OS work.
+
+The lead owns offline Linux lab `desktop81-tar` (two CPUs, 3 GiB RAM,
+4 GiB scratch, retire after export) and `builddir/file81/tar` logs
+(8 MiB through review, 694 GiB free). One focused checkpoint with
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+[GNU tar results](verification/ARCHIVE-TAR-2026-12-26.md) cover
+18 tests, 113 subtests and 80 process samples. All four fixtures
+passed in both directions. Ordered identities and extraction boundaries
+still require a separate parser. Keep #81 open. Next qualify matching
+libarchive development and runtime inputs for the same fixtures.
+The installed package inventory lacks the runtime in this Linux lab.
+
 ## FILE-ADVANCED-01 — compare isolated Go archive adapters
 
 The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)

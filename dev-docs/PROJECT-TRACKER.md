@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — appearance editor checkpoint
+
+The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-appearance-editor` from `68ddf0f5b`. Check keyboard
+entry, visible labels, focus, cancellation and unchanged appearance
+preferences in the real settings editor. Compare normal and high
+contrast, with unmodified shipped Form defaults. Require native
+captures, source checks and separate review. Exclude changes to
+personal preferences, installation, OS work and broader acceptance.
+
+Reuse the lead's offline `desktop75-menu` lab through export within
+the same two CPUs, 3 GiB RAM and 4 GiB scratch. Bound local receipts
+at `builddir/theme75/editor` to 16 MiB through review (690 GiB free).
+Retain selected evidence. One focused check and two diagnosed
+corrections. Stop on repeated unexplained failure.
+
+The [editor check](verification/THEME-EDITOR-2026-12-26.md) passed on
+three Linux Xvfb profiles after correcting a window ID assumption.
+Focus followed the replacement Form. Escape left no settings file and
+each reopened capture matched its original. Keep #75 open for remaining
+controls, saved changes, other surfaces and target acceptance.
+
 ## THEME-01 — rendered menu checkpoint
 
 The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

@@ -1,0 +1,91 @@
+{
+  "inputs": {
+    "tests/live_x/theme_menu_live.py": "91e979b29ade5390964b5e88476dd16bd1ef6e5e79c2af30e0db1fa93dca1f43",
+    "tests/meson.build": "ac7d92627a36296e71df057a4afceb2d34e310843abe564be686e00ad3a13777",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "91490e9a781bd5352ebf6e21c120d700b30db28d66b48b58d2b5eed0f280437b",
+    "out75/modules/FvwmForm/FvwmForm": "616cb0ddd5dcdbb5e7e49e2312b4e8bf440a17e35e698da31b46eeb30f10a646"
+  },
+  "profiles": {
+    "dune-light": {
+      "status": "passed",
+      "palette": "dune",
+      "appearance": "light",
+      "large_opaque": false,
+      "contrast": "normal",
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "size": [
+        641,
+        331
+      ],
+      "solid": [
+        182827,
+        832
+      ],
+      "initial": "50091281e6ff77f555ccdbedd22dc811074152bb99a7e4c7d9cecc17cafcb1ca",
+      "reused_xid": true,
+      "reopened": "50091281e6ff77f555ccdbedd22dc811074152bb99a7e4c7d9cecc17cafcb1ca",
+      "keyboard": "F9, F2, Escape, F9, Escape",
+      "background": "#eee5d9",
+      "foreground": "#38302b",
+      "ratio": 10.361020267320736,
+      "file": "theme-editor-dune-light.png"
+    },
+    "ink-light": {
+      "status": "passed",
+      "palette": "ink",
+      "appearance": "light",
+      "large_opaque": false,
+      "contrast": "high",
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "size": [
+        641,
+        331
+      ],
+      "solid": [
+        182997,
+        826
+      ],
+      "initial": "0bbbadb2d6f39d17bd16dde0c8e59233d154ea1779eb973461d21dec65d381d1",
+      "reused_xid": true,
+      "reopened": "0bbbadb2d6f39d17bd16dde0c8e59233d154ea1779eb973461d21dec65d381d1",
+      "keyboard": "F9, F2, Escape, F9, Escape",
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "ratio": 21.0,
+      "file": "theme-editor-ink-light.png"
+    },
+    "slate-dark": {
+      "status": "passed",
+      "palette": "slate",
+      "appearance": "dark",
+      "large_opaque": false,
+      "contrast": "normal",
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "size": [
+        641,
+        331
+      ],
+      "solid": [
+        182891,
+        834
+      ],
+      "initial": "fbc38fa6c82f73069ee571d731a522f667db65a85be011efd71bfcd85202ce4a",
+      "reused_xid": true,
+      "reopened": "fbc38fa6c82f73069ee571d731a522f667db65a85be011efd71bfcd85202ce4a",
+      "keyboard": "F9, F2, Escape, F9, Escape",
+      "background": "#26343d",
+      "foreground": "#e5edf0",
+      "ratio": 10.788292399481064,
+      "file": "theme-editor-slate-dark.png"
+    }
+  }
+}

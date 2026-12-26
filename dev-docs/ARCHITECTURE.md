@@ -99,7 +99,10 @@ uses a shared Go protocol with either Shopify or an opt-in official Lua
 adapter. Only the disposable test module uses the `officiallua` build tag.
 The [snapshot checks](verification/LUA-SNAPSHOT-2026-12-26.md) cover both
 workers after reviewing upstream interpreter corrections.
-Engine adoption and installed startup remain queued.
+The [Shopify decision](decisions/LUA-ENGINE-2026-12-26.md) pins the isolated
+module. The [example driver](../tests/lua_eval/palette/try_palette/main.go)
+uses synthetic identities and the shared ticket policy without dispatching
+IPC. Installed startup remains disabled.
 
 | Area | Source entry points | Responsibility |
 | --- | --- | --- |

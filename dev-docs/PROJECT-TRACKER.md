@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — pin Shopify and check a configurable appearance rule
+
+Cam selected Shopify/go-lua on December 26 for [Desktop #50](https://github.com/gonz0w/aether-desktop/issues/50).
+The Desktop lead owns `codex/50-shopify-policy` from `c9c80aaad`.
+Record the decision, isolate the pinned module, and let a former
+FvwmPerl user edit an appearance mapping and verify the resulting
+proposal without changing settings. Exercise the actual example,
+invalid replacement and recovery through the provider. Require offline
+module checks, host race coverage, source and guide walkthrough, static
+checks and independent review. No installed activation, new UI, package
+edits, guest or OS work. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+owns native limits.
+
+The lead owns offline lab `desktop50-policy` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/policy` (8 MiB, 694 GiB free).
+Retain receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [source workflow](verification/LUA-SHOPIFY-2026-12-26.md) passed all
+twelve combinations, rejected a bad replacement and recovered with
+unchanged provider state. Next verify the selected worker's offline
+dependency closure and packaging inputs before installed integration.
+Keep #50 open.
+
 ## LUA-01 — propose an engine and an R1 scripting boundary
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
@@ -93,10 +118,7 @@ tracks native worker limits.
 
 The [engine proposal](decisions/LUA-ENGINE-PROPOSAL-2026-12-26.md)
 recommends Shopify `91a00493ef08` with synchronous validation only.
-Cam's choice of engine and language limits remains pending. Keep
-installed adoption blocked. Independent Desktop work can verify the
-configurable palette example and its failure cases in the isolated
-harness without changing the installed dependency set.
+Cam subsequently [selected Shopify](decisions/LUA-ENGINE-2026-12-26.md).
 
 ## LUA-01 — measure the disposable palette workers
 
@@ -3079,7 +3101,7 @@ adds Go transport/utility fixtures alongside stage 3 PROMPT-01, incremental
 RUNTIME-GO-01/UTIL-01 ports between existing checkpoints, and qualified desktop
 helper replacement plus COMPAT-02 Perl retirement in stage 5 before dependent
 stage 6 services. LUA-01's isolated scripting host and primitive surfaces follow qualified
-CFG/IPC/collection contracts; engine selection remains open. The 2026-10-23
+CFG/IPC/collection contracts. [Shopify is selected](decisions/LUA-ENGINE-2026-12-26.md). The 2026-10-23
 [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md) keeps
 these general migrations in Later under the existing feature handoff.
 TOOLING-GO-01 follows runtime qualification separately; adopted Python build/test
@@ -3167,8 +3189,7 @@ All six children move to milestone 05 / P2, retaining stage 05 ownership.
 #180 is natively blocked by #179; #42 is blocked by #179 and LUA-01 #50 for the
 selected scripting migration handoff. No general feature dependency is added.
 #23 retains remaining Python runtime ports; #55 owns remaining first-party tools
-and whole-build/test interpreter closure. #50 compares Go-hosted and official
-native Lua before engine adoption. #48 compares cJSON/yyjson on actual workloads;
+and whole-build/test interpreter closure. #50 selected Shopify after comparing the two workers. #48 compares cJSON/yyjson on actual workloads;
 #46 may compare LunaSVG separately, with no renderer replacement implied.
 No dependency removal or performance/security improvement is claimed by this
 planning checkpoint. [Roadmap verification](verification/DEPENDENCY-PLANNING-2026-10-23.md)
@@ -3238,7 +3259,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | COMPAT-02 | P2 / full Perl retirement approved; Later #180 and #179/#50 handoffs; implementation queued | User explicitly requests Perl out of the future runtime install, superseding optional default-preserving packaging. Inventory and retire FvwmPerl/perllib/Perl-only tooling with precise compatibility/migration notices, updated install/manifests/references and qualified Go utility/Lua selected-use-case handoffs. No transparent translation of arbitrary Perl or deletion of user configs; preserve unrelated FVWM/Script configuration and update native producers/consumers together. Stage 5 retirement gate; see [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | UTIL-01 | P2 / utility-family port milestone locally qualified | [Xlock checkpoint](verification/VERIFICATION-2026-10-12-XLOCK-PORT.md), [directory checkpoint](verification/VERIFICATION-2026-10-12-DIRECTORY-PORT.md) and [converter checkpoint](verification/VERIFICATION-2026-10-12-CONVERTER-PORT.md) install Go when enabled and retain disabled-Go Perl. The converter preserves ordinary heuristic bytes with finite input/reference work and atomic private outputs. [Consumer classification](verification/RECONCILIATION-2026-10-12-UTILITY-CONSUMERS.md) separates the installed Script FIFO example, development cursor generator, optional status recipes and full XDG provider/frontend. The [Script example checkpoint](verification/VERIFICATION-2026-10-12-SCRIPT-COM-PORT.md) qualifies stdlib Go/paired selection, bounded owned FIFOs, staged and actual native widget checks. Copied explicit Perl invocations remain usable. The [full XDG provider/frontend fixture checkpoint](verification/VERIFICATION-2026-10-12-XDG-FIXTURES.md) now passes across six targets; its [inactive input-policy foundation](verification/VERIFICATION-2026-10-12-XDG-POLICY.md) is qualified at `d33f`, with [discovery/preference policy](verification/VERIFICATION-2026-10-12-XDG-DISCOVERY.md) qualified at `9337` and [ordered allocation](verification/VERIFICATION-2026-10-12-XDG-ALLOCATION.md) at `be8e`; the [full coordinated Go provider/native Form port](verification/VERIFICATION-2026-10-12-XDG-PORT.md) is now locally qualified and adopted at `04c1`. COMPAT-02 retirement remains a separate stage5 gate. This supersedes earlier Python port recommendations. Preserve applicable configured behavior. See [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | RUNTIME-GO-01 | P2 / M2 handoff accepted; broader release gates separate | M2.1–M2.10 merged through PR203; Cam explicitly accepts the accumulated M2 session evidence and documented limits on 2026-10-25 and authorizes M3. M2.8 refreshes current interpreter-free installed execution, adds identity/all-thread/PSS startup sampling and complete private kernel CPU/charged-peak/wakeup observations for one Linux profile. Higher Go wakeups and overlapping CPU ranges remain visible; no tuning follows. M2.9 adds eight fixed discovery/search/files rounds and observes eight natural resident GC cycles (largest first+final clock sum 2.7 ms in TCG); no worst-case/worker/native-CPU pause claim. M2.10 adds selected native ARM64 instruction execution proof and three installed session passes on AppleHV Linux; owner acceptance is now complete and broader native/hardware/release gates stay separate. GitHub #23 retains its closure. [Native acceptance subset](verification/VERIFICATION-2026-10-25-M2-NATIVE-ACCEPTANCE.md), [acceptance handoff](verification/VERIFICATION-2026-10-24-M2-SESSION-WORKLOAD.md), [session observations](verification/VERIFICATION-2026-10-24-M2-SESSION-ACCEPTANCE.md), [platform handoff](verification/VERIFICATION-2026-10-24-M2-PLATFORM-HANDOFF.md), [utility baseline](verification/VERIFICATION-2026-10-23-M1-RUNTIME-BASELINE.md), [scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
-| LUA-01 | P2 / Later; engine selection open | Deliver isolated Lua policies and Perl migration examples over shared typed primitives. Compare preferred Shopify/go-lua with official native Lua; decide version/coroutines, exact IDs, reload/shutdown and resource limits before adoption. No VM/blocking work in the C core; preserve FvwmScript. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
+| LUA-01 | R1 / [Shopify selected](decisions/LUA-ENGINE-2026-12-26.md) | Deliver isolated synchronous palette validation and a Perl migration example. Native limits and installation remain open. No VM/blocking work in the C core; preserve FvwmScript. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
 | TOOLING-GO-01 | P2 / Later, child #182 in validation | Remove owned Python/Perl build/docs/metadata/artwork/test/maintenance tools in bounded parity groups after runtime qualification. Keep coverage and provenance. [R1 retains Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Distinguish installed runtime, owned tooling and whole-build/test interpreter closure. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md). |
 | GEN-01 | P2 / modern runtime and developer wrapper locally adopted | Four related stories preserve grammar/token rules and normal generator-free builds. Frozen2514 passes eight clean compiler profiles/1816 standard entries,120 staged code identities,48 affected installed-module fixtures on four default BSD servers, optional232/212 suites and15 scoped sanitizer checks. All24 affected developer-tool checks pass; ten wider inventory errors from absent Git are retained separately. The original candidate Clang colorset timeout remains unexplained; unchanged control/retry and fresh full production suite pass at original deadlines. No configuration migration. [Report](verification/VERIFICATION-2026-10-11-PARSER-ADOPTION.md). |
 | PORT-01 | P2 / In progress | [#52 package inventory](#port-01--first-aether-package-inventory) freezes the offline x86_64 Aether package manifest, checks installed files, dependencies, licenses and upgrade behavior and supplies [OS #246](https://github.com/gonz0w/Aether/issues/246). |

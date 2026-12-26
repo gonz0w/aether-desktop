@@ -13,8 +13,7 @@ An [installed headless trial](https://github.com/gonz0w/Aether/issues/415) passe
 release qualification remain open.
 
 Our [roadmap](dev-docs/GITHUB-ROADMAP.md#integrated-workstation) brings Zsh,
-OpenZFS and native packages together. You should be able to work offline,
-delegate selected tasks to agents and take over at any time.
+OpenZFS and native packages together. Work offline, delegate tasks and retain control.
 
 - [Session controls](doc/FvwmDesktop.adoc),
   scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).
@@ -24,6 +23,7 @@ delegate selected tasks to agents and take over at any time.
 - [Optional notifications and history](doc/development-preview.md#native-notifications).
 - [Component editors](doc/development-preview.md#independent-component-settings-in-progress)
   and [application preferences](doc/FvwmDesktop.adoc#_application_preferences).
+- [Lua appearance example](doc/examples/lua/appearance.adoc) for Linux testing only.
 - [Theme reload](doc/development-preview.md#live-theme-color-reload-in-progress)
   and [source inspection](doc/development-preview.md#theme-definition-provenance-in-progress).
 - [Verified R1 IPC contracts](dev-docs/verification/VERIFICATION-2026-12-13-INSTALLED-CONTRACTS.md),

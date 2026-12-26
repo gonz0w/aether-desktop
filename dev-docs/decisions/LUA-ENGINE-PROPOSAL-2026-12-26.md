@@ -1,6 +1,7 @@
 # Proposed R1 Lua engine and scripting limits
 
-**Pending owner decision for [Desktop #50](https://github.com/gonz0w/aether-desktop/issues/50).**
+Historical proposal for [Desktop #50](https://github.com/gonz0w/aether-desktop/issues/50).
+Cam [selected Shopify](LUA-ENGINE-2026-12-26.md) on December 26, 2026.
 Use Shopify/go-lua at
 [91a00493ef08bdb8d3fd0d21ab137dd5ca7bca5d](https://github.com/Shopify/go-lua/tree/91a00493ef08bdb8d3fd0d21ab137dd5ca7bca5d)
 for the first integration candidate. Limit R1 to an explicitly selected

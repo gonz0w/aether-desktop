@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Lua source and instruction limits](LUA-SOURCE-2026-12-26.md) checks parser pressure and protected calls.
+
 - [Disposable Lua worker](LUA-DISPOSABLE-2026-12-26.md) covers real palette callbacks, cancellation and cleanup on Linux.
 
 - [Palette proposal validation](LUA-PALETTE-2026-12-26.md) covers cancellation, stale replies and settings IPC.

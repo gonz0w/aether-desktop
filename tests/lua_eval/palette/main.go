@@ -15,6 +15,8 @@ import (
 	"io"
 	"os"
 	"strconv"
+	"strings"
+	"unicode/utf8"
 
 	lua "github.com/Shopify/go-lua"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
@@ -32,7 +34,29 @@ func counter(value any) (string, bool) {
 	return text, err == nil && number != 0 && strconv.FormatUint(number, 10) == text
 }
 
-func run() error {
+const (
+	sourceLimit      = 4096
+	instructionLimit = 1000
+	budgetExit       = 70
+)
+
+var errSource = errors.New("invalid worker source")
+
+// compile leaves exactly one unexecuted chunk on a fresh worker state.
+// These are byte limits for the fixed probe, not a VM heap allowance.
+func compile(state *lua.State, source string) error {
+	if len(source) == 0 || len(source) > sourceLimit || !utf8.ValidString(source) ||
+		strings.IndexByte(source, 0) >= 0 || source[0] == 0x1b {
+		return errSource
+	}
+	if err := lua.LoadBuffer(state, source, "palette", "t"); err != nil ||
+		state.Top() != 1 || !state.IsFunction(1) {
+		return errSource
+	}
+	return nil
+}
+
+func run(state *lua.State, source string) error {
 	data, err := io.ReadAll(io.LimitReader(os.Stdin, desktopsettings.PaletteMessageLimit+1))
 	if err != nil || len(data) > desktopsettings.PaletteMessageLimit {
 		return errors.New("invalid worker event")
@@ -49,17 +73,18 @@ func run() error {
 	if !validID || !validScript || paletteErr != nil || appearanceErr != nil {
 		return errors.New("invalid worker event")
 	}
-	state := lua.NewState()
-	if err := lua.LoadBuffer(state, workload, "palette", "t"); err != nil || state.Top() != 1 || !state.IsFunction(1) {
-		return errors.New("invalid worker source")
+	if err := compile(state, source); err != nil {
+		return err
 	}
 	// The fixed callback receives only enum strings and no opened libraries.
 	state.PushString(palette.(string))
 	state.PushString(appearance.(string))
-	lua.SetDebugHook(state, func(s *lua.State, _ lua.Debug) {
-		s.PushString("instruction budget exceeded")
-		s.Error()
-	}, lua.MaskCount, 1000)
+	// A Lua error can be caught by a protected call. This process owns
+	// just one callback and no persistent resources. Stop before any
+	// reply can be emitted and let the supervisor reap the worker.
+	lua.SetDebugHook(state, func(*lua.State, lua.Debug) {
+		os.Exit(budgetExit)
+	}, lua.MaskCount, instructionLimit)
 	err = state.ProtectedCall(2, 1, 0)
 	lua.SetDebugHook(state, nil, 0, 0)
 	if err != nil || state.Top() != 1 || state.TypeOf(1) != lua.TypeString {
@@ -89,7 +114,7 @@ func main() {
 		fmt.Fprintln(os.Stderr, "palette worker takes no arguments")
 		os.Exit(1)
 	}
-	if run() != nil {
+	if run(lua.NewState(), workload) != nil {
 		fmt.Fprintln(os.Stderr, "palette worker failed")
 		os.Exit(1)
 	}

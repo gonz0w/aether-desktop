@@ -1043,9 +1043,10 @@ press F10 to confirm that owner's history, or Escape to return without
 clearing. Escape in the main window closes the manager.
 
 Unavailable actions are omitted from the window. Disabled, locked,
-unknown-lock and unavailable owners remain explicit; Refresh and Close still
-work. A page can be empty even when later configured slots contain items. An
-empty page with more slots shows a hint to press F2 for the next page.
+unknown-lock and unavailable owners remain explicit. While a history action
+is pending, Close remains available and Refresh returns when its outcome
+arrives. A page can be empty even when later configured slots contain items.
+An empty page with more slots shows a hint to press F2 for the next page.
 Metadata is a point-in-time observation. A stale reference, stale session or
 changed owner is refused. Press F5 to refresh before another action. Closing or
 replacing a page retires its callbacks. Failed or uncertain mutations are not

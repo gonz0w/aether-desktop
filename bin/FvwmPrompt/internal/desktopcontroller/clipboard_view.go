@@ -208,13 +208,20 @@ func (d *Controller) closeClipboardView() {
 	d.emit("DestroyModuleConfig " + clipboardForm + ":*")
 }
 
+// A replacement view may wait for an older action before its first read.
+// Only the submitting view needs to preserve that action's result.
+func (d *Controller) clipboardActionPending() bool {
+	view, work := d.clipboardView.view, d.clipboardView.work
+	return view != nil && work != nil && work.view == view.id && work.action != nil
+}
+
 func (d *Controller) refreshClipboardView(offset uint64, action *clipboard.Request) error {
 	view := d.clipboardView.view
 	if view == nil || d.closed || !d.ready || offset > 4096 {
 		return errors.New("Clipboard view is unavailable")
 	}
 	if d.clipboardView.work != nil {
-		if action != nil {
+		if action != nil || d.clipboardActionPending() {
 			return errors.New("Clipboard request pending; no action sent")
 		}
 		view.wantRefresh = true
@@ -523,7 +530,10 @@ func (d *Controller) showClipboardView() {
 	closeCommand := "CloseCommand SendToModule FvwmDesktop clipboard-control " + view.token + " close"
 	lines := []string{`Title "Clipboard history metadata"`, "Colorset 0", "ItemColorset 12", closeCommand,
 		"Line left", `Text "Clipboard text and previews are not shown."`}
-	if view.limits {
+	if d.clipboardActionPending() {
+		lines = append(lines, "Line left", "Text "+quote(view.message),
+			"Line left", `Button continue "Close (Esc)" ^[`, callback+"close")
+	} else if view.limits {
 		l := view.caps.Limits
 		for _, line := range []string{
 			"History limits",

@@ -82,6 +82,39 @@ def ratio(a, b):
     return (high + .05) / (low + .05)
 
 
+def pointer_targets(view, control, open_menu, closed, wait, first, last, accent, result):
+    # Probe opposite corners of a centered 24-unit square on both actions.
+    # Alternate rows so a stale highlight cannot confirm the next hit.
+    side = result['scale_quarters'] * 6
+    bands = []
+    for rows in (first, last):
+        fill = [y for y, row in enumerate(rows) if row.count(accent) > len(row) // 2]
+        assert fill and max(fill) - min(fill) + 1 >= side, fill
+        bands.append((min(fill), max(fill)))
+    result['highlight_bands'] = bands
+    menu = open_menu()
+    window, width, height = menu
+    a = view.attributes(window)
+    assert a and (width, height) == tuple(result['size']) and width >= side
+    x = a.x + (width - side) // 2
+    for offset in (0, side - 1):
+        for index in (1, 0):
+            top, bottom = bands[index]
+            y = a.y + (top + bottom + 1 - side) // 2
+            view.pointer.motion(x + offset, y + offset)
+
+            def selected():
+                rows = pixels(view, *menu)
+                return all(rows[i].count(accent) > width // 2 for i in (top, bottom))
+
+            wait('pointer highlight', selected)
+    view.pointer.button(True)
+    view.pointer.button(False)
+    control.expect_echo('role-first')
+    closed()
+    result['pointer_square_px'] = side
+
+
 def exercise(view, control, colors, out, result):
     def wait(label, predicate):
         return wait_for_predicate(label, predicate, time.monotonic() + 5, process=view.core)
@@ -148,6 +181,8 @@ def exercise(view, control, colors, out, result):
         expected = bytes.fromhex(colors['surface'][1:])
         actual = bytes.fromhex(result['normal']['background'][1:])
         assert all(abs(a - e * .94) <= 2 for a, e in zip(actual, expected)), result
+    if 'scale_quarters' in result:
+        pointer_targets(view, control, open_menu, closed, wait, first, last, accent, result)
     del result['row_colors']
 
 
@@ -443,7 +478,10 @@ def launcher(view, colors, state, out, result):
     assert not state.exists()
 
 
-def run(build, directory, palette, appearance, large=False, editor=None):
+def run(build, directory, palette, appearance, large=False, editor=None, quarters=None):
+    if quarters:
+        directory = directory / f'q{quarters}'
+        directory.mkdir(exist_ok=True)
     out = directory / (f'{palette}-{appearance}' + ('-large' if large else ''))
     out.mkdir(parents=True)
     result = dict(status='failed', palette=palette, appearance=appearance, large_opaque=large)
@@ -473,7 +511,11 @@ def run(build, directory, palette, appearance, large=False, editor=None):
                 else:
                     result['contrast'] = editor
             else:
-                config.write_text(menu_config(modules, palette, appearance, large))
+                scale = ''
+                if quarters:
+                    factor = f'{quarters / 4:g}'
+                    scale = f'MonitorScaleFallback {factor}\nMonitorScale "screen" {factor}\n'
+                config.write_text(scale + menu_config(modules, palette, appearance, large))
             env = runtime.environment(dict(DISPLAY=display, FVWM_USERDIR=str(user),
                 FVWMMFL_SOCKET_PATH=str(runtime.root), FVWM_DESKTOP_ROOT=str(CONFIG)))
             if editor == 'launcher':
@@ -493,6 +535,11 @@ def run(build, directory, palette, appearance, large=False, editor=None):
             control, rpc = channels
             control.send(b'set echo\n')
             control.echo('theme-ready')
+            if quarters:
+                rpc.send(request_frame('scale', resource='workspaces'))
+                monitor, = reply(rpc, 'scale')['monitors']
+                result['scale_quarters'] = monitor['scale_quarters']
+                assert result['scale_quarters'] == quarters, monitor
             before = observe(rpc, 'before')
             if editor != 'saved':
                 assert (before['palette'], before['appearance']) == (palette, appearance)
@@ -536,6 +583,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--scales', action='store_true')
     parser.add_argument('--launcher', action='store_true')
     parser.add_argument('--saved', action='store_true')
     parser.add_argument('--editor', action='store_true')
@@ -546,6 +594,15 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.scales:
+        for palette in ('slate', 'dune', 'grove', 'ink'):
+            for appearance in ('light', 'dark'):
+                previous = (0, 0)
+                for quarters in (4, 5, 6, 8):
+                    size = run(build, directory, palette, appearance, quarters=quarters)
+                    assert all(a < b for a, b in zip(previous, size)), (previous, size)
+                    previous = size
+        raise SystemExit(0)
     if args.launcher:
         run(build, directory, 'slate', 'dark', editor='launcher')
         raise SystemExit(0)

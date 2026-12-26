@@ -57,10 +57,10 @@ func TestSessionPowerMenuAndPanelSharePerActionProjection(t *testing.T) {
 			}
 			menu := d.sessionMenu()
 			row := menu.Rows[3] // shared fixed order: lock, poweroff, reboot, suspend
-			if !strings.Contains(row[0], sessionPanelText("Poweroff: "+view.detail)) || (row[1] != "Greyed") != view.allowed {
+			if !strings.Contains(row[0], sessionPanelText("Poweroff: "+sessionPanelActionDetail(view.detail))) || (row[1] != "Greyed") != view.allowed {
 				t.Fatal("menu diverged from action projection", menu)
 			}
-			if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, "Poweroff: "+view.detail) || !strings.Contains(rows, "secure readiness unconfirmed") {
+			if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, "Poweroff: "+sessionPanelActionDetail(view.detail)) || !strings.Contains(rows, "secure readiness unconfirmed") {
 				t.Fatal("panel diverged", rows)
 			}
 		})

@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — Session explanations and disabled cues
+
+Desktop lead owns #75's two #607 follow-ups in one PR. Users need
+complete unavailable Session explanations and a visible disabled
+menu cue in high contrast. Preserve action policy, translation,
+keyboard order, focus return and configuration. Verify the affected
+Go and native X paths, review normal and high contrast renders against
+the manuals and obtain independent signed-head clearance. Exclude OS,
+guest, package, real session operations and hardware qualification.
+
+Lead owns offline `desktop75-session` for 45 minutes, 4 GiB scratch
+and `builddir/theme75/session-cues` up to 96 MiB through review
+(675 GiB free). Remove lab after export. Use #607 as baseline, one
+endpoint probe and one shared affected matrix. Allow four diagnosed
+corrections. Stop on repeated unexplained failure and retain evidence.
+
+[Checkpoint results](verification/THEME-SESSION-2026-12-26.md)
+cover both findings. Focused Go checks, three menu suites and all
+48 bar and Session profiles passed with two observer corrections.
+Keep #75 open for remaining acceptance including physical displays
+and installed Aether. No new OS dependency surfaced.
+
 ## THEME-01 — Linux theme and accessibility matrix
 
 Desktop lead owns #75's Linux checkpoint on #606. Verify keyboard

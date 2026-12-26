@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Session feedback and disabled cues](THEME-SESSION-2026-12-26.md) checks complete explanations and keyboard traversal across all 48 profiles.
+
 - [Linux theme and accessibility matrix](THEME-LINUX-2026-12-26.md) covers native controls, Session feedback and high contrast across all palettes.
 
 - [Readable controls and search results](THEME-READABLE-2026-12-26.md) verifies all four follow-ups from the control walkthrough.

@@ -91,3 +91,57 @@ def measure(rows, phase, profile):
         result['muted_contrast'] = ratio(muted, background)
         assert result['muted_contrast'] >= 4.5, result
     return result
+
+
+def session_indicators(rows, profile):
+    """Locate the three disabled controls in the private no-locker fixture."""
+    tokens = colors(profile)
+    accent = tokens['accent']
+    band = [y for y, row in enumerate(rows) if row.count(accent) > len(row) // 2]
+    top, height = band[0], len(band)
+    assert band == list(range(top, top + height))
+    assert top + 9 * height <= len(rows) <= top + 9 * height + 4
+    ink = tokens['muted']
+
+    def boxed_cross(y):
+        # Match a complete square and both inset diagonals before the text.
+        for x in range(1, 6):
+            for edge in range(6, min(32, height - 1) + 1):
+                if x + edge >= len(rows[0]) or y + edge >= len(rows):
+                    continue
+                if (all(rows[y][x+i] == rows[y+edge][x+i] == ink and
+                        rows[y+i][x] == rows[y+i][x+edge] == ink
+                        for i in range(edge + 1)) and
+                    all(rows[y+i][x+i] == rows[y+i][x+edge-i] == ink
+                        for i in range(2, edge - 1))):
+                    return True
+        return False
+
+    marked = [i for i in range(9) if any(
+        boxed_cross(y) for y in range(top + i*height, top + (i+1)*height))]
+    expected = [2, 5, 6] if profile.endswith('-high') else []
+    assert marked == expected, (profile, marked)
+    return dict(first=top, height=height, boxed_rows=marked)
+
+
+def session_navigation(view, window, rows, profile, bounded, entry):
+    """Follow the highlight across unavailable actions without invoking any."""
+    from theme_menu_live import pixels
+
+    layout = session_indicators(rows, profile)
+    fill = colors(profile)['accent']
+    path = [0]
+    for key, index in [('Down', 1), ('Down', 3), ('Down', 4), ('Down', 7),
+                       ('Up', 4), ('Up', 3), ('Up', 1), ('Up', 0)]:
+        view.key(key)
+        # Sample the top padding. A glyph can cover the center pixel.
+        inset = layout['first'] + 3
+
+        def selected():
+            strip = pixels(view, window, 5, len(rows))
+            return [i for i in range(9)
+                    if strip[inset + i * layout['height']][3] == fill] == [index]
+
+        bounded('Session keyboard row ' + str(index), selected)
+        path.append(index)
+    entry['session_menu'] = dict(layout, keyboard_rows=path)

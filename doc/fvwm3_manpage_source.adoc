@@ -2814,7 +2814,11 @@ _!ActiveFore_ or _!HilightBack_ menu styles.
 +
 _GreyedColorset_ works exactly like _MenuColorset_, but the foreground
 from the colorset replaces the color given with the _Greyed_ menu
-style. No other parts of the colorset are used.
+style. No other parts of the colorset are used. When the normal and greyed
+foregrounds match and the menu font is at least eight pixels tall, explicitly
+Greyed items show a boxed X beside text in the first column. This includes
+high-contrast menus. The cue does not change runtime
+permissions or action availability.
 +
 _TitleColorset_ works exactly like _MenuColorset_, but is used only
 for menu titles.

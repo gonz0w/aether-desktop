@@ -20,6 +20,7 @@ from geometry_transition_live import XEvent
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from lua_palette_live import observe
 from mfl_stream_live import Connection
+from mfl_request_live import frame as request_frame, reply
 from session_x_errors import SessionXErrors
 
 SOURCE = Path(__file__).resolve().parents[2]
@@ -156,10 +157,19 @@ def editor_config(modules, palette, appearance, contrast):
     defaults = [line for line in (CONFIG / 'desktop.fvwm').read_text().splitlines()
                 if line.startswith(('Style * ', 'Style Slate*Form ', '*FvwmFormDefault: '))]
     assert any(line.startswith('*FvwmFormDefault: Font ') for line in defaults)
+    if contrast == 'saved':
+        desktop = (CONFIG / 'desktop.fvwm').read_text().replace('\\\n', ' ')
+        options = [line for line in desktop.splitlines()
+                   if line.startswith(('MenuStyle * FVWM,', 'CopyMenuStyle * SlateLauncherStyle',
+                                       'MenuStyle SlateLauncherStyle ItemFormat'))]
+        assert len(options) == 3
+        options.extend(line for line in desktop.splitlines() if line.startswith('*FvwmBacker:'))
+        options.append('AddToFunc StartFunction I Module FvwmBacker')
+    else:
+        options = [f'*FvwmDesktop: palette {palette}', f'*FvwmDesktop: appearance {appearance}',
+                   f'*FvwmDesktop: contrast {contrast}']
     return '\n'.join([f'Read {SOURCE}/fvwm/ConfigFvwmDefaults', f'ModulePath {modules}',
-                      font, *defaults, f'*FvwmDesktop: palette {palette}',
-                      f'*FvwmDesktop: appearance {appearance}',
-                      f'*FvwmDesktop: contrast {contrast}',
+                      font, *defaults, *options,
                       'Key F9 A N SendToModule FvwmDesktop edit-settings group:appearance',
                       'AddToFunc StartFunction I Module FvwmMFL',
                       '+ I Module FvwmDesktop', ''])
@@ -219,6 +229,139 @@ def exercise_editor(view, colors, out, result):
     assert result['ratio'] >= 4.5
 
 
+def saved_preferences(view, rpc, state, out, result):
+    title = 'Desktop settings'
+    preview = 'Preview palette'
+    palette = json.loads((CONFIG / 'palettes.json').read_text())
+    shots = result['captures'] = {}
+
+    def wait(label, predicate):
+        return wait_for_predicate(label, predicate, time.monotonic() + 8, process=view.core)
+
+    def focus(name):
+        def ready():
+            w = view.named(name)
+            return w if w and view.within(w) else None
+        return wait('focus ' + name, ready)
+
+    def frame(window):
+        a = view.attributes(window)
+        assert a and a.depth == 24
+        return pixels(view, window, a.width, a.height)
+
+    def record(window, name, theme):
+        colors = palette[theme]['light']
+        bg, fg = (int(colors[k][1:], 16) for k in ('raised', 'text'))
+
+        def painted():
+            rows = frame(window)
+            counts = Counter(p for row in rows for p in row)
+            if counts[bg] > len(rows) * len(rows[0]) // 3 and counts[fg] >= 50:
+                return rows
+            return None
+
+        try:
+            rows = wait('paint ' + name, painted)
+        except Exception:
+            capture(out / (name + '-failed.png'), frame(window))
+            raise
+        shots[name] = capture(out / (name + '.png'), rows)
+        result['size'] = [len(rows[0]), len(rows)]
+
+    def choose(window, index):
+        # FvwmForm gives each radio choice its own square X child.
+        choices = []
+        for child in view.children(window):
+            a = view.attributes(child)
+            if a and a.width == a.height:
+                choices.append((a.y, a.x, child))
+        assert len(choices) == 11, choices
+        child = sorted(choices)[index][2]
+        before = frame(child)
+        x, y, under = C.c_int(), C.c_int(), C.c_ulong()
+        view.x.XTranslateCoordinates.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+            C.c_int, C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int), C.POINTER(C.c_ulong)]
+        assert view.x.XTranslateCoordinates(view.d, child, view.client.root,
+            len(before[0]) // 2, len(before) // 2, C.byref(x), C.byref(y), C.byref(under))
+        view.pointer.motion(x.value, y.value)
+        view.pointer.button(True)
+        view.pointer.button(False)
+        wait('choice repainted', lambda: frame(child) != before)
+
+    def effective(name, theme):
+        seen = observe(rpc, name)
+        assert (seen['palette'], seen['appearance']) == (theme, 'light'), seen
+        result[name] = [theme, 'light']
+        return seen
+
+    def ready():
+        rpc.send(request_frame('resources', resource='appearance'))
+        bundle = reply(rpc, 'resources')['complete_bundle_preview']
+        result['root_owned'] = bundle['root_owned']
+        result['slot_available'] = bundle['slot_available']
+        return bundle['root_owned'] and bundle['slot_available']
+
+    assert not state.exists()
+    view.key('F9')
+    editor = focus(title)
+    choose(editor, 1)  # Dune
+    choose(editor, 4)  # Light
+    assert not state.exists()
+    view.key('F3')
+    wait('Apply closed', lambda: state.exists() and not view.named(title))
+    original = state.read_bytes()
+    result['applied_sha256'] = hashlib.sha256(original).hexdigest()
+    saved = json.loads(original)
+    assert (saved['palette'], saved['appearance']) == ('dune', 'light')
+    applied = effective('applied', 'dune')
+    view.key('F9')
+    editor = focus(title)
+    record(editor, 'applied', 'dune')
+    choose(editor, 2)  # Grove
+    choose(editor, 5)  # Dark
+    record(editor, 'draft', 'dune')
+
+    for action, key, theme in [('cancel', 'Escape', 'dune'), ('save', 'Return', 'grove')]:
+        assert state.read_bytes() == original
+        wait('owned background and free lease', ready)
+        view.key('F5')
+        wait('preview chooser', view.pointer.grabbed)
+        view.key('Home')
+        view.key('Return')
+        try:
+            dialog = focus(preview)
+        except Exception:
+            for name in (preview, 'Aether Desktop', title):
+                window = view.named(name)
+                if window:
+                    capture(out / (name + '.png'), frame(window))
+            raise
+        record(dialog, 'preview-' + action, 'grove')
+        assert state.read_bytes() == original
+        assert not ready() and not result['slot_available']
+        view.key(key)
+        wait('preview closed', lambda: not view.named(preview))
+        editor = focus(title)
+        record(editor, action, theme)
+        wait('lease released', ready)
+        seen = effective(action, theme)
+        if action == 'cancel':
+            assert state.read_bytes() == original and seen == applied
+        else:
+            assert seen['generation'] != applied['generation']
+            assert json.loads(state.read_bytes()) == dict(saved, palette='grove')
+
+    kept = state.read_bytes()
+    result['saved_sha256'] = hashlib.sha256(kept).hexdigest()
+    view.key('Escape')
+    wait('discard unsaved draft', lambda: not view.named(title))
+    view.key('F9')
+    record(focus(title), 'reopened', 'grove')
+    view.key('Escape')
+    wait('editor closed', lambda: not view.named(title))
+    assert state.read_bytes() == kept and effective('reopened', 'grove') == seen
+
+
 def run(build, directory, palette, appearance, large=False, editor=None):
     out = directory / (f'{palette}-{appearance}' + ('-large' if large else ''))
     out.mkdir(parents=True)
@@ -239,12 +382,20 @@ def run(build, directory, palette, appearance, large=False, editor=None):
             config = runtime.root / 'config'
             if editor:
                 (modules / 'FvwmForm').symlink_to(build / 'modules/FvwmForm/FvwmForm')
+                if editor == 'saved':
+                    (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
                 config.write_text(editor_config(modules, palette, appearance, editor))
-                result['contrast'] = editor
+                if editor == 'saved':
+                    result = dict(status='failed', task='saved preferences')
+                else:
+                    result['contrast'] = editor
             else:
                 config.write_text(menu_config(modules, palette, appearance, large))
             env = runtime.environment(dict(DISPLAY=display, FVWM_USERDIR=str(user),
                 FVWMMFL_SOCKET_PATH=str(runtime.root), FVWM_DESKTOP_ROOT=str(CONFIG)))
+            if editor == 'saved':
+                # Solid backgrounds also use the private image worker.
+                env['FVWM_IMAGE_SVG_WORKER'] = str(build / 'bin/fvwm-image-svg-worker')
             core = runtime.start('core', [str(build / 'fvwm3'), '-d', display,
                                  '-f', str(config)], 'core.log', env)
             endpoint = runtime.root / ('fvwm_mfl_' + display.replace(':', '_') + '.sock')
@@ -256,18 +407,23 @@ def run(build, directory, palette, appearance, large=False, editor=None):
             control.send(b'set echo\n')
             control.echo('theme-ready')
             before = observe(rpc, 'before')
-            assert (before['palette'], before['appearance']) == (palette, appearance)
+            if editor != 'saved':
+                assert (before['palette'], before['appearance']) == (palette, appearance)
             client = connect_client(display)
             errors = SessionXErrors(client, result).install()
             view = ControlView(client, errors, core)
             colors = json.loads((CONFIG / 'palettes.json').read_text())[palette][appearance]
-            if editor:
+            if editor == 'saved':
+                saved_preferences(view, rpc, user / 'desktop-state.json', out, result)
+            elif editor:
                 assert not (user / 'desktop-state.json').exists()
                 exercise_editor(view, colors, out, result)
                 assert not (user / 'desktop-state.json').exists()
             else:
                 exercise(view, control, colors, out, result)
-            assert observe(rpc, 'after') == before and core.poll() is None
+            if editor != 'saved':
+                assert observe(rpc, 'after') == before
+            assert core.poll() is None
         finally:
             for channel in channels:
                 channel.close()
@@ -291,6 +447,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--saved', action='store_true')
     parser.add_argument('--editor', action='store_true')
     args = parser.parse_args()
     if not __debug__:
@@ -299,6 +456,9 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.saved:
+        run(build, directory, 'dune', 'light', editor='saved')
+        raise SystemExit(0)
     if args.editor:
         run(build, directory, 'dune', 'light', editor='normal')
         run(build, directory, 'slate', 'dark', editor='normal')

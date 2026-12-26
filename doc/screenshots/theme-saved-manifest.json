@@ -1,0 +1,65 @@
+{
+  "inputs": {
+    "tests/live_x/theme_menu_live.py": "e5774838b4b9d51c5806a3dce9e6840fc3f1ad72a341ca4c25e36f3783ead5b6",
+    "tests/meson.build": "09eacd2b9848754469d3b4f1474fc33f7cc8aed19ea24786c5d874f3fa9214af",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "b6c3cd6fb147abe7c4ff22a4325703fa0b2b5dbaf8d5fd90612adb68d6620c9b",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "136780a0a8ff825b5b714c83d514f34f4e6b4d1a77da02c9857927f75cfa4a1c",
+    "out75/modules/FvwmForm/FvwmForm": "616cb0ddd5dcdbb5e7e49e2312b4e8bf440a17e35e698da31b46eeb30f10a646",
+    "out75/modules/FvwmBacker/FvwmBacker": "aa83de027f3423ec2f0197a274460f6aec10b8379377d39f2517a4ae84601299",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8"
+  },
+  "files": {
+    "applied": "theme-saved-applied.png",
+    "draft": "theme-saved-draft.png",
+    "preview-cancel": "theme-saved-preview.png",
+    "cancel": "theme-saved-cancel.png",
+    "preview-save": "theme-saved-preview.png",
+    "save": "theme-saved-save.png",
+    "reopened": "theme-saved-reopened.png"
+  },
+  "result": {
+    "status": "passed",
+    "task": "saved preferences",
+    "observer_unexpected_x_errors": [],
+    "observer_retired_windows": 4,
+    "captures": {
+      "applied": "ef9cf2e5abf07b1a202db0d1c30d4edad616712c1bf4912df2a1a52d54ad1731",
+      "draft": "073a219ac53c6f75f68ccca46303152c41e86ad1e1819372376285d51824309c",
+      "preview-cancel": "102dc1774aad056739596592fa9350ab97d49c2f1a7ecbe5f8e30bf526aebf3b",
+      "cancel": "8a7d2fe7f4df2c2824dfb513b8f6cf341359f69c86f13e584cfaa5c583571bb9",
+      "preview-save": "102dc1774aad056739596592fa9350ab97d49c2f1a7ecbe5f8e30bf526aebf3b",
+      "save": "650b6dc6322f27fbb4d6f2e5bd748922683a77001b252d73894f59b075c42a49",
+      "reopened": "693217fee1e34c8b853c57a50adf36128cba56f8ba6e8515e7d000b756a12fac"
+    },
+    "applied_sha256": "d34af6745b58dfb7cbcafc415556337c55aa956676230ffa4339ffc5e6014373",
+    "applied": [
+      "dune",
+      "light"
+    ],
+    "size": [
+      641,
+      268
+    ],
+    "root_owned": true,
+    "slot_available": true,
+    "cancel": [
+      "dune",
+      "light"
+    ],
+    "save": [
+      "grove",
+      "light"
+    ],
+    "saved_sha256": "1ab730b7d114ccfc8f9d7011f6dffaeb92d0c01545a7574bda706db4243d20b0",
+    "reopened": [
+      "grove",
+      "light"
+    ]
+  }
+}

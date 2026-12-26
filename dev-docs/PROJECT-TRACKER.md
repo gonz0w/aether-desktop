@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — qualify libarchive inputs
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-libarchive-inputs` from `fd0efed88`. Check pinned arm64
+Ubuntu headers and runtime against the lab package index before
+compilation. Require matching versions, loaded library identity, native
+USTAR and ZIP Store capability checks, static checks and separate review.
+Exclude installation, product changes, OS work, arbitrary archives and
+filesystem extraction. Full adapter comparisons stay separate.
+
+The lead owns `builddir/file81/libarchive` (8 MiB including the pinned
+development download, retain through comparison, 693 GiB free) and
+offline lab `desktop81-lib` (two CPUs, 3 GiB RAM, 256 MiB scratch,
+retire after export). Preserve the existing runtime cache. One focused
+checkpoint with two diagnosed corrections. Stop on repeated unexplained failure.
+
+[Input qualification](verification/ARCHIVE-INPUTS-2026-12-26.md)
+passed using the dated snapshot after a live mirror 404. Both format
+probes passed independent readback. ZIP includes a descriptor and
+extras outside the Go reader profile. Next compare the native adapter
+on all four workloads with independent manifests and explicit format
+limits. Keep #81 open. No OS dependency identified.
+
 ## FILE-ADVANCED-01 — supervised GNU tar
 
 The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)

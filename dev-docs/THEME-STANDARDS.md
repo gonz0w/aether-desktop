@@ -113,8 +113,10 @@ The current browser checkpoint passes all three configurations, including live
 refresh, selection/properties and list/grid checks. See the
 [source-bound report](verification/VERIFICATION-2026-10-23-BROWSER-DIRECTORY-WATCH.md)
 and [public screenshots/config examples](../doc/development-preview.md).
-Earlier isolated-fixture results retain their original scope; the wider matrix
-below remains open.
+Earlier isolated fixtures retain their original scope. The
+[Linux theme matrix](verification/THEME-LINUX-2026-12-26.md) covers
+the bar, palette, overview, inspector and Session controls. Picom,
+screen reader use and physical qualification remain open.
 
 ## Review matrix and handoff
 

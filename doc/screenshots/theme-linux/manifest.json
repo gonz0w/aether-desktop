@@ -1,0 +1,1957 @@
+{
+  "inputs": {
+    "tests/live_x/native_surface_acceptance_live.py": "2e4660066a66718a1ac51d63e5eb9b06122136c5310672734e515dd55a2bcdf9",
+    "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
+    "tests/live_x/theme_matrix_live.py": "fd27674c7619f81f0e778f3037c19a546fe3c9add445a7c6edc5a30d7e852d75",
+    "tests/live_x/theme_menu_live.py": "21d8231cc73afcbafac1518ff23455a15831e7acf759ff29f4dcff5eb5784c5c",
+    "tests/live_x/inspector_live.py": "1a16ae267e409c1c3e8002d653316fb5c1d84d472dbb3233a270d388ca93424e",
+    "tests/live_x/mfl_stream_live.py": "2a8d45b6bc9a79cc78a35f2150169a101730042892c4a925d3f56698022e80ef",
+    "tests/live_x/lua_palette_live.py": "02e986288d44cf14cbc80ef95d0a5f6fa2a73a6375d4f44f35ce858f7f3aadb0",
+    "tests/live_x/settings_snapshot.py": "073b8d21ef0b0638c44e258149a4048c6266ab33ba5546536b2145f0674e44cc",
+    "tests/live_x/mfl_request_live.py": "c5c3a562dd1343751c117c1dfe0971cdf8c41b913ce8fe4dbcec9fd2c897460e",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out75/fvwm3": "00bb194913d93281476b23369121b578f6f716ce2fc6d271a597455db490f89f",
+    "out75/modules/FvwmForm/FvwmForm": "bbacdbb76ba35e76a1c57d0b9e6af29aaf04a577e2c151fc094eb43384711f44",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/modules/FvwmButtons/FvwmButtons": "d445707b7bc3fe58eba465d41a7cf58fcd9c73429908eff219834b44304adc32",
+    "out75/modules/FvwmBacker/FvwmBacker": "aa83de027f3423ec2f0197a274460f6aec10b8379377d39f2517a4ae84601299",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "7c1e41b8e69e578a5cd09c47ca83bad1766b2eb57df774a32482efefd23604c0",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "8a1f82714e4f2eb5a8e40a868caf3d37344fbf86f8e7119d97841d9595d6b8ba",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8"
+  },
+  "checks": [
+    "Action palette empty hint and clear/F3 recovery",
+    "Action palette: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+    "Window and workspace overview empty hint and clear/F3 recovery",
+    "Window and workspace overview: names, roles, query, selected/focused caller row, real assistive activation/core outcome and Escape return",
+    "seven visible radios and one filled center",
+    "inspector initial checked Choice focus and native Tab traversal to editable Filter; real Apply produces new completed filtered snapshot; Escape return",
+    "unmanaged Session status, named actions and Escape",
+    "disabled Tray refusals, target extents, bidirectional bar traversal and Session menu Escape",
+    "shipped bar named command roles and keyboard enabled/focused states; real assistive Applications menu; two Escape caller return"
+  ],
+  "profiles": {
+    "slate-dark-compact-opaque": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "inspector-settings": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "overview-empty": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "palette-empty": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "session-menu": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467, "muted_contrast": 7.028552400017397},
+        "session-panel": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064}
+      },
+      "transitions": {
+        "bar-session": {"from": "202a31", "to": "e5edf0", "pixels": 328, "ratio": 12.320203839524467},
+        "inspector-focus": {"from": "e5edf0", "to": "26343d", "pixels": 68, "ratio": 10.788292399481064},
+        "inspector-settings": {"from": "e5edf0", "to": "26343d", "pixels": 16, "ratio": 10.788292399481064},
+        "overview-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1314, "ratio": 10.788292399481064},
+        "overview-selected": {"from": "26343d", "to": "e5edf0", "pixels": 8622, "ratio": 10.788292399481064},
+        "palette-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1084, "ratio": 10.788292399481064},
+        "palette-selected": {"from": "26343d", "to": "e5edf0", "pixels": 7081, "ratio": 10.788292399481064}
+      },
+      "frames": {
+        "bar-applications": "066c1746fae0e70a36e38a3c82cd810ac572b22cd3706e3a1166c85325c89f34",
+        "bar-session": "4f799fb6b63f59d0f059f205a1d04e957255b44890548bcaca89d005b165b910",
+        "inspector-all": "f42fd04408f62ab3e6cb79a7d253d087bac53a5e5752aef2fc4b21e693f05c06",
+        "inspector-applied": "5387209bfde41e3a8559bb4b60c977f33e34c24c852ca8b37ad65efce74f6ac1",
+        "inspector-focus": "a0523bf923e23b953b6048db02499d13f49850e0ecfa6e1ca10919f01993ac0c",
+        "inspector-settings": "671a919e62258d4b30ee16473f2dd244b55670f79df95fd125639e1e5ebfad65",
+        "overview-empty": "91ea3f8bed505f3e66a0a01890d8453e4d6af3a09e1cd770e8404867bfda0f0c",
+        "overview-focus": "34edbb2b89ed4ca6b3d52fdf0bd1a4795456b33cbd5f97bffca7e12bc962dcfc",
+        "overview-query": "dadb359d6f1d1f2761b8cc37a8ea6b6b347eaa622c72429e729bc723bd213654",
+        "overview-selected": "c037d0f038435b4cc8826f15538bebab61c3fbc17627d0457004a5924e701a8e",
+        "palette-empty": "b0f3b4a725db9a7e3bb021ba1988bb4943b6c6f794f1e66608af93df99a5ee62",
+        "palette-focus": "16e1c70e19f417177216390fafe4c785b9cc68b080aeb89c2b9e95d3c94c9e24",
+        "palette-query": "11e320792459b26106e5ac8b3725513a594ed45f65691d534259f2b1496bfab3",
+        "palette-selected": "09c3b437ebadef6bd4cdf89e8a7682c77b20f6b04129878b215a5af49e15b2cc",
+        "session-menu": "b595259e0ffb6745883b9b38d1c6356ec43fbd8bdf69fe6967f50126b91e8eec",
+        "session-panel": "99c17e58d978a803533efe52630c8172922cfacf245c915ea072c2e478bd2998"
+      }
+    },
+    "slate-dark-compact-tinted": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "1f2930", "text": "e5edf0", "contrast": 12.483833724369113},
+        "inspector-settings": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "overview-empty": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "palette-empty": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "session-menu": {"field": "1f2931", "text": "e5edf0", "contrast": 12.469148562500022, "muted_contrast": 7.113523866705417},
+        "session-panel": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064}
+      },
+      "transitions": {
+        "bar-session": {"from": "1f2930", "to": "e5edf0", "pixels": 328, "ratio": 12.483833724369113},
+        "inspector-focus": {"from": "e5edf0", "to": "26343d", "pixels": 68, "ratio": 10.788292399481064},
+        "inspector-settings": {"from": "e5edf0", "to": "26343d", "pixels": 16, "ratio": 10.788292399481064},
+        "overview-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1314, "ratio": 10.788292399481064},
+        "overview-selected": {"from": "26343d", "to": "e5edf0", "pixels": 8622, "ratio": 10.788292399481064},
+        "palette-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1084, "ratio": 10.788292399481064},
+        "palette-selected": {"from": "26343d", "to": "e5edf0", "pixels": 7081, "ratio": 10.788292399481064}
+      },
+      "frames": {
+        "bar-applications": "b1ee9ea31c5b7ed20068d81dc5ebece3b46c9b40613e5f1ecf3d5dbd822a2861",
+        "bar-session": "7f1628747153e2df20675e8b28a05c50f959f11983252fd2f46599b5901cde30",
+        "inspector-all": "892ef6d1b22cc8c18b7410e2afe675e931643c109bff27a384e233116b133c80",
+        "inspector-applied": "d6a3d55511f492701e1b7a4a847989b28b1d42f50aca9c7b460ddfdb57955473",
+        "inspector-focus": "c2ba010edac2bc45ec1a93d172e8bc481725bf825c7edd9aa6bbc393502d57f2",
+        "inspector-settings": "c911e6d28cb5506f4a96fdcc7db7157feef61c9b20cb4d08f3b885171a5bbdb7",
+        "overview-empty": "91ea3f8bed505f3e66a0a01890d8453e4d6af3a09e1cd770e8404867bfda0f0c",
+        "overview-focus": "34edbb2b89ed4ca6b3d52fdf0bd1a4795456b33cbd5f97bffca7e12bc962dcfc",
+        "overview-query": "dadb359d6f1d1f2761b8cc37a8ea6b6b347eaa622c72429e729bc723bd213654",
+        "overview-selected": "c037d0f038435b4cc8826f15538bebab61c3fbc17627d0457004a5924e701a8e",
+        "palette-empty": "b0f3b4a725db9a7e3bb021ba1988bb4943b6c6f794f1e66608af93df99a5ee62",
+        "palette-focus": "16e1c70e19f417177216390fafe4c785b9cc68b080aeb89c2b9e95d3c94c9e24",
+        "palette-query": "11e320792459b26106e5ac8b3725513a594ed45f65691d534259f2b1496bfab3",
+        "palette-selected": "09c3b437ebadef6bd4cdf89e8a7682c77b20f6b04129878b215a5af49e15b2cc",
+        "session-menu": "233622a5734482ac27db06562c08f7c072029afbce0e19f256c57250e92729e9",
+        "session-panel": "99c17e58d978a803533efe52630c8172922cfacf245c915ea072c2e478bd2998"
+      }
+    },
+    "slate-dark-compact-high": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "7f7763dc0c255b47057a3cc659ff565e0f413805a8f8ae8f87331509bd55eae0",
+        "bar-session": "6519a8b3de3983f66b53b5b60209837f4308820f37840508d8379da29b852e82",
+        "inspector-all": "da0d649fdc2ef758c0ba0e3656f666d56122774e065e2b5f6037e82691ef104c",
+        "inspector-applied": "83e9373a29db81d812c5664753fc8db7f4049c9cb17f273389ad9d5543fbbe88",
+        "inspector-focus": "488b91e4a2536ad1e52942df88ac2bc4587adf717e3aa9be46f928d45c3250a2",
+        "inspector-settings": "c4c642f254ece0465b5c67320824e044930604fcf623273ca8d2499f6c138b6b",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "0393a317b4ad6ef3d166d011d914676c773a35092708eb64cd6b6934a7642442",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "slate-dark-comfortable-opaque": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "inspector-settings": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "overview-empty": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "palette-empty": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "session-menu": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467, "muted_contrast": 7.028552400017397},
+        "session-panel": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064}
+      },
+      "transitions": {
+        "bar-session": {"from": "202a31", "to": "e5edf0", "pixels": 328, "ratio": 12.320203839524467},
+        "inspector-focus": {"from": "e5edf0", "to": "26343d", "pixels": 68, "ratio": 10.788292399481064},
+        "inspector-settings": {"from": "e5edf0", "to": "26343d", "pixels": 16, "ratio": 10.788292399481064},
+        "overview-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1314, "ratio": 10.788292399481064},
+        "overview-selected": {"from": "26343d", "to": "e5edf0", "pixels": 8622, "ratio": 10.788292399481064},
+        "palette-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1084, "ratio": 10.788292399481064},
+        "palette-selected": {"from": "26343d", "to": "e5edf0", "pixels": 7081, "ratio": 10.788292399481064}
+      },
+      "frames": {
+        "bar-applications": "70be8929345d631c752c3a4ceda2641b7d8d7c536ce43fa9949bd8f4a1578a82",
+        "bar-session": "94e14a79368973e5765001d67fca087c9f0e5660808b219d66f4c96113315a71",
+        "inspector-all": "c09bda53518a1c284e83e72a5409645bc0b49627427c311c1133c4b499e793ef",
+        "inspector-applied": "bda7da1f9c242721f0f8959a6eac3791822bb64e9f9f74643d2b84ebe837c8c2",
+        "inspector-focus": "c9767f877153e20a014e94eb9208750e32a95926deb07b156fcd759c47cc3d07",
+        "inspector-settings": "5530f4370dc718be9f4968fcd96c72f4935a9230421f293d3e379fca3b101d05",
+        "overview-empty": "91ea3f8bed505f3e66a0a01890d8453e4d6af3a09e1cd770e8404867bfda0f0c",
+        "overview-focus": "34edbb2b89ed4ca6b3d52fdf0bd1a4795456b33cbd5f97bffca7e12bc962dcfc",
+        "overview-query": "dadb359d6f1d1f2761b8cc37a8ea6b6b347eaa622c72429e729bc723bd213654",
+        "overview-selected": "c037d0f038435b4cc8826f15538bebab61c3fbc17627d0457004a5924e701a8e",
+        "palette-empty": "b0f3b4a725db9a7e3bb021ba1988bb4943b6c6f794f1e66608af93df99a5ee62",
+        "palette-focus": "16e1c70e19f417177216390fafe4c785b9cc68b080aeb89c2b9e95d3c94c9e24",
+        "palette-query": "11e320792459b26106e5ac8b3725513a594ed45f65691d534259f2b1496bfab3",
+        "palette-selected": "09c3b437ebadef6bd4cdf89e8a7682c77b20f6b04129878b215a5af49e15b2cc",
+        "session-menu": "b595259e0ffb6745883b9b38d1c6356ec43fbd8bdf69fe6967f50126b91e8eec",
+        "session-panel": "99c17e58d978a803533efe52630c8172922cfacf245c915ea072c2e478bd2998"
+      }
+    },
+    "slate-dark-comfortable-tinted": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "1f2930", "text": "e5edf0", "contrast": 12.483833724369113},
+        "inspector-settings": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "overview-empty": {"field": "202a31", "text": "e5edf0", "contrast": 12.320203839524467},
+        "palette-empty": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064},
+        "session-menu": {"field": "1f2931", "text": "e5edf0", "contrast": 12.469148562500022, "muted_contrast": 7.113523866705417},
+        "session-panel": {"field": "26343d", "text": "e5edf0", "contrast": 10.788292399481064}
+      },
+      "transitions": {
+        "bar-session": {"from": "1f2930", "to": "e5edf0", "pixels": 328, "ratio": 12.483833724369113},
+        "inspector-focus": {"from": "e5edf0", "to": "26343d", "pixels": 68, "ratio": 10.788292399481064},
+        "inspector-settings": {"from": "e5edf0", "to": "26343d", "pixels": 16, "ratio": 10.788292399481064},
+        "overview-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1314, "ratio": 10.788292399481064},
+        "overview-selected": {"from": "26343d", "to": "e5edf0", "pixels": 8622, "ratio": 10.788292399481064},
+        "palette-focus": {"from": "26343d", "to": "e5edf0", "pixels": 1084, "ratio": 10.788292399481064},
+        "palette-selected": {"from": "26343d", "to": "e5edf0", "pixels": 7081, "ratio": 10.788292399481064}
+      },
+      "frames": {
+        "bar-applications": "ea91dc9c1c478daebecbffafdbd069a8787699dd3ebb530efca1ed880bb4b408",
+        "bar-session": "6e6f60ab18a4e81798b748fde530b15dead23edd506c01db652138df5f20f1b6",
+        "inspector-all": "0e790a6a855b27d529aebe87856918378b87e1fb305401f2b0faa9a12c8a1b23",
+        "inspector-applied": "f32bd9265f0684e292c537f546a842bac7dcb0093db4f4cc7c6c27d6fa97cb1d",
+        "inspector-focus": "e7c33f3b8d68459ddd9a200b9a78dbef4d3eaac2c8cf85b75fd2d8b61c78358d",
+        "inspector-settings": "6d306aea5567e08872ec31b479c51377fea5241bef9248d34304dae6751d00bc",
+        "overview-empty": "91ea3f8bed505f3e66a0a01890d8453e4d6af3a09e1cd770e8404867bfda0f0c",
+        "overview-focus": "34edbb2b89ed4ca6b3d52fdf0bd1a4795456b33cbd5f97bffca7e12bc962dcfc",
+        "overview-query": "dadb359d6f1d1f2761b8cc37a8ea6b6b347eaa622c72429e729bc723bd213654",
+        "overview-selected": "c037d0f038435b4cc8826f15538bebab61c3fbc17627d0457004a5924e701a8e",
+        "palette-empty": "b0f3b4a725db9a7e3bb021ba1988bb4943b6c6f794f1e66608af93df99a5ee62",
+        "palette-focus": "16e1c70e19f417177216390fafe4c785b9cc68b080aeb89c2b9e95d3c94c9e24",
+        "palette-query": "11e320792459b26106e5ac8b3725513a594ed45f65691d534259f2b1496bfab3",
+        "palette-selected": "09c3b437ebadef6bd4cdf89e8a7682c77b20f6b04129878b215a5af49e15b2cc",
+        "session-menu": "233622a5734482ac27db06562c08f7c072029afbce0e19f256c57250e92729e9",
+        "session-panel": "99c17e58d978a803533efe52630c8172922cfacf245c915ea072c2e478bd2998"
+      }
+    },
+    "slate-dark-comfortable-high": {
+      "settings": {"palette": "slate", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "7f7763dc0c255b47057a3cc659ff565e0f413805a8f8ae8f87331509bd55eae0",
+        "bar-session": "6519a8b3de3983f66b53b5b60209837f4308820f37840508d8379da29b852e82",
+        "inspector-all": "b43c8ad5463b3e2cf29882f6791965c28fb49da9db517465673c81e893a3d36e",
+        "inspector-applied": "844e92008b831d81f9fffd306863859f98adbbdb0e8ec2f57b45aa88548cbad7",
+        "inspector-focus": "ad05e8277db5284d6ed5bfacc4dd79b0c47616be27d9325702362d21b73422fa",
+        "inspector-settings": "59b82c0af422e0398f8837489e0551adcda1a96d855c9d32daf75c8a66665ff7",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "fbce0d1a387c989468bee566475842dde101fbc209e0cedcc0c8b59a7a36f49b",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "slate-light-compact-opaque": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "inspector-settings": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "overview-empty": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "palette-empty": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "session-menu": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737, "muted_contrast": 5.328061517721497},
+        "session-panel": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288}
+      },
+      "transitions": {
+        "bar-session": {"from": "f6f8f8", "to": "25343d", "pixels": 328, "ratio": 12.033020063231737},
+        "inspector-focus": {"from": "25343d", "to": "e5eef0", "pixels": 68, "ratio": 10.883943979622288},
+        "inspector-settings": {"from": "25343d", "to": "e5eef0", "pixels": 16, "ratio": 10.883943979622288},
+        "overview-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1314, "ratio": 10.883943979622288},
+        "overview-selected": {"from": "e5eef0", "to": "25343d", "pixels": 8622, "ratio": 10.883943979622288},
+        "palette-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1084, "ratio": 10.883943979622288},
+        "palette-selected": {"from": "e5eef0", "to": "25343d", "pixels": 7081, "ratio": 10.883943979622288}
+      },
+      "frames": {
+        "bar-applications": "a6e697f5fb04c17aa588a1f81085d78bb6b13cabf0de888b62b016987de12a5d",
+        "bar-session": "7090ef007478a1c0aad24008fb35f000baa26e5bc9e60ed9c82de3490e602b4f",
+        "inspector-all": "711519873b1da1891aae34a6918ad3e7ec1901acade1190d5d92428227876be8",
+        "inspector-applied": "0ae77291007014ea5438330630d3134f3a789017ac2182d2af1f84020604cfd3",
+        "inspector-focus": "989b333fe94108eb9f69dfe30f549b41fb576a798100510b35caa33a657f0384",
+        "inspector-settings": "ff25c97dd54168677141f15aa2e4dc0d4f3767d7128947bac2a798225ad006d8",
+        "overview-empty": "79af898938672a0c5e066c37633e1db1d33729fe798dbc84b1446e2d62d72070",
+        "overview-focus": "fa5c97eb7beab20f0bafa0ae6d7bd67017793a372ccb1c1c410af60238959aaa",
+        "overview-query": "5e071294a93b82750547e6e1d692541a036e5aef012f1bf97c1e2fb121d21028",
+        "overview-selected": "6cd4cd9ed911b4ff680a95a2077d7f0acf8ee45d2d1106dc80d6380ff88990fc",
+        "palette-empty": "5cafa3db766914246e4c594e578906b839a8e1e4c8e751a0e4a582b609654852",
+        "palette-focus": "84540403235fffb744e2c747645a592c5df0cc0af2959508d69641e311d78f57",
+        "palette-query": "6fa9eaf79c768e68b56f663b492323f180f9388467350c149100f98d004ab632",
+        "palette-selected": "a4d08c896c0bce3c49e5a313fd541c9bf599e6e53cd6938a3fd981868f68e4e6",
+        "session-menu": "6c9ff916cc9a0d3dff8773035b262fb9363087b40af0361a4963d0e347853e0c",
+        "session-panel": "bc1129f1552abc802fad8cf65825c76aa4444d9a99e19d85d288e30039b4ecf8"
+      }
+    },
+    "slate-light-compact-tinted": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f3f6f7", "text": "25343d", "contrast": 11.810289254112604},
+        "inspector-settings": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "overview-empty": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "palette-empty": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "session-menu": {"field": "f5f8f8", "text": "25343d", "contrast": 12.010988779386091, "muted_contrast": 5.318306357751087},
+        "session-panel": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288}
+      },
+      "transitions": {
+        "bar-session": {"from": "f3f6f7", "to": "25343d", "pixels": 328, "ratio": 11.810289254112604},
+        "inspector-focus": {"from": "25343d", "to": "e5eef0", "pixels": 68, "ratio": 10.883943979622288},
+        "inspector-settings": {"from": "25343d", "to": "e5eef0", "pixels": 16, "ratio": 10.883943979622288},
+        "overview-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1314, "ratio": 10.883943979622288},
+        "overview-selected": {"from": "e5eef0", "to": "25343d", "pixels": 8622, "ratio": 10.883943979622288},
+        "palette-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1084, "ratio": 10.883943979622288},
+        "palette-selected": {"from": "e5eef0", "to": "25343d", "pixels": 7081, "ratio": 10.883943979622288}
+      },
+      "frames": {
+        "bar-applications": "caec255de983d10834b06925f7b48b7dab5d4756d55abfd99565ce68c59eed3f",
+        "bar-session": "ae89d3019bce98407a24440fef4a6c8c86dfabff727c76cb217622baa05f4d82",
+        "inspector-all": "78ce37030baba1ed451138f6015f34bd87b32f57a8b18e4af682079201b00ebe",
+        "inspector-applied": "a6ce777747b05b6ad0cb84cb52cc75614c420003b1f91335246186c2d88d29fb",
+        "inspector-focus": "b8038d90d90f7a01ec6243dd58eedd113f44a09d3fff5253505b366a784af64e",
+        "inspector-settings": "c5e5d394dd554e2ac2302bb2fced7507094ab29931ff2c5793434113dcee3522",
+        "overview-empty": "79af898938672a0c5e066c37633e1db1d33729fe798dbc84b1446e2d62d72070",
+        "overview-focus": "fa5c97eb7beab20f0bafa0ae6d7bd67017793a372ccb1c1c410af60238959aaa",
+        "overview-query": "5e071294a93b82750547e6e1d692541a036e5aef012f1bf97c1e2fb121d21028",
+        "overview-selected": "6cd4cd9ed911b4ff680a95a2077d7f0acf8ee45d2d1106dc80d6380ff88990fc",
+        "palette-empty": "5cafa3db766914246e4c594e578906b839a8e1e4c8e751a0e4a582b609654852",
+        "palette-focus": "84540403235fffb744e2c747645a592c5df0cc0af2959508d69641e311d78f57",
+        "palette-query": "6fa9eaf79c768e68b56f663b492323f180f9388467350c149100f98d004ab632",
+        "palette-selected": "a4d08c896c0bce3c49e5a313fd541c9bf599e6e53cd6938a3fd981868f68e4e6",
+        "session-menu": "4089466247d0a8d124f340ce6ec8c8ef3ec19c5fa49cc0241d7c4b02cbdea916",
+        "session-panel": "bc1129f1552abc802fad8cf65825c76aa4444d9a99e19d85d288e30039b4ecf8"
+      }
+    },
+    "slate-light-compact-high": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "ed7aa167d96cb2ae0d79a76535dd930c6177629bd06ed42856296d6fb74c7046",
+        "bar-session": "71f50c4c04f6ea54d8fecbe3530a4efeff847809f510e5aa421d5b3d6ae2fbde",
+        "inspector-all": "f0e52c741aab26b7f7d42ff6398d45b21615a0109497b2385aec458f3e6a5651",
+        "inspector-applied": "88c3b03501546384e8ea46127bc77969af0b7ec69c2bb444d91eb337d79a5868",
+        "inspector-focus": "8b937044b5b9685877a29a4fd757133ba252dc913a4b64d3432f06f3977195c9",
+        "inspector-settings": "38b2ec2872154b946664dfebb2b7d875c8b0b1101c4dfe89e1c857f6baeaf22d",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "54b36fb96c97f71a31a9ab0eb7ccb3e330450a96c9913ae495bcbebfff2ec167",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "slate-light-comfortable-opaque": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "inspector-settings": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "overview-empty": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "palette-empty": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "session-menu": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737, "muted_contrast": 5.328061517721497},
+        "session-panel": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288}
+      },
+      "transitions": {
+        "bar-session": {"from": "f6f8f8", "to": "25343d", "pixels": 328, "ratio": 12.033020063231737},
+        "inspector-focus": {"from": "25343d", "to": "e5eef0", "pixels": 68, "ratio": 10.883943979622288},
+        "inspector-settings": {"from": "25343d", "to": "e5eef0", "pixels": 16, "ratio": 10.883943979622288},
+        "overview-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1314, "ratio": 10.883943979622288},
+        "overview-selected": {"from": "e5eef0", "to": "25343d", "pixels": 8622, "ratio": 10.883943979622288},
+        "palette-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1084, "ratio": 10.883943979622288},
+        "palette-selected": {"from": "e5eef0", "to": "25343d", "pixels": 7081, "ratio": 10.883943979622288}
+      },
+      "frames": {
+        "bar-applications": "6b96c32b21974ad1413ee1c66b2c4f47ff967834727696a29a62d6bf23a1d70b",
+        "bar-session": "4076c01f83055571d985cb15e06cc39a5a29cffc1663972581185c373afcf4e8",
+        "inspector-all": "314edc6511265ccb5e70dff0bc3bfd844bf3bc117f2853f2cdcfda0e7a810cf4",
+        "inspector-applied": "0dccbcab9cb896cf2bb7923fe850dc63a5fd02dd4f9bb18c05a819cfa3da6c79",
+        "inspector-focus": "3ddd62a4ae7f85abae6db753c6843c10f332080bacc656bea867d5ce6cd5de26",
+        "inspector-settings": "b68e5c4ddfc8591cdbc8e99e6861c7e59e98c99bc33fe03595d2a736844e86b4",
+        "overview-empty": "79af898938672a0c5e066c37633e1db1d33729fe798dbc84b1446e2d62d72070",
+        "overview-focus": "fa5c97eb7beab20f0bafa0ae6d7bd67017793a372ccb1c1c410af60238959aaa",
+        "overview-query": "5e071294a93b82750547e6e1d692541a036e5aef012f1bf97c1e2fb121d21028",
+        "overview-selected": "6cd4cd9ed911b4ff680a95a2077d7f0acf8ee45d2d1106dc80d6380ff88990fc",
+        "palette-empty": "5cafa3db766914246e4c594e578906b839a8e1e4c8e751a0e4a582b609654852",
+        "palette-focus": "84540403235fffb744e2c747645a592c5df0cc0af2959508d69641e311d78f57",
+        "palette-query": "6fa9eaf79c768e68b56f663b492323f180f9388467350c149100f98d004ab632",
+        "palette-selected": "a4d08c896c0bce3c49e5a313fd541c9bf599e6e53cd6938a3fd981868f68e4e6",
+        "session-menu": "6c9ff916cc9a0d3dff8773035b262fb9363087b40af0361a4963d0e347853e0c",
+        "session-panel": "bc1129f1552abc802fad8cf65825c76aa4444d9a99e19d85d288e30039b4ecf8"
+      }
+    },
+    "slate-light-comfortable-tinted": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f3f6f7", "text": "25343d", "contrast": 11.810289254112604},
+        "inspector-settings": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "overview-empty": {"field": "f6f8f8", "text": "25343d", "contrast": 12.033020063231737},
+        "palette-empty": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288},
+        "session-menu": {"field": "f5f8f8", "text": "25343d", "contrast": 12.010988779386091, "muted_contrast": 5.318306357751087},
+        "session-panel": {"field": "e5eef0", "text": "25343d", "contrast": 10.883943979622288}
+      },
+      "transitions": {
+        "bar-session": {"from": "f3f6f7", "to": "25343d", "pixels": 328, "ratio": 11.810289254112604},
+        "inspector-focus": {"from": "25343d", "to": "e5eef0", "pixels": 68, "ratio": 10.883943979622288},
+        "inspector-settings": {"from": "25343d", "to": "e5eef0", "pixels": 16, "ratio": 10.883943979622288},
+        "overview-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1314, "ratio": 10.883943979622288},
+        "overview-selected": {"from": "e5eef0", "to": "25343d", "pixels": 8622, "ratio": 10.883943979622288},
+        "palette-focus": {"from": "e5eef0", "to": "25343d", "pixels": 1084, "ratio": 10.883943979622288},
+        "palette-selected": {"from": "e5eef0", "to": "25343d", "pixels": 7081, "ratio": 10.883943979622288}
+      },
+      "frames": {
+        "bar-applications": "e0884ee4440cee6a2b7909dca0b18b54c73308b144fb7adb6e27c3deb87120e0",
+        "bar-session": "856cc544a8205168870863826d5e687d1df172b7be35df2acd9e04e504ef9a37",
+        "inspector-all": "237741331f2be14450e660b16eadaf15f4a4ef57f39c66665adc4f461db8478c",
+        "inspector-applied": "30adfbd29e51d6ba5972056907a537047a51c172ceec2a07ad8412c535586d16",
+        "inspector-focus": "531134f3e70aea80886854c966865da0cb0c25d502bf5c7e9072efc3bd9f03e9",
+        "inspector-settings": "1de0b45a6de1fb05fffa45a425aa0bb9ba7c4b56bcefe6cf3132a238fcfd713c",
+        "overview-empty": "79af898938672a0c5e066c37633e1db1d33729fe798dbc84b1446e2d62d72070",
+        "overview-focus": "fa5c97eb7beab20f0bafa0ae6d7bd67017793a372ccb1c1c410af60238959aaa",
+        "overview-query": "5e071294a93b82750547e6e1d692541a036e5aef012f1bf97c1e2fb121d21028",
+        "overview-selected": "6cd4cd9ed911b4ff680a95a2077d7f0acf8ee45d2d1106dc80d6380ff88990fc",
+        "palette-empty": "5cafa3db766914246e4c594e578906b839a8e1e4c8e751a0e4a582b609654852",
+        "palette-focus": "84540403235fffb744e2c747645a592c5df0cc0af2959508d69641e311d78f57",
+        "palette-query": "6fa9eaf79c768e68b56f663b492323f180f9388467350c149100f98d004ab632",
+        "palette-selected": "a4d08c896c0bce3c49e5a313fd541c9bf599e6e53cd6938a3fd981868f68e4e6",
+        "session-menu": "4089466247d0a8d124f340ce6ec8c8ef3ec19c5fa49cc0241d7c4b02cbdea916",
+        "session-panel": "bc1129f1552abc802fad8cf65825c76aa4444d9a99e19d85d288e30039b4ecf8"
+      }
+    },
+    "slate-light-comfortable-high": {
+      "settings": {"palette": "slate", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 44, 43, 44, 44, 150, 319, 105, 252, 116, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "ed7aa167d96cb2ae0d79a76535dd930c6177629bd06ed42856296d6fb74c7046",
+        "bar-session": "71f50c4c04f6ea54d8fecbe3530a4efeff847809f510e5aa421d5b3d6ae2fbde",
+        "inspector-all": "d83696d0a25f243f40d4b40ac0b5231975bbb2f4ef98ba056a4b9dee14c0960e",
+        "inspector-applied": "c9e75f36a1f062e423575ffe3a7116421a5b8bc0e4c8ecd28f256295ceded9bf",
+        "inspector-focus": "620d7e4a4ebcf05a132dac5cf71242543fb67871ed0c0ec909a8c9070f1d1510",
+        "inspector-settings": "86d2d6202b730b309ae53cd941dcd43a9a7a5949287650b5a7787ab37b7e125b",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "54b36fb96c97f71a31a9ab0eb7ccb3e330450a96c9913ae495bcbebfff2ec167",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "dune-dark-compact-opaque": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "inspector-settings": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "overview-empty": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "palette-empty": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "session-menu": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121, "muted_contrast": 6.975782135628268},
+        "session-panel": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487}
+      },
+      "transitions": {
+        "bar-session": {"from": "2b2825", "to": "f0e9de", "pixels": 328, "ratio": 12.153537967982121},
+        "inspector-focus": {"from": "f0e9de", "to": "37312d", "pixels": 68, "ratio": 10.621334943909487},
+        "inspector-settings": {"from": "f0e9de", "to": "37312d", "pixels": 16, "ratio": 10.621334943909487},
+        "overview-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1314, "ratio": 10.621334943909487},
+        "overview-selected": {"from": "37312d", "to": "f0e9de", "pixels": 8622, "ratio": 10.621334943909487},
+        "palette-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1084, "ratio": 10.621334943909487},
+        "palette-selected": {"from": "37312d", "to": "f0e9de", "pixels": 7081, "ratio": 10.621334943909487}
+      },
+      "frames": {
+        "bar-applications": "ea46fa37f2c425422b9fe5990477abfc598d2f545e53fe997412f31fb8279da2",
+        "bar-session": "82825424b2a703749fba8dc23cf8664dd9ffa988c81c41de56627e7db87d4198",
+        "inspector-all": "3fd0c0f5f827ec868511b316b9ee9f9de204b3e7f7189812ca97437640437c9d",
+        "inspector-applied": "2a97f5103cc25a31792ed31555e7273ec91adf5188c41ef3c9ed62d751435d1a",
+        "inspector-focus": "68076259285aae490faf565d04c80db4f91520e557cc1cb8bf291a7f0582d44b",
+        "inspector-settings": "63b367ff4299e8462acc3e09b3f6f3fe4e55e7adc6ba3ddb93d4ec9e77440114",
+        "overview-empty": "1205f4e78e08725b895b13e6142f45b47f29822da1675b9f32b03df1ea8a66b5",
+        "overview-focus": "e4248e2a117daa898ffc4bfd44606dccb5e504745dc5487daaa8e537125ba447",
+        "overview-query": "4c11997525459f37d4d3667ee807a71026f2490f4f64baf54fc3800033c86872",
+        "overview-selected": "91b0f9df682f527e901ae67690aaf8105f262917cf601ca4a398a5589ebe7786",
+        "palette-empty": "0c29b28c2021541bda8b87421d27cf90ec3efcb74e0cee169617b7d53273753e",
+        "palette-focus": "79e9e20f873ab38188b668fe200508e779a0b936e4764b3e4a54dca28b507444",
+        "palette-query": "947657d4e53d2fb434bcd2ffef7f3c4cccb211e780e6c00c73ea978bfcdbd18c",
+        "palette-selected": "9437c992ce9fc23f18dfb1d8dd730ffb927d5a6cf08cdb4ce57073a3f8f891a9",
+        "session-menu": "c45036db807a1343aa238abdb3991cb1fb489dca4265bf3096263f38f9fb5f68",
+        "session-panel": "cd66c6005771c5be531ad50a2894f74e6cd7bd6c4517cbf818ef8a6af22b001d"
+      }
+    },
+    "dune-dark-compact-tinted": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "292724", "text": "f0e9de", "contrast": 12.35164843034207},
+        "inspector-settings": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "overview-empty": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "palette-empty": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "session-menu": {"field": "2a2724", "text": "f0e9de", "contrast": 12.315271603479983, "muted_contrast": 7.068612602625486},
+        "session-panel": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487}
+      },
+      "transitions": {
+        "bar-session": {"from": "292724", "to": "f0e9de", "pixels": 328, "ratio": 12.35164843034207},
+        "inspector-focus": {"from": "f0e9de", "to": "37312d", "pixels": 68, "ratio": 10.621334943909487},
+        "inspector-settings": {"from": "f0e9de", "to": "37312d", "pixels": 16, "ratio": 10.621334943909487},
+        "overview-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1314, "ratio": 10.621334943909487},
+        "overview-selected": {"from": "37312d", "to": "f0e9de", "pixels": 8622, "ratio": 10.621334943909487},
+        "palette-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1084, "ratio": 10.621334943909487},
+        "palette-selected": {"from": "37312d", "to": "f0e9de", "pixels": 7081, "ratio": 10.621334943909487}
+      },
+      "frames": {
+        "bar-applications": "cfeb092bc6a1a83c144bf2a33fb83cd65b79891f0c599b24c1d9da56522ff17b",
+        "bar-session": "793cbb6837e534b6a1f14f488f17a7062f838296889e98cd2e6d1b0be53f3c63",
+        "inspector-all": "29dd3be078ed88f27ed7bbf4225a240211de151946eaa3c9725b353eba636dc3",
+        "inspector-applied": "7ef0378afd63dd8c0e073c4600f84bdd51a4fc1abc8ca9f4d934df588d1ea726",
+        "inspector-focus": "8b59354c6108ee46684af87931144326e5c6e3bd3c654870974ac09fa7a31ec2",
+        "inspector-settings": "a90db2315da8bba18b46ac6d0ab1e8627a0e60cb2f7ccade2587ab4d7563adf2",
+        "overview-empty": "1205f4e78e08725b895b13e6142f45b47f29822da1675b9f32b03df1ea8a66b5",
+        "overview-focus": "e4248e2a117daa898ffc4bfd44606dccb5e504745dc5487daaa8e537125ba447",
+        "overview-query": "4c11997525459f37d4d3667ee807a71026f2490f4f64baf54fc3800033c86872",
+        "overview-selected": "91b0f9df682f527e901ae67690aaf8105f262917cf601ca4a398a5589ebe7786",
+        "palette-empty": "0c29b28c2021541bda8b87421d27cf90ec3efcb74e0cee169617b7d53273753e",
+        "palette-focus": "79e9e20f873ab38188b668fe200508e779a0b936e4764b3e4a54dca28b507444",
+        "palette-query": "947657d4e53d2fb434bcd2ffef7f3c4cccb211e780e6c00c73ea978bfcdbd18c",
+        "palette-selected": "9437c992ce9fc23f18dfb1d8dd730ffb927d5a6cf08cdb4ce57073a3f8f891a9",
+        "session-menu": "e8a8117ab2d838dff3a10423e2bf4a9bd4fa5835881edc4b442dc0a6e1926af7",
+        "session-panel": "cd66c6005771c5be531ad50a2894f74e6cd7bd6c4517cbf818ef8a6af22b001d"
+      }
+    },
+    "dune-dark-compact-high": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "d7f3be66ca9b1f4ecb28d5d49b893d52139f1645fb6de91c778aaf930e048804",
+        "bar-session": "a4fba2c8fc7c709f1f10be464fa27355881efacec73ffa4728b94bb1cd27c740",
+        "inspector-all": "7a6e7f01d146562a1942c8ec4b0468a6d6591025e88a472e627ff3ab563e4c08",
+        "inspector-applied": "aabcbabb49838f8851a9c5fc96e316e50728c2d5be53dd26180fd4735007f83f",
+        "inspector-focus": "760e7082d34156c032076377c900c392dc4c954edb3995b2e7fcc29c6bda71a5",
+        "inspector-settings": "c725b40ea9260563e641171acd143dff09725bf591de59127987dd972f073752",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "3b212aa3193dd7ca19bfda6b1241c75088dc4446a8cf21e3214c21415e204d06",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "dune-dark-comfortable-opaque": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "inspector-settings": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "overview-empty": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "palette-empty": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "session-menu": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121, "muted_contrast": 6.975782135628268},
+        "session-panel": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487}
+      },
+      "transitions": {
+        "bar-session": {"from": "2b2825", "to": "f0e9de", "pixels": 328, "ratio": 12.153537967982121},
+        "inspector-focus": {"from": "f0e9de", "to": "37312d", "pixels": 68, "ratio": 10.621334943909487},
+        "inspector-settings": {"from": "f0e9de", "to": "37312d", "pixels": 16, "ratio": 10.621334943909487},
+        "overview-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1314, "ratio": 10.621334943909487},
+        "overview-selected": {"from": "37312d", "to": "f0e9de", "pixels": 8622, "ratio": 10.621334943909487},
+        "palette-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1084, "ratio": 10.621334943909487},
+        "palette-selected": {"from": "37312d", "to": "f0e9de", "pixels": 7081, "ratio": 10.621334943909487}
+      },
+      "frames": {
+        "bar-applications": "d52f6cd3e7577a2d17301964da4a050777fa46d1fd4975c69ec8e6bf2753a5cb",
+        "bar-session": "eb5f816a56e8950a5cb40ec43b8826be1918d445ec46b4c09980d0cc3e17d049",
+        "inspector-all": "242a310ec2ceb913f61c56e4a37b8aa4b7d531c291982d83ccf9c172291d9857",
+        "inspector-applied": "d86e65be6b2a2d791f7599dbe279c12f9e121a9539c5df14a670b6a6aa358aa6",
+        "inspector-focus": "a5a670dff1972a7fb68ebefae9cc2bb7b53929153bd1d7e482014d854291975a",
+        "inspector-settings": "51cf291367ce5a0f7fac5eed996fe437e765fd96daef6a06ea7313c0e528e201",
+        "overview-empty": "1205f4e78e08725b895b13e6142f45b47f29822da1675b9f32b03df1ea8a66b5",
+        "overview-focus": "e4248e2a117daa898ffc4bfd44606dccb5e504745dc5487daaa8e537125ba447",
+        "overview-query": "4c11997525459f37d4d3667ee807a71026f2490f4f64baf54fc3800033c86872",
+        "overview-selected": "91b0f9df682f527e901ae67690aaf8105f262917cf601ca4a398a5589ebe7786",
+        "palette-empty": "0c29b28c2021541bda8b87421d27cf90ec3efcb74e0cee169617b7d53273753e",
+        "palette-focus": "79e9e20f873ab38188b668fe200508e779a0b936e4764b3e4a54dca28b507444",
+        "palette-query": "947657d4e53d2fb434bcd2ffef7f3c4cccb211e780e6c00c73ea978bfcdbd18c",
+        "palette-selected": "9437c992ce9fc23f18dfb1d8dd730ffb927d5a6cf08cdb4ce57073a3f8f891a9",
+        "session-menu": "c45036db807a1343aa238abdb3991cb1fb489dca4265bf3096263f38f9fb5f68",
+        "session-panel": "cd66c6005771c5be531ad50a2894f74e6cd7bd6c4517cbf818ef8a6af22b001d"
+      }
+    },
+    "dune-dark-comfortable-tinted": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "292724", "text": "f0e9de", "contrast": 12.35164843034207},
+        "inspector-settings": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "overview-empty": {"field": "2b2825", "text": "f0e9de", "contrast": 12.153537967982121},
+        "palette-empty": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487},
+        "session-menu": {"field": "2a2724", "text": "f0e9de", "contrast": 12.315271603479983, "muted_contrast": 7.068612602625486},
+        "session-panel": {"field": "37312d", "text": "f0e9de", "contrast": 10.621334943909487}
+      },
+      "transitions": {
+        "bar-session": {"from": "292724", "to": "f0e9de", "pixels": 328, "ratio": 12.35164843034207},
+        "inspector-focus": {"from": "f0e9de", "to": "37312d", "pixels": 68, "ratio": 10.621334943909487},
+        "inspector-settings": {"from": "f0e9de", "to": "37312d", "pixels": 16, "ratio": 10.621334943909487},
+        "overview-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1314, "ratio": 10.621334943909487},
+        "overview-selected": {"from": "37312d", "to": "f0e9de", "pixels": 8622, "ratio": 10.621334943909487},
+        "palette-focus": {"from": "37312d", "to": "f0e9de", "pixels": 1084, "ratio": 10.621334943909487},
+        "palette-selected": {"from": "37312d", "to": "f0e9de", "pixels": 7081, "ratio": 10.621334943909487}
+      },
+      "frames": {
+        "bar-applications": "9522e7e0e11d14007be0f6438fe7bd26f51a40b05c46a9c4043011769eb3d684",
+        "bar-session": "5716895c30b109c4ee7db5d551b126684a3e157c85c2bf1bd5a0f571d10f9647",
+        "inspector-all": "9543fdedcf8d03876e34f8c5b7a4f2fd733eab54085887f14a1dade2850a1d3b",
+        "inspector-applied": "e832db539b74ff1d16dd7f83e85dc03f9560e60a70d3b9c2b55960c22dc6bd7f",
+        "inspector-focus": "605d2901ae78af1a2937717a38341dd2769ccc40ec6b90c6882d8b8e9d6b6b0f",
+        "inspector-settings": "609d9444edfb000d0eee4b4fae93a2f27e987015af26aa6a5bb1a4bef863c97c",
+        "overview-empty": "1205f4e78e08725b895b13e6142f45b47f29822da1675b9f32b03df1ea8a66b5",
+        "overview-focus": "e4248e2a117daa898ffc4bfd44606dccb5e504745dc5487daaa8e537125ba447",
+        "overview-query": "4c11997525459f37d4d3667ee807a71026f2490f4f64baf54fc3800033c86872",
+        "overview-selected": "91b0f9df682f527e901ae67690aaf8105f262917cf601ca4a398a5589ebe7786",
+        "palette-empty": "0c29b28c2021541bda8b87421d27cf90ec3efcb74e0cee169617b7d53273753e",
+        "palette-focus": "79e9e20f873ab38188b668fe200508e779a0b936e4764b3e4a54dca28b507444",
+        "palette-query": "947657d4e53d2fb434bcd2ffef7f3c4cccb211e780e6c00c73ea978bfcdbd18c",
+        "palette-selected": "9437c992ce9fc23f18dfb1d8dd730ffb927d5a6cf08cdb4ce57073a3f8f891a9",
+        "session-menu": "e8a8117ab2d838dff3a10423e2bf4a9bd4fa5835881edc4b442dc0a6e1926af7",
+        "session-panel": "cd66c6005771c5be531ad50a2894f74e6cd7bd6c4517cbf818ef8a6af22b001d"
+      }
+    },
+    "dune-dark-comfortable-high": {
+      "settings": {"palette": "dune", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "3c114d337533d6b183f7ecc615707e7de4894c9931f75eb1bf367c6ec249b432",
+        "bar-session": "4bd65df69e17dd977fffd3426888b89daa7181ded1f1ed2ee5385b79e1b93ac7",
+        "inspector-all": "ba59965f109d96b9883dcda80cf73fe36c9d3ec4ac97c375b261fa61cd01f46f",
+        "inspector-applied": "32e42a35d594947136566f9edba5c70e5e5788340d67f91806dd1c5c79e9d0c6",
+        "inspector-focus": "1beb77318fed8d5ad5d3f2f3503feffcae9cf660a86dad6a716452177953e63c",
+        "inspector-settings": "054846c9a4c878dd5f322acd889d38261ece22887cdac174a7c9a99b0a5519c3",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "3b212aa3193dd7ca19bfda6b1241c75088dc4446a8cf21e3214c21415e204d06",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "dune-light-compact-opaque": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "inspector-settings": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "overview-empty": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "palette-empty": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "session-menu": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892, "muted_contrast": 5.171547007955308},
+        "session-panel": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736}
+      },
+      "transitions": {
+        "bar-session": {"from": "faf6ee", "to": "38302b", "pixels": 328, "ratio": 11.98273654623892},
+        "inspector-focus": {"from": "38302b", "to": "eee5d9", "pixels": 68, "ratio": 10.361020267320736},
+        "inspector-settings": {"from": "38302b", "to": "eee5d9", "pixels": 16, "ratio": 10.361020267320736},
+        "overview-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1314, "ratio": 10.361020267320736},
+        "overview-selected": {"from": "eee5d9", "to": "38302b", "pixels": 8622, "ratio": 10.361020267320736},
+        "palette-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1084, "ratio": 10.361020267320736},
+        "palette-selected": {"from": "eee5d9", "to": "38302b", "pixels": 7081, "ratio": 10.361020267320736}
+      },
+      "frames": {
+        "bar-applications": "92474cd37444f4dccc589f05a2c190809ab552145db96e5edba28ce0b258bd98",
+        "bar-session": "6c35b99ccc9d4d250c423a73e89becb2a063b28053271756cde2011fd1730216",
+        "inspector-all": "920843c117e9e21985dda6ace9e77cdf9dbc610f5e619830486deb1d50d925cf",
+        "inspector-applied": "121c26623e3e94277c5881de32f81f605d7546b1f8a8de99e7360724585d1a6c",
+        "inspector-focus": "13a8d93aedca67a24301c45f6d41695f2c17138fdbdc2c8d5a761e3ad62d824f",
+        "inspector-settings": "72204226a4a314f600fdf51fe9f2ae86def7c0ae2bc2f9a607e8155f10351db2",
+        "overview-empty": "7d792ebcb4f2fe3c19b603f0cdd420c14fbf617796c9ff7b3a685f06c0fdf06e",
+        "overview-focus": "7509febe2979e99abd6cd04eb4d3edac702aec3ef25f580786af6efd6757ac15",
+        "overview-query": "a9ad60097e38e54f951a31dff82a98b98996d1e810c88c5e86650719bfbc8484",
+        "overview-selected": "c603c48dc5c5475976e3858c845a20a37317ba5bf65b7efd84614871e4cb687d",
+        "palette-empty": "765305901763009ea539dd75d88b49ca5862c50cf15521cecc6f762bbbe3a5bb",
+        "palette-focus": "e322f3cfc2dcd760c3aff15e6047c259ca273f8675f41c25832a62b751431a86",
+        "palette-query": "1d11d3df8bea1ffae57d49eeb0278e3a973a2df503d5be518f75e135a7d85462",
+        "palette-selected": "83a46b18563b65a356495089fd953da06b25298434336f01c908cf1ce819dfc0",
+        "session-menu": "535487500dc0f50abacd7163cb9f326680628695877d606334adbbc584c83030",
+        "session-panel": "dba0b9f7a9ecda004599866a3c578e453ec256f346054f5d8f5e4488f5440baa"
+      }
+    },
+    "dune-light-compact-tinted": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f7f3ea", "text": "38302b", "contrast": 11.663792502057593},
+        "inspector-settings": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "overview-empty": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "palette-empty": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "session-menu": {"field": "f9f5ec", "text": "38302b", "contrast": 11.871051886809813, "muted_contrast": 5.123345792475328},
+        "session-panel": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736}
+      },
+      "transitions": {
+        "bar-session": {"from": "f7f3ea", "to": "38302b", "pixels": 328, "ratio": 11.663792502057593},
+        "inspector-focus": {"from": "38302b", "to": "eee5d9", "pixels": 68, "ratio": 10.361020267320736},
+        "inspector-settings": {"from": "38302b", "to": "eee5d9", "pixels": 16, "ratio": 10.361020267320736},
+        "overview-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1314, "ratio": 10.361020267320736},
+        "overview-selected": {"from": "eee5d9", "to": "38302b", "pixels": 8622, "ratio": 10.361020267320736},
+        "palette-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1084, "ratio": 10.361020267320736},
+        "palette-selected": {"from": "eee5d9", "to": "38302b", "pixels": 7081, "ratio": 10.361020267320736}
+      },
+      "frames": {
+        "bar-applications": "89e45bd4c370aa9c1f1d7cb4e12ccdb25a4808b7a587710732b985dcf256390e",
+        "bar-session": "008712f5b5eb67a6099abef12137bd764e53764a4509c680aca8ab52b969f22b",
+        "inspector-all": "77df9aacda7b7233d1ff9771dcc69f64f19773a74bfa6eda9ae4c31e3e2241f4",
+        "inspector-applied": "995d0b8db161752078386124e85fb0f6bda910f2896639896c638e80233c2863",
+        "inspector-focus": "a1a297bf38e1ce4729a6c8d36a75e54aedaf53a73200fd20989270740ca540c0",
+        "inspector-settings": "54ef8a3f2c05de8599b2088a8ba140dcef7886b32956b7c3ae1a60622c04645b",
+        "overview-empty": "7d792ebcb4f2fe3c19b603f0cdd420c14fbf617796c9ff7b3a685f06c0fdf06e",
+        "overview-focus": "7509febe2979e99abd6cd04eb4d3edac702aec3ef25f580786af6efd6757ac15",
+        "overview-query": "a9ad60097e38e54f951a31dff82a98b98996d1e810c88c5e86650719bfbc8484",
+        "overview-selected": "c603c48dc5c5475976e3858c845a20a37317ba5bf65b7efd84614871e4cb687d",
+        "palette-empty": "765305901763009ea539dd75d88b49ca5862c50cf15521cecc6f762bbbe3a5bb",
+        "palette-focus": "e322f3cfc2dcd760c3aff15e6047c259ca273f8675f41c25832a62b751431a86",
+        "palette-query": "1d11d3df8bea1ffae57d49eeb0278e3a973a2df503d5be518f75e135a7d85462",
+        "palette-selected": "83a46b18563b65a356495089fd953da06b25298434336f01c908cf1ce819dfc0",
+        "session-menu": "9a92bf3336d21efb7afffb965202ff73e6f39dfb449c09717f786ab1726a9ff2",
+        "session-panel": "dba0b9f7a9ecda004599866a3c578e453ec256f346054f5d8f5e4488f5440baa"
+      }
+    },
+    "dune-light-compact-high": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "8639ab0fe35f665242e2637e6c3e72794a98a8ed978b853a36ca1b4be6e5a895",
+        "bar-session": "a815a1df9d9f7542c6655906c2f80800416f0b96653634755b50acbd908b18ad",
+        "inspector-all": "dd1cdcb42dc1a95bd4e37ddb6e614004edb84a94657cfbbf4ce55ff8c4ed1c49",
+        "inspector-applied": "d7a3cfd623377db1d56d92bd615645d86e4079d3e4c05cbae573267a2555bcd5",
+        "inspector-focus": "4a9dc7885507ec296d49b62530303f463c0ea671bb87596b7caa1895eb75d6d2",
+        "inspector-settings": "86e4a4743b2dfad58ad1485b29d3361ce9f2e42bd63c391c562d4dcb888b1f8e",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "74ad96e0e33a325de6c262494107ed3ffd644c9d2d8f349afdc0705307494ac6",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "dune-light-comfortable-opaque": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "inspector-settings": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "overview-empty": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "palette-empty": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "session-menu": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892, "muted_contrast": 5.171547007955308},
+        "session-panel": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736}
+      },
+      "transitions": {
+        "bar-session": {"from": "faf6ee", "to": "38302b", "pixels": 328, "ratio": 11.98273654623892},
+        "inspector-focus": {"from": "38302b", "to": "eee5d9", "pixels": 68, "ratio": 10.361020267320736},
+        "inspector-settings": {"from": "38302b", "to": "eee5d9", "pixels": 16, "ratio": 10.361020267320736},
+        "overview-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1314, "ratio": 10.361020267320736},
+        "overview-selected": {"from": "eee5d9", "to": "38302b", "pixels": 8622, "ratio": 10.361020267320736},
+        "palette-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1084, "ratio": 10.361020267320736},
+        "palette-selected": {"from": "eee5d9", "to": "38302b", "pixels": 7081, "ratio": 10.361020267320736}
+      },
+      "frames": {
+        "bar-applications": "92474cd37444f4dccc589f05a2c190809ab552145db96e5edba28ce0b258bd98",
+        "bar-session": "6c35b99ccc9d4d250c423a73e89becb2a063b28053271756cde2011fd1730216",
+        "inspector-all": "103d87f57ed2411fb10ec899ce6c2fddf139d02320243363d0d8fb4d164781e0",
+        "inspector-applied": "f0e81604a323aed151c9a5922baa782d68de5e9b5667ce6f951a6da2b926a25f",
+        "inspector-focus": "f9801f4e58f146838b89a794d25bdef8b4154cf4c9d01e865752bdbabe31964e",
+        "inspector-settings": "edfc9dc29c5bf864fd11ab9527b46ca4c5a78da0891a20dbd225a17a652599c1",
+        "overview-empty": "7d792ebcb4f2fe3c19b603f0cdd420c14fbf617796c9ff7b3a685f06c0fdf06e",
+        "overview-focus": "7509febe2979e99abd6cd04eb4d3edac702aec3ef25f580786af6efd6757ac15",
+        "overview-query": "a9ad60097e38e54f951a31dff82a98b98996d1e810c88c5e86650719bfbc8484",
+        "overview-selected": "c603c48dc5c5475976e3858c845a20a37317ba5bf65b7efd84614871e4cb687d",
+        "palette-empty": "765305901763009ea539dd75d88b49ca5862c50cf15521cecc6f762bbbe3a5bb",
+        "palette-focus": "e322f3cfc2dcd760c3aff15e6047c259ca273f8675f41c25832a62b751431a86",
+        "palette-query": "1d11d3df8bea1ffae57d49eeb0278e3a973a2df503d5be518f75e135a7d85462",
+        "palette-selected": "83a46b18563b65a356495089fd953da06b25298434336f01c908cf1ce819dfc0",
+        "session-menu": "535487500dc0f50abacd7163cb9f326680628695877d606334adbbc584c83030",
+        "session-panel": "dba0b9f7a9ecda004599866a3c578e453ec256f346054f5d8f5e4488f5440baa"
+      }
+    },
+    "dune-light-comfortable-tinted": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f7f3ea", "text": "38302b", "contrast": 11.663792502057593},
+        "inspector-settings": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "overview-empty": {"field": "faf6ee", "text": "38302b", "contrast": 11.98273654623892},
+        "palette-empty": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736},
+        "session-menu": {"field": "f9f5ec", "text": "38302b", "contrast": 11.871051886809813, "muted_contrast": 5.123345792475328},
+        "session-panel": {"field": "eee5d9", "text": "38302b", "contrast": 10.361020267320736}
+      },
+      "transitions": {
+        "bar-session": {"from": "f7f3ea", "to": "38302b", "pixels": 328, "ratio": 11.663792502057593},
+        "inspector-focus": {"from": "38302b", "to": "eee5d9", "pixels": 68, "ratio": 10.361020267320736},
+        "inspector-settings": {"from": "38302b", "to": "eee5d9", "pixels": 16, "ratio": 10.361020267320736},
+        "overview-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1314, "ratio": 10.361020267320736},
+        "overview-selected": {"from": "eee5d9", "to": "38302b", "pixels": 8622, "ratio": 10.361020267320736},
+        "palette-focus": {"from": "eee5d9", "to": "38302b", "pixels": 1084, "ratio": 10.361020267320736},
+        "palette-selected": {"from": "eee5d9", "to": "38302b", "pixels": 7081, "ratio": 10.361020267320736}
+      },
+      "frames": {
+        "bar-applications": "89e45bd4c370aa9c1f1d7cb4e12ccdb25a4808b7a587710732b985dcf256390e",
+        "bar-session": "008712f5b5eb67a6099abef12137bd764e53764a4509c680aca8ab52b969f22b",
+        "inspector-all": "568b2f1e9682554f5a092fbf54300e08740c88884f2399e1d530deb57ce872c2",
+        "inspector-applied": "cc13f40c9718bdb614882272c88c22ef3f0042c05611990c743868287094928a",
+        "inspector-focus": "93164c9e41aaa911f536d1e4318929a964d0f7f7c740b100a599e2ca2e2def99",
+        "inspector-settings": "9c325826b0bd91ecc2100ae72da44a3d5460abbf5f17a24e253c13ce67fab566",
+        "overview-empty": "7d792ebcb4f2fe3c19b603f0cdd420c14fbf617796c9ff7b3a685f06c0fdf06e",
+        "overview-focus": "7509febe2979e99abd6cd04eb4d3edac702aec3ef25f580786af6efd6757ac15",
+        "overview-query": "a9ad60097e38e54f951a31dff82a98b98996d1e810c88c5e86650719bfbc8484",
+        "overview-selected": "c603c48dc5c5475976e3858c845a20a37317ba5bf65b7efd84614871e4cb687d",
+        "palette-empty": "765305901763009ea539dd75d88b49ca5862c50cf15521cecc6f762bbbe3a5bb",
+        "palette-focus": "e322f3cfc2dcd760c3aff15e6047c259ca273f8675f41c25832a62b751431a86",
+        "palette-query": "1d11d3df8bea1ffae57d49eeb0278e3a973a2df503d5be518f75e135a7d85462",
+        "palette-selected": "83a46b18563b65a356495089fd953da06b25298434336f01c908cf1ce819dfc0",
+        "session-menu": "9a92bf3336d21efb7afffb965202ff73e6f39dfb449c09717f786ab1726a9ff2",
+        "session-panel": "dba0b9f7a9ecda004599866a3c578e453ec256f346054f5d8f5e4488f5440baa"
+      }
+    },
+    "dune-light-comfortable-high": {
+      "settings": {"palette": "dune", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [189, 43, 44, 44, 43, 151, 318, 104, 252, 118, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "8639ab0fe35f665242e2637e6c3e72794a98a8ed978b853a36ca1b4be6e5a895",
+        "bar-session": "a815a1df9d9f7542c6655906c2f80800416f0b96653634755b50acbd908b18ad",
+        "inspector-all": "6ef2aff50d724503387e3c48784f1f7e8677376949d887b13f4a731de267ba2c",
+        "inspector-applied": "3b3b68ac3d80220203cc89ada97cabe946f8cad12b80a8f39370ad0ca0e70082",
+        "inspector-focus": "5bc4bb36433f6d73e52dd98787f3cf1889557dcd8668c305a510f01c2c69f723",
+        "inspector-settings": "ce71e196ade6691c6955add3387d880386336de451b155496a2ecc7badae90c3",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "74ad96e0e33a325de6c262494107ed3ffd644c9d2d8f349afdc0705307494ac6",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "grove-dark-compact-opaque": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "inspector-settings": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "overview-empty": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "palette-empty": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "session-menu": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086, "muted_contrast": 6.932862641853524},
+        "session-panel": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755}
+      },
+      "transitions": {
+        "bar-session": {"from": "24322a", "to": "e6eee3", "pixels": 328, "ratio": 11.314475731146086},
+        "inspector-focus": {"from": "e6eee3", "to": "304035", "pixels": 68, "ratio": 9.26676688755755},
+        "inspector-settings": {"from": "e6eee3", "to": "304035", "pixels": 16, "ratio": 9.26676688755755},
+        "overview-focus": {"from": "304035", "to": "e6eee3", "pixels": 1314, "ratio": 9.26676688755755},
+        "overview-selected": {"from": "304035", "to": "e6eee3", "pixels": 8622, "ratio": 9.26676688755755},
+        "palette-focus": {"from": "304035", "to": "e6eee3", "pixels": 1084, "ratio": 9.26676688755755},
+        "palette-selected": {"from": "304035", "to": "e6eee3", "pixels": 7081, "ratio": 9.26676688755755}
+      },
+      "frames": {
+        "bar-applications": "2643fd7bc36b5d61289d966c14ad21f3892dee1a9821339e794d3da2a505d279",
+        "bar-session": "922885ab8e5ad0b17be0f6950fc9ff09db6a0ed4e2a3bd3ea8be08a6a47856fe",
+        "inspector-all": "8503a343865c558e612c620d449fe60c660d15e458959ca24df1bdca136271ae",
+        "inspector-applied": "b3999d76b189e4380bb4b577888b93cb47070920b2675c8a7b63550f079244e7",
+        "inspector-focus": "4ac40c065edfb028e03b10b8ae8e2ee53896cd4f213bb1148a5be0d4f2b1c818",
+        "inspector-settings": "aff8e58213a882efb23f2c080711cc646e84f32d595ab6993764f26c10917456",
+        "overview-empty": "e17620d6aa9797d55eb5c1d54bc114a5ab772754573145afacf8406953862d2d",
+        "overview-focus": "254b9d401dc9d4c428392e39899ba395b3840a2b6ff58e53d9d7daf427252bc5",
+        "overview-query": "5f5b344afc96e9dba2db2c5b8cd3c7d5c1e1e3604e1e5dafaaccc89d3e605769",
+        "overview-selected": "7df30192a77370f3abc75e02b55e80a793701c6c7ef074ab7d5bee8d10d97135",
+        "palette-empty": "c24a890cb091a206bb7eaed6a5696cd442b9acc74e4ac4563406de627ecd3eae",
+        "palette-focus": "df61d175224063dcee9d16d6ef86bfe7a5abbf83718b7fea85fb50cf11ecc024",
+        "palette-query": "0bd896c63e75d2890bf14482f48a33e322689249306bd28b8f15e1a5263e43da",
+        "palette-selected": "8868f74572a92980a3465fa72078ad48dc51536eabbb0d86af3592e5f3d753e4",
+        "session-menu": "a29fa3aed08885fc3aedfbb150665f2430b8fc4df045480baeece9c6f30e5dc3",
+        "session-panel": "f5c051db185230398d82d984f4b33cb01f76cc5752c1985a0083288bfcb0d142"
+      }
+    },
+    "grove-dark-compact-tinted": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "223129", "text": "e6eee3", "contrast": 11.500635615508017},
+        "inspector-settings": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "overview-empty": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "palette-empty": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "session-menu": {"field": "233129", "text": "e6eee3", "contrast": 11.47492764078766, "muted_contrast": 7.031178381495439},
+        "session-panel": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755}
+      },
+      "transitions": {
+        "bar-session": {"from": "223129", "to": "e6eee3", "pixels": 328, "ratio": 11.500635615508017},
+        "inspector-focus": {"from": "e6eee3", "to": "304035", "pixels": 68, "ratio": 9.26676688755755},
+        "inspector-settings": {"from": "e6eee3", "to": "304035", "pixels": 16, "ratio": 9.26676688755755},
+        "overview-focus": {"from": "304035", "to": "e6eee3", "pixels": 1314, "ratio": 9.26676688755755},
+        "overview-selected": {"from": "304035", "to": "e6eee3", "pixels": 8622, "ratio": 9.26676688755755},
+        "palette-focus": {"from": "304035", "to": "e6eee3", "pixels": 1084, "ratio": 9.26676688755755},
+        "palette-selected": {"from": "304035", "to": "e6eee3", "pixels": 7081, "ratio": 9.26676688755755}
+      },
+      "frames": {
+        "bar-applications": "67faae41f6f7b4e47f6171c1257cafdfa6546d0fdadf99d0f5534a1ff0fc4cfe",
+        "bar-session": "7fee8164d8b3cac542fd4bb0aa57f7a09faf24892114adfd46c90cbd778356ce",
+        "inspector-all": "dc823450bc666014e220b0b6c553253b6de12650b07da1e9eb11c99d788de928",
+        "inspector-applied": "3be6ba05de19d92fa1f3b3557626777464b4f7506f2c1fdfecb8efb79ee5cc10",
+        "inspector-focus": "bd998c5ad61c60c66868804f88fe35b9a2bf09d00542834e219ba3ba988661c8",
+        "inspector-settings": "d131640064e017212af9d928dca58632130892db3ad7c56a735b168c3b5fb042",
+        "overview-empty": "e17620d6aa9797d55eb5c1d54bc114a5ab772754573145afacf8406953862d2d",
+        "overview-focus": "254b9d401dc9d4c428392e39899ba395b3840a2b6ff58e53d9d7daf427252bc5",
+        "overview-query": "5f5b344afc96e9dba2db2c5b8cd3c7d5c1e1e3604e1e5dafaaccc89d3e605769",
+        "overview-selected": "7df30192a77370f3abc75e02b55e80a793701c6c7ef074ab7d5bee8d10d97135",
+        "palette-empty": "c24a890cb091a206bb7eaed6a5696cd442b9acc74e4ac4563406de627ecd3eae",
+        "palette-focus": "df61d175224063dcee9d16d6ef86bfe7a5abbf83718b7fea85fb50cf11ecc024",
+        "palette-query": "0bd896c63e75d2890bf14482f48a33e322689249306bd28b8f15e1a5263e43da",
+        "palette-selected": "8868f74572a92980a3465fa72078ad48dc51536eabbb0d86af3592e5f3d753e4",
+        "session-menu": "e1d2c5e6d714b19243c99aea5b984d1ab92135c4e88e3dce14003452b07f3d6d",
+        "session-panel": "f5c051db185230398d82d984f4b33cb01f76cc5752c1985a0083288bfcb0d142"
+      }
+    },
+    "grove-dark-compact-high": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "4a838c25740027de1d5683437061177c2e2a26150b76e8d79d95bb313884ab08",
+        "bar-session": "3dc97fb526e2497102cbe7b6459eae2f8e05deab2e69f477d13aae911da96c36",
+        "inspector-all": "f54108a296069dcddc7776efc85c642219be66ff48ddebd8e621c6509d458df6",
+        "inspector-applied": "628010544044fe876967646a58806c3daeeec47868d37dcdd15e7addf595240c",
+        "inspector-focus": "a58b43917e48f4ff26ed9d0ac107ea1a382f853cb48f7ff3e531db567d32d751",
+        "inspector-settings": "219557ccdbc48a239567689f9657654e43f34647223c27cb1929f8f950650a76",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "cceac51e97aa49ba5729d91128b64973d2cece8412f4eeb8cafce201280b1340",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "grove-dark-comfortable-opaque": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "inspector-settings": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "overview-empty": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "palette-empty": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "session-menu": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086, "muted_contrast": 6.932862641853524},
+        "session-panel": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755}
+      },
+      "transitions": {
+        "bar-session": {"from": "24322a", "to": "e6eee3", "pixels": 328, "ratio": 11.314475731146086},
+        "inspector-focus": {"from": "e6eee3", "to": "304035", "pixels": 68, "ratio": 9.26676688755755},
+        "inspector-settings": {"from": "e6eee3", "to": "304035", "pixels": 16, "ratio": 9.26676688755755},
+        "overview-focus": {"from": "304035", "to": "e6eee3", "pixels": 1314, "ratio": 9.26676688755755},
+        "overview-selected": {"from": "304035", "to": "e6eee3", "pixels": 8622, "ratio": 9.26676688755755},
+        "palette-focus": {"from": "304035", "to": "e6eee3", "pixels": 1084, "ratio": 9.26676688755755},
+        "palette-selected": {"from": "304035", "to": "e6eee3", "pixels": 7081, "ratio": 9.26676688755755}
+      },
+      "frames": {
+        "bar-applications": "8d875a4ed2d1e6a65bcb3fa5b156d4da33225d599c63b9d28ddbf3f415fa6c78",
+        "bar-session": "4821026d2c1134e2e7b0784df6fc231729f4e51b56691cd63c3425a453e510f6",
+        "inspector-all": "f98f0440be056f68a94040981a7ce57f6a2596d5434e42b5b3ab93489ba9fcdb",
+        "inspector-applied": "a90f624b44622a8ac68ee26a6629e5842dd77bada5448fd6819ef26ef5b371f0",
+        "inspector-focus": "6535b2c0a6ab46be1a32c412d7452f68cc7808b2b42e6bd71a42b75326241e1b",
+        "inspector-settings": "126fb1382c6bae9f6697143b6a78c200f12f62cfbb6c19113e7f7e9e2a1e2dd5",
+        "overview-empty": "e17620d6aa9797d55eb5c1d54bc114a5ab772754573145afacf8406953862d2d",
+        "overview-focus": "254b9d401dc9d4c428392e39899ba395b3840a2b6ff58e53d9d7daf427252bc5",
+        "overview-query": "5f5b344afc96e9dba2db2c5b8cd3c7d5c1e1e3604e1e5dafaaccc89d3e605769",
+        "overview-selected": "7df30192a77370f3abc75e02b55e80a793701c6c7ef074ab7d5bee8d10d97135",
+        "palette-empty": "c24a890cb091a206bb7eaed6a5696cd442b9acc74e4ac4563406de627ecd3eae",
+        "palette-focus": "df61d175224063dcee9d16d6ef86bfe7a5abbf83718b7fea85fb50cf11ecc024",
+        "palette-query": "0bd896c63e75d2890bf14482f48a33e322689249306bd28b8f15e1a5263e43da",
+        "palette-selected": "8868f74572a92980a3465fa72078ad48dc51536eabbb0d86af3592e5f3d753e4",
+        "session-menu": "a29fa3aed08885fc3aedfbb150665f2430b8fc4df045480baeece9c6f30e5dc3",
+        "session-panel": "f5c051db185230398d82d984f4b33cb01f76cc5752c1985a0083288bfcb0d142"
+      }
+    },
+    "grove-dark-comfortable-tinted": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "223129", "text": "e6eee3", "contrast": 11.500635615508017},
+        "inspector-settings": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "overview-empty": {"field": "24322a", "text": "e6eee3", "contrast": 11.314475731146086},
+        "palette-empty": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755},
+        "session-menu": {"field": "233129", "text": "e6eee3", "contrast": 11.47492764078766, "muted_contrast": 7.031178381495439},
+        "session-panel": {"field": "304035", "text": "e6eee3", "contrast": 9.26676688755755}
+      },
+      "transitions": {
+        "bar-session": {"from": "223129", "to": "e6eee3", "pixels": 328, "ratio": 11.500635615508017},
+        "inspector-focus": {"from": "e6eee3", "to": "304035", "pixels": 68, "ratio": 9.26676688755755},
+        "inspector-settings": {"from": "e6eee3", "to": "304035", "pixels": 16, "ratio": 9.26676688755755},
+        "overview-focus": {"from": "304035", "to": "e6eee3", "pixels": 1314, "ratio": 9.26676688755755},
+        "overview-selected": {"from": "304035", "to": "e6eee3", "pixels": 8622, "ratio": 9.26676688755755},
+        "palette-focus": {"from": "304035", "to": "e6eee3", "pixels": 1084, "ratio": 9.26676688755755},
+        "palette-selected": {"from": "304035", "to": "e6eee3", "pixels": 7081, "ratio": 9.26676688755755}
+      },
+      "frames": {
+        "bar-applications": "b7e9219699d5878d2fd5e46e488fc954c91d4fc524a26c4c6c614192ad01e31e",
+        "bar-session": "a8aded9461fb2230f07e6712a80aa8e255219be3d78070207de634d2a20daaed",
+        "inspector-all": "86f40209c119d9019a2832e8b35b869292c5efb515c195fe015dd6214602a0e7",
+        "inspector-applied": "4028d202dfb4262c59ffe29016d540908cbf25d4b0d18d75d07dd6b5a882a5f2",
+        "inspector-focus": "8b8bbb95858f4aeb35dd8b60d7d38a75382ddaaf6cded930d2c293deabb0c94d",
+        "inspector-settings": "4de29ccd9d673704c91730a2fb3d6a809f1c8b4dec7acadea6ace1ad9740e99f",
+        "overview-empty": "e17620d6aa9797d55eb5c1d54bc114a5ab772754573145afacf8406953862d2d",
+        "overview-focus": "254b9d401dc9d4c428392e39899ba395b3840a2b6ff58e53d9d7daf427252bc5",
+        "overview-query": "5f5b344afc96e9dba2db2c5b8cd3c7d5c1e1e3604e1e5dafaaccc89d3e605769",
+        "overview-selected": "7df30192a77370f3abc75e02b55e80a793701c6c7ef074ab7d5bee8d10d97135",
+        "palette-empty": "c24a890cb091a206bb7eaed6a5696cd442b9acc74e4ac4563406de627ecd3eae",
+        "palette-focus": "df61d175224063dcee9d16d6ef86bfe7a5abbf83718b7fea85fb50cf11ecc024",
+        "palette-query": "0bd896c63e75d2890bf14482f48a33e322689249306bd28b8f15e1a5263e43da",
+        "palette-selected": "8868f74572a92980a3465fa72078ad48dc51536eabbb0d86af3592e5f3d753e4",
+        "session-menu": "e1d2c5e6d714b19243c99aea5b984d1ab92135c4e88e3dce14003452b07f3d6d",
+        "session-panel": "f5c051db185230398d82d984f4b33cb01f76cc5752c1985a0083288bfcb0d142"
+      }
+    },
+    "grove-dark-comfortable-high": {
+      "settings": {"palette": "grove", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "4a838c25740027de1d5683437061177c2e2a26150b76e8d79d95bb313884ab08",
+        "bar-session": "3dc97fb526e2497102cbe7b6459eae2f8e05deab2e69f477d13aae911da96c36",
+        "inspector-all": "ccb0821351ad0a5fa2f0cba5da7d206ff667e35e415ec656fc17865dd1437a96",
+        "inspector-applied": "00c0c90967f7b0bc2e0d0aac68267797d4d6f9bf5d46ffc472621786af06ccc0",
+        "inspector-focus": "3c8b5764763f7e6289a6d7a7dfd6351357bba3922f279fcc0bf0c1e5f19a8edb",
+        "inspector-settings": "96a7310fb7e05ad86d11101cb79e6e095e5c1629fb3cca057bbf015d99976f66",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "e723df59f9de221e248c005d79c484eb0878eced0c95858900e7bcbc986703dd",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "grove-light-compact-opaque": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "inspector-settings": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "overview-empty": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "palette-empty": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "session-menu": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354, "muted_contrast": 5.329793323347477},
+        "session-panel": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014}
+      },
+      "transitions": {
+        "bar-session": {"from": "f6f8ef", "to": "2d3b2b", "pixels": 328, "ratio": 11.056097277659354},
+        "inspector-focus": {"from": "2d3b2b", "to": "e7efdf", "pixels": 68, "ratio": 10.050482122242014},
+        "inspector-settings": {"from": "2d3b2b", "to": "e7efdf", "pixels": 16, "ratio": 10.050482122242014},
+        "overview-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1314, "ratio": 10.050482122242014},
+        "overview-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 8622, "ratio": 10.050482122242014},
+        "palette-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1084, "ratio": 10.050482122242014},
+        "palette-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 7081, "ratio": 10.050482122242014}
+      },
+      "frames": {
+        "bar-applications": "cff00d919630a819c95f0471eba0bd88f80b3012d323448390b9db4a76a8a70d",
+        "bar-session": "4047d9e1a9af8bacf3065d92cbea07ba62867a21ae3c042fa47bb421d010fcb0",
+        "inspector-all": "a9f28dbfc6c5426e58a85904f987143e086b758ac1ef2a5767a6f67239dd494a",
+        "inspector-applied": "536baf9dc8f1e2a643dd509c630780fd0a4815e2e7e783000b82a6c9c2d89748",
+        "inspector-focus": "ed2f15dd945e206f4de4e1453978928a9cb6b05732d783aeb0623b7f62fe6397",
+        "inspector-settings": "14e03cb6275419b0a5949ce00e46c0a05a6ae30bd404d54c65c3a08c5f8b9539",
+        "overview-empty": "f54aca6b65862d2c785deb90c62d90717256295c60848175c1e83a77cf3237d8",
+        "overview-focus": "adec55046a4786650a2e23a0c61b32279f68a84c029f74da624496f0918c66c3",
+        "overview-query": "6c69225dd0a2cdbb0b564e4b26d86c4069a7ac0c4d01f451c0b033b5f24baec3",
+        "overview-selected": "1c5b80396d5a80d4d46068ac13cd7fdbc1c7e1b90967e6f2fa61bf3334d14a27",
+        "palette-empty": "cc06afaf6e0828c52db33ceff6fd645111963dfcd5b912418d00e11cf94ab7c5",
+        "palette-focus": "9e01e2474e259d71996903b4a5608bc2f4f868e821b597453da6d84b3c8cf705",
+        "palette-query": "9509e72a7229a99934a5e0542475f59ce1b5f0c1c4e402a9ba65ef2a57144751",
+        "palette-selected": "c77e2c293d55e55538f291f43596876a7da5004740eb0fae688749a727767b61",
+        "session-menu": "a08cd9a8e941e652c5eec66941e3ce0a89a4e6db0e619146115c9ce85fc3f9d7",
+        "session-panel": "7d0006658226c587085b38b1232720208eed6234cdb0592855b9317982864e70"
+      }
+    },
+    "grove-light-compact-tinted": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f4f6ed", "text": "2d3b2b", "contrast": 10.864164125106369},
+        "inspector-settings": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "overview-empty": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "palette-empty": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "session-menu": {"field": "f5f8ee", "text": "2d3b2b", "contrast": 11.029088811535793, "muted_contrast": 5.316773399697738},
+        "session-panel": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014}
+      },
+      "transitions": {
+        "bar-session": {"from": "f4f6ed", "to": "2d3b2b", "pixels": 328, "ratio": 10.864164125106369},
+        "inspector-focus": {"from": "2d3b2b", "to": "e7efdf", "pixels": 68, "ratio": 10.050482122242014},
+        "inspector-settings": {"from": "2d3b2b", "to": "e7efdf", "pixels": 16, "ratio": 10.050482122242014},
+        "overview-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1314, "ratio": 10.050482122242014},
+        "overview-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 8622, "ratio": 10.050482122242014},
+        "palette-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1084, "ratio": 10.050482122242014},
+        "palette-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 7081, "ratio": 10.050482122242014}
+      },
+      "frames": {
+        "bar-applications": "9e43db35a19d73b3256b4d97422b7f0a9e0224345c54e544a6e95c90111b4bd0",
+        "bar-session": "d064f342f4eb5493366d581d32730c1c9278ed122a388f66ceb2e3c438da718d",
+        "inspector-all": "b30c901e91c7b7e56bf5dafec2b755a6637e9d062eb8a139949847618a0ac630",
+        "inspector-applied": "f49f291cb8ab8c39f384819ffc761bde806ac1c036aaccccc6159fa335c78903",
+        "inspector-focus": "93838b6bb03b47e0edaf6a608cf6520b1cba8fa24a634c1a8be0bdf4ef0d63da",
+        "inspector-settings": "9dcc511c14f0a3016b43d4c1eb57016098c0bdeadf5950ae78372196d6e15823",
+        "overview-empty": "f54aca6b65862d2c785deb90c62d90717256295c60848175c1e83a77cf3237d8",
+        "overview-focus": "adec55046a4786650a2e23a0c61b32279f68a84c029f74da624496f0918c66c3",
+        "overview-query": "6c69225dd0a2cdbb0b564e4b26d86c4069a7ac0c4d01f451c0b033b5f24baec3",
+        "overview-selected": "1c5b80396d5a80d4d46068ac13cd7fdbc1c7e1b90967e6f2fa61bf3334d14a27",
+        "palette-empty": "cc06afaf6e0828c52db33ceff6fd645111963dfcd5b912418d00e11cf94ab7c5",
+        "palette-focus": "9e01e2474e259d71996903b4a5608bc2f4f868e821b597453da6d84b3c8cf705",
+        "palette-query": "9509e72a7229a99934a5e0542475f59ce1b5f0c1c4e402a9ba65ef2a57144751",
+        "palette-selected": "c77e2c293d55e55538f291f43596876a7da5004740eb0fae688749a727767b61",
+        "session-menu": "700f76dcabcd031926fac8cc083b1ddb69d8c825778250c16f01dff5a85532d7",
+        "session-panel": "7d0006658226c587085b38b1232720208eed6234cdb0592855b9317982864e70"
+      }
+    },
+    "grove-light-compact-high": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "325d9ed35193ec3953e113e0a5c7f6caf90b2822c11abdc220b4ff859dc61266",
+        "bar-session": "774a43256401ed9a96cdff38ddcd8718053c82d5f4d50662f83dfbb1e44e4eb4",
+        "inspector-all": "6f15d57b5811d7dcda9ca53c53ae3da53a48251897ea00b054d08064fc887bf1",
+        "inspector-applied": "ed311a9c4af95af122506c13bb2912745ce91b1907e9cb96d1ded48b119c5bf0",
+        "inspector-focus": "cae4b0f7e192b2a0c03396f930a2b8250a2b61715904edc7782bb31e3c04b875",
+        "inspector-settings": "0a5d607165348188c84a9af739a6ca2592b22e97123e287e0b5e90cbbe758173",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "229d7e49cd6b187cf0500e4e6008b064819bd850ad96caed566715a28689a3f2",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "grove-light-comfortable-opaque": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "inspector-settings": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "overview-empty": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "palette-empty": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "session-menu": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354, "muted_contrast": 5.329793323347477},
+        "session-panel": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014}
+      },
+      "transitions": {
+        "bar-session": {"from": "f6f8ef", "to": "2d3b2b", "pixels": 328, "ratio": 11.056097277659354},
+        "inspector-focus": {"from": "2d3b2b", "to": "e7efdf", "pixels": 68, "ratio": 10.050482122242014},
+        "inspector-settings": {"from": "2d3b2b", "to": "e7efdf", "pixels": 16, "ratio": 10.050482122242014},
+        "overview-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1314, "ratio": 10.050482122242014},
+        "overview-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 8622, "ratio": 10.050482122242014},
+        "palette-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1084, "ratio": 10.050482122242014},
+        "palette-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 7081, "ratio": 10.050482122242014}
+      },
+      "frames": {
+        "bar-applications": "cff00d919630a819c95f0471eba0bd88f80b3012d323448390b9db4a76a8a70d",
+        "bar-session": "4047d9e1a9af8bacf3065d92cbea07ba62867a21ae3c042fa47bb421d010fcb0",
+        "inspector-all": "5edf0325ce7415bbe0d71c8c17ad127e6d5a2b5831bdd825facd656845893250",
+        "inspector-applied": "08d7101b1969f7db6e5060dc475043dc010a982ff1d8d3511e41f58d0373a3a2",
+        "inspector-focus": "402db4092a2d86e573868566b04cc79964169d7774791b4840309e0d7cf897bb",
+        "inspector-settings": "fc3210cd06bdbcdfcb711b741fea4d5a122e1c169bab5ee4ad696122fdb844a7",
+        "overview-empty": "f54aca6b65862d2c785deb90c62d90717256295c60848175c1e83a77cf3237d8",
+        "overview-focus": "adec55046a4786650a2e23a0c61b32279f68a84c029f74da624496f0918c66c3",
+        "overview-query": "6c69225dd0a2cdbb0b564e4b26d86c4069a7ac0c4d01f451c0b033b5f24baec3",
+        "overview-selected": "1c5b80396d5a80d4d46068ac13cd7fdbc1c7e1b90967e6f2fa61bf3334d14a27",
+        "palette-empty": "cc06afaf6e0828c52db33ceff6fd645111963dfcd5b912418d00e11cf94ab7c5",
+        "palette-focus": "9e01e2474e259d71996903b4a5608bc2f4f868e821b597453da6d84b3c8cf705",
+        "palette-query": "9509e72a7229a99934a5e0542475f59ce1b5f0c1c4e402a9ba65ef2a57144751",
+        "palette-selected": "c77e2c293d55e55538f291f43596876a7da5004740eb0fae688749a727767b61",
+        "session-menu": "a08cd9a8e941e652c5eec66941e3ce0a89a4e6db0e619146115c9ce85fc3f9d7",
+        "session-panel": "7d0006658226c587085b38b1232720208eed6234cdb0592855b9317982864e70"
+      }
+    },
+    "grove-light-comfortable-tinted": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f4f6ed", "text": "2d3b2b", "contrast": 10.864164125106369},
+        "inspector-settings": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "overview-empty": {"field": "f6f8ef", "text": "2d3b2b", "contrast": 11.056097277659354},
+        "palette-empty": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014},
+        "session-menu": {"field": "f5f8ee", "text": "2d3b2b", "contrast": 11.029088811535793, "muted_contrast": 5.316773399697738},
+        "session-panel": {"field": "e7efdf", "text": "2d3b2b", "contrast": 10.050482122242014}
+      },
+      "transitions": {
+        "bar-session": {"from": "f4f6ed", "to": "2d3b2b", "pixels": 328, "ratio": 10.864164125106369},
+        "inspector-focus": {"from": "2d3b2b", "to": "e7efdf", "pixels": 68, "ratio": 10.050482122242014},
+        "inspector-settings": {"from": "2d3b2b", "to": "e7efdf", "pixels": 16, "ratio": 10.050482122242014},
+        "overview-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1314, "ratio": 10.050482122242014},
+        "overview-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 8622, "ratio": 10.050482122242014},
+        "palette-focus": {"from": "e7efdf", "to": "2d3b2b", "pixels": 1084, "ratio": 10.050482122242014},
+        "palette-selected": {"from": "e7efdf", "to": "2d3b2b", "pixels": 7081, "ratio": 10.050482122242014}
+      },
+      "frames": {
+        "bar-applications": "9e43db35a19d73b3256b4d97422b7f0a9e0224345c54e544a6e95c90111b4bd0",
+        "bar-session": "d064f342f4eb5493366d581d32730c1c9278ed122a388f66ceb2e3c438da718d",
+        "inspector-all": "01818d5d65bd428b7790c0816d564694ff628cadc2ca595551318777b9657a63",
+        "inspector-applied": "a29faee1d71701bcccf8da86f77988105b99cfa32810b5dca2796b3368e04c64",
+        "inspector-focus": "70f458113758a3f947816c4a3cbef5d694a325cb560e4280a75890c747988aec",
+        "inspector-settings": "cb572046615487fd86f4f63f29c5e87f92a8b37437944c9cb4cb11f3e40d1fa2",
+        "overview-empty": "f54aca6b65862d2c785deb90c62d90717256295c60848175c1e83a77cf3237d8",
+        "overview-focus": "adec55046a4786650a2e23a0c61b32279f68a84c029f74da624496f0918c66c3",
+        "overview-query": "6c69225dd0a2cdbb0b564e4b26d86c4069a7ac0c4d01f451c0b033b5f24baec3",
+        "overview-selected": "1c5b80396d5a80d4d46068ac13cd7fdbc1c7e1b90967e6f2fa61bf3334d14a27",
+        "palette-empty": "cc06afaf6e0828c52db33ceff6fd645111963dfcd5b912418d00e11cf94ab7c5",
+        "palette-focus": "9e01e2474e259d71996903b4a5608bc2f4f868e821b597453da6d84b3c8cf705",
+        "palette-query": "9509e72a7229a99934a5e0542475f59ce1b5f0c1c4e402a9ba65ef2a57144751",
+        "palette-selected": "c77e2c293d55e55538f291f43596876a7da5004740eb0fae688749a727767b61",
+        "session-menu": "700f76dcabcd031926fac8cc083b1ddb69d8c825778250c16f01dff5a85532d7",
+        "session-panel": "7d0006658226c587085b38b1232720208eed6234cdb0592855b9317982864e70"
+      }
+    },
+    "grove-light-comfortable-high": {
+      "settings": {"palette": "grove", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [188, 44, 43, 44, 43, 150, 317, 104, 251, 122, 134],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 328, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "325d9ed35193ec3953e113e0a5c7f6caf90b2822c11abdc220b4ff859dc61266",
+        "bar-session": "774a43256401ed9a96cdff38ddcd8718053c82d5f4d50662f83dfbb1e44e4eb4",
+        "inspector-all": "5882fe96ef2311082b3a3e58867f98b9f31d345fe44fa58747594439c9952dc6",
+        "inspector-applied": "b9d676040e77c5f78b19bfd98d920f33a750fada17645b4554dab0f37c7f8a83",
+        "inspector-focus": "b0c8aea9e18400cfbc7174c51deb0054e7506b3fe0cba879dac4d1a69c5a4476",
+        "inspector-settings": "6462022afd77f2756367078a4147086f03fa342d16cb567c060b5c4dd116bbde",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "229d7e49cd6b187cf0500e4e6008b064819bd850ad96caed566715a28689a3f2",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "ink-dark-compact-opaque": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "inspector-settings": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "overview-empty": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "palette-empty": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "session-menu": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624, "muted_contrast": 7.285482105889062},
+        "session-panel": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384}
+      },
+      "transitions": {
+        "bar-session": {"from": "222d3d", "to": "e7edf8", "pixels": 332, "ratio": 11.826484773294624},
+        "inspector-focus": {"from": "e7edf8", "to": "2d3b51", "pixels": 68, "ratio": 9.626679176586384},
+        "inspector-settings": {"from": "e7edf8", "to": "2d3b51", "pixels": 16, "ratio": 9.626679176586384},
+        "overview-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1314, "ratio": 9.626679176586384},
+        "overview-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 8622, "ratio": 9.626679176586384},
+        "palette-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1084, "ratio": 9.626679176586384},
+        "palette-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 7081, "ratio": 9.626679176586384}
+      },
+      "frames": {
+        "bar-applications": "de937212236b10d849c173a9ea2a7dca9668d11f7e83dba44ac82632c40a1bd2",
+        "bar-session": "b890290509bfbb6b2210563852b5b10cfaf928fa6da87d52293ff8d5524a4f81",
+        "inspector-all": "abdf8c11c8b8def7ba2796fe4d84ab04ceb6281122f6f881cded84aa0c861c94",
+        "inspector-applied": "3ebe3c8cd094b07ae2c6b6b8f9eb097761175f8b824ddd979d75768d78acbab3",
+        "inspector-focus": "974fba192706d2ef488cb244d78a6b14574401a46d678decac75fa8fff39cdd6",
+        "inspector-settings": "060f3471bb4c08a3be92753de34e88efd11a5afb7b1bd880b8d67cc1f7f0ad78",
+        "overview-empty": "c42c32b8593a128a969c83fe54e01746d820a71cdb4e1e2c5528ef54c58a01ee",
+        "overview-focus": "29beca222b633a695d519761d8380f4b103f2c8680b5b92ed2372e6adfd4527a",
+        "overview-query": "765a35d88740f51598fff8d784c1377dd0866c7ff4ed5c511c2b722003cf76f6",
+        "overview-selected": "3cd16c80a40d4931859b7392b79dacda02ce62207c71d5abf085ea3f6bf80995",
+        "palette-empty": "3b8504b7a0c43a3a73c8c064ad7f3c764cfda0fba5e6cd011b7fa97579d4db86",
+        "palette-focus": "7f820212e89f24c092000173482d05c253eb1eeb9c26cd77bb68b796223f9c18",
+        "palette-query": "560ed98240b0ca79721ae220654f8f65d0860d8ad778e29089bdfb559ae44889",
+        "palette-selected": "78a7c175dc068abf53bd776a5288096cc6bfc1dfb67fbfa056dbd27ff9ea66b1",
+        "session-menu": "df5f2bfeec3cb7895d7d3d3e1ff6066c0a646aebe84a8ef57177cdbb90fc8e46",
+        "session-panel": "e9d3bf2a3f48f18403c67f00f631c976760982647fe63af43ca65010e8889c96"
+      }
+    },
+    "ink-dark-compact-tinted": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "212b3b", "text": "e7edf8", "contrast": 12.12656190898767},
+        "inspector-settings": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "overview-empty": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "palette-empty": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "session-menu": {"field": "212c3c", "text": "e7edf8", "contrast": 11.989707251662564, "muted_contrast": 7.386032224392045},
+        "session-panel": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384}
+      },
+      "transitions": {
+        "bar-session": {"from": "212b3b", "to": "e7edf8", "pixels": 332, "ratio": 12.12656190898767},
+        "inspector-focus": {"from": "e7edf8", "to": "2d3b51", "pixels": 68, "ratio": 9.626679176586384},
+        "inspector-settings": {"from": "e7edf8", "to": "2d3b51", "pixels": 16, "ratio": 9.626679176586384},
+        "overview-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1314, "ratio": 9.626679176586384},
+        "overview-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 8622, "ratio": 9.626679176586384},
+        "palette-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1084, "ratio": 9.626679176586384},
+        "palette-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 7081, "ratio": 9.626679176586384}
+      },
+      "frames": {
+        "bar-applications": "3688b39da64250dac7d237e1b2d6140f7303f54e6c42fe0539af9dc9afc2158c",
+        "bar-session": "edf1e1b81f6ae332e685a4c6d2023a99a073ab8c410e36065261f2ea4b99f210",
+        "inspector-all": "0b4d3705caf8e661bf05b25383ae1377eb3041786b456cf55203b19605467986",
+        "inspector-applied": "33677b863ed7a4ee7e0a3f63c0c256bb234d76f9c75287db21b6ea1b0faf8ab5",
+        "inspector-focus": "f5fe45b860c939931c8c26dc23c30e92f6c777bdcfa50fbe7de8c7200ac72e11",
+        "inspector-settings": "0edc7d6d42ad6f611223bde01531fe9fed817f5928da253f8079323979c2f1ee",
+        "overview-empty": "c42c32b8593a128a969c83fe54e01746d820a71cdb4e1e2c5528ef54c58a01ee",
+        "overview-focus": "29beca222b633a695d519761d8380f4b103f2c8680b5b92ed2372e6adfd4527a",
+        "overview-query": "765a35d88740f51598fff8d784c1377dd0866c7ff4ed5c511c2b722003cf76f6",
+        "overview-selected": "3cd16c80a40d4931859b7392b79dacda02ce62207c71d5abf085ea3f6bf80995",
+        "palette-empty": "3b8504b7a0c43a3a73c8c064ad7f3c764cfda0fba5e6cd011b7fa97579d4db86",
+        "palette-focus": "7f820212e89f24c092000173482d05c253eb1eeb9c26cd77bb68b796223f9c18",
+        "palette-query": "560ed98240b0ca79721ae220654f8f65d0860d8ad778e29089bdfb559ae44889",
+        "palette-selected": "78a7c175dc068abf53bd776a5288096cc6bfc1dfb67fbfa056dbd27ff9ea66b1",
+        "session-menu": "16d87ca474f61b8ef9085548543c9c98175e2e8c734cd42c84c04c64aa629620",
+        "session-panel": "e9d3bf2a3f48f18403c67f00f631c976760982647fe63af43ca65010e8889c96"
+      }
+    },
+    "ink-dark-compact-high": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 332, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "f343f429a35d6403e8907c2638b50eeb2497e3de82903d20d325008acb061bd4",
+        "bar-session": "d7280756710ad6f98e7e4f6003adf49c0d3139a628d14944deff0eb67701f79d",
+        "inspector-all": "64c59cc168a77e0e85b3f613445b20c1fb0f0772688206df31da5df9001a6240",
+        "inspector-applied": "d4a957883499dc38c60df7c6e236659ab627a0cd4fc7cca322ceba6567c5c81b",
+        "inspector-focus": "12b6e80bbf72b3ca43d7c73356e1fe61bbe6cecc1817d2d586e6a7f62d94eb0c",
+        "inspector-settings": "33318b18b08e9d3d7c4f97a1a5c777c5937606f88a1e4ac449e2d49d1d797c60",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "35212df9154deaf0ab29f408d86cc9c6d2922df34c52ce4f524061c0dc4fff29",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "ink-dark-comfortable-opaque": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "inspector-settings": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "overview-empty": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "palette-empty": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "session-menu": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624, "muted_contrast": 7.285482105889062},
+        "session-panel": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384}
+      },
+      "transitions": {
+        "bar-session": {"from": "222d3d", "to": "e7edf8", "pixels": 332, "ratio": 11.826484773294624},
+        "inspector-focus": {"from": "e7edf8", "to": "2d3b51", "pixels": 68, "ratio": 9.626679176586384},
+        "inspector-settings": {"from": "e7edf8", "to": "2d3b51", "pixels": 16, "ratio": 9.626679176586384},
+        "overview-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1314, "ratio": 9.626679176586384},
+        "overview-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 8622, "ratio": 9.626679176586384},
+        "palette-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1084, "ratio": 9.626679176586384},
+        "palette-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 7081, "ratio": 9.626679176586384}
+      },
+      "frames": {
+        "bar-applications": "d53d677c4464836122fc8b98d85867d2368963efe98584c7035a760d4f8a6fce",
+        "bar-session": "89ca18234a6957a75133f9fba04a6ead4e44715ac2320673cdc5afc931945d88",
+        "inspector-all": "4b79c5cf1ec384e34f43299ba6e279125a52925671d230ca52f40b74391b1b95",
+        "inspector-applied": "6f48a8575b8d96adb1e9c5f446e14f459e659ce368c6a7e9920c1e3089393382",
+        "inspector-focus": "6b9c0b0768edfd2f3582b31911637dc4051b0b475db783347859d9bf0c5e8cc6",
+        "inspector-settings": "b270b4cbb87f945914d639ff660aebb52cb391ca48ee6e44c11162e078427249",
+        "overview-empty": "c42c32b8593a128a969c83fe54e01746d820a71cdb4e1e2c5528ef54c58a01ee",
+        "overview-focus": "29beca222b633a695d519761d8380f4b103f2c8680b5b92ed2372e6adfd4527a",
+        "overview-query": "765a35d88740f51598fff8d784c1377dd0866c7ff4ed5c511c2b722003cf76f6",
+        "overview-selected": "3cd16c80a40d4931859b7392b79dacda02ce62207c71d5abf085ea3f6bf80995",
+        "palette-empty": "3b8504b7a0c43a3a73c8c064ad7f3c764cfda0fba5e6cd011b7fa97579d4db86",
+        "palette-focus": "7f820212e89f24c092000173482d05c253eb1eeb9c26cd77bb68b796223f9c18",
+        "palette-query": "560ed98240b0ca79721ae220654f8f65d0860d8ad778e29089bdfb559ae44889",
+        "palette-selected": "78a7c175dc068abf53bd776a5288096cc6bfc1dfb67fbfa056dbd27ff9ea66b1",
+        "session-menu": "df5f2bfeec3cb7895d7d3d3e1ff6066c0a646aebe84a8ef57177cdbb90fc8e46",
+        "session-panel": "e9d3bf2a3f48f18403c67f00f631c976760982647fe63af43ca65010e8889c96"
+      }
+    },
+    "ink-dark-comfortable-tinted": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "212b3b", "text": "e7edf8", "contrast": 12.12656190898767},
+        "inspector-settings": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "overview-empty": {"field": "222d3d", "text": "e7edf8", "contrast": 11.826484773294624},
+        "palette-empty": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384},
+        "session-menu": {"field": "212c3c", "text": "e7edf8", "contrast": 11.989707251662564, "muted_contrast": 7.386032224392045},
+        "session-panel": {"field": "2d3b51", "text": "e7edf8", "contrast": 9.626679176586384}
+      },
+      "transitions": {
+        "bar-session": {"from": "212b3b", "to": "e7edf8", "pixels": 332, "ratio": 12.12656190898767},
+        "inspector-focus": {"from": "e7edf8", "to": "2d3b51", "pixels": 68, "ratio": 9.626679176586384},
+        "inspector-settings": {"from": "e7edf8", "to": "2d3b51", "pixels": 16, "ratio": 9.626679176586384},
+        "overview-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1314, "ratio": 9.626679176586384},
+        "overview-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 8622, "ratio": 9.626679176586384},
+        "palette-focus": {"from": "2d3b51", "to": "e7edf8", "pixels": 1084, "ratio": 9.626679176586384},
+        "palette-selected": {"from": "2d3b51", "to": "e7edf8", "pixels": 7081, "ratio": 9.626679176586384}
+      },
+      "frames": {
+        "bar-applications": "d34af8dbf4d4086a60b8832df136a8dec9b8e4b46771178ff67be32b8a9e0e24",
+        "bar-session": "52a3ad08976390f885fcc6f38b8cd1d8edbaf180fce7ab59d4a7ba4d2763e73b",
+        "inspector-all": "6e431d3bf0e692f0f86e57ded61b343fb5d8f65da02fd15d99bcbb265f9cc1e8",
+        "inspector-applied": "e95c4ba53325e70008d53208d5c67ef6fbf94437ac668cbe76bc89b4cb7b7ffb",
+        "inspector-focus": "b36e909090a53e1f59e44f93f22bd9c32ba867ebf1be6ed4532465fc683fe013",
+        "inspector-settings": "d7be8792f353aa12e41fae0fb6faf9fd63a415fe6ac10d7f8478575325357429",
+        "overview-empty": "c42c32b8593a128a969c83fe54e01746d820a71cdb4e1e2c5528ef54c58a01ee",
+        "overview-focus": "29beca222b633a695d519761d8380f4b103f2c8680b5b92ed2372e6adfd4527a",
+        "overview-query": "765a35d88740f51598fff8d784c1377dd0866c7ff4ed5c511c2b722003cf76f6",
+        "overview-selected": "3cd16c80a40d4931859b7392b79dacda02ce62207c71d5abf085ea3f6bf80995",
+        "palette-empty": "3b8504b7a0c43a3a73c8c064ad7f3c764cfda0fba5e6cd011b7fa97579d4db86",
+        "palette-focus": "7f820212e89f24c092000173482d05c253eb1eeb9c26cd77bb68b796223f9c18",
+        "palette-query": "560ed98240b0ca79721ae220654f8f65d0860d8ad778e29089bdfb559ae44889",
+        "palette-selected": "78a7c175dc068abf53bd776a5288096cc6bfc1dfb67fbfa056dbd27ff9ea66b1",
+        "session-menu": "16d87ca474f61b8ef9085548543c9c98175e2e8c734cd42c84c04c64aa629620",
+        "session-panel": "e9d3bf2a3f48f18403c67f00f631c976760982647fe63af43ca65010e8889c96"
+      }
+    },
+    "ink-dark-comfortable-high": {
+      "settings": {"palette": "ink", "appearance": "dark", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "inspector-settings": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "overview-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "palette-empty": {"field": "000000", "text": "ffffff", "contrast": 21.0},
+        "session-menu": {"field": "000000", "text": "ffffff", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "000000", "text": "ffffff", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "000000", "to": "ffffff", "pixels": 332, "ratio": 21.0},
+        "inspector-focus": {"from": "ffffff", "to": "000000", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "ffffff", "to": "000000", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "000000", "to": "ffffff", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "000000", "to": "ffffff", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "000000", "to": "ffffff", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "000000", "to": "ffffff", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "6d3c0fa8901a1df11c7b8907df19ae13013c0da26c756e1d5eec4bb8d3a31670",
+        "bar-session": "c48da2ebe7c3eab287066d9b93e92327fcc6af2a84f47314e709724c561817d6",
+        "inspector-all": "6493816d61c8f7e68a469d4b7c57f053deff8ad18fd1beac74da69002a142227",
+        "inspector-applied": "4200a8301dd921ec60ae85cb2421473703d029c361bc4d51ef31d285a0e8a2be",
+        "inspector-focus": "5562de5e841ae1e2ab1dc05fd1b1959f29f096d580536e68da7790e75108920d",
+        "inspector-settings": "12c6234b8c48b5ea3ec9aa6a08911a143a515c322162c245d1906145bfc1c6a5",
+        "overview-empty": "658605bc52f5c6cf047c7acd33a9e6ad88158a1a9cf4316b8ed3579ff1a517f8",
+        "overview-focus": "797bc9c795d6da3165765b804e67a79a41b43f666c90ed62b6b0c636104e2224",
+        "overview-query": "27c56c791df0d6d3c2a9d8ecd65420a6ce7c59d9a72cedb3222d40a2519cde7c",
+        "overview-selected": "a5a614b100b4c51b78420d8ec4ac5e623c0dc7f53aeabf85397932c2e3c4d22c",
+        "palette-empty": "1fb5c5d0f5c3679a9661b9f9e3bae9860e67691b9e1df4f8760292524f8f42c6",
+        "palette-focus": "6deb1a69527ee63ccf24f37ab597190a3c224e449317d0fe06e633f7eef5a7f6",
+        "palette-query": "95d75a61953c5b5eb8789f75fbe8b2a44d519ceeba27c63e133e4c1d1871f6ae",
+        "palette-selected": "2ed20c3088b8ffe63d41aa0a762614e996f9fa4968a4a1782d386ce5ff8ca5d3",
+        "session-menu": "5243a58b97a31ecc32203fa55bde463622a908cdd27ca95944701fcb96e7292d",
+        "session-panel": "ed753ac3b48ef6588258541ecf3ef309cdae858e977f6c71e1d50b4039dcf11d"
+      }
+    },
+    "ink-light-compact-opaque": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "inspector-settings": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "overview-empty": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "palette-empty": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "session-menu": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545, "muted_contrast": 5.301739429834896},
+        "session-panel": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892}
+      },
+      "transitions": {
+        "bar-session": {"from": "f7f9fd", "to": "293a54", "pixels": 332, "ratio": 10.901891873635545},
+        "inspector-focus": {"from": "293a54", "to": "e8eef9", "pixels": 68, "ratio": 9.865195500741892},
+        "inspector-settings": {"from": "293a54", "to": "e8eef9", "pixels": 16, "ratio": 9.865195500741892},
+        "overview-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1314, "ratio": 9.865195500741892},
+        "overview-selected": {"from": "e8eef9", "to": "293a54", "pixels": 8622, "ratio": 9.865195500741892},
+        "palette-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1084, "ratio": 9.865195500741892},
+        "palette-selected": {"from": "e8eef9", "to": "293a54", "pixels": 7081, "ratio": 9.865195500741892}
+      },
+      "frames": {
+        "bar-applications": "d96e40ff334bc6bf8e8732a4089e09083399d2ebcfdb1d9d2e3212649de164ee",
+        "bar-session": "1a8a2812297cd8d850ecb600cd168e9e907d68bad51a44e5c38468ed61f8198b",
+        "inspector-all": "db22ca1eb4ee0c1d7e0104ae67cc0224897b91d2f0d8f96e14764381f861be2a",
+        "inspector-applied": "301c98a9a22662183b56d5379d9b196ea47cf1b246d9edba9f2a010e2398837b",
+        "inspector-focus": "9ec161b6b1452ca15861eb672ba4036d46fefcfaa85acdcebddbe62aa6f3d907",
+        "inspector-settings": "e13c9e5349f47a504ec9961f5f47f0dbd120f6481706d6cf8690df7ac433fc17",
+        "overview-empty": "3ef3c9de6e38d2b47a4f975876f99dab237396f47a7fb1fe1204962fa4031e9b",
+        "overview-focus": "c40c92a942986a27c0af164f9bcad41f1d0c667d673715e2a866ecf78610bda4",
+        "overview-query": "9b181f0dc65838af94ecd2b033f274ec8efde579b83ee822b5034db555973d23",
+        "overview-selected": "bf6bbb7d711cf95787f21035915e3940444936234c4f0d89a919c574a4a79545",
+        "palette-empty": "8f2f222658abfe00f86bc364f431f7495791379f7d4e3992de72c05b42ad0187",
+        "palette-focus": "0803cc2f869d0fc2a765ac8590c6e7dded920218080562f3ed92b22bb0315339",
+        "palette-query": "b00f61d4371eafe363e3adc0d37a64b3e619fbd518ca7a2fd6c728c92a9b27c0",
+        "palette-selected": "c40c713bbb703967f739da12c0aecf3a4f28c74ed45a9da1ef6f65522a39e2e1",
+        "session-menu": "81f8130d4713275fff32f40466b7de9c7dc2db3ebd04606bda229d4e2164e0e8",
+        "session-panel": "8587a3fb8101ce688c8d8acb16583a8f2c98e600c9414b81856e648975d9168e"
+      }
+    },
+    "ink-light-compact-tinted": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f5f6fb", "text": "293a54", "contrast": 10.647085659512378},
+        "inspector-settings": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "overview-empty": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "palette-empty": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "session-menu": {"field": "f6f8fc", "text": "293a54", "contrast": 10.807615622192296, "muted_contrast": 5.255891596691141},
+        "session-panel": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892}
+      },
+      "transitions": {
+        "bar-session": {"from": "f5f6fb", "to": "293a54", "pixels": 332, "ratio": 10.647085659512378},
+        "inspector-focus": {"from": "293a54", "to": "e8eef9", "pixels": 68, "ratio": 9.865195500741892},
+        "inspector-settings": {"from": "293a54", "to": "e8eef9", "pixels": 16, "ratio": 9.865195500741892},
+        "overview-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1314, "ratio": 9.865195500741892},
+        "overview-selected": {"from": "e8eef9", "to": "293a54", "pixels": 8622, "ratio": 9.865195500741892},
+        "palette-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1084, "ratio": 9.865195500741892},
+        "palette-selected": {"from": "e8eef9", "to": "293a54", "pixels": 7081, "ratio": 9.865195500741892}
+      },
+      "frames": {
+        "bar-applications": "00e98fe101dc38b7fe687a7c0de1f377dfea5b33af035e8718f54b8bdd2f24d8",
+        "bar-session": "288ee5dbcc91f36c86152dce7e2d647b96de2f34139d0e4f3a0b04dc3481d0f9",
+        "inspector-all": "3fe1f9d3c5ed08bda324623913518a1d1f24adab76438fd8e835e7b152269b70",
+        "inspector-applied": "dfb90787d3908ac7bf9cecc30b7eea39b70bcc44a00d296d55722964c122f18f",
+        "inspector-focus": "cd755d48fd5ea7aa33e9630e86986ba440705be054deba46b0660e773ccb4875",
+        "inspector-settings": "a5410749fe0bd21319bd557d1deb211e57408001df68ab2a894d548759eb8ce5",
+        "overview-empty": "3ef3c9de6e38d2b47a4f975876f99dab237396f47a7fb1fe1204962fa4031e9b",
+        "overview-focus": "c40c92a942986a27c0af164f9bcad41f1d0c667d673715e2a866ecf78610bda4",
+        "overview-query": "9b181f0dc65838af94ecd2b033f274ec8efde579b83ee822b5034db555973d23",
+        "overview-selected": "bf6bbb7d711cf95787f21035915e3940444936234c4f0d89a919c574a4a79545",
+        "palette-empty": "8f2f222658abfe00f86bc364f431f7495791379f7d4e3992de72c05b42ad0187",
+        "palette-focus": "0803cc2f869d0fc2a765ac8590c6e7dded920218080562f3ed92b22bb0315339",
+        "palette-query": "b00f61d4371eafe363e3adc0d37a64b3e619fbd518ca7a2fd6c728c92a9b27c0",
+        "palette-selected": "c40c713bbb703967f739da12c0aecf3a4f28c74ed45a9da1ef6f65522a39e2e1",
+        "session-menu": "88bab7d65f308a6e393840dda69bec3cd135bdae613f7060fd6bdf7547fe265a",
+        "session-panel": "8587a3fb8101ce688c8d8acb16583a8f2c98e600c9414b81856e648975d9168e"
+      }
+    },
+    "ink-light-compact-high": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "compact", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 332, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "0651f08a3c1a78f198bbe4cf0dd1957988483e42332af5d8d039bc230dc4a3fa",
+        "bar-session": "3ab65dbb55425cfe3d9c3ca0394633e40c33e0002400f1b6b66cb06cfd2e1d65",
+        "inspector-all": "33f81f0ca067e638986b666445bdc8a816be274c23805e0c6cc8980a12205ad7",
+        "inspector-applied": "9839903f61c6f67c30bbfb9265c2846c7b0eb4119c9d1e771d9879cf8e761a70",
+        "inspector-focus": "27159642d0dc37be1cca98e53222d860200e62781b25276b7692214929b17419",
+        "inspector-settings": "7f9e0f9f6f8797ebe0d69492dbae148be06b6b2e6a7a13cfa16a5e757233927e",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "17e40904a816d39684da11d2bc24962e84106c00c0378da718a48cd16b4eb562",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    },
+    "ink-light-comfortable-opaque": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": false, "motion": false, "contrast": "normal", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "inspector-settings": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "overview-empty": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "palette-empty": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "session-menu": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545, "muted_contrast": 5.301739429834896},
+        "session-panel": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892}
+      },
+      "transitions": {
+        "bar-session": {"from": "f7f9fd", "to": "293a54", "pixels": 332, "ratio": 10.901891873635545},
+        "inspector-focus": {"from": "293a54", "to": "e8eef9", "pixels": 68, "ratio": 9.865195500741892},
+        "inspector-settings": {"from": "293a54", "to": "e8eef9", "pixels": 16, "ratio": 9.865195500741892},
+        "overview-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1314, "ratio": 9.865195500741892},
+        "overview-selected": {"from": "e8eef9", "to": "293a54", "pixels": 8622, "ratio": 9.865195500741892},
+        "palette-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1084, "ratio": 9.865195500741892},
+        "palette-selected": {"from": "e8eef9", "to": "293a54", "pixels": 7081, "ratio": 9.865195500741892}
+      },
+      "frames": {
+        "bar-applications": "d96e40ff334bc6bf8e8732a4089e09083399d2ebcfdb1d9d2e3212649de164ee",
+        "bar-session": "1a8a2812297cd8d850ecb600cd168e9e907d68bad51a44e5c38468ed61f8198b",
+        "inspector-all": "f24e285bc0c8eb965ea703767f44cd578a3da626c9d693290fa0485268d972fa",
+        "inspector-applied": "de523ef7107a3dead71be4c204cd0ca9d55bffd05f3024897376db866dcf91fd",
+        "inspector-focus": "7db68c8e9f1547fabcac5b32d247069c17a630f37c1a3f43956c4b40dc7c14db",
+        "inspector-settings": "248102fae50d79dfc04a4fe9777a46afd2bdb7e924d5a03df741b95d172a0fc0",
+        "overview-empty": "3ef3c9de6e38d2b47a4f975876f99dab237396f47a7fb1fe1204962fa4031e9b",
+        "overview-focus": "c40c92a942986a27c0af164f9bcad41f1d0c667d673715e2a866ecf78610bda4",
+        "overview-query": "9b181f0dc65838af94ecd2b033f274ec8efde579b83ee822b5034db555973d23",
+        "overview-selected": "bf6bbb7d711cf95787f21035915e3940444936234c4f0d89a919c574a4a79545",
+        "palette-empty": "8f2f222658abfe00f86bc364f431f7495791379f7d4e3992de72c05b42ad0187",
+        "palette-focus": "0803cc2f869d0fc2a765ac8590c6e7dded920218080562f3ed92b22bb0315339",
+        "palette-query": "b00f61d4371eafe363e3adc0d37a64b3e619fbd518ca7a2fd6c728c92a9b27c0",
+        "palette-selected": "c40c713bbb703967f739da12c0aecf3a4f28c74ed45a9da1ef6f65522a39e2e1",
+        "session-menu": "81f8130d4713275fff32f40466b7de9c7dc2db3ebd04606bda229d4e2164e0e8",
+        "session-panel": "8587a3fb8101ce688c8d8acb16583a8f2c98e600c9414b81856e648975d9168e"
+      }
+    },
+    "ink-light-comfortable-tinted": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "normal", "opacity_percent": 94},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "f5f6fb", "text": "293a54", "contrast": 10.647085659512378},
+        "inspector-settings": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "overview-empty": {"field": "f7f9fd", "text": "293a54", "contrast": 10.901891873635545},
+        "palette-empty": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892},
+        "session-menu": {"field": "f6f8fc", "text": "293a54", "contrast": 10.807615622192296, "muted_contrast": 5.255891596691141},
+        "session-panel": {"field": "e8eef9", "text": "293a54", "contrast": 9.865195500741892}
+      },
+      "transitions": {
+        "bar-session": {"from": "f5f6fb", "to": "293a54", "pixels": 332, "ratio": 10.647085659512378},
+        "inspector-focus": {"from": "293a54", "to": "e8eef9", "pixels": 68, "ratio": 9.865195500741892},
+        "inspector-settings": {"from": "293a54", "to": "e8eef9", "pixels": 16, "ratio": 9.865195500741892},
+        "overview-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1314, "ratio": 9.865195500741892},
+        "overview-selected": {"from": "e8eef9", "to": "293a54", "pixels": 8622, "ratio": 9.865195500741892},
+        "palette-focus": {"from": "e8eef9", "to": "293a54", "pixels": 1084, "ratio": 9.865195500741892},
+        "palette-selected": {"from": "e8eef9", "to": "293a54", "pixels": 7081, "ratio": 9.865195500741892}
+      },
+      "frames": {
+        "bar-applications": "00e98fe101dc38b7fe687a7c0de1f377dfea5b33af035e8718f54b8bdd2f24d8",
+        "bar-session": "288ee5dbcc91f36c86152dce7e2d647b96de2f34139d0e4f3a0b04dc3481d0f9",
+        "inspector-all": "4ffbf1e0e4b56d52a563e2d2992e5a54c492b6d813b8eb5111bcf0e6582dcd76",
+        "inspector-applied": "9e8ddfd05df2d37b92f9340d1448c2cf0979cbea0347d543712a7b274c395910",
+        "inspector-focus": "5531fa385ee48dab321a6a981a5c0b8a2342f26767e0664aa7d3dee084cead81",
+        "inspector-settings": "9b9b5ffefe0a0df9006b7e299c1a2a2caa6b21a9a5fa5681870c59b66f1fc055",
+        "overview-empty": "3ef3c9de6e38d2b47a4f975876f99dab237396f47a7fb1fe1204962fa4031e9b",
+        "overview-focus": "c40c92a942986a27c0af164f9bcad41f1d0c667d673715e2a866ecf78610bda4",
+        "overview-query": "9b181f0dc65838af94ecd2b033f274ec8efde579b83ee822b5034db555973d23",
+        "overview-selected": "bf6bbb7d711cf95787f21035915e3940444936234c4f0d89a919c574a4a79545",
+        "palette-empty": "8f2f222658abfe00f86bc364f431f7495791379f7d4e3992de72c05b42ad0187",
+        "palette-focus": "0803cc2f869d0fc2a765ac8590c6e7dded920218080562f3ed92b22bb0315339",
+        "palette-query": "b00f61d4371eafe363e3adc0d37a64b3e619fbd518ca7a2fd6c728c92a9b27c0",
+        "palette-selected": "c40c713bbb703967f739da12c0aecf3a4f28c74ed45a9da1ef6f65522a39e2e1",
+        "session-menu": "88bab7d65f308a6e393840dda69bec3cd135bdae613f7060fd6bdf7547fe265a",
+        "session-panel": "8587a3fb8101ce688c8d8acb16583a8f2c98e600c9414b81856e648975d9168e"
+      }
+    },
+    "ink-light-comfortable-high": {
+      "settings": {"palette": "ink", "appearance": "light", "launcher_density": "comfortable", "transparency": true, "motion": false, "contrast": "high", "opacity_percent": 100},
+      "bar_widths": [191, 44, 44, 44, 44, 152, 323, 106, 254, 102, 136],
+      "bar_height": 36,
+      "roles": {
+        "bar-session": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "inspector-settings": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "overview-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "palette-empty": {"field": "ffffff", "text": "000000", "contrast": 21.0},
+        "session-menu": {"field": "ffffff", "text": "000000", "contrast": 21.0, "muted_contrast": 21.0},
+        "session-panel": {"field": "ffffff", "text": "000000", "contrast": 21.0}
+      },
+      "transitions": {
+        "bar-session": {"from": "ffffff", "to": "000000", "pixels": 332, "ratio": 21.0},
+        "inspector-focus": {"from": "000000", "to": "ffffff", "pixels": 68, "ratio": 21.0},
+        "inspector-settings": {"from": "000000", "to": "ffffff", "pixels": 16, "ratio": 21.0},
+        "overview-focus": {"from": "ffffff", "to": "000000", "pixels": 1314, "ratio": 21.0},
+        "overview-selected": {"from": "ffffff", "to": "000000", "pixels": 8622, "ratio": 21.0},
+        "palette-focus": {"from": "ffffff", "to": "000000", "pixels": 1084, "ratio": 21.0},
+        "palette-selected": {"from": "ffffff", "to": "000000", "pixels": 7081, "ratio": 21.0}
+      },
+      "frames": {
+        "bar-applications": "0651f08a3c1a78f198bbe4cf0dd1957988483e42332af5d8d039bc230dc4a3fa",
+        "bar-session": "3ab65dbb55425cfe3d9c3ca0394633e40c33e0002400f1b6b66cb06cfd2e1d65",
+        "inspector-all": "53a1f95952f5b63f854f65299b9ee3c682f1956cc7da05bb1903347faa6d32ba",
+        "inspector-applied": "aed589facf1d877bb8364ac31c1237284cdd0d65b1a97c1b5390382edef1e38f",
+        "inspector-focus": "00da6f5f1f5829c690d5d717f79998e1f2aeda3e5de7cbd5c93a92a5a4d81e35",
+        "inspector-settings": "601ef1a6366ed2473f22ef1d64957452fa614ccf9d8613102ca9311924313d02",
+        "overview-empty": "63fc9bcc77f35fb3021c7471da7997d5c5d88dd96aeb7deb6356042a1c3c03fd",
+        "overview-focus": "40a9254e853b18a78dae4e90800b2d694cb2ebcd9721e5adcd1412a22bd8e09e",
+        "overview-query": "b1234241f2ab3dca1070289546380c16e96afe52a7d8b72f1aa707c493732555",
+        "overview-selected": "5ea5eb280246e1b34384ffa1c4c3837dbaa0d0e9a061ba9142b98310f9506f92",
+        "palette-empty": "704d2fee5d80079db00226463d3d4fb680334df694814fce5a820fcdf5998b23",
+        "palette-focus": "7a16856ed9360eacfdc9d5a45e96ef7f38176bbef75126a4c544946c32e016c3",
+        "palette-query": "2a25b9eaaf0b7c6aaaef4e90185bda673ebf64150ff74106ca59ec4f3f51b5b0",
+        "palette-selected": "7c2ac65cf90ba07d121d880207d82ffd0085142ea72bda418a8541e3ff330d24",
+        "session-menu": "246715b6d7574715a3c403699efab46e2d65187be61138ac1a17a2c6d79c34ed",
+        "session-panel": "f9cc2d95453b54df387155ed2c0b10d54e4d248457f0f96296655abb334b9cf1"
+      }
+    }
+  }
+}

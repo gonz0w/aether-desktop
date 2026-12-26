@@ -14,15 +14,21 @@ classic-large. Preserve failures; one diagnosed repair is the owner's limit.
 Use --surfaces inspector bar to resume only those surfaces in a new artifact
 directory; omitted surfaces receive no fresh result from that run.
 Add --theme-states to compare rendered controls and accessible transitions.
+Use --theme-matrix separately to run the complete Linux theme checkpoint.
+Each matrix case also observes effective settings and unavailable Session
+feedback without initiating an operation on the system.
 Generic stale/absence/scale cases reuse their separately recorded evidence.
 """
 import argparse
 from collections import Counter
+from functools import partial
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
+
+import theme_matrix_live as matrix
 
 from inspector_live import form_text, inspector_frame
 from live_x_harness import wait_for_predicate
@@ -124,13 +130,23 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         return wait_for_predicate(label, predicate, time.monotonic() + seconds,
                                   process=core)
 
+    if profile in matrix.PROFILES:
+        evidence['inputs'][matrix.__file__] = digest(matrix.__file__)
+        worker = args.build.resolve() / 'bin/fvwm-image-svg-worker'
+        evidence['binaries'][str(worker)] = digest(worker)
+        result['settings'] = matrix.verify_settings(runtime, evidence['display'], profile, bounded)
+
     def render(window, phase, previous=None, minimum=3, menu=False, left=0):
         from theme_menu_live import CONFIG, capture as save, pixels, ratio
 
         attr = view.attributes(window)
         assert attr and attr.map_state == 2
 
-        if menu:
+        if menu and profile in matrix.PROFILES:
+            tokens = matrix.colors(profile)
+            fill, ink = tokens['accent'], tokens['on_accent']
+            assert ratio(fill, ink) >= 4.5
+        elif menu:
             palettes = json.loads((CONFIG / 'palettes.json').read_text())
             colors = (palettes['dune']['light'] if profile == 'dune-light'
                       else palettes['slate']['dark'])
@@ -151,6 +167,10 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         path = args.artifacts_dir / profile / (phase + '.png')
         result.setdefault('renders', {})[phase] = {
             'size': [attr.width, attr.height], 'sha256': save(path, rows)}
+        if profile in matrix.PROFILES and phase in (
+                'session-menu', 'bar-session', 'palette-empty', 'overview-empty',
+                'inspector-settings', 'session-panel'):
+            result['renders'][phase]['roles'] = matrix.measure(rows, phase, profile)
         if previous is not None:
             assert len(rows) == len(previous) and len(rows[0]) == len(previous[0])
             changes = Counter((a, b) for old, new in zip(previous, rows)
@@ -434,6 +454,26 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             'native Tab traversal to editable Filter; real Apply produces new '
             'completed filtered snapshot; Escape return')
 
+    if profile in matrix.PROFILES and 'bar' in args.surfaces:
+        title = 'Session and services'
+        probe.command('SendToModule FvwmDesktop session-panel')
+        # A pending status form can be replaced before keyboard entry.
+        tree = assistive.wait(title, lambda t: any(
+            n.get_role() == assistive.Atspi.Role.LABEL and
+            n.get_name().startswith('Session request unavailable') for n in t[2]))
+        panel = opened(title)
+        status = one(assistive, tree, 'LABEL', 'No session owner (direct/external login).')
+        assert has(assistive, status, 'SHOWING')
+        for name in ('Close', 'Refresh', 'Settings'):
+            button = one(assistive, tree, 'PUSH_BUTTON', name)
+            assert has(assistive, button, 'ENABLED')
+            assert assistive.Atspi.Action.get_n_actions(button) == 1
+            local_rect(tree, button)
+        render(panel, 'session-panel')
+        view.key('Escape')
+        returned(title)
+        evidence['checks'].append('unmanaged Session status, named actions and Escape')
+
     if 'bar' in args.surfaces:
         view.chord('F6')
         tree = assistive.wait('SlateBar')
@@ -552,11 +592,12 @@ def check_bar(assistive, tree, view, bar, bounded, render, entry):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument('--theme-matrix', action='store_true',
+                        help='run all 48 Linux profiles with --theme-states')
     parser.add_argument('--theme-states', action='store_true')
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
-    parser.add_argument('--profiles', nargs='+', choices=PROFILES,
-                        default=list(PROFILES))
+    parser.add_argument('--profiles', nargs='+', choices=(*PROFILES, *matrix.PROFILES))
     parser.add_argument('--surfaces', nargs='+', choices=SURFACES,
                         default=list(SURFACES))
     for option in ('desktop', 'worker', 'form', 'capture'):
@@ -566,6 +607,10 @@ def main():
     parser.set_defaults(atspi=True, clipboard=False, browser_only=False,
                         panel_only=False, focus_only=False)
     args = parser.parse_args()
+    if args.profiles is None:
+        args.profiles = list(matrix.PROFILES if args.theme_matrix else PROFILES)
+    if args.theme_matrix or any(p in matrix.PROFILES for p in args.profiles):
+        args.theme_states = True
     if len(args.profiles) > 1:
         arguments = sys.argv[1:]
         if '--profiles' in arguments:
@@ -580,7 +625,9 @@ def main():
             if result.returncode:
                 return result.returncode
         return 0
-    run(args, args.profiles[0], flow=surface_flow)
+    profile = args.profiles[0]
+    prepare = partial(matrix.prepare, build=args.build) if profile in matrix.PROFILES else None
+    run(args, profile, flow=surface_flow, prepare=prepare)
     return 0
 
 

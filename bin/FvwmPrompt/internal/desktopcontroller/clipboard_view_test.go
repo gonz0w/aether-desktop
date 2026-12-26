@@ -446,7 +446,7 @@ func TestClipboardViewReadOnlyLifecycleAndBoundedAdmission(t *testing.T) {
 }
 
 func TestClipboardMetadataRejectsMalformedRepliesAndCancelledRead(t *testing.T) {
-	for _, malformed := range []string{"session", "capabilities", "page-epoch", "page-size"} {
+	for _, malformed := range []string{"session", "capabilities", "page-epoch", "duplicate-ref", "page-size"} {
 		t.Run(malformed, func(t *testing.T) {
 			calls := 0
 			next := clipboardReplySequence(t)
@@ -467,6 +467,8 @@ func TestClipboardMetadataRejectsMalformedRepliesAndCancelledRead(t *testing.T) 
 					page := clipboardViewPage()
 					if malformed == "page-epoch" {
 						page.Epoch++
+					} else if malformed == "duplicate-ref" {
+						page.Items[1].Ref = page.Items[0].Ref
 					} else if malformed == "page-size" {
 						for len(page.Items) <= clipboard.MaxPage {
 							page.Items = append(page.Items, page.Items[0])

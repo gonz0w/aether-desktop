@@ -222,6 +222,13 @@ func (p Page) Validate(request PageRequest) error {
 		if item.Slot < p.Offset || item.Slot >= p.Next || i > 0 && item.Slot <= previous || item.Ref.Epoch != p.Epoch || item.Ref.Item == 0 || item.Ref.Generation == 0 || item.Representation == 0 || item.Representation&^formatMask != 0 || item.Length > 32768 || item.Deadline == 0 {
 			return errors.New("invalid clipboard descriptor")
 		}
+		// At most 16 slots. A replacement may change generation between
+		// reads, but the same exact action target cannot occupy two slots.
+		for _, prior := range p.Items[:i] {
+			if prior.Ref == item.Ref {
+				return errors.New("duplicate clipboard item reference")
+			}
+		}
 		previous = item.Slot
 	}
 	return nil

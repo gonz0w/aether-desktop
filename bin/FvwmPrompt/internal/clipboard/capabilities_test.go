@@ -189,3 +189,25 @@ func TestConfiguredPageMatchesReadyOwner(t *testing.T) {
 		t.Fatal("lost page progression check")
 	}
 }
+
+func TestPageReferencesAreDistinct(t *testing.T) {
+	req := PageRequest{Epoch: 19, Limit: MaxPage}
+	page := Page{Version: MetadataVersion, Epoch: 19, Slots: MaxPage, Next: MaxPage, Complete: true}
+	for i := uint64(0); i < MaxPage; i++ {
+		page.Items = append(page.Items, Descriptor{Slot: i, Ref: Ref{19, i + 1, 1}, Representation: FormatUTF8, Length: 8, Deadline: 100})
+	}
+	if err := page.Validate(req); err != nil {
+		t.Fatal(err)
+	}
+	last := &page.Items[MaxPage-1]
+	last.Ref = page.Items[0].Ref
+	last.Pinned = true
+	if page.Validate(req) == nil {
+		t.Fatal("different slots reused an exact reference")
+	}
+	// Slots are sampled separately. A replacement can be observed later.
+	last.Ref.Generation++
+	if err := page.Validate(req); err != nil {
+		t.Fatal("rejected a distinct replacement generation", err)
+	}
+}

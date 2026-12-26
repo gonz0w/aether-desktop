@@ -45,7 +45,7 @@ func TestPaletteWorkerProjection(t *testing.T) {
 	got, err := DecodeJSON(data)
 	want := Values{"version": json.Number("1"), "event": "appearance", "id": "1", "script": "1",
 		"palette": "slate", "appearance": "dark"}
-	if err != nil || !reflect.DeepEqual(got, want) || len(data) > paletteMessageLimit {
+	if err != nil || !reflect.DeepEqual(got, want) || len(data) > PaletteMessageLimit {
 		t.Fatal(string(data), err)
 	}
 	s.Effective["palette"] = "grove"
@@ -75,7 +75,7 @@ func TestPaletteWorkerStrictTerminalReply(t *testing.T) {
 		replace(`"ink"`, `["ink"]`), replace("ink", "unknown"), replace("ink", `ink\u0000`),
 		replace(`"palette"`, `"other"`), replace(`"palette"`, `"p\u0061lette":"dune","palette"`),
 		replace("}", `,"provider":"override"}`), replace("}", `,"command":"Quit"}`),
-		validProposal + strings.Repeat(" ", paletteMessageLimit-len(validProposal)+1),
+		validProposal + strings.Repeat(" ", PaletteMessageLimit-len(validProposal)+1),
 	} {
 		var p PaletteWorker
 		if err := p.Publish(); err != nil {
@@ -127,7 +127,7 @@ func TestPaletteWorkerRetirement(t *testing.T) {
 			t.Fatal("misrouted late delivery")
 		}
 	}
-	if _, err := p.Finish(third, []byte(valid+strings.Repeat(" ", paletteMessageLimit-len(valid)))); err != nil {
+	if _, err := p.Finish(third, []byte(valid+strings.Repeat(" ", PaletteMessageLimit-len(valid)))); err != nil {
 		t.Fatal(err)
 	}
 }

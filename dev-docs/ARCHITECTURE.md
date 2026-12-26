@@ -85,7 +85,9 @@ embedding, a Go runtime in the WM and arbitrary Perl translation are outside
 this scope. The [palette callback policy](../bin/FvwmPrompt/internal/desktopsettings/palette_worker.go)
 keeps one host ticket and returns only a settings validation request.
 The [provider](../bin/FvwmPrompt/internal/desktopcontroller/ipc.go) checks
-the original target at dispatch. Script execution and startup remain queued.
+the original target at dispatch. The [one-shot job](../bin/FvwmPrompt/internal/desktopcontroller/palette_job.go)
+runs a [fixed test worker](../tests/lua_eval/palette) off the owner loop.
+Engine adoption and installed startup remain queued.
 
 | Area | Source entry points | Responsibility |
 | --- | --- | --- |

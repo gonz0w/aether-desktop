@@ -19,6 +19,7 @@
 /* ---------------------------- included header files ---------------------- */
 
 #include "config.h"
+#include "launcher_batch.h"
 #include "menu_image.h"
 #include "libs/picture_view.h"
 #include <stdio.h>
@@ -2419,6 +2420,7 @@ static void clone_menu_root_static(
 	dest_mr->s = fxmalloc(sizeof(MenuRootStatic));
 	/* copy everything */
 	memcpy(dest_mr->s, src_mr->s, sizeof(MenuRootStatic));
+	dest_mr->s->pending_launcher = NULL;
 	/* Independent static clones own both slots, even when they alias.
 	 * copy_menu_root instead shares the existing static owner. */
 	dest_mr->s->popup_std_font = FlocaleRetainFont(
@@ -5970,6 +5972,7 @@ void do_menu(MenuParameters *pmp, MenuReturn *pmret)
 	{
 		Bool prefer_left_submenus = False;
 		/* Make sure we are using the latest style and menu layout. */
+		menu_apply_pending_launcher(pmp->menu);
 		update_menu(pmp->menu, pmp);
 
 		if (pmp->flags.is_submenu)
@@ -6560,6 +6563,8 @@ Bool DestroyMenu(MenuRoot *mr, Bool do_recreate, Bool is_command_request)
 	}
 	else
 	{
+		launcher_batch_free(mr->s->pending_launcher);
+		mr->s->pending_launcher = NULL;
 		/* free all items */
 		mi = MR_FIRST_ITEM(mr);
 		while (mi != NULL)
@@ -7124,6 +7129,7 @@ void add_another_menu_item(char *action)
 	MenuRoot *mrPrior;
 	char *rest,*item;
 
+	menu_apply_pending_launcher(Scr.last_added_item.item);
 	mr = FollowMenuContinuations(Scr.last_added_item.item, &mrPrior);
 	if (mr == NULL)
 	{

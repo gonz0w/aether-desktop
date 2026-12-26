@@ -335,6 +335,9 @@ func menuRevision(menu desktopsettings.Menu) string {
 }
 
 func (d *Controller) publishBoundMenu(binding *menuBinding, menu desktopsettings.Menu) {
+	if menu.Name == "SlateLauncherMenu" {
+		d.emit("Send_Launcher begin")
+	}
 	d.menu(menu)
 	// Core menu mutation can be refused while mapped. The installed hook's
 	// projection identity lets popdown repair a refused update after unmap,
@@ -343,6 +346,9 @@ func (d *Controller) publishBoundMenu(binding *menuBinding, menu desktopsettings
 		d.instance + " " + d.menuDomain(binding) + " " + menu.Name +
 		" " + menuRevision(menu)
 	d.emit("AddToMenu " + menu.Name + " DynamicPopDownAction " + action)
+	if menu.Name == "SlateLauncherMenu" {
+		d.emit("Send_Launcher commit")
+	}
 }
 
 func validBoundMenu(domain, name string) bool {

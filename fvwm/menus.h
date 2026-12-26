@@ -48,6 +48,7 @@ char *get_menu_options(
 	struct MenuItem *mi, struct MenuOptions *pops);
 Bool DestroyMenu(
 	struct MenuRoot *mr, Bool do_recreate, Bool is_command_request);
+void menu_apply_pending_launcher(struct MenuRoot *mr);
 void add_another_menu_item(char *action);
 void change_mr_menu_style(struct MenuRoot *mr, char *stylename);
 void UpdateAllMenuStyles(void);

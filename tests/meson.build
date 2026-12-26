@@ -114,6 +114,14 @@ if linux_live_x and freetype.found() and xrender.found()
             fvwm_form, fvwm_backer, fvwm_svg_worker],
         suite: 'live-x',
         is_parallel: false, timeout: 240)
+    test('theme-startup-xvfb', py,
+        args: [files('live_x/theme_menu_live.py'), '--startup',
+            '--build', meson.project_build_root(),
+            '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'theme-startup'],
+        depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker,
+            fvwm_form, fvwm_backer, fvwm_svg_worker],
+        suite: 'live-x',
+        is_parallel: false, timeout: 120)
     test('theme-launcher-xvfb', py,
         args: [files('live_x/theme_menu_live.py'), '--launcher',
             '--build', meson.project_build_root(),

@@ -4,7 +4,7 @@
 extends the [launcher walkthrough](THEME-LAUNCHER-2026-12-26.md) after
 the controller finishes publishing its menus. All 32 combinations of
 four palettes, light and dark appearance, two densities and two opacity
-settings passed at 1×. Early startup remains a separate open finding.
+settings passed at 1×. See the subsequent [startup repair](THEME-PUBLICATION-2026-12-26.md).
 
 ## Using the launcher
 

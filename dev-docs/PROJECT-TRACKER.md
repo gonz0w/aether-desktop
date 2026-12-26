@@ -80,6 +80,23 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — control states and accessibility
+
+Desktop lead owns #75's combined native interaction and AT-SPI checkpoint.
+Reuse #57's private bus and nested X fixtures. Compare keyboard state,
+reported control semantics and rendered evidence across shipped themes.
+Exclude real session actions, hardware qualification and installed changes.
+One endpoint probe and one shared gate, at most four diagnosed corrections.
+Stop on repeated unexplained failures. Lead owns offline Linux container
+`desktop75-controls` (45 minutes, 4 GiB scratch, remove after export)
+and `builddir/theme75/controls` (64 MiB through review). Require local
+checks and separate signed-head review before integration.
+
+[Three profiles passed](verification/THEME-CONTROLS-2026-12-26.md)
+after one Session capture correction. Keep #75 open for clearer
+unchecked choices, disabled marks, empty results and clipped overview
+labels, plus remaining theme and physical acceptance.
+
 ## THEME-01 — narrow displays, scripts and menu interactions
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

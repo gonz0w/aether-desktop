@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Native control states](THEME-CONTROLS-2026-12-26.md) pairs keyboard and AT-SPI observations with 45 captures.
+
 - [Narrow menus and fallback scaling](THEME-NARROW-2026-12-26.md) covers four writing samples, pointer gestures and the Xft size repair.
 
 - [Short-screen launcher navigation](THEME-SHORT-2026-12-26.md) checks More, localized application names, fallback and Session access.

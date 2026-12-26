@@ -11,7 +11,10 @@ import (
 	"strconv"
 )
 
-// PaletteMessageLimit bounds each direction of the one-shot exchange.
+// PaletteSourceLimit bounds the host-selected script separately from event data.
+const PaletteSourceLimit = 4096
+
+// PaletteMessageLimit bounds each event and reply, excluding script source.
 const PaletteMessageLimit = 256
 
 var (

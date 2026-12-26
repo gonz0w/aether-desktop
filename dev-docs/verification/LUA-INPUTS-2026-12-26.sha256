@@ -14,5 +14,6 @@ a1214d026abdf70a7d04f7437fad9601040d425c9a7964b698984ecc4a5adffe  ./proxy/github
 81004c820ea480bf142844667f0526e3b96846a755cdf570b245e9965be76824  ./tests/lua_eval/palette/go.mod
 a748fa6afd2cfb1a5abbec1310fd25150a81edc12079b7efc9addd85a0c5d658  ./tests/lua_eval/palette/go.sum
 5534a6b028145789d0d939e008e6e5accd606b69a7587d72faadd4dd77734ef9  ./tests/lua_eval/palette/main.go
+20b75b7995ac1ba4f5b688593f2ab090c3deed3b93fc4dedcbc8d7a53ad4a0cd  ./tests/lua_eval/palette/official.h
 ea0dc3842fced3707b70a37545992a4d40f1133d9d156226c814a0f4d6648fe9  ./tests/lua_eval/palette/palette.lua
 eab0155c02699dd3c8b1add8bca8db856fd9924cedbe659c61a476710243aa13  ./tests/lua_eval/palette/shopify.go

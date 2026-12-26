@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — isolate the offline build ID input
+
+Cam requested resolution of [Desktop #50](https://github.com/gonz0w/aether-desktop/issues/50)
+after checkpoint `cf011b1fd`. The Desktop lead resumes
+`codex/50-worker-inputs` on `a4da2eb97`. Go 1.27.2 hashes the package
+header list in buildActionID. The previous bundle omitted official.h.
+Compare go list inputs, replay both retained binaries with the same
+VCS flag, vary only the header, and verify the corrected manifest from
+fresh caches. Require the original bytes and an exact callback, static
+checks and independent review. No normalization, repin, installation,
+OS change or guest.
+
+The lead owns offline Linux lab `desktop50-header` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/header` receipts (8 MiB, 694 GiB free).
+Keep earlier evidence, retain new receipts through review and retire the
+lab after export. One controlled comparison and one clean confirmation,
+at most two diagnosed corrections. Stop on repeated unexplained failure.
+
+The [controlled rebuild](verification/LUA-INPUTS-2026-12-26.md)
+matched the retained worker after adding only official.h. The clean
+19-file check also matched and returned the exact callback. Keep #50
+open for installation and [Aether #481](https://github.com/gonz0w/Aether/issues/481).
+Continue independent file-manager decisions under #81.
+
 ## LUA-01 — verify offline worker inputs
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
@@ -98,12 +122,9 @@ through review and retire the lab after export. Allow one focused
 checkpoint and two diagnosed corrections. Stop on repeated unexplained
 failure.
 
-**Stopped at the attempt limit.** The [offline receipt](verification/LUA-INPUTS-2026-12-26.md)
-records matching package lists but a failed exact comparison. The
-archive build differs in 60 build ID bytes. Its callback did not run.
-Keep this branch unmerged. The Desktop lead must replan a controlled
-comparison of compiler inputs before resuming. Retain the 5 MiB of
-receipts and both binaries through resolution. No OS work is indicated.
+The initial comparison stopped at the attempt limit. The archive
+differed in 60 build ID bytes. Its callback did not run. The follow-up
+above resolved this checkpoint and preserves the original observations.
 
 ## LUA-01 — pin Shopify and check a configurable appearance rule
 

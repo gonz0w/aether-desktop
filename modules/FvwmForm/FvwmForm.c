@@ -2550,6 +2550,45 @@ static void form_input_view(Item *item, char **begin, char **end)
 	}
 }
 
+static void form_draw_choice_mark(Item *item, int edge)
+{
+	int pad = edge < 16 ? 3 : 5;
+	int size = edge - 2 * pad;
+	int inset;
+	GC gc = item->header.dt_ptr->dt_item_GC;
+
+	/* Keep the indicator inside the separate keyboard focus outline. */
+	if (size < 2)
+		return;
+	XSetForeground(dpy, gc, item->header.dt_ptr->dt_colors[c_item_fg]);
+	if (item->choice.sel->selection.key == IS_MULTIPLE)
+	{
+		XDrawRectangle(dpy, item->header.win, gc, pad, pad, size, size);
+		if (item->choice.on && size >= 4)
+		{
+			int start = pad + (size < 6 ? 1 : 2);
+			int end = edge - start;
+
+			XDrawLine(dpy, item->header.win, gc,
+				start, start, end, end);
+			XDrawLine(dpy, item->header.win, gc,
+				start, end, end, start);
+		}
+	}
+	else
+	{
+		XDrawArc(dpy, item->header.win, gc,
+			pad, pad, size, size, 0, 360 * 64);
+		if (item->choice.on && size >= 4)
+		{
+			inset = (size + 1) / 4;
+			XFillArc(dpy, item->header.win, gc,
+				pad + inset, pad + inset, size - 2 * inset,
+				size - 2 * inset, 0, 360 * 64);
+		}
+	}
+}
+
 /* The ring stays inside the existing choice square and shares its colors.
  * Filled strokes do not mutate line attributes on the shared draw-table GC. */
 static void form_draw_choice_focus(Item *item)
@@ -2748,21 +2787,7 @@ void RedrawItem (Item *item, int click, XEvent *pev)
     /* Erase the previous keyboard ring even when the choice stays checked. */
     XClearWindow(dpy, item->header.win);
     dx = dy = item->header.size_y - 1;
-    if (item->choice.on) {
-	XSetForeground(dpy, item->header.dt_ptr->dt_item_GC,
-		       item->header.dt_ptr->dt_colors[c_item_fg]);
-      if (item->choice.sel->selection.key == IS_MULTIPLE) {
-	xsegs[0].x1 = 5, xsegs[0].y1 = 5;
-	xsegs[0].x2 = dx - 5, xsegs[0].y2 = dy - 5;
-	xsegs[1].x1 = 5, xsegs[1].y1 = dy - 5;
-	xsegs[1].x2 = dx - 5, xsegs[1].y2 = 5;
-	XDrawSegments(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
-		      xsegs, 2);
-      } else {
-	XDrawArc(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
-		 5, 5, dx - 10, dy - 10, 0, 360 * 64);
-      }
-    }
+    form_draw_choice_mark(item, dx);
     form_eval_draw_begin(choice_scope, GRAPHICS_OPERATION_FORM_CHOICE);
     if (form_eval_choice_outline(item))
     {

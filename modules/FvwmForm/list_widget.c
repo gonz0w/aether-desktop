@@ -4,6 +4,7 @@
 #include "config.h"
 #include "libs/log.h"
 #include <stdio.h>
+#include <string.h>
 #include "libs/Module.h"
 #include "libs/fvwmlib.h"
 #include "libs/Colorset.h"
@@ -65,6 +66,41 @@ static void list_thumb(Item *item, int *top, int *height)
 		(lines - s->rows);
 }
 
+/* ListItem and ListEntry cap the encoded label at 1024 bytes.
+ * Measure the actual display font, retaining the complete published
+ * name for accessibility, search and subsequent wider layouts. */
+static void list_fit_label(FlocaleFont *font, FlocaleWinString *str,
+	int available, char fitted[1028])
+{
+	int low = 0;
+	int high;
+	int bytes;
+
+	if (str->len <= 0 || str->len > 1024 ||
+	    FlocaleTextWidth(font, str->str, str->len) <= available)
+		return;
+	if (FlocaleTextWidth(font, "...", 3) > available)
+		return;
+	high = FlocaleStringCharLength(font, str->str);
+	while (low + 1 < high)
+	{
+		int mid = low + (high - low) / 2;
+
+		bytes = FlocaleStringCharToByteOffset(font, str->str, mid);
+		memcpy(fitted, str->str, bytes);
+		memcpy(fitted + bytes, "...", 4);
+		if (FlocaleTextWidth(font, fitted, bytes + 3) <= available)
+			low = mid;
+		else
+			high = mid;
+	}
+	bytes = FlocaleStringCharToByteOffset(font, str->str, low);
+	memcpy(fitted, str->str, bytes);
+	memcpy(fitted + bytes, "...", 4);
+	str->str = fitted;
+	str->len = bytes + 3;
+}
+
 /* One child window; work is bounded by at most 32 rows x 8 columns. */
 void form_list_draw(Item *item)
 {
@@ -72,6 +108,7 @@ void form_list_draw(Item *item)
 	form_list_state *s = item->list.state;
 	FlocaleWinString *str = dt->dt_Fstr;
 	int height = item->list.row_height;
+	char fitted[1028];
 	int width = item->header.size_x;
 	int columns = form_list_columns(s);
 	int cell_width = (width - 2 * BOX_SPC - LIST_GUTTER) / columns;
@@ -142,6 +179,10 @@ void form_list_draw(Item *item)
 				str->x += icon_size + TEXT_SPC;
 			}
 		}
+		if (s->generation && columns == 1 &&
+		    item->list.viewport_columns == 1)
+			list_fit_label(dt->dt_Ffont, str,
+				x + cell_width - TEXT_SPC - str->x, fitted);
 		if (!flocale_draw_string_clipped(dpy, dt->dt_Ffont, str,
 		    FWS_HAVE_LENGTH, clip))
 			fvwm_debug(__func__, "could not prepare collection label clip");

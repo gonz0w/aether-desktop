@@ -26,6 +26,7 @@ type paletteNative struct {
 	dirty                bool
 	labels               [4]string
 	renewed              time.Time
+	resultsHint          string
 }
 
 func paletteDisplay(value string, limit int) string {
@@ -76,6 +77,9 @@ func (d *Controller) paletteWait(phase string, published, pending uint32) {
 	p.native.deadline = time.Now().Add(5 * time.Second)
 	d.paletteEmit("SendToModule SlatePaletteForm ListStatus picks " + tag + " selection")
 }
+
+const paletteResultsHelp = "Tab: query/list. Arrows: focus. Space: select. Esc: close."
+
 func (d *Controller) paletteForm() {
 	p := d.palette
 	p.native.generation = 1
@@ -83,7 +87,7 @@ func (d *Controller) paletteForm() {
 	p.native.phase = "start:1:0"
 	p.native.deadline = time.Now().Add(5 * time.Second)
 	callback := "Command SendToModule FvwmDesktop palette-control " + p.token + " "
-	lines := []string{`Title "Action palette"`, "Colorset 0", "ItemColorset 12", "CloseCommand SendToModule FvwmDesktop palette-control " + p.token + " close", "Line left", `Text "Find windows, applications, desktops and registered actions"`, "Line left", `Text "Query"`, `InputHex palette_query 32 x`, `Button continue "Filter (F3)" F3`, callback + "filter x$(palette_query:Base64) x$(picks:Base64)", "Line left", `Label windows 64 "Windows: pending"`, "Line left", `Label desktops 64 "Desktops: pending"`, "Line left", `Label applications 64 "Applications: pending"`, "Line left", `Label actions 64 "Actions: pending"`, "Line left", `Text "Matches"`, "Line left", "List picks 64 8", "ListViewport 18 1", "ListVersioned", "ListNotify " + p.native.wait, "Line left", `Button continue "Activate (Enter)" ^M`, callback + "activate x$(palette_query:Base64) x$(picks:Base64)", `Button continue "Refresh (F5)" F5`, callback + "refresh x$(palette_query:Base64) x$(picks:Base64)", `Button continue "Close (Esc)" ^[`, callback + "close", "Line left", `Text "Tab: query/list. Arrows: focus. Space: select. Esc: close."`, `Timeout 3000 "SendToModule FvwmDesktop palette-control ` + p.token + ` close" ""`}
+	lines := []string{`Title "Action palette"`, "Colorset 0", "ItemColorset 12", "CloseCommand SendToModule FvwmDesktop palette-control " + p.token + " close", "Line left", `Text "Find windows, applications, desktops and registered actions"`, "Line left", `Text "Query"`, `InputHex palette_query 32 x`, `Button continue "Filter (F3)" F3`, callback + "filter x$(palette_query:Base64) x$(picks:Base64)", "Line left", `Label windows 64 "Windows: pending"`, "Line left", `Label desktops 64 "Desktops: pending"`, "Line left", `Label applications 64 "Applications: pending"`, "Line left", `Label actions 64 "Actions: pending"`, "Line left", `Text "Matches"`, "Line left", "List picks 64 8", "ListViewport 18 1", "ListVersioned", "ListNotify " + p.native.wait, "Line left", `Button continue "Activate (Enter)" ^M`, callback + "activate x$(palette_query:Base64) x$(picks:Base64)", `Button continue "Refresh (F5)" F5`, callback + "refresh x$(palette_query:Base64) x$(picks:Base64)", `Button continue "Close (Esc)" ^[`, callback + "close", "Line left", `Label results 64 "` + paletteResultsHelp + `"`, `Timeout 3000 "SendToModule FvwmDesktop palette-control ` + p.token + ` close" ""`}
 	if p.overview {
 		lines[0] = `Title "Window and workspace overview"`
 		lines[5] = `Text "Search windows and workspaces. Enter activates the selection."`
@@ -112,6 +116,7 @@ func (d *Controller) paletteForm() {
 		d.paletteEmit("*SlatePaletteForm: " + line)
 	}
 	d.emit("Module FvwmForm SlatePaletteForm")
+	p.native.resultsHint = paletteResultsHelp
 	p.native.dirty = true
 }
 func (d *Controller) palettePublish() {
@@ -165,6 +170,7 @@ func (d *Controller) paletteUpdate() {
 		n.renewed = p.deadline
 	}
 	if paletteEntriesEqual(entries, n.entries) {
+		d.paletteResultsHint()
 		return
 	}
 	if n.generation >= 2147483647 {
@@ -250,6 +256,22 @@ func (d *Controller) paletteNativeReply(message string) bool {
 		d.paletteBatch()
 	} else if n.dirty {
 		d.paletteUpdate()
+	} else if phase[0] == "commit" {
+		d.paletteResultsHint()
 	}
 	return true
+}
+
+// Keep the hint aligned with the committed list, including empty-to-empty
+// filter changes that do not require another native list generation.
+func (d *Controller) paletteResultsHint() {
+	p := d.palette
+	hint := paletteResultsHelp
+	if len(p.native.entries) == 0 && p.model.Collection.Filter() != "" {
+		hint = "No matches. Clear Query and press F3."
+	}
+	if hint != p.native.resultsHint {
+		d.paletteEmit("SendToModule SlatePaletteForm SetLabel results " + quote(hint))
+		p.native.resultsHint = hint
+	}
 }

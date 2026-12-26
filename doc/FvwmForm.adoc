@@ -80,9 +80,10 @@ A selection consists of several choices.
 The selection itself is a logical entity that doesn't have any display
 feature.
 
-Each choice is displayed as a push-button followed by a explanatory text
-label. When selected, an exclusive choice shows a circle in the middle,
-while a multiple choice shows a check.
+Each choice has an indicator followed by an explanatory text label. An
+exclusive choice has a circle with a filled dot when selected. A multiple
+choice has a square with an X when selected. The keyboard focus outline is
+separate from the selection indicator.
 
 An action button, when activated sends one or more commands to Fvwm or
 executes shell commands. The shell commands can contain the content of
@@ -130,8 +131,10 @@ names. Invalid tree metadata disables export for that form.
 Collection containers expose their rows and the Selection interface. Assistive
 clients can inspect selected rows, select or deselect a row, select all rows
 within the native limit, and clear selection.
+Oversized labels in versioned single-column lists are shortened with `...`
+when painted. The full row name remains exposed to assistive clients.
 Selection uses the ordinary collection limits and notifications. Row names use
-the displayed labels; selection does not activate a configured command. Hidden
+the full labels; selection does not activate a configured command. Hidden
 collections refuse changes. A replaced collection retires its previous row
 objects; clients must obtain the current children again.
 

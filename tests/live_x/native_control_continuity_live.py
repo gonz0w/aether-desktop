@@ -1219,7 +1219,7 @@ def choice_keyboard(args, profile):
         'scope': 'native Choice Tab/Space order; initial direct Form focus only',
         'module_sha256': digest(module), 'samples': [], 'failures': []}
     with HarnessRuntime(prefix='fvwm-choice-keyboard-') as runtime:
-        connection = process = None
+        connection = process = observer = None
         descriptors = []
         try:
             _, display = start_display_server(runtime, 'Xvfb',
@@ -1296,6 +1296,17 @@ def choice_keyboard(args, profile):
                 evidence['samples'].append(value)
                 assert values == wanted, value
 
+            def capture_choice(name):
+                from theme_menu_live import capture, pixels
+
+                attr = view.attributes(shown)
+                assert attr and attr.map_state == 2
+                rows = pixels(view, shown, attr.width, attr.height)
+                evidence[name] = capture(out / (name + '.png'), rows)
+
+            client = connect_client(display)
+            observer = SessionXErrors(client, evidence).install()
+            view = ControlView(client, observer, process)
             sample('initial', ['one', 'two', 'alpha', ''])
             key(0xff09)
             key(ord(' '))
@@ -1309,6 +1320,7 @@ def choice_keyboard(args, profile):
             key(ord(' '))
             sample('next Tab reaches Remember; Space toggles checkbox',
                    ['one', 'two', 'beta', 'yes'])
+            capture_choice('checked')
             key(0xff09)
             key(ord('x'))
             sample('next Tab reaches Last input', ['one', 'xtwo', 'beta', 'yes'])
@@ -1316,6 +1328,7 @@ def choice_keyboard(args, profile):
             key(ord(' '))
             sample('Shift-Tab returns to Remember and toggles it off',
                    ['one', 'xtwo', 'beta', ''])
+            capture_choice('unchecked')
             key(0xff09, shift=True)
             key(0xff09, shift=True)
             key(ord(' '))
@@ -1330,6 +1343,8 @@ def choice_keyboard(args, profile):
             evidence['failures'].append({'type': type(failure).__name__, 'message': str(failure)})
             raise
         finally:
+            if observer:
+                observer.close_display()
             if connection:
                 x.XCloseDisplay(connection)
             if process:
@@ -1341,7 +1356,7 @@ def choice_keyboard(args, profile):
                 if p.log_path.exists():
                     shutil.copy2(p.log_path, out / p.log_path.name)
             (out / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
-    assert evidence['form_exit'] == 0
+    assert evidence['form_exit'] == 0 and not observer.unexpected
 
 
 def main():

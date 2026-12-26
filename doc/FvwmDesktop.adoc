@@ -436,6 +436,7 @@ is refused; reset group:schedule to restore both times. Reload rereads the saved
 file, validates the combined configuration and reapplies the theme.
 
 The default bar has a Tray button, disabled until tray_enabled is enabled.
+When there is room, a boxed cross marks the disabled button.
 For example:
 
 ....
@@ -1372,6 +1373,8 @@ activates the focused result. Space toggles selection, but activation always
 uses the focused row. Escape or Close returns focus through the normal FVWM
 focus policy. Activating an action disables that Form's later focus return
 before dispatch, so Form teardown cannot override the requested focus.
+If the palette or window overview reports *No matches*, clear Query and
+press F3 to restore the results.
 
 The native list reuses its windows during filtering and refresh, preserving the
 query draft and surviving row selection, focus and scroll anchors. Native type

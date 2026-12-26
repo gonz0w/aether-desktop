@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — worker budget and recovery checks
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-lua-budget-recovery` from `1a239ea50`. Compare the pinned
+engines on fixed instruction and allocation workloads, check recovery
+and measure live process memory after exec. Require bounded Linux
+tests, recorded results, static checks and separate review. Exclude
+product changes, engine choice, user scripts, installed runs and OS work.
+[Aether #481](https://github.com/gonz0w/Aether/issues/481) owns worker limits.
+
+The lead owns offline Linux lab `desktop50-budget` (two CPUs, 3 GiB
+RAM, 4 GiB scratch) and `builddir/lua50/budget` (128 MiB, 706 GiB free).
+Retain compact results through review and retire the lab after export.
+Allow one comparison and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [budget probes](verification/LUA-BUDGET-2026-12-26.md) passed on
+Linux. Both engines recovered from instruction stops. Official Lua
+also recovered under a 256 KiB allocation cap. Go retained the full
+table. Keep selection open and next check typed worker communication,
+cancellation and stale replies without changing the installed pin.
+
 ## LUA-01 — compare isolated engines on a settings callback
 
 After the clipboard checkpoint, the Desktop lead owns

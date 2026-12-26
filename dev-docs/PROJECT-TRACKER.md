@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — validate one palette proposal per script callback
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-palette-worker` from `8525658ee`. Bound a private settings
+event and reply to one pending callback. Test cancellation, replacement,
+stale identities and a proposal through the existing controller validation
+path. Require focused Linux component evidence at this worker protocol
+handoff, static checks and separate review. No automatic script startup,
+engine selection, process launcher, persistent edits, OS or installed work.
+[Aether #481](https://github.com/gonz0w/Aether/issues/481) covers process control.
+
+The lead owns offline Linux lab `desktop50-palette` (two CPUs, 3 GiB
+RAM, 4 GiB scratch) and logs in `builddir/lua50/palette` (8 MiB, 706 GiB
+free). Keep compact receipts through review and retire the lab after
+export. Allow one focused run and two diagnosed corrections. Stop on
+repeated unexplained failure.
+
+The [Linux checks](verification/LUA-PALETTE-2026-12-26.md) passed
+for both Go packages. The provider validated the current proposal and
+refused a stale generation without saving either. The worker reply was
+simulated. Next exercise bounded framing and cancellation with a real
+disposable worker. Keep production selection and #50 open.
+
 ## LUA-01 — worker budget and recovery checks
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

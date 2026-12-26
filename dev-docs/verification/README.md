@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Supervised GNU tar](ARCHIVE-TAR-2026-12-26.md) checks USTAR interoperability, process limits and costs.
 - [Go archive comparison](ARCHIVE-GO-2026-12-26.md) checks USTAR and stored ZIP in memory with independent readback and repeated timings.
 - [Archive manifest](ARCHIVE-MANIFEST-2026-12-26.md) defines shared input bounds and format-independent controls.
 

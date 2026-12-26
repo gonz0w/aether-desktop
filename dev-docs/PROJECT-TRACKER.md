@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — keep rejected arguments out of diagnostics
+
+The Desktop lead continues [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+with [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-diagnostics` from `2c0316e66`. A person who passes
+a bad flag or pastes the wrong value should get bounded guidance without
+the command repeating that input on standard error. Reject invalid syntax
+before a session request. Preserve decimal uint64 references, both flag
+forms, help, exit codes, JSON and metadata-only behavior. No changes to
+native capture, history storage, installed settings or the OS.
+
+Require rejected-input and valid-boundary CLI tests, manual walkthrough,
+vet, affected build, repository checks and independent review. Queue
+manual rendering and the real CLI handoff with the shared clipboard
+checkpoint.
+
+The retained `clipboard_cli_diagnostics` fixture reproduced reflected
+or oversized diagnostics in seven cases. Fixed guidance and input bounds
+now pass all eight rejection cases without output on stdout or owner
+contact. Full-width IDs pass in separate and inline forms. The full CLI
+suite, manual source walkthrough, vet, offline build and repository checks
+passed. These checks cover the command's diagnostic streams only.
+
 ## CLIPBOARD-01 — preserve focus on refresh and canceled clear
 
 The Desktop lead continues [#62](https://github.com/gonz0w/aether-desktop/issues/62)

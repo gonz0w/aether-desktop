@@ -251,3 +251,47 @@ func TestListEndAndPastEnd(t *testing.T) {
 		}
 	}
 }
+
+func TestRejectedArgumentsRemainPrivate(t *testing.T) {
+	const marker = "private-test-value"
+	for _, tc := range []struct {
+		name string
+		args []string
+	}{
+		{"unknown-option", []string{"status", "--" + marker}},
+		{"malformed-option", []string{"list", "---" + marker}},
+		{"separate", []string{"pin", "--item", marker}},
+		{"inline", []string{"clear", "--epoch=" + marker}},
+		{"duplicate", []string{"list", "--limit", "1", "--limit", marker}},
+		{"control", []string{"remove", "--" + marker + "\n\x1b[2J"}},
+		{"oversize", []string{"list", "--offset", strings.Repeat(marker, 4096)}},
+		{"trailing", []string{"unpin", "--epoch", "19", "--item", "42", "--generation", "3", "--", marker}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			var out, diag bytes.Buffer
+			code := run(tc.args, &out, &diag, func(context.Context, sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				t.Fatal("invalid input reached the owner")
+				return sessionservice.Reply{}, nil
+			})
+			if code != 2 || out.Len() != 0 || !strings.HasSuffix(diag.String(), usage) {
+				t.Fatal("expected syntax refusal and usage")
+			}
+			if diag.Len() > len(usage)+128 || strings.Contains(diag.String(), marker) || strings.ContainsRune(diag.String(), '\x1b') || strings.Count(diag.String(), "\n") != 2 {
+				t.Fatal("unbounded or reflected argument in diagnostic")
+			}
+		})
+	}
+}
+
+func TestClipboardMaximumDecimalArguments(t *testing.T) {
+	const max = "18446744073709551615"
+	for _, args := range [][]string{
+		{"pin", "--epoch", max, "--item", max, "--generation", max, "--"},
+		{"remove", "--item=" + max, "--generation=" + max, "--epoch=" + max},
+	} {
+		opt, err := parse(args)
+		if err != nil || opt.item.value != ^uint64(0) || opt.generation.value != ^uint64(0) || opt.epoch.value != ^uint64(0) {
+			t.Fatal("valid full-width reference refused", err)
+		}
+	}
+}

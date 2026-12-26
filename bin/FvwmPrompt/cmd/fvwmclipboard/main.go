@@ -57,6 +57,16 @@ func parse(args []string) (options, error) {
 	if len(args) == 0 {
 		return opt, nil
 	}
+	// Bound flag's own error formatting before it can quote arbitrary input.
+	// The longest call is a verb, three option/value pairs and a final --.
+	if len(args) > 8 {
+		return opt, errors.New("too many command arguments")
+	}
+	for _, arg := range args {
+		if len(arg) > len("--generation=18446744073709551615") {
+			return opt, errors.New("argument too long for a metadata option or decimal number")
+		}
+	}
 	opt.command = args[0]
 	flags := flag.NewFlagSet("fvwm-clipboard", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
@@ -75,7 +85,18 @@ func parse(args []string) (options, error) {
 		return opt, errors.New("unknown metadata command")
 	}
 	if err := flags.Parse(args[1:]); err != nil {
-		return opt, err
+		// The flag package includes rejected names and values in err, even
+		// with its output discarded. Only return fixed guidance to the CLI.
+		switch opt.command {
+		case "status":
+			return opt, errors.New("status takes no options")
+		case "list":
+			return opt, errors.New("use --offset and --limit at most once each with decimal values")
+		case "clear":
+			return opt, errors.New("clear needs one --epoch with a positive decimal value")
+		default:
+			return opt, errors.New("use --epoch, --item and --generation once each with positive decimal values")
+		}
 	}
 	if flags.NArg() != 0 {
 		return opt, errors.New("unexpected command arguments")

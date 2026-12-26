@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — launcher density and opacity
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-launcher-density` from `1ec37f8ce`. Open the real launcher
+with Super+Space, select Appearance and cancel at 1×. Compare compact
+and comfortable with transparency off and on across all eight palette
+and mode pairs. Require geometry, contrast, controller settings,
+captures, static checks and separate review. Isolate application
+discovery. Exclude external launches, personal files, OS and installation.
+
+Reuse the lead's offline `desktop75-scale` within its original 30 minutes,
+two CPUs, 3 GiB RAM and 4 GiB scratch. Keep local receipts under
+`builddir/theme75/density` within 16 MiB through review (683 GiB free).
+Retain selected evidence. One focused run and two diagnosed corrections.
+Stop on repeated unexplained failure.
+
+The [32 settled launcher profiles](verification/THEME-DENSITY-2026-12-26.md)
+passed at 1×. Compact and comfortable pitches were 24 and 32 pixels.
+**Open Desktop finding under #75.** An early Super+Space showed a menu
+ending at System without Session. Investigate partial publication,
+action identity and recovery on reopen. Waiting for idle bindings in
+the presentation test leaves startup behavior unresolved.
+
 ## THEME-01 — scaled menus
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

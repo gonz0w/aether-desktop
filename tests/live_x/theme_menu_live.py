@@ -15,6 +15,7 @@ import time
 import zlib
 
 from desktop_live import connect_client
+from native_bindings_live import desktop_bindings
 from native_control_continuity_live import ControlView
 from geometry_transition_live import XEvent
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
@@ -22,6 +23,7 @@ from lua_palette_live import observe
 from mfl_stream_live import Connection
 from mfl_request_live import frame as request_frame, reply
 from session_x_errors import SessionXErrors
+from settings_snapshot import expanded_settings
 
 SOURCE = Path(__file__).resolve().parents[2]
 CONFIG = SOURCE / 'default-config'
@@ -404,6 +406,43 @@ def saved_preferences(view, rpc, state, out, result):
     assert state.read_bytes() == kept and effective('reopened', 'grove') == seen
 
 
+def launcher_settings(rpc, result):
+    for group, key in [('desktop', 'launcher_density'), ('effects', 'transparency')]:
+        rpc.send(request_frame(group, resource='settings', scope='group:' + group))
+        settings = expanded_settings(reply(rpc, group))['settings']
+        assert settings[key]['effective'] == result[key], settings[key]
+    rpc.send(request_frame('styles', resource='menu-styles', limit=16))
+    style, = (s for s in reply(rpc, 'styles')['menu_styles'] if s['name'] == 'SlateLauncherStyle')
+    result['opacity_percent'] = style['opacity_percent']
+    assert result['opacity_percent'] == (94 if result['transparency'] else 100)
+
+
+def measure_launcher(rows, colors, result):
+    width = len(rows[0])
+    session, system, appearance = result['appearance_positions']
+    pitch = system - appearance
+    assert session - system == pitch and pitch >= 24
+    result['pitch'] = pitch
+    result['size'] = [width, len(rows)]
+    fill, active, text = (int(colors[k][1:], 16) for k in ('accent', 'on_accent', 'text'))
+    selected = Counter(p for row in rows[appearance:system] for p in row)
+    ordinary = Counter(p for row in rows[system:session] for p in row)
+    bg = ordinary.most_common(1)[0][0]
+    assert selected.most_common(1)[0][0] == fill and selected[active] and ordinary[text]
+    result['background'] = f'#{bg:06x}'
+    result['normal_ratio'] = ratio(text, bg)
+    result['selected_ratio'] = ratio(active, fill)
+    result['fill_ratio'] = ratio(fill, bg)
+    assert min(result['normal_ratio'], result['selected_ratio']) >= 4.5
+    assert result['fill_ratio'] >= 3
+    alpha = result['opacity_percent'] / 100
+    for shift in (0, 8, 16):
+        surface = int(colors['surface'][1:], 16) >> shift & 255
+        root = int(result['root'][1:], 16) >> shift & 255
+        expected = surface * alpha + root * (1 - alpha)
+        assert abs((bg >> shift & 255) - expected) <= (2 if alpha < 1 else 0), result
+
+
 def launcher(view, colors, state, out, result):
     def wait(label, predicate):
         return wait_for_predicate(label, predicate, time.monotonic() + 8, process=view.core)
@@ -421,8 +460,11 @@ def launcher(view, colors, state, out, result):
         accent = int(colors['accent'][1:], 16)
 
         def highlight():
-            rows = pixels(view, *menu)
-            fill = [y for y, row in enumerate(rows) if row.count(accent) > menu[1] // 2]
+            # Read the launcher's blank left padding between keys. Decoding
+            # the entire image here can let delayed submenus cover the parent.
+            width = 8 if name == 'appearance' else menu[1]
+            rows = pixels(view, menu[0], width, menu[2])
+            fill = [y for y, row in enumerate(rows) if row.count(accent) > width // 2]
             # A centered popup can already highlight a row under the pointer.
             # Wait for End to reach the bottom before counting upward.
             if len(fill) >= 4 and (max(fill) >= menu[2] - 6 if previous is None
@@ -439,14 +481,27 @@ def launcher(view, colors, state, out, result):
                 capture(out / (name + '-failed.png'), pixels(view, *menu))
                 raise
             result.setdefault(name + '_positions', []).append(previous)
+        if name == 'appearance':
+            rows = pixels(view, *menu)
         result.setdefault('captures', {})[name] = capture(out / (name + '.png'), rows)
+        if 'launcher_density' in result:
+            # None of the eight normal palettes use black. An obscured
+            # XGetImage region can otherwise pass a majority-color check.
+            assert not any(0 in row for row in rows), result
+        return rows
 
     assert not state.exists()
     view.pointer.motion(30, 30)
     view.chord('space')
     main = wait('launcher mapped', mapped)
     wait('launcher grab', view.pointer.grabbed)
-    select(main, 'appearance', 2)
+    rows = select(main, 'appearance', 2)
+    if 'launcher_density' in result:
+        measure_launcher(rows, colors, result)
+        view.key('Escape')
+        wait('launcher cancelled', lambda: not mapped() and not view.pointer.grabbed())
+        assert not state.exists()
+        return
     view.key('Right')
     submenu = wait('appearance mapped', lambda: mapped(main[0]))
     select(submenu, 'edit', 5)
@@ -478,9 +533,13 @@ def launcher(view, colors, state, out, result):
     assert not state.exists()
 
 
-def run(build, directory, palette, appearance, large=False, editor=None, quarters=None):
+def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None):
     if quarters:
         directory = directory / f'q{quarters}'
+        directory.mkdir(exist_ok=True)
+    if profile:
+        density, transparent = profile
+        directory = directory / (density + ('-tinted' if transparent else '-opaque'))
         directory.mkdir(exist_ok=True)
     out = directory / (f'{palette}-{appearance}' + ('-large' if large else ''))
     out.mkdir(parents=True)
@@ -503,7 +562,12 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                 (modules / 'FvwmForm').symlink_to(build / 'modules/FvwmForm/FvwmForm')
                 if editor in ('saved', 'launcher'):
                     (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
-                config.write_text(editor_config(modules, palette, appearance, editor))
+                body = editor_config(modules, palette, appearance, editor)
+                if profile:
+                    result.update(launcher_density=density, transparency=transparent)
+                    body += (f'*FvwmDesktop: launcher_density {density}\n'
+                             f'*FvwmDesktop: transparency {str(transparent).lower()}\n')
+                config.write_text(body)
                 if editor == 'saved':
                     result = dict(status='failed', task='saved preferences')
                 elif editor == 'launcher':
@@ -550,6 +614,27 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
             if editor == 'saved':
                 saved_preferences(view, rpc, user / 'desktop-state.json', out, result)
             elif editor == 'launcher':
+                # Menu publication spans multiple commands. Wait for the
+                # controller's ordered diagnostic behind the final rows.
+                def published():
+                    bindings = desktop_bindings(control, 'theme-bindings')
+                    return all(b['known'] and not b['lost'] and b['menus']
+                               and not b['policy']['in_flight'] and not b['policy']['pending']
+                               for b in (bindings['apps'], bindings['settings']))
+
+                wait_for_predicate('launcher publication', published,
+                                   time.monotonic() + 10, process=core)
+                if profile:
+                    launcher_settings(rpc, result)
+
+                    def owned():
+                        rpc.send(request_frame('root', resource='appearance'))
+                        return reply(rpc, 'root')['complete_bundle_preview']['root_owned']
+
+                    wait_for_predicate('solid root', owned, time.monotonic() + 8, process=core)
+                    root = pixels(view, client.root, 1, 1)[0][0]
+                    result['root'] = f'#{root:06x}'
+                    assert result['root'] == colors['background'], result
                 launcher(view, colors, user / 'desktop-state.json', out, result)
             elif editor:
                 assert not (user / 'desktop-state.json').exists()
@@ -583,6 +668,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--density', action='store_true')
     parser.add_argument('--scales', action='store_true')
     parser.add_argument('--launcher', action='store_true')
     parser.add_argument('--saved', action='store_true')
@@ -594,6 +680,17 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.density:
+        for palette in ('slate', 'dune', 'grove', 'ink'):
+            for appearance in ('light', 'dark'):
+                for transparent in (False, True):
+                    heights = []
+                    for density in ('compact', 'comfortable'):
+                        size = run(build, directory, palette, appearance, editor='launcher',
+                                   profile=(density, transparent))
+                        heights.append(size[1])
+                    assert heights[0] < heights[1], heights
+        raise SystemExit(0)
     if args.scales:
         for palette in ('slate', 'dune', 'grove', 'ink'):
             for appearance in ('light', 'dark'):

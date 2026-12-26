@@ -24,7 +24,7 @@ import time
 from legacy_property_live import Event
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_request_live import frame, reply
-from session_services_live import PROFILES, Session, dismiss_panel
+from session_services_live import PROFILES, Session, dismiss_panel, starts_selected_mfl
 from settings_snapshot import EXPECTED_SETTINGS
 
 
@@ -921,6 +921,7 @@ def arguments():
     options.provider = options.provider.resolve()
     if options.modules_dir:
         options.modules_dir = options.modules_dir.resolve()
+    options.default_mfl = starts_selected_mfl(options)
     return options
 
 

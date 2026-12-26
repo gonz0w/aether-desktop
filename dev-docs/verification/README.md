@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Session provider checks](SESSION-PROVIDERS-2026-12-26.md) covers manual lock, power, recovery and module startup on Linux.
+
 - [Clipboard focus and action checks](CLIPBOARD-FOCUS-2026-12-26.md) covers two-row keyboard focus, canceled clear, invalid CLI input and locked history.
 
 - [Session notification controls](SESSION-NOTIFICATIONS-2026-12-26.md) covers native F6, F5 and F7, bus loss, replacement and logout on Linux.

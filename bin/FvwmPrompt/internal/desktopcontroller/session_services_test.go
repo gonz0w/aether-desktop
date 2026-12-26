@@ -952,3 +952,73 @@ func TestSessionNoticeTarget(t *testing.T) {
 		})
 	}
 }
+
+func TestSessionPanelOwnerRecovery(t *testing.T) {
+	for _, mode := range []string{"direct", "pending", "lost"} {
+		t.Run(mode, func(t *testing.T) {
+			t.Setenv(sessionservice.SocketEnvironment, "")
+			d, commands := fixture(t)
+			if mode == "pending" {
+				t.Setenv(sessionservice.SocketEnvironment, "/fixture/session")
+			}
+			d.session.view = &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			callback := func(action string) string {
+				v := d.session.view
+				return d.instance + " " + v.token + " " + v.frame + " " + action
+			}
+			if mode == "lost" {
+				d.adoptSession(sessionSnapshot())
+				d.showSession()
+				old := callback("power-reprobe")
+				*commands = nil
+				d.session.work = &sessionWork{verb: "status"}
+				d.finishSessionRequest(job{err: errors.New("owner disconnected")})
+				if err := d.sessionPanelControl(old); err == nil || d.session.work != nil {
+					t.Fatal("lost owner kept stale probe callback")
+				}
+			} else {
+				d.showSession()
+			}
+			panel := d.session.view.projection
+			if strings.Contains(panel, "direct/external") != (mode == "direct") || strings.Contains(panel, "Owned services") {
+				t.Error("incorrect session identity", panel)
+			}
+			if mode != "direct" && !strings.Contains(panel, "Refresh") {
+				t.Error("no recovery guidance")
+			}
+			text := literalCommands(t, *commands)
+			if strings.Contains(text, "power-reprobe") || !strings.Contains(text, callback("refresh")) || !strings.Contains(text, callback("test")) {
+				t.Error("unexpected unobserved panel controls")
+			}
+			if row := d.sessionMenu().Rows[6]; row[1] != "Greyed" {
+				t.Error("menu enabled probe without owner", row)
+			}
+			if err := d.sessionPanelControl(callback("power-reprobe")); err == nil || d.session.work != nil {
+				t.Fatal("probe reached an unobserved owner")
+			}
+			if err := d.sessionPanelControl(callback("refresh")); err != nil || d.session.work == nil || d.session.work.verb != "status" {
+				t.Fatal("refresh did not request status", err)
+			}
+			// Simulate the status and policy replies without running the I/O jobs.
+			complete := func(outcome string, s sessionservice.Snapshot) {
+				delete(d.jobs, "session-services")
+				d.queue = nil
+				d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: s, Outcome: outcome}})
+			}
+			s := sessionSnapshot()
+			complete("ready", s)
+			if d.session.work == nil || d.session.work.verb != "configure" {
+				t.Fatal("refresh skipped the policy handshake")
+			}
+			*commands = nil
+			s.Config, s.Operation = d.requestedSessionConfig(), strings.Repeat("f", 32)
+			complete("applied", s)
+			if !strings.Contains(literalCommands(t, *commands), callback("power-reprobe")) || d.sessionMenu().Rows[6][1] != "SendToModule FvwmDesktop session-power-probe" {
+				t.Fatal("owner observation did not restore discovery")
+			}
+			if err := d.sessionPanelControl(callback("power-reprobe")); err != nil || d.session.work == nil || d.session.work.verb != "power-probe" {
+				t.Fatal("restored control did not request discovery", err)
+			}
+		})
+	}
+}

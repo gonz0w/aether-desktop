@@ -341,8 +341,8 @@ func (d *Controller) showSession() error {
 		// diagnostic context remains in the bounded status observation.
 		lines = append(lines, "Line left", "Text "+quote(sessionPanelText(s)))
 	}
-	add("Owned services; independent apps are observed.")
 	if s := d.session.snapshot; s != nil {
+		add("Owned services; independent apps are observed.")
 		names := []string{"Window manager", "Autostart scan", "Session bus", "Notifications", "Applications"}
 		for i, item := range s.Items {
 			row := names[i] + ": " + item.State + " / " + item.Ownership
@@ -355,7 +355,11 @@ func (d *Controller) showSession() error {
 		add(fmt.Sprintf("Notifications: saved %v; live %s", d.saved["session_notifications"], s.Config.Notifications))
 		add(fmt.Sprintf("Do not disturb: saved %v; live %t", d.saved["notification_dnd"], s.Config.DND))
 	} else {
-		add("No session owner (direct/external login).")
+		if d.sessionOwnerExpected() {
+			add("Session owner unavailable. Refresh to retry.")
+		} else {
+			add("No session owner (direct/external login).")
+		}
 		add("Saved bus: " + fmt.Sprint(d.saved["session_bus"]) + " (next login)")
 		add(fmt.Sprintf("Notifications: saved %v; live unavailable", d.saved["session_notifications"]))
 		add(fmt.Sprintf("Do not disturb: saved %v; live unavailable", d.saved["notification_dnd"]))
@@ -397,7 +401,9 @@ func (d *Controller) showSession() error {
 	} else {
 		lines = append(lines, `Button continue "Log out..." F3`, "Command "+prefix+"logout")
 	}
-	lines = append(lines, "Line expand", `Button continue "Probe power" F8`, "Command "+prefix+"power-reprobe")
+	if d.session.snapshot != nil {
+		lines = append(lines, "Line expand", `Button continue "Probe power" F8`, "Command "+prefix+"power-reprobe")
+	}
 	for _, action := range []string{"lock", "poweroff", "reboot"} {
 		if d.sessionAction(action).allowed {
 			lines = append(lines, "Button continue "+quote(title(action)), "Command "+prefix+action)

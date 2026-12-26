@@ -80,6 +80,26 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — recover an unavailable session owner
+
+The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+and [#225](https://github.com/gonz0w/aether-desktop/issues/225) on
+`codex/77-owner-recovery` from `7641c1761`. A person opening Session and
+services must distinguish a direct login from an expected owner without
+current status. Offer Refresh for recovery and power discovery only with
+an observed owner. Preserve direct commands, notification fallback,
+logout and suspend refusal. Verify generated controls, owner loss and
+recovery, stale callbacks, focused Go checks, affected build, help and
+separate review. Queue shared live UI, rendering and race checks with
+PR557–558. No new OS work, guest, provider actions or installed changes.
+
+The baseline offered discovery without an owner observation and
+misidentified an expected owner as a direct login. The new regression
+reproduced these failures. Ten focused controller tests passed after
+repair, including generated panel and menu controls, stale callback
+rejection and restoration after simulated status and policy replies.
+Offline Go vet and the FvwmDesktop build passed. No live session ran.
+
 ## SESSION-02 — match power permissions to the selected action
 
 The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)

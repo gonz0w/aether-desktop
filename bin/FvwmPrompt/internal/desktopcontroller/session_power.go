@@ -179,7 +179,11 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 		}
 		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + view.detail), command})
 	}
-	menu.AddMessage(desktopsettings.MenuMessage("Probe power provider"), "SendToModule FvwmDesktop session-power-probe")
+	probe := "Greyed"
+	if d.session.snapshot != nil {
+		probe = "SendToModule FvwmDesktop session-power-probe"
+	}
+	menu.AddMessage(desktopsettings.MenuMessage("Probe power provider"), probe)
 	menu.AddMessage(desktopsettings.MenuMessage("Log out..."), "SendToModule FvwmDesktop confirm logout")
 	menu.AddMessage(desktopsettings.MenuMessage("Restart FVWM"), "Restart")
 	return menu

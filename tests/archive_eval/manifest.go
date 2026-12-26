@@ -60,40 +60,58 @@ func validName(name string) bool {
 	return true
 }
 
-// BuildManifest preserves input order and returns no records on any failure.
-// All declared sizes and names are checked before any entry body is read.
-func BuildManifest(ctx context.Context, entries []Entry) ([]Record, error) {
+func admit(ctx context.Context, entries []Entry) error {
 	if err := ctx.Err(); err != nil {
-		return nil, err
+		return err
 	}
 	if len(entries) > MaxFiles {
-		return nil, errors.New("archive file count exceeds comparison limit")
+		return errors.New("archive file count exceeds comparison limit")
 	}
-	seen := make(map[string]bool, len(entries))
+	// At most MaxComponents-1 directory prefixes per admitted file.
+	files := make(map[string]bool, len(entries))
+	dirs := make(map[string]bool)
 	var total int64
 	for _, entry := range entries {
 		if err := ctx.Err(); err != nil {
-			return nil, err
+			return err
 		}
 		if entry.Kind != KindFile || !validName(entry.Name) || entry.Reader == nil || entry.Size < 0 || entry.Size > MaxFileBytes || entry.Size > MaxTotalBytes-total {
-			return nil, errors.New("invalid archive entry or declared size")
+			return errors.New("invalid archive entry or declared size")
 		}
-		for prior := range seen {
-			if entry.Name == prior || strings.HasPrefix(entry.Name, prior+"/") || strings.HasPrefix(prior, entry.Name+"/") {
-				return nil, errors.New("duplicate or conflicting archive path")
+		if files[entry.Name] || dirs[entry.Name] {
+			return errors.New("duplicate or conflicting archive path")
+		}
+		for i := 0; i < len(entry.Name); i++ {
+			if entry.Name[i] != '/' {
+				continue
 			}
+			parent := entry.Name[:i]
+			if files[parent] {
+				return errors.New("archive parent is a file")
+			}
+			dirs[parent] = true
 		}
-		seen[entry.Name] = true
+		files[entry.Name] = true
 		total += entry.Size
+	}
+	return nil
+}
+
+// BuildManifest preserves input order and returns no records on any failure.
+// All declared sizes and names are checked before any entry body is read.
+func BuildManifest(ctx context.Context, entries []Entry) ([]Record, error) {
+	if err := admit(ctx, entries); err != nil {
+		return nil, err
 	}
 	result := make([]Record, 0, len(entries))
 	var buffer [32768]byte
 	for _, entry := range entries {
-		digest, err := hashEntry(ctx, entry, buffer[:])
+		hash := sha256.New()
+		err := copyEntry(ctx, hash, entry, buffer[:])
 		if err != nil {
 			return nil, err
 		}
-		result = append(result, Record{Name: entry.Name, Size: entry.Size, SHA256: digest})
+		result = append(result, Record{Name: entry.Name, Size: entry.Size, SHA256: hex.EncodeToString(hash.Sum(nil))})
 	}
 	if err := ctx.Err(); err != nil {
 		return nil, err
@@ -101,13 +119,12 @@ func BuildManifest(ctx context.Context, entries []Entry) ([]Record, error) {
 	return result, nil
 }
 
-func hashEntry(ctx context.Context, entry Entry, buffer []byte) (string, error) {
-	hash := sha256.New()
+func copyEntry(ctx context.Context, dst io.Writer, entry Entry, buffer []byte) error {
 	var count int64
 	emptyReads := 0
 	for {
 		if err := ctx.Err(); err != nil {
-			return "", err
+			return err
 		}
 		// Probe at most one extra byte to detect an understated declaration.
 		length := len(buffer)
@@ -116,29 +133,35 @@ func hashEntry(ctx context.Context, entry Entry, buffer []byte) (string, error) 
 		}
 		n, err := entry.Reader.Read(buffer[:length])
 		if cancelled := ctx.Err(); cancelled != nil {
-			return "", cancelled
+			return cancelled
 		}
 		if n < 0 || n > length || int64(n) > entry.Size-count {
-			return "", errors.New("archive entry exceeds declared length")
+			return errors.New("archive entry exceeds declared length")
 		}
 		if n > 0 {
 			emptyReads = 0
-			_, _ = hash.Write(buffer[:n])
+			written, writeErr := dst.Write(buffer[:n])
+			if writeErr != nil {
+				return writeErr
+			}
+			if written != n {
+				return io.ErrShortWrite
+			}
 			count += int64(n)
 		} else if err == nil {
 			emptyReads++
 			if emptyReads == 100 {
-				return "", io.ErrNoProgress
+				return io.ErrNoProgress
 			}
 		}
 		if err == io.EOF {
 			if count != entry.Size {
-				return "", errors.New("archive entry is shorter than declared")
+				return errors.New("archive entry is shorter than declared")
 			}
-			return hex.EncodeToString(hash.Sum(nil)), nil
+			return nil
 		}
 		if err != nil {
-			return "", err
+			return err
 		}
 	}
 }

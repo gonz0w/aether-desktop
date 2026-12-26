@@ -466,6 +466,10 @@ func TestNotificationHelperReplyBinding(t *testing.T) {
 				}
 				return state.complete(runServiceJob(request, cfg, state.identity, len(state.ids)))
 			}
+			initial := state.snapshot.Items[3].Operation
+			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].Operation != initial || !state.ids[7] {
+				t.Fatal("healthy refresh retired the current notice")
+			}
 			calls = nil
 			mode = failure
 			if failure == "wrong-close" {
@@ -481,7 +485,7 @@ func TestNotificationHelperReplyBinding(t *testing.T) {
 				t.Fatalf("invalid probe retained authority: %s, %s, %s, IDs %v", reply.Outcome, bus.State, notifications.State, state.ids)
 			}
 			mode = "helper"
-			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].State != "ready" || reply.Status.Items[3].Operation == "" || len(state.ids) != 0 {
+			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].State != "ready" || reply.Status.Items[3].Operation == "" || reply.Status.Items[3].Operation == initial || len(state.ids) != 0 {
 				t.Fatal("same-bus recovery must start without IDs")
 			}
 		})

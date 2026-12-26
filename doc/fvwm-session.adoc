@@ -139,7 +139,11 @@ IDs and the same server owner. A close succeeds only after acknowledgment for
 that exact ID. A failed or incomplete bus probe and server replacement
 invalidate the tracked IDs. A later successful probe on the original bus can
 restore notification availability, but it does not restore old IDs. Close
-requests are not replayed automatically.
+requests are not replayed automatically. In Session and services, F6 requests a
+test notification. When available, F7 requests closure of the notice offered
+by that panel.
+If the target changes, delayed input from the earlier panel is rejected. Refresh
+the panel before trying the current control.
 Unavailable notifications use a local native notice where the desktop action
 provides one. No notification history, server, tray or bundled authentication
 locker is added.

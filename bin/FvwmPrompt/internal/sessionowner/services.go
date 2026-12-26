@@ -352,15 +352,17 @@ func (state *serviceState) adoptProbe(probe busReply, ownership string) {
 		state.fenceBusLoss()
 		return
 	}
-	if state.identity.BusID != probe.BusID || state.identity.ServerOwner != probe.ServerOwner {
+	if state.snapshot.Items[3].Operation == "" || state.identity.BusID != probe.BusID || state.identity.ServerOwner != probe.ServerOwner {
 		state.ids = make(map[uint32]bool)
+		// A poll can miss the outage and see the same server again. Bind
+		// this uninterrupted lifetime to the operation that established it.
+		identity := sha256.Sum256([]byte(state.snapshot.Operation + "\x00" + probe.BusID + "\x00" + probe.ServerOwner))
+		state.snapshot.Items[3].Operation = hex.EncodeToString(identity[:16])
 	}
 	state.identity = probe
 	state.snapshot.Items[2].State = "ready"
 	state.snapshot.Items[2].Ownership = ownership
 	state.snapshot.Items[2].Detail = "authenticated session bus"
-	identity := sha256.Sum256([]byte(probe.BusID + "\x00" + probe.ServerOwner))
-	state.snapshot.Items[3].Operation = hex.EncodeToString(identity[:16])
 	state.refreshNotifications()
 }
 

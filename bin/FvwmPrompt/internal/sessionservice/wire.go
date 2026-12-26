@@ -206,9 +206,15 @@ func (r Reply) matchesResult(m RequestMessage) bool {
 	case "power-probe":
 		return r.Outcome == r.Status.Power.State && (r.Outcome == "ready" || r.Outcome == "unavailable" || r.Outcome == "failed")
 	case "poweroff", "reboot":
+		if r.Outcome != r.Status.Power.State || r.Status.Power.Generation != m.ProviderGeneration {
+			return false
+		}
 		switch r.Outcome {
-		case "requested", "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
-			return r.Outcome == r.Status.Power.State && r.Status.Power.Generation == m.ProviderGeneration
+		case "requested":
+			_, allowed := r.Status.Power.RequestPermission(m.Verb)
+			return allowed
+		case "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
+			return true
 		}
 	case "clipboard-status":
 		c := r.ClipboardCapabilities

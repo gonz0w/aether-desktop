@@ -114,30 +114,25 @@ func (d *Controller) sessionAction(action string) sessionActionView {
 			return sessionActionView{detail: "probe power to check permission"}
 		}
 	}
-	for _, c := range s.Power.Capabilities {
-		if c.Action != action {
-			continue
-		}
-		if s.Power.Provider == "portable" && c.Permission == "unknown" {
+	permission, allowed := s.Power.RequestPermission(action)
+	if allowed {
+		if permission == "unknown" {
 			return sessionActionView{allowed: true, detail: "authorization unknown, can request"}
 		}
-		if c.Permission == "yes" {
-			return sessionActionView{allowed: true, detail: "available"}
-		}
-		switch c.Permission {
-		case "no":
-			return sessionActionView{detail: "denied"}
-		case "challenge":
-			return sessionActionView{detail: "authentication required"}
-		case "inhibited", "inhibitor-blocked", "challenge-inhibitor-blocked":
-			return sessionActionView{detail: "inhibited (" + c.Permission + ")"}
-		case "na":
-			return sessionActionView{detail: "unavailable"}
-		default:
-			return sessionActionView{detail: "unknown; request refused"}
-		}
+		return sessionActionView{allowed: true, detail: "available"}
 	}
-	return sessionActionView{detail: "unknown; request refused"}
+	switch permission {
+	case "no":
+		return sessionActionView{detail: "denied"}
+	case "challenge":
+		return sessionActionView{detail: "authentication required"}
+	case "inhibited", "inhibitor-blocked", "challenge-inhibitor-blocked":
+		return sessionActionView{detail: "inhibited (" + permission + ")"}
+	case "na":
+		return sessionActionView{detail: "unavailable"}
+	default:
+		return sessionActionView{detail: "unknown; request refused"}
+	}
 }
 
 func (d *Controller) sessionProviderRows() []string {

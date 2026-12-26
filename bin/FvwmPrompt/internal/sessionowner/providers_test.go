@@ -65,7 +65,7 @@ func TestProviderProcess(t *testing.T) {
 			os.Exit(8)
 		case "discovery":
 			json.NewEncoder(os.Stdout).Encode(providerPlans{Poweroff: []string{"/fixture/native", "poweroff"}, Reboot: []string{"/fixture/native", "reboot"}, Locker: []string{"/fixture/locker"}})
-		case "login":
+		case "login", "contradictory":
 			state := "ready"
 			args := os.Args[i+2:]
 			if len(args) > 0 && args[0] == "power-request" {
@@ -74,7 +74,11 @@ func TestProviderProcess(t *testing.T) {
 				}
 				state = "requested"
 			}
-			json.NewEncoder(os.Stdout).Encode(powerHelperReply{Version: 1, Kind: "power", Available: true, State: state, BusID: "fixture-system", ServerOwner: ":1.72", Capabilities: []sessionservice.PowerCapability{{Action: "poweroff", Permission: "yes"}, {Action: "reboot", Permission: "challenge"}, {Action: "suspend", Permission: "inhibitor-blocked"}}})
+			permission := "yes"
+			if os.Args[i+1] == "contradictory" {
+				permission = "challenge"
+			}
+			json.NewEncoder(os.Stdout).Encode(powerHelperReply{Version: 1, Kind: "power", Available: true, State: state, BusID: "fixture-system", ServerOwner: ":1.72", Capabilities: []sessionservice.PowerCapability{{Action: "poweroff", Permission: permission}, {Action: "reboot", Permission: "challenge"}, {Action: "suspend", Permission: "inhibitor-blocked"}}})
 		default:
 			os.Exit(93)
 		}
@@ -521,5 +525,21 @@ func TestPowerProbeIdentityFailureRefusesResult(t *testing.T) {
 				t.Fatal("entropy failure changed independent observations", state.snapshot)
 			}
 		})
+	}
+}
+
+func TestLoginAcknowledgmentNeedsSelectedPermission(t *testing.T) {
+	state := providerState(t)
+	power := state.snapshot.Power
+	power.Provider, power.BusID, power.ServerOwner = "login1", "fixture-system", ":1.72"
+	power.Capabilities[0].Permission = "yes"
+	calls := 0
+	cfg := defaults(Config{BusHelperPath: "/fixture/power", Command: func(_ string, args ...string) *exec.Cmd {
+		calls++
+		return providerCommand("contradictory", args...)
+	}})
+	job := runProviderJob(providerRequest(state, "poweroff"), cfg, power, state.plans)
+	if calls != 1 || job.err == nil || job.outcome != "outcome-unconfirmed" {
+		t.Fatalf("contradictory helper result %q, calls=%d error=%v", job.outcome, calls, job.err)
 	}
 }

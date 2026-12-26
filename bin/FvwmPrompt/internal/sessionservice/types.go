@@ -233,6 +233,23 @@ type PowerObservation struct {
 func IsPowerVerb(verb string) bool {
 	return verb == "poweroff" || verb == "reboot" || verb == "suspend"
 }
+
+// RequestPermission checks only the selected capability. Callers separately
+// require ready state for admission or requested state for acknowledgment.
+// Portable discovery attests installation, never authorization.
+func (p PowerObservation) RequestPermission(action string) (permission string, allowed bool) {
+	if action != "poweroff" && action != "reboot" {
+		return "", false
+	}
+	for _, c := range p.Capabilities {
+		if c.Action == action {
+			return c.Permission, p.Provider == "portable" && c.Permission == "unknown" ||
+				p.Provider == "login1" && c.Permission == "yes"
+		}
+	}
+	return "", false
+}
+
 func (p PowerObservation) Validate() error {
 	if p.Provider != "portable" && p.Provider != "login1" || !Identity(p.Generation) || !Plain(p.Detail, 512) || !Plain(p.BusID, 128) || !Plain(p.ServerOwner, 255) || len(p.Capabilities) != 3 {
 		return errors.New("invalid power observation")

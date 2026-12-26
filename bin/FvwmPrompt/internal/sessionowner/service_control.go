@@ -54,16 +54,11 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 		return false, state.reply("unavailable", "coordinated suspend refused: secure locker readiness is unconfirmed", 0)
 	}
 	if message.Verb == "poweroff" || message.Verb == "reboot" {
-		i := 0
-		if message.Verb == "reboot" {
-			i = 1
-		}
 		power := state.snapshot.Power
 		if power.State != "ready" || len(power.Capabilities) != 3 {
 			return false, state.reply("unavailable", "refresh power provider before requesting an action", 0)
 		}
-		permission := power.Capabilities[i].Permission
-		if power.Provider == "login1" && permission != "yes" || power.Provider == "portable" && permission != "unknown" {
+		if permission, allowed := power.RequestPermission(message.Verb); !allowed {
 			outcome := "unavailable"
 			switch permission {
 			case "no":

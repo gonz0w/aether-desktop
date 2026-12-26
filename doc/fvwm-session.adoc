@@ -170,9 +170,11 @@ request. Authentication and inhibitor management are outside this provider.
 The compiled-disabled helper reports unavailable without libdbus linkage.
 
 Session and its menus report per-action capability and bounded request outcomes.
-A request acknowledgment is not completed shutdown. After a denied, timed-out,
-disconnected or uncertain request, no fallback or automatic replay is attempted.
-Refresh and explicitly probe before deciding whether to request again. The
+A request acknowledgment is not completed shutdown. A reply with permission
+inconsistent with the selected provider or action cannot confirm the request.
+After a denied, timed-out, disconnected or uncertain request, no fallback or
+automatic replay is attempted. Refresh status and explicitly probe before
+choosing whether to retry. The
 existing direct FVWM/external-session native fallback remains usable. Power
 and notification providers have independent failure state.
 

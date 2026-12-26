@@ -77,12 +77,15 @@ with no new source entry points or runtime availability claimed here.
 The approved [runtime language scope](decisions/RUNTIME-GO-LUA-2026-10-06.md)
 targets Python/Perl runtime helpers for Go migration and explicitly retires
 Perl-specific framework interfaces after qualification. Existing source rows
-still describe today's implementation. Lua policies live in an isolated Go host
+still describe today's implementation. The plan places Lua policies in an isolated Go host
 over native primitive/module/IPC contracts; C owns rendering, resources and
 authoritative X/window state. Script states/callbacks use serialized ownership
 and generations; sensitive content remains in its qualified owner. Native C Lua
 embedding, a Go runtime in the WM and arbitrary Perl translation are outside
-this scope. Concrete entry points and dependency profiles remain queued.
+this scope. The [palette callback policy](../bin/FvwmPrompt/internal/desktopsettings/palette_worker.go)
+keeps one host ticket and returns only a settings validation request.
+The [provider](../bin/FvwmPrompt/internal/desktopcontroller/ipc.go) checks
+the original target at dispatch. Script execution and startup remain queued.
 
 | Area | Source entry points | Responsibility |
 | --- | --- | --- |

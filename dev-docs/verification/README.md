@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Palette proposal validation](LUA-PALETTE-2026-12-26.md) covers cancellation, stale replies and settings IPC.
+
 - [Lua callback budgets](LUA-BUDGET-2026-12-26.md) covers instruction stops, memory limits and recovery.
 
 - [Isolated Lua engines](LUA-ENGINES-2026-12-26.md) compares synthetic settings callbacks, exact identities, coroutine availability and startup costs.

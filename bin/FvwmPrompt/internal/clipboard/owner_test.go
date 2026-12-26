@@ -274,3 +274,20 @@ func TestClosedOwnerRejectsNewSubmissionBeforeWait(t *testing.T) {
 		t.Fatal("closed owner queued work while Wait was still pending")
 	}
 }
+
+func TestOwnerRefusesLockedItemSuccess(t *testing.T) {
+	// The echo peer acknowledges every mutation, even when locked.
+	owner := peer(t, "echo")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if _, err := owner.Call(ctx, Request{Verb: State, Ref: Ref{Epoch: 19}, Value: Locked}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := owner.Call(ctx, Request{Verb: Remove, Ref: Ref{19, 7, 2}}); err == nil {
+		t.Fatal("accepted locked removal")
+	}
+	terminal, err := owner.Wait(ctx)
+	if err != nil || !terminal.Reaped || terminal.Clean {
+		t.Fatalf("bad peer was not retired: %+v %v", terminal, err)
+	}
+}

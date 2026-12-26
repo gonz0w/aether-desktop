@@ -74,3 +74,34 @@ func TestOriginalFormatMasksAndSharedLimit(t *testing.T) {
 		}
 	}
 }
+
+func TestHistoryReplyMode(t *testing.T) {
+	epoch := Ref{Epoch: 19}
+	item := Ref{19, 7, 2}
+	for _, mode := range []uint64{Unknown, Locked, Unlocked} {
+		for _, req := range []Request{
+			{Verb: Pin, Ref: item, Value: 1}, {Verb: Pin, Ref: item}, {Verb: Remove, Ref: item},
+			{Verb: Clear, Ref: epoch}, {Verb: State, Ref: epoch, Value: mode}, {Verb: Status, Ref: epoch},
+			{Verb: List, Ref: epoch}, {Verb: Quit, Ref: epoch},
+		} {
+			reply := Reply{Sequence: 1, Ref: epoch, Mode: mode}
+			if req.Verb == Pin || req.Verb == Remove {
+				if (reply.ValidateFor(req) == nil) != (mode == Unlocked) {
+					t.Errorf("item success for %+v mode %d", req, mode)
+				}
+				if mode != Unlocked {
+					reply.Result = Blocked
+					if err := reply.ValidateFor(req); err != nil {
+						t.Error(err)
+					}
+				}
+			} else if req.Verb != List && reply.ValidateFor(req) != nil {
+				t.Errorf("refused control %+v mode %d", req, mode)
+			}
+			reply.Result = Empty
+			if (reply.ValidateFor(req) == nil) != (req.Verb == List && mode == Unlocked) {
+				t.Errorf("empty slot result for %+v mode %d", req, mode)
+			}
+		}
+	}
+}

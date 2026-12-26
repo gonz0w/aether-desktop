@@ -112,6 +112,8 @@ remain separate work.
   *--generation*. The values are positive decimal unsigned 64-bit integers.
   Pinning does not extend an item's expiry or bypass capacity limits. Removing
   an item retires it; native cleanup releases its resource charge afterward.
+  A reply that reports success while the owner state is locked or unknown
+  leaves the action unconfirmed. The client does not retry it automatically.
 
 *clear* *--epoch* _epoch_::
   Clear the history for the specified current owner epoch. Clear waits for an

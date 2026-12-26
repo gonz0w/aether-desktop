@@ -295,3 +295,24 @@ func TestClipboardMaximumDecimalArguments(t *testing.T) {
 		}
 	}
 }
+
+func TestLockedItemSuccessIsUnconfirmed(t *testing.T) {
+	for _, verb := range []string{"pin", "unpin", "remove"} {
+		t.Run(verb, func(t *testing.T) {
+			var out, diag bytes.Buffer
+			var verbs []string
+			code := run([]string{verb, "--epoch", "19", "--item", "7", "--generation", "2"}, &out, &diag, func(_ context.Context, request sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				verbs = append(verbs, request.Verb)
+				if request.Verb == "status" {
+					return identityReply(), nil
+				}
+				r := metadataReply(request)
+				r.Clipboard = &clipboard.Reply{Sequence: 1, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Locked, Result: clipboard.OK}
+				return r, nil
+			})
+			if code != 1 || out.Len() != 0 || diag.Len() == 0 || strings.Join(verbs, ",") != "status,clipboard" {
+				t.Fatalf("contradictory action printed or replayed: code %d calls %v", code, verbs)
+			}
+		})
+	}
+}

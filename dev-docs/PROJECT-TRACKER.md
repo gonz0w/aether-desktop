@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## RETENTION-01 — check history results against the reported lock state
+
+The Desktop lead continues [#71](https://github.com/gonz0w/aether-desktop/issues/71)
+and [#62](https://github.com/gonz0w/aether-desktop/issues/62) from
+`5910c8374` on `codex/71-history-action-results`. Reject successful
+pin, unpin and remove replies with unknown or locked mode. Accept an
+empty slot only on an unlocked list operation. Preserve blocked replies,
+status and the native owner's distinct Clear and lock controls. Never
+retry an uncertain action. Keep the wire format, native policy, installed
+capture and OS unchanged.
+
+Require focused wire, child supervision, CLI and controller fixtures,
+source contract and help checks, affected builds, vet, repository checks
+and separate review. Keep live CLI, keyboard, accessibility and manual
+rendering with the next shared clipboard checkpoint.
+
+Before the fix the retained `clipboard_action_results` fixtures showed
+the child supervisor accepting a locked removal, the CLI returning zero
+for all three locked actions and the controller continuing to list.
+Afterward the invalid peer was reaped, the CLI printed no result and
+the controller stopped without a second mutation. Focused tests and vet
+passed in four Go packages. The session, Desktop and clipboard commands
+built offline. Source walkthrough confirmed the native Clear exception
+and manual wording. Repository checks passed. No installed claim.
+
 ## CLIPBOARD-01 — keep rejected arguments out of diagnostics
 
 The Desktop lead continues [#62](https://github.com/gonz0w/aether-desktop/issues/62)

@@ -1,6 +1,6 @@
 # Proposals and decisions
 
-- [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) assesses eight groups and defines the archive evaluation.
+- [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) records all eight deferrals and the archive comparison.
 
 - [R1 Lua engine and scripting limits](LUA-ENGINE-2026-12-26.md) selects Shopify/go-lua for palette validation and retains the installation gates.
 

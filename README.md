@@ -33,6 +33,7 @@ OpenZFS and native packages together. Work offline, delegate tasks and retain co
   palette and startup activity.
 - Optional file browser with list/grid views, watching, choosers and
   [FileManager1](doc/fvwm-file-browser.adoc#filemanager1-service).
+  [Eight advanced browser features deferred for R1](dev-docs/decisions/FILE-CANDIDATES-2026-12-26.md).
   [SQLite/FTS5 deferred](dev-docs/decisions/DIRECTORY-BACKEND-EVALUATION-2026-11-02.md).
 - [Script selection and paste](doc/development-preview.md#script-selection-and-paste-in-progress).
 - [Opt-in file clipboard and XDND](doc/development-preview.md#file-clipboard-and-drag-work-in-progress).

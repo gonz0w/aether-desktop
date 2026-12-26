@@ -80,161 +80,26 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
-## FILE-ADVANCED-01 — private archive destinations
+## FILE-ADVANCED-01 — R1 evaluation complete
 
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-private-destination` from `27673e6ce`. Use the
-[frozen fixtures](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
-with the Go adapters in a fresh private Linux test directory only.
-Require exact readback, no overwrite or merge, cancellation, rollback
-of partial work, preserved unrelated contents, local static checks and
-separate review. Exclude shared trees, concurrent writers, arbitrary
-archives, browser and OS changes, production adoption and crash recovery.
+Cam deferred [all eight candidates](decisions/FILE-CANDIDATES-2026-12-26.md)
+for R1. The Desktop lead owns the [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+decision record on `codex/81-r1-decisions` from `94a2f2137`. This
+supersedes the [prior comparison checkpoints](history/TRACKER-R1.md#file-advanced-01--private-archive-destinations). No
+implementation, installed consumer, OS dependency or later release
+commitment was accepted. Require source, evidence and link checks,
+local static gates and separate review before closing the evaluation.
 
-The lead owns offline lab `desktop81-dest` (two CPUs, 3 GiB RAM,
-4 GiB scratch through export) and `builddir/file81/destination`
-(8 MiB through review, 690 GiB free). One focused checkpoint with
-two diagnosed corrections. Stop on repeated unexplained failure.
+| Acceptance | Evidence and limits |
+| --- | --- |
+| Individual scope | The decision records the rationale and prerequisites for each candidate. Existing browser and file jobs retain their own contracts. |
+| Comparable inputs | [Shared manifest](verification/ARCHIVE-MANIFEST-2026-12-26.md) and [matched native packages](verification/ARCHIVE-INPUTS-2026-12-26.md) fix the workload and versions. |
+| Archive behavior and costs | [Go](verification/ARCHIVE-GO-2026-12-26.md), [GNU tar](verification/ARCHIVE-TAR-2026-12-26.md) and [libarchive](verification/ARCHIVE-NATIVE-2026-12-26.md) cover readback, limits, failure controls and repeated timings. Native USTAR field endings and ZIP descriptors prevented strict Go readback of nonempty native outputs. GNU tar required separate metadata parsing. |
+| Destination handling | [Private fixtures](verification/ARCHIVE-DESTINATION-2026-12-26.md) cover conflicts, cancellation and cleanup for synthetic single-writer inputs. Shared directories and crash recovery remain unqualified. |
+| Adoption and target costs | No production code, build input, process, installed bytes or idle work added. Linux arm64 test data includes in-process allocations and supervised CPU and RSS observations. Isolated child peak, other architectures and Aether costs remain unmeasured. BSD targets are retired. Implementation and installed acceptance do not apply to deferred candidates. |
 
-[Private destination results](verification/ARCHIVE-DESTINATION-2026-12-26.md)
-passed three tests with 19 subtests across both formats. Existing
-destinations survived. Cancellation and failures removed owned paths
-and reported incomplete cleanup without deleting unrelated contents.
-Keep #81 open for R1 candidate decisions. No production extraction,
-shared-directory guarantee, installed qualification or OS dependency.
-
-## FILE-ADVANCED-01 — bounded libarchive comparison
-
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-native-archive` from `94310511a`. Compare the [matched
-inputs](verification/ARCHIVE-INPUTS-2026-12-26.md) on the [frozen
-workload](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
-Require supervised native creation with independent readback, ordered
-listing and extraction on identical Go archives, bounded refusals,
-cancellation, repeated costs, static checks and separate review. No
-production change, OS work, installation, arbitrary inputs, filesystem
-extraction or adoption.
-
-The lead owns offline lab `desktop81-native` (two CPUs, 3 GiB RAM,
-4 GiB scratch until export) and `builddir/file81/native` receipts
-(8 MiB through review, 690 GiB free). Preserve cached inputs. One
-focused checkpoint with two diagnosed corrections. Stop on repeated
-unexplained failure.
-
-[Native results](verification/ARCHIVE-NATIVE-2026-12-26.md) cover
-21 tests, 123 subtests and 160 samples. All eight independent readbacks
-and native reads passed. Three initial strict USTAR readbacks failed.
-The controlled terminator check isolated the difference. Both native
-writers exceed the strict Go profiles on nonempty inputs. Keep #81 open.
-Prefer Go for the separately scoped private destination comparison
-with conflicts, no overwrite, cancellation and cleanup. No adoption,
-browser exposure or OS dependency follows from this checkpoint.
-
-## FILE-ADVANCED-01 — qualify libarchive inputs
-
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-libarchive-inputs` from `fd0efed88`. Check pinned arm64
-Ubuntu headers and runtime against the lab package index before
-compilation. Require matching versions, loaded library identity, native
-USTAR and ZIP Store capability checks, static checks and separate review.
-Exclude installation, product changes, OS work, arbitrary archives and
-filesystem extraction. Full adapter comparisons stay separate.
-
-The lead owns `builddir/file81/libarchive` (8 MiB including the pinned
-development download, retain through comparison, 693 GiB free) and
-offline lab `desktop81-lib` (two CPUs, 3 GiB RAM, 256 MiB scratch,
-retire after export). Preserve the existing runtime cache. One focused
-checkpoint with two diagnosed corrections. Stop on repeated unexplained failure.
-
-[Input qualification](verification/ARCHIVE-INPUTS-2026-12-26.md)
-passed using the dated snapshot after a live mirror 404. Both format
-probes passed independent readback. ZIP includes a descriptor and
-extras outside the Go reader profile. Next compare the native adapter
-on all four workloads with independent manifests and explicit format
-limits. Keep #81 open. No OS dependency identified.
-
-## FILE-ADVANCED-01 — supervised GNU tar
-
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-gnu-tar` from `9c8941442`. Compare the pinned GNU tar
-utility on the [frozen fixtures](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
-Require bounded supervised processes, exact manifests, independent
-readback, refusal and deadline tests, repeated costs, local static
-gates and separate review. Private synthetic creation inputs only.
-Exclude filesystem extraction, user archives, product changes,
-installation and OS work.
-
-The lead owns offline Linux lab `desktop81-tar` (two CPUs, 3 GiB RAM,
-4 GiB scratch, retire after export) and `builddir/file81/tar` logs
-(8 MiB through review, 694 GiB free). One focused checkpoint with
-two diagnosed corrections. Stop on repeated unexplained failure.
-
-[GNU tar results](verification/ARCHIVE-TAR-2026-12-26.md) cover
-18 tests, 113 subtests and 80 process samples. All four fixtures
-passed in both directions. Ordered identities and extraction boundaries
-still require a separate parser. Keep #81 open. Next qualify matching
-libarchive development and runtime inputs for the same fixtures.
-The installed package inventory lacks the runtime in this Linux lab.
-
-## FILE-ADVANCED-01 — compare isolated Go archive adapters
-
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-go-archives` from `79812d1dc`. Implement the [frozen
-comparison](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
-for Go 1.27.2 USTAR and ZIP Store. Check ordered listing, creation,
-independent readback, extraction to memory, refusals, cancellation and
-repeated costs. Require matching fixtures, Linux tests, static checks
-and separate review. No untrusted inputs, filesystem extraction, live
-browser change, OS work, new dependency or product selection.
-
-The lead owns offline Linux lab `desktop81-go` (two CPUs, 3 GiB RAM,
-4 GiB scratch) and `builddir/file81/go` receipts (8 MiB, 694 GiB free).
-Keep receipts through review and retire the lab after export. Allow
-one focused checkpoint and two diagnosed corrections. Stop on repeated
-unexplained failure.
-
-[Go results](verification/ARCHIVE-GO-2026-12-26.md) cover eight
-independent readbacks, 16 tests with 109 subtests and 120 timing
-samples. An incomplete first copy failed vet. Completed sources matched
-by hash and passed. Keep #81 open. Next compare supervised GNU tar,
-then libarchive with matching development inputs. Full process costs,
-private filesystem tests and candidate decisions remain open.
-
-## FILE-ADVANCED-01 — freeze the R1 comparison
-
-The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
-on `codex/81-file-candidates` from `6e196b23f`. Assess the eight
-candidate groups against the current browser, identify decision gates
-and define one finite archive comparison. Verify the shared input
-and refusal cases in an isolated Go fixture. Require source checks,
-focused Linux tests, static checks and independent review. No production
-feature decision, filesystem mutation, package, UI, Aether or guest work.
-
-The lead owns offline Linux lab `desktop81-base` (two CPUs, 3 GiB RAM,
-4 GiB scratch) and `builddir/file81/baseline` logs (8 MiB, 698 GiB free).
-Keep receipts through review and retire the lab after export. Allow
-one focused checkpoint and two diagnosed corrections. Stop on repeated
-unexplained failure.
-
-Freeze the existing browser with no archive action as baseline.
-Compare Go 1.27.2 archive/tar and archive/zip, libarchive13t64
-3.7.2-2ubuntu0.9 and GNU tar 1.35+dfsg-3ubuntu0.4 where applicable.
-No ZIP utility is present in the lab. Use USTAR and stored ZIP for
-the common regular-file profile. Test ordered relative ASCII paths,
-payload lengths and SHA-256 content against a shared manifest before
-measuring list/create/extract. No metadata restoration. The limits are
-256 files, 100 bytes per path, eight components, 1 MiB per file and
-4 MiB total output. Refuse links, special entries, duplicate names,
-file/parent conflicts, invalid paths and size mismatches. Use empty,
-small mixed, count and byte boundaries, overflow, cancellation and
-malformed inputs. This checkpoint covers the format-independent
-manifest only. No decoder, extraction or provider is selected.
-
-The [eight candidate assessments](decisions/FILE-CANDIDATES-2026-12-26.md)
-remain proposals. The [shared fixture](verification/ARCHIVE-MANIFEST-2026-12-26.md)
-passed seven tests with 42 subtests. Next run the isolated Go USTAR and
-stored ZIP comparison against these inputs. Keep utility and libarchive
-comparisons, production decisions and #81 open.
+Continue independent [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+theme qualification. No broader milestone or deployment gate closes here.
 
 ## LUA-01 — isolate the offline build ID input
 
@@ -258,7 +123,7 @@ The [controlled rebuild](verification/LUA-INPUTS-2026-12-26.md)
 matched the retained worker after adding only official.h. The clean
 19-file check also matched and returned the exact callback. Keep #50
 open for installation and [Aether #481](https://github.com/gonz0w/Aether/issues/481).
-Continue independent file-manager decisions under #81.
+The subsequent #81 file-manager evaluation is complete.
 
 ## LUA-01 — verify offline worker inputs
 
@@ -2503,7 +2368,7 @@ Partial work on several issues does not select concurrent batches.
 | --- | --- | --- |
 | Early evaluations | See finishing checks | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
 | Session and clipboard | #225, #74, #71, #62, #77 | Reuse typed operations and session work. Retain the #22 transfer and #63 content results. Qualify real locker readiness, content, protection and retention before enabling capture. |
-| Desktop implementation | #50, #81, #75, #216, #18, #19, #224 | Finish Lua, file decisions, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
+| Desktop implementation | #50, #75, #216, #18, #19, #224 | Finish Lua, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
 | Finishing checks | #182, #46, #54, #222 | Finish deferred build and renderer cost comparisons. Reuse shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
@@ -3485,7 +3350,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | FILE-JOBS-01 | Done / #68 closed by merged PR290; finite job/UI and support coverage qualified | Second file-manager checkpoint: owned create-folder/rename/copy/move/link/trash/restore and explicit permanent-delete jobs, progress/cancel/conflict decisions and per-item/final outcomes. Define cross-filesystem, symlink, partial failure/cleanup and metadata guarantees; no silent trash-to-delete fallback or implied undo. Stage 6 after browser/action and process/ownership contracts; native filesystem plus real-X responsiveness/teardown and six-target gates. See file-manager scope. |
 | DESKTOP-ICONS-01 | Done / #64 closed by merged PR291; finite support closeout qualified | Third checkpoint: optional persistent pinboard using the qualified collection/actions, keyboard access, movable references and monitor/work-area/scale-aware placement. Removing a pin preserves its target; actual Desktop-directory mutation waits for FILE-JOBS-01. Preserve root menus, wallpaper ownership, stacking/workspaces and other desktop managers. Stage 6 after browser primitives; native real-X restart/hotplug/mixed-scale/input gates. See file-manager scope. |
 | FILE-INTEGRATION-01 | Done / #67 closed by merged PR330 | All four frozen criteria have source-bound component evidence, including 55/55 installed-service groups after Q67 D1/D2. [Q67 report](verification/VERIFICATION-2026-11-01-Q67-NOBUS.md). Final release integration remains separately owned; no later core/content or protected clipboard qualification inferred. |
-| FILE-ADVANCED-01 | R1 / [candidate assessment](decisions/FILE-CANDIDATES-2026-12-26.md) pending decision | Thumbnails/previews, tabs/dual panes, search, bulk rename, archives, devices, remote locations and undo require individually bounded adoption decisions and prerequisite gates. Reuse qualified collection/jobs/image/process contracts and optional providers; no autorun, mandatory desktop stack or aggregate rewrite. Not a prerequisite for the initial primitive/config handoff or earlier file-manager checkpoints. See file-manager scope. |
+| FILE-ADVANCED-01 | R1 evaluation complete | Cam [deferred all eight candidates](decisions/FILE-CANDIDATES-2026-12-26.md). No new R1 feature or provider. |
 | CONTENT-01 | P2 / [four primitive criteria qualified](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) on Linux ARM64 | Reusable bounded content items with stable IDs/generations, original bytes and multiple text/image/URI representations separate from labels/previews. Explicit leases, sensitivity/lifetime propagation and stale-reference refusal; deduplication/pinning preserve budgets and policy. Stage 6 with SELECTION-01 and shared collection/action contracts; no filesystem-path impersonation or arbitrary database framework. See [clipboard scope](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md). |
 | RETENTION-01 | P2 / active, shared limits selected and configured capture checked on Linux ARM64, installed adoption pending | CFG-01-controlled capture/pause, formats, source exclusions, expiry/pinning/clear/lock and separate current-selection/history/persistence states. Honor supported secret hints before retention/previews/actions; remove derivatives and pending work on expiry without clearing newer clipboard data. Owner defaults above are fixed; lock-time capture/access and installed budgets remain explicit. Stage 6 with CONTENT-01/STORE-01; native policy and real-X lifecycle/failure gates. See clipboard scope. |
 | STORE-01 | P2 / active, allocator comparison, Linux Q1, six guest cost profiles and [session protection review](verification/VERIFICATION-2026-12-15-CLIPBOARD-PROTECTION-REVIEW.md) complete. Production protection, persistence and release gates pending | Protected content memory first: minimize copies, checked locking/wiping/dump restrictions and explicit refusal when required protection is unavailable. Then optional authenticated encrypted persistence, private safe files, protected previews/indexes, key/unlock/recovery/migration contracts and honest deletion limits. Bound encoded/decoded image resources and audit transport/UI/decoder copies. Stage 6; no custom crypto, mandatory keyring or plaintext fallback. Native six-target protection/failure/storage and security-review gates. See clipboard scope. |
@@ -3760,7 +3625,7 @@ Existing hardening/responsiveness and shared desktop contracts remain ahead.
 4. FILE-INTEGRATION-01: portable folder/reveal/properties role, then the optional
    standard D-Bus adapter after SESSION-02's common bus contract. File clipboard
    and XDND use SELECTION-01; design integration requests at checkpoint 1.
-5. FILE-ADVANCED-01: deferred candidates, promoted individually after prerequisites.
+5. FILE-ADVANCED-01 completed its R1 evaluation. All eight candidates are deferred.
 
 At checkpoint 1, publish qualified source/profile evidence, installed man pages,
 actual configuration syntax, versioned item/action/result contracts, capability

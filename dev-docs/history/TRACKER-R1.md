@@ -6,6 +6,162 @@ of the original work. Read “current” as of each entry. Follow the
 [current platform scope](../decisions/AETHER-DESKTOP-2026-12-18.md)
 for qualification. Moving a record does not close its issue.
 
+## FILE-ADVANCED-01 — private archive destinations
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-private-destination` from `27673e6ce`. Use the
+[frozen fixtures](../decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
+with the Go adapters in a fresh private Linux test directory only.
+Require exact readback, no overwrite or merge, cancellation, rollback
+of partial work, preserved unrelated contents, local static checks and
+separate review. Exclude shared trees, concurrent writers, arbitrary
+archives, browser and OS changes, production adoption and crash recovery.
+
+The lead owns offline lab `desktop81-dest` (two CPUs, 3 GiB RAM,
+4 GiB scratch through export) and `builddir/file81/destination`
+(8 MiB through review, 690 GiB free). One focused checkpoint with
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+[Private destination results](../verification/ARCHIVE-DESTINATION-2026-12-26.md)
+passed three tests with 19 subtests across both formats. Existing
+destinations survived. Cancellation and failures removed owned paths
+and reported incomplete cleanup without deleting unrelated contents.
+Keep #81 open for R1 candidate decisions. No production extraction,
+shared-directory guarantee, installed qualification or OS dependency.
+
+## FILE-ADVANCED-01 — bounded libarchive comparison
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-native-archive` from `94310511a`. Compare the [matched
+inputs](../verification/ARCHIVE-INPUTS-2026-12-26.md) on the [frozen
+workload](../decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
+Require supervised native creation with independent readback, ordered
+listing and extraction on identical Go archives, bounded refusals,
+cancellation, repeated costs, static checks and separate review. No
+production change, OS work, installation, arbitrary inputs, filesystem
+extraction or adoption.
+
+The lead owns offline lab `desktop81-native` (two CPUs, 3 GiB RAM,
+4 GiB scratch until export) and `builddir/file81/native` receipts
+(8 MiB through review, 690 GiB free). Preserve cached inputs. One
+focused checkpoint with two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+[Native results](../verification/ARCHIVE-NATIVE-2026-12-26.md) cover
+21 tests, 123 subtests and 160 samples. All eight independent readbacks
+and native reads passed. Three initial strict USTAR readbacks failed.
+The controlled terminator check isolated the difference. Both native
+writers exceed the strict Go profiles on nonempty inputs. Keep #81 open.
+Prefer Go for the separately scoped private destination comparison
+with conflicts, no overwrite, cancellation and cleanup. No adoption,
+browser exposure or OS dependency follows from this checkpoint.
+
+## FILE-ADVANCED-01 — qualify libarchive inputs
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-libarchive-inputs` from `fd0efed88`. Check pinned arm64
+Ubuntu headers and runtime against the lab package index before
+compilation. Require matching versions, loaded library identity, native
+USTAR and ZIP Store capability checks, static checks and separate review.
+Exclude installation, product changes, OS work, arbitrary archives and
+filesystem extraction. Full adapter comparisons stay separate.
+
+The lead owns `builddir/file81/libarchive` (8 MiB including the pinned
+development download, retain through comparison, 693 GiB free) and
+offline lab `desktop81-lib` (two CPUs, 3 GiB RAM, 256 MiB scratch,
+retire after export). Preserve the existing runtime cache. One focused
+checkpoint with two diagnosed corrections. Stop on repeated unexplained failure.
+
+[Input qualification](../verification/ARCHIVE-INPUTS-2026-12-26.md)
+passed using the dated snapshot after a live mirror 404. Both format
+probes passed independent readback. ZIP includes a descriptor and
+extras outside the Go reader profile. Next compare the native adapter
+on all four workloads with independent manifests and explicit format
+limits. Keep #81 open. No OS dependency identified.
+
+## FILE-ADVANCED-01 — supervised GNU tar
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-gnu-tar` from `9c8941442`. Compare the pinned GNU tar
+utility on the [frozen fixtures](../decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
+Require bounded supervised processes, exact manifests, independent
+readback, refusal and deadline tests, repeated costs, local static
+gates and separate review. Private synthetic creation inputs only.
+Exclude filesystem extraction, user archives, product changes,
+installation and OS work.
+
+The lead owns offline Linux lab `desktop81-tar` (two CPUs, 3 GiB RAM,
+4 GiB scratch, retire after export) and `builddir/file81/tar` logs
+(8 MiB through review, 694 GiB free). One focused checkpoint with
+two diagnosed corrections. Stop on repeated unexplained failure.
+
+[GNU tar results](../verification/ARCHIVE-TAR-2026-12-26.md) cover
+18 tests, 113 subtests and 80 process samples. All four fixtures
+passed in both directions. Ordered identities and extraction boundaries
+still require a separate parser. Keep #81 open. Next qualify matching
+libarchive development and runtime inputs for the same fixtures.
+The installed package inventory lacks the runtime in this Linux lab.
+
+## FILE-ADVANCED-01 — compare isolated Go archive adapters
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-go-archives` from `79812d1dc`. Implement the [frozen
+comparison](../decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload)
+for Go 1.27.2 USTAR and ZIP Store. Check ordered listing, creation,
+independent readback, extraction to memory, refusals, cancellation and
+repeated costs. Require matching fixtures, Linux tests, static checks
+and separate review. No untrusted inputs, filesystem extraction, live
+browser change, OS work, new dependency or product selection.
+
+The lead owns offline Linux lab `desktop81-go` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/file81/go` receipts (8 MiB, 694 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+[Go results](../verification/ARCHIVE-GO-2026-12-26.md) cover eight
+independent readbacks, 16 tests with 109 subtests and 120 timing
+samples. An incomplete first copy failed vet. Completed sources matched
+by hash and passed. Keep #81 open. Next compare supervised GNU tar,
+then libarchive with matching development inputs. Full process costs,
+private filesystem tests and candidate decisions remain open.
+
+## FILE-ADVANCED-01 — freeze the R1 comparison
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-file-candidates` from `6e196b23f`. Assess the eight
+candidate groups against the current browser, identify decision gates
+and define one finite archive comparison. Verify the shared input
+and refusal cases in an isolated Go fixture. Require source checks,
+focused Linux tests, static checks and independent review. No production
+feature decision, filesystem mutation, package, UI, Aether or guest work.
+
+The lead owns offline Linux lab `desktop81-base` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/file81/baseline` logs (8 MiB, 698 GiB free).
+Keep receipts through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+Freeze the existing browser with no archive action as baseline.
+Compare Go 1.27.2 archive/tar and archive/zip, libarchive13t64
+3.7.2-2ubuntu0.9 and GNU tar 1.35+dfsg-3ubuntu0.4 where applicable.
+No ZIP utility is present in the lab. Use USTAR and stored ZIP for
+the common regular-file profile. Test ordered relative ASCII paths,
+payload lengths and SHA-256 content against a shared manifest before
+measuring list/create/extract. No metadata restoration. The limits are
+256 files, 100 bytes per path, eight components, 1 MiB per file and
+4 MiB total output. Refuse links, special entries, duplicate names,
+file/parent conflicts, invalid paths and size mismatches. Use empty,
+small mixed, count and byte boundaries, overflow, cancellation and
+malformed inputs. This checkpoint covers the format-independent
+manifest only. No decoder, extraction or provider is selected.
+
+The [eight candidate assessments](../decisions/FILE-CANDIDATES-2026-12-26.md)
+remain proposals. The [shared fixture](../verification/ARCHIVE-MANIFEST-2026-12-26.md)
+passed seven tests with 42 subtests. Next run the isolated Go USTAR and
+stored ZIP comparison against these inputs. Keep utility and libarchive
+comparisons, production decisions and #81 open.
+
 ## R1 clipboard regional dump qualification — #74
 
 [All six guest comparisons passed](../verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md).

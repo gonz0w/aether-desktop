@@ -153,8 +153,14 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 	}
 	emit := func(value any, success bool) int {
 		if err := json.NewEncoder(output).Encode(value); err != nil {
-			fmt.Fprintln(diagnostics, "fvwm-clipboard: output failed")
-			return 1
+			// An output error cannot undo a validated owner acknowledgment.
+			if _, action := value.(*clipboard.Reply); action {
+				if success {
+					return fail(errors.New("action applied but output failed"))
+				}
+				return fail(errors.New("action refused and output failed"))
+			}
+			return fail(errors.New("output failed"))
 		}
 		if success {
 			return 0
@@ -207,11 +213,8 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		native.Verb = clipboard.Clear
 	}
 	reply, err := call(sessionservice.RequestMessage{Verb: "clipboard", Clipboard: &native})
-	if err != nil {
-		return fail(err)
-	}
-	if reply.Clipboard == nil || reply.Clipboard.ValidateFor(native) != nil {
-		return fail(errors.New("invalid clipboard action reply"))
+	if err != nil || reply.Clipboard == nil || reply.Clipboard.ValidateFor(native) != nil {
+		return fail(errors.New("action outcome unconfirmed. Check fvwm-clipboard list before retrying"))
 	}
 	return emit(reply.Clipboard, reply.Clipboard.Result == clipboard.OK)
 }

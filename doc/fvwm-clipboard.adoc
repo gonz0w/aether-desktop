@@ -129,7 +129,10 @@ reference before trying another action. The client does not retry an action
 against a different reference. State changes and native-owner shutdown are not
 public commands. Closing a read-only observation does not end the session
 history owner. A cancelled submitted mutation remains uncertain and can retire
-the native owner; it is never retried against a new reference.
+the native owner; it is never retried against a new reference. A missing or
+invalid reply after a pin, unpin, remove or clear attempt also leaves the
+outcome unconfirmed. List current history before deciding whether to retry.
+The client never replays the action automatically.
 
 == OUTPUT CONTRACT
 
@@ -224,7 +227,10 @@ This command does not provide a text preview, search, restore or export action.
   can successfully report that capture is disabled or unavailable.
 *1*::
   The endpoint or owner was unavailable, access was blocked, the reference
-  was stale, transport failed or the requested action was refused.
+  was stale, transport failed or the requested action was refused. If writing
+  JSON fails after a valid action reply, the reported standard-error diagnostic
+  distinguishes an applied action from a refused one. A terminated process or
+  broken pipe may prevent the diagnostic from being delivered.
 *2*::
   The command syntax or an argument was invalid. The diagnostic shows usage
   without repeating supplied argument values. No session request is sent for

@@ -80,6 +80,25 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — explain uncertain command outcomes
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-outcome-diagnostics` from `42772cb28`. A CLI user
+should know when an action reply is missing or invalid and when only
+writing an acknowledged result failed. Keep failures private, direct
+users to list history before retrying uncertain actions, preserve JSON,
+exit codes and single submission. Require focused tests, manual help,
+vet, affected build, repository checks and independent review. Queue
+rendering, race and live checks with PR562–564. No transport, capture,
+payload or OS changes.
+
+Before repair, lost or malformed replies gave generic diagnostics
+and an output failure hid the confirmed result. All 13 CLI tests passed
+after repair, including a failure before submission and both applied
+and refused replies with failed output. Vet and the offline CLI build
+passed. No session endpoint was contacted.
+
 ## CLIPBOARD-01 — require distinct item references within each page
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

@@ -219,7 +219,7 @@ func TestUncertainMutationKeepsExactReferenceAndNeverReplays(t *testing.T) {
 		r.Clipboard = &result
 		return r, errors.New("private endpoint lost after mutation")
 	})
-	if code != 1 || out.Len() != 0 || strings.Join(verbs, ",") != "status,clipboard" || !strings.Contains(diag.String(), "session control request failed") || strings.Contains(diag.String(), "private endpoint") {
+	if code != 1 || out.Len() != 0 || strings.Join(verbs, ",") != "status,clipboard" || !strings.Contains(diag.String(), "outcome unconfirmed") || !strings.Contains(diag.String(), "fvwm-clipboard list") || strings.Contains(diag.String(), "private endpoint") {
 		t.Fatalf("code%d verbs%v out%q err%q", code, verbs, out.String(), diag.String())
 	}
 }
@@ -313,8 +313,68 @@ func TestLockedItemSuccessIsUnconfirmed(t *testing.T) {
 				r.Clipboard = &clipboard.Reply{Sequence: 1, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Locked, Result: clipboard.OK}
 				return r, nil
 			})
-			if code != 1 || out.Len() != 0 || diag.Len() == 0 || strings.Join(verbs, ",") != "status,clipboard" {
+			if code != 1 || out.Len() != 0 || !strings.Contains(diag.String(), "outcome unconfirmed") || strings.Join(verbs, ",") != "status,clipboard" {
 				t.Fatalf("contradictory action printed or replayed: code %d calls %v", code, verbs)
+			}
+		})
+	}
+}
+
+type failedOutput struct{}
+
+func (failedOutput) Write([]byte) (int, error) { return 0, errors.New("private output path") }
+
+func TestActionOutputFailure(t *testing.T) {
+	for _, tc := range []struct {
+		result uint64
+		want   string
+	}{{clipboard.OK, "action applied"}, {clipboard.Stale, "action refused"}} {
+		var diag bytes.Buffer
+		var verbs []string
+		code := run([]string{"clear", "--epoch", "19"}, failedOutput{}, &diag, func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+			verbs = append(verbs, m.Verb)
+			if m.Verb == "status" {
+				return identityReply(), nil
+			}
+			r := metadataReply(m)
+			r.Clipboard = &clipboard.Reply{Sequence: 1, Ref: clipboard.Ref{Epoch: 19}, Result: tc.result, Mode: clipboard.Unlocked}
+			return r, nil
+		})
+		if code != 1 || strings.Join(verbs, ",") != "status,clipboard" || !strings.Contains(diag.String(), tc.want) || !strings.Contains(diag.String(), "output failed") || strings.Contains(diag.String(), "private") {
+			t.Errorf("result %d code %d calls %v diagnostic %q", tc.result, code, verbs, diag.String())
+		}
+	}
+}
+
+func TestClearOutcomeNeedsReply(t *testing.T) {
+	for _, mode := range []string{"before", "lost", "missing", "stale-token"} {
+		t.Run(mode, func(t *testing.T) {
+			var out, diag bytes.Buffer
+			var verbs []string
+			code := run([]string{"clear", "--epoch", "19"}, &out, &diag, func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				verbs = append(verbs, m.Verb)
+				if m.Verb == "status" {
+					if mode == "before" {
+						return sessionservice.Reply{}, errors.New("private endpoint")
+					}
+					return identityReply(), nil
+				}
+				r := metadataReply(m)
+				switch mode {
+				case "lost":
+					return r, errors.New("private endpoint")
+				case "stale-token":
+					r.Operation = m.Operation
+					r.Clipboard = &clipboard.Reply{Sequence: 1, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}
+				}
+				return r, nil
+			})
+			want := "status,clipboard"
+			if mode == "before" {
+				want = "status"
+			}
+			if code != 1 || out.Len() != 0 || strings.Join(verbs, ",") != want || strings.Contains(diag.String(), "private") || strings.Contains(diag.String(), "outcome unconfirmed") != (mode != "before") {
+				t.Fatal(code, verbs, diag.String())
 			}
 		})
 	}

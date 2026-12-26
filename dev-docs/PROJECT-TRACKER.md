@@ -80,6 +80,26 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — scaled menus
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-menu-scale` from `9bf0e58c9`. Check the shipped menu style
+in all eight palette and appearance pairs at 1×, 1.25×, 1.5× and 2×.
+Require measured colors and geometry, keyboard selection, pointer
+interaction, cancellation, captures, static checks and separate review.
+Exclude scaling client contents, installation, OS and wider acceptance.
+
+Lead owns offline `desktop75-scale` through export within 30 minutes,
+two CPUs, 3 GiB RAM and 4 GiB scratch. Keep local receipts under
+`builddir/theme75/scale` within 16 MiB through review (683 GiB free).
+Retain selected evidence. One focused run and two diagnosed corrections.
+Stop on repeated unexplained failure.
+
+[All 32 scaled menus](verification/THEME-SCALE-2026-12-26.md) passed
+keyboard, pointer and contrast checks. At 2× the 49-pixel highlight
+accommodated the 48-pixel probe. Keep launcher density, other surfaces,
+physical, assistive and installed acceptance open.
+
 ## THEME-01 — launcher opacity unit
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

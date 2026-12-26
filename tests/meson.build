@@ -129,6 +129,13 @@ if linux_live_x and freetype.found() and xrender.found()
         depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker, fvwm_form],
         suite: 'live-x',
         is_parallel: false, timeout: 120)
+    test('theme-scales-xvfb', py,
+        args: [files('live_x/theme_menu_live.py'), '--scales',
+            '--build', meson.project_build_root(),
+            '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'theme-scales'],
+        depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker],
+        suite: 'live-x',
+        is_parallel: false, timeout: 240)
     test('theme-menu-xvfb', py,
         args: [files('live_x/theme_menu_live.py'),
             '--build', meson.project_build_root(),

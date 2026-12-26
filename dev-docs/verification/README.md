@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Scaled menus](THEME-SCALE-2026-12-26.md) compares eight theme variants across four monitor scales.
+
 - [Launcher opacity unit](THEME-OPACITY-2026-12-26.md) verifies the percent label in the full settings editor.
 
 - [Keyboard launcher route](THEME-LAUNCHER-2026-12-26.md) follows Super+Space through Appearance to the full editor.

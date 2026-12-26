@@ -75,3 +75,32 @@ and verified the staged binaries. SHA-256 prefixes follow.
 | FvwmNotify / fvwm-session-bus | bcdd7b30 / c5444c50 |
 | Shared driver / aggregate | a3cddc86 / 0a525cde |
 | Final driver / optional aggregate | f79027d2 / 3acf52f1 |
+
+## Module startup follow-up
+
+The shared run logged one FvwmMFL lock refusal in each session.
+[SetRCDefaults](../../fvwm/fvwm3.c#L1296) already launches FvwmMFL
+before the private configuration runs. The test also added a launch
+to StartFunction. The extra copy failed to take the existing lock.
+The original copy continued serving the control endpoint.
+
+The session walkthrough now omits the extra launch when the core is
+the selected build's fvwm3, its generated module directory matches
+the explicit stage, and the staged FvwmMFL is executable and matches
+the selected bytes. It checks the session log for lock failures in
+this mode. Other drivers retain their existing launch selection.
+
+Using the same build, the lead ran the final driver (`4a27c387`)
+with `--optional-only` and fresh output directories. The stock run
+(`125b5d0a`) used the configured stage. The fallback run (`1c9a944c`)
+temporarily moved only the disposable stage's FvwmMFL outside the
+module directory. The build copy remained available through the
+private ModulePath. The staged file was restored on exit. All nine
+binary hashes matched afterward.
+
+Each run passed the borrowed, owned and borrowed-loss sessions.
+All three stock configurations contained zero extra MFL launches.
+All three fallback configurations contained one. No session log
+reported an MFL lock failure. The public endpoint responded in all
+six sessions and the notification screenshots matched the reviewed
+images byte for byte. This checks the Linux fixture only.

@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — avoid launching the staged MFL twice
+
+The Desktop lead follows up on [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+from `c3066e17b` on `codex/77-session-fixture-mfl`. The six shared
+walkthrough logs each recorded a second FvwmMFL lock attempt. When the
+selected core already starts the selected module from its configured
+directory, omit the extra StartFunction entry. Preserve the fallback
+for a build without that staged module. Leave other drivers, production
+startup, installed inputs and the OS alone.
+
+Reuse the isolated `desktop77-live` build and resource limits from
+PR551 without rebuilding. Run one focused optional walkthrough
+per path, with one diagnosed correction allowed. Check generated configs,
+live socket traffic, logout and logs. Stop for repeated unexplained
+failure. Export under `builddir/session77` within the 64 MiB cap and
+retire the lab after verification. Require static checks and separate
+review. Free host space exceeds 700 GiB.
+
+The [two path checks](verification/SESSION-NOTIFICATIONS-2026-12-26.md#module-startup-follow-up)
+passed. All six sessions reached the public control endpoint without
+a lock warning. The staged module was restored and all nine binary
+hashes matched the original build.
+
 ## SESSION-02 — exercise native notification controls
 
 The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)

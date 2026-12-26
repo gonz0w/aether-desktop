@@ -9,6 +9,7 @@ its actual installed optional helper; this fixture does not replace adapters.
 """
 import argparse
 import ctypes as C
+import filecmp
 import hashlib
 import json
 import os
@@ -35,6 +36,23 @@ PROFILES = ['slate-dark', 'dune-light', 'classic-large']
 
 class ClassHint(C.Structure):
     _fields_ = [('res_name', C.c_char_p), ('res_class', C.c_char_p)]
+
+
+def starts_selected_mfl(options):
+    # SetRCDefaults runs before the private ModulePath is read. Only trust
+    # the build header for its own core and an explicitly staged module.
+    if not options.modules_dir:
+        return False
+    core = options.build / 'fvwm3'
+    header = options.build / 'config.h'
+    module = options.modules_dir / 'FvwmMFL'
+    if (not core.is_file() or not options.fvwm.samefile(core)
+            or not header.is_file() or not module.is_file()
+            or not os.access(module, os.X_OK)):
+        return False
+    define = f'#define FVWM_MODULEDIR "{options.modules_dir}"'
+    return (define in header.read_text().splitlines()
+            and filecmp.cmp(module, options.mfl, shallow=False))
 
 
 class Session:
@@ -103,9 +121,11 @@ class Session:
             body = body.replace('Sans:size=10:antialias=True',
                                 'DejaVu Sans Mono:size=18:antialias=True')
         source = Path(__file__).resolve().parents[2]
+        default_mfl = getattr(options, 'default_mfl', False)
+        self.evidence['mfl_startup'] = 'core' if default_mfl else 'StartFunction'
         self.config.write_text('ModulePath ' + str(modules) + '\nRead ' +
             str(source / 'fvwm/ConfigFvwmDefaults') + '\n' + body +
-            '\nAddToFunc StartFunction I Module FvwmMFL\n')
+            ('\n' if default_mfl else '\nAddToFunc StartFunction I Module FvwmMFL\n'))
         self.environment_marker = self.home / 'application-environment.json'
         recorder = self.home / 'record-environment.py'
         recorder.write_text('import json, os\nfrom pathlib import Path\nPath(' +
@@ -556,7 +576,14 @@ class Session:
         (self.out / 'configuration.fvwm').write_bytes(self.config.read_bytes())
         for path in self.runtime.root.glob('*.log'):
             shutil.copyfile(path, self.out / path.name)
+        lock_failure = (self.evidence['status'] == 'passed'
+                        and self.evidence['mfl_startup'] == 'core'
+                        and b'FvwmMFL lock:' in (self.out / (self.profile + '.log')).read_bytes())
+        if lock_failure:
+            self.evidence.update(status='failed', message='unexpected MFL lock failure')
         (self.out / 'evidence.json').write_text(json.dumps(self.evidence, indent=2) + '\n')
+        if lock_failure:
+            raise AssertionError(self.evidence['message'])
 
 
 def dismiss_panel(session):
@@ -1055,6 +1082,7 @@ def arguments():
         setattr(options, name, (getattr(options, name) or default).resolve())
     if options.modules_dir:
         options.modules_dir = options.modules_dir.resolve()
+    options.default_mfl = starts_selected_mfl(options)
     return options
 
 

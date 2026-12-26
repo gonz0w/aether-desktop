@@ -69,7 +69,7 @@ func TestServiceChild(t *testing.T) {
 		time.Sleep(5 * time.Second)
 	case "overflow":
 		io.WriteString(os.Stdout, strings.Repeat("x", sessionservice.MaxFrame+1))
-	case "helper", "disabled", "auth-failure":
+	case "helper", "disabled", "auth-failure", "failed-probe", "action-probe", "probe-id", "wrong-close":
 		reply := busReply{Version: 1, Available: mode != "disabled", State: "unavailable", Detail: "missing_inherited_session_address"}
 		if mode == "disabled" {
 			reply.Detail = "optional_feature_disabled"
@@ -79,6 +79,16 @@ func TestServiceChild(t *testing.T) {
 			reply.ServerOwner = ":1.27"
 			reply.Capabilities = []string{"body"}
 			reply.Detail = "authenticated"
+			if len(args) == 1 && args[0] == "probe" {
+				switch mode {
+				case "failed-probe":
+					reply.State, reply.Detail = "failed", "notification_capabilities_failed"
+				case "action-probe":
+					reply.State, reply.NotificationID = "sent", 7
+				case "probe-id":
+					reply.NotificationID = 7
+				}
+			}
 			if len(args) > 0 && args[0] == "notify" {
 				if len(args) != 5 || args[3] != reply.ServerOwner || args[4] != reply.BusID {
 					os.Exit(94)
@@ -92,6 +102,9 @@ func TestServiceChild(t *testing.T) {
 				}
 				reply.State = "closed"
 				reply.NotificationID = 7
+				if mode == "wrong-close" {
+					reply.NotificationID = 8
+				}
 			}
 		}
 		json.NewEncoder(os.Stdout).Encode(reply)
@@ -420,5 +433,57 @@ func TestKnownOwnedBusExitRefusesNewAdapterAdmission(t *testing.T) {
 	notify.message.Summary = "Quiet"
 	if start, reply := state.admit(notify, cfg, false); start || reply.Outcome != "suppressed" || state.snapshot.Items[2].State != "failed" {
 		t.Fatalf("DND was not quiet: %#v", reply)
+	}
+}
+
+func TestNotificationHelperReplyBinding(t *testing.T) {
+	for _, failure := range []string{"failed-probe", "action-probe", "probe-id", "wrong-close"} {
+		t.Run(failure, func(t *testing.T) {
+			env := serviceEnvironment(t, sessionservice.Config{Power: "portable", Bus: "reuse", Notifications: "external"})
+			mode := "helper"
+			var calls []string
+			cfg := defaults(Config{Environment: append(env, "DBUS_SESSION_BUS_ADDRESS=unix:path=/fixture"), BusHelperPath: "/fixture/helper", Command: func(_ string, args ...string) *exec.Cmd {
+				calls = append(calls, args[0])
+				return serviceCommand(mode, args...)
+			}})
+			state, err := newServices(&cfg, &reporter{output: io.Discard})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if state.snapshot.Items[3].State != "ready" {
+				t.Fatal("fixture did not authenticate")
+			}
+			state.ids[7] = true
+			run := func(verb string) sessionservice.Reply {
+				t.Helper()
+				message := sessionservice.RequestMessage{Version: sessionservice.Version, Verb: verb, Generation: state.snapshot.Generation, Operation: state.snapshot.Operation}
+				if verb == "close" {
+					message.NotificationID = 7
+				}
+				request := controlRequest{ctx: context.Background(), message: message}
+				if start, reply := state.admit(request, cfg, false); !start {
+					t.Fatalf("admission: %s", reply.Error)
+				}
+				return state.complete(runServiceJob(request, cfg, state.identity, len(state.ids)))
+			}
+			calls = nil
+			mode = failure
+			if failure == "wrong-close" {
+				reply := run("close")
+				if reply.Outcome != "failed" || reply.NotificationID != 0 || !state.ids[7] || strings.Join(calls, ",") != "probe,close" || reply.Status.Items[2].State != "ready" || reply.Status.Items[3].State != "failed" {
+					t.Fatalf("mismatched close applied or replayed: %s, %v", reply.Outcome, calls)
+				}
+				return
+			}
+			reply := run("reprobe")
+			bus, notifications := reply.Status.Items[2], reply.Status.Items[3]
+			if reply.Outcome != "failed" || bus.State != "failed" || notifications.State != "unavailable" || notifications.Operation != "" || len(state.ids) != 0 || state.identity.BusID != "fixture-bus" || strings.Join(calls, ",") != "probe" {
+				t.Fatalf("invalid probe retained authority: %s, %s, %s, IDs %v", reply.Outcome, bus.State, notifications.State, state.ids)
+			}
+			mode = "helper"
+			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].State != "ready" || reply.Status.Items[3].Operation == "" || len(state.ids) != 0 {
+				t.Fatal("same-bus recovery must start without IDs")
+			}
+		})
 	}
 }

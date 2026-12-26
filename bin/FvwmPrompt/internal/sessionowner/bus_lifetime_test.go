@@ -299,7 +299,7 @@ func TestBusLossFencesAlreadyCompletedProbeAndPreservesProviders(t *testing.T) {
 	state.snapshot.Power.State, state.snapshot.Locker.State = "ready", "running"
 	state.snapshot.Power.Detail, state.snapshot.Locker.Detail = "independent power", "independent locker"
 	job := serviceJob{probe: probe, result: busReply{NotificationID: 8}, request: controlRequest{message: sessionservice.RequestMessage{Verb: "notify"}}, outcome: "sent"}
-	if reply := state.complete(job); reply.Outcome != "failed" || len(state.ids) != 0 || state.snapshot.Items[2].State != "failed" || state.snapshot.Items[3].State != "unavailable" {
+	if reply := state.complete(job); reply.Outcome != "failed" || len(state.ids) != 0 || state.snapshot.Items[2].State != "failed" || state.snapshot.Items[3].State != "unavailable" || state.snapshot.Items[3].Operation != "" {
 		t.Fatalf("completion beat terminal select: %#v", reply)
 	}
 	if state.snapshot.Power.Detail != "independent power" || state.snapshot.Locker.Detail != "independent locker" {

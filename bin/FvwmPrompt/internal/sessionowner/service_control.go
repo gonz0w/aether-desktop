@@ -180,13 +180,11 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		state.adoptProbe(job.probe, ownership)
 	}
 	if job.err != nil {
-		state.snapshot.Items[index].State = "failed"
-		state.snapshot.Items[index].Detail = detail(job.err.Error())
-		if job.probe.BusID == "" || state.identity.BusID != "" && state.identity.BusID != job.probe.BusID {
-			state.snapshot.Items[2].State = "failed"
-			state.snapshot.Items[2].Detail = detail(job.err.Error())
-			state.snapshot.Items[3].State = "unavailable"
-			state.ids = make(map[uint32]bool)
+		if job.probe.BusID == "" || state.identity.BusID != job.probe.BusID {
+			state.invalidateBus(job.err.Error())
+		} else {
+			state.snapshot.Items[index].State = "failed"
+			state.snapshot.Items[index].Detail = detail(job.err.Error())
 		}
 		return state.reply(job.outcome, job.err.Error(), 0)
 	}

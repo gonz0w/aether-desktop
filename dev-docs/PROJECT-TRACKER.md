@@ -80,6 +80,32 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — keep failed probes out of notification status
+
+The Desktop lead selected [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+on `codex/77-notification-replies` from `0a0b17409` after the shared
+clipboard checkpoint. A person refreshing session services should see
+notification readiness only after a successful probe. Retire old close
+controls on loss, keep the login bus pinned and require a close reply
+for the exact ID. Preserve normal recovery on the original bus, power
+isolation, quiet mode and the no-replay rule. No OS changes, installed
+provider selection, new dependency or guest execution.
+
+Require focused helper, owner and controller regressions, help review,
+affected compilation, static checks and separate review. Queue live bus
+replacement and keyboard interaction for the shared session checkpoint.
+Keep #77 open for the remaining service and installation gates.
+
+The private helper reproduced four failures before the fix. A partial
+failure retained ID 7, a sent reply and a ready reply carrying an ID
+both passed as probes, and a close acknowledgment for 8 consumed 7.
+All four regressions now pass on the development host. Focused owner
+and controller tests covered same-bus recovery, loss of the close
+control, late results, independent providers and quiet mode. The
+sessionservice tests, vet for all three packages, offline fvwmsession
+build and repository checks passed. Live interaction and rendered help
+remain queued.
+
 ## RETENTION-01 — inspect session history limits
 
 The Desktop lead owns [#71](https://github.com/gonz0w/aether-desktop/issues/71)

@@ -135,7 +135,11 @@ outcomes. A process start is not proof of service or application readiness.
 The parent tracks at most 32 notification IDs for its actual bus and server
 owner. It sends plain UTF-8 summaries up to 160 bytes and bodies up to 1024
 bytes, with control characters refused. Close requests apply only to its own
-IDs and the same server owner. Server replacement invalidates those IDs.
+IDs and the same server owner. A close succeeds only after acknowledgment for
+that exact ID. A failed or incomplete bus probe and server replacement
+invalidate the tracked IDs. A later successful probe on the original bus can
+restore notification availability, but it does not restore old IDs. Close
+requests are not replayed automatically.
 Unavailable notifications use a local native notice where the desktop action
 provides one. No notification history, server, tray or bundled authentication
 locker is added.

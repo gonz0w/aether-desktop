@@ -1877,6 +1877,16 @@ The [board](https://github.com/users/gonz0w/projects/6) groups this intake
 after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
 delivery scope through the release manifest and gate at selection.
 
+## Maintenance — Temper 238c13e
+
+Cam selected the guidance refresh mirrored in
+[issue #568](https://github.com/gonz0w/aether-desktop/issues/568).
+The Temper lead owns `codex/temper-238c13e`. Preserve R1 work, UI guidance,
+test retention, roles and required checks. Verify the ten upstream files,
+manifest, links and local selection. Require `make check`, normal hooks,
+signed commits with author sign-off, separate review and maintainer approval.
+Finish after checking the integrated source. No runtime qualification follows.
+
 ## Maintenance — Temper d1386e3
 
 The owner selected [issue #547](https://github.com/gonz0w/aether-desktop/issues/547).

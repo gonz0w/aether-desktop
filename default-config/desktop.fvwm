@@ -38,7 +38,8 @@ BorderStyle Simple -- NoInset Flat
 # Search opens a form and returns a filtered list. Discovery never uses PipeRead.
 MenuStyle * FVWM, Font "$[infostore.slate_font]", MenuColorset 5, \
     ActiveColorset 6, GreyedColorset 7, TitleColorset 8, BorderWidth 1, \
-    Hilight3DOff, PopupDelay 150, PopdownDelay 150, !Animation, \
+    HilightBack, ActiveFore, Hilight3DOff, PopupDelay 150, PopdownDelay 150, \
+    !Animation, \
     VerticalItemSpacing 8 8, VerticalTitleSpacing 10 10
 CopyMenuStyle * SlateLauncherStyle
 MenuStyle SlateLauncherStyle ItemFormat "%24p%l%80p%>%24p"

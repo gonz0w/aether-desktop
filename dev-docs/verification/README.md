@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Clipboard focus and action checks](CLIPBOARD-FOCUS-2026-12-26.md) covers two-row keyboard focus, canceled clear, invalid CLI input and locked history.
+
 - [Session notification controls](SESSION-NOTIFICATIONS-2026-12-26.md) covers native F6, F5 and F7, bus loss, replacement and logout on Linux.
 
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.

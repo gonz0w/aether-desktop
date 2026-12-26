@@ -224,7 +224,9 @@ This command does not provide a text preview, search, restore or export action.
   The endpoint or owner was unavailable, access was blocked, the reference
   was stale, transport failed or the requested action was refused.
 *2*::
-  The command syntax or an argument was invalid.
+  The command syntax or an argument was invalid. The diagnostic shows usage
+  without repeating supplied argument values. No session request is sent for
+  a syntax error.
 
 == ENVIRONMENT
 

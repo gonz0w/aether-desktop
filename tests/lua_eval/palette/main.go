@@ -19,7 +19,6 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	lua "github.com/Shopify/go-lua"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
 )
 
@@ -43,41 +42,20 @@ const (
 
 var errSource = errors.New("invalid worker source")
 
-// compile leaves exactly one unexecuted chunk on a fresh worker state.
-// The source byte bound is separate from VM allocation enforcement.
-func compile(state *lua.State, source string) error {
-	if len(source) == 0 || len(source) > sourceLimit || !utf8.ValidString(source) ||
-		strings.IndexByte(source, 0) >= 0 || source[0] == 0x1b {
-		return errSource
-	}
-	if err := lua.LoadBuffer(state, source, "palette", "t"); err != nil ||
-		state.Top() != 1 || !state.IsFunction(1) {
-		return errSource
-	}
-	return nil
+type engine func(source, palette, appearance string) (string, error)
+
+func validSource(source string) bool {
+	return len(source) > 0 && len(source) <= sourceLimit && utf8.ValidString(source) &&
+		strings.IndexByte(source, 0) < 0 && source[0] != 0x1b
 }
 
-func evaluate(state *lua.State, source, palette, appearance string) (string, error) {
-	if err := compile(state, source); err != nil {
+func proposalFor(eval engine, source, palette, appearance string) (string, error) {
+	if !validSource(source) {
+		return "", errSource
+	}
+	proposal, err := eval(source, palette, appearance)
+	if err != nil {
 		return "", err
-	}
-	// Disposable callbacks receive only enum strings and no opened libraries.
-	state.PushString(palette)
-	state.PushString(appearance)
-	// A Lua error can be caught by a protected call. Stop the process
-	// before any reply on exhaustion so nested recovery cannot turn
-	// the budget stop into a successful proposal.
-	lua.SetDebugHook(state, func(*lua.State, lua.Debug) {
-		os.Exit(budgetExit)
-	}, lua.MaskCount, instructionLimit)
-	err := state.ProtectedCall(2, 1, 0)
-	lua.SetDebugHook(state, nil, 0, 0)
-	if err != nil || state.Top() != 1 || state.TypeOf(1) != lua.TypeString {
-		return "", errors.New("invalid worker result")
-	}
-	proposal, ok := state.ToString(1)
-	if !ok {
-		return "", errors.New("invalid worker result")
 	}
 	if _, err := desktopsettings.Value("palette", proposal, false); err != nil {
 		return "", errors.New("invalid worker result")
@@ -93,7 +71,7 @@ func writeReply(output io.Writer, data []byte) error {
 	return nil
 }
 
-func callback(input io.Reader, output io.Writer, state *lua.State, source string) error {
+func callback(input io.Reader, output io.Writer, eval engine, source string) error {
 	data, err := io.ReadAll(io.LimitReader(input, desktopsettings.PaletteMessageLimit+1))
 	if err != nil || len(data) > desktopsettings.PaletteMessageLimit {
 		return errors.New("invalid worker event")
@@ -110,7 +88,7 @@ func callback(input io.Reader, output io.Writer, state *lua.State, source string
 	if !validID || !validScript || paletteErr != nil || appearanceErr != nil {
 		return errors.New("invalid worker event")
 	}
-	proposal, err := evaluate(state, source, palette.(string), appearance.(string))
+	proposal, err := proposalFor(eval, source, palette.(string), appearance.(string))
 	if err != nil {
 		return err
 	}
@@ -120,10 +98,6 @@ func callback(input io.Reader, output io.Writer, state *lua.State, source string
 		return errors.New("invalid worker reply")
 	}
 	return writeReply(output, reply)
-}
-
-func run(state *lua.State, source string) error {
-	return callback(os.Stdin, os.Stdout, state, source)
 }
 
 func preflight(source string) error {
@@ -136,7 +110,7 @@ func preflight(source string) error {
 	}
 	for _, palette := range palettes {
 		for _, appearance := range appearances {
-			if _, err := evaluate(lua.NewState(), source, palette, appearance); err != nil {
+			if _, err := proposalFor(newEngine(), source, palette, appearance); err != nil {
 				return err
 			}
 		}
@@ -146,7 +120,7 @@ func preflight(source string) error {
 
 func dispatch(args []string, input io.Reader, output io.Writer) error {
 	if len(args) == 0 {
-		return callback(input, output, lua.NewState(), workload)
+		return callback(input, output, newEngine(), workload)
 	}
 	if len(args) != 1 {
 		return errors.New("invalid worker protocol")
@@ -174,7 +148,7 @@ func dispatch(args []string, input io.Reader, output io.Writer) error {
 		if _, err := io.ReadFull(input, source); err != nil {
 			return errors.New("invalid callback frame")
 		}
-		return callback(input, output, lua.NewState(), string(source))
+		return callback(input, output, newEngine(), string(source))
 	default:
 		return errors.New("invalid worker protocol")
 	}

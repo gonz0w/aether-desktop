@@ -94,6 +94,9 @@ The [event owner](../bin/FvwmPrompt/internal/desktopcontroller/palette_events.go
 retains only the latest validated observation while a retired callback
 drains. [Shutdown](verification/LUA-EVENTS-2026-12-26.md) cancels both
 supervisors and signals when both have finished.
+The [worker comparison](verification/LUA-OFFICIAL-WORKER-2026-12-26.md)
+uses a shared Go protocol with either Shopify or an opt-in official Lua
+adapter. Only the disposable test module uses the `officiallua` build tag.
 Engine adoption and installed startup remain queued.
 
 | Area | Source entry points | Responsibility |

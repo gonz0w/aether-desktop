@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — compare official Lua through the palette worker
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-official-worker` from `f355fe509`. Exercise official Lua
+5.5.1 and Shopify through the same validation-only protocol, replacement
+and event lifecycle. Require worker and host checks, static verification
+and independent review. No shipping dependency, pin change, installed
+entry point or OS work. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+owns native process limits.
+
+The lead owns offline Linux lab `desktop50-official` (two CPUs, 3 GiB
+RAM, 4 GiB scratch) and `builddir/lua50/official-worker` logs (8 MiB,
+698 GiB free). Keep logs through review and retire the lab after export.
+Allow one focused checkpoint and two diagnosed corrections. Stop on
+repeated unexplained failure.
+
+The [worker comparison](verification/LUA-OFFICIAL-WORKER-2026-12-26.md)
+passed 40 shared protocol cases and 13 host tests per engine. Official
+Lua enforced a per-state allocation limit through the same interface.
+Next review the official Lua maintenance and patch baseline and the
+embedding tradeoffs for the #50 engine decision. Keep #50 open.
+
 ## LUA-01 — coalesce palette events and shut down workers
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

@@ -634,8 +634,16 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     old_requests = mutations()
     current_view = assistive.record(CLIPBOARD_TITLE)
     current_window = view.wait(CLIPBOARD_TITLE)
+    before_replay = len(desktop_commands(records))
     probe.command(retired)
     probe.barrier()
+    # This intentional rejection opens a timed notice above the list.
+    # Observe it separately so it cannot obscure the next focus check.
+    view.wait('Aether Desktop')
+    notice = '*SlateNoticeForm: TextHex x' + b'Clipboard view is stale; reopen it'.hex()
+    assert notice in desktop_commands(records)[before_replay:]
+    wait_for_predicate('stale notice retired', lambda: view.named('Aether Desktop') is None,
+        time.monotonic() + 12, process=core)
     assert page()['items'] == metadata['items']
     new_requests = mutations()
     assert new_requests == old_requests, 'retired native callback submitted another mutation'
@@ -644,7 +652,8 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         'retired native callback replaced the current view or admitted pending work'
     result['stale_native_command'] = {'command': retired,
         'mutation_requests_before': len(old_requests), 'mutation_requests_after': len(new_requests),
-        'metadata_unchanged': True, 'current_view_unchanged': True}
+        'metadata_unchanged': True, 'current_view_unchanged': True,
+        'stale_notice_retired': True}
     view.key('F4')
     metadata = wait_for_predicate('native exact item unpinned', lambda:
         (value if (value := page()) and value['items'] and not value['items'][0]['pinned'] else None),
@@ -682,15 +691,81 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         (items if (items := clipboard_rows(assistive)) and
          str(len(CLIPBOARD_PATTERNS[1])) + ' bytes' in items[0] else None),
         time.monotonic() + 6, process=core)
+    # Exercise a noninitial focus. A one-row page cannot distinguish
+    # preserving the reference from resetting focus to the first row.
+    atomic_json(root / 'source-control.json', {'serial': 2,
+        'operation': 'claim', 'pattern': 0})
+    wait_for_predicate('third independent clipboard claim',
+        (root / 'source-result-2.json').exists, time.monotonic() + 5)
+    metadata = wait_for_predicate('two live clipboard items', lambda:
+        (value if len((value := page())['items']) == 2 else None),
+        time.monotonic() + 8, process=process)
+    result['metadata'].append(metadata)
+    first_item, second_item = metadata['items']
+    assert not first_item['pinned'] and not second_item['pinned']
+    assert first_item['ref'] != second_item['ref']
+
+    def wait_pair(previous, pinned):
+        current = None
+
+        def ready(tree):
+            nonlocal current
+            # A retiring AT-SPI object can lose its application while the
+            # replacement Form is mapping. Retry discovery, never the key.
+            app = tree[0].app
+            if not app or not app.bus_name or app.bus_name == previous:
+                return False
+            listing = next((n for n in tree[2]
+                            if n.get_role() == assistive.Atspi.Role.LIST), None)
+            if listing is None or listing.get_child_count() != 2:
+                return False
+            row = listing.get_child_at_index(1)
+            if not row or not row.get_name().endswith(', pinned' if pinned else ', unpinned'):
+                return False
+            current = app.bus_name
+            return True
+
+        assistive.wait(CLIPBOARD_TITLE, ready)
+        target = view.wait(CLIPBOARD_TITLE)
+        wait_for_predicate('two-row history focus', lambda: view.within(target),
+            time.monotonic() + 4, process=core)
+        return current
+
+    old_bus = assistive.record(CLIPBOARD_TITLE)['bus']
+    view.key('F5')
+    pair_bus = wait_pair(old_bus, False)
+    view.key('Down')
+    view.key('F5')
+    refreshed = wait_pair(pair_bus, False)
+    before_focus = len(mutations())
+    view.key('F3')
+    pinned_bus = wait_pair(refreshed, True)
+    metadata = page()
+    assert metadata['items'] == [first_item, dict(second_item, pinned=True)], metadata
+    if capture:
+        result['focused_capture'] = capture()
+    # Reset the controller's remembered reference to the first item.
+    # Only F9 can now communicate the next Down to the controller.
+    view.key('Up')
+    view.key('F5')
+    reset_bus = wait_pair(pinned_bus, True)
+    view.key('Down')
     view.key('F9')
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         not any(n.get_role() == assistive.Atspi.Role.LIST for n in tree[2]) and
         any('Clear this session' in n.get_name() for n in tree[2]))
     assert page()['items'] == metadata['items'], 'opening confirmation changed history'
     view.key('Escape')
-    wait_for_predicate('clear cancellation restores metadata view',
-        lambda: clipboard_rows(assistive), time.monotonic() + 6, process=core)
+    restored = wait_pair(reset_bus, True)
     assert page()['items'] == metadata['items']
+    view.key('F4')
+    wait_pair(restored, False)
+    metadata = page()
+    assert metadata['items'] == [first_item, second_item], metadata
+    focused = mutations()[before_focus:]
+    assert len(focused) == 2 and all(
+        entry['clipboard']['ref'] == second_item['ref'] for entry in focused), focused
+    result['focus_after_refresh_and_cancel'] = focused
     view.key('F9')
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         not any(n.get_role() == assistive.Atspi.Role.LIST for n in tree[2]) and
@@ -724,6 +799,10 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     # With the replacement Form idle, one CLI observation must continue
     # from the capability reply without rediscovering a session mid-page.
     start = len(fixture_requests())
+    code, rejected = clipboard_cli(args, environment,
+        ['list', '--offset', 'FVWM_FIXTURE_invalid_offset'])
+    assert code == 2 and rejected is None and len(fixture_requests()) == start
+    result['invalid_offset_refused_locally'] = True
     assert cli_page()['items'] == []
     verbs = [entry['verb'] for entry in fixture_requests()[start:]]
     assert verbs == ['status', 'clipboard-status', 'clipboard-list'], verbs

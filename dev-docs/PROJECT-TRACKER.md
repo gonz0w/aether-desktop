@@ -80,6 +80,33 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## CLIPBOARD-01 — verify the focused item across native Form changes
+
+The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)
+and [#71](https://github.com/gonz0w/aether-desktop/issues/71) on
+`codex/62-clipboard-live-focus` from `8f045b789`. Exercise PR553–555
+together in the existing Linux clipboard walkthrough. With two rows,
+check the exact item targeted after F5 and canceled clear. Check CLI
+diagnostics, blocked actions, mixed formats, accessibility, three
+profiles, scoped race checks and manual rendering. Require visual
+inspection, repository checks and independent review. Preserve metadata
+only, no installed capture or Aether testing.
+
+The lead owns one disposable offline Linux container `desktop62-focus`
+(two CPUs, 3 GiB RAM, 4 GiB scratch) and up to 64 MiB exported under
+`builddir/focus62`. Free space exceeded 700 GiB. Build once and allow
+one walkthrough plus two diagnosed corrections. Stop at repeated
+unexplained failure. Export receipts, retire only the owned container
+and retain compact evidence through review.
+
+The [shared clipboard checkpoint](verification/CLIPBOARD-FOCUS-2026-12-26.md)
+passed all three profiles after correcting accessibility discovery and
+waiting for the intentional stale-command notice to expire. The actual
+requests targeted the second item twice. CLI input refusal, mixed-format
+actions, direct accessibility checks, race checks, product inspection and
+manual rendering passed. The lead exported 11 MiB of receipts. Keep
+installed qualification open under #62 and #71.
+
 ## RETENTION-01 — check history results against the reported lock state
 
 The Desktop lead continues [#71](https://github.com/gonz0w/aether-desktop/issues/71)

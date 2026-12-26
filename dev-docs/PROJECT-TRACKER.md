@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — measure the disposable palette workers
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-worker-cost` from `a6627b678`. Compare matched launch,
+callback, preflight, CPU, resident memory and idle observations for the
+two complete workers. Require exact replies, pinned inputs, reproducible
+raw data, focused Linux checks, static checks and independent review.
+No engine adoption, installed change, X qualification or OS work.
+[Aether #481](https://github.com/gonz0w/Aether/issues/481) owns native limits.
+
+The lead owns offline Linux lab `desktop50-costs` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/worker-cost` logs (8 MiB, 694 GiB
+free). Retain through review and retire the lab after export. Allow
+one focused checkpoint and two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [worker cost comparison](verification/LUA-WORKER-COST-2026-12-26.md)
+verified 80 process exits. Shopify had lower median launch costs.
+Official Lua offers per-state allocation accounting. Next prepare the
+bounded engine and language proposal for #50, including the production
+pin, resource gates and Perl migration scope. No engine has been adopted.
+
 ## LUA-01 — exercise the maintained comparison snapshot
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

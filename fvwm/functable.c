@@ -499,6 +499,9 @@ const func_t func_table[] =
 	CMD_ENT("send_dock", CMD_Send_Dock, F_SEND_DOCK, 0, 0),
 	/* - Internal, bounded durable docking prepare and apply */
 
+	CMD_ENT("send_launcher", CMD_Send_Launcher, F_ADDMENU, 0, 0),
+	/* - Internal, publish a complete Desktop launcher */
+
 	CMD_ENT("send_palette", CMD_Send_Palette, F_SEND_PALETTE, 0, 0),
 	/* - Internal, guarded palette actions and snapshot release */
 

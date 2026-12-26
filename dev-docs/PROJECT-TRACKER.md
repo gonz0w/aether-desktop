@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — launcher startup publication
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-launcher-publication` from `480d4a450`. Reproduce opening
+during publication before Session. Keep a complete launcher available,
+verify the Session submenu, Escape, reopening and the final Appearance
+route. Preserve shipped commands, localized labels, mapped menu lifetime,
+action identity and ordering. Require focused regression, visual checks,
+static checks and separate review. Exclude OS changes, guest, installation,
+unrelated menu redesign and real session actions.
+
+Lead owns offline `desktop75-start` for 30 minutes through export, two
+CPUs, 3 GiB RAM and 4 GiB scratch. Keep receipts in
+`builddir/theme75/publication` under 16 MiB through review (683 GiB
+free). Retain selected evidence. One focused red/green cycle and two
+diagnosed corrections. Stop on repeated unexplained failure.
+
+The [forced startup interleaving](verification/THEME-PUBLICATION-2026-12-26.md)
+reproduced System in place of Session. The bounded replacement passed
+Session navigation, Escape, reopening and the Appearance editor on Linux
+Xvfb. Controller, module runtime and 32 settled profiles passed. Keep
+broader theme, input, sanitizer and installed acceptance open under #75
+and the shared checkpoints.
+
 ## THEME-01 — launcher density and opacity
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
@@ -98,10 +122,9 @@ Stop on repeated unexplained failure.
 
 The [32 settled launcher profiles](verification/THEME-DENSITY-2026-12-26.md)
 passed at 1×. Compact and comfortable pitches were 24 and 32 pixels.
-**Open Desktop finding under #75.** An early Super+Space showed a menu
-ending at System without Session. Investigate partial publication,
-action identity and recovery on reopen. Waiting for idle bindings in
-the presentation test leaves startup behavior unresolved.
+Early Super+Space showed a launcher ending at System. The
+[startup regression](verification/THEME-PUBLICATION-2026-12-26.md)
+above covers that finding separately from settled presentation.
 
 ## THEME-01 — scaled menus
 

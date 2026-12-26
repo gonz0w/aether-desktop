@@ -1,0 +1,76 @@
+{
+  "red": {
+    "status": "failed",
+    "palette": "slate",
+    "appearance": "dark",
+    "large_opaque": false,
+    "task": "launcher",
+    "observer_unexpected_x_errors": [],
+    "observer_retired_windows": 0,
+    "early": "e48c48d8ec5d3dcdf1e3450702cfc0bdcdefaab30223df55fdfb204c399a8891",
+    "early_size": [
+      287,
+      396
+    ],
+    "submenu": "82a211df7f3ceed309db164f01f310b5e9fe2e7d4bf2f57cad186f4a66b82d4a",
+    "appearance_positions": [
+      395,
+      363,
+      331
+    ],
+    "captures": {
+      "appearance": "3768ad56956f969d539e570d78959fb35275b7628eea78fec5c7a4d1d24ae7f1",
+      "edit": "f9199c91fc96ad6cc10070223e191e045c2eaf8b36d36631ded953f30ba3750c",
+      "editor": "1f72256afec8f3bed856ab336e98d2a412887d06df9bc676fe2ba9f9a04aa07b"
+    },
+    "edit_positions": [
+      651,
+      619,
+      585,
+      553,
+      521,
+      489
+    ],
+    "size": [
+      670,
+      622
+    ]
+  },
+  "final": {
+    "status": "passed",
+    "palette": "slate",
+    "appearance": "dark",
+    "large_opaque": false,
+    "task": "launcher",
+    "observer_unexpected_x_errors": [],
+    "observer_retired_windows": 0,
+    "early": "45b56fc3340689399b7bcf5b2e13cf54183cd45b118a6961bab3c7b4789981af",
+    "early_size": [
+      349,
+      458
+    ],
+    "submenu": "5c9d5906edbcf2ff4f08c3064cfa48b82bcd1085f86cd222afc5aa5032d94b41",
+    "appearance_positions": [
+      395,
+      363,
+      331
+    ],
+    "captures": {
+      "appearance": "3768ad56956f969d539e570d78959fb35275b7628eea78fec5c7a4d1d24ae7f1",
+      "edit": "f9199c91fc96ad6cc10070223e191e045c2eaf8b36d36631ded953f30ba3750c",
+      "editor": "1f72256afec8f3bed856ab336e98d2a412887d06df9bc676fe2ba9f9a04aa07b"
+    },
+    "edit_positions": [
+      651,
+      619,
+      585,
+      553,
+      521,
+      489
+    ],
+    "size": [
+      670,
+      622
+    ]
+  }
+}

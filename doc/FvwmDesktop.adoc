@@ -30,8 +30,11 @@ rebuild the bar. Desktop workspaces are global and each has one page.
 
 The centered launcher uses native FVWM menus with type-to-select. In shipped
 menus, the selected row has an accent fill. Up and Down skip disabled rows,
-Return activates the selected item and Escape dismisses the menu. Search
-applications opens an input form
+Return activates the selected item and Escape dismisses the menu.
+During application discovery, the launcher keeps its last complete menu
+available, including *Session*. Close and reopen it to see updated entries.
+
+Search applications opens an input form
 and then shows matching applications. It is a submitted search, rather than
 a live fuzzy-search overlay. Discovery reads freedesktop desktop entries
 without python-xdg, honors user overrides, Hidden, NoDisplay, OnlyShowIn,

@@ -8,7 +8,9 @@ import ctypes as C
 import hashlib
 import json
 from pathlib import Path
+import shlex
 import shutil
+import sys
 import struct
 import tempfile
 import time
@@ -533,7 +535,45 @@ def launcher(view, colors, state, out, result):
     assert not state.exists()
 
 
-def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None):
+def early_launcher(view, control, gate, out, result):
+    def wait(label, predicate):
+        return wait_for_predicate(label, predicate, time.monotonic() + 6, process=view.core)
+
+    def menus():
+        found = []
+        for w in view.children(view.client.root):
+            a = view.attributes(w)
+            if a and a.map_state == 2 and a.save_under and a.width > 20:
+                found.append((w, a.width, a.height))
+        return found
+
+    (gate / 'watching').touch()
+    control.expect_echo('launcher-before-session')
+    view.pointer.motion(30, 30)
+    view.chord('space')
+    menu, = wait('early launcher', menus)
+    wait('early grab', view.pointer.grabbed)
+    view.key('End')
+
+    def selected():
+        # Slate dark. Sample the left padding to avoid the popup timer.
+        strip = pixels(view, menu[0], 8, menu[2])
+        return strip[-5].count(0x63b7bb) > 4
+
+    wait('early last row', selected)
+    result['early'] = capture(out / 'early.png', pixels(view, *menu))
+    result['early_size'] = menu[1:]
+    (gate / 'release').touch()
+    view.key('Right')
+    def child():
+        return next((m for m in menus() if m[0] != menu[0]), None)
+    submenu = wait('early submenu', child)
+    result['submenu'] = capture(out / 'submenu.png', pixels(view, *submenu))
+    view.key('Escape')
+    wait('early launcher dismissed', lambda: not menus() and not view.pointer.grabbed())
+
+
+def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None, startup=False):
     if quarters:
         directory = directory / f'q{quarters}'
         directory.mkdir(exist_ok=True)
@@ -547,6 +587,7 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
     screen = '1280x900x24' if editor else '800x600x24'
     with HarnessRuntime(prefix='theme75-') as runtime:
         core = errors = client = None
+        gate = runtime.root / 'gate'
         channels = []
         try:
             _, display = start_display_server(runtime, 'Xvfb',
@@ -556,13 +597,26 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
             user.mkdir(mode=0o700)
             modules.mkdir()
             (modules / 'FvwmMFL').symlink_to(build / 'modules/FvwmMFL/FvwmMFL')
-            (modules / 'FvwmDesktop').symlink_to(build / 'bin/FvwmPrompt/FvwmDesktop')
+            desktop = build / 'bin/FvwmPrompt/FvwmDesktop'
+            if startup:
+                gate.mkdir()
+                script = modules / 'FvwmDesktop'
+                script.write_text('#!/bin/sh\nexec ' + shlex.join([
+                    sys.executable, str(Path(__file__).resolve()), '--proxy',
+                    str(desktop), str(gate)]) + ' "$@"\n')
+                script.chmod(0o700)
+            else:
+                (modules / 'FvwmDesktop').symlink_to(desktop)
             config = runtime.root / 'config'
             if editor:
                 (modules / 'FvwmForm').symlink_to(build / 'modules/FvwmForm/FvwmForm')
                 if editor in ('saved', 'launcher'):
                     (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
                 body = editor_config(modules, palette, appearance, editor)
+                if startup:
+                    shipped = (CONFIG / 'desktop.fvwm').read_text()
+                    body += shipped[shipped.index('DestroyMenu SlateLauncherMenu'):
+                                    shipped.index('DestroyMenu SlateWindow')]
                 if profile:
                     result.update(launcher_density=density, transparency=transparent)
                     body += (f'*FvwmDesktop: launcher_density {density}\n'
@@ -604,12 +658,14 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                 monitor, = reply(rpc, 'scale')['monitors']
                 result['scale_quarters'] = monitor['scale_quarters']
                 assert result['scale_quarters'] == quarters, monitor
-            before = observe(rpc, 'before')
-            if editor != 'saved':
-                assert (before['palette'], before['appearance']) == (palette, appearance)
             client = connect_client(display)
             errors = SessionXErrors(client, result).install()
             view = ControlView(client, errors, core)
+            if startup:
+                early_launcher(view, control, gate, out, result)
+            before = observe(rpc, 'before')
+            if editor != 'saved':
+                assert (before['palette'], before['appearance']) == (palette, appearance)
             colors = json.loads((CONFIG / 'palettes.json').read_text())[palette][appearance]
             if editor == 'saved':
                 saved_preferences(view, rpc, user / 'desktop-state.json', out, result)
@@ -636,6 +692,15 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                     result['root'] = f'#{root:06x}'
                     assert result['root'] == colors['background'], result
                 launcher(view, colors, user / 'desktop-state.json', out, result)
+                if startup:
+                    # While discovery completes the previous menu includes
+                    # one extra disabled pending row above the fixed entries.
+                    end, system, _ = result['appearance_positions']
+                    row = end - system
+                    # The disabled line has slightly less padding than a
+                    # selectable row. Compare the extra height to its pitch.
+                    extra = result['early_size'][1] - (end + row + 1)
+                    assert abs(extra - row) <= 2, result
             elif editor:
                 assert not (user / 'desktop-state.json').exists()
                 exercise_editor(view, colors, out, result)
@@ -654,6 +719,9 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                 client.close()
             if core:
                 core.close(time.monotonic() + 5)
+            if startup:
+                for log in gate.glob('*.jsonl'):
+                    shutil.copy2(log, out / log.name)
             for log in runtime.root.glob('*.log'):
                 shutil.copy2(log, out / log.name)
             (out / 'evidence.json').write_text(json.dumps(result, indent=2) + '\n')
@@ -665,7 +733,11 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--proxy']:
+        from native_module_proxy import module_proxy
+        raise SystemExit(module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:], pause_launcher=True))
     parser = argparse.ArgumentParser()
+    parser.add_argument('--startup', action='store_true')
     parser.add_argument('--build', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--density', action='store_true')
@@ -680,6 +752,9 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.startup:
+        run(build, directory, 'slate', 'dark', editor='launcher', startup=True)
+        raise SystemExit(0)
     if args.density:
         for palette in ('slate', 'dune', 'grove', 'ink'):
             for appearance in ('light', 'dark'):

@@ -38,7 +38,7 @@ def terminate(child):
             child.wait(timeout=.7)
 
 
-def module_proxy(real, directory, arguments, *, record_end_config=False, record_core_reply=False):
+def module_proxy(real, directory, arguments, *, record_end_config=False, record_core_reply=False, pause_launcher=False):
     """Relay both pipes verbatim; optionally record config-END headers and directed replies."""
     from contextlib import ExitStack
 
@@ -61,7 +61,8 @@ def module_proxy(real, directory, arguments, *, record_end_config=False, record_
 
     signal.signal(signal.SIGTERM, stopped)
     # Each direction has a fixed 1 MiB relay/parser cap. Never reorder, modify,
-    # replay or generate module commands, including during shutdown.
+    # replay or rewrite module commands. Only the launcher fixture adds
+    # one fixed Echo fence, behind the last forwarded row on this pipe.
     channels = {from_child: [outgoing, bytearray(), bytearray(), 'out', False],
                 incoming: [to_child, bytearray(), bytearray(), 'in', False]}
     recorded = 0
@@ -72,10 +73,27 @@ def module_proxy(real, directory, arguments, *, record_end_config=False, record_
             log = logs.enter_context((root / ('module-' + token + '.jsonl')).open('w', buffering=1))
             end_log = logs.enter_context((root / ('end-config-' + token + '.jsonl')).open(
                 'w', buffering=1)) if record_end_config else None
+            sessions = 0
+            stop_at = deadline = None
             while channels:
+                if stop_at == 0:
+                    if deadline is None:
+                        deadline = time.monotonic() + 12
+                        while not (root / 'watching').exists():
+                            assert time.monotonic() < deadline
+                            time.sleep(.01)
+                        echo = b'Echo launcher-before-session'
+                        fence = struct.pack('@LL', 0, len(echo)) + echo + struct.pack('@L', 1)
+                        channels[from_child][1][:0] = fence
+                        stop_at = len(fence)
+                    if (root / 'release').exists():
+                        stop_at = None
+                    else:
+                        assert time.monotonic() < deadline
                 readers = [fd for fd, (_, pending, _, _, eof) in channels.items()
-                           if not eof and len(pending) < 1024 * 1024 - 65536]
-                writers = [v[0] for v in channels.values() if v[1]]
+                           if not eof and not (fd == from_child and stop_at is not None)
+                           and len(pending) < 1024 * 1024 - 65536]
+                writers = [v[0] for v in channels.values() if v[1] and not (v[0] == outgoing and stop_at == 0)]
                 ready, writable, _ = select.select(readers, writers, [], .05)
                 for fd in ready:
                     target, pending, parsing, direction, _ = channels[fd]
@@ -83,7 +101,8 @@ def module_proxy(real, directory, arguments, *, record_end_config=False, record_
                     if not data:
                         channels[fd][4] = True
                         continue
-                    pending.extend(data)
+                    if not pause_launcher or direction != 'out':
+                        pending.extend(data)
                     parsing.extend(data)
                     assert len(parsing) <= 1024 * 1024
                     while True:
@@ -114,6 +133,14 @@ def module_proxy(real, directory, arguments, *, record_end_config=False, record_
                                     if kind in (1 << 18, 1 << 22) or
                                     (record_core_reply and kind == ((1 << 31) | (1 << 10)))
                                     else None)
+                        if pause_launcher and direction == 'out':
+                            # Hold complete packets so a split read cannot
+                            # leak any part of the final Session command.
+                            if text.endswith(b'"Session" Popup SlateSession'):
+                                sessions += 1
+                                if sessions == 2:
+                                    stop_at = len(pending)
+                            pending.extend(parsing[:length])
                         del parsing[:length]
                         if end_log is not None and direction == 'in' and kind == 1 << 19:
                             row = json.dumps({'time': time.monotonic(), 'kind': kind}) + '\n'
@@ -129,7 +156,13 @@ def module_proxy(real, directory, arguments, *, record_end_config=False, record_
                             log.write(row)
                 for target in writable:
                     pending = next(v[1] for v in channels.values() if v[0] == target)
-                    del pending[:os.write(target, pending)]
+                    if target == outgoing and stop_at is not None:
+                        if stop_at:
+                            count = os.write(target, pending[:stop_at])
+                            stop_at -= count
+                            del pending[:count]
+                    else:
+                        del pending[:os.write(target, pending)]
                 # Preserve the final partial write before propagating EOF.
                 # Closing a relay endpoint releases the opposite reader too.
                 for fd, values in list(channels.items()):

@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Launcher startup](THEME-PUBLICATION-2026-12-26.md) covers Session during discovery and reopening after publication.
+
 - [Launcher spacing and opacity](THEME-DENSITY-2026-12-26.md) covers 32 settled profiles and an early startup finding.
 
 - [Scaled menus](THEME-SCALE-2026-12-26.md) compares eight theme variants across four monitor scales.

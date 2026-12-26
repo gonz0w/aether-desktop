@@ -80,6 +80,35 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## RETENTION-01 — inspect session history limits
+
+The Desktop lead owns [#71](https://github.com/gonz0w/aether-desktop/issues/71)
+and [#62](https://github.com/gonz0w/aether-desktop/issues/62) on
+`codex/71-history-limits` from `fa027ba4b`. A person managing
+history needs to see the observed item, combined byte and retention
+window limits, understand pin expiry and distinguish session history
+from the live selection. F11 opens read-only limits on a ready page.
+Escape returns to that page, filter and focused reference. Preserve
+unavailable states, stale action refusal and capture defaults. No OS
+edits, login, provider changes or Aether trial.
+
+Require generated Form tests, help walkthrough, local checks and
+separate review. Run the shared offline Linux clipboard checkpoint
+with PR542–544 including keyboard, accessibility, screenshots and Go
+checks. The Desktop lead owns one disposable offline test container
+(up to 3 GiB writable scratch) and `builddir/clipboard71` in this
+worktree (up to 64 MiB for logs and captures). Remove the container
+after export, retain compact evidence through review and preserve
+other labs. Host free space exceeded 590 GiB before setup. Keep the
+installed checks and real lock qualification open pending
+[Aether #465](https://github.com/gonz0w/Aether/issues/465).
+
+The [shared Linux checkpoint](verification/CLIPBOARD-HISTORY-2026-12-25.md)
+passed all three profiles including enlarged text, direct AT-SPI
+checks, mixed-format actions, five Go race packages and both manual
+renders. The lead retained compact receipts and removed the test
+container. Desktop #62 and #71 remain open for installed integration.
+
 ## RETENTION-01 — check clipboard pages against owner limits
 
 The Desktop lead owns [#71](https://github.com/gonz0w/aether-desktop/issues/71)

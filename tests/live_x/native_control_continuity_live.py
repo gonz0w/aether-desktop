@@ -570,6 +570,31 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         wait_for_predicate('filtered clipboard focus', lambda: view.within(target),
             time.monotonic() + 4, process=core)
         result['controls'].append(assistive.record(CLIPBOARD_TITLE))
+        if capture and key == 'F6':
+            result['text_capture' if count else 'empty_capture'] = capture()
+        if key == 'F6' and not count:
+            view.key('F11')
+            limits = assistive.wait(CLIPBOARD_TITLE, lambda current:
+                any(n.get_name() == 'Back (Esc)' for n in current[2]))
+            labels = {n.get_name() for n in limits[2]}
+            assert {'History slots: 32', 'Bytes per item across all formats: 32768',
+                    'Total payload bytes: 1048576',
+                    'Maximum retention window: 10 minutes'} <= labels, labels
+            assert not any(n.get_role() == assistive.Atspi.Role.LIST for n in limits[2])
+            target = view.wait(CLIPBOARD_TITLE)
+            wait_for_predicate('history limits focus', lambda: view.within(target),
+                time.monotonic() + 4, process=core)
+            result['controls'].append(assistive.record(CLIPBOARD_TITLE))
+            if capture:
+                result['limits_capture'] = capture()
+            view.key('Escape')
+            assistive.wait(CLIPBOARD_TITLE, lambda current:
+                any(n.get_name().startswith('PNG filter.') for n in current[2]))
+            target = view.wait(CLIPBOARD_TITLE)
+            wait_for_predicate('return from history limits', lambda: view.within(target),
+                time.monotonic() + 4, process=core)
+    assert clipboard_rows(assistive) == listing['rows'], 'filter reset changed the displayed row'
+    assert page()['items'] == metadata['items'], 'filters or history limits changed items'
     # Pages advance through configured slots, not the number of live items.
     # The second page is empty but still a genuine supported page.
     view.key('F2')
@@ -726,6 +751,7 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         view.named(CLIPBOARD_TITLE) is None and view.focus() == caller,
         time.monotonic() + 5, process=core)
     evidence['checks'].extend(['real native clipboard metadata captured and named',
+        'text and empty PNG filters, limits, return and reset',
         'configured-slot next/previous page with empty page',
         'exact-reference pin/unpin/remove and stale-reference refusal',
         'clear confirmation cancellation/commit',

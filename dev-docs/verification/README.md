@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Short-screen launcher navigation](THEME-SHORT-2026-12-26.md) checks More, localized application names, fallback and Session access.
+
 - [Populated launchers](THEME-POPULATED-2026-12-26.md) check 20 and 21 applications and 32 paged profiles.
 
 - [Launcher startup](THEME-PUBLICATION-2026-12-26.md) covers Session during discovery and reopening after publication.

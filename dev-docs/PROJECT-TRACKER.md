@@ -80,6 +80,41 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — short screens and localized application labels
+
+Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-short-localized` from `56d8bcd5e`. A keyboard user must
+reach the last applications on a short screen, recognize longer translated
+labels, dismiss, reopen and retain action identity. Exercise the shipped
+launcher with private localized entries, flat and paged lists, More,
+scale, contrast and screen bounds. Use only inert test targets in the
+private fixture. Preserve bindings, ordering, fallback and user state.
+Require affected Linux Xvfb checks, representative render inspection,
+static gates and separate review. Exclude OS changes, guest, real user
+applications, physical input and full catalog or release qualification.
+
+Lead owns offline `desktop75-short` for 45 minutes through evidence
+export with two CPUs, 3 GiB RAM and 4 GiB scratch. Bound local receipts
+in `builddir/theme75/short` to 64 MiB through review (679 GiB free).
+Retain selected frames and hashes. Probe representative endpoints first,
+then one combined checkpoint. Allow up to four diagnosed fixture or
+defect corrections. Preserve failures and stop on repeated unexplained
+results. Keep related tests, repairs and evidence together in one PR.
+
+Endpoint probes passed. Use a 1600 × 600 fixture with one XDG
+language per palette and appearance pair at each of four scales.
+Check both list sizes in all 32 profiles, compare Session directly
+and via More, and exercise only fixture-owned markers for applications
+01, 10 (fallback), 20 and 21. Include the populated and startup
+regressions at the shared checkpoint.
+
+[64 short-screen cases](verification/THEME-SHORT-2026-12-26.md) passed
+with 128 private selections and 32 Session comparisons. The large-display
+and startup checks also passed. The launcher manual now describes More
+and application page links. Keep #75 open for narrow screens, additional
+scripts and states, physical and assistive input and installed acceptance.
+Full translation work remains under #80. No new OS dependency.
+
 ## THEME-01 — populated application launchers
 
 Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
@@ -110,9 +145,8 @@ samples. Stop on failure without another matrix.
 
 The [revised matrix](verification/THEME-POPULATED-2026-12-26.md)
 passed the 20-entry control and all 32 paged profiles. No launch
-marker, saved state or unexpected observer X errors. Keep #75 open
-for short-screen continuation, longer localized names, remaining
-interaction states and installed acceptance. No OS dependency found.
+marker, saved state or unexpected observer X errors. See the short-screen and
+localized-name follow-up above for the next checkpoint.
 
 ## THEME-01 — selection paint at fractional scales
 

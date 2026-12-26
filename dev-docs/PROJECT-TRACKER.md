@@ -1447,6 +1447,15 @@ The [board](https://github.com/users/gonz0w/projects/6) groups this intake
 after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
 delivery scope through the release manifest and gate at selection.
 
+## Maintenance — Temper d1386e3
+
+The owner selected [issue #547](https://github.com/gonz0w/aether-desktop/issues/547).
+The Temper lead owns the isolated maintenance branch. Keep the Desktop
+execution order, test commands, native checkpoints and all existing holds.
+Verify the pinned bundle, [test log retention](../tools/temper/RETENTION.md),
+all portable suites and failure paths. Require separate review, signed
+commits, author sign-off and maintainer merge approval.
+
 ## Maintenance — Temper d1c4200
 
 Cam selected this guidance update. The Temper lead owns

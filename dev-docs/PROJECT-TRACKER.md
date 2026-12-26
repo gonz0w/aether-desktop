@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — disposable palette callback
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-disposable-palette-worker` from `cd2bcb9b2`. Pass the
+bounded event through a disposable Linux worker running fixed Lua and
+verify the existing validation path. Check one active job, framing,
+deadline, cancellation, reload and process cleanup. Require focused
+Linux process and policy tests, static checks and separate review.
+No user scripts, engine selection, installed changes, automatic startup
+or OS work. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+retains native enforcement.
+
+The lead owns offline Linux lab `desktop50-disposable` (two CPUs, 3 GiB
+RAM, 4 GiB scratch) and `builddir/lua50/disposable` logs (8 MiB, 702 GiB
+free). Retain compact evidence through review and retire the lab after
+export. Allow one focused checkpoint and two diagnosed corrections.
+Stop on repeated unexplained failure.
+
+The [Linux exercise](verification/LUA-DISPOSABLE-2026-12-26.md) passed
+ten host tests with race detection. A fixed Lua worker produced three
+validated palette proposals. Cancellation and replacement suppressed late
+delivery and the supervisor reaped interrupted peers. Next check parser
+limits and instruction exhaustion across protected calls before engine
+selection. No worker is installed.
+
 ## LUA-01 — validate one palette proposal per script callback
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

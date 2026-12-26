@@ -11,7 +11,8 @@ import (
 	"strconv"
 )
 
-const paletteMessageLimit = 256
+// PaletteMessageLimit bounds each direction of the one-shot exchange.
+const PaletteMessageLimit = 256
 
 var (
 	ErrPaletteBusy    = errors.New("palette callback already pending")
@@ -74,7 +75,7 @@ func (p *PaletteWorker) Begin(s Snapshot) (*PaletteTicket, []byte, error) {
 		event[key] = value
 	}
 	data, err := json.Marshal(event)
-	if err != nil || len(data) > paletteMessageLimit {
+	if err != nil || len(data) > PaletteMessageLimit {
 		return nil, nil, errors.New("invalid palette event")
 	}
 	p.sequence++
@@ -99,7 +100,7 @@ func (p *PaletteWorker) Finish(ticket *PaletteTicket, data []byte) (Values, erro
 	if !p.Cancel(ticket) {
 		return nil, ErrPaletteRetired
 	}
-	if len(data) > paletteMessageLimit {
+	if len(data) > PaletteMessageLimit {
 		return nil, ErrPaletteReply
 	}
 	decoded, err := DecodeJSON(data)

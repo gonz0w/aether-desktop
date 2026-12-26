@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Disposable Lua worker](LUA-DISPOSABLE-2026-12-26.md) covers real palette callbacks, cancellation and cleanup on Linux.
+
 - [Palette proposal validation](LUA-PALETTE-2026-12-26.md) covers cancellation, stale replies and settings IPC.
 
 - [Lua callback budgets](LUA-BUDGET-2026-12-26.md) covers instruction stops, memory limits and recovery.

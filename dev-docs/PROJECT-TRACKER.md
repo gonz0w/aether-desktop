@@ -80,6 +80,32 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — compare isolated engines on a settings callback
+
+After the clipboard checkpoint, the Desktop lead owns
+[#50](https://github.com/gonz0w/aether-desktop/issues/50) on
+`codex/50-isolated-lua-comparison` from `2940aae31`. Run the same
+non-sensitive synthetic settings policy in standalone official Lua
+and Shopify/go-lua probes. Compare exact opaque IDs, library and
+coroutine support, compile-only loading, host-call limits and failure
+recovery. Record pinned inputs, measured results, gaps, static checks
+and separate review. No production engine selection, installation,
+real IPC, clipboard access, untrusted scripts or OS work.
+
+The lead owns disposable offline Linux lab `desktop50-lua` with two
+CPUs, 3 GiB RAM and 4 GiB scratch. Over 700 GiB free. Use isolated
+downloads and compact logs under `builddir/lua50` within 128 MiB.
+Keep receipts through review and retire the lab after export. Allow
+one comparison and up to two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+The [Linux comparison](verification/LUA-ENGINES-2026-12-26.md) ran ten
+fresh processes per engine. Both preserved opaque IDs and recovered
+from callback failure. Only official Lua completed yield and resume.
+RSS remains unresolved. Keep the production choice open and next test
+instruction and memory exhaustion in isolation. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+tracks OS enforcement. Neither probe joins the shipped build.
+
 ## CLIPBOARD-01 — verify pending actions in the native panel
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

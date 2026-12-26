@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Populated launchers](THEME-POPULATED-2026-12-26.md) check 20 and 21 applications and 32 paged profiles.
+
 - [Launcher startup](THEME-PUBLICATION-2026-12-26.md) covers Session during discovery and reopening after publication.
 
 - [Launcher spacing and opacity](THEME-DENSITY-2026-12-26.md) covers 32 settled profiles and an early startup finding.

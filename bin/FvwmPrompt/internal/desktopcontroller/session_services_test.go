@@ -889,3 +889,66 @@ func TestProviderReplyRechecksOrdinaryCapAfterRemovingSettings(t *testing.T) {
 		t.Fatal("oversized remaining diagnostic was retained", string(encoded))
 	}
 }
+
+func TestSessionNoticeTarget(t *testing.T) {
+	t.Setenv(sessionservice.SocketEnvironment, "")
+	for _, change := range []string{"next-id", "recovered", "new-login", "endpoint-lost", "before-redraw"} {
+		t.Run(change, func(t *testing.T) {
+			d, commands := fixture(t)
+			s := sessionSnapshot()
+			s.Config.Notifications = "external"
+			s.Items[3].Operation = strings.Repeat("e", 32)
+			d.adoptSession(s)
+			d.session.lastNotification = 7
+			d.session.view = &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			if err := d.showSession(); err != nil {
+				t.Fatal(err)
+			}
+			old := *d.session.view
+			callback := d.instance + " " + old.token + " " + old.frame + " close-notification"
+			before := len(*commands)
+			s.Operation = strings.Repeat("f", 32)
+			d.adoptSession(s)
+			if err := d.showSession(); err != nil || len(*commands) != before || d.session.view.frame != old.frame {
+				t.Fatal("unrelated session operation disturbed focus")
+			}
+			switch change {
+			case "endpoint-lost":
+				d.applySessionPolicy()
+				if d.session.lastNotification != 0 || strings.Contains(literalCommands(t, (*commands)[before:]), "Close own notice") {
+					t.Fatal("close survived missing owner")
+				}
+				return
+			case "recovered", "new-login":
+				if change == "recovered" {
+					s.Items[3].Operation = strings.Repeat("1", 32)
+				} else {
+					s.Generation = strings.Repeat("2", 32)
+				}
+				d.adoptSession(s)
+				if d.session.lastNotification != 0 {
+					t.Fatal("old ID crossed an ownership change")
+				}
+				d.session.lastNotification = 7 // A new send reused the same numeric ID.
+			default:
+				d.session.lastNotification = 8
+			}
+			if change != "before-redraw" {
+				if err := d.showSession(); err != nil || d.session.view.frame == old.frame {
+					t.Fatal("old panel still addresses a different notice")
+				}
+			}
+			queued := len(d.queue)
+			if err := d.sessionPanelControl(callback); err == nil || len(d.queue) != queued || d.session.work != nil {
+				t.Fatal("stale close submitted")
+			}
+			if err := d.showSession(); err != nil {
+				t.Fatal(err)
+			}
+			current := d.session.view
+			if err := d.sessionPanelControl(d.instance + " " + current.token + " " + current.frame + " close-notification"); err != nil || len(d.queue) != queued+1 || d.session.work == nil || d.session.work.verb != "close" {
+				t.Fatalf("current close did not queue exactly once: %v", err)
+			}
+		})
+	}
+}

@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — bind Close own notice to the observed notification
+
+The Desktop lead continues [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+on `codex/77-notification-lifetime` from `f4fac8662`. A person pressing F7
+should close only the notice offered by that panel. Reject delayed input
+after a change of target. Retire old controls even if the panel missed a
+failed probe before same-server recovery. Preserve focus across identical
+observations and retain independent power status. Keep the wire shape,
+login policy, OS and installed selection unchanged. Power discovery is
+tracked separately in [Aether #468](https://github.com/gonz0w/Aether/issues/468).
+
+Require focused owner and panel regressions, help walkthrough, affected
+compilation, static checks and independent review. Queue live keyboard,
+bus replacement and rendering with PR546 at the session checkpoint.
+
+The retained `session_notice_target` fixtures reproduced a repeated
+server identity after recovery, stale controls across ID and login
+changes, a missing endpoint and a close queued before redraw. After
+the fix, stale callbacks queue nothing and the current callback queues
+one close. Healthy refresh keeps the original control. Both focused Go
+packages, vet, fvwmsession and fvwmdesktop builds and repository checks
+passed on the development host. Source walkthrough covered F6, F7 and
+recovery. Installed acceptance remains open.
+
 ## SESSION-02 — keep failed probes out of notification status
 
 The Desktop lead selected [#77](https://github.com/gonz0w/aether-desktop/issues/77)

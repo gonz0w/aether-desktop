@@ -18,7 +18,20 @@ import (
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 )
 
+type noticeTarget struct {
+	session, server string
+	id              uint32
+}
+
+func (s *sessionControl) noticeTarget() noticeTarget {
+	if s.snapshot == nil || s.lastNotification == 0 {
+		return noticeTarget{}
+	}
+	return noticeTarget{s.snapshot.Generation, s.snapshot.Items[3].Operation, s.lastNotification}
+}
+
 type sessionView struct {
+	notice       noticeTarget
 	token, frame string
 	projection   string
 	deadline     time.Time
@@ -97,6 +110,7 @@ func (d *Controller) applySessionPolicy() {
 	d.session.configure = true
 	if os.Getenv(sessionservice.SocketEnvironment) == "" {
 		d.session.snapshot = nil
+		d.session.lastNotification = 0
 		d.session.message = "Preferences saved; live session owner unavailable."
 		if d.session.view != nil {
 			d.showSession()
@@ -349,18 +363,19 @@ func (d *Controller) showSession() error {
 	if d.session.logout != nil {
 		handoff = d.session.logout.handoff
 	}
-	projection := strings.Join(lines, "\n") + fmt.Sprintf("\ncontrols:%t:%t:%t:%s", d.session.lastNotification != 0, active, handoff, d.sessionControlsIdentity())
-	if v.projection == projection {
+	notice := d.session.noticeTarget()
+	projection := strings.Join(lines, "\n") + fmt.Sprintf("\ncontrols:%t:%t:%s", active, handoff, d.sessionControlsIdentity())
+	if v.projection == projection && v.notice == notice {
 		return d.fatal
 	}
 	// Exactly one Form alias belongs to this view. Retire it on a changed
 	// projection, and retain it across identical polling observations so
 	// native focus and in-flight input cannot churn every500milliseconds.
-	v.projection, v.frame = projection, newID(8)
+	v.projection, v.frame, v.notice = projection, newID(8), notice
 	prefix := "SendToModule FvwmDesktop session-control " + d.instance + " " + v.token + " " + v.frame + " "
 	lines = append(lines, "Line expand", `Button quit "Close" ^[`, "Command "+prefix+"close", `Button continue "Refresh" F5`, "Command "+prefix+"refresh", `Button continue "Settings" F2`, "Command "+prefix+"settings")
 	lines = append(lines, "Line expand", `Button continue "Test notification" F6`, "Command "+prefix+"test")
-	if d.session.lastNotification != 0 {
+	if notice.id != 0 {
 		lines = append(lines, `Button continue "Close own notice" F7`, "Command "+prefix+"close-notification")
 	}
 	lines = append(lines, "Line expand")
@@ -435,6 +450,10 @@ func (d *Controller) sessionPanelControl(argument string) error {
 			return d.fatal
 		}
 	case "close-notification":
+		// A new result may arrive before the panel has been redrawn.
+		if v.notice.id == 0 || v.notice != d.session.noticeTarget() {
+			return errors.New("Session panel is stale; reopen it")
+		}
 		return d.startSessionRequest("close", nil)
 	case "logout":
 		return d.handle("confirm", "logout")

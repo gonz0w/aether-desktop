@@ -14,20 +14,20 @@ lint:
 	sh -n .githooks/pre-commit
 
 test:
-	python3 -m unittest discover -s tools/maintenance/tests -v
-	python3 tests/test_profile_report.py
-	python3 tests/test_session_observer.py
-	python3 tests/test_session_kernel.py
-	python3 tests/test_session_gc.py
-	python3 tests/test_session_x_errors.py
-	python3 tests/test_desktop_session_observation.py
-	python3 tests/test_session_workload.py
-	python3 tests/test_contrast_fixture_cli.py
-	python3 tests/test_native_gate.py
-	python3 tests/test_ci_assets.py
-	python3 tests/test_qemu_storage.py
-	python3 tests/test_ci_png.py
-	python3 tests/test_go_sdk_recipe.py
+	python3 -B tools/temper/run_retained.py maintenance -- python3 -m unittest discover -s tools/maintenance/tests -v
+	python3 -B tools/temper/run_retained.py test_profile_report -- python3 tests/test_profile_report.py
+	python3 -B tools/temper/run_retained.py test_session_observer -- python3 tests/test_session_observer.py
+	python3 -B tools/temper/run_retained.py test_session_kernel -- python3 tests/test_session_kernel.py
+	python3 -B tools/temper/run_retained.py test_session_gc -- python3 tests/test_session_gc.py
+	python3 -B tools/temper/run_retained.py test_session_x_errors -- python3 tests/test_session_x_errors.py
+	python3 -B tools/temper/run_retained.py test_desktop_session_observation -- python3 tests/test_desktop_session_observation.py
+	python3 -B tools/temper/run_retained.py test_session_workload -- python3 tests/test_session_workload.py
+	python3 -B tools/temper/run_retained.py test_contrast_fixture_cli -- python3 tests/test_contrast_fixture_cli.py
+	python3 -B tools/temper/run_retained.py test_native_gate -- python3 tests/test_native_gate.py
+	python3 -B tools/temper/run_retained.py test_ci_assets -- python3 tests/test_ci_assets.py
+	python3 -B tools/temper/run_retained.py test_qemu_storage -- python3 tests/test_qemu_storage.py
+	python3 -B tools/temper/run_retained.py test_ci_png -- python3 tests/test_ci_png.py
+	python3 -B tools/temper/run_retained.py test_go_sdk_recipe -- python3 tests/test_go_sdk_recipe.py
 
 verify: check lint test
 

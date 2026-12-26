@@ -80,6 +80,22 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — review engine maintenance and the worker boundary
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-engine-maintenance` from `62d92eb56`. Reconcile official
+Lua's published corrections with the tested worker, check Shopify's
+maintenance baseline and recommend the next qualification target. Require
+upstream source and link checks, static checks and independent review.
+No production engine selection, native embedding, installed changes,
+runtime tests or OS work. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+tracks process controls.
+
+The [maintenance review](verification/LUA-MAINTENANCE-2026-12-26.md) traced
+all twelve upstream corrections. Next compare official Lua `febad3d25596`
+with the existing Shopify control in an isolated test build. The archive
+results do not qualify the new revision. Keep #50 open.
+
 ## LUA-01 — compare official Lua through the palette worker
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

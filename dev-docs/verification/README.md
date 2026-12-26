@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Linux theme and accessibility matrix](THEME-LINUX-2026-12-26.md) covers native controls, Session feedback and high contrast across all palettes.
+
 - [Readable controls and search results](THEME-READABLE-2026-12-26.md) verifies all four follow-ups from the control walkthrough.
 
 - [Native control states](THEME-CONTROLS-2026-12-26.md) pairs keyboard and AT-SPI observations with 45 captures.

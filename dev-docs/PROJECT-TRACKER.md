@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — Linux theme and accessibility matrix
+
+Desktop lead owns #75's Linux checkpoint on #606. Verify keyboard
+and assistive access to the native surfaces across all four palettes,
+both modes, densities and transparency settings. Include unavailable
+service feedback, focus return, real target bounds and rendered role
+contrast. Reuse accepted menu, scale, asset and preferences evidence.
+No real service action, guest, OS or installed selection changes.
+Review captures, static checks and independent signed-head review
+gate the PR. Keep unavailable services and hardware separate.
+
+Lead owns offline Linux lab `desktop75-matrix` (45 minutes, 4 GiB
+scratch, remove after export), plus `builddir/theme75/linux-matrix`
+(128 MiB through review, 675 GiB free). Probe endpoints and then run
+one shared matrix. Allow four diagnosed fixture or defect corrections.
+Preserve failures and stop on repeated unexplained results.
+
+[All 48 Linux cases passed](verification/THEME-LINUX-2026-12-26.md)
+after correcting the private module path and waiting for the final
+Session status. Review caught four blank menu highlights. Excluding
+border pixels and repeating those four cases cleared the finding.
+Keep #75 open for shortened service messages,
+high contrast disabled cues, Picom, screen reader and physical review.
+No new OS dependency surfaced.
+
 ## THEME-01 — readable controls and search results
 
 Desktop lead owns #75's four fixes from #605 in one PR. Keyboard

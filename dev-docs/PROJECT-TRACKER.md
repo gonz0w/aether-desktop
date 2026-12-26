@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LOCK-01 — verify manual Lock replies and retries
+
+The Desktop lead owns [#225](https://github.com/gonz0w/aether-desktop/issues/225)
+and [#77](https://github.com/gonz0w/aether-desktop/issues/77) on
+`codex/225-lock-observation` from `ddbff1e9f`. Bind a successful start to
+the admitted attempt. After a lost reply, require a fresh owner observation
+before retry from the menu, command or API. Preserve unrelated capabilities,
+later startup observations and the suspend refusal. Require focused Go
+regressions, incremental builds, static checks, help and separate review.
+Queue live UI and race coverage for the next shared checkpoint. Leave
+[Aether #465](https://github.com/gonz0w/Aether/issues/465), installed inputs
+and protection claims unchanged.
+
+The original client accepted another attempt's running child and a
+premature startup callback. A lost reply left Lock enabled and the
+command submitted again. Both regressions reproduced before repair.
+Twelve focused host tests passed after repair across sessionservice,
+desktopcontroller and sessionowner, including later status, explicit
+recovery and owner-side child exit checks. A clipboard token update
+cannot clear uncertainty. Offline Go vet and both affected command
+builds passed. No live locker or Aether qualification.
+
 ## CLIPBOARD-01 — verify the focused item across native Form changes
 
 The Desktop lead owns [#62](https://github.com/gonz0w/aether-desktop/issues/62)

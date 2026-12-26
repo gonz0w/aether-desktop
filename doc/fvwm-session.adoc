@@ -178,7 +178,11 @@ and notification providers have independent failure state.
 
 The FVWM session does not start a locker when the desktop is idle. Display
 blanking does not establish that the desktop is protected. Manual Lock is
-an explicit request and cannot confirm protection.
+an explicit request and cannot confirm protection. If its reply is lost or
+inconsistent, use Refresh in Session and services to obtain a fresh owner
+observation before explicitly retrying. The request is never replayed
+automatically. A running locker or startup callback does not establish
+protection.
 
 Manual Lock looks for xlock, then slock. On Linux, if both are absent,
 the session parent also looks for xsecurelock. It starts only the selected

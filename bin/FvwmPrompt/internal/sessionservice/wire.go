@@ -198,7 +198,11 @@ func (r Reply) matchesResult(m RequestMessage) bool {
 	case "close":
 		return r.Outcome == "closed" && r.NotificationID == m.NotificationID && r.Status.notificationsReady()
 	case "lock":
-		return r.Outcome == "started" && r.Status.Locker.State == "running"
+		// The owner binds this attempt before launch. Startup callbacks
+		// are observed separately, after the start reply is assembled.
+		l := r.Status.Locker
+		return r.Outcome == "started" && l.State == "running" &&
+			l.Generation == r.Operation && !l.StartupAcknowledged
 	case "power-probe":
 		return r.Outcome == r.Status.Power.State && (r.Outcome == "ready" || r.Outcome == "unavailable" || r.Outcome == "failed")
 	case "poweroff", "reboot":

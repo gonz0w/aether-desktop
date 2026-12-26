@@ -272,3 +272,44 @@ func TestPowerPanelShowsFullOutcomeAndReprobeHint(t *testing.T) {
 		}
 	}
 }
+
+func TestLostLockNeedsOwnerObservation(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	d.session.work = &sessionWork{verb: "lock"}
+	d.finishSessionRequest(job{err: errors.New("lost reply")})
+	// Clipboard discovery only advances the token in the cached inventory.
+	next := *d.session.snapshot
+	next.Operation = strings.Repeat("e", 32)
+	d.adoptSession(next)
+	if row := d.sessionMenu().Rows[2]; row[1] != "Greyed" || !strings.Contains(row[0], "Refresh") {
+		t.Error("offered stale retry", row)
+	}
+	if !d.sessionAction("poweroff").allowed || d.sessionAction("suspend").allowed {
+		t.Fatal("lost reply changed independent power policy")
+	}
+	d.lock()
+	if d.session.work != nil || len(d.queue) != 0 {
+		t.Fatal("command retried with uncertain owner state")
+	}
+	if r := d.startSessionOperation("lock", values{"generation": d.generation}); code(r) != "operation_unavailable" || d.session.work != nil {
+		t.Fatal("API retried with uncertain owner state", r)
+	}
+	d.session.work = &sessionWork{verb: "status"}
+	d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: sessionSnapshot(), Outcome: "ready"}})
+	if !d.sessionAction("lock").allowed || len(d.queue) != 0 {
+		t.Fatal("refresh did not restore explicit retry or replayed Lock")
+	}
+	d.lock()
+	if d.session.work == nil || d.session.work.verb != "lock" {
+		t.Fatal("fresh observation did not permit explicit Lock")
+	}
+}
+
+func TestConfirmedLockLeavesDuplicateCheckWithOwner(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	d.session.snapshot.Locker.State = "running"
+	d.lock()
+	if d.session.work == nil || d.session.work.verb != "lock" || d.lockerPending {
+		t.Fatal("cached child prevented the owner checking for exit")
+	}
+}

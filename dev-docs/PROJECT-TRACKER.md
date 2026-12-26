@@ -80,6 +80,24 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — propose an engine and an R1 scripting boundary
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-engine-proposal` from `e0710469f`. Use the two worker
+comparisons to propose an exact engine revision, language and action
+limits, resource gates and migration scope. Check the evidence, current
+platform contract, source links and static gates. Require independent
+review. No adoption, dependency change, user interface, installed work,
+guest or OS edits. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+tracks native worker limits.
+
+The [engine proposal](decisions/LUA-ENGINE-PROPOSAL-2026-12-26.md)
+recommends Shopify `91a00493ef08` with synchronous validation only.
+Cam's choice of engine and language limits remains pending. Keep
+installed adoption blocked. Independent Desktop work can verify the
+configurable palette example and its failure cases in the isolated
+harness without changing the installed dependency set.
+
 ## LUA-01 — measure the disposable palette workers
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

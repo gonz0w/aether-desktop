@@ -9,10 +9,10 @@
   },
   "grove": {
     "dark": {"background":"#1c2823", "surface":"#24322a", "raised":"#304035", "text":"#e6eee3", "muted":"#aebfac", "border":"#637a64", "accent":"#a4c598", "on_accent":"#19271c"},
-    "light": {"background":"#e2e9db", "surface":"#f6f8ef", "raised":"#e7efdf", "text":"#2d3b2b", "muted":"#62735a", "border":"#91a485", "accent":"#486c3d", "on_accent":"#ffffff"}
+    "light": {"background":"#e2e9db", "surface":"#f6f8ef", "raised":"#e7efdf", "text":"#2d3b2b", "muted":"#5b6b54", "border":"#91a485", "accent":"#486c3d", "on_accent":"#ffffff"}
   },
   "ink": {
     "dark": {"background":"#19212f", "surface":"#222d3d", "raised":"#2d3b51", "text":"#e7edf8", "muted":"#adbdd4", "border":"#5d7394", "accent":"#9ebded", "on_accent":"#172337"},
-    "light": {"background":"#e2e8f2", "surface":"#f7f9fd", "raised":"#e8eef9", "text":"#293a54", "muted":"#60728d", "border":"#93a7c2", "accent":"#3d5f98", "on_accent":"#ffffff"}
+    "light": {"background":"#e2e8f2", "surface":"#f7f9fd", "raised":"#e8eef9", "text":"#293a54", "muted":"#586982", "border":"#93a7c2", "accent":"#3d5f98", "on_accent":"#ffffff"}
   }
 }

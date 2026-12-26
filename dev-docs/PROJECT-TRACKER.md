@@ -80,6 +80,36 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — shared provider checks for PR557–560
+
+The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+and [#225](https://github.com/gonz0w/aether-desktop/issues/225) on
+`codex/77-session-provider-checkpoint` from `6fbeffb2d`. Check the
+existing fake native commands, lock, private login1 bus, three nested X
+profiles, focused race cases and rendered help. Inspect captures and
+require separate review. No real power, physical protection, installed
+changes or guest. Keep broader acceptance open.
+
+The lead owns one disposable offline Linux lab `desktop77-provider`
+with two CPUs, 3 GiB RAM and 4 GiB scratch. Over 700 GiB free. Reuse
+one build with at most two diagnosed corrections. Stop on repeated
+unexplained failures. Retain compact logs and captures up to 64 MiB
+in `builddir/provider77` through review. Retire only this lab after export.
+
+The initial six groups passed their assertions but logged seven
+FvwmMFL lock refusals including one on Restart. The provider driver
+omitted PR552's staged module selection. Reuse that selection and its
+log check for this driver only. Repeat with unchanged binaries, then
+check the unstaged fallback with the native fixture. Keep both sets
+of receipts and leave production startup unchanged.
+
+The [provider checkpoint](verification/SESSION-PROVIDERS-2026-12-26.md)
+passed all 19 cases with no lock failures after correction. Three
+fallback cases passed. All ten binaries and 16 images matched.
+Scoped race tests and manual rendering passed. Expected-owner loss
+and F5 refusal were simulated in the controller. Installed acceptance
+remains open.
+
 ## SESSION-02 — preserve policy when Refresh is refused
 
 The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)

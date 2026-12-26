@@ -1078,8 +1078,9 @@ are bounded and use an ellipsis; identical observations retain one panel and
 its callback identity.
 
 * *Refresh* (F5) obtains owner status, or reprobes the existing address when an
-  owner is already known. Use it after a stale session request. It does not
-  create a replacement bus or automatically retry an action.
+  owner is already known. If an expected owner is unavailable, use Refresh to
+  retry the observation. A direct or external login reports no session owner.
+  Refresh does not create a replacement bus or automatically retry an action.
 * *Settings* (F2) opens the four-key saved session editor. Apply (F3) saves;
   Defaults (F2) changes only its draft; Cancel leaves preferences unchanged.
 * *Test notification* (F6) sends fixed plain text to an existing server when
@@ -1087,8 +1088,9 @@ its callback identity.
   produces a local native fallback notice.
 * *Close own notice* (F7) appears after a successful send and requests closure
   only of that remembered notification. A changed bus/server owner retires it.
-* *Probe power* (F8) rediscovers the fixed power and locker providers. It sends
-  no power action and does not create a bus or activate a service.
+* *Probe power* (F8) rediscovers the fixed power and locker providers when an
+  owner observation is available. It sends no power action and does not create
+  a bus or activate a service. Without an observation, Refresh first.
 * *Lock*, *Poweroff* and *Reboot* buttons appear when their action is request-capable.
   Poweroff and Reboot open confirmation. Suspend remains unavailable.
 * *Log out...* (F3) opens confirmation and starts cooperative logout.

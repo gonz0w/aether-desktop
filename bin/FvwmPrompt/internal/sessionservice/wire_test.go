@@ -243,3 +243,36 @@ func TestSessionBusReplyConsistency(t *testing.T) {
 		}
 	}
 }
+
+func TestPowerResultPermission(t *testing.T) {
+	generation, token := strings.Repeat("a", 32), strings.Repeat("b", 32)
+	for i, action := range []string{"poweroff", "reboot"} {
+		req := RequestMessage{Version: Version, Verb: action, Generation: generation, Operation: strings.Repeat("c", 32), ProviderGeneration: generation}
+		for _, tc := range []struct {
+			provider, permission, outcome string
+			valid                         bool
+		}{
+			{"portable", "unknown", "requested", true},
+			{"portable", "yes", "requested", false},
+			{"portable", "na", "requested", false},
+			{"login1", "yes", "requested", true},
+			{"login1", "challenge", "requested", false},
+			{"login1", "unknown", "requested", false},
+			{"login1", "no", "denied", true},
+			{"login1", "yes", "denied", true},
+		} {
+			s := resultSnapshot(generation, token, false)
+			s.Config.Power, s.Power.Provider, s.Power.State = tc.provider, tc.provider, tc.outcome
+			if tc.provider == "login1" {
+				s.Power.BusID, s.Power.ServerOwner = "fixture-system", ":1.72"
+				s.Power.Capabilities[1-i].Permission = "yes"
+			}
+			s.Power.Capabilities[i].Permission = tc.permission
+			reply := Reply{Version: Version, Generation: generation, Operation: token, Status: s, Outcome: tc.outcome}
+			got, err := checkedReply(req, reply)
+			if (err == nil) != tc.valid || !tc.valid && got.Version != 0 {
+				t.Errorf("%s %+v accepted=%v", action, tc, err == nil)
+			}
+		}
+	}
+}

@@ -80,6 +80,26 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — match power permissions to the selected action
+
+The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+and [#225](https://github.com/gonz0w/aether-desktop/issues/225) on
+`codex/77-power-permission` from `d1c53e514`. Align menu, confirmation,
+operation and owner permission checks. Reject acknowledgments inconsistent
+with the selected action and provider. Preserve denial reporting, explicit
+probe recovery and suspend refusal. Require simulated regressions, affected
+builds, static checks and separate review. Queue live Linux UI and race
+coverage with PR557. No system requests, OS changes, installed input
+changes or expansion of [Aether #468](https://github.com/gonz0w/Aether/issues/468).
+
+Before repair, simulated portable authorization enabled both actions,
+the client accepted eight contradictory acknowledgments and the login1
+fixture reported success with a challenge. Twelve focused Go tests passed
+after repair, including independent action availability, explicit denial,
+stale provider, no replay and suspend refusal. The contradictory helper
+now produces one call and an unconfirmed outcome. Offline vet and both
+affected builds passed. No live bus or power action ran.
+
 ## LOCK-01 — verify manual Lock replies and retries
 
 The Desktop lead owns [#225](https://github.com/gonz0w/aether-desktop/issues/225)

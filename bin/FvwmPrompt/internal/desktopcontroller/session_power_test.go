@@ -313,3 +313,23 @@ func TestConfirmedLockLeavesDuplicateCheckWithOwner(t *testing.T) {
 		t.Fatal("cached child prevented the owner checking for exit")
 	}
 }
+
+func TestPortablePowerRejectsClaimedAuthorization(t *testing.T) {
+	for i, action := range []string{"poweroff", "reboot"} {
+		d, _ := observedPowerFixture(t)
+		d.session.snapshot.Power.Capabilities[i].Permission = "yes"
+		if d.sessionAction(action).allowed || d.sessionMenu().Rows[3+i][1] != "Greyed" {
+			t.Error("portable provider claimed authorization", action)
+		}
+		if d.confirmSessionAction(action) == nil || d.session.confirmation != nil {
+			t.Error("offered confirmation", action)
+		}
+		r := d.startSessionOperation(action, values{"generation": d.generation})
+		if code(r) != "operation_unavailable" || d.session.work != nil || len(d.queue) != 0 {
+			t.Error("submitted inconsistent request", action, r)
+		}
+		if !d.sessionAction([]string{"reboot", "poweroff"}[i]).allowed {
+			t.Fatal("unrelated capability was lost")
+		}
+	}
+}

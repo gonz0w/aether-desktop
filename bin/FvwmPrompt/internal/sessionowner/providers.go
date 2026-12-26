@@ -195,8 +195,13 @@ func loginPower(ctx context.Context, cfg Config, observation sessionservice.Powe
 	if reply.Available && reply.State == "ready" && (reply.BusID == "" || reply.ServerOwner == "") {
 		return observation, started, errors.New("missing power provider identity")
 	}
-	if action != "" && reply.State == "requested" && (reply.BusID != observation.BusID || reply.ServerOwner != observation.ServerOwner) {
-		return observation, started, errors.New("power acknowledgment changed the pinned provider identity")
+	if reply.State == "requested" {
+		if _, allowed := result.RequestPermission(action); !allowed {
+			return observation, started, errors.New("power acknowledgment lacks matching permission")
+		}
+		if reply.BusID != observation.BusID || reply.ServerOwner != observation.ServerOwner {
+			return observation, started, errors.New("power acknowledgment changed the pinned provider identity")
+		}
 	}
 	if !reply.Available && reply.State != "unavailable" && reply.State != "failed" {
 		return observation, started, errors.New("inconsistent power provider availability")

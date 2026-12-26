@@ -50,6 +50,7 @@ type sessionControl struct {
 	work             *sessionWork
 	configure        bool
 	ownerSeen        bool
+	lockUnconfirmed  bool
 	message          string
 	lastNotification uint32
 	logout           *sessionLogout
@@ -144,6 +145,12 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 		}
 	}
 	switch verb {
+	case "lock":
+		// A previously observed child may already have exited. Leave
+		// duplicate detection to the owner when the reply was coherent.
+		if d.session.lockUnconfirmed {
+			return errors.New("Lock unavailable; refresh the session before retrying")
+		}
 	case "poweroff", "reboot":
 		if !d.sessionAction(verb).allowed {
 			return errors.New("Power capability is unavailable; refresh the provider")
@@ -188,6 +195,9 @@ func (d *Controller) finishSessionRequest(result job) {
 	reply, ok := result.result.(sessionservice.Reply)
 	valid := ok && reply.Version == sessionservice.Version && reply.Status.Validate() == nil
 	if valid {
+		// Only a full owner reply refreshes the locker. Clipboard discovery
+		// also calls adoptSession, but advances just the cached token.
+		d.session.lockUnconfirmed = false
 		d.adoptSession(reply.Status)
 	}
 	failed := result.err != nil || !valid || reply.Error != ""
@@ -202,6 +212,7 @@ func (d *Controller) finishSessionRequest(result job) {
 			// session-bus death. Retain that independent inventory/ID lease.
 			if s := d.session.snapshot; s != nil {
 				if work.verb == "lock" {
+					d.session.lockUnconfirmed = true
 					s.Locker.Detail = "Locker request outcome unconfirmed; refresh before retry."
 				} else {
 					s.Power.State = "outcome-unconfirmed"

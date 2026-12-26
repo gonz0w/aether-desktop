@@ -153,6 +153,45 @@ func TestLockerProviderIdentityAndOlderObservations(t *testing.T) {
 	}
 }
 
+func resultSnapshot(generation, token string, quiet bool) Snapshot {
+	s := Snapshot{Version: Version, Generation: generation, Operation: token, ActiveBusPolicy: "reuse",
+		Config: Config{Power: "portable", Notifications: "external", Bus: "reuse", DND: quiet},
+		Locker: LockerObservation{Generation: generation, State: "unavailable"},
+		Power:  PowerObservation{Provider: "portable", Generation: generation, State: "unavailable"}}
+	for _, action := range []string{"poweroff", "reboot", "suspend"} {
+		s.Power.Capabilities = append(s.Power.Capabilities, PowerCapability{Action: action, Permission: "unknown"})
+	}
+	for _, name := range []string{"core", "scan", "bus", "notifications", "applications"} {
+		s.Items = append(s.Items, Item{ID: name, Ownership: "borrowed", State: "ready"})
+	}
+	return s
+}
+
+func TestSessionLockReplyIdentity(t *testing.T) {
+	generation, token := strings.Repeat("a", 32), strings.Repeat("b", 32)
+	req := RequestMessage{Version: Version, Verb: "lock", Generation: generation, Operation: strings.Repeat("c", 32)}
+	s := resultSnapshot(generation, token, false)
+	s.Locker = LockerObservation{Generation: token, State: "running"}
+	reply := Reply{Version: Version, Generation: generation, Operation: token, Status: s, Outcome: "started"}
+	if _, err := checkedReply(req, reply); err != nil {
+		t.Fatal(err)
+	}
+	reply.Status.Locker.Generation = req.Operation
+	if got, err := checkedReply(req, reply); err == nil || got.Version != 0 {
+		t.Error("accepted running child from an earlier attempt")
+	}
+	reply.Status.Locker.Generation = token
+	reply.Status.Locker.Provider = "xsecurelock"
+	reply.Status.Locker.StartupAcknowledged = true
+	if got, err := checkedReply(req, reply); err == nil || got.Version != 0 {
+		t.Error("accepted later startup callback in start reply")
+	}
+	reply.Operation, reply.Status.Operation, reply.Outcome = generation, generation, "ready"
+	if _, err := checkedReply(RequestMessage{Version: Version, Verb: "status"}, reply); err != nil {
+		t.Fatal("later observation lost running child", err)
+	}
+}
+
 func TestSessionBusReplyConsistency(t *testing.T) {
 	generation, token := strings.Repeat("a", 32), strings.Repeat("b", 32)
 	for _, test := range []struct {
@@ -172,16 +211,7 @@ func TestSessionBusReplyConsistency(t *testing.T) {
 		{"close", "closed", "failed", "ready", false, false},
 	} {
 		req := RequestMessage{Version: Version, Verb: test.verb, Generation: generation, Operation: strings.Repeat("c", 32)}
-		s := Snapshot{Version: Version, Generation: generation, Operation: token, ActiveBusPolicy: "reuse",
-			Config: Config{Power: "portable", Notifications: "external", Bus: "reuse", DND: test.quiet},
-			Locker: LockerObservation{Generation: generation, State: "unavailable"},
-			Power:  PowerObservation{Provider: "portable", Generation: generation, State: "unavailable"}}
-		for _, action := range []string{"poweroff", "reboot", "suspend"} {
-			s.Power.Capabilities = append(s.Power.Capabilities, PowerCapability{Action: action, Permission: "unknown"})
-		}
-		for _, name := range []string{"core", "scan", "bus", "notifications", "applications"} {
-			s.Items = append(s.Items, Item{ID: name, Ownership: "borrowed", State: "ready"})
-		}
+		s := resultSnapshot(generation, token, test.quiet)
 		s.Items[2].State, s.Items[3].State, s.Items[3].Operation = test.bus, test.server, token
 		reply := Reply{Version: Version, Generation: generation, Operation: token, Status: s, Outcome: test.outcome}
 		if test.verb == "notify" {

@@ -163,11 +163,6 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		return state.completeProvider(job)
 	}
 
-	// An owned daemon is never replaced in this parent lifetime. A probe that
-	// completed before its Wait result cannot revive that terminal lifecycle.
-	if state.bus != nil && state.bus.ended() {
-		return state.reply("failed", "owned session bus ended or guardian ownership was lost; late adapter result discarded", 0)
-	}
 	index := 2
 	if job.request.message.Verb != "reprobe" {
 		index = 3
@@ -179,6 +174,11 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		}
 		state.adoptProbe(job.probe, ownership)
 	}
+	// An owned daemon is never replaced in this parent lifetime. A probe that
+	// completed before its Wait result cannot revive that terminal lifecycle.
+	if state.busLost {
+		return state.reply("failed", "owned session bus ended or guardian ownership was lost; late adapter result discarded", 0)
+	}
 	if job.err != nil {
 		if job.probe.BusID == "" || state.identity.BusID != job.probe.BusID {
 			state.invalidateBus(job.err.Error())
@@ -188,13 +188,24 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		}
 		return state.reply(job.outcome, job.err.Error(), 0)
 	}
-	if job.request.message.Verb == "notify" {
-		state.ids[job.result.NotificationID] = true
+	return state.finishBusSuccess(job.outcome, job.result.NotificationID)
+}
+
+// reply checks the guardian again while assembling the observation. Commit
+// ID ownership only if that final snapshot still belongs to the live bus.
+func (state *serviceState) finishBusSuccess(outcome string, id uint32) sessionservice.Reply {
+	reply := state.reply(outcome, "", id)
+	if state.busLost {
+		reply.Outcome, reply.Error, reply.NotificationID = "failed", reply.Status.Items[2].Detail, 0
+		return reply
 	}
-	if job.request.message.Verb == "close" {
-		delete(state.ids, job.request.message.NotificationID)
+	switch outcome {
+	case "sent":
+		state.ids[id] = true
+	case "closed":
+		delete(state.ids, id)
 	}
-	return state.reply(job.outcome, "", job.result.NotificationID)
+	return reply
 }
 
 func (state *serviceState) completeProvider(job serviceJob) sessionservice.Reply {

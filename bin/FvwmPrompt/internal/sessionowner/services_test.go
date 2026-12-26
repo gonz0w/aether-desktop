@@ -453,10 +453,12 @@ func TestNotificationHelperReplyBinding(t *testing.T) {
 			if state.snapshot.Items[3].State != "ready" {
 				t.Fatal("fixture did not authenticate")
 			}
-			state.ids[7] = true
 			run := func(verb string) sessionservice.Reply {
 				t.Helper()
 				message := sessionservice.RequestMessage{Version: sessionservice.Version, Verb: verb, Generation: state.snapshot.Generation, Operation: state.snapshot.Operation}
+				if verb == "notify" {
+					message.Summary = "Test"
+				}
 				if verb == "close" {
 					message.NotificationID = 7
 				}
@@ -465,6 +467,9 @@ func TestNotificationHelperReplyBinding(t *testing.T) {
 					t.Fatalf("admission: %s", reply.Error)
 				}
 				return state.complete(runServiceJob(request, cfg, state.identity, len(state.ids)))
+			}
+			if reply := run("notify"); reply.Outcome != "sent" || reply.NotificationID != 7 || !state.ids[7] {
+				t.Fatal("successful send did not register its ID")
 			}
 			initial := state.snapshot.Items[3].Operation
 			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].Operation != initial || !state.ids[7] {
@@ -487,6 +492,12 @@ func TestNotificationHelperReplyBinding(t *testing.T) {
 			mode = "helper"
 			if reply := run("reprobe"); reply.Outcome != "ready" || reply.Status.Items[3].State != "ready" || reply.Status.Items[3].Operation == "" || reply.Status.Items[3].Operation == initial || len(state.ids) != 0 {
 				t.Fatal("same-bus recovery must start without IDs")
+			}
+			if reply := run("notify"); reply.Outcome != "sent" || !state.ids[7] {
+				t.Fatal("recovered server failed to register a new notification")
+			}
+			if reply := run("close"); reply.Outcome != "closed" || reply.NotificationID != 7 || len(state.ids) != 0 {
+				t.Fatal("successful close did not retire its ID")
 			}
 		})
 	}

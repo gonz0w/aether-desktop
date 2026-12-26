@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — rendered menu checkpoint
+
+The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)
+on `codex/75-rendered-menus` from `be74cf296`. A keyboard user must
+distinguish disabled menu text, move through available choices and
+dismiss or activate a choice. Check shipped light Grove, light Ink and
+dark Slate controls on a black Xvfb root. Capture actual pixels, verify
+contrast, keyboard results and teardown. Require visual inspection,
+static checks and independent review. No personal settings, Aether,
+other builds, compositor, hardware or wider theme acceptance.
+
+The lead owns offline lab `desktop75-menu` (two CPUs, 3 GiB RAM,
+4 GiB scratch until export) and `builddir/theme75/menu` receipts
+(32 MiB through review, 690 GiB free). Retain selected captures with
+the report. One focused run with two diagnosed corrections. Stop on
+repeated unexplained failure.
+
+[Rendered results](verification/THEME-MENU-2026-12-26.md) exposed
+an invisible keyboard selection. The default FVWM preset left both
+highlight flags off despite the assigned colorset. Enable the two
+flags in the shipped style. The registered nested-X test passed
+Grove and Ink light, Slate dark and an opaque 20 pt Slate override.
+All eight captures were inspected. Keep #75 open for remaining
+controls, artwork, scale, physical, assistive and installed checks.
+
 ## THEME-01 — shipped role contrast
 
 The Desktop lead owns [#75](https://github.com/gonz0w/aether-desktop/issues/75)

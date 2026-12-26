@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Rendered menu selection](THEME-MENU-2026-12-26.md) covers keyboard activation, disabled rows and enlarged opaque menus.
+
 - [Shipped theme roles](THEME-ROLES-2026-12-26.md) checks 16 controller variants and the Grove and Ink menu corrections.
 
 - [Private archive destinations](ARCHIVE-DESTINATION-2026-12-26.md) checks conflicts, disk results, cancellation and rollback.

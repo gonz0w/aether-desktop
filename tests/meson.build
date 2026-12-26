@@ -105,6 +105,16 @@ test('native-gate-contract', py, args: [files('test_native_gate.py')],
 test('resource-profile-report', py, args: [files('test_profile_report.py')],
     timeout: 60)
 
+if linux_live_x and freetype.found() and xrender.found()
+    test('theme-menu-xvfb', py,
+        args: [files('live_x/theme_menu_live.py'),
+            '--build', meson.project_build_root(),
+            '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / 'theme-menu'],
+        depends: [fvwm3, fvwm_mfl, fvwm_desktop, fvwm_desktop_worker],
+        suite: 'live-x',
+        is_parallel: false, timeout: 120)
+endif
+
 if linux_live_x and libpng.found()
     test('config-origin-xvfb', py,
         args: [files('live_x/config_origin_live.py'), '--build', meson.project_build_root(),

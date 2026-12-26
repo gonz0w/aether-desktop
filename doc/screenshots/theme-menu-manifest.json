@@ -1,0 +1,171 @@
+{
+  "inputs": {
+    "tests/live_x/theme_menu_live.py": "1eda06d2deed8687fe7da35a2cfd855431180cbd6efee95f83ad3fb550fc1466",
+    "tests/meson.build": "5086624486b017c45d644990f86abeca80d79d6e12a99de134ec155ab8cfdf3d",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "91490e9a781bd5352ebf6e21c120d700b30db28d66b48b58d2b5eed0f280437b"
+  },
+  "profiles": {
+    "grove-light": {
+      "status": "passed",
+      "palette": "grove",
+      "appearance": "light",
+      "large_opaque": false,
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "first": {
+        "file": "theme-menu-grove-light-first.png",
+        "sha256": "daae158f4d958abc65b7acff594e8d3e7522180d4d1278f5493ecb3cead2ae1e"
+      },
+      "last": {
+        "file": "theme-menu-grove-light-last.png",
+        "sha256": "df2b591dbddd0d6e9fae297a08d8846a48ac7220d5971c753e80e5439e4a6f6c"
+      },
+      "keyboard": "Home, Down, Return, reopen, Escape",
+      "size": [
+        134,
+        98
+      ],
+      "normal": {
+        "background": "#e8eae1",
+        "foreground": "#2d3b2b",
+        "solid": 13,
+        "contrast": 9.755686771854288
+      },
+      "disabled": {
+        "background": "#e8eae1",
+        "foreground": "#5b6b54",
+        "solid": 17,
+        "contrast": 4.702906723366505
+      },
+      "selected": {
+        "background": "#486c3d",
+        "foreground": "#ffffff",
+        "solid": 17,
+        "contrast": 6.020723833564123
+      }
+    },
+    "ink-light": {
+      "status": "passed",
+      "palette": "ink",
+      "appearance": "light",
+      "large_opaque": false,
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "first": {
+        "file": "theme-menu-ink-light-first.png",
+        "sha256": "d9e1b0bab86924abbdb35c2cad13f10491c39a945ecb3dcce20eddd83086fa94"
+      },
+      "last": {
+        "file": "theme-menu-ink-light-last.png",
+        "sha256": "0b1815bd180d71b0e43aa69d4eed6b527bafc4d6965ad7e9fba0d47b939cec8e"
+      },
+      "keyboard": "Home, Down, Return, reopen, Escape",
+      "size": [
+        134,
+        98
+      ],
+      "normal": {
+        "background": "#e9eaee",
+        "foreground": "#293a54",
+        "solid": 13,
+        "contrast": 9.558539397970291
+      },
+      "disabled": {
+        "background": "#e9eaee",
+        "foreground": "#586982",
+        "solid": 17,
+        "contrast": 4.648448710118215
+      },
+      "selected": {
+        "background": "#3d5f98",
+        "foreground": "#ffffff",
+        "solid": 17,
+        "contrast": 6.385495586014771
+      }
+    },
+    "slate-dark": {
+      "status": "passed",
+      "palette": "slate",
+      "appearance": "dark",
+      "large_opaque": false,
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "first": {
+        "file": "theme-menu-slate-dark-first.png",
+        "sha256": "d58a5d3d7548dce6b44aaafdf92a27784d3867963025c884bfa3faa585403ee2"
+      },
+      "last": {
+        "file": "theme-menu-slate-dark-last.png",
+        "sha256": "c7153ee47cce81d95537b04a2ea2bb001c66087d9803d89159690bf2225d1678"
+      },
+      "keyboard": "Home, Down, Return, reopen, Escape",
+      "size": [
+        134,
+        98
+      ],
+      "normal": {
+        "background": "#1e272e",
+        "foreground": "#e5edf0",
+        "solid": 13,
+        "contrast": 12.78359933413528
+      },
+      "disabled": {
+        "background": "#1e272e",
+        "foreground": "#a8b6be",
+        "solid": 17,
+        "contrast": 7.29291486984564
+      },
+      "selected": {
+        "background": "#63b7bb",
+        "foreground": "#122128",
+        "solid": 18,
+        "contrast": 7.081778770840406
+      }
+    },
+    "slate-dark-large": {
+      "status": "passed",
+      "palette": "slate",
+      "appearance": "dark",
+      "large_opaque": true,
+      "observer_unexpected_x_errors": [],
+      "observer_retired_windows": 0,
+      "first": {
+        "file": "theme-menu-slate-dark-large-first.png",
+        "sha256": "b4573f0588cb58769a90042977e33e240f9452b34e188f9d66066b58ef0e9f5e"
+      },
+      "last": {
+        "file": "theme-menu-slate-dark-large-last.png",
+        "sha256": "84d05caba7e27f1ba84706dc789c731d59ef7be4e326357325828c04c2041873"
+      },
+      "keyboard": "Home, Down, Return, reopen, Escape",
+      "size": [
+        258,
+        149
+      ],
+      "normal": {
+        "background": "#202a31",
+        "foreground": "#e5edf0",
+        "solid": 169,
+        "contrast": 12.320203839524467
+      },
+      "disabled": {
+        "background": "#202a31",
+        "foreground": "#a8b6be",
+        "solid": 271,
+        "contrast": 7.028552400017397
+      },
+      "selected": {
+        "background": "#63b7bb",
+        "foreground": "#122128",
+        "solid": 241,
+        "contrast": 7.081778770840406
+      }
+    }
+  }
+}

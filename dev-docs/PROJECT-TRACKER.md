@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — exercise the maintained comparison snapshot
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-lua-snapshot` from `0072ccd6a`. Repeat the matched language,
+protocol and host checks with Lua `febad3d25596` and Shopify `91a00493ef08`.
+Cover numeric branches, table growth, tail calls, varargs and failure
+recovery. Require source receipts, static checks and independent review.
+No installed change, dependency adoption, native target or OS work.
+[Aether #481](https://github.com/gonz0w/Aether/issues/481) owns process limits.
+
+The lead owns offline Linux lab `desktop50-snapshot` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/snapshot` (8 MiB source and receipts,
+697 GiB free). Retain through review and retire the lab after export.
+Allow one focused checkpoint and two diagnosed corrections. Stop on
+repeated unexplained failure.
+
+The [snapshot comparison](verification/LUA-SNAPSHOT-2026-12-26.md) passed
+43 shared subtests and 13 host tests per engine. Only official Lua ran
+the coroutine. Next measure the complete disposable workers on matched
+requests, including startup, CPU, memory and idle behavior. Keep #50
+open for the engine decision and installed acceptance.
+
 ## LUA-01 — review engine maintenance and the worker boundary
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

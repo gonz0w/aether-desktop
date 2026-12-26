@@ -97,6 +97,8 @@ supervisors and signals when both have finished.
 The [worker comparison](verification/LUA-OFFICIAL-WORKER-2026-12-26.md)
 uses a shared Go protocol with either Shopify or an opt-in official Lua
 adapter. Only the disposable test module uses the `officiallua` build tag.
+The [snapshot checks](verification/LUA-SNAPSHOT-2026-12-26.md) cover both
+workers after reviewing upstream interpreter corrections.
 Engine adoption and installed startup remain queued.
 
 | Area | Source entry points | Responsibility |

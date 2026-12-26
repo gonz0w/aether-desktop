@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Lua snapshot comparison](LUA-SNAPSHOT-2026-12-26.md) covers upstream corrections, numeric branches and worker recovery.
 - [Lua maintenance review](LUA-MAINTENANCE-2026-12-26.md) maps upstream fixes to the worker and identifies the next comparison revision.
 - [Official Lua and Shopify workers](LUA-OFFICIAL-WORKER-2026-12-26.md) compares the same protocol and host lifecycle under both engines.
 - [Palette events and shutdown](LUA-EVENTS-2026-12-26.md) covers event bursts, validation and supervisor teardown.

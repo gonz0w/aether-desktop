@@ -58,6 +58,31 @@ The [manifest](../../doc/screenshots/theme-scale/manifest.json) records
 input hashes, both frame hashes per case, scale in quarters and inclusive
 band positions. The final frames are retained here.
 
+## Selection paint
+
+During the #75 populated launcher work on `c370bfb27`, the separate
+three-row check caught a Slate light 1.5× frame with the selection
+background already visible and no foreground pixels in its interior.
+The old readiness check accepted the background alone. The contrast
+assertion then failed. The retained frame shows the missing label.
+
+![Selection background only](../../doc/screenshots/theme-scale/slate-light-q6-fill-only.png)
+![View properties painted](../../doc/screenshots/theme-scale/slate-light-q6.png)
+
+The probe now waits for both accent and selected text pixels in the
+same row of the same frame. The original deadline, contrast checks,
+pointer targets and keyboard route still apply. This changes test
+observation only. The scale run used the same offline profile with the
+populated fixture present but inactive and a taller image bound with
+the same pixel budget. Those unrelated fixture changes were set aside.
+
+All 32 profiles passed in 17.36 seconds. Both PNGs per profile matched
+the [retained hashes](../../doc/screenshots/theme-scale/manifest.json)
+byte for byte. Menu sizes and highlight bands also matched. The failed
+frame had SHA-256
+`3c9f487bf350f0903ad73414ed0f5d698501230a93892851d3914cf0101fb33e`.
+The comparison covers the three-row menu only.
+
 ## Reproduction and limits
 
 Use the [offline arm64 Linux setup](THEME-MENU-2026-12-26.md#reproduction)

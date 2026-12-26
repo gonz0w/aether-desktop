@@ -189,6 +189,9 @@ func serviceHelper(parent context.Context, cfg Config, environment []string, arg
 	if reply.BusID == "" || reply.ServerOwner != "" && !strings.HasPrefix(reply.ServerOwner, ":") {
 		return busReply{}, errors.New("missing authenticated bus/server identity")
 	}
+	if len(args) == 1 && args[0] == "probe" && (reply.State != "ready" || reply.NotificationID != 0) {
+		return busReply{}, errors.New("invalid session bus probe reply")
+	}
 	return reply, nil
 }
 
@@ -361,6 +364,16 @@ func (state *serviceState) adoptProbe(probe busReply, ownership string) {
 	state.refreshNotifications()
 }
 
+func (state *serviceState) invalidateBus(reason string) {
+	// Keep the login bus pinned but retire every server-specific claim.
+	state.identity = busReply{BusID: state.identity.BusID}
+	state.snapshot.Items[2].State = "failed"
+	state.snapshot.Items[2].Detail = detail(reason)
+	state.snapshot.Items[3].Operation = ""
+	state.ids = make(map[uint32]bool)
+	state.refreshNotifications()
+}
+
 func (state *serviceState) refreshNotifications() {
 	probe := state.identity
 	state.snapshot.Items[3].Ownership = "borrowed"
@@ -401,7 +414,6 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 		return job
 	}
 	probe, err := serviceHelper(request.ctx, cfg, cfg.Environment, "probe")
-	job.probe = probe
 	if err != nil {
 		job.err = err
 		return job
@@ -414,6 +426,9 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 		job.err = errors.New("session bus identity changed; existing apps retain the original address")
 		return job
 	}
+	// The helper can report an authenticated bus ID before capability
+	// discovery fails. Only publish a complete probe to the owner.
+	job.probe = probe
 	if request.message.Verb == "reprobe" {
 		job.outcome = "ready"
 		return job
@@ -442,7 +457,7 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 	if job.err == nil && request.message.Verb == "notify" && (job.result.State != "sent" || job.result.NotificationID == 0) {
 		job.err = errors.New("notification server did not return a sent notification ID")
 	}
-	if job.err == nil && request.message.Verb == "close" && job.result.State != "closed" {
+	if job.err == nil && request.message.Verb == "close" && (job.result.State != "closed" || job.result.NotificationID != request.message.NotificationID) {
 		job.err = errors.New("notification close was not acknowledged")
 	}
 	if job.err == nil {

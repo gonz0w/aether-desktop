@@ -379,9 +379,5 @@ func (state *serviceState) fenceBusLoss() {
 		return
 	}
 	state.busLost = true
-	state.snapshot.Items[2].State = "failed"
-	state.snapshot.Items[2].Detail = "owned session bus ended or guardian ownership was lost; no automatic replacement"
-	state.snapshot.Items[3].State = "unavailable"
-	state.snapshot.Items[3].Detail = "session bus is unavailable"
-	state.ids = make(map[uint32]bool)
+	state.invalidateBus("owned session bus ended or guardian ownership was lost; no automatic replacement")
 }

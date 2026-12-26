@@ -147,6 +147,12 @@ func TestSessionObservationAndNotificationOwnerChanges(t *testing.T) {
 	if d.session.lastNotification != 7 || !strings.Contains(d.session.message, "sent") {
 		t.Fatal("notification success not distinguished from ready")
 	}
+	s.Items[3].Operation = ""
+	s.Items[3].State = "unavailable"
+	d.adoptSession(s)
+	if d.session.lastNotification != 0 {
+		t.Fatal("close control survived bus loss")
+	}
 }
 func TestSessionPanelBoundsAndStaleCallback(t *testing.T) {
 	d, commands := fixture(t)

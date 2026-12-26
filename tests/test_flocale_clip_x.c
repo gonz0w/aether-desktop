@@ -169,6 +169,37 @@ static unsigned long locale_ink(Display *display, FlocaleFont *font,
 	return hash;
 }
 
+static void fallback_scale(Display *display, FlocaleWinString *string)
+{
+	char name[] = "xft:DejaVu Sans:size=10";
+	char text[] = "終文";
+	monitor_scale_factor factors[] = {{4}, {5}, {6}, {8}, {4}};
+	int widths[5];
+	unsigned long ink[5];
+
+	/* Revisit 1x after 2x to exercise the process-wide fallback cache. */
+	for (int i = 0; i < 5; i++)
+	{
+		FlocaleFont *font = FlocaleLoadFontAtScale(
+			display, name, "text-locale-test", factors[i], 7);
+
+		assert(font && font->fftf.fftfont[0]);
+		assert(!XftCharExists(display, font->fftf.fftfont[0], 0x7d42));
+		widths[i] = FlocaleTextWidth(font, text, strlen(text));
+		ink[i] = locale_ink(display, font, string, text);
+		FlocaleUnloadFont(display, font);
+	}
+	printf("CJK advances: %d %d %d %d %d\n", widths[0], widths[1],
+		widths[2], widths[3], widths[4]);
+	fflush(stdout);
+	for (int i = 1; i < 4; i++)
+	{
+		assert(widths[i] > widths[i - 1]);
+		assert(ink[i] != ink[i - 1]);
+	}
+	assert(widths[4] == widths[0] && ink[4] == ink[0]);
+}
+
 static void locale_samples(Display *display, FlocaleWinString *string)
 {
 	FlocaleFont *font = FlocaleLoadFont(display, "xft:DejaVu Sans:size=14",
@@ -198,6 +229,7 @@ static void locale_samples(Display *display, FlocaleWinString *string)
 	assert(strcmp(visual, mixed) != 0);
 	free(visual);
 	locale_ink(display, font, string, mixed);
+	fallback_scale(display, string);
 	FlocaleUnloadFont(display, font);
 }
 #endif

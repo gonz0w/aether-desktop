@@ -540,7 +540,7 @@ def launcher(view, colors, state, out, result):
     assert not state.exists()
 
 
-def populated_launcher(view, colors, gate, out, result, names):
+def populated_launcher(view, colors, gate, out, result, names, markers=None):
     from native_bindings_live import menu_rows
 
     def wait(label, predicate):
@@ -568,6 +568,11 @@ def populated_launcher(view, colors, gate, out, result, names):
         assert action.endswith(f' {i}'), action
 
     result['entries'] = len(names)
+    if markers is not None:
+        import theme_short_launcher as short
+        short.exercise(view, colors, out, result, markers, pixels, capture, ratio)
+        result['size'] = result['frames']['flat' if len(names) == 20 else 'first']['size']
+        return
     result['pages'] = []
     accent, active, text = (int(colors[k][1:], 16) for k in ('accent', 'on_accent', 'text'))
     for index, page in enumerate(pages):
@@ -665,7 +670,8 @@ def early_launcher(view, control, gate, out, result):
     wait('early launcher dismissed', lambda: not menus() and not view.pointer.grabbed())
 
 
-def run(build, directory, palette, appearance, large=False, editor=None, quarters=None, profile=None, startup=False, entries=0):
+def run(build, directory, palette, appearance, large=False, editor=None, quarters=None,
+        profile=None, startup=False, entries=0, language=None):
     if quarters:
         directory = directory / f'q{quarters}'
         directory.mkdir(parents=True, exist_ok=True)
@@ -677,7 +683,11 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
     out.mkdir(parents=True)
     result = dict(status='failed', palette=palette, appearance=appearance, large_opaque=large)
     screen = '1280x900x24' if editor else '800x600x24'
-    if entries:
+    if language:
+        import theme_short_launcher as short
+        screen = '%dx%dx24' % short.SCREEN
+        result.update(language=language, screen=short.SCREEN)
+    elif entries:
         screen = '2560x1800x24'
     with HarnessRuntime(prefix='theme75-') as runtime:
         core = errors = client = None
@@ -695,7 +705,10 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
             if startup or entries:
                 gate.mkdir()
                 script = modules / 'FvwmDesktop'
-                script.write_text('#!/bin/sh\nexec ' + shlex.join([
+                # Set XDG language only for the controller and worker.
+                locale = (f'export LC_ALL={language}.UTF-8 LANGUAGE={language}\n'
+                          if language else '')
+                script.write_text('#!/bin/sh\n' + locale + 'exec ' + shlex.join([
                     sys.executable, str(Path(__file__).resolve()), '--proxy' if startup else '--record',
                     str(desktop), str(gate)]) + ' "$@"\n')
                 script.chmod(0o700)
@@ -711,6 +724,8 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                 if editor in ('saved', 'launcher'):
                     (modules / 'FvwmBacker').symlink_to(build / 'modules/FvwmBacker/FvwmBacker')
                 body = scale + editor_config(modules, palette, appearance, editor)
+                if language and entries == 20:
+                    body += 'Key F8 A N Menu SlateSession Monitor c c\n'
                 if startup:
                     shipped = (CONFIG / 'desktop.fvwm').read_text()
                     body += shipped[shipped.index('DestroyMenu SlateLauncherMenu'):
@@ -737,11 +752,14 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                     apps = data / 'applications'
                     apps.mkdir()
                     marker = runtime.root / 'unexpected-launch'
-                    names = [f'Studio {i:02d} – Project notes' for i in range(1, entries + 1)]
-                    for i in reversed(range(entries)):
-                        (apps / f'app-{i}.desktop').write_text(
-                            '[Desktop Entry]\nType=Application\nName=' + names[i] +
-                            '\nExec=/usr/bin/touch ' + str(marker) + '\n')
+                    if language:
+                        names = short.applications(apps, marker, entries, language)
+                    else:
+                        names = [f'Studio {i:02d} – Project notes' for i in range(1, entries + 1)]
+                        for i in reversed(range(entries)):
+                            (apps / f'app-{i}.desktop').write_text(
+                                '[Desktop Entry]\nType=Application\nName=' + names[i] +
+                                '\nExec=/usr/bin/touch ' + str(marker) + '\n')
                 env.update(XDG_DATA_HOME=str(data), XDG_DATA_DIRS=str(data))
             if editor in ('saved', 'launcher'):
                 # Solid backgrounds also use the private image worker.
@@ -795,8 +813,10 @@ def run(build, directory, palette, appearance, large=False, editor=None, quarter
                     result['root'] = f'#{root:06x}'
                     assert result['root'] == colors['background'], result
                 if entries:
-                    populated_launcher(view, colors, gate, out, result, names)
-                    assert not marker.exists() and not (user / 'desktop-state.json').exists()
+                    populated_launcher(view, colors, gate, out, result, names,
+                                       marker if language else None)
+                    assert language or not marker.exists()
+                    assert not (user / 'desktop-state.json').exists()
                 else:
                     launcher(view, colors, user / 'desktop-state.json', out, result)
                 if startup:
@@ -845,6 +865,7 @@ if __name__ == '__main__':
         raise SystemExit(module_proxy(sys.argv[2], sys.argv[3], sys.argv[4:],
                                       pause_launcher=sys.argv[1] == '--proxy'))
     parser = argparse.ArgumentParser()
+    parser.add_argument('--short', action='store_true')
     parser.add_argument('--populated', action='store_true')
     parser.add_argument('--startup', action='store_true')
     parser.add_argument('--build', type=Path, required=True)
@@ -861,6 +882,18 @@ if __name__ == '__main__':
     directory = Path(tempfile.mkdtemp(prefix='menus-', dir=args.artifacts_dir.resolve()))
     print(directory, flush=True)
     build = args.build.resolve()
+    if args.short:
+        import theme_short_launcher as short
+        languages = list(short.LABELS)
+        assert len(languages) == 8
+        for i, palette in enumerate(('slate', 'dune', 'grove', 'ink')):
+            for j, appearance in enumerate(('light', 'dark')):
+                index = 2 * i + j
+                for quarters in (4, 5, 6, 8):
+                    for entries, target in ((20, directory / 'flat'), (21, directory)):
+                        run(build, target, palette, appearance, editor='launcher',
+                            entries=entries, quarters=quarters, language=languages[index])
+        raise SystemExit(0)
     if args.populated:
         run(build, directory / 'flat', 'slate', 'dark', editor='launcher', entries=20, quarters=4)
         for palette in ('slate', 'dune', 'grove', 'ink'):

@@ -31,6 +31,12 @@ rebuild the bar. Desktop workspaces are global and each has one page.
 The centered launcher uses native FVWM menus with type-to-select. In shipped
 menus, the selected row has an accent fill. Up and Down skip disabled rows,
 Return activates the selected item and Escape dismisses the menu.
+Press Super+Space to open the launcher. On a short screen, press End to
+select *More...* and Right to open the continuation. Repeat as needed to
+reach later entries. When discovery finds more than 20 applications, the
+launcher groups them into pages. Each page link starts with the name of its
+first application followed by an ellipsis. Select a link and press Right to
+open that page.
 During application discovery, the launcher keeps its last complete menu
 available, including *Session*. Close and reopen it to see updated entries.
 

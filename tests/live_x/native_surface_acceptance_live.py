@@ -163,6 +163,14 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             assert count >= 12 and contrast >= minimum, (phase, count, contrast)
         return rows
 
+    def local_rect(tree, node):
+        api = assistive.Atspi
+        frame = api.Component.get_extents(tree[1], api.CoordType.SCREEN)
+        rect = api.Component.get_extents(node, api.CoordType.SCREEN)
+        x, y = rect.x - frame.x, rect.y - frame.y
+        assert 0 <= x <= frame.width - rect.width and 0 <= y <= frame.height - rect.height
+        return x, y, rect.width, rect.height
+
     def opened(title):
         window = view.wait(title)
         bounded(title + ' automatically focused', lambda: view.within(window))
@@ -226,10 +234,25 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             bounded(title + ' empty publication acknowledged', palette_state)
             assert has(assistive, query, 'FOCUSED')
             entry['empty'] = sample(assistive, one(assistive, empty, 'LIST', 'Matches'))
+            hint = 'No matches. Clear Query and press F3.'
+            help_text = 'Tab: query/list. Arrows: focus. Space: select. Esc: close.'
+
+            def has_hint(tree, name):
+                return any(n.get_role() == assistive.Atspi.Role.LABEL and
+                           n.get_name() == name for n in tree[2])
+
+            assistive.wait(title, lambda t: has_hint(t, hint))
+            entry['empty_hint'] = hint
             render(window, surface + '-empty')
             for _ in token:
                 view.key('BackSpace')
             bounded(title + ' editable after no matches', lambda: text(query) == '')
+            view.key('F3')
+            assistive.wait(title, lambda t: has_hint(t, help_text) and any(
+                n.get_role() == assistive.Atspi.Role.LIST and
+                n.get_child_count() > 0 for n in t[2]))
+            bounded(title + ' cleared filter acknowledged', palette_state)
+            evidence['checks'].append(title + ' empty hint and clear/F3 recovery')
         type_ascii(QUERY)
         bounded(title + ' native query text', lambda: text(query) == QUERY)
         activate(assistive, one(assistive, tree, 'PUSH_BUTTON', 'Filter (F3)'))
@@ -247,6 +270,32 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
             assert has(assistive, query, 'FOCUSED')
             assert not has(assistive, row, 'FOCUSED')
             query_image = render(window, surface + '-query')
+            if surface == 'overview':
+                # Metadata survives the paint-only abbreviation. Inspect the
+                # trailing three isolated dot strokes within the row itself.
+                assert ' role' in row.get_name()
+                x, y, width, height = local_rect(tree, row)
+                band = query_image[y:y+height]
+                background = Counter(p for line in band for p in line[x:x+width]).most_common(1)[0][0]
+                # Subpixel antialiasing leaves faint color in the gaps.
+                # Count only distinct, high-contrast strokes.
+                from theme_menu_live import ratio
+                ink_pixels = {p for line in band for p in line[x:x+width]
+                              if ratio(p, background) >= 2}
+                columns = [i for i in range(x, x + width)
+                           if any(line[i] in ink_pixels for line in band)]
+                assert columns and columns[-1] < x + width - 1
+                strokes = []
+                for i in columns:
+                    if not strokes or i != strokes[-1][-1] + 1:
+                        strokes.append([])
+                    strokes[-1].append(i)
+                assert len(strokes) >= 3
+                for stroke in strokes[-3:]:
+                    ink = [j for j, line in enumerate(band)
+                           if any(line[i] in ink_pixels for i in stroke)]
+                    assert max(ink) - min(ink) < height // 4 and min(ink) >= height // 2, ink
+                entry['ellipsis'] = strokes[-3:]
         view.key('Tab')
         if args.theme_states:
             bounded(title + ' focus leaves query', lambda:
@@ -330,6 +379,14 @@ def surface_flow(*, args, profile, runtime, view, core, probe, records,
         assert focused.get_name() == 'All' and has(assistive, focused, 'CHECKED')
         if args.theme_states:
             original = render(inspector, 'inspector-all')
+            for node in choices:
+                x, y, _, side = local_rect(tree, node)
+                # Sample inside the relief and focus rings, before the label.
+                mark = [line[x+4:x+side-4] for line in original[y+4:y+side-4]]
+                assert len({p for line in mark for p in line}) >= 2, node.get_name()
+                center = side // 2 - 4
+                assert (mark[center][center] != mark[0][0]) == (node.get_name() == 'All')
+            evidence['checks'].append('seven visible radios and one filled center')
             view.key('Tab')
             second = focused_control(focused.path)
             assert second.get_name() == 'Settings'
@@ -465,6 +522,13 @@ def check_bar(assistive, tree, view, bar, bounded, render, entry):
 
     focused(enabled[0])
     first = render(bar, 'bar-applications')
+    _, tx, ty, tw, th = next(t for t in entry['targets'] if t[0] == 'Tray')
+    # The centered box is separate from the disabled title.
+    badge = [line[tx+tw-14:tx+tw-2] for line in first[ty+th//2-6:ty+th//2+6]]
+    ink = badge[0][0]
+    assert ink != first[ty+th//2][tx+tw-1]
+    assert all(line[0] == ink == line[-1] for line in badge)
+    assert all(p == ink for p in badge[0] + badge[-1])
     for node in enabled[1:]:
         view.key('Tab')
         focused(node)

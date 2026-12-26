@@ -711,18 +711,37 @@ void RedrawButton(button_info *b, int draw, XEvent *pev)
 	}
 	if (b->flags.b_Disabled && BW > 2*f + 9 && BH > 2*f + 9)
 	{
+		FlocaleFont *font = buttonFont(b);
+		int left = x + BW - f - 8;
+		int top = y + BH - f - 8;
+
 		buttons_eval_draw_begin(scope,
 			GRAPHICS_OPERATION_BUTTONS_INDICATOR);
 		XSetForeground(Dpy, NormalGC, fc);
-		if (buttons_eval_indicator(x+BW-f-8, y+BH-f-8, fc))
+		/* Box the cross beside a centered title only when its
+		 * margin can hold the entire mark without covering text. */
+		if (title && font && !iconFlagSet(b) && !b->flags.b_Swallow &&
+		    (buttonJustify(b) & b_TitleHoriz) == 1 &&
+		    BH >= 2 * f + 16 && BW >= 2 * f + 30 &&
+		    FlocaleTextWidth(font, title, strlen(title)) <=
+				BW - 2 * f - 30)
+		{
+			left -= 3;
+			top = y + (BH - 6) / 2;
+			XDrawRectangle(Dpy, MyWindow, NormalGC,
+				left - 2, top - 2, 9, 9);
+			XDrawRectangle(Dpy, MyWindow, NormalGC,
+				left - 3, top - 3, 11, 11);
+		}
+		if (buttons_eval_indicator(left, top, fc))
 		{
 			buttons_eval_draw_end(scope, False);
 			return;
 		}
-		XDrawLine(Dpy, MyWindow, NormalGC, x+BW-f-8, y+BH-f-8,
-			x+BW-f-3, y+BH-f-3);
-		XDrawLine(Dpy, MyWindow, NormalGC, x+BW-f-8, y+BH-f-3,
-			x+BW-f-3, y+BH-f-8);
+		XDrawLine(Dpy, MyWindow, NormalGC, left, top,
+			left + 5, top + 5);
+		XDrawLine(Dpy, MyWindow, NormalGC, left, top + 5,
+			left + 5, top);
 		buttons_eval_draw_end(scope, True);
 	}
 }

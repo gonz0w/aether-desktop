@@ -80,6 +80,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — readable controls and search results
+
+Desktop lead owns #75's four fixes from #605 in one PR. Keyboard
+users should recognize unchecked and checked choices separately from
+focus, see that Tray is unavailable, recover from no matches and read
+overview results without abrupt clipping. Preserve actions, accessible
+names, keyboard order and config. Walk the updated help against the
+three-profile native X and AT-SPI regression and inspect captured
+states. Require local checks and independent signed-head review.
+Exclude OS, installed selection, real session actions and hardware.
+
+Lead owns offline Linux lab `desktop75-readable` for 45 minutes,
+4 GiB scratch and `builddir/theme75/readable` up to 64 MiB through
+review (679 GiB free). Remove lab after export. One baseline probe,
+one shared gate and at most four diagnosed corrections. Stop on
+repeated unexplained failure.
+
+[All four repairs passed](verification/THEME-READABLE-2026-12-26.md)
+on three profiles after one pixel test correction. Keep #75 open
+for remaining theme coverage, physical and assistive qualification.
+The prior checkpoint findings below are the baseline for these fixes.
+
 ## THEME-01 — control states and accessibility
 
 Desktop lead owns #75's combined native interaction and AT-SPI checkpoint.

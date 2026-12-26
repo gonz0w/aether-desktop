@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Readable controls and search results](THEME-READABLE-2026-12-26.md) verifies all four follow-ups from the control walkthrough.
+
 - [Native control states](THEME-CONTROLS-2026-12-26.md) pairs keyboard and AT-SPI observations with 45 captures.
 
 - [Narrow menus and fallback scaling](THEME-NARROW-2026-12-26.md) covers four writing samples, pointer gestures and the Xft size repair.

@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Bounded libarchive comparison](ARCHIVE-NATIVE-2026-12-26.md) records both formats, interoperability limits and process costs.
 - [libarchive inputs](ARCHIVE-INPUTS-2026-12-26.md) verifies matching packages and identifies the ZIP descriptor difference.
 - [Supervised GNU tar](ARCHIVE-TAR-2026-12-26.md) checks USTAR interoperability, process limits and costs.
 - [Go archive comparison](ARCHIVE-GO-2026-12-26.md) checks USTAR and stored ZIP in memory with independent readback and repeated timings.

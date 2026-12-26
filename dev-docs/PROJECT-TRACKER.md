@@ -80,6 +80,33 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## FILE-ADVANCED-01 — bounded libarchive comparison
+
+The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)
+on `codex/81-native-archive` from `94310511a`. Compare the [matched
+inputs](verification/ARCHIVE-INPUTS-2026-12-26.md) on the [frozen
+workload](decisions/FILE-CANDIDATES-2026-12-26.md#frozen-archive-workload).
+Require supervised native creation with independent readback, ordered
+listing and extraction on identical Go archives, bounded refusals,
+cancellation, repeated costs, static checks and separate review. No
+production change, OS work, installation, arbitrary inputs, filesystem
+extraction or adoption.
+
+The lead owns offline lab `desktop81-native` (two CPUs, 3 GiB RAM,
+4 GiB scratch until export) and `builddir/file81/native` receipts
+(8 MiB through review, 690 GiB free). Preserve cached inputs. One
+focused checkpoint with two diagnosed corrections. Stop on repeated
+unexplained failure.
+
+[Native results](verification/ARCHIVE-NATIVE-2026-12-26.md) cover
+21 tests, 123 subtests and 160 samples. All eight independent readbacks
+and native reads passed. Three initial strict USTAR readbacks failed.
+The controlled terminator check isolated the difference. Both native
+writers exceed the strict Go profiles on nonempty inputs. Keep #81 open.
+Prefer Go for the separately scoped private destination comparison
+with conflicts, no overwrite, cancellation and cleanup. No adoption,
+browser exposure or OS dependency follows from this checkpoint.
+
 ## FILE-ADVANCED-01 — qualify libarchive inputs
 
 The Desktop lead owns [#81](https://github.com/gonz0w/aether-desktop/issues/81)

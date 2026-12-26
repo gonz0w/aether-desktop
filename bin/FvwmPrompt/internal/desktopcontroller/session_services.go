@@ -444,11 +444,19 @@ func (d *Controller) sessionPanelControl(argument string) error {
 	case "settings":
 		return d.editSettings("group:session", false, nil)
 	case "refresh":
-		d.session.configure = true
+		verb := "reprobe"
 		if d.session.snapshot == nil {
-			return d.startSessionRequest("status", nil)
+			verb = "status"
 		}
-		return d.startSessionRequest("reprobe", nil)
+		// Admission publishes the pending panel synchronously. On refusal
+		// keep only policy work that already belonged to a prior request.
+		pending := d.session.configure
+		d.session.configure = true
+		if err := d.startSessionRequest(verb, nil); err != nil {
+			d.session.configure = pending
+			return err
+		}
+		return nil
 	case "power-reprobe":
 		return d.startSessionRequest("power-probe", nil)
 	case "poweroff", "reboot":

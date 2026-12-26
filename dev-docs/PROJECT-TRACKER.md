@@ -80,6 +80,24 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## SESSION-02 — preserve policy when Refresh is refused
+
+The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)
+on `codex/77-refresh-admission` from `151df56a2`. If F5 cannot submit
+a status request or reprobe, preserve the prior configuration intent.
+A rejected Refresh must leave power controls usable and cannot make an
+unrelated result submit preferences. Preserve pending saved changes,
+accepted Refresh and the existing queue limit. Require focused controller
+tests, vet, affected build, repository checks and independent review.
+Queue the live panel and race checks with PR557–559. No change to the
+owner protocol, external providers, Aether or installed inputs.
+
+The regression reproduced unwanted configuration after an unrelated
+status reply and altered pending state with a full queue, both with
+and without observed status. Eleven focused host tests passed after
+repair, including existing saved changes and successful F5. Controller
+vet and the offline FvwmDesktop build passed. No live action ran.
+
 ## SESSION-02 — recover an unavailable session owner
 
 The Desktop lead owns [#77](https://github.com/gonz0w/aether-desktop/issues/77)

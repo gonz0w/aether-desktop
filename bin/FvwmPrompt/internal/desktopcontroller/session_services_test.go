@@ -1022,3 +1022,55 @@ func TestSessionPanelOwnerRecovery(t *testing.T) {
 		})
 	}
 }
+
+func TestSessionRefreshAdmission(t *testing.T) {
+	for _, tc := range []struct {
+		name                        string
+		observed, busy, full, saved bool
+	}{
+		{name: "pending status", observed: true, busy: true},
+		{name: "pending saved changes", observed: true, busy: true, saved: true},
+		{name: "full queue", observed: true, full: true},
+		{name: "full queue without status", full: true},
+		{name: "admitted reprobe", observed: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv(sessionservice.SocketEnvironment, "")
+			d, _ := fixture(t)
+			if tc.observed {
+				d.adoptSession(sessionSnapshot())
+			}
+			d.session.configure = tc.saved
+			if tc.busy {
+				d.session.work = &sessionWork{verb: "status"}
+			}
+			if tc.full {
+				for _, key := range []string{"a", "b", "c", "d"} {
+					d.jobs[key] = &job{key: key}
+				}
+			}
+			v := &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			d.session.view = v
+			d.showSession()
+			err := d.sessionPanelControl(d.instance + " " + v.token + " " + v.frame + " refresh")
+			if !tc.full && !tc.busy {
+				if err != nil || d.session.work == nil || d.session.work.verb != "reprobe" || !d.session.configure || d.sessionAction("poweroff").allowed {
+					t.Fatal("accepted refresh did not guard the policy handshake", err)
+				}
+				return
+			}
+			if err == nil || len(d.queue) != 0 || d.session.configure != tc.saved {
+				t.Error("refused refresh changed pending policy", err, d.session.configure)
+			}
+			if tc.observed && d.sessionAction("poweroff").allowed == tc.saved {
+				t.Error("refused refresh changed power availability")
+			}
+			if tc.busy {
+				d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: sessionSnapshot(), Outcome: "ready"}})
+				if (d.session.work != nil) != tc.saved || tc.saved && d.session.work.verb != "configure" {
+					t.Fatal("unrelated completion applied the wrong policy intent")
+				}
+			}
+		})
+	}
+}

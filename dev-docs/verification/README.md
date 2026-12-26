@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Lua palette suggestions in X11](LUA-X11-2026-12-26.md) covers live settings validation and keyboard dismissal.
+
 - [Matched Lua costs](LUA-COST-2026-12-26.md) compares the same palette rule and lists adoption gaps.
 
 - [Lua source and instruction limits](LUA-SOURCE-2026-12-26.md) checks parser pressure and protected calls.

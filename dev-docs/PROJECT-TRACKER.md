@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## LUA-01 — inspect a palette suggestion in a nested X session
+
+The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)
+on `codex/50-x11-palette` from `82d63219a`. A test user should see the
+current and suggested palette, recognize that nothing was saved and
+dismiss the native Form with Escape. Exercise the existing disposable
+Go/Lua job and real read-only settings validation under Xvfb. Check
+both appearances, inspect captures, verify unchanged generation and
+state, run static checks and obtain separate review. No installed UI,
+automatic script execution, new preference, production engine or OS work.
+
+The lead owns offline Linux lab `desktop50-x11` (two CPUs, 3 GiB RAM,
+4 GiB scratch) and `builddir/lua50/x11` logs and captures (32 MiB,
+702 GiB free). Retain compact receipts through review and retire the lab
+after export. Allow one focused walkthrough and two diagnosed corrections.
+Stop on repeated unexplained failure.
+
+The [nested X11 walkthrough](verification/LUA-X11-2026-12-26.md)
+passed for Ink on dark and Dune on light. Product review found both
+Forms legible. Escape dismissed each suggestion and the settings stayed
+unchanged. Keep #50 open. Next check worker failure containment and
+replacement at the callback boundary. [Aether #481](https://github.com/gonz0w/Aether/issues/481)
+retains native supervision.
+
 ## LUA-01 — compare pinned worker costs and adoption gaps
 
 The Desktop lead owns [#50](https://github.com/gonz0w/aether-desktop/issues/50)

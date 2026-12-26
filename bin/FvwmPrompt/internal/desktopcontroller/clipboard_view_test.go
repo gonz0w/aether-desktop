@@ -269,7 +269,7 @@ func TestClipboardViewRefusalLateCompletionAndClearConfirmation(t *testing.T) {
 	d, commands := fixture(t)
 	view := clipboardReadyView(t, d)
 	initial := view.token
-	if err := d.clipboardControl(initial + " clear"); err != nil || !view.confirm || view.token == initial || d.clipboardView.work != nil {
+	if err := d.clipboardControl(initial + " clear " + clipboardFocusPacket(2, 0)); err != nil || !view.confirm || view.token == initial || d.clipboardView.work != nil {
 		t.Fatal("clear did not require a fresh explicit confirmation", err)
 	}
 	if err := d.clipboardControl(initial + " confirm-clear"); err == nil || d.clipboardView.work != nil {
@@ -499,7 +499,7 @@ func TestClipboardClearCapturesDisplayedEpochAndRetiresConfirmation(t *testing.T
 	view := clipboardReadyView(t, d)
 	initial, page, caps := view.token, *view.page, *view.caps
 	*commands = nil
-	if err := d.clipboardControl(initial + " clear"); err != nil {
+	if err := d.clipboardControl(initial + " clear " + clipboardFocusPacket(2, 0)); err != nil {
 		t.Fatal(err)
 	}
 	confirmation := view.token
@@ -892,5 +892,126 @@ func TestClipboardHistoryWindowUnits(t *testing.T) {
 		if got := historyWindow(ms); got != want {
 			t.Fatal(ms, got)
 		}
+	}
+}
+
+func TestClipboardHistoryFocusAfterRefreshOrCancel(t *testing.T) {
+	for _, mode := range []string{"refresh", "filtered", "moved", "reused-slot", "cancel-clear"} {
+		t.Run(mode, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			want := v.page.Items[1].Ref
+			if mode == "filtered" {
+				v.filter = historyPinned
+				d.showClipboardView()
+			}
+			verb := "refresh"
+			if mode == "cancel-clear" {
+				verb = "clear"
+			}
+			initial := v.token
+			for _, suffix := range []string{"", " xBAD", " " + clipboardFocusPacket(2, 2)} {
+				if err := d.clipboardControl(initial + " " + verb + suffix); err == nil || v.token != initial || v.confirm || d.clipboardView.work != nil {
+					t.Fatal("invalid focus admitted", suffix)
+				}
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), initial+" "+verb+" x$(history:Base64)") {
+				t.Fatal("callback lost the list focus")
+			}
+			next := clipboardReplySequence(t)
+			d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				r := next(m)
+				switch m.Verb {
+				case "status":
+				case "clipboard-status":
+					caps := clipboardViewCapabilities(t)
+					r.ClipboardCapabilities = &caps
+				case "clipboard-list":
+					p := clipboardViewPage()
+					if mode == "moved" {
+						first := p.Items[0]
+						first.Slot = 1
+						first.Ref.Item = 103
+						p.Items = append([]clipboard.Descriptor{first}, p.Items...)
+					}
+					if mode == "reused-slot" {
+						p.Items[1].Ref.Generation++
+					}
+					r.ClipboardPage = &p
+				default:
+					t.Fatal("unexpected mutation", m.Verb)
+				}
+				return r, nil
+			}
+			rows := len(v.rows())
+			if err := d.clipboardControl(initial + " " + verb + " " + clipboardFocusPacket(rows, rows-1)); err != nil {
+				t.Fatal(err)
+			}
+			*commands = nil
+			if mode == "cancel-clear" {
+				if !v.confirm || d.clipboardView.work != nil {
+					t.Fatal("clear bypassed confirmation")
+				}
+				if err := d.clipboardControl(v.token + " cancel-clear"); err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				if d.clipboardView.work.focus != want {
+					t.Fatal("queued wrong item")
+				}
+				finishClipboardQueued(t, d)
+			}
+			focus := "ListFocus 2"
+			if mode == "moved" {
+				focus = "ListFocus 3"
+			}
+			if mode == "filtered" || mode == "reused-slot" {
+				focus = "ListFocus 1"
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), focus) || v.confirm || d.clipboardView.work != nil {
+				t.Fatal("incorrect restored focus", focus, v.message)
+			}
+			if err := d.clipboardControl(initial + " " + verb + " " + clipboardFocusPacket(rows, 0)); err == nil {
+				t.Fatal("old callback reused")
+			}
+		})
+	}
+}
+
+func TestClipboardRefreshWithoutRows(t *testing.T) {
+	for _, mode := range []string{"empty", "blocked", "unavailable"} {
+		t.Run(mode, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			v.page.Items = nil
+			switch mode {
+			case "blocked":
+				v.page.Result = clipboard.Blocked
+				v.page.Next = v.page.Offset
+			case "unavailable":
+				v.page = nil
+				v.caps = nil
+			}
+			*commands = nil
+			d.showClipboardView()
+			text := strings.Join(*commands, "\n")
+			if !strings.Contains(text, v.token+" refresh\n") || strings.Contains(text, "$(history:Base64)") {
+				t.Fatal("refresh requires a nonexistent row")
+			}
+			if err := d.clipboardControl(v.token + " refresh " + clipboardFocusPacket(1, 0)); err == nil {
+				t.Fatal("unexpected focus accepted")
+			}
+			if mode == "empty" {
+				if err := d.clipboardControl(v.token + " clear"); err != nil || !v.confirm {
+					t.Fatal("empty page cannot open clear", err)
+				}
+				if err := d.clipboardControl(v.token + " cancel-clear"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := d.clipboardControl(v.token + " refresh"); err != nil || d.clipboardView.work == nil || d.clipboardView.work.action != nil {
+				t.Fatal("no read queued", err)
+			}
+		})
 	}
 }

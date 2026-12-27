@@ -88,6 +88,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 source archive comparison
+
+[PR #630](https://github.com/gonz0w/aether-desktop/pull/630) merged at
+`06a986f59` with the reviewed tree after separate review and clean archive
+verification. All three retired scripts were absent. Both Perl modules,
+the generator, tests, install rules and license matched the checkout.
+
+Desktop lead on `codex/r1-archive-check` from that merge, #14/#40 with
+[#53](https://github.com/gonz0w/aether-desktop/issues/53). Consolidate
+duplicate source test setup and give the complete source checks a retained
+target. Preserve every assertion and the full suite. Compare two epoch-zero
+archives of the same clean tree, package plans from checkout and extraction,
+and file membership against the Meson dist exclusions. Keep existing
+distribution defaults. One offline comparison under the preceding 1 GiB
+budget in the same private home, then local gates and separate review.
+Stop replacement on a difference. Do not build a release or run a guest.
+
+`make test-source` passed all 19 tests after correcting a fixture filename
+mismatch. The maintenance test method list matches the base. Only the
+streaming test now needs a 5.12 MB payload. Keep archive hashes, file
+differences and the plan comparison on the reviewed PR.
+
 ## R1 metadata tooling
 
 [PR #629](https://github.com/gonz0w/aether-desktop/pull/629) merged as

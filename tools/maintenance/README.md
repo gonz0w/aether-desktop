@@ -19,6 +19,11 @@ not a privileged service or hostile-input sandbox.
 
 For the Aether package inventory, see the [packaging guide](AETHER-PACKAGING.md).
 
+From the repository root, use `make test-source` for source inventory,
+archive safety and reproducibility checks. The Git fixtures commit only
+in private temporary directories. Check for skipped Git cases. These
+fixtures do not qualify a release archive.
+
 Run from the repository root:
 
 ```sh

@@ -1,0 +1,305 @@
+{
+  "failed_exclusion": {
+    "sha256": {
+      "out/fvwm3": "025a94a819a55a8228aa64e901ad30d4afad25037be048c262f6f11a7b9a20a6",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "b7dbbb84a4617d8567b6c2c7699d1bced8bc7469d46cbd82817bdb69c7ef2f88",
+      "src/fvwm/ewmh.c": "53aa0a82300e72801f13ebecf931869a7641cd66f37053baa2bd1f7dbe02e423"
+    },
+    "observations": {
+      "advertisement": {
+        "names": [
+          "_NET_CURRENT_DESKTOP",
+          "_NET_DESKTOP_GEOMETRY",
+          "_NET_DESKTOP_NAMES",
+          "_NET_DESKTOP_VIEWPORT",
+          "_NET_NUMBER_OF_DESKTOPS",
+          "_NET_ACTIVE_WINDOW",
+          "_NET_CLOSE_WINDOW",
+          "_NET_MOVERESIZE_WINDOW",
+          "_NET_RESTACK_WINDOW",
+          "_NET_WM_DESKTOP",
+          "_NET_WM_FULLSCREEN_MONITORS",
+          "_NET_WM_MOVERESIZE",
+          "_NET_WM_STATE",
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_BELOW",
+          "_NET_WM_STATE_FULLSCREEN",
+          "_NET_WM_STATE_HIDDEN",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MODAL",
+          "_NET_WM_STATE_SHADED",
+          "_NET_WM_STATE_SKIP_PAGER",
+          "_NET_WM_STATE_SKIP_TASKBAR",
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_STICKY",
+          "_NET_WM_ACTION_CHANGE_DESKTOP",
+          "_NET_WM_ACTION_CLOSE",
+          "_NET_WM_ACTION_FULLSCREEN",
+          "_NET_WM_ACTION_MAXIMIZE_HORZ",
+          "_NET_WM_ACTION_MAXIMIZE_VERT",
+          "_NET_WM_ACTION_MINIMIZE",
+          "_NET_WM_ACTION_MOVE",
+          "_NET_WM_ACTION_RESIZE",
+          "_NET_WM_ACTION_SHADE",
+          "_NET_WM_ACTION_STICK",
+          "_NET_WM_WINDOW_TYPE_DESKTOP",
+          "_NET_WM_WINDOW_TYPE_DIALOG",
+          "_NET_WM_WINDOW_TYPE_DOCK",
+          "_NET_WM_WINDOW_TYPE_MENU",
+          "_NET_WM_WINDOW_TYPE_NORMAL",
+          "_NET_WM_WINDOW_TYPE_TOOLBAR",
+          "_NET_WM_WINDOW_TYPE_NOTIFICATION",
+          "_KDE_NET_WM_SYSTEM_TRAY_WINDOW_FOR",
+          "_NET_WM_HANDLED_ICON",
+          "_NET_WM_PID",
+          "_NET_WM_WINDOW_TYPE",
+          "_NET_WM_ICON",
+          "_NET_WM_ICON_GEOMETRY",
+          "_NET_WM_ICON_NAME",
+          "_NET_WM_NAME",
+          "_NET_WM_STRUT",
+          "_NET_WM_STRUT_PARTIAL",
+          "_KDE_NET_SYSTEM_TRAY_WINDOWS",
+          "_NET_CLIENT_LIST",
+          "_NET_CLIENT_LIST_STACKING",
+          "_NET_SUPPORTED",
+          "_NET_SUPPORTING_WM_CHECK",
+          "_NET_VIRTUAL_ROOTS",
+          "_NET_WORKAREA",
+          "_KDE_NET_WM_FRAME_STRUT",
+          "_NET_FRAME_EXTENTS",
+          "_NET_WM_ALLOWED_ACTIONS",
+          "_NET_WM_ICON_VISIBLE_NAME",
+          "_NET_WM_VISIBLE_NAME"
+        ],
+        "source_sha256": "53aa0a82300e72801f13ebecf931869a7641cd66f37053baa2bd1f7dbe02e423",
+        "candidate_presence": {
+          "_NET_WM_STRUT_PARTIAL": true,
+          "_NET_WM_FULLSCREEN_MONITORS": true,
+          "_NET_WM_USER_TIME": false,
+          "_NET_WM_USER_TIME_WINDOW": false,
+          "_NET_WM_PING": false,
+          "_NET_WM_SYNC_REQUEST": false,
+          "_NET_REQUEST_FRAME_EXTENTS": false,
+          "_NET_VIRTUAL_ROOTS": true,
+          "_NET_WM_HANDLED_ICON": true,
+          "_NET_WM_HANDLED_ICONS": false
+        }
+      }
+    }
+  },
+  "passed": {
+    "sha256": {
+      "out/fvwm3": "34bb749c2940d18cdae521b8982034eb570492b2f360f9959ddb3f45eda4a5a0",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "b7dbbb84a4617d8567b6c2c7699d1bced8bc7469d46cbd82817bdb69c7ef2f88",
+      "src/fvwm/ewmh.c": "9411fbf0291973763a687cdcc792c988e99b9e8ffed9f99f7d3cf5b28407edfc"
+    },
+    "observations": {
+      "advertisement": {
+        "names": [
+          "_NET_CURRENT_DESKTOP",
+          "_NET_DESKTOP_GEOMETRY",
+          "_NET_DESKTOP_NAMES",
+          "_NET_DESKTOP_VIEWPORT",
+          "_NET_NUMBER_OF_DESKTOPS",
+          "_NET_ACTIVE_WINDOW",
+          "_NET_CLOSE_WINDOW",
+          "_NET_MOVERESIZE_WINDOW",
+          "_NET_RESTACK_WINDOW",
+          "_NET_WM_DESKTOP",
+          "_NET_WM_FULLSCREEN_MONITORS",
+          "_NET_WM_MOVERESIZE",
+          "_NET_WM_STATE",
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_BELOW",
+          "_NET_WM_STATE_FULLSCREEN",
+          "_NET_WM_STATE_HIDDEN",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MODAL",
+          "_NET_WM_STATE_SHADED",
+          "_NET_WM_STATE_SKIP_PAGER",
+          "_NET_WM_STATE_SKIP_TASKBAR",
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_STICKY",
+          "_NET_WM_ACTION_CHANGE_DESKTOP",
+          "_NET_WM_ACTION_CLOSE",
+          "_NET_WM_ACTION_FULLSCREEN",
+          "_NET_WM_ACTION_MAXIMIZE_HORZ",
+          "_NET_WM_ACTION_MAXIMIZE_VERT",
+          "_NET_WM_ACTION_MINIMIZE",
+          "_NET_WM_ACTION_MOVE",
+          "_NET_WM_ACTION_RESIZE",
+          "_NET_WM_ACTION_SHADE",
+          "_NET_WM_ACTION_STICK",
+          "_NET_WM_WINDOW_TYPE_DESKTOP",
+          "_NET_WM_WINDOW_TYPE_DIALOG",
+          "_NET_WM_WINDOW_TYPE_DOCK",
+          "_NET_WM_WINDOW_TYPE_MENU",
+          "_NET_WM_WINDOW_TYPE_NORMAL",
+          "_NET_WM_WINDOW_TYPE_TOOLBAR",
+          "_NET_WM_WINDOW_TYPE_NOTIFICATION",
+          "_KDE_NET_WM_SYSTEM_TRAY_WINDOW_FOR",
+          "_NET_WM_PID",
+          "_NET_WM_WINDOW_TYPE",
+          "_NET_WM_ICON",
+          "_NET_WM_ICON_GEOMETRY",
+          "_NET_WM_ICON_NAME",
+          "_NET_WM_NAME",
+          "_NET_WM_STRUT",
+          "_NET_WM_STRUT_PARTIAL",
+          "_KDE_NET_SYSTEM_TRAY_WINDOWS",
+          "_NET_CLIENT_LIST",
+          "_NET_CLIENT_LIST_STACKING",
+          "_NET_SUPPORTED",
+          "_NET_SUPPORTING_WM_CHECK",
+          "_NET_WORKAREA",
+          "_KDE_NET_WM_FRAME_STRUT",
+          "_NET_FRAME_EXTENTS",
+          "_NET_WM_ALLOWED_ACTIONS",
+          "_NET_WM_ICON_VISIBLE_NAME",
+          "_NET_WM_VISIBLE_NAME"
+        ],
+        "source_sha256": "9411fbf0291973763a687cdcc792c988e99b9e8ffed9f99f7d3cf5b28407edfc",
+        "candidate_presence": {
+          "_NET_WM_STRUT_PARTIAL": true,
+          "_NET_WM_FULLSCREEN_MONITORS": true,
+          "_NET_WM_USER_TIME": false,
+          "_NET_WM_USER_TIME_WINDOW": false,
+          "_NET_WM_PING": false,
+          "_NET_WM_SYNC_REQUEST": false,
+          "_NET_REQUEST_FRAME_EXTENTS": false,
+          "_NET_VIRTUAL_ROOTS": false,
+          "_NET_WM_HANDLED_ICON": false,
+          "_NET_WM_HANDLED_ICONS": false
+        }
+      },
+      "supporting_wm_check": {
+        "root_property": [
+          2097178
+        ],
+        "window": 2097178,
+        "root": 543,
+        "parent": 543,
+        "root_children": [
+          2097178,
+          2097179,
+          2097180,
+          2097181,
+          2097182,
+          2097183,
+          2097231
+        ],
+        "self_property": [
+          2097178
+        ],
+        "name_bytes": "4656574d33",
+        "name": "FVWM3"
+      },
+      "desktop_publication": {
+        "count": 1,
+        "current": 0,
+        "viewport": [
+          0,
+          0
+        ],
+        "geometry": [
+          800,
+          600
+        ],
+        "workarea": [
+          0,
+          0,
+          800,
+          600
+        ],
+        "viewport_desktop_count_matches": true,
+        "workarea_desktop_count_matches": true,
+        "geometry_dimensions_positive": true,
+        "workarea_dimensions_positive": true
+      },
+      "required_clause_findings": [],
+      "clients_and_extents": {
+        "mapping_order": [
+          4194305,
+          6291457,
+          8388609
+        ],
+        "mapping_after_raise": [
+          4194305,
+          6291457,
+          8388609
+        ],
+        "stacking_after_raise": [
+          6291457,
+          8388609,
+          4194305
+        ],
+        "queried_root_children": [
+          2097263,
+          2097292,
+          2097233,
+          2097178,
+          2097183,
+          2097231
+        ],
+        "client_frames": [
+          2097233,
+          2097263,
+          2097292
+        ],
+        "queried_stacking_after_raise": [
+          6291457,
+          8388609,
+          4194305
+        ],
+        "actual_pixel_extents": [
+          [
+            7,
+            7,
+            26,
+            7
+          ],
+          [
+            7,
+            7,
+            26,
+            7
+          ],
+          [
+            7,
+            7,
+            26,
+            7
+          ]
+        ],
+        "after_restyle": [
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "client_death_and_continued_commands": "passed"
+    }
+  }
+}

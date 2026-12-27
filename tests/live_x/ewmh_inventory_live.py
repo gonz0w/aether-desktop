@@ -85,6 +85,20 @@ def run(options):
                 finally:
                     x.XFree(text)
 
+            def query_tree(window):
+                root, parent = C.c_ulong(), C.c_ulong()
+                children, count = C.POINTER(C.c_ulong)(), C.c_uint()
+                status = x.XQueryTree(d, window, C.byref(root),
+                    C.byref(parent), C.byref(children), C.byref(count))
+                try:
+                    assert status and count.value <= 4096, (
+                        window, status, count.value)
+                    return root.value, parent.value, [
+                        children[i] for i in range(count.value)]
+                finally:
+                    if children:
+                        x.XFree(children)
+
             supported = property_value(client.root, '_NET_SUPPORTED', 'ATOM', 32)
             names = [atom_name(value) for value in supported]
             assert len(names) == len(set(names)), names
@@ -97,30 +111,60 @@ def run(options):
             assert sorted(names) == sorted(declared), (names, declared)
             candidates = ['_NET_WM_STRUT_PARTIAL', '_NET_WM_FULLSCREEN_MONITORS',
                 '_NET_WM_USER_TIME', '_NET_WM_USER_TIME_WINDOW',
-                '_NET_WM_PING', '_NET_WM_SYNC_REQUEST', '_NET_REQUEST_FRAME_EXTENTS']
-            assert [name for name in candidates if name in names] == candidates[:2]
+                '_NET_WM_PING', '_NET_WM_SYNC_REQUEST', '_NET_REQUEST_FRAME_EXTENTS',
+                '_NET_VIRTUAL_ROOTS', '_NET_WM_HANDLED_ICON', '_NET_WM_HANDLED_ICONS']
             evidence['advertisement'] = {'names': names,
                 'source_sha256': hashlib.sha256(source).hexdigest(),
                 'candidate_presence': {name: name in names for name in candidates}}
+            present = [name for name in candidates if name in names]
+            assert present == candidates[:2], present
             check = property_value(client.root, '_NET_SUPPORTING_WM_CHECK', 'WINDOW', 32)
+            identity = {'root_property': check}
+            evidence['supporting_wm_check'] = identity
             assert len(check) == 1 and check[0] != client.root
-            assert property_value(check[0], '_NET_SUPPORTING_WM_CHECK', 'WINDOW', 32) == check
+            root, parent, _ = query_tree(check[0])
+            _, _, root_children = query_tree(client.root)
+            identity.update(window=check[0], root=root, parent=parent,
+                root_children=root_children)
+            assert (root == parent == client.root and
+                check[0] in root_children), identity
+            self_check = property_value(check[0], '_NET_SUPPORTING_WM_CHECK', 'WINDOW', 32)
+            identity['self_property'] = self_check
+            assert self_check == check, identity
             name = property_value(check[0], '_NET_WM_NAME', 'UTF8_STRING', 8)
+            identity['name_bytes'] = name.hex()
             assert name and b'\0' not in name
-            evidence['supporting_wm_check'] = {'window': check[0], 'name': name.decode('utf-8')}
+            identity['name'] = name.decode('utf-8', errors='strict')
             desktop_count = property_value(client.root, '_NET_NUMBER_OF_DESKTOPS', 'CARDINAL', 32)
             current = property_value(client.root, '_NET_CURRENT_DESKTOP', 'CARDINAL', 32)
             assert len(desktop_count) == len(current) == 1
             assert 0 <= current[0] < desktop_count[0]
+            viewport = property_value(client.root, '_NET_DESKTOP_VIEWPORT', 'CARDINAL', 32)
+            geometry = property_value(client.root, '_NET_DESKTOP_GEOMETRY', 'CARDINAL', 32)
             work = property_value(client.root, '_NET_WORKAREA', 'CARDINAL', 32)
-            assert len(work) % 4 == 0, work
+            viewport_matches = len(viewport) == desktop_count[0]*2
+            work_matches = len(work) == desktop_count[0]*4
+            geometry_positive = len(geometry) == 2 and all(value > 0 for value in geometry)
+            work_positive = work_matches and all(
+                work[index+2] > 0 and work[index+3] > 0
+                for index in range(0, len(work), 4))
             evidence['desktop_publication'] = {'count': desktop_count[0],
-                'current': current[0], 'workarea': work,
-                'workarea_desktop_count_matches': len(work) == desktop_count[0]*4}
-            # This is an audit of current publication, not a blanket conformance
-            # gate. Preserve required-clause findings for the EWMH-01 owner.
-            evidence['required_clause_findings'] = ([] if len(work) == desktop_count[0]*4
-                else ['EWMH 1.5 section 3.9: workarea count differs from desktops'])
+                'current': current[0], 'viewport': viewport, 'geometry': geometry,
+                'workarea': work, 'viewport_desktop_count_matches': viewport_matches,
+                'workarea_desktop_count_matches': work_matches,
+                'geometry_dimensions_positive': geometry_positive,
+                'workarea_dimensions_positive': work_positive}
+            findings = []
+            if not viewport_matches:
+                findings.append('EWMH 1.5 section 3.5: viewport count differs from desktops')
+            if not geometry_positive:
+                findings.append('EWMH 1.5 section 3.4: desktop geometry needs two positive dimensions')
+            if not work_matches:
+                findings.append('EWMH 1.5 section 3.9: workarea count differs from desktops')
+            if not work_positive:
+                findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
+            evidence['required_clause_findings'] = findings
+            assert not findings, evidence['desktop_publication']
             for index in range(3):
                 if index:
                     clients.append(Client(display))
@@ -138,6 +182,27 @@ def run(options):
             wait_for_predicate('stacking publication', lambda:
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == expected,
                 time.monotonic()+5, process=core)
+            frames = [item.frame() for item in clients]
+            assert None not in frames and len(set(frames)) == len(windows), frames
+            for frame in frames:
+                root, parent, _ = query_tree(frame)
+                assert root == parent == client.root, (frame, root, parent)
+            _, _, root_children = query_tree(client.root)
+            frame_clients = dict(zip(frames, windows))
+            actual_order = [frame_clients[frame] for frame in root_children
+                if frame in frame_clients]
+            advertised_order = property_value(
+                client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32)
+            mapping_after_raise = property_value(
+                client.root, '_NET_CLIENT_LIST', 'WINDOW', 32)
+            evidence['clients_and_extents'] = {'mapping_order': windows,
+                'mapping_after_raise': mapping_after_raise,
+                'stacking_after_raise': advertised_order,
+                'queried_root_children': root_children, 'client_frames': frames,
+                'queried_stacking_after_raise': actual_order}
+            assert actual_order == advertised_order == expected, evidence[
+                'clients_and_extents']
+            assert mapping_after_raise == windows, evidence['clients_and_extents']
             x.XTranslateCoordinates.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
                 C.c_int, C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int),
                 C.POINTER(C.c_ulong)]
@@ -161,9 +226,8 @@ def run(options):
             connection.echo('inventory-restyle')
             changed = [edges(item) for item in clients]
             assert all(v == [2,2,2,2] for v in changed), changed
-            evidence['clients_and_extents'] = {'mapping_order': windows,
-                'stacking_after_raise': expected, 'actual_pixel_extents': extents,
-                'after_restyle': changed}
+            evidence['clients_and_extents'].update(actual_pixel_extents=extents,
+                after_restyle=changed)
             # Client destruction must remove stale IDs from both publications.
             client.x.XDestroyWindow(d, windows[0])
             client.window = None

@@ -1,0 +1,71 @@
+# R1 protocol evidence, December 27
+
+Desktop #16 tracks the [40 requirements](STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md).
+Keep its EWMH 1.5 and ICCCM 2.0 revisions, individual clauses, obligation
+levels and parent IDs. This index updates evidence by owner. Only the
+inventory below ran again. Previous checks apply to their recorded profiles.
+
+## Desktop #18
+
+| Rows | Observation and limit |
+| --- | --- |
+| R01, R02 | The independent client read 63 distinct ATOM/32 names after correction. Table equality checks publication. The behavior of all 63 names, including aliases, still needs review. |
+| R03, R04 | XQueryTree found the check window directly under the screen root. Its WINDOW/32 property pointed back to itself and its UTF8_STRING name was FVWM3. This checks the live hierarchy during one ownership epoch. |
+| R05, R06 | Three clients retained mapping order 1, 2, 3 after raising the first. Root frame order and the stacking list both became 2, 3, 1. Destruction removed the client from both lists. This exercise used one layer. |
+| R07, R08, R09, R10, R12 | [Desktop publication](VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) covers growth, refused occupied shrink and large desktop counts. The inventory checked current range, positive geometry, a viewport pair and a positive work rectangle per desktop on startup. |
+| R11, W06, W07 | [Legacy work areas](VERIFICATION-2026-10-21-WORKAREA.md) and [partial struts](EWMH-PARTIAL-2026-12-27.md) cover edge reservations, precedence, invalid replacements and dummy output changes. Physical hotplug remains open. |
+| W01 | The inventory measured edges 7/7/26/7 then 2/2/2/2 against translated coordinates on three restyled clients. |
+| W02, W05, W09, W10 | Unselected. The inventory found no frame estimate request, user time or alternate window, ping or sync request. Absence gives no implementation credit. |
+| W03, W04, W11 | [Activation and state](EWMH-FULLSCREEN-2026-12-27.md) covers selected malformed requests, X focus and timestamped offers across four input models. Request time remains advisory. |
+| W08, W12 | [Fullscreen and lifecycle](EWMH-FULLSCREEN-2026-12-27.md) covers monitor selection and loss on the tested layout, Normal/Iconic transitions, remapping and restart adoption. |
+
+## Desktop #22
+
+The [role map](SELECTION-2026-12-14-ROLES.md) and
+[acceptance](VERIFICATION-2026-12-14-SELECTION.md) retain the exact
+participants, bounds and peer checks.
+
+| Rows | Adopted scope |
+| --- | --- |
+| S01, S02, S03 | Per-screen manager ownership, MANAGER announcement and bounded replacement on two screens. |
+| S04, S05, S06 | Manager TARGETS, TIMESTAMP, VERSION and ordered MULTIPLE with failed pairs marked. |
+| S07, S08, S09, S10, S11 | Script PRIMARY ownership, correlated text replies and bounded private peer transfers. |
+| S12, S13, S14 | Form STRING/8 cut buffer and bounded direct and incremental receipt, including cancellation and silent peers. |
+| S15 | No clipboard manager persistence handoff adopted. Keep history and protection under #62 and #74. |
+| S16 | Opt-in file helper XDND versions 3–5 with endpoint tests at 3 and 5. Client toolkit roles stay separate. |
+
+## Related R1 contracts
+
+- [RandR 1.5, #19](MONITOR-2026-12-27.md) retains M01–M12 separately.
+  Keep physical evidence under #222 and installed acceptance on Aether.
+- [Startup notification, #56 and #67](VERIFICATION-2026-10-28-STARTUP-NOTIFICATION.md)
+  scopes Desktop Entry launch feedback to the tested startup path.
+- [Notifications, #76](VERIFICATION-2026-10-30-NOTIFICATION-ACCEPTANCE.md)
+  limits the optional server to its documented subset.
+- [Embedding](VERIFICATION-2026-10-30-XEMBED-TRAY.md) and
+  [tray acceptance, #78](VERIFICATION-2026-10-30-TRAY-COMPLETION.md)
+  cover the selected XEmbed and System Tray roles.
+
+## Reproduction and evidence
+
+The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind
+the test, sources, manager and FvwmMFL by SHA-256. On Linux arm64 Xvfb
+the original manager published both `_NET_VIRTUAL_ROOTS` and
+`_NET_WM_HANDLED_ICON`. The old table comparison accepted both. The
+independent exclusion assertion failed. Neither name had a handler
+or producer. Removing only their table entries left the other names
+unchanged. The same test passed after rebuilding the manager.
+
+Use the Linux test sources shared with Desktop base `a4a37b71b`,
+auto features disabled, FreeType, XRender, XFixes and Xcursor enabled.
+Build fvwm3 and FvwmMFL together. Run from the source root with OUT
+set to the build directory and RESULTS to a fresh directory.
+
+```sh
+python3 tests/live_x/ewmh_inventory_live.py --fvwm "$OUT/fvwm3" \
+  --mfl "$OUT/modules/FvwmMFL/FvwmMFL" --ewmh-source fvwm/ewmh.c \
+  --artifacts-dir "$RESULTS"
+```
+
+The fvwm3 manual rendered without diagnostics with Asciidoctor.
+This run leaves installed x86_64 Aether and candidate qualification open.

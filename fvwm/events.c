@@ -555,6 +555,7 @@ _handle_cr_restack(int *ret_do_send_event, XEvent *e, FvwmWindow *fw)
 			add_window_to_stack_ring_after(fw, fw2);
 		}
 		BroadcastRestackThisWindow(fw);
+		EWMH_SetClientListStacking(fw->m);
 	}
 	/* srt (28-Apr-2001): Tk needs a ConfigureNotify event after a
 	 * raise, otherwise it would hang for two seconds */
@@ -1113,6 +1114,9 @@ _handle_cr_on_client(int *ret_do_send_event, XEvent *e, const evh_args_t *ea,
 	    CS_UPDATE_MAX_DEFECT);
 	d_g.width += (constr_dim.width - oldnew_dim.width);
 	d_g.height += (constr_dim.height - oldnew_dim.height);
+	/* An EWMH static resize keeps the client origin on omitted axes. */
+	if (force && gravity == StaticGravity)
+		gravity = NorthWestGravity;
 	if ((cre->value_mask & CWX) && d_g.width) {
 		new_g.x	    = current_g.x + d_g.x;
 		new_g.width = current_g.width + d_g.width;

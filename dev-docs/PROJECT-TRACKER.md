@@ -24,6 +24,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 and W03 geometry requests.** Desktop lead owns #16 and
+#18 from 79c548f67 on `codex/18-geometry-requests`. Test client
+dimensions, gravity and sibling stacking through independent X
+requests, including invalid fields and recovery. Keep valid geometry
+in actual pixels, using the existing configure path and style policy.
+Use one baseline and one diagnosed correction within r02-listed.
+No interactive grab or monitor redesign. Require local checks and
+separate review, with wider lifecycle checks at the next checkpoint.
+
+[Geometry and stacking](verification/R1-PROTOCOLS-2026-12-27.md#geometry-and-stacking-under-18)
+passed 18 observations after correcting the malformed requests,
+static origin and stale publication. Keep #18 open for interactive
+requests, client properties and installed qualification.
+
 **Listed desktops, December 27.** Cam resolved the #655 question.
 An app opening or moving a window can select only a desktop already
 listed on the destination monitor. A user should never see the list

@@ -6842,6 +6842,11 @@ When a single state request includes both `_NET_WM_STATE_ABOVE` and
 `_NET_WM_STATE_STAYS_ON_TOP`, fvwm applies their shared layer action once.
 _EWMHIgnoreStackingOrderHints_ causes fvwm to ignore EWMH layer hints.
 +
+After a sibling restack, FVWM updates the published EWMH client stacking
+order. For an EWMH move/resize request using static gravity, a width or
+height change preserves coordinates omitted from the request. Malformed
+move/resize values that would truncate are rejected.
++
 An application can ask for some reserved space on the desktop by a
 hint. In the EWMH terminology such a hint is called a strut and it is
 used to compute the working area and may be used for window placement

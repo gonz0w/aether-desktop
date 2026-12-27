@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Linux AMD64 builds](VERIFICATION-2026-12-27-BUILD-AMD64.md) compares Meson with two isolated samples and checks the pinned Aether handoff.
+
 - [Workspace effects](EFFECTS-2026-12-27.md) compares five Linux profiles and compositor exit recovery.
 
 - [Live scaling and output loss](MONITOR-2026-12-27.md) maps monitor rows M01–M12 to Linux results and remaining checks.

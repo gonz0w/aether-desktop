@@ -42,6 +42,10 @@
 #include "misc.h"
 #include "screen.h"
 
+#ifdef AETHER_PERSONAL_CONFIG
+extern int fvwm_aether_config(unsigned char buffer[4096]);
+#endif
+
 static char *curr_read_file = NULL;
 static char *curr_read_dir = NULL;
 static int curr_read_depth = 0;
@@ -267,6 +271,31 @@ int run_command_file(
 	 */
 	full_filename = fxstrdup(filename);
 
+
+#ifdef AETHER_PERSONAL_CONFIG
+	/* Complete the bounded read before interpreting any command. Each
+	 * nested Read owns its buffer until its stream has closed. */
+	unsigned char *personal = NULL;
+	if (strcmp(filename, "/home/fvwm/config") == 0 ||
+	    strcmp(filename, "config") == 0)
+	{
+		int length;
+
+		free(full_filename);
+		full_filename = fxstrdup("/home/fvwm/config");
+		personal = fxmalloc(4096);
+		length = fvwm_aether_config(personal);
+		if (length <= 0 ||
+		    (f = fmemopen(personal, length, "r")) == NULL)
+		{
+			free(personal);
+			free(full_filename);
+			return length == 0;
+		}
+		memory_stream = true;
+	}
+	else
+#endif
 	if (full_filename[0] == '/')
 	{
 #ifdef AETHER_SLATE
@@ -326,11 +355,17 @@ int run_command_file(
 		free(full_filename);
 		free(source_filename);
 		fclose(f);
+#ifdef AETHER_PERSONAL_CONFIG
+		free(personal);
+#endif
 		return 0;
 	}
 	run_command_stream_origin(NULL, f, exc, pc, source_filename,
 		memory_stream);
 	fclose(f);
+#ifdef AETHER_PERSONAL_CONFIG
+	free(personal);
+#endif
 	pop_read_file();
 
 	free(source_filename);

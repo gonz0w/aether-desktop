@@ -1753,6 +1753,12 @@ int main(int argc, char **argv)
 	}
 
 	/* Figure out where to read and write user's data files. */
+#ifdef AETHER_PERSONAL_CONFIG
+	/* The socket endpoint is separate. Never create or probe for
+	 * write access to the supervisor-owned read-only directory. */
+	flib_putenv("FVWM_USERDIR", "FVWM_USERDIR=/home/fvwm");
+	fvwm_userdir = getenv("FVWM_USERDIR");
+#else
 	fvwm_userdir = getenv("FVWM_USERDIR");
 	if (fvwm_userdir == NULL)
 	{
@@ -1777,6 +1783,7 @@ int main(int argc, char **argv)
 			   fvwm_userdir);
 	}
 
+#endif
 	set_log_file(NULL);
 	for (i = 1; i < argc; i++)
 	{
@@ -2356,6 +2363,10 @@ int main(int argc, char **argv)
 			free(config_commands[j]);
 		}
 		DoingCommandLine = False;
+#ifdef AETHER_PERSONAL_CONFIG
+		if (!run_command_file("/home/fvwm/config", exc, NULL))
+			fvwm_debug(__func__, "Personal config unavailable");
+#endif
 	}
 	else
 	{

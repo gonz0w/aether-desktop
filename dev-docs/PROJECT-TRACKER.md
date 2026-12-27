@@ -80,6 +80,29 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## EFFECTS-01 — external workspace transitions
+
+Desktop lead owns [#224](https://github.com/gonz0w/aether-desktop/issues/224)
+on #615 with #210 accepted. Evaluate upstream Picom v13 on private
+Linux Xorg. Observe desk and page changes, sticky and panel behavior,
+mixed outputs, rapid interruption, input, frame samples, resource and
+idle cost, compositor absence and loss. A user must retain immediate
+workspace controls with motion off. Record the decision before any
+production interface. Exclude built-in compositing, installed packages,
+physical GPU and battery claims. Require separate signed-head review.
+
+Lead owns desktop224-effects (offline, two CPUs, 3 GiB RAM, 4 GiB
+scratch, one hour) and a separate dependency download container.
+Remove both after evidence export. Keep inputs and logs in
+builddir/effects224 within 256 MiB through review (671 GiB free).
+One endpoint and one bounded comparison, up to four diagnosed fixture
+corrections. Stop on repeated unexplained failure.
+
+[Linux results](verification/EFFECTS-2026-12-27.md) reject both tested
+slide profiles for sticky-window loss. [Keep immediate switching](decisions/WORKSPACE-EFFECTS-2026-12-27.md)
+and add no production interface or package. Hardware and installed checks
+remain open. No OS dependency surfaced.
+
 ## MONITOR-01 — runtime monitor scale and output loss
 
 Desktop lead owns [#19](https://github.com/gonz0w/aether-desktop/issues/19)
@@ -3978,7 +4001,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | WORKSPACE-02 | P2 / Backlog; F3 Workspace tools | [#221](https://github.com/gonz0w/aether-desktop/issues/221). Provide configurable reusable scratchpad behavior for terminals, notes and other chosen applications, independently of tiling or compositing. |
 | WORKSPACE-03 | P2 / Backlog; F3 Workspace tools | [#222](https://github.com/gonz0w/aether-desktop/issues/222). Build user-owned monitor/workspace/panel placement profiles on existing MONITOR/CFG contracts, without resizing arbitrary client pixels. |
 | WORKSPACE-04 | P2 / Backlog; F3 Workspace tools | [#223](https://github.com/gonz0w/aether-desktop/issues/223). Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified. |
-| EFFECTS-01 | P2 / Backlog; F4 Services and effects | [#224](https://github.com/gonz0w/aether-desktop/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
+| EFFECTS-01 | P2 / [tested slides rejected](decisions/WORKSPACE-EFFECTS-2026-12-27.md), hardware open | [#224](https://github.com/gonz0w/aether-desktop/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
 | LOCK-01 | P2 / In progress | #225 requires the Aether seat and authentication handoff for manual, idle and pre-suspend locking and safe return. Preserve [Linux development work](https://github.com/gonz0w/aether-desktop/pull/499) and [prior observations](verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md) separately. |
 | BUILD-PROFILES-01 | P2 / Backlog; M7 Owned tooling | [#226](https://github.com/gonz0w/aether-desktop/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
 | FUZZ-01 | P2 / Backlog; Qualification | [#227](https://github.com/gonz0w/aether-desktop/issues/227). Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries. |

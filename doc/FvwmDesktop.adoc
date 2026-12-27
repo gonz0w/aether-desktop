@@ -154,6 +154,10 @@ Font descriptions accept at most 128 UTF-8 bytes without control characters; the
 names use letters/digits/underscore/hyphen/dot and exclude dot/dot-dot alone.
 Saving syntactically valid names does not establish that a font or theme exists.
 Existing *motion* also controls the published animation preference when enabled.
+Workspace switching works without a compositor. The desktop does not provide
+coordinated workspace slides or configure an external compositor's animations.
+For immediate switches, turn off external workspace effects in that compositor
+as well as using the desktop's existing motion setting.
 
 The editor reports native publication and cursor-resource state independently.
 Use *Retry native publication* after resolving an unavailable helper, competing

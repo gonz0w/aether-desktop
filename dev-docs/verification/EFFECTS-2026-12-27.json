@@ -1,0 +1,415 @@
+{
+  "sha256": {
+    "workspace_effects_live.py": "479338349710f598b7307001ac261bc8c6c6683218b28b79ca4b5e1aa8c6840b",
+    "fvwm3": "3a791b1b8ddacc2c22865a3d92878b5e7cfec515a93c4cb14443d8cfe3402614",
+    "FvwmButtons": "3a075129954573ee1764c8a37edcb3f32c660c5d7757a0ad57d548db51907c63",
+    "FvwmMFL": "b34ae30401c4adbbb23b17f8b02fe9abf072d2340a3d0867d87d8bff7a91d4fb",
+    "picom": "d27adbdb22ffa51a8f541d97458a4db09824670522ac020c4903b97fede27270"
+  },
+  "sources": {
+    "fvwm/virtual.c": "6f5e1f1f39f08f8db5127c5a8415d6e3f94769c638b58f72c3c6540f7a6b156c",
+    "fvwm/ewmh.c": "53aa0a82300e72801f13ebecf931869a7641cd66f37053baa2bd1f7dbe02e423",
+    "tests/live_x/geometry_transition_live.py": "1364d024fe37db5ce66969ac330d5d6c5d8b0b98589d8975d72927624edf5357",
+    "tests/live_x/live_x_harness.py": "de1a790c7c460ec38112919bf3ea0c434f9dcb763abfcafe5379620346aa44d4",
+    "tests/live_x/mfl_stream_live.py": "2a8d45b6bc9a79cc78a35f2150169a101730042892c4a925d3f56698022e80ef",
+    "tests/live_x/workspace_effects_live.py": "479338349710f598b7307001ac261bc8c6c6683218b28b79ca4b5e1aa8c6840b",
+    "doc/FvwmDesktop.adoc": "2cb4e74a584baf7c96466d11cdff537dca4918f9d0eaf1bb929d4132734c1f64"
+  },
+  "anchor_loss_profiles": [
+    "slide-left",
+    "slide-right"
+  ],
+  "cases": [
+    {
+      "label": "absent",
+      "duration": 0,
+      "rapid_sticky": true,
+      "ack_ms": [
+        1.54,
+        2.32,
+        1.73,
+        2.31,
+        1.75,
+        2.33,
+        1.76,
+        2.42,
+        1.88,
+        2.76,
+        1.78,
+        2.29
+      ],
+      "median_ms": 2.085,
+      "input_sticky": true,
+      "focus_ms": [
+        1.43,
+        1.97,
+        1.18
+      ],
+      "panel_action": true,
+      "active_ms": 1626.76,
+      "resources": {
+        "wm": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 20.0,
+          "rss_kib": 5896
+        },
+        "Xorg-dummy": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 30.0,
+          "rss_kib": 75028
+        }
+      },
+      "observations": [
+        [
+          "GotoDesk 0 1",
+          315.17,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoDesk 0 0",
+          319.82,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoPage 1 0",
+          322.34,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoPage 0 0",
+          316.22,
+          0,
+          true,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "label": "motion-off",
+      "duration": 0,
+      "owner": 20971524,
+      "rapid_sticky": true,
+      "ack_ms": [
+        2.72,
+        3.68,
+        3.71,
+        2.69,
+        2.19,
+        3.46,
+        2.05,
+        3.19,
+        2.71,
+        3.44,
+        2.64,
+        3.74
+      ],
+      "median_ms": 2.955,
+      "input_sticky": true,
+      "focus_ms": [
+        1.41,
+        1.72,
+        1.18
+      ],
+      "panel_action": true,
+      "active_ms": 1702.91,
+      "resources": {
+        "wm": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 30.0,
+          "rss_kib": 5896
+        },
+        "Xorg-dummy": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 60.0,
+          "rss_kib": 89428
+        },
+        "motion-off": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 20.0,
+          "rss_kib": 4464
+        }
+      },
+      "exit": -15,
+      "observations": [
+        [
+          "GotoDesk 0 1",
+          320.6,
+          0,
+          true,
+          1,
+          2
+        ],
+        [
+          "GotoDesk 0 0",
+          325.8,
+          0,
+          true,
+          1,
+          2
+        ],
+        [
+          "GotoPage 1 0",
+          317.31,
+          0,
+          true,
+          0,
+          2
+        ],
+        [
+          "GotoPage 0 0",
+          316.9,
+          0,
+          true,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "slide-left",
+      "duration": 0.18,
+      "owner": 20971524,
+      "rapid_sticky": false,
+      "ack_ms": [
+        2.28,
+        1.62,
+        1.26,
+        1.52,
+        1.09,
+        1.51,
+        1.09,
+        1.51,
+        1.02,
+        1.51,
+        1.08,
+        1.53
+      ],
+      "median_ms": 1.51,
+      "input_sticky": false,
+      "focus_ms": [
+        0.98,
+        1.21,
+        1.17
+      ],
+      "panel_action": true,
+      "active_ms": 1944.47,
+      "resources": {
+        "wm": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 10.0,
+          "rss_kib": 5896
+        },
+        "Xorg-dummy": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 350.0,
+          "rss_kib": 90360
+        },
+        "slide-left": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 390.0,
+          "rss_kib": 4432
+        }
+      },
+      "exit": -15,
+      "observations": [
+        [
+          "GotoDesk 0 1",
+          322.78,
+          0,
+          true,
+          0,
+          2
+        ],
+        [
+          "GotoDesk 0 0",
+          324.33,
+          37,
+          false,
+          0,
+          6
+        ],
+        [
+          "GotoPage 1 0",
+          314.8,
+          42,
+          false,
+          0,
+          2
+        ],
+        [
+          "GotoPage 0 0",
+          321.01,
+          42,
+          false,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "slide-right",
+      "duration": 0.12,
+      "owner": 20971524,
+      "rapid_sticky": false,
+      "ack_ms": [
+        1.61,
+        1.61,
+        1.07,
+        1.54,
+        1.04,
+        1.51,
+        1.12,
+        1.52,
+        0.97,
+        1.53,
+        1.06,
+        1.51
+      ],
+      "median_ms": 1.51,
+      "input_sticky": false,
+      "focus_ms": [
+        1.37,
+        1.12,
+        1.37
+      ],
+      "panel_action": true,
+      "active_ms": 1794.88,
+      "resources": {
+        "wm": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 20.0,
+          "rss_kib": 5896
+        },
+        "Xorg-dummy": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 260.0,
+          "rss_kib": 90360
+        },
+        "slide-right": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 270.0,
+          "rss_kib": 4464
+        }
+      },
+      "exit": -15,
+      "observations": [
+        [
+          "GotoDesk 0 1",
+          324.31,
+          0,
+          true,
+          0,
+          2
+        ],
+        [
+          "GotoDesk 0 0",
+          319.9,
+          40,
+          false,
+          2,
+          7
+        ],
+        [
+          "GotoPage 1 0",
+          316.28,
+          42,
+          false,
+          0,
+          2
+        ],
+        [
+          "GotoPage 0 0",
+          317.64,
+          42,
+          false,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "label": "recovered",
+      "duration": 0,
+      "rapid_sticky": true,
+      "ack_ms": [
+        0.86,
+        1.41,
+        1.11,
+        1.54,
+        0.87,
+        1.3,
+        0.96,
+        1.24,
+        1.14,
+        1.14,
+        0.98,
+        1.21
+      ],
+      "median_ms": 1.14,
+      "input_sticky": true,
+      "focus_ms": [
+        1.42,
+        2.05,
+        1.13
+      ],
+      "panel_action": true,
+      "active_ms": 1601.99,
+      "resources": {
+        "wm": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 0.0,
+          "rss_kib": 5896
+        },
+        "Xorg-dummy": {
+          "idle_cpu_ms": 0.0,
+          "active_cpu_ms": 30.0,
+          "rss_kib": 90360
+        }
+      },
+      "observations": [
+        [
+          "GotoDesk 0 1",
+          325.31,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoDesk 0 0",
+          319.67,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoPage 1 0",
+          317.72,
+          0,
+          true,
+          0,
+          1
+        ],
+        [
+          "GotoPage 0 0",
+          315.24,
+          0,
+          true,
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

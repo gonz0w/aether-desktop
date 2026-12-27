@@ -44,17 +44,17 @@ def check_state_requests(client, windows, atom, property_value, core, evidence,
         return property_value(window, '_NET_WM_STATE', 'ATOM', 32,
             optional=True) or []
 
-    def request(action, first, second):
+    def request(action, first, second, window=target):
         # Observe a later request on the same connection before sampling.
         # A paired toggle may transiently set a state then undo it.
         enabled = atom(skip) not in states(witness)
-        send(target, action, first, second)
+        send(window, action, first, second)
         send(witness, int(enabled), skip)
         x.XSync(display, 0)
         wait_for_predicate('ordered state witness', lambda:
             (atom(skip) in states(witness)) == enabled,
             time.monotonic() + 5, process=core)
-        return states(target)
+        return states(window)
 
     observations = evidence['stacking_aliases'] = []
     for first, second in [(above, None), (legacy, None), (above, above),
@@ -114,6 +114,95 @@ def check_state_requests(client, windows, atom, property_value, core, evidence,
         assert row['observed'] == row['expected'], row
         assert row['geometry'] == row['goal'], row
 
+    # Shading needs a title. Restore the border-only fixture afterwards.
+    connection.send(b'Style "FVWM transition probe" Title\nUpdateStyles\n')
+    connection.echo('state-title')
+    titled = client.geometry(frame)
+    observations = evidence['additional_states'] = []
+    for suffix in ('BELOW', 'STICKY', 'SHADED'):
+        state = '_NET_WM_STATE_' + suffix
+        assert state in evidence['advertisement']['names']
+        for action, expected in [(1, True), (1, True), (2, False),
+                                 (2, True), (0, False), (0, False)]:
+            current = request(action, state, None)
+            rect = client.geometry(frame)
+            observed = atom(state) in current
+            observations.append(dict(state=suffix, action=action,
+                expected=expected, observed=observed, geometry=rect))
+            assert observed == expected, observations[-1]
+            if suffix == 'BELOW':
+                connection.send(f'WindowId {target} Raise\n'.encode())
+                connection.echo('raise-below-' + str(len(observations)))
+                stack = property_value(client.root, '_NET_CLIENT_LIST_STACKING',
+                    'WINDOW', 32)
+                observations[-1]['bottom_to_top'] = stack
+                assert stack == ([target, witness] if expected else [witness, target])
+            if suffix == 'STICKY':
+                desk = property_value(target, '_NET_WM_DESKTOP', 'CARDINAL', 32)
+                assert len(desk) == 1
+                observations[-1]['desktop'] = desk[0] & 0xffffffff
+                assert observations[-1]['desktop'] == (0xffffffff if expected else 0)
+            if suffix == 'SHADED' and expected:
+                assert rect[3] < titled[3], observations[-1]
+            else:
+                assert rect == titled, observations[-1]
+    for iconic in (True, False):
+        mode = 'on' if iconic else 'off'
+        connection.send(f'WindowId {target} Iconify {mode}\n'.encode())
+        connection.echo('inventory-iconify-' + mode)
+        hidden = atom('_NET_WM_STATE_HIDDEN') in states(target)
+        wm_state = property_value(target, 'WM_STATE', 'WM_STATE', 32)
+        observations.append(dict(state='HIDDEN', iconic=iconic,
+            observed=hidden, wm_state=wm_state[0]))
+        assert hidden == iconic and wm_state[0] == (3 if iconic else 1)
+    connection.send(b'Style "FVWM transition probe" !Title\nUpdateStyles\n')
+    connection.echo('restore-test-style')
+    assert client.geometry(frame) == normal
+
+    modal = '_NET_WM_STATE_MODAL'
+    assert modal in evidence['advertisement']['names']
+    child = x.XCreateSimpleWindow(display, client.root, 40, 40, 120, 80, 0, 0, 0)
+    try:
+        x.XSetTransientForHint.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong]
+        x.XSetTransientForHint(display, child, target)
+        x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+            C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+        value = C.c_ulong(atom(modal))
+        x.XChangeProperty(display, child, atom('_NET_WM_STATE'), atom('ATOM'),
+            32, 0, C.byref(value), 1)
+        x.XMapWindow(display, child)
+        x.XSync(display, 0)
+        wait_for_predicate('transient adoption', lambda:
+            child in property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+            time.monotonic()+5, process=core)
+        rows = evidence['modal'] = []
+        rows.append(dict(action='initial', present=atom(modal) in states(child)))
+        x.XGetInputFocus.argtypes = [C.c_void_p, C.POINTER(C.c_ulong),
+            C.POINTER(C.c_int)]
+
+        def focused():
+            value, revert = C.c_ulong(), C.c_int()
+            x.XGetInputFocus(display, C.byref(value), C.byref(revert))
+            return value.value
+
+        connection.send(f'WindowId {witness} Focus\n'.encode())
+        connection.echo('modal-focus-witness')
+        wait_for_predicate('independent focus', lambda: focused() == witness,
+            time.monotonic()+5, process=core)
+        for action in (0, 0, 1, 1, 2):
+            rows.append(dict(action=action,
+                present=atom(modal) in request(action, modal, None, child)))
+            assert focused() == witness
+        rows.append(dict(action='group add',
+            present=atom(modal) in request(1, modal, None)))
+        assert focused() == witness
+        assert [row['present'] for row in rows] == [
+            True, False, False, True, True, False, True], rows
+        evidence['modal_focus_preserved'] = True
+    finally:
+        x.XDestroyWindow(display, child)
+        x.XSync(display, 0)
+
     # A style masks both independent bits without overwriting either.
     request(1, pager, None)
     for index, (style, expected) in enumerate([
@@ -144,6 +233,7 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
         rows.append(dict(step=label, axes=axes, geometry=geometry,
             visibility=visibility))
         assert visibility == ['PAGER'], rows[-1]
+        assert atom('_NET_WM_STATE_MODAL') in state, rows[-1]
         assert axes == expected and geometry == goal, rows[-1]
 
     for index, (args, goal, axes) in enumerate([
@@ -336,13 +426,14 @@ def run(options):
                 findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
-            # Publish a single initial hint before the first window maps.
+            # Publish group modality and one visibility hint before mapping.
             def initial_taskbar(window):
                 x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
                     C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
-                hint = C.c_ulong(atom('_NET_WM_STATE_SKIP_TASKBAR'))
+                hint = (C.c_ulong * 2)(atom('_NET_WM_STATE_SKIP_TASKBAR'),
+                    atom('_NET_WM_STATE_MODAL'))
                 x.XChangeProperty(d, window, atom('_NET_WM_STATE'), atom('ATOM'),
-                    32, 0, C.byref(hint), 1)
+                    32, 0, C.byref(hint), 2)
 
             for index in range(3):
                 if index:
@@ -378,6 +469,8 @@ def run(options):
             initial = property_value(windows[0], '_NET_WM_STATE', 'ATOM', 32)
             assert atom('_NET_WM_STATE_SKIP_TASKBAR') in initial
             assert atom('_NET_WM_STATE_SKIP_PAGER') not in initial
+            assert atom('_NET_WM_STATE_MODAL') in initial
+            evidence['initial_group_modal'] = True
             evidence['initial_taskbar_only'] = True
             connection.send(f'WindowId {windows[0]} Raise\n'.encode())
             connection.echo('inventory-raise')

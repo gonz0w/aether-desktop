@@ -906,63 +906,36 @@ int ewmh_WMStateModal(
 			return 0;
 		}
 
-		/* the window map or had mapped with a modal hint */
+		/* A dialog without a parent can be modal for its group.
+		 * Only transient startup uses the existing focus policy. */
+		SET_EWMH_MODAL(fw, True);
+		SET_HAS_EWMH_INIT_MODAL_STATE(fw, EWMH_STATE_HAS_HINT);
 		if (IS_TRANSIENT(fw))
 		{
-			SET_EWMH_MODAL(fw, True);
-			/* the window is a modal transient window so we grab
-			 * the focus it will be good to raise it but ... */
 			FPS_GRAB_FOCUS_TRANSIENT(
 				S_FOCUS_POLICY(SCF(*style)), 1);
 			FPS_GRAB_FOCUS_TRANSIENT(
 				S_FOCUS_POLICY(SCM(*style)), 1);
 			FPS_GRAB_FOCUS_TRANSIENT(
 				S_FOCUS_POLICY(SCC(*style)), 1);
-			SET_HAS_EWMH_INIT_MODAL_STATE(
-				fw, EWMH_STATE_HAS_HINT);
-		}
-		else
-		{
-			SET_EWMH_MODAL(fw, False);
-			if (!FP_DO_GRAB_FOCUS_TRANSIENT(
-				    S_FOCUS_POLICY(SCF(*style))))
-			{
-				FPS_GRAB_FOCUS_TRANSIENT(
-					S_FOCUS_POLICY(SCF(*style)), 0);
-				FPS_GRAB_FOCUS_TRANSIENT(
-					S_FOCUS_POLICY(SCM(*style)), 1);
-				FPS_GRAB_FOCUS_TRANSIENT(
-					S_FOCUS_POLICY(SCC(*style)), 1);
-			}
 		}
 		return 0;
 	}
 
 	if (ev != NULL && fw != NULL)
 	{
-		/* client message: I do not think we can get such message */
-	    	/* java sends this message */
-		int cmd_arg = ev->xclient.data.l[0];
-		if (
-			!IS_EWMH_MODAL(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_ADD))
+		/* The application enforces modality. Live state changes
+		 * neither redirect focus nor grab input. */
+		long action = ev->xclient.data.l[0];
+		bool modal = action == NET_WM_STATE_TOGGLE ?
+		    !IS_EWMH_MODAL(fw) : action == NET_WM_STATE_ADD;
+
+		if (modal != IS_EWMH_MODAL(fw))
 		{
-		    /* ON */
+			SET_EWMH_MODAL(fw, modal);
+			EWMH_SetWMState(fw, False);
+			BroadcastConfig(M_CONFIGURE_WINDOW, fw);
 		}
-		else if (
-			IS_EWMH_MODAL(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_REMOVE))
-		{
-		    /* OFF */
-		}
-	/* 			!MODAL			MODAL
-	 * CMD
-	 * STATE_ADD		  ON			do nothing
-	 * STATE_TOGGLE		  ON			  OFF
-	 * STATE_REMOVE		  do nothing		  OFF
-	 */
 	}
 	return 0;
 }

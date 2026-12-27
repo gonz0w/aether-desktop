@@ -270,6 +270,9 @@ static void setup_window_structure(
 		(*pfw)->ewmh_hint_desktop = savewin->ewmh_hint_desktop;
 		/* restore ewmh state */
 		EWMH_SetWMState(savewin, True);
+		SET_EWMH_MODAL(*pfw, IS_EWMH_MODAL(savewin));
+		SET_HAS_EWMH_INIT_MODAL_STATE(
+			*pfw, HAS_EWMH_INIT_MODAL_STATE(savewin));
 		(*pfw)->flags.ewmh_skip_pager = savewin->flags.ewmh_skip_pager;
 		(*pfw)->flags.ewmh_skip_taskbar = savewin->flags.ewmh_skip_taskbar;
 		SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(

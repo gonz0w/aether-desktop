@@ -78,7 +78,7 @@ Update mappings when IDs or owning stages change. See [workflow](GITHUB-WORKFLOW
 | 02 | LIB-07 | [#13 — Verify the R1 X11 and font dependency manifest](https://github.com/gonz0w/aether-desktop/issues/13) |
 | 02 | LIB-01 | [#10 — Qualify JSON import and encoding boundaries](https://github.com/gonz0w/aether-desktop/issues/10) |
 | 02 | LIB-03 | [#12 — Review optional Go dependency/toolchain reachability](https://github.com/gonz0w/aether-desktop/issues/12) |
-| 02 | MAINT-02 | [#14 — Finish the R2 adopted-tool manifest](https://github.com/gonz0w/aether-desktop/issues/14) |
+| 02 | MAINT-02 | [#14 — Finish the R1 adopted-tool manifest](https://github.com/gonz0w/aether-desktop/issues/14) |
 | 02 | DATA-01 | [#6 — Close the R2 checked-input ownership manifest](https://github.com/gonz0w/aether-desktop/issues/6) |
 | 02 | IMAGE-01 | [#8 — Close the R2 image-worker boundary manifest](https://github.com/gonz0w/aether-desktop/issues/8) |
 | 02 | FD-01 | [#7 — Close the R2 descriptor-constructor manifest](https://github.com/gonz0w/aether-desktop/issues/7) |
@@ -122,7 +122,7 @@ Update mappings when IDs or owning stages change. See [workflow](GITHUB-WORKFLOW
 | 05 | I18N-01 | [#45 — Finish R1 source/catalog coverage](https://github.com/gonz0w/aether-desktop/issues/45) |
 | 05 | REPRO-01 | [#53 — Qualify reproducible offline R1 source builds](https://github.com/gonz0w/aether-desktop/issues/53) |
 | 05 | DOCS-01 | [#43 — Qualify installed R1 manuals and examples](https://github.com/gonz0w/aether-desktop/issues/43) |
-| 05 | ARCHIVE-01 | [#40 — Retire the qualified R2 predecessor manifest](https://github.com/gonz0w/aether-desktop/issues/40) |
+| 05 | ARCHIVE-01 | [#40 — Retire the qualified R1 predecessor manifest](https://github.com/gonz0w/aether-desktop/issues/40) |
 | 05 | XDG-01 | [#56 — Complete desktop/application interoperability](https://github.com/gonz0w/aether-desktop/issues/56) |
 | 05 | TEXT-01 | [#54 — Establish native text, shaping and input contracts](https://github.com/gonz0w/aether-desktop/issues/54) |
 | 06 | BUTTON-01 | [#58 — Add native button keyboard focus and navigation](https://github.com/gonz0w/aether-desktop/issues/58) |

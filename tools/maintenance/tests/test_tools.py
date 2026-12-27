@@ -39,6 +39,22 @@ class ToolTests(unittest.TestCase):
         path.chmod(0o755)
         return str(path)
 
+    def renderer(self):
+        # Keep a real process per page without starting Python for each one.
+        path = self.root / 'fake renderer'
+        path.write_text("""#!/bin/sh
+while [ "$#" -gt 0 ]; do
+    if [ "$1" = -o ]; then
+        printf '%s' rendered > "$2"
+        exit $?
+    fi
+    shift
+done
+exit 2
+""")
+        path.chmod(0o755)
+        return str(path)
+
     def build_args(self, **changes):
         args = argparse.Namespace(source=ROOT, builddir=self.root / 'build dir',
                                   meson='meson', reconfigure=False, wipe=False, define=[],
@@ -178,20 +194,55 @@ class ToolTests(unittest.TestCase):
             self.assertTrue((ROOT / 'doc' / (name + '.adoc')).is_file())
         self.assertIn('FvwmDesktop', manifest['pages'])
 
-    def test_sections_reject_corruption_and_match_legacy_extraction(self):
-        text = (ROOT / 'doc/fvwm3_manpage_source.adoc').read_text()
-        for name in ('commands', 'menus', 'styles'):
-            old = subprocess.check_output(['sh', str(ROOT / 'meson-scripts/generate_ad_file.sh'),
-                                           name, str(ROOT / 'doc/fvwm3_manpage_source.adoc')], text=True)
-            self.assertEqual(docs.section(text, name), old)
-        for text in ("// BEGIN 'x'\n", "// END 'x'\n// BEGIN 'x'\n", "// BEGIN 'x'\n// BEGIN 'x'\n// END 'x'\n"):
-            with self.assertRaises(ValueError):
+    def test_sections_preserve_content_and_nested_markers(self):
+        text = ("outside\n// BEGIN 'outer'\n"
+                "first\r\n// BEGIN 'inner'\ninside\n// END 'inner'\n"
+                "last\n// END 'outer'\noutside\n")
+        self.assertEqual(docs.section(text, 'outer'),
+                         "first\r\n// BEGIN 'inner'\ninside\n"
+                         "// END 'inner'\nlast\n")
+        self.assertEqual(docs.section(text, 'inner'), 'inside\n')
+        for text in ("", "// BEGIN 'x'\n", "// END 'x'\n",
+                     "// END 'x'\n// BEGIN 'x'\n",
+                     "// BEGIN 'x'\n// BEGIN 'x'\n// END 'x'\n",
+                     "// BEGIN 'x'\n// END 'x'\n// END 'x'\n"):
+            with self.subTest(text=text), self.assertRaisesRegex(
+                    ValueError, 'missing, duplicate, or reversed section: x'):
                 docs.section(text, 'x')
 
+    def test_current_manual_sections_have_expected_boundaries(self):
+        text = (ROOT / 'doc/fvwm3_manpage_source.adoc').read_text()
+        headings = {'commands': '== LIST OF FVWM COMMANDS\n',
+                    'menus': '== MENUS\n',
+                    'styles': '=== Controlling Window Styles\n'}
+        for name, heading in headings.items():
+            with self.subTest(name=name):
+                extracted = docs.section(text, name)
+                self.assertTrue(extracted.startswith(heading))
+                self.assertNotIn(f"// BEGIN '{name}'", extracted)
+                self.assertNotIn(f"// END '{name}'", extracted)
+        self.assertIn("// BEGIN 'styles'\n" + docs.section(text, 'styles') +
+                      "// END 'styles'\n", docs.section(text, 'commands'))
+
+    def test_section_cli_preserves_output_and_reports_invalid_input(self):
+        path = self.root / 'manual source.adoc'
+        command = [sys.executable, str(ROOT / 'tools/maintenance/docs.py'),
+                   '--extract', 'commands', '--input', str(path)]
+        path.write_text("outside\n// BEGIN 'commands'\n"
+                        "body\n// END 'commands'\noutside\n")
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, 'body\n')
+        self.assertEqual(result.stderr, '')
+        path.write_text("// BEGIN 'commands'\nbody\n")
+        result = subprocess.run(command, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, '')
+        self.assertIn('missing, duplicate, or reversed section: commands',
+                      result.stderr)
+
     def test_docs_both_modes_include_utilities_and_report_failure(self):
-        fake = self.executable('fake asciidoctor',
-            'import pathlib,sys\n'
-            'pathlib.Path(sys.argv[sys.argv.index("-o")+1]).write_text("rendered")\n')
+        fake = self.renderer()
         output = self.root / 'docs'
         docs.render(ROOT, output, ['html', 'man'], False, fake)
         self.assertTrue((output / 'html/FvwmDesktop.html').is_file())
@@ -220,9 +271,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn('permalink: /Man/fvwm3/index.html', page)
 
     def test_flat_website_preserves_existing_data_and_source(self):
-        fake = self.executable('website renderer',
-            'import pathlib,sys\n'
-            'pathlib.Path(sys.argv[sys.argv.index("-o")+1]).write_text("body")\n')
+        fake = self.renderer()
         main = ROOT / 'doc/fvwm3_manpage_source.adoc'
         original = main.read_bytes()
         output = self.root / 'Man'

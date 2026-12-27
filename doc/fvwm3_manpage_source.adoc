@@ -943,6 +943,10 @@ This support is configurable with styles and commands. These styles and
 commands have EWMH as the prefix (so you can find them easily in this
 man page).
 
+Check `_NET_SUPPORTED` on the root window for advertised features. FVWM
+does not advertise virtual roots (`_NET_VIRTUAL_ROOTS`) or the legacy
+`_NET_WM_HANDLED_ICON` name.
+
 Client EWMH properties must have the declared type and format. Text properties
 are limited to 64 KiB, ordinary atom/cardinal lists to 16 KiB, and icon data to
 64 MiB plus 64 KiB for additional icon entries. Fixed records such as

@@ -1,5 +1,7 @@
 # Verification reports
 
+- [R1 protocol evidence](R1-PROTOCOLS-2026-12-27.md) maps 40 requirements and checks live X11 publication.
+
 - [Visible Slate decorations](SLATE-DECORATIONS-2026-12-27.md) covers focus, overrides and terminal controls on Linux.
 
 - [Incremental R1 builds](R1-REUSE-2026-12-27.md) measures wrapper reuse and staged dependencies.

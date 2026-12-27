@@ -98,6 +98,42 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 protocol evidence and independent X checks
+
+PR #636 handed #541 to Origins and Aether #246. Native worker startup
+remains with Aether #411. Aether #468 and #465 still own the power and
+seat contracts for #77 and #225. No Linux provider substitutes for them.
+
+Desktop lead owns #16 and #18 on `codex/16-protocol-evidence` from
+`a4a37b71b`. Map the existing 40 rows to their owners and most recent
+applicable observations. Reference the separate #19 and #22 evidence.
+Independently check manager parentage, client and frame order and
+desktop geometry on Xvfb. Keep unsupported capabilities and the R02
+semantic audit explicit. No new protocol, package or release claim.
+
+Lead owns /private/tmp/desktop16 (128 MiB host) through review. Reuse
+the verified #53 source with unchanged WM and module sources, replacing
+only the affected test in isolated Linux scratch storage. One offline
+container, two CPUs, 3 GiB RAM, 4 GiB scratch, 15 minutes. One correction
+for an explained failure, then checkpoint. Check the register, focused
+X contract, local gates and independent review. Keep native acceptance.
+
+**R02 finding.** The first inventory observed 65 distinct names. Two
+were table entries alone, `_NET_VIRTUAL_ROOTS` and `_NET_WM_HANDLED_ICON`.
+The core implements neither. Correct this advertised-capability defect
+under #18 without changing supported messages, aliases or configuration.
+Require an independent negative check against the original binary,
+then repeat on the affected incremental build. Preserve the results,
+review the affected manual and keep wider semantic coverage open.
+
+**Result.** [All 40 rows](verification/R1-PROTOCOLS-2026-12-27.md)
+have evidence or an explicit limit. The exclusion check failed on the
+original manager. After the two-entry correction the same Linux arm64
+Xvfb check passed with the other 63 names unchanged. XQueryTree confirmed
+the manager parent and frame order. Mapping order stayed stable. Manual
+render passed. Keep #16 and #18 open for remaining semantic review and
+installed acceptance.
+
 ## Visible Slate decoration handoff
 
 Desktop lead owns #52 and #541 on `codex/541-visible-decorations`

@@ -209,7 +209,6 @@ ewmh_atom ewmh_atom_window_type[] =
 ewmh_atom ewmh_atom_fixed_property[] =
 {
 	ENTRY("_KDE_NET_WM_SYSTEM_TRAY_WINDOW_FOR", XA_WINDOW, None),
-	ENTRY("_NET_WM_HANDLED_ICON",               XA_ATOM,   None),
 	ENTRY("_NET_WM_PID",                        XA_CARDINAL,   None),
 	ENTRY("_NET_WM_WINDOW_TYPE",                XA_ATOM,   None),
 	{NULL,0,0,0}
@@ -238,7 +237,6 @@ ewmh_atom ewmh_atom_fvwm_root[] =
 	ENTRY("_NET_CLIENT_LIST_STACKING",    XA_WINDOW,   None),
 	ENTRY("_NET_SUPPORTED",               XA_ATOM,     None),
 	ENTRY("_NET_SUPPORTING_WM_CHECK",     XA_WINDOW,   None),
-	ENTRY("_NET_VIRTUAL_ROOTS",           XA_WINDOW,   None),
 	ENTRY("_NET_WORKAREA",                XA_CARDINAL, None),
 	{NULL,0,0,0}
 };

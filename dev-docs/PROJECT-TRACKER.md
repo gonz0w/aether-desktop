@@ -24,6 +24,49 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Offline personal Slate candidate for guest review.** Cam assigned
+Desktop lead the #52 and Aether #246 handoff on
+`codex/52-slate-candidate`. [Aether PR #595](https://github.com/gonz0w/Aether/pull/595)
+uses public Aether base `6c5ad4423e4f07161f4797e89ca3aba6f9f31257`.
+Freeze Desktop `d6843ed9c6efc616ec6254c58730b811e4f555b0`,
+tree `60d96cbee8bef00c70702a93b1ba11d8d57d9939`. Retain the
+[offline receipt](https://github.com/gonz0w/Aether/blob/220477f73d1ffca8da04ba360a202621d7f9ce9e/pkg-mgr/fixtures/desktop-development/installed-visible-personal-r1.json)
+and the previous selection separately. Require package and launch
+agreement, cross-link fit, repository checks and independent review.
+The lead retains the stage and failures in /private/tmp/desktop-246-next
+within 4 GiB through handoff. Retire disposable inputs after acceptance.
+
+| Frozen input | SHA-256 |
+| --- | --- |
+| Origins Slate manifest | `04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98` |
+| Personal R1 payload receipt | `08e96a6ab83833f34984f666015b3754d58133201e5628f920d41c6ffddc19d2` |
+| Packed launch record | `02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5` |
+
+Build fvwm3 and FvwmMFL together with `--slate --personal-config`.
+The first bundle lacked the retained FvwmCommand sidecar. Supplying
+it let all 131 files pass, including refreshed notices. Only the pair
+changed. Both Slate verification commands passed and the launch bytes
+matched #541. The host passed 74 program and provider cases, 13 package
+tests and nine tree tests after replacing an obsolete visible fixture
+and checking its rejection. Interactive Owner code fit at 47,552 of
+65,536 bytes with the stack check passing.
+
+For #11 and #13, LLVM 21.1.8 readelf found six x86_64 executables
+without INTERP or NEEDED entries. The stage contains Xvfb, fvwm3,
+FvwmMFL, FvwmCommand, aether-display and aether-terminal, two launch
+and decoration files and 123 license files. Go 1.27.2 for Darwin arm64
+is a host archive. Distinguish the Origins X server inputs (libX11
+1.8.12, xkbcomp 1.4.7 and xkeyboard-config 2.44) from the manager
+client inputs (libX11 1.8.14, libXrandr 1.5.5 and libXft 2.3.9).
+This leaves font availability, server extensions, full image dependency
+and license closure, upgrade and recovery open.
+
+Aether owns the next reviewed guest run. Check serial return and
+personal rules alongside the installed #16 and #18 protocol cases.
+Keep the concurrent network recovery trial, #411 panel and worker,
+#247 platform work and physical checks separate. #77 and #225 still
+depend on Aether #468 and #465.
+
 **R1 protocol register.** Desktop lead owns #16 and #18 from
 05ca2e4b3 on `codex/18-protocol-register`. Reconcile the 24 root
 and window rows with #613–#663. Check W04 with older application

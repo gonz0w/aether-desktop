@@ -24,6 +24,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 client properties.** Desktop lead owns #16 and #18 from
+93bc8e45a on `codex/18-client-properties`. Verify that PID handling
+preserves the managed role in subsequent module reports, inspect
+icon geometry on iconification and compare actual name notifications
+with the restored legacy title. Reuse donated-icon evidence. Keep
+styles, module formats and optional protocols unchanged. Cam confirmed
+squash merges of reviewed R1 PRs after checks and merged branch cleanup.
+Use one iconv Linux arm64 lab after r02-listed retires, two CPUs,
+3 GiB memory, 4 GiB scratch for 20 minutes, offline. Desktop lead
+retains /private/tmp/r02-properties up to 128 MiB through review
+and evidence export. Preserve failures. One baseline and diagnosed
+correction per independent probe. Require repository checks, affected
+builds and separate review. Keep installed qualification open.
+
+[Post-map checks](verification/R1-PROTOCOLS-2026-12-27.md#client-properties-after-mapping)
+reproduced loss of five window types in later module snapshots.
+The corrected inventory passed, including icon geometry and title
+fallback. Queue workspace-tools-core, session-clients-policy and
+ConfigureRequest coverage at the next shared checkpoint. Continue
+#18 with icon name deletion and lifecycle observations.
+
 **R02 name profiles.** Desktop lead owns #16 and #18 from
 4f450bcb5 on `codex/18-name-profiles`. Verify that a client can
 rely on advertised title support. Preserve the manager's own UTF-8

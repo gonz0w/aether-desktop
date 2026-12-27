@@ -20,7 +20,23 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 
 
-def check_window_types(client, atom, prop, core, evidence):
+def window_snapshot(connection, window):
+    connection.echo('snapshot-start')
+    connection.send(b'Send_WindowList\nEcho snapshot-end\n')
+    result = {}
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        event = connection.record()
+        if event.get('echo', {}).get('message') == 'snapshot-end':
+            return result
+        for key in ('configure_window', 'window_name', 'icon_name'):
+            item = event.get(key)
+            if item and int(item['window'], 16) == window:
+                result[key] = item
+    raise AssertionError('missing window list barrier')
+
+
+def check_window_types(client, atom, prop, core, evidence, connection):
     prefix = '_NET_WM_WINDOW_TYPE_'
     roles = {'NORMAL', 'DIALOG', 'DESKTOP', 'DOCK', 'MENU', 'TOOLBAR',
         'NOTIFICATION'}
@@ -32,6 +48,9 @@ def check_window_types(client, atom, prop, core, evidence):
     x.XGetWindowAttributes.argtypes = [C.c_void_p, C.c_ulong,
         C.POINTER(WindowAttributes)]
     rows = evidence['window_types'] = []
+    role_ids = {'DESKTOP': 1, 'DIALOG': 2, 'DOCK': 3, 'MENU': 4,
+        'NORMAL': 5, 'TOOLBAR': 6}
+    connection.send(b'set configure_window\nset window_name\nset icon_name\n')
 
     def listed():
         return window in (prop(client.root, '_NET_CLIENT_LIST', 'WINDOW',
@@ -50,6 +69,11 @@ def check_window_types(client, atom, prop, core, evidence):
             values = (C.c_ulong * len(hints))(*(atom(prefix + h) for h in hints))
             x.XChangeProperty(d, window, atom('_NET_WM_WINDOW_TYPE'), atom(kind),
                 32, 0, C.byref(values), len(hints))
+            pid = {'NORMAL': [123], 'MENU': [123, 456], 'DOCK': [42]}.get(role)
+            if pid:
+                data = (C.c_ulong * len(pid))(*pid)
+                x.XChangeProperty(d, window, atom('_NET_WM_PID'),
+                    atom('CARDINAL'), 32, 0, C.byref(data), len(pid))
             x.XMapWindow(d, window)
             x.XSync(d, 0)
             attrs = WindowAttributes()
@@ -65,6 +89,9 @@ def check_window_types(client, atom, prop, core, evidence):
             rows.append(row)
             assert row['listed'] == row['framed'] == managed, row
             if managed:
+                snapshot = window_snapshot(connection, window)
+                row['pid_hint'] = pid
+                row['module_type'] = snapshot['configure_window']['ewmh']['window_type']
                 states = prop(window, '_NET_WM_STATE', 'ATOM', 32, optional=True) or []
                 actions = prop(window, '_NET_WM_ALLOWED_ACTIONS', 'ATOM', 32)
                 row['states'] = [key for key in ('STICKY', 'SKIP_PAGER',
@@ -80,6 +107,8 @@ def check_window_types(client, atom, prop, core, evidence):
         role = row['expected']
         if role == 'NOTIFICATION':
             continue
+        expected_type = role_ids[role] if row['kind'] == 'ATOM' else 0
+        assert row['module_type'] == expected_type, row
         sticky = role in ('DESKTOP', 'DOCK', 'TOOLBAR')
         expected = ['STICKY'] if sticky else []
         if sticky or role == 'MENU':
@@ -87,6 +116,55 @@ def check_window_types(client, atom, prop, core, evidence):
         assert row['states'] == expected, row
         assert row['actions'] == ([] if role in ('DESKTOP', 'DOCK') else
             ['MINIMIZE', 'MAXIMIZE_HORZ', 'MAXIMIZE_VERT']), row
+
+
+def check_icon_geometry(client, atom, prop, core, evidence, connection):
+    x, d = client.x, client.display
+    window = x.XCreateSimpleWindow(d, client.root, 50, 50, 120, 80, 0, 0, 0)
+    rows = evidence['icon_geometry'] = []
+    geometry = atom('_NET_WM_ICON_GEOMETRY')
+    x.XDeleteProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong]
+    try:
+        x.XStoreName(d, window, b'geometry probe')
+        connection.send(b'set iconify\n')
+        connection.echo('geometry-ready')
+        for index, values in enumerate(([19, 21, 34, 36], [67, 73, 20, 24],
+                [11, 12, 13], [81, 83, 29, 30], None)):
+            if values:
+                data = (C.c_ulong * len(values))(*values)
+                x.XChangeProperty(d, window, geometry, atom('CARDINAL'), 32,
+                    0, C.byref(data), len(values))
+            else:
+                x.XDeleteProperty(d, window, geometry)
+            if not index:
+                x.XMapWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('geometry client mapped', lambda:
+                client.parent(window) != client.root, time.monotonic()+5,
+                process=core)
+            connection.send(f'WindowId {window} Iconify on\n'.encode())
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                event = connection.record().get('iconify')
+                if event and int(event['window'], 16) == window:
+                    rect = [event['icon'][key] for key in ('x', 'y', 'width', 'height')]
+                    rows.append(dict(hint=values, observed=rect))
+                    break
+            else:
+                raise AssertionError('missing iconify packet')
+            connection.send(f'WindowId {window} Iconify off\n'.encode())
+            connection.echo('geometry-restored')
+            assert prop(window, 'WM_STATE', 'WM_STATE', 32)[0] == 1
+    finally:
+        x.XDestroyWindow(d, window)
+        x.XSync(d, 0)
+        wait_for_predicate('geometry client removed', lambda:
+            window not in (prop(client.root, '_NET_CLIENT_LIST', 'WINDOW',
+                32, optional=True) or []), time.monotonic()+5, process=core)
+    for row in rows:
+        hint = row['hint']
+        expected = hint if hint and len(hint) == 4 else [0, 0, 0, 0]
+        assert row['observed'] == expected, row
 
 
 def check_legacy_tray(client, atom, prop, core, evidence):
@@ -743,6 +821,7 @@ def run(options):
             config = runtime.root / 'config'
             config.write_text(f'ModulePath {options.mfl.parent}\n'
                 'Style * TileCascadePlacement, EWMHUseStackingOrderHints, TitleFormat title-%n, IconTitleFormat label-%i\n'
+                'Style "geometry probe" NoIcon\n'
                 'Style "explicit desk" StartsOnDesk 2, SkipMapping\n'
                 'Style "ignore desk" EWMHIgnoreStateHints\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
@@ -888,7 +967,8 @@ def run(options):
                 findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
-            check_window_types(client, atom, property_value, core, evidence)
+            check_window_types(client, atom, property_value, core, evidence, connection)
+            check_icon_geometry(client, atom, property_value, core, evidence, connection)
             check_legacy_tray(client, atom, property_value, core, evidence)
             # Publish group modality and one visibility hint before mapping.
             def initial_taskbar(window):
@@ -933,6 +1013,9 @@ def run(options):
                     property_value(windows[0], visible, 'UTF8_STRING', 8,
                         optional=True) is None,
                     time.monotonic()+5, process=core)
+                restored = window_snapshot(connection, windows[0])
+                for key in ('window_name', 'icon_name'):
+                    assert restored[key]['name'] == 'FVWM transition probe', restored
                 evidence['title_updated_and_removed'] = True
                 for value in (b'first', b'second'):
                     x.XChangeProperty(d, windows[0], atom('_NET_WM_ICON_NAME'),

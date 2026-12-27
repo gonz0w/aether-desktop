@@ -27,9 +27,8 @@ cannot establish detection across supported profiles.
 | Linux ARM64 | Ubuntu 24.04 LinuxKit, GCC 13.3, Meson 1.7.0, Ninja 1.11.1. Offline archive, 111 files. | Muon 0.2.0 failed on the original project. Isolated Muon and CMake 3.28.3 samples passed both tests and no-op checks. |
 | FreeBSD ARM64 | 15.1-RELEASE-p4, Clang 19.1.7, Meson 1.10.2, Ninja 1.13.2. Filtered archive, 100 files. | Muon 0.6.0 and CMake core 3.31.12_3 package previews exited 1 with estimates. Neither ran. |
 | OpenBSD ARM64 | 8.0, Clang 22.1.6, Meson 1.12.1, Ninja 1.11.1. Filtered archive, 100 files. | CMake 4.3.5 built the corrected policy sample, passed CTest and installed a prebuilt client. No Muon match in the guest query. |
-| Linux AMD64 | Deferred | Deferred |
-| FreeBSD AMD64 | Deferred | Deferred |
-| OpenBSD AMD64 | Deferred | Deferred |
+| Linux AMD64 (emulated) | Ubuntu 24.04, Meson 1.9.1, offline build and 111 files. | Muon 0.2.0 rejected 18 original options. Both isolated samples passed. |
+| FreeBSD and OpenBSD AMD64 | Retired December 18 | Unmeasured |
 
 All three ARM64 runs used virtualized guests and Go 1.27.2.
 Both BSDs disabled NLS, which explains the eleven omitted catalogs.
@@ -70,14 +69,13 @@ The sampled FreeBSD quarterly Ninja dependency set also includes
 Python. Keep [#55](https://github.com/gonz0w/fvwm-x/issues/55) separate.
 No interpreter retirement follows from this decision.
 
-## Remaining work
+## December 27 closeout
 
-Keep #182 open for finishing validation. For each deferred AMD64
-target, record the actual tool versions and availability, bootstrap,
-offline source build, no-op, selective rebuilds and staged package
-checks at the matching scope. Preserve unavailable results and any
-failed probes. Reuse unchanged ARM64 evidence and reconcile the
-remaining comparison with #226 before closure.
+The [Linux AMD64 comparison](../verification/VERIFICATION-2026-12-27-BUILD-AMD64.md)
+completes #182 under the [Aether platform decision](AETHER-DESKTOP-2026-12-18.md).
+The pinned Desktop package inputs and launch record matched. Keep the
+existing ARM64 profile costs and measure installed Aether profiles under
+#226. No alternative was adopted, so migration criteria do not apply.
 
 Reconsider Muon only if a packaged version can configure the unchanged
 project. Reconsider CMake only with a concrete maintenance benefit

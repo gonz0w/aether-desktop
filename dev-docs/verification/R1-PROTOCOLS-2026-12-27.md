@@ -435,6 +435,33 @@ Interaction policy tests and manual rendering passed.
 | grabbase, failed | eb39206a9cec | 587e2b7b5ab6 |
 | grabfixed, passed | 2b75f599c77b | 43d4a878a106 |
 
+## Client title profiles and shared interaction checkpoint
+
+From #659 on Linux arm64 Xvfb, the minimal build advertised a client
+title handler that returned immediately. With iconv, setting the title
+to one and then two produced title-one and title-two, but deletion
+left the visible title in place past five seconds. The corrected
+manager rereads WM_NAME and updates inherited icon titles on removal.
+The inventory confirms visible property removal. It does not inspect
+the rendered title text. Both profiles returned FVWM3 on the check
+window as UTF8_STRING/8. The man page rendered with Asciidoctor.
+
+| Profile | Baseline manager SHA-256 prefix | Corrected manager | Advertised names |
+| --- | --- | --- | --- |
+| Without iconv | 2b75f599c77b | 6e8507e2f5c3 | 58 |
+| With iconv | ce240e567e14 | 57d963744af5 | 63 |
+
+Use the inventory command below with the matching iconv selection
+and add `--without-iconv` for the minimal build. The corrected
+inventory digest starts with 57326ffded89. On the minimal build
+interaction-policy, ewmh-state-policy, ewmh-desktop-policy and
+ewmh-state-xvfb passed. The first interaction-cancellation-xvfb
+run timed out looking for a literal Echo line. The log showed
+cancel-entered after the provenance record. With the shared Echo
+reader all twelve cases passed, including title bindings, unmap,
+destruction and termination during move or resize. These checks
+cover #657 through this change. Installed Aether remains open.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

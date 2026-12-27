@@ -23,6 +23,7 @@
 #include "libs/flocale_font_types.h"
 #include "libs/FlocaleCharset.h"
 #include "libs/Ficonv.h"
+#include "libs/FProperty.h"
 #include "libs/log.h"
 #include "fvwm.h"
 #include "style_types.h"
@@ -187,13 +188,26 @@ int EWMH_WMIconName(
 	return 1;
 }
 
+static void refresh_window_title(FvwmWindow *fw)
+{
+	int what_changed;
+
+	SET_NAME_CHANGED(fw, 1);
+	what_changed = 1;
+	if (!WAS_ICON_NAME_PROVIDED(fw))
+	{
+		fw->icon_name = fw->name;
+		what_changed |= 2;
+	}
+	update_window_names(fw, what_changed);
+}
+
 int EWMH_WMName(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
 	int size = 0;
 	char *val;
 	char *text;
-	int what_changed;
 
 	if (!FiconvSupport)
 		return 0;
@@ -204,7 +218,21 @@ int EWMH_WMName(
 
 	if (val == NULL)
 	{
-		SET_HAS_EWMH_WM_NAME(fw,0);
+		if (ev != NULL && HAS_EWMH_WM_NAME(fw))
+		{
+			/* WM_NAME may have changed while the UTF-8 title won. */
+			free_window_names(fw, True, False);
+			fw->name.name = NoName;
+			fw->name.name_list = NULL;
+			FlocaleGetNameProperty(
+				FGetWMName, dpy, FW_W(fw), &fw->name);
+			if (strlen(fw->name.name) > MAX_WINDOW_NAME_LEN)
+			{
+				fw->name.name[MAX_WINDOW_NAME_LEN] = 0;
+			}
+			SET_HAS_EWMH_WM_NAME(fw, 0);
+			refresh_window_title(fw);
+		}
 		return 0;
 	}
 	if (IS_WINDOW_FONT_LOADED(fw) && fw->title_font != NULL && fw->title_font->fftf.fftfont[0] == NULL)
@@ -242,15 +270,7 @@ int EWMH_WMName(
 		return 1;
 	}
 
-	SET_NAME_CHANGED(fw, 1);
-	what_changed = 1;
-	if (!WAS_ICON_NAME_PROVIDED(fw))
-	{
-		fw->icon_name = fw->name;
-		what_changed |= 2;
-	}
-	update_window_names(fw, what_changed);
-
+	refresh_window_title(fw);
 	return 0;
 }
 

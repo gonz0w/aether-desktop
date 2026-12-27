@@ -225,9 +225,8 @@ ewmh_atom ewmh_atom_property_notify[] =
 	ENTRY("_NET_WM_ICON_GEOMETRY", XA_CARDINAL, ewmh_WMIconGeometry),
 #ifdef HAVE_ICONV
 	ENTRY("_NET_WM_ICON_NAME",     None,        EWMH_WMIconName),
-#endif
-	/* The supporting WM check window always publishes its name. */
 	ENTRY("_NET_WM_NAME",          None,        EWMH_WMName),
+#endif
 	ENTRY("_NET_WM_STRUT",         XA_CARDINAL, ewmh_WMStrut),
 	ENTRY("_NET_WM_STRUT_PARTIAL", XA_CARDINAL, ewmh_WMStrut),
 	{NULL,0,0,0}
@@ -2009,9 +2008,17 @@ void EWMH_Init(struct monitor *m)
 		XFree(text.value);
 	}
 
+#ifdef HAVE_ICONV
 	ewmh_ChangeProperty(
 		Scr.NoFocusWin, "_NET_WM_NAME", EWMH_ATOM_LIST_PROPERTY_NOTIFY,
 		(unsigned char *)utf_name, strlen(utf_name));
+#else
+	/* The check window identifies FVWM even without client titles. */
+	XChangeProperty(
+		dpy, Scr.NoFocusWin, XInternAtom(dpy, "_NET_WM_NAME", False),
+		XA_UTF8_STRING, 8, PropModeReplace,
+		(unsigned char *)utf_name, strlen(utf_name));
+#endif
 
 	clean_up();
 

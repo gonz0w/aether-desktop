@@ -742,7 +742,7 @@ def run(options):
                     'xserver.log', time.monotonic()+10)
             config = runtime.root / 'config'
             config.write_text(f'ModulePath {options.mfl.parent}\n'
-                'Style * TileCascadePlacement, EWMHUseStackingOrderHints, IconTitleFormat label-%i\n'
+                'Style * TileCascadePlacement, EWMHUseStackingOrderHints, TitleFormat title-%n, IconTitleFormat label-%i\n'
                 'Style "explicit desk" StartsOnDesk 2, SkipMapping\n'
                 'Style "ignore desk" EWMHIgnoreStateHints\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
@@ -826,8 +826,9 @@ def run(options):
             icon = '_NET_WM_VISIBLE_ICON_NAME'
             if options.without_iconv:
                 for omitted in ('_NET_DESKTOP_NAMES', '_NET_WM_ICON_NAME',
-                                icon, '_NET_WM_VISIBLE_NAME'):
+                                icon, '_NET_WM_VISIBLE_NAME', '_NET_WM_NAME'):
                     declared.remove(omitted)
+            assert ('_NET_WM_NAME' in names) == (not options.without_iconv), names
             assert sorted(names) == sorted(declared), (names, declared)
             assert (icon in names) == (not options.without_iconv), names
             assert '_NET_WM_ICON_VISIBLE_NAME' not in names, names
@@ -855,7 +856,7 @@ def run(options):
             assert self_check == check, identity
             name = property_value(check[0], '_NET_WM_NAME', 'UTF8_STRING', 8)
             identity['name_bytes'] = name.hex()
-            assert name and b'\0' not in name
+            assert name == b'FVWM3', name
             identity['name'] = name.decode('utf-8', errors='strict')
             desktop_count = property_value(client.root, '_NET_NUMBER_OF_DESKTOPS', 'CARDINAL', 32)
             current = property_value(client.root, '_NET_CURRENT_DESKTOP', 'CARDINAL', 32)
@@ -917,6 +918,22 @@ def run(options):
             if not options.without_iconv:
                 x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
                     C.c_ulong, C.c_int, C.c_int, C.c_char_p, C.c_int]
+                title = atom('_NET_WM_NAME')
+                visible = '_NET_WM_VISIBLE_NAME'
+                for value in (b'one', b'two'):
+                    x.XChangeProperty(d, windows[0], title, atom('UTF8_STRING'),
+                        8, 0, value, len(value))
+                    wait_for_predicate('formatted visible title', lambda:
+                        property_value(windows[0], visible, 'UTF8_STRING', 8,
+                            optional=True) == b'title-' + value,
+                        time.monotonic()+5, process=core)
+                x.XDeleteProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong]
+                x.XDeleteProperty(d, windows[0], title)
+                wait_for_predicate('removed visible title', lambda:
+                    property_value(windows[0], visible, 'UTF8_STRING', 8,
+                        optional=True) is None,
+                    time.monotonic()+5, process=core)
+                evidence['title_updated_and_removed'] = True
                 for value in (b'first', b'second'):
                     x.XChangeProperty(d, windows[0], atom('_NET_WM_ICON_NAME'),
                         atom('UTF8_STRING'), 8, 0, value, len(value))

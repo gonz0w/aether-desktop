@@ -24,6 +24,30 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 name profiles.** Desktop lead owns #16 and #18 from
+4f450bcb5 on `codex/18-name-profiles`. Verify that a client can
+rely on advertised title support. Preserve the manager's own UTF-8
+identity in both profiles. Check title changes and deletion with
+iconv, remove unsupported advertisement without it. Use r02-listed
+remaining budget with one additional iconv build in the same scratch
+space. One baseline per profile and a diagnosed correction. Run
+the shared interaction and policy checks on the minimal profile,
+repository gates and separate review. No new runtime dependency.
+
+Both baselines failed. The minimal manager advertised client titles
+and the iconv manager retained the visible title after deletion. Both
+corrected inventories passed. The shared cancellation fixture timed
+out despite the logged cancel-entered marker with source provenance.
+Use the shared Echo parser and rerun only this failed group. Check
+the affected named-property fixture against the minimal atom table
+once in the remaining lab budget. Stop on further failure.
+
+[Shared results](verification/R1-PROTOCOLS-2026-12-27.md#client-title-profiles-and-shared-interaction-checkpoint)
+passed the two inventories and five minimal-profile groups after
+the fixture correction. Retain both baseline failures. Continue
+#16 and #18 with PID, icon geometry and icon property evidence.
+Keep installed x86_64 Aether and physical coverage separate.
+
 **Interactive requests.** Desktop lead owns #16 and #18 on
 `codex/18-interactive-requests` from dfd8b4ee0. Check a client
 starting and cancelling move and resize under Xvfb. A cancelled

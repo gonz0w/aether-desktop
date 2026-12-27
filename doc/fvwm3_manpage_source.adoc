@@ -954,8 +954,11 @@ man page).
 Check `_NET_SUPPORTED` on the root window for advertised features. FVWM
 does not advertise virtual roots (`_NET_VIRTUAL_ROOTS`) or the legacy
 `_NET_WM_HANDLED_ICON` name. Without iconv support, it also omits
-`_NET_DESKTOP_NAMES`, `_NET_WM_ICON_NAME`, `_NET_WM_VISIBLE_NAME` and
-`_NET_WM_VISIBLE_ICON_NAME` from the advertised list.
+`_NET_DESKTOP_NAMES`, `_NET_WM_NAME`, `_NET_WM_ICON_NAME`,
+`_NET_WM_VISIBLE_NAME` and `_NET_WM_VISIBLE_ICON_NAME` from the advertised
+list. The supporting window still identifies FVWM as `FVWM3` in both
+profiles. With iconv support, when a client deletes `_NET_WM_NAME`, FVWM
+uses its `WM_NAME` as the window title.
 
 Client EWMH properties must have the declared type and format. Text properties
 are limited to 64 KiB, ordinary atom/cardinal lists to 16 KiB, and icon data to

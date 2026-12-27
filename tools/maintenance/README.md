@@ -137,8 +137,8 @@ metadata. It checks exact named extended-mask coverage and preserves public
 exports and POD through the checked templates in `metadata/`. The committed
 Constants.pm and Commands.pm are the normal build/install inputs. Run
 `make test-metadata` after changing the command table, module constants or
-version. Compare both generated modules with the committed files at epoch
-zero. Review any differences before updating the committed files. Only the
+version. Compare both Perl modules and the embedded Go command catalog with
+the generated files at epoch zero. Review any differences before updating the committed files. Only the
 syntax check needs Perl. PERL-PROTO-01 owns native packet decoder
 qualification. JSON companions provide the same values for future Go/Lua users.
 Use an explicit reproducible epoch for command metadata. `parsers` requires an

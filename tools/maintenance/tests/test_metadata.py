@@ -41,6 +41,8 @@ class MetadataTests(unittest.TestCase):
         self.assertIn("$VERS = '" + (ROOT / '.current-version').read_text().strip() + "';",
                       (self.root / 'first/Commands.pm').read_text())
         entries = json.loads((self.root / 'first/commands.json').read_text())
+        catalog = ROOT / 'bin/FvwmPrompt/internal/commandmeta/commands.json'
+        self.assertEqual(entries, json.loads(catalog.read_text()))
         by_name = {entry['name']: entry for entry in entries}
         self.assertEqual(by_name['Send_Launcher']['window'], 0)
         self.assertIn('#', by_name)

@@ -804,6 +804,12 @@
     "descr": "Internal, bounded durable docking prepare and apply"
   },
   {
+    "name": "Send_Launcher",
+    "cursor": "",
+    "window": 0,
+    "descr": "Internal, publish a complete Desktop launcher"
+  },
+  {
     "name": "Send_Palette",
     "cursor": "",
     "window": 0,

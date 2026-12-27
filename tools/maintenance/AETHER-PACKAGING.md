@@ -652,6 +652,28 @@ the argument-file and record digests. Failure prints a diagnostic and no
 report. Check the record and the pinned argument file before retrying.
 This check does not run the manager or qualify an installed guest session.
 
+### Preview visible decorations
+
+Run `python3 -B tools/maintenance/aether_package.py visible-decorations`
+to print an offline JSON proposal for [#541](https://github.com/gonz0w/aether-desktop/issues/541).
+The current visible verifier still requires the seven v1 arguments.
+The proposal appends a single `-c` and an absolute Read command. It
+leaves automatic placement, click focus and the headless launch alone.
+
+For a private test stage write the ASCII `config` field exactly once,
+including its final newline, at `path` relative to the stage root after
+removing the leading slash. Set mode 0644. Check `sha256` against those
+bytes. The nine literal `argv` strings each take one line with a final LF
+for `argv_sha256`. Compare `record_sha256` with the complete packed record
+using the same three environment values as v1. A changed selected rule
+requires review of the generated fragment before updating its digest.
+
+The fragment reuses the stock window menu and buttons. It omits workspace
+actions and keeps icons available without a panel. Apply trusted personal
+rules after the fragment. Never source commands from the temporary socket
+directory. No package, default or launch changes follow from this command.
+See the [Linux captures and native gates](../../dev-docs/verification/SLATE-DECORATIONS-2026-12-27.md).
+
 ### Terminal source for the visible selection
 
 The [terminal sources](../../aether/terminal) and their BSD license came

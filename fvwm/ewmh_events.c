@@ -17,6 +17,7 @@
 #include "config.h"
 
 #include <limits.h>
+#include <stdint.h>
 #include <stdio.h>
 
 #include "libs/fvwm_x11.h"
@@ -185,13 +186,29 @@ int ewmh_MoveResizeWindow(
 	int do_reconfigure;
 	int win_gravity;
 	int value_mask;
+	const long *data;
 
 	if (ev == NULL)
 	{
 		return 0;
 	}
-	win_gravity = ev->xclient.data.l[0] & 0xff;
-	value_mask = (ev->xclient.data.l[0] >> 8) & 0xf;
+	data = ev->xclient.data.l;
+	win_gravity = data[0] & 0xff;
+	value_mask = (data[0] >> 8) & 0xf;
+	/* Reject values that would wrap when converted to an X request. */
+	if (win_gravity > StaticGravity || ((unsigned long)data[0] >> 12) > 2 ||
+	    ((value_mask & CWX) &&
+		(data[1] < INT16_MIN || data[1] > INT16_MAX)) ||
+	    ((value_mask & CWY) &&
+		(data[2] < INT16_MIN || data[2] > INT16_MAX)) ||
+	    ((value_mask & CWWidth) &&
+		(data[3] <= 0 || data[3] > UINT16_MAX)) ||
+	    ((value_mask & CWHeight) &&
+		(data[4] <= 0 || data[4] > UINT16_MAX)))
+	{
+		fvwm_debug(__func__, "invalid move/resize request");
+		return 0;
+	}
 	if (fw == NULL)
 	{
 		/* unmanaged window */
@@ -218,7 +235,7 @@ int ewmh_MoveResizeWindow(
 	}
 	if (do_reconfigure == 1)
 	{
-		XEvent e;
+		XEvent e = {0};
 		XConfigureRequestEvent *cre = &e.xconfigurerequest;
 
 		cre->value_mask = value_mask;
@@ -242,6 +259,13 @@ int ewmh_RestackWindow(
 	{
 		return 0;
 	}
+	if (ev->xclient.data.l[0] < 0 || ev->xclient.data.l[0] > 2 ||
+	    (Window)ev->xclient.data.l[1] == ev->xclient.window ||
+	    ev->xclient.data.l[2] < Above || ev->xclient.data.l[2] > Opposite)
+	{
+		fvwm_debug(__func__, "invalid restack request");
+		return 0;
+	}
 	if (fw == NULL)
 	{
 		/* unmanaged window */
@@ -253,10 +277,12 @@ int ewmh_RestackWindow(
 	}
 	if (do_restack == 1)
 	{
-		XEvent e;
+		XEvent e = {0};
 		XConfigureRequestEvent *cre = &e.xconfigurerequest;
 
-		cre->value_mask = CWSibling | CWStackMode;
+		cre->value_mask = CWStackMode;
+		if (ev->xclient.data.l[1] != None)
+			cre->value_mask |= CWSibling;
 		cre->above = ev->xclient.data.l[1];
 		cre->detail = ev->xclient.data.l[2];
 		cre->window = ev->xclient.window;

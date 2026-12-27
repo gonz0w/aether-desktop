@@ -385,6 +385,29 @@ Manager SHA-256 `61c53db149482aa065afbec6950c23ab6d25b015d3f86048f91f380ff010405
 Inventory SHA-256 `d037f42c6bcaa8b14fc5f76c9b4d5447a15b246134d65a9d4cd8b6c08834c71b`.
 One virtual screen only.
 
+## Geometry and stacking under #18
+
+The [EWMH 1.5 request fields](https://specifications.freedesktop.org/wm/1.5/ar01s04.html)
+are checked against actual frame coordinates, client dimensions and
+XQueryTree order after a second client confirms dispatch. On #657,
+a static width-only resize moved the client from x=130 to 145. Width
+65537 became 1 and x=65600 became 64. Invalid gravity and source
+changed dimensions. The root stacking property missed a relative
+restack. An invalid source and a self-sibling also moved the client.
+
+Validate selected fields before narrowing to X configure values. Keep
+the client origin on omitted static axes. Reject invalid sibling
+requests before dispatch and update the root order after a same-layer
+sibling change. All ten geometry and eight stacking observations passed
+after incremental compilation on Linux arm64 Xvfb. The corrected test
+adds negative size, negative overflow, invalid mode and no sibling.
+Only one layer and one screen were exercised.
+
+| Run | Manager SHA-256 prefix | Inventory SHA-256 prefix |
+| --- | --- | --- |
+| geom, failed | 61c53db14948 | f9f5319b3655 |
+| geomfixed, passed | eb39206a9cec | e42864331070 |
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

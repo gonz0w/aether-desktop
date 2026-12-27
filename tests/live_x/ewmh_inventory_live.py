@@ -177,6 +177,71 @@ def send_request(client, window, name, atom, values, fmt=32):
     assert x.XSendEvent(d, client.root, 0, (1 << 19) | (1 << 20), C.byref(event))
 
 
+def check_geometry_requests(client, windows, atom, prop, core, evidence,
+                            query_tree, frame_clients):
+    target, witness, sibling = windows
+    root = client.root
+    skip = atom('_NET_WM_STATE_SKIP_TASKBAR')
+    move = '_NET_MOVERESIZE_WINDOW'
+    restack = '_NET_RESTACK_WINDOW'
+    rows = evidence['geometry_requests'] = []
+
+    def skipped():
+        return skip in (prop(witness, '_NET_WM_STATE', 'ATOM', 32,
+            optional=True) or [])
+
+    def ordered(name, values):
+        enabled = not skipped()
+        send_request(client, target, name, atom, values)
+        send_request(client, witness, '_NET_WM_STATE', atom,
+            [int(enabled), skip, 0, 1, 0])
+        client.x.XSync(client.display, 0)
+        wait_for_predicate('ordered geometry witness', lambda:
+            skipped() == enabled, time.monotonic()+5, process=core)
+
+    initial = skipped()
+    for values, expected in [
+            ([0x2f0a, 130, 150, 240, 135], [130, 150, 240, 135]),
+            ([0x140a, 0, 0, 210, 0], [130, 150, 210, 135]),
+            ([0x140b, 0, 0, 211, 0], None),
+            ([0x340a, 0, 0, 212, 0], None),
+            ([0x140a, 0, 0, 65537, 0], None),
+            ([0x180a, 0, 0, 0, 0], None),
+            ([0x110a, 65600, 0, 0, 0], None),
+            ([0x120a, 0, -65500, 0, 0], None),
+            ([0x180a, 0, 0, 0, -1], None),
+            ([0x2f0a, 110, 120, 200, 120], [110, 120, 200, 120])]:
+        ordered(move, values)
+        left, _, top, _ = prop(target, '_NET_FRAME_EXTENTS', 'CARDINAL', 32)
+        x, y, _, _ = client.geometry(client.frame())
+        _, _, width, height = client.geometry(target)
+        rows.append(dict(values=values, expected=expected or [130, 150, 210, 135],
+            observed=[x+left, y+top, width, height]))
+
+    middle = [witness, target, sibling]
+    high = [witness, sibling, target]
+    for values, expected in [
+            ([2, sibling, 1, 0, 0], middle),
+            ([3, sibling, 0, 0, 0], middle),
+            ([2, sibling, 0, 0, 0], high),
+            ([2, sibling, 1, 0, 0], middle),
+            ([2, target, 0, 0, 0], middle),
+            ([2, sibling, 5, 0, 0], middle),
+            ([0, 0, 0, 0, 0], high),
+            ([2, sibling, 0, 0, 0], high)]:
+        ordered(restack, values)
+        children = query_tree(root)[2]
+        observed = [frame_clients[w] for w in children if w in frame_clients]
+        published = prop(root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32)
+        rows.append(dict(values=values, expected=expected, observed=observed,
+            published=published))
+    assert initial == skipped()
+    for row in rows:
+        assert row['observed'] == row['expected'], row
+        if 'published' in row:
+            assert row['published'] == row['observed'], row
+
+
 def check_desktops(client, witness, atom, prop, core, evidence):
     root, target = client.root, client.window
     frame = client.frame()
@@ -877,6 +942,8 @@ def run(options):
                 assert kde == value == measured, (kde, value, measured)
                 return value
 
+            check_geometry_requests(client, windows, atom, property_value,
+                core, evidence, query_tree, frame_clients)
             extents = [edges(item) for item in clients]
             assert extents[0][2] > extents[0][3]
             restyle = 'Style "FVWM transition probe" !Title, BorderWidth 2, HandleWidth 2\n'

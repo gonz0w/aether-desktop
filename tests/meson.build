@@ -307,6 +307,12 @@ test('go-sdk-recipe-contract', py,
     timeout: 60,
 )
 if linux_live_x
+    test('monitor-loss-xorg-dummy', py,
+        args: [files('live_x/monitor_loss_live.py'),
+            '--fvwm', fvwm3, '--mfl', fvwm_mfl,
+            '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/monitor-loss'],
+        suite: 'live-x', is_parallel: false, timeout: 90,
+    )
     foreach protocol_case : ['focus', 'fullscreen']
         test('ewmh-' + protocol_case + '-linux', py,
             args: [files('live_x/ewmh_' + protocol_case + '_live.py'),

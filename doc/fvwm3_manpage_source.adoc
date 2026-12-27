@@ -7846,7 +7846,7 @@ This concept is similar to how spectrwm or xmonad handles desktops.
 **Note:** these each *DesktopConfiguration* mode can be changed on-the-fly.
 
 *MonitorScale* _exact-name_ _factor_::
-	Assigns an initial scale override to the RandR Monitor whose name is
+	Assigns a scale override to the RandR Monitor whose name is
 	an exact, case-sensitive byte match for _exact-name_.  Numeric monitor
 	indexes and dynamic aliases such as current, global, and primary are
 	not interpreted specially.  Exactly two arguments are required.  An
@@ -7861,24 +7861,26 @@ outside the range are rejected.  Declarations are sequential: the last
 valid declaration for an exact name wins.  A malformed or unsupported
 later declaration emits a diagnostic and leaves the last valid value
 unchanged.  A valid declaration for a disconnected monitor is retained
-and reported as unmatched so the same initial configuration can describe
+and reported as unmatched so the same configuration can describe
 docked layouts.
 +
-Scale configuration is finalized after startup configuration has run.
-Later *MonitorScale* and *MonitorScaleFallback* commands are rejected and
-leave both policy and effective results unchanged; runtime scale reload is
-not provided by this initial-only contract.
+Both commands work at startup and at runtime. Each valid runtime command
+updates the policy and refreshes affected monitors whose effective factors
+change. An unchanged effective factor does not trigger a refresh.
+Use `PrintInfo Scale` to inspect monitor names, factors and sources. To change
+one display, send `MonitorScale "HDMI-1" 1.5` using its exact reported name,
+then request `PrintInfo Scale` again to inspect the result.
 +
 Native modules can receive versioned *MonitorUI* metadata with the effective
 scale and committed monitor geometry in actual pixels.  A module must opt in
 to use that metadata for its own UI; it does not scale arbitrary client pixels.
 Effective factors are recomputed when RandR topology is committed, using the
-initial scale configuration.
+current scale configuration.
 When the primary Xft font has a pixel size, fallback glyph matching requests
 that scaled pixel size. Actual glyph metrics depend on the available fonts.
 
 *MonitorScaleFallback* _factor_::
-	Sets the initial global fallback, using the same canonical factor
+	Sets the global fallback, using the same canonical factor
 	grammar as *MonitorScale*.  Exactly one argument is required.  The
 	last valid declaration wins, while an invalid later declaration leaves
 	the prior fallback unchanged.  This fallback is independent of all
@@ -8762,7 +8764,7 @@ monitor and output order is deterministic.
 +
 Version 4 does not contain effective monitor scale, scale source, or scale
 reason fields.  Existing module packets likewise contain no scale metadata.
-Use `PrintInfo Scale` for the initial scale-policy explanation.
+Use `PrintInfo Scale` for the current scale-policy explanation.
 
 === Conditional Commands
 

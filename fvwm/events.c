@@ -1794,11 +1794,62 @@ monitor_emit_broadcast(void)
 	}
 }
 
+/* Modal commands can hold borrowed decorations. Mark owners now and
+ * replace resources only on returning to the outer dispatch loop. */
+static bool scale_updates_pending;
+
+static void
+mark_scale_updates(bool refresh_pan_frames)
+{
+	struct monitor *m;
+	FvwmWindow *fw;
+
+	for (fw = Scr.FvwmRoot.next; fw; fw = fw->next) {
+		if (fw->m && fw->m->scale_changed) {
+			fw->scale_update_pending = true;
+			scale_updates_pending = true;
+		}
+	}
+	RB_FOREACH(m, monitors, &monitor_q)
+	{
+		if (m->scale_changed) {
+			m->scale_changed = false;
+			if (refresh_pan_frames)
+				initPanFrames(m);
+		}
+	}
+}
+
+void monitor_scale_runtime_changed(void)
+{
+	mark_scale_updates(true);
+	broadcast_monitor_ui_scale();
+}
+
+static void
+flush_monitor_scale_changes(void)
+{
+	FvwmWindow *fw;
+
+	if (!scale_updates_pending)
+		return;
+	scale_updates_pending = false;
+	for (fw = Scr.FvwmRoot.next; fw; fw = fw->next) {
+		if (!fw->scale_update_pending)
+			continue;
+		fw->scale_update_pending = false;
+		if (!IS_SCHEDULED_FOR_DESTROY(fw))
+			apply_monitor_scale_change(fw);
+	}
+}
+
 static void
 topology_recompute_scale(void *context)
 {
 	(void)context;
-	(void)monitor_scale_config_recompute();
+	/* RandR already owns the pan-frame and MonitorUI publication. */
+	if (monitor_scale_config_recompute())
+		mark_scale_updates(false);
 }
 
 static void
@@ -4048,6 +4099,7 @@ HandleEvents(void)
 		if (Scr.flags.is_window_scheduled_for_destroy) {
 			destroy_scheduled_windows();
 		}
+		flush_monitor_scale_changes();
 		image_async_outer_boundary();
 		root_background_outer_boundary();
 		appearance_preview_outer_boundary();

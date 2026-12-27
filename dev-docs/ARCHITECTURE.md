@@ -734,7 +734,16 @@ Pager retains derived desktop policy, and Rearrange prepares checked inset geome
 before publishing its area/desk. Disabled Pager selections use active fallbacks.
 [Development evidence](verification/VERIFICATION-2026-10-08-MODULE-MONITOR.md).
 
-The core-owned `MonitorUI` v1 snapshot carries a committed topology epoch,
+After initial configuration, `monitor_scale_config.c` stages one command
+against all active facts. It commits the policy and computed results
+together. Changed factors mark affected owners for the outer dispatch loop
+to refresh their scale-keyed decorations. A committed DPI change uses the
+same owner marks. On output loss, the monitor transition fits affected
+normal and saved rectangles with the workspace placement helper.
+See [monitor verification](verification/MONITOR-2026-12-27.md).
+
+The core-owned `MonitorUI` v1 snapshot carries a publication epoch
+(the committed topology epoch plus effective runtime scale revisions),
 effective quarter factors, monitor identity and actual-pixel rectangles over
 `M_CONFIG_INFO`. `libs/module_ui_scale.c/h` bounds and stages the snapshot for
 atomic consumer publication and uses existing monitor ownership for selection.

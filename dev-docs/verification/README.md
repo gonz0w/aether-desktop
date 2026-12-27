@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Live scaling and output loss](MONITOR-2026-12-27.md) maps monitor rows M01–M12 to Linux results and remaining checks.
 - [Fullscreen and client protocols](EWMH-FULLSCREEN-2026-12-27.md) covers monitor selection, focus, extents and lifecycle.
 - [Partial reservations](EWMH-PARTIAL-2026-12-27.md) checks dock hints, per-monitor work areas, unplug and reattach.
 

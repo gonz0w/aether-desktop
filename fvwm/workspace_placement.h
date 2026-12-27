@@ -21,6 +21,7 @@ struct workspace_placement_destination {
 	int desk, viewport_x, viewport_y;
 };
 
+void workspace_fit_frame(rectangle *frame, rectangle area);
 bool workspace_placement_destination(const struct monitor *monitor,
 	struct workspace_placement_destination *out);
 bool workspace_placement_destination_is_current(

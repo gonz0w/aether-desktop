@@ -19,7 +19,8 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 
 
-def check_state_requests(client, windows, atom, property_value, core, evidence):
+def check_state_requests(client, windows, atom, property_value, core, evidence,
+                         connection):
     """Use a second window as an ordered witness for each state request."""
     x, display = client.x, client.display
     x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int, C.c_long,
@@ -43,9 +44,10 @@ def check_state_requests(client, windows, atom, property_value, core, evidence):
         return property_value(window, '_NET_WM_STATE', 'ATOM', 32,
             optional=True) or []
 
-    def request(action, first, second, enabled):
+    def request(action, first, second):
         # Observe a later request on the same connection before sampling.
         # A paired toggle may transiently set a state then undo it.
+        enabled = atom(skip) not in states(witness)
         send(target, action, first, second)
         send(witness, int(enabled), skip)
         x.XSync(display, 0)
@@ -58,13 +60,30 @@ def check_state_requests(client, windows, atom, property_value, core, evidence):
     for first, second in [(above, None), (legacy, None), (above, above),
                           (above, legacy), (legacy, above), (above, skip)]:
         for enabled in (True, False):
-            current = request(2, first, second, enabled)
+            current = request(2, first, second)
             seen = [key for key in (above, legacy, skip) if atom(key) in current]
             expected = ([above, legacy] + ([skip] if second == skip else [])
                 if enabled else [])
             observations.append(dict(request=[first, second], expected=expected,
                 observed=seen))
             assert seen == expected, observations[-1]
+
+    pager = '_NET_WM_STATE_SKIP_PAGER'
+    assert pager in evidence['advertisement']['names']
+    skips = evidence['skip_visibility'] = []
+    for action, first, second, wanted in [
+            (1, pager, None, [pager]), (0, pager, None, []),
+            (1, skip, None, [skip]), (0, skip, None, []),
+            (2, pager, skip, [pager, skip]), (0, pager, skip, []),
+            (2, skip, pager, [pager, skip]), (0, skip, pager, []),
+            (1, pager, skip, [pager, skip]), (0, pager, None, [skip]),
+            (1, pager, skip, [pager, skip]), (0, skip, None, [pager]),
+            (0, pager, skip, [])]:
+        current = request(action, first, second)
+        seen = [name for name in (pager, skip) if atom(name) in current]
+        skips.append(dict(request=[action, first, second], expected=wanted,
+            observed=seen))
+    assert all(row['expected'] == row['observed'] for row in skips), skips
 
     horizontal = '_NET_WM_STATE_MAXIMIZED_HORZ'
     alias = '_NET_WM_STATE_MAXIMIZED_HORIZ'
@@ -75,14 +94,14 @@ def check_state_requests(client, windows, atom, property_value, core, evidence):
     normal = client.geometry(frame)
     screen = client.geometry(client.root)
     observations = evidence['maximize_axes'] = []
-    for index, (action, first, second, expected) in enumerate([
+    for action, first, second, expected in [
             (1, horizontal, None, 'h'), (1, horizontal, None, 'h'),
             (1, vertical, None, 'hv'), (0, alias, None, 'v'),
             (0, horizontal, None, 'v'), (2, horizontal, vertical, 'h'),
             (2, alias, horizontal, ''), (2, vertical, None, 'v'),
             (2, vertical, horizontal, 'h'), (0, horizontal, None, ''),
-            (1, vertical, alias, 'hv'), (0, horizontal, vertical, '')]):
-        current = request(action, first, second, index % 2 == 0)
+            (1, vertical, alias, 'hv'), (0, horizontal, vertical, '')]:
+        current = request(action, first, second)
         seen = [name for name in axes if atom(name) in current]
         wanted = ([horizontal, alias] if 'h' in expected else []) + (
             [vertical] if 'v' in expected else [])
@@ -94,6 +113,17 @@ def check_state_requests(client, windows, atom, property_value, core, evidence):
     for row in observations:
         assert row['observed'] == row['expected'], row
         assert row['geometry'] == row['goal'], row
+
+    # A style masks both independent bits without overwriting either.
+    request(1, pager, None)
+    for index, (style, expected) in enumerate([
+            ('WindowListSkip', [pager, skip]), ('WindowListHit', [pager])]):
+        connection.send(f'Style "FVWM transition probe" {style}\nUpdateStyles\n'.encode())
+        connection.echo(f'skip-style-{index}')
+        current = states(target)
+        seen = [name for name in (pager, skip) if atom(name) in current]
+        assert seen == expected, (style, seen)
+    evidence['skip_style'] = 'passed'
 
 
 def check_maximize_controls(client, connection, endpoint, atom, prop, core,
@@ -109,7 +139,11 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
         axes = ''.join(key for key, name in [('h', 'HORZ'), ('v', 'VERT')]
             if atom('_NET_WM_STATE_MAXIMIZED_' + name) in state)
         geometry = client.geometry(client.frame())
-        rows.append(dict(step=label, axes=axes, geometry=geometry))
+        visibility = [key for key in ('PAGER', 'TASKBAR')
+            if atom('_NET_WM_STATE_SKIP_' + key) in state]
+        rows.append(dict(step=label, axes=axes, geometry=geometry,
+            visibility=visibility))
+        assert visibility == ['PAGER'], rows[-1]
         assert axes == expected and geometry == goal, rows[-1]
 
     for index, (args, goal, axes) in enumerate([
@@ -302,10 +336,26 @@ def run(options):
                 findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
+            # Publish a single initial hint before the first window maps.
+            def initial_taskbar(window):
+                x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+                    C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+                hint = C.c_ulong(atom('_NET_WM_STATE_SKIP_TASKBAR'))
+                x.XChangeProperty(d, window, atom('_NET_WM_STATE'), atom('ATOM'),
+                    32, 0, C.byref(hint), 1)
+
             for index in range(3):
                 if index:
                     clients.append(Client(display))
-                clients[index].create()
+                if index:
+                    clients[index].create()
+                else:
+                    client.window = x.XCreateSimpleWindow(
+                        d, client.root, 100, 100, 200, 120, 0, 0, 0)
+                    x.XStoreName(d, client.window, b'FVWM transition probe')
+                    initial_taskbar(client.window)
+                    x.XMapWindow(d, client.window)
+                    x.XSync(d, 0)
                 wait_for_predicate('mapped independent client',
                     lambda: clients[index].frame() is not None,
                     time.monotonic()+5, process=core)
@@ -325,6 +375,10 @@ def run(options):
             wait_for_predicate('mapping order publication', lambda:
                 property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32) == windows,
                 time.monotonic()+5, process=core)
+            initial = property_value(windows[0], '_NET_WM_STATE', 'ATOM', 32)
+            assert atom('_NET_WM_STATE_SKIP_TASKBAR') in initial
+            assert atom('_NET_WM_STATE_SKIP_PAGER') not in initial
+            evidence['initial_taskbar_only'] = True
             connection.send(f'WindowId {windows[0]} Raise\n'.encode())
             connection.echo('inventory-raise')
             expected = windows[1:]+windows[:1]
@@ -387,7 +441,7 @@ def run(options):
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == windows[1:],
                 time.monotonic()+5, process=core)
             check_state_requests(clients[1], windows[1:], atom, property_value,
-                core, evidence)
+                core, evidence, connection)
             connection.echo('inventory-recovered')
             evidence['client_death_and_continued_commands'] = 'passed'
             # Restart must use the same decorations for frame comparisons.

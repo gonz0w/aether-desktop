@@ -632,7 +632,8 @@ is an alias for this option and works the same.
 
 *FvwmPager: UseSkipList::
   Tells FvwmPager to not show the windows that are using the
-  WindowListSkip style.
+  WindowListSkip style or request `_NET_WM_STATE_SKIP_PAGER`.
+  A request to skip only the taskbar does not hide a window here.
 
 *FvwmPager: StartIconic::
   Causes the pager to start iconified.

@@ -321,6 +321,13 @@ if linux_live_x
             suite: 'live-x', is_parallel: false, timeout: 90,
         )
     endforeach
+    test('ewmh-visibility-xvfb', py,
+        args: [files('live_x/ewmh_visibility_live.py'),
+            '--fvwm', fvwm3, '--mfl', fvwm_mfl,
+            '--pager', fvwm_pager, '--iconman', fvwm_iconman,
+            '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/ewmh-visibility'],
+        suite: 'live-x', is_parallel: false, timeout: 90,
+    )
     test('ewmh-inventory-xvfb', py,
         args: [files('live_x/ewmh_inventory_live.py'),
                '--fvwm', fvwm3, '--mfl', fvwm_mfl,

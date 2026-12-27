@@ -1473,6 +1473,14 @@ MatchWinToSM(
 			matches[i].used = 1;
 
 			SET_ICONIFIED(ewin, 0);
+			ewin->flags.ewmh_skip_pager =
+			    matches[i].flags.ewmh_skip_pager;
+			ewin->flags.ewmh_skip_taskbar =
+			    matches[i].flags.ewmh_skip_taskbar;
+			SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(ewin,
+			    HAS_EWMH_INIT_SKIP_PAGER_STATE(&matches[i]));
+			SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(ewin,
+			    HAS_EWMH_INIT_SKIP_TASKBAR_STATE(&matches[i]));
 
 			if (!Restarting)
 			{
@@ -1482,7 +1490,7 @@ MatchWinToSM(
 				   * rc files. */
 				SET_DO_SKIP_WINDOW_LIST(
 					ewin,
-					DO_SKIP_WINDOW_LIST(&(matches[i])));
+					HAS_WINDOW_LIST_SKIP_STYLE(&matches[i]));
 				SET_ICON_SUPPRESSED(
 					ewin,
 					IS_ICON_SUPPRESSED(&(matches[i])));

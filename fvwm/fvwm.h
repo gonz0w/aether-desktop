@@ -338,6 +338,9 @@ typedef struct
 	unsigned has_ewmh_init_skip_taskbar_state : 2;
 	unsigned has_ewmh_init_sticky_state : 2;
 	unsigned has_ewmh_init_wm_desktop : 2;
+	/* Live requests are independent of style and original hints. */
+	unsigned ewmh_skip_pager : 1;
+	unsigned ewmh_skip_taskbar : 1;
 } window_flags;
 
 

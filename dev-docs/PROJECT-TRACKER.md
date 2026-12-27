@@ -24,6 +24,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 visibility decision and implementation.** On December 27 Cam
+selected continued exclusion from WindowList, the action palette and
+workspace placement if either application hint is set. Desktop lead
+owns #16 and #18 on `codex/18-independent-visibility` from 27325e76b.
+A user switching windows should see an application in the pager when
+it asks to skip only the taskbar and vice versa. Preserve explicit
+WindowListSkip across both, and existing module opt-in settings.
+Check the 13 #647 requests, initial hints, style updates, native flag
+delivery, affected consumers, restart and help. No new configuration
+or package selection. Lead retains /private/tmp/r02-skip through review
+and evidence export, 128 MiB host, one offline Linux lab with 2 CPUs,
+3 GiB RAM, 4 GiB scratch and 20 minutes. One corrected suite and
+focused controls. Preserve failures and replan on unexpected results.
+Require repository checks and separate review.
+
+[Visibility verification](verification/R1-PROTOCOLS-2026-12-27.md#r02-independent-visibility-under-18)
+covers 13 client requests, style precedence, fullscreen exit, restart
+and seven observed pager and taskbar transitions. Both registered
+Linux Xvfb tests passed after correcting the ordered witness,
+fullscreen publication and module fixture. Keep #16 and #18 open
+for the other advertised families and installed evidence.
+
 **R02 pager and taskbar visibility.** Desktop lead owns #16 and #18
 on `codex/18-skip-state-review` from 8496ed969. Check separate and
 paired client requests against advertised states, then map the effect
@@ -34,8 +56,8 @@ user-facing visibility policy. No new package or interface selection.
 Require independent review and repository checks.
 
 [Six of 13 visibility observations](verification/R1-PROTOCOLS-2026-12-27.md#r02-visibility-requests-under-18)
-failed. The manager shares one flag across both requests. Keep explicit
-WindowListSkip intact. Cam to decide whether either application hint,
+failed on 8496ed969. The manager shared one flag across both requests. Keep explicit
+WindowListSkip intact. The initial question was whether either application hint,
 only the taskbar hint or neither should exclude windows from WindowList,
 the action palette and workspace placement. Retaining either exclusion
 preserves their current behavior. Keep #16 and #18 open.

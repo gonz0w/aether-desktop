@@ -1046,160 +1046,64 @@ int ewmh_WMStateShaded(
 	return 0;
 }
 
+static int skip_state(FvwmWindow *fw, XEvent *ev, window_style *style,
+	unsigned long any, bool pager)
+{
+	int initial = pager ? HAS_EWMH_INIT_SKIP_PAGER_STATE(fw) :
+	    HAS_EWMH_INIT_SKIP_TASKBAR_STATE(fw);
+	bool skip;
+
+	if (ev == NULL && style == NULL)
+	{
+		if (any)
+			return initial == EWMH_STATE_HAS_HINT;
+		return pager ? DO_SKIP_PAGER(fw) : DO_SKIP_TASKBAR(fw);
+	}
+
+	if (ev == NULL)
+	{
+		/* A restyle must not turn our published style into a request. */
+		if (initial != EWMH_STATE_UNDEFINED_HINT)
+			return 0;
+		skip = any && !DO_EWMH_IGNORE_STATE_HINTS(style);
+		initial = skip ? EWMH_STATE_HAS_HINT : EWMH_STATE_NO_HINT;
+		if (pager)
+			SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(fw, initial);
+		else
+			SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(fw, initial);
+	}
+	else
+	{
+		bool current = pager ? fw->flags.ewmh_skip_pager :
+		    fw->flags.ewmh_skip_taskbar;
+
+		skip = ev->xclient.data.l[0] == NET_WM_STATE_TOGGLE ?
+		    !current : ev->xclient.data.l[0] == NET_WM_STATE_ADD;
+		if (skip == current)
+			return 0;
+	}
+	if (pager)
+		fw->flags.ewmh_skip_pager = skip;
+	else
+		fw->flags.ewmh_skip_taskbar = skip;
+	if (ev != NULL)
+	{
+		EWMH_SetWMState(fw, False);
+		BroadcastConfig(M_CONFIGURE_WINDOW, fw);
+	}
+	return 0;
+}
+
 int ewmh_WMStateSkipPager(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
-	if (ev == NULL && style == NULL)
-	{
-		unsigned long do_restore = any;
-
-		if (do_restore)
-		{
-			if (HAS_EWMH_INIT_SKIP_PAGER_STATE(fw) ==
-			    EWMH_STATE_HAS_HINT)
-			{
-				return True;
-			}
-			return False;
-		}
-		return DO_SKIP_WINDOW_LIST(fw);
-	}
-
-	if (ev == NULL && style != NULL)
-	{
-		unsigned long has_hint = any;
-#if DEBUG_EWMH_INIT_STATE
-		/*if (has_hint)*/
-		fvwm_debug(__func__, "\t Skip_Pager %lu, %i, %i\n", has_hint,
-			   HAS_EWMH_INIT_SKIP_PAGER_STATE(fw),
-			   DO_EWMH_IGNORE_STATE_HINTS(style));
-#endif
-		if (DO_EWMH_IGNORE_STATE_HINTS(style))
-		{
-			SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(
-				fw, EWMH_STATE_UNDEFINED_HINT);
-			return 0;
-		}
-		if (HAS_EWMH_INIT_SKIP_PAGER_STATE(fw) !=
-		    EWMH_STATE_UNDEFINED_HINT)
-		{
-			return 0;
-		}
-		if (!has_hint)
-		{
-			SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(
-				fw, EWMH_STATE_NO_HINT);
-			return 0;
-		}
-
-		S_SET_DO_WINDOW_LIST_SKIP(SCF(*style), 1);
-		S_SET_DO_WINDOW_LIST_SKIP(SCM(*style), 1);
-		S_SET_DO_WINDOW_LIST_SKIP(SCC(*style), 1);
-		SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(fw, EWMH_STATE_HAS_HINT);
-		return 0;
-	}
-
-	if (ev != NULL)
-	{
-		int bool_arg = ev->xclient.data.l[0];
-
-		if ((bool_arg == NET_WM_STATE_TOGGLE &&
-		     !DO_SKIP_WINDOW_LIST(fw)) ||
-		    bool_arg == NET_WM_STATE_ADD)
-		{
-			SET_DO_SKIP_WINDOW_LIST(fw, 1);
-			EWMH_SetWMState(fw, False);
-			BroadcastConfig(M_CONFIGURE_WINDOW, fw);
-		}
-		else if ((bool_arg == NET_WM_STATE_TOGGLE &&
-		      DO_SKIP_WINDOW_LIST(fw)) ||
-		    bool_arg == NET_WM_STATE_REMOVE)
-		{
-			SET_DO_SKIP_WINDOW_LIST(fw, 0);
-			EWMH_SetWMState(fw, False);
-			BroadcastConfig(M_CONFIGURE_WINDOW, fw);
-		}
-	}
-	return 0;
+	return skip_state(fw, ev, style, any, true);
 }
 
 int ewmh_WMStateSkipTaskBar(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
-	if (ev == NULL && style == NULL)
-	{
-		unsigned long do_restore = any;
-
-		if (do_restore)
-		{
-			if (HAS_EWMH_INIT_SKIP_TASKBAR_STATE(fw) ==
-			    EWMH_STATE_HAS_HINT)
-			{
-				return True;
-			}
-			return False;
-		}
-		return DO_SKIP_WINDOW_LIST(fw);
-	}
-
-	if (ev == NULL && style != NULL)
-	{
-		unsigned long has_hint = any;
-#if DEBUG_EWMH_INIT_STATE
-		/*if (has_hint)*/
-		fvwm_debug(__func__, "\t Skip_Taskbar %lu, %i, %i\n",
-			   has_hint,
-			   HAS_EWMH_INIT_SKIP_TASKBAR_STATE(fw),
-			   DO_EWMH_IGNORE_STATE_HINTS(style));
-#endif
-		if (DO_EWMH_IGNORE_STATE_HINTS(style))
-		{
-			SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(
-				fw, EWMH_STATE_UNDEFINED_HINT);
-			return 0;
-		}
-		if (HAS_EWMH_INIT_SKIP_TASKBAR_STATE(fw) !=
-		    EWMH_STATE_UNDEFINED_HINT)
-		{
-			return 0;
-		}
-		if (!has_hint)
-		{
-			SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(
-				fw, EWMH_STATE_NO_HINT);
-			return 0;
-		}
-
-		S_SET_DO_WINDOW_LIST_SKIP(SCF(*style), 1);
-		S_SET_DO_WINDOW_LIST_SKIP(SCM(*style), 1);
-		S_SET_DO_WINDOW_LIST_SKIP(SCC(*style), 1);
-		SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(
-			fw, EWMH_STATE_HAS_HINT);
-		return 0;
-	}
-
-	if (ev != NULL)
-	{
-		int bool_arg = ev->xclient.data.l[0];
-
-		if ((bool_arg == NET_WM_STATE_TOGGLE &&
-		     !DO_SKIP_WINDOW_LIST(fw)) ||
-		    bool_arg == NET_WM_STATE_ADD)
-		{
-			SET_DO_SKIP_WINDOW_LIST(fw, 1);
-			EWMH_SetWMState(fw, False);
-			BroadcastConfig(M_CONFIGURE_WINDOW, fw);
-		}
-		else if ((bool_arg == NET_WM_STATE_TOGGLE &&
-		      DO_SKIP_WINDOW_LIST(fw)) ||
-		    bool_arg == NET_WM_STATE_REMOVE)
-		{
-			SET_DO_SKIP_WINDOW_LIST(fw, 0);
-			EWMH_SetWMState(fw, False);
-			BroadcastConfig(M_CONFIGURE_WINDOW, fw);
-		}
-	}
-	return 0;
+	return skip_state(fw, ev, style, any, false);
 }
 
 int ewmh_WMStateStaysOnTop(

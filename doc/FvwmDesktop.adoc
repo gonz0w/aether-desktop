@@ -1364,8 +1364,10 @@ Action palette entry. No extra process remains resident when the view closes.
 The four labeled providers are managed windows, advertised desktops,
 applications from the existing discovery owner, and eight registered actions:
 Settings, Appearance, Configuration inspector, Check configuration, Refresh
-applications, Terminal, Files and Run command. Windows marked SkipWindowList
-are excluded. Desktops follow the core's advertised desktop inventory, rather
+applications, Terminal, Files and Run command. Windows marked WindowListSkip
+are excluded, as are windows requesting either `_NET_WM_STATE_SKIP_PAGER`
+or `_NET_WM_STATE_SKIP_TASKBAR`. Workspace placement uses the same
+exclusion. Desktops follow the core's advertised desktop inventory, rather
 than the four default bar buttons. Provider availability is independent; a
 failed core query leaves available applications and registered actions usable.
 Each provider displays its state, retained count and failure or truncation

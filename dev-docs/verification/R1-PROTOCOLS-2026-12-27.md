@@ -153,6 +153,39 @@ Separate the two protocol states and verify initial hints, live changes,
 paired toggles, style changes, module delivery and restart before
 claiming support. Keep this row open.
 
+## R02 independent visibility under #18
+
+Cam retained the default WindowList, palette and placement exclusion
+when **either** application hint is set. The two live bits are separate
+from WindowListSkip and the hints restored on withdrawal. An explicit
+skip style applies to both lists. The existing native configuration
+packet carries the two bits in window flags. Their measured size was
+48 bytes before and after on Linux arm64. Perl metadata already treats
+window flags as one opaque field and exposes no individual flag names.
+
+All [13 client checks and seven module observations](EWMH-VISIBILITY-2026-12-27.json)
+passed on Xvfb. Initial taskbar-only state, style masking, fullscreen,
+restart and normal restore passed. The test now changes its witness
+from its actual state after an earlier stale read. Fullscreen exit
+previously republished initial hints and lost a live pager request.
+It now publishes current state while the client remains managed.
+
+Run `meson test -C "$OUT" ewmh-visibility-xvfb ewmh-inventory-xvfb`
+with live X tests enabled. Both registered tests passed. The first
+module fixture exceeded its root traversal bound, then expected the
+wrong pager name. The observer uses the managed client list and sets
+the desk label. The initial target was missing the identity fields
+IconMan requires. The final client supplies resource, class, title
+and icon name before mapping. With UseSkipList and UseWinList enabled,
+the pager miniature moved out of view for a pager skip. IconMan's
+target button disappeared for a taskbar skip. The reverse transitions
+restored each. Both responded to paired toggles in either order.
+
+The style flags, MFL event flags and palette guard tests passed.
+All four affected manuals rendered. WindowList and placement use
+the same union predicate verified for palette eligibility. Their
+individual user flows and installed Aether still need qualification.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

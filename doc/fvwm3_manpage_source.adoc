@@ -5971,7 +5971,10 @@ Style ** Icon unknown.xpm
 +
 If the _NoIcon_ attribute is set then the specified window simply
 disappears when it is iconified. The window can be recovered through
-the window-list. If _Icon_ is set without an argument then the
+the window-list. If the client supplies a nonzero
+`_NET_WM_ICON_GEOMETRY`, FVWM uses that geometry in the iconify and
+deiconify broadcasts sent to modules.
+If _Icon_ is set without an argument then the
 _NoIcon_ attribute is cleared but no icon is specified. An example
 which allows only the *FvwmPager* module icon to exist:
 +
@@ -6901,7 +6904,10 @@ This is separate from the Motif _ModalityIsEvil_ setting.
 +
 _EWMHIgnoreWindowType_ causes fvwm to ignore EWMH window type
 specification. The default _!EWMHIgnoreWindowType_ causes fvwm to
-style windows of specified types as such.
+style windows of specified types as such. FVWM uses the first supported
+type in the client's list. This type remains available in module
+configuration reports after the window is mapped, including when the
+client also supplies `_NET_WM_PID`.
 +
 _EWMHMaximizeIgnoreWorkingArea_ causes fvwm to ignore the EWMH working
 area when it executes a *Maximize* command. With

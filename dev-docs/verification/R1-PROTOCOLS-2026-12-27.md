@@ -462,6 +462,35 @@ reader all twelve cases passed, including title bindings, unmap,
 destruction and termination during move or resize. These checks
 cover #657 through this change. Installed Aether remains open.
 
+## Client properties after mapping
+
+On #660, the PID reader cleared the role that the style machinery
+had already selected. The initial decorations and states looked
+correct. Later FvwmMFL Send_WindowList snapshots reported type 0 for
+normal windows, dialogs, docks, menus and toolbars. This happened
+with a single PID, no PID and a malformed two-value PID. Desktop
+windows bypass that reader. Removing the reset leaves the selected
+type available for module reporting, workspace and session filters
+and ConfigureRequest gravity detection. The packet format is unchanged.
+
+With the same Linux arm64 Xvfb inventory and iconv enabled, later
+snapshots now report 5, 2, 3, 4, 6 and 1 for those five roles and
+the desktop respectively. A CARDINAL instead of ATOM type list
+remained unclassified. The notification remained unmanaged.
+The probe checks role retention, not PID ownership or liveness.
+
+For a NoIcon client the iconify packet carried the initial rectangle
+(19, 21, 34, 36), the replacement (67, 73, 20, 24), four zeros
+after a short record, the recovered (81, 83, 29, 30) and four zeros
+after deletion. Each restore returned WM_STATE to Normal. The
+[donated icon checks](VERIFICATION-2026-10-20-EWMH-ICON-RETENTION.md)
+remain separate. After deleting the UTF-8 title in the #660 case,
+both window and inherited icon names read back as FVWM transition probe.
+
+The inventory SHA-256 starts with 1cff0b5b07a8. The baseline and
+corrected manager hashes start with a1f7886a2758 and 5034082473f6.
+FvwmMFL remained 92d6dbfe1781. Use the inventory command below.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

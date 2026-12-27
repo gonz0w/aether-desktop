@@ -1804,7 +1804,6 @@ static void ewmh_check_wm_pid(FvwmWindow *fw)
 	int size = 0;
 	CARD32 *val;
 
-	fw->ewmh_window_type = 0;
 	val = ewmh_AtomGetByName(
 		FW_W(fw), "_NET_WM_PID", EWMH_ATOM_LIST_FIXED_PROPERTY, &size);
 	if (val != NULL)

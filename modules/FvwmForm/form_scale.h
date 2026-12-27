@@ -22,6 +22,7 @@ bool form_label_fit(const char *source, int length, int available,
 	int (*measure)(void *, const char *, int),
 	char display[FORM_LABEL_BYTES + 4], int *display_length);
 bool form_label_viewport_width(int minimum, int parent, int margin, int *width);
+int form_position_offset(const char *text, int *far_edge);
 int form_focus_stroke(int requested, int width, int height);
 typedef struct
 {

@@ -372,7 +372,10 @@ of items on a form, or number of fonts or colors used.
 **FvwmForm: Position ``_x_ _y_``*::
   Puts the FvwmForm window at location (_x_, _y_) on the screen. By
   convention, a negative _x_ (_y_) value measures distance from the
-  right (bottom) of the screen.
+  right (bottom) of the screen. Use *Position -1 -1* to align the
+  window with the bottom-right corner. Each further step moves it one
+  pixel inward. For example, *Position -11 -21* leaves 10 pixels to the
+  right and 20 below.
 +
 If this option is omitted, FvwmForm starts at the center of the screen.
 

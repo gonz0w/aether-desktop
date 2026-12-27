@@ -80,6 +80,25 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — Form cost comparison
+
+Desktop lead owns #54's repeated Form cost comparison after #623. Compare
+the two retained binaries at d657b820 on the same 16 fields in five
+alternating pairs on emulated Linux AMD64. Verify every append and restore
+and clean exit. Record startup, response, idle and active CPU, RSS,
+executable and package costs with gaps. Reuse edit54-build (5 GiB scratch,
+two CPUs) and builddir/edit54 (128 MiB through review and replacement).
+One bounded series, at most two diagnosed fixture corrections, stop on
+unexplained recurrence. No tuning, renderer decision, Hangul rerun, OS
+changes, guest or #52 repin. Require signed DCO, static checks, evidence
+and separate review.
+
+[Five paired runs](verification/FORM-COST-2026-12-27.md) verified
+320 responses. The combined pilot added about 37 ms to startup and
+10.7 MiB of resident memory after edits in this emulated lab. Keep the
+options disabled by default. Full installed and build costs remain open.
+This comparison leaves the separate WM performance cadence unchanged.
+
 ## TEXT-01 — editable Form pilot
 
 Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)

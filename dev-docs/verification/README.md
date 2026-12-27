@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Form cost comparison](FORM-COST-2026-12-27.md) records five paired runs and dependency costs.
 - [Editable Form text](FORM-EDITING-2026-12-27.md) covers visual navigation, scaling, composed input and verified Hangul provider loss.
 
 - [Optional Form shaping](FORM-SHAPING-2026-12-27.md) covers mixed captions, viewport ellipsis and partial redraw.

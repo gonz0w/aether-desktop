@@ -12,7 +12,7 @@ cover package selection, launch records and seed admission. The
 [reproducibility report](verification/PORT-01-AF09-2026-12-25.md) records
 matching AF09 engines and seed payloads for pair `cec2abd9`. Aether
 owns the integrated candidate and the single reviewed guest run.
-Keep graphical Zsh, persistence and clean shutdown acceptance open.
+Track newer guest evidence separately from this pinned handoff.
 
 [Active backlog](#active-backlog) · [Prior checkpoint logs](history/README.md#tracker-records)
 · [Verification reports](verification/README.md)
@@ -20,10 +20,10 @@ Keep graphical Zsh, persistence and clean shutdown acceptance open.
 ## Execution order
 
 **Desktop pickup.** [Aether #464](https://github.com/gonz0w/Aether/issues/464)
-tracks the missing PTY output for #52. Keep the installed selection
-pinned. Continue independent Desktop work with the clipboard consumers
-under #62 and #71. PR542 and PR543 added format labels, page navigation
-fixes and metadata filters. Installed capture remains disabled.
+closed after the [graphical shell run](https://github.com/gonz0w/Aether/issues/464#issuecomment-8099969333).
+[Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8125231796)
+now needs the Slate startup selection. Keep the original installed
+inputs pinned. Clipboard capture remains disabled.
 
 **2026-12-25 update.** Resume #52 after completing [#537](https://github.com/gonz0w/aether-desktop/issues/537)
 with the installed pair pinned to `2e33218b`. Earlier platform matrices and
@@ -79,6 +79,24 @@ without automatically running every OS; preserve full milestone/release coverage
 Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
+
+## PORT-01 — Slate startup selection
+
+Desktop lead owns #52 from 0a9c3b5e on codex/52-slate-selection.
+Deliver an offline [Slate plan](../tools/maintenance/AETHER-PACKAGING.md#plan-slate-startup)
+for stock panel startup with worker-backed applications and status.
+Account for all Go outputs, ordered module instances, data, notices
+and omitted helpers. Require focused inventory and drift tests,
+repository checks and independent review. Keep output in memory.
+No installed pin, launch, package, guest or OS change.
+
+The first CLI invocation used a removed multi-argument Python path
+operation. Joining the base path first fixed it. All 25 package tests
+passed. Review found the core also reads `ConfigFvwmDefaults` before Slate.
+Including it brings the plan to seven programs and thirteen data files, with
+two Go outputs selected and ten excluded. [Aether #411](https://github.com/gonz0w/Aether/issues/411)
+owns native module pipes and worker execution. Direct startup still
+requires a new launch decision. Keep installed qualification open.
 
 ## TEXT-01 — managed panel and assistive text
 

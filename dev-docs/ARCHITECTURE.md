@@ -12,6 +12,10 @@ uses Aether's descriptor and PTY interfaces. Origins owns the package recipe.
 The [launch check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-visible-manager-launch)
 compares the record packed by sys-init with the Desktop policy.
 
+The [Slate selection](../tools/maintenance/AETHER-PACKAGING.md#plan-slate-startup)
+projects stock panel dependencies from the full Desktop inventory.
+It is separate from the installed manager launch record.
+
 Native layout uses `libs/ui_layout.c` for bounded row/grid policy. Opt-in Buttons
 content rows and Form collection viewports publish prepared native rectangles;
 legacy geometry remains with each module.

@@ -13,6 +13,57 @@ import aether_package as package
 
 
 class InventoryTests(unittest.TestCase):
+    def test_slate_selection(self):
+        plan = package.plan()
+        slate = package.slate_plan()
+        self.assertEqual(slate, package.slate_plan())
+        self.assertFalse(slate['qualified'])
+        self.assertEqual(slate['source_notices'], plan['source_notices'])
+        files = slate['files']
+        self.assertEqual(len(files), 20)
+        defaults = files['/usr/local/share/fvwm3/ConfigFvwmDefaults']
+        source = 'fvwm/ConfigFvwmDefaults'
+        self.assertEqual(defaults, dict(kind='config', mode='0644', source=source,
+                                        **package.file_identity(package.ROOT / source)))
+        self.assertEqual(slate['manager'], plan['headless_probe'][0])
+        self.assertEqual(files[slate['worker']]['go_package'], './cmd/fvwmdesktopworker')
+        go = {p for p, entry in plan['files'].items() if entry['kind'] == 'go'}
+        self.assertEqual({Path(p).name for p in go.intersection(files)},
+                         {'FvwmDesktop', 'fvwm-desktop-worker'})
+        self.assertEqual(go.difference(files), set(slate['excluded_go']))
+        for path, entry in plan['files'].items():
+            if entry['kind'] == 'defaults':
+                data = files[path]
+                source = package.ROOT / data['source']
+                self.assertEqual(path, '/usr/local/share/fvwm3/' + data['source'])
+                self.assertEqual(data, dict(entry, source=data['source'],
+                                            **package.file_identity(source)))
+
+    def test_slate_stock_startup(self):
+        slate = package.slate_plan()
+        modules = slate['module_instances']
+        self.assertEqual(modules[0], {'path': package.plan()['headless_probe'][1],
+                                      'args': []})
+        config = (package.ROOT / 'default-config/desktop.fvwm').read_text()
+        panel = config.split('AddToFunc SlatePanel\n')[1].split('\nStyle ')[0]
+        startup = config.split('AddToFunc StartFunction\n')[1]
+        expanded = startup.replace('+ I SlatePanel\n', panel + '\n')
+        commands = [line.split()[3:] for line in expanded.splitlines()
+                    if line.startswith('+ I Module ')]
+        self.assertEqual(commands, [[Path(m['path']).name] + m['args']
+                                    for m in modules[1:]])
+        self.assertEqual(commands[-2:], [['FvwmEvent', 'SlateTopology'],
+                                         ['FvwmEvent', 'SlateWorkspaces']])
+        for module in modules:
+            self.assertIn(module['path'], slate['files'])
+
+    def test_slate_requires_go_classification(self):
+        inventory = package.plan()
+        with patch.object(package, 'plan', return_value=inventory):
+            inventory['files']['/usr/local/bin/new-helper'] = {'kind': 'go'}
+            with self.assertRaisesRegex(ValueError, 'unclassified'):
+                package.slate_plan()
+
     def test_plan(self):
         plan = package.plan()
         self.assertEqual(plan, package.plan())

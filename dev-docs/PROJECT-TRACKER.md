@@ -24,6 +24,35 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R1 protocol register.** Desktop lead owns #16 and #18 from
+05ca2e4b3 on `codex/18-protocol-register`. Reconcile the 24 root
+and window rows with #613–#663. Check W04 with older application
+and pager timestamps against both focus and active publication.
+Keep zero-time legacy requests, optional protocols and existing
+activation functions separate. Use one focused Linux arm64 focus
+run in the remaining r02-properties budget. Stop on unexpected
+results. Review any focus policy change with Cam. Check repository,
+links and independent review. Keep installed #52 and physical #222
+coverage open. No guest launch or OS edits.
+
+Both older requests activated the passive client. Cam selected
+rejection of older application requests only. Keep pager and legacy
+requests, equal times and CurrentTime usable. A stale pager must not
+rewind the latest accepted timestamp. Limit the remembered time to
+observed server time and expire ambiguous half-wrap history. Check
+policy boundaries, real server focus and publication, subsequent
+recovery and help in one focused correction using the same lab.
+
+[Current register](verification/R1-PROTOCOLS-2026-12-27.md#advertised-families)
+maps the 20 selected root and window rows and four unselected rows.
+The timed activation and property policy checks passed. Retain #18
+and #16 for installed x86_64 Aether and physical qualification. The
+[installed #541 result](verification/SLATE-RESTORE-2026-12-27.md)
+supersedes the earlier restore blocker but predates #646–#663.
+Next installed integration belongs to #52 and Aether #246. Cam owns
+the #411 and #247 platform work. No fresh guest run is authorized
+by the protocol checkpoint.
+
 **R03–R06 ownership and order.** Desktop lead owns #16 and #18 on
 `codex/18-restart-order` from 54edeb5ff. Compare client mapping
 and bottom-to-top lists with a transient, multiple layers, withdrawal,

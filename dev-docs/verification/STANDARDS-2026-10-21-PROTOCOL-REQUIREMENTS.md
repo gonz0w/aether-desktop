@@ -4,6 +4,10 @@ Owner: STANDARDS-01 #16, with EWMH-01 #18, SELECTION-01 #22 and the existing
 DATA/INPUT/MONITOR/COMPAT owners. Status: **fixed inventory complete; runtime
 acceptance remains scoped or open as recorded below**.
 
+Use the [December 27 R1 register](R1-PROTOCOLS-2026-12-27.md) for
+current evidence, profile limits and the four unselected window rows.
+The tables below retain the original clause inventory and prior results.
+
 Three audit stories close here: root capabilities/desktop publication, window
 hints/requests, and selection roles. The fixed set is **40 requirements**:
 R01–R12, W01–W12 and S01–S16. They refine the existing E01–E12 and S01–S08

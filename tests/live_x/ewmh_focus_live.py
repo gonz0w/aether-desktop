@@ -254,6 +254,30 @@ def run(args):
                 assert active() == sentinel and focus() == sentinel
                 time.sleep(0.01)
             evidence['invalid_activation_retained'] = True
+            # A valid but older timestamp is distinct from CurrentTime.
+            older = evidence['models'][0]['request_time']
+            history = evidence['older_activation'] = []
+            for source_id in (1, 2):
+                newer = timestamp(sentinel)
+                assert 0 < ((newer - older) & 0xffffffff) < 0x80000000
+                request(sentinel, newer, 2)
+                wait('newer sentinel', lambda:
+                     active() == sentinel and focus() == sentinel)
+                request(target, older, source_id)
+                if source_id == 1:
+                    command('Nop')
+                    deadline = time.monotonic() + 0.2
+                    while time.monotonic() < deadline:
+                        assert active() == sentinel and focus() == sentinel
+                        time.sleep(0.01)
+                else:
+                    wait('older pager activation', lambda:
+                         active() == target and focus() == target)
+                history.append(dict(source=source_id, older=older, newer=newer,
+                    active=active(), focus=focus()))
+            request(sentinel, 0, 1)
+            wait('zero-time application recovery', lambda:
+                 active() == sentinel and focus() == sentinel)
             assert x.XIconifyWindow(d, target, 0)
             x.XSync(d, 0)
             iconic = state(target, 3)

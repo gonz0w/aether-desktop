@@ -23,6 +23,7 @@
 #include "libs/fvwm_x11.h"
 #include "libs/fvwmlib.h"
 #include "libs/Strings.h"
+#include "libs/FEvent.h"
 #include "libs/log.h"
 #include "fvwm.h"
 #include "externs.h"
@@ -40,6 +41,7 @@
 #include "ewmh.h"
 #include "ewmh_intern.h"
 #include "ewmh_desktop_policy.h"
+#include "property_policy.h"
 #include "ewmh_workarea_policy.h"
 #include "decorations.h"
 #include "geometry.h"
@@ -154,9 +156,13 @@ int ewmh_NumberOfDesktops(
 int ewmh_ActiveWindow(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
+	static struct fvwm_activation_time last;
+
 	if (!ev || !fw || ev->xclient.window != FW_W(fw) ||
-	    ev->xclient.format != 32 || ev->xclient.data.l[0] < 0 ||
-	    ev->xclient.data.l[0] > 2)
+	    ev->xclient.format != 32 ||
+	    !fvwm_accept_activation(&last, ev->xclient.data.l[0],
+		(uint32_t)ev->xclient.data.l[1], (uint32_t)fev_get_evtime(),
+		events_monotonic_ns()))
 		return 0;
 	execute_function_override_window(
 		NULL, NULL, "EWMHActivateWindowFunc", NULL, 0, fw);

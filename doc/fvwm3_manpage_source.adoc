@@ -1003,6 +1003,12 @@ AddToFunc EWMHActivateWindowFunc I Iconify Off
 
 additionally warps the pointer to the center of the window.
 
+For `_NET_ACTIVE_WINDOW` requests from an application (source 1), FVWM
+ignores a nonzero timestamp older than the latest accepted timed
+activation. Pager requests (source 2) and legacy requests (source 0)
+remain allowed, as do requests with a zero timestamp. An older pager
+timestamp does not replace the latest accepted time.
+
 A managed client can send a format-32 `_NET_WM_FULLSCREEN_MONITORS`
 message with top, bottom, left and right monitor indexes and a source
 value from 0 through 2. Indexes are zero-based in active RandR server

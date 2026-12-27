@@ -458,10 +458,65 @@ int ewmh_MoveResize(
 /*
  * WM_STATE*
  */
+static unsigned int maximized_axes(const FvwmWindow *fw)
+{
+	if (!IS_MAXIMIZED(fw) || IS_EWMH_FULLSCREEN(fw))
+		return 0;
+
+	return fw->g.max_axes ? fw->g.max_axes : EWMH_MAXIMIZE_FULL;
+}
+
+static void apply_maximize_request(
+	FvwmWindow *fw, unsigned int requested, long action)
+{
+	unsigned int current = maximized_axes(fw);
+	unsigned int next;
+	exec_context_changes_t changes = { .type = EXCT_EWMH_MAXIMIZE };
+	const exec_context_t *context;
+	char cmd[32];
+
+	if (IS_EWMH_FULLSCREEN(fw))
+		return;
+	switch (action)
+	{
+	case NET_WM_STATE_ADD:
+		next = current | requested;
+		break;
+	case NET_WM_STATE_REMOVE:
+		next = current & ~requested;
+		break;
+	case NET_WM_STATE_TOGGLE:
+		next = current ^ requested;
+		break;
+	default:
+		return;
+	}
+	if (current == next)
+		return;
+	if (next == 0)
+	{
+		strlcpy(cmd, "Maximize off", sizeof(cmd));
+	}
+	else
+	{
+		if (!is_function_allowed(
+			    F_MAXIMIZE, NULL, fw, RQORIG_PROGRAM_US, False))
+			return;
+		snprintf(cmd, sizeof(cmd), "Maximize on %i %i",
+		    (next & EWMH_MAXIMIZE_HORIZ) ? 100 : 0,
+		    (next & EWMH_MAXIMIZE_VERT) ? 100 : 0);
+	}
+
+	/* A zero axis restores normal geometry only for this request. */
+	context = exc_create_context(&changes, ECC_TYPE);
+	execute_function_override_window(NULL, context, cmd, NULL, 0, fw);
+	exc_destroy_context(context);
+}
+
 int ewmh_WMState(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
-	unsigned long maximize = 0;
+	unsigned int maximize = 0;
 
 	if (ev != NULL)
 	{
@@ -535,27 +590,8 @@ int ewmh_WMState(
 	}
 
 	if (maximize != 0)
-	{
-		int max_vert = (maximize & EWMH_MAXIMIZE_VERT)? 100:0;
-		int max_horiz = (maximize & EWMH_MAXIMIZE_HORIZ)? 100:0;
-		char cmd[256];
+		apply_maximize_request(fw, maximize, ev->xclient.data.l[0]);
 
-		if (maximize & EWMH_MAXIMIZE_REMOVE)
-		{
-			strlcpy(cmd, "Maximize off", sizeof(cmd));
-		}
-		else
-		{
-			if (!is_function_allowed(
-				    F_MAXIMIZE, NULL, fw, RQORIG_PROGRAM_US,
-				    False))
-			{
-				return 0;
-			}
-			snprintf(cmd, sizeof(cmd), "Maximize on %i %i", max_horiz, max_vert);
-		}
-		execute_function_override_window(NULL, NULL, cmd, NULL, 0, fw);
-	}
 	return 0;
 }
 
@@ -730,15 +766,12 @@ int ewmh_WMStateMaxHoriz(
 
 	if (ev == NULL && style == NULL)
 	{
-		/* If the window is maximized, but without any style, still
-		 * set the maximized status flag.
-		 */
-		bool maximized = (IS_MAXIMIZED(fw) && !IS_EWMH_FULLSCREEN(fw));
+		unsigned int axes = maximized_axes(fw);
 
-		if (maximized)
-			SET_HAS_EWMH_INIT_MAXHORIZ_STATE(fw, EWMH_STATE_UNDEFINED_HINT);
-
-		return (maximized);
+		if (axes)
+			SET_HAS_EWMH_INIT_MAXHORIZ_STATE(
+			    fw, EWMH_STATE_UNDEFINED_HINT);
+		return (axes & EWMH_MAXIMIZE_HORIZ) != 0;
 	}
 
 	if (ev == NULL && style != NULL)
@@ -777,27 +810,7 @@ int ewmh_WMStateMaxHoriz(
 		return 0;
 	}
 
-	if (ev != NULL)
-	{
-		/* client message */
-		int cmd_arg = ev->xclient.data.l[0];
-		if (
-			!IS_MAXIMIZED(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_ADD))
-		{
-			return EWMH_MAXIMIZE_HORIZ;
-		}
-		else if (
-			IS_MAXIMIZED(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_REMOVE))
-		{
-			return EWMH_MAXIMIZE_REMOVE;
-		}
-	}
-
-	return 0;
+	return EWMH_MAXIMIZE_HORIZ;
 }
 
 int ewmh_WMStateMaxVert(
@@ -806,14 +819,12 @@ int ewmh_WMStateMaxVert(
 
 	if (ev == NULL && style == NULL)
 	{
-		/* If the window is maximized, but without any style, still
-		 * set the maximized status flag.
-		 */
-		bool maximized = (IS_MAXIMIZED(fw) && !IS_EWMH_FULLSCREEN(fw));
+		unsigned int axes = maximized_axes(fw);
 
-		if (maximized)
-			SET_HAS_EWMH_INIT_MAXVERT_STATE(fw, EWMH_STATE_UNDEFINED_HINT);
-		return (maximized);
+		if (axes)
+			SET_HAS_EWMH_INIT_MAXVERT_STATE(
+			    fw, EWMH_STATE_UNDEFINED_HINT);
+		return (axes & EWMH_MAXIMIZE_VERT) != 0;
 	}
 
 	if (ev == NULL && style != NULL)
@@ -847,27 +858,7 @@ int ewmh_WMStateMaxVert(
 		return 0;
 	}
 
-	if (ev != NULL)
-	{
-		/* client message */
-		int cmd_arg = ev->xclient.data.l[0];
-		if (
-			!IS_MAXIMIZED(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_ADD))
-		{
-			return EWMH_MAXIMIZE_VERT;
-		}
-		else if (
-			IS_MAXIMIZED(fw) &&
-			(cmd_arg == NET_WM_STATE_TOGGLE ||
-			 cmd_arg == NET_WM_STATE_REMOVE))
-		{
-			return EWMH_MAXIMIZE_REMOVE;
-		}
-	}
-
-	return 0;
+	return EWMH_MAXIMIZE_VERT;
 }
 
 int ewmh_WMStateModal(

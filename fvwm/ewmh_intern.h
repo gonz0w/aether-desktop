@@ -46,11 +46,6 @@ typedef struct
 #define NET_WM_STATE_REMOVE    0
 #define NET_WM_STATE_TOGGLE    2
 
-#define EWMH_MAXIMIZE_HORIZ      0x1
-#define EWMH_MAXIMIZE_VERT       0x2
-#define EWMH_MAXIMIZE_FULL       0x3
-#define EWMH_MAXIMIZE_REMOVE     0x4
-#define EWMH_MAXIMIZE_FULLSCREEN 0x8
 typedef enum
 {
 	_NET_WM_MOVERESIZE_SIZE_TOPLEFT,

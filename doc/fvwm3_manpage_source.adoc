@@ -4817,6 +4817,14 @@ first, then horizontally to find space. Instead of the horizontal
 "grow" argument, "_growleft_" or "_growright_" can be used
 respectively "_growup_" and "_growdown_".
 +
+With *Maximize on*, a zero value for one dimension retains its current
+size. Two zero values maximize both dimensions.
++
+EWMH requests add, remove or toggle horizontal and vertical maximization
+independently. Removing one axis restores its normal position and size while
+the other remains maximized. The HORIZ and HORZ horizontal names refer to
+the same axis and are applied once when both occur in one request.
++
 The optional _flags_ argument is a space separated list containing the
 following key words: _fullscreen_, _ewmhiwa_, _growonwindowlayer_,
 _growonlayers_, _keepgrowing_, _all_windows_, _both_sides_, and _screen_.

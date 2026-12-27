@@ -2882,7 +2882,9 @@ FvwmWindow *AddWindow(
 			fw, fw->g.frame.x, fw->g.frame.y, fw->g.frame.width,
 			fw->g.frame.height, 0, False);
 	}
-	if (IS_MAXIMIZED(fw) &&
+	/* A matched session with explicit axes already restored its frame.
+	 * Replaying stale initial hints here can expand the other axis. */
+	if (IS_MAXIMIZED(fw) && !(used_sm && fw->g.max_axes != 0) &&
 		(HAS_EWMH_INIT_MAXVERT_STATE(fw) == EWMH_STATE_HAS_HINT ||
 		HAS_EWMH_INIT_MAXHORIZ_STATE(fw) == EWMH_STATE_HAS_HINT))
 	{

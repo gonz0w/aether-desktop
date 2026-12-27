@@ -24,6 +24,36 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 maximize axes.** Desktop lead owns #16 and #18 on
+`codex/18-maximize-axes` from 44666fbff. Verify independent requests,
+aliases, paired transitions and restoration against actual X frame
+geometry and state publication. Correct reproduced gaps only. Preserve
+native command syntax and fullscreen behavior. No platform expansion.
+Lead retains /private/tmp/r02-axes through evidence export and review
+(128 MiB host, one offline Linux lab, 2 CPUs, 3 GiB memory, 4 GiB
+scratch, 15 minutes). One baseline and incremental correction with
+focused controls. Stop and replan on unexpected results. Require
+repository checks and independent review before integration.
+
+The 12 corrected client observations passed. A new focused control
+restored both axes after restart despite a horizontal-only frame before
+restart. Preserve controls.log and results. Within the same lab limits
+trace session save, match and adoption once in an isolated build, then
+check one diagnosed correction against the same controls. No wider
+session changes.
+
+The trace found a saved 800×124 horizontal frame followed by stale
+vertical startup hints. After correction restart retained 800×124 and
+horizontal state. The final restore comparison used a 204×124 frame
+with temporary two-pixel borders against 214×153 with the original
+7/7/26/7 decorations. Both imply a 200×120 client. Persist the
+fixture's restyle in its temporary restart config for one like-for-like
+control. Keep the prior observations and the same lab limits.
+
+[Independent axis requests](verification/R1-PROTOCOLS-2026-12-27.md#r02-independent-maximize-axes-under-18)
+passed on the matched profile, including restore after restart.
+Keep #16 and #18 open for remaining state families and installed checks.
+
 **#541 passed.** [Installed evidence](verification/SLATE-RESTORE-2026-12-27.md)
 shows the upper client gaining focus after restore, the personal
 override on relaunch and two clean returns. The driver waits for the

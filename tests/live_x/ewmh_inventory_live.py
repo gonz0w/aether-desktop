@@ -19,8 +19,8 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 
 
-def check_stacking_aliases(client, windows, atom, property_value, core, evidence):
-    """Observe the final state after a second client acknowledges the queue."""
+def check_state_requests(client, windows, atom, property_value, core, evidence):
+    """Use a second window as an ordered witness for each state request."""
     x, display = client.x, client.display
     x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int, C.c_long,
         C.POINTER(Event)]
@@ -43,25 +43,106 @@ def check_stacking_aliases(client, windows, atom, property_value, core, evidence
         return property_value(window, '_NET_WM_STATE', 'ATOM', 32,
             optional=True) or []
 
+    def request(action, first, second, enabled):
+        # Observe a later request on the same connection before sampling.
+        # A paired toggle may transiently set a state then undo it.
+        send(target, action, first, second)
+        send(witness, int(enabled), skip)
+        x.XSync(display, 0)
+        wait_for_predicate('ordered state witness', lambda:
+            (atom(skip) in states(witness)) == enabled,
+            time.monotonic() + 5, process=core)
+        return states(target)
+
     observations = evidence['stacking_aliases'] = []
     for first, second in [(above, None), (legacy, None), (above, above),
                           (above, legacy), (legacy, above), (above, skip)]:
         for enabled in (True, False):
-            # A paired toggle may transiently publish ABOVE then undo it.
-            # Wait for a later request on the same connection before sampling.
-            send(target, 2, first, second)
-            send(witness, int(enabled), skip)
-            x.XSync(display, 0)
-            wait_for_predicate('ordered state witness', lambda:
-                (atom(skip) in states(witness)) == enabled,
-                time.monotonic() + 5, process=core)
-            current = states(target)
+            current = request(2, first, second, enabled)
             seen = [key for key in (above, legacy, skip) if atom(key) in current]
             expected = ([above, legacy] + ([skip] if second == skip else [])
                 if enabled else [])
             observations.append(dict(request=[first, second], expected=expected,
                 observed=seen))
             assert seen == expected, observations[-1]
+
+    horizontal = '_NET_WM_STATE_MAXIMIZED_HORZ'
+    alias = '_NET_WM_STATE_MAXIMIZED_HORIZ'
+    vertical = '_NET_WM_STATE_MAXIMIZED_VERT'
+    axes = [horizontal, alias, vertical]
+    assert set(axes) <= set(evidence['advertisement']['names'])
+    frame = client.frame()
+    normal = client.geometry(frame)
+    screen = client.geometry(client.root)
+    observations = evidence['maximize_axes'] = []
+    for index, (action, first, second, expected) in enumerate([
+            (1, horizontal, None, 'h'), (1, horizontal, None, 'h'),
+            (1, vertical, None, 'hv'), (0, alias, None, 'v'),
+            (0, horizontal, None, 'v'), (2, horizontal, vertical, 'h'),
+            (2, alias, horizontal, ''), (2, vertical, None, 'v'),
+            (2, vertical, horizontal, 'h'), (0, horizontal, None, ''),
+            (1, vertical, alias, 'hv'), (0, horizontal, vertical, '')]):
+        current = request(action, first, second, index % 2 == 0)
+        seen = [name for name in axes if atom(name) in current]
+        wanted = ([horizontal, alias] if 'h' in expected else []) + (
+            [vertical] if 'v' in expected else [])
+        rect = client.geometry(frame)
+        goal = tuple(screen[i] if axis in expected else normal[i]
+            for i, axis in enumerate('hvhv'))
+        observations.append(dict(request=[action, first, second],
+            expected=wanted, observed=seen, geometry=rect, goal=goal))
+    for row in observations:
+        assert row['observed'] == row['expected'], row
+        assert row['geometry'] == row['goal'], row
+
+
+def check_maximize_controls(client, connection, endpoint, atom, prop, core,
+                            evidence):
+    normal = client.geometry(client.frame())
+    screen = client.geometry(client.root)
+    horizontal = (screen[0], normal[1], screen[2], normal[3])
+    rows = evidence['maximize_controls'] = []
+
+    def observe(label, goal, expected):
+        state = prop(client.window, '_NET_WM_STATE', 'ATOM', 32,
+            optional=True) or []
+        axes = ''.join(key for key, name in [('h', 'HORZ'), ('v', 'VERT')]
+            if atom('_NET_WM_STATE_MAXIMIZED_' + name) in state)
+        geometry = client.geometry(client.frame())
+        rows.append(dict(step=label, axes=axes, geometry=geometry))
+        assert axes == expected and geometry == goal, rows[-1]
+
+    for index, (args, goal, axes) in enumerate([
+            ('on 100 0', horizontal, 'h'), ('on 0 100', screen, 'hv'),
+            ('off', normal, ''), ('on 0 0', screen, 'hv'), ('off', normal, ''),
+            ('on 100 0', horizontal, 'h'), ('fullscreen on', screen, ''),
+            ('fullscreen off', horizontal, 'h')]):
+        connection.send(f'WindowId {client.window} Maximize {args}\n'.encode())
+        connection.echo(f'maximize-{index}')
+        observe(args, goal, axes)
+
+    connection.send(b'Restart\n')
+    connection.expect_closed()
+    connection.close()
+
+    def reconnect():
+        try:
+            return Connection(endpoint)
+        except (ConnectionRefusedError, FileNotFoundError):
+            return None
+
+    replacement = wait_for_predicate('replacement MFL', reconnect,
+        time.monotonic() + 12, process=core)
+    try:
+        replacement.record()
+        replacement.send(b'set echo\n')
+        replacement.echo('maximize-restarted')
+        observe('restart', horizontal, 'h')
+        replacement.send(f'WindowId {client.window} Maximize off\n'.encode())
+        replacement.echo('maximize-restored')
+        observe('restore', normal, '')
+    finally:
+        replacement.close()
 
 
 def run(options):
@@ -289,7 +370,8 @@ def run(options):
 
             extents = [edges(item) for item in clients]
             assert extents[0][2] > extents[0][3]
-            connection.send(b'Style "FVWM transition probe" !Title, BorderWidth 2, HandleWidth 2\n')
+            restyle = 'Style "FVWM transition probe" !Title, BorderWidth 2, HandleWidth 2\n'
+            connection.send(restyle.encode())
             connection.send(b'UpdateStyles\n')
             connection.echo('inventory-restyle')
             changed = [edges(item) for item in clients]
@@ -304,10 +386,15 @@ def run(options):
                 property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32) == windows[1:] and
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == windows[1:],
                 time.monotonic()+5, process=core)
-            check_stacking_aliases(clients[1], windows[1:], atom, property_value,
+            check_state_requests(clients[1], windows[1:], atom, property_value,
                 core, evidence)
             connection.echo('inventory-recovered')
             evidence['client_death_and_continued_commands'] = 'passed'
+            # Restart must use the same decorations for frame comparisons.
+            with config.open('a') as output:
+                output.write(restyle)
+            check_maximize_controls(clients[1], connection, endpoint, atom,
+                property_value, core, evidence)
         finally:
             if connection:
                 connection.close()

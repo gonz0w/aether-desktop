@@ -80,6 +80,33 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — provider and font lifecycle
+
+Desktop lead owns #54 at 37d7b381. Diagnose the verified Ubuntu 5.1.7
+remap failure with one passive XRecord run. Compare an unmodified newer
+distribution Fcitx for a usable stock profile without altering OS packages
+or adding a Form workaround for provider stalls. Check the manual workflow
+of revising, cancelling and committing Hangul with a high-contrast private
+panel theme, withdrawal, provider loss and text edits while a private font
+disappears. Verify actual pixel colors, active font and fallback in a
+fresh process. Preserve default failures, document scoped options and
+inspect captures. No production provider, default or #52 change, OS edit
+or guest. One bounded series, up to two diagnosed fixture corrections per
+affected check, stop on unexplained recurrence. Require signed DCO, static
+checks and separate review. Lead owns live54-fetch/run and newer
+distribution comparison containers (two CPUs and 3 GiB scratch each, one
+active check at a time, retire after export), builddir/live54 (96 MiB
+until review and replacement). Product inspection via temper_product and
+final review via temper_reviewer. No delegated execution.
+
+[Stock and font results](verification/FORM-LIFECYCLE-2026-12-27.md)
+preserve Ubuntu 5.1.7 and Debian 5.1.12 withdrawal failures. Release
+ancestry justified one Ubuntu 26.04 comparison after retiring Debian.
+Stock 5.1.19 passed three sequences including private font loss and
+fallback. The test theme improved contrast in 26 inspected frames.
+Keep #54 open for broader adoption, window-managed panel placement and
+installed input under [Aether #554](https://github.com/gonz0w/Aether/issues/554).
+
 ## TEXT-01 — root-style preedit
 
 Desktop lead owns #54's root-style XIM preedit batch at 5ca3b435.

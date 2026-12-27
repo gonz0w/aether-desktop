@@ -97,14 +97,19 @@ def check_owner(provider, environment):
     return pid
 
 
-def external_hangul(runtime, environment, panel_font=None):
+def external_hangul(runtime, environment, panel_font=None, contrast=False):
     """Own the provider configuration; root style is intentional for isolation."""
     config = runtime.root / 'config' / 'fcitx5'
     (config / 'conf').mkdir(parents=True)
     (config / 'conf' / 'xim.conf').write_text('UseOnTheSpot=False\n')
     if panel_font:
+        theme = ''
+        if contrast:
+            from form_ime_fixture import contrast_theme
+            contrast_theme(runtime.root)
+            theme = 'Theme=form-contrast\nUseDarkTheme=False\n'
         (config / 'conf' / 'classicui.conf').write_text(
-            f'Font={panel_font}\n')
+            f'Font={panel_font}\n' + theme)
     (config / 'profile').write_text(
         '[Groups/0]\nName=Default\nDefault Layout=us\nDefaultIM=hangul\n'
         '[Groups/0/Items/0]\nName=keyboard-us\nLayout=\n'
@@ -305,6 +310,11 @@ def run(args):
         if args.preedit == 'large':
             panel_font = 'Sans 22'
             evidence['font'] = 'xft:FvwmMissingFamily54:pixelsize=28'
+    if args.font_lifecycle:
+        size = 16 if args.preedit == 'normal' else 28
+        evidence['font'] = f'xft:DejaVu Sans Mono:pixelsize={size}'
+        fixture = Path(__file__).with_name('form_ime_fixture.py')
+        evidence['fixture_sha256'] = hashlib.sha256(fixture.read_bytes()).hexdigest()
     if args.acceptance or args.withdraw_only:
         evidence.update({'qualification': ('instrumented withdrawal diagnostic'
             if args.withdraw_only and shim else 'passive withdrawal diagnostic'
@@ -407,7 +417,8 @@ def run(args):
             evidence['display'] = display
             environment = runtime.environment({'DISPLAY': display,
                 'LC_ALL': args.locale, 'LANG': args.locale})
-            provider = external_hangul(runtime, environment, panel_font)
+            provider = external_hangul(runtime, environment, panel_font,
+                                      bool(args.font_lifecycle))
             x, xt, connection = xlib(display)
             atom = x.XInternAtom(connection, b'@server=fcitx', 0)
             selection = wait_for_predicate('XIM selection owner', lambda:
@@ -440,6 +451,10 @@ def run(args):
                     record_ready, time.monotonic() + 3, process=record_process)
                 record_monitor_active = True
             child_environment = dict(environment)
+            if args.font_lifecycle:
+                from form_ime_fixture import private_fonts, observe_font
+                selected = private_fonts(runtime.root, child_environment,
+                                         args.font_lifecycle)
             if shim:
                 child_environment.update(LD_PRELOAD=str(shim),
                     FVWM_XIM_TRACE_FILE=str(out / 'xim-trace.jsonl'))
@@ -708,6 +723,9 @@ def run(args):
                         trace_records()), default=0)
             pending()
             capture('pending')
+            if args.font_lifecycle:
+                evidence['font_lifecycle'] = observe_font(
+                    form, selected, child_environment, args.font_lifecycle)
             key(0xff0d)
             capture('committed')
             if not args.acceptance:
@@ -956,7 +974,11 @@ if __name__ == '__main__':
         help='after ASCII control, isolate pending Hangul hide/remap only')
     parser.add_argument('--preedit', choices=('normal', 'large'),
         help='capture root-style preedit on private Xvfb with Pillow XCB')
+    parser.add_argument('--font-lifecycle', choices=('remove', 'fallback'),
+        help='use private contrast theme and exercise font removal or fallback')
     options = parser.parse_args()
+    if options.font_lifecycle and not options.preedit:
+        parser.error('--font-lifecycle requires --preedit')
     if options.preedit and (not options.acceptance or not options.shaping or
             options.withdraw_only or options.shim or options.record_helper):
         parser.error('--preedit needs direct --acceptance --shaping')

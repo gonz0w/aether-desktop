@@ -97,11 +97,14 @@ def check_owner(provider, environment):
     return pid
 
 
-def external_hangul(runtime, environment):
+def external_hangul(runtime, environment, panel_font=None):
     """Own the provider configuration; root style is intentional for isolation."""
     config = runtime.root / 'config' / 'fcitx5'
     (config / 'conf').mkdir(parents=True)
     (config / 'conf' / 'xim.conf').write_text('UseOnTheSpot=False\n')
+    if panel_font:
+        (config / 'conf' / 'classicui.conf').write_text(
+            f'Font={panel_font}\n')
     (config / 'profile').write_text(
         '[Groups/0]\nName=Default\nDefault Layout=us\nDefaultIM=hangul\n'
         '[Groups/0/Items/0]\nName=keyboard-us\nLayout=\n'
@@ -296,6 +299,12 @@ def run(args):
         'instrumented': shim is not None or recorder is not None,
         'target_preload': shim is not None, 'keys': [], 'observations': []}
     evidence['font'] = 'xft:DejaVu Sans:pixelsize=16' if args.shaping else 'fixed'
+    panel_font = None
+    if args.preedit:
+        panel_font = 'Sans 12'
+        if args.preedit == 'large':
+            panel_font = 'Sans 22'
+            evidence['font'] = 'xft:FvwmMissingFamily54:pixelsize=28'
     if args.acceptance or args.withdraw_only:
         evidence.update({'qualification': ('instrumented withdrawal diagnostic'
             if args.withdraw_only and shim else 'passive withdrawal diagnostic'
@@ -398,7 +407,7 @@ def run(args):
             evidence['display'] = display
             environment = runtime.environment({'DISPLAY': display,
                 'LC_ALL': args.locale, 'LANG': args.locale})
-            provider = external_hangul(runtime, environment)
+            provider = external_hangul(runtime, environment, panel_font)
             x, xt, connection = xlib(display)
             atom = x.XInternAtom(connection, b'@server=fcitx', 0)
             selection = wait_for_predicate('XIM selection owner', lambda:
@@ -598,6 +607,23 @@ def run(args):
                 transport.receive(lambda: transport.commands.count(
                     'Nop ime-restarted') > before)
 
+            def capture(name):
+                if not args.preedit:
+                    return
+                # Inspect the whole private display. Root-style composition
+                # can appear outside the Form frame. Never grab the host.
+                from PIL import ImageGrab
+                time.sleep(0.25)
+                image = ImageGrab.grab(xdisplay=display)
+                if image.size != (800, 600):
+                    raise RuntimeError('unexpected Xvfb dimensions')
+                path = out / (name + '.png')
+                with path.open('xb') as stream:
+                    image.save(stream, format='PNG')
+                evidence.setdefault('preedit_frames', {})[name] = {
+                    'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                    'selection': x.XGetSelectionOwner(connection, atom)}
+
             def pending():
                 key(ord('r'))
                 key(ord('k'))
@@ -675,10 +701,15 @@ def run(args):
                 return
             phase('Hangul Return commit')
             activate()
+            if args.preedit:
+                evidence['panel_font'] = panel_font
+                capture('empty')
             last = max((r.get('seq', 0) for r in
                         trace_records()), default=0)
             pending()
+            capture('pending')
             key(0xff0d)
+            capture('committed')
             if not args.acceptance:
                 barrier('가'.encode().hex(), last)
             snapshot(['가', ''] if form else ['가'])
@@ -708,6 +739,7 @@ def run(args):
                 activate()
                 pending()
                 key(0xff08)
+                capture('revised')
                 key(0xff0d)
                 snapshot(['ㄱ', ''])
 
@@ -715,7 +747,9 @@ def run(args):
                 restart()
                 activate()
                 pending()
+                capture('before-restart')
                 restart()
+                capture('restarted')
                 deactivate()
                 key(ord('z'))
                 snapshot(['z', ''])
@@ -725,6 +759,7 @@ def run(args):
                 activate()
                 pending()
                 focus(x.XDefaultRootWindow(connection))
+                capture('unfocused')
                 time.sleep(0.25)
                 focus(shown)
                 activate()
@@ -742,6 +777,7 @@ def run(args):
                     x.XGetWindowAttributes(connection, shown,
                         C.byref(attributes)) and attributes.map_state == 0,
                     time.monotonic() + 3)
+                capture('withdrawn')
                 os.write(producer, packet(1 << 18, (0, 0, 0),
                     '*FormImeIsolationMap'))
                 wait_for_predicate('remapped target', lambda:
@@ -761,13 +797,16 @@ def run(args):
                     key(ord(character))
                 activate()
                 pending()
+                capture('scrolled')
                 key(0xff0d)
+                capture('scrolled-commit')
                 snapshot([prefix + '가', ''])
 
                 phase('provider loss discards pending Hangul')
                 restart()
                 activate()
                 pending()
+                capture('before-stop')
                 ownership['before_stop_pid'] = check_owner(provider, environment)
                 if x.XGetSelectionOwner(connection, atom) != selection:
                     raise RuntimeError('XIM selection changed before shutdown')
@@ -783,8 +822,12 @@ def run(args):
                     raise RuntimeError('Fcitx still active after shutdown')
                 if form.poll() is not None:
                     raise RuntimeError('Form exited with the input provider')
+                capture('stopped')
                 key(ord('z'))
                 snapshot(['z', ''])
+                capture('fallback')
+                if args.preedit:
+                    evidence['preedit_paint'] = 'captured for visual review'
             evidence['status'] = passed_status
         except BaseException as error:
             evidence['failure_monotonic'] = time.monotonic()
@@ -911,7 +954,12 @@ if __name__ == '__main__':
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--withdraw-only', action='store_true',
         help='after ASCII control, isolate pending Hangul hide/remap only')
+    parser.add_argument('--preedit', choices=('normal', 'large'),
+        help='capture root-style preedit on private Xvfb with Pillow XCB')
     options = parser.parse_args()
+    if options.preedit and (not options.acceptance or not options.shaping or
+            options.withdraw_only or options.shim or options.record_helper):
+        parser.error('--preedit needs direct --acceptance --shaping')
     if options.shaping and not options.module:
         parser.error('--shaping requires --module')
     if not options.acceptance and not options.shim:

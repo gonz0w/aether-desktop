@@ -1,0 +1,165 @@
+{
+  "status": "failed",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "5fb79822a96e1684e87ff1c131e6117701b688fbc626d492a86bbdc27a113509",
+  "provider_version": "5.1.7",
+  "provider_binary_sha256": "f996e3af8c6300acae678fc43de638cc60666f5bd0433281a40c22112dbdf1c2",
+  "ownership": {
+    "launched_pid": 797,
+    "executable": "/usr/bin/fcitx5",
+    "ready_pid": 797,
+    "selection": 2097153
+  },
+  "module_exit": {
+    "returncode": -9,
+    "forced_kill": true,
+    "observed_process": "Form",
+    "clean": false,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "form": -9
+  },
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    }
+  ],
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "style": "root (UseOnTheSpot=False)",
+  "font": "xft:DejaVu Sans:pixelsize=16",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "instrumented": false,
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 6291468,
+      "x": 10,
+      "y": 10,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 6291469,
+      "x": 10,
+      "y": 49,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    }
+  ],
+  "preedit_paint": "not verified",
+  "current_case": "hide discards pending Hangul",
+  "error": "HarnessError: deadline expired while waiting for remapped target"
+}

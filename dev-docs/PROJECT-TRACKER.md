@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — Linux screen reader and audio playback
+
+Desktop lead owns #75 after #609. Follow focus and speech through
+the bar, palette, overview, inspector, settings and Session where
+available. Verify real synthesized output on an isolated software
+audio device with quiet controls and check Escape. Preserve ordinary
+navigation, action policy and configuration. No physical audio, user
+data, host audio services, installed guest or OS changes. Require
+source checks, linked evidence and independent signed-head review.
+
+Lead owns disposable Ubuntu downloader `desktop75-audio-debs` without
+source or mounts (512 MiB scratch) and offline `desktop75-audio`
+for one hour (4 GiB scratch, two CPUs, 3 GiB RAM). Retire after export.
+Keep private synthetic logs and measurements in `builddir/theme75/playback`
+within 96 MiB through review (675 GiB free). One feasibility probe
+and shared focused checkpoint with up to four diagnosed corrections.
+Stop on repeated unexplained failure. Retain compact evidence only.
+
+[Playback results](verification/THEME-PLAYBACK-2026-12-27.md)
+cover 30 completed announcements and 12 Escape returns on two
+profiles. The second reader required its own test user. No new OS
+dependency surfaced. Keep #75 open for physical devices, human
+listening, broader assistive review and installed qualification.
+
 ## THEME-01 — Linux compositor and screen reader
 
 Desktop lead owns #75 on #608. Check that a launcher user can see

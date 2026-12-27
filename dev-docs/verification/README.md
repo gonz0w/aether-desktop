@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Orca playback](THEME-PLAYBACK-2026-12-27.md) follows six native surfaces through speech synthesis to a private Linux audio sink.
+
 - [Picom and Orca](THEME-CONSUMERS-2026-12-27.md) checks composited launcher pixels and spoken bar focus across 24 Linux profiles.
 
 - [Session feedback and disabled cues](THEME-SESSION-2026-12-26.md) checks complete explanations and keyboard traversal across all 48 profiles.

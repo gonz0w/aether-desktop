@@ -1,0 +1,995 @@
+{
+  "base": "2d93a365513de02cd336ac249360486e17e07a58",
+  "profile": "Linux arm64 Xvfb without iconv",
+  "runs": {
+    "close": {
+      "sha256": {
+        "out/fvwm3": "f7fd4a30881df409ad9f36f7b57f8763b5b5494d9792b5c7473aa1bc68a79b4f",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "0aeec0b5e1ec99ccce85e5d1a8c1b35a78a35970722734b0029c7336574acd84"
+      },
+      "observations": {
+        "close_requests": [
+          {
+            "format": 8,
+            "style": null,
+            "delivered": true
+          },
+          {
+            "format": 16,
+            "style": null,
+            "delivered": true
+          },
+          {
+            "format": 32,
+            "style": "!Closable",
+            "delivered": false
+          },
+          {
+            "format": 32,
+            "style": "Closable",
+            "delivered": true
+          }
+        ]
+      },
+      "outcome": "failed"
+    },
+    "closefixed": {
+      "sha256": {
+        "out/fvwm3": "e876c45f370bf0532a03f1b878e52df9966069a1dfb09b0b38401caac2b0c5ad",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "0aeec0b5e1ec99ccce85e5d1a8c1b35a78a35970722734b0029c7336574acd84"
+      },
+      "observations": {
+        "close_requests": [
+          {
+            "format": 8,
+            "style": null,
+            "delivered": false
+          },
+          {
+            "format": 16,
+            "style": null,
+            "delivered": false
+          },
+          {
+            "format": 32,
+            "style": "!Closable",
+            "delivered": false
+          },
+          {
+            "format": 32,
+            "style": "Closable",
+            "delivered": true
+          }
+        ]
+      },
+      "outcome": "passed"
+    },
+    "desks": {
+      "sha256": {
+        "out/fvwm3": "e876c45f370bf0532a03f1b878e52df9966069a1dfb09b0b38401caac2b0c5ad",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "0ed4c9774fbbe7594efa3f0ba91c344ff39d6c4676f76cb0f528bfefe09f3431"
+      },
+      "observations": {
+        "desktop_requests": [
+          {
+            "name": "_NET_DESKTOP_GEOMETRY",
+            "values": [
+              1600,
+              600
+            ],
+            "format": 32,
+            "expected": [
+              1600,
+              600
+            ],
+            "actual": [
+              1600,
+              600
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_DESKTOP_VIEWPORT",
+            "values": [
+              800,
+              0
+            ],
+            "format": 32,
+            "expected": [
+              800,
+              0
+            ],
+            "actual": [
+              800,
+              0
+            ],
+            "position": [
+              -800,
+              0
+            ]
+          },
+          {
+            "name": "_NET_DESKTOP_VIEWPORT",
+            "values": [
+              0,
+              0
+            ],
+            "format": 8,
+            "expected": [
+              800,
+              0
+            ],
+            "actual": [
+              800,
+              0
+            ],
+            "position": [
+              -800,
+              0
+            ]
+          },
+          {
+            "name": "_NET_DESKTOP_VIEWPORT",
+            "values": [
+              0,
+              0
+            ],
+            "format": 16,
+            "expected": [
+              800,
+              0
+            ],
+            "actual": [
+              800,
+              0
+            ],
+            "position": [
+              -800,
+              0
+            ]
+          },
+          {
+            "name": "_NET_DESKTOP_VIEWPORT",
+            "values": [
+              0,
+              0
+            ],
+            "format": 32,
+            "expected": [
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_DESKTOP_GEOMETRY",
+            "values": [
+              800,
+              600
+            ],
+            "format": 32,
+            "expected": [
+              800,
+              600
+            ],
+            "actual": [
+              800,
+              600
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_NUMBER_OF_DESKTOPS",
+            "values": [
+              2
+            ],
+            "format": 32,
+            "expected": [
+              2
+            ],
+            "actual": [
+              2
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_CURRENT_DESKTOP",
+            "values": [
+              1
+            ],
+            "format": 32,
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_CURRENT_DESKTOP",
+            "values": [
+              0
+            ],
+            "format": 32,
+            "expected": [
+              0
+            ],
+            "actual": [
+              0
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              1,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              0,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              0
+            ],
+            "actual": [
+              0
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              -1,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              4294967295
+            ],
+            "actual": [
+              4294967295
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              0,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              0
+            ],
+            "actual": [
+              0
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              -2,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              4294967295
+            ],
+            "actual": [
+              4294967295
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_WM_DESKTOP",
+            "values": [
+              0,
+              2
+            ],
+            "format": 32,
+            "expected": [
+              0
+            ],
+            "actual": [
+              0
+            ],
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "_NET_NUMBER_OF_DESKTOPS",
+            "values": [
+              1
+            ],
+            "format": 32,
+            "expected": [
+              1
+            ],
+            "actual": [
+              1
+            ],
+            "position": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "outcome": "passed"
+    },
+    "bounds": {
+      "sha256": {
+        "out/fvwm3": "e876c45f370bf0532a03f1b878e52df9966069a1dfb09b0b38401caac2b0c5ad",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "927948dc0bd1afeb286ba4dd43d1357b937c5b9d973411e362a2ebe4bd060b3c"
+      },
+      "observations": {
+        "desktop_limits": [
+          {
+            "requested": 1,
+            "start": 0,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          },
+          {
+            "requested": 255,
+            "start": 0,
+            "start_count": 301,
+            "moved": 255,
+            "count": 301
+          },
+          {
+            "requested": 256,
+            "start": 0,
+            "start_count": 301,
+            "moved": 256,
+            "count": 301
+          },
+          {
+            "requested": 300,
+            "start": 0,
+            "start_count": 301,
+            "moved": 300,
+            "count": 301
+          },
+          {
+            "requested": 301,
+            "start": 0,
+            "start_count": 301,
+            "moved": 301,
+            "count": 302
+          },
+          {
+            "requested": 1024,
+            "start": 0,
+            "start_count": 301,
+            "moved": 1024,
+            "count": 301
+          }
+        ]
+      },
+      "outcome": "failed"
+    },
+    "boundsfixed": {
+      "sha256": {
+        "out/fvwm3": "a82496c4f6ed8540eb08b4f803a06a42d888b4ce8da47f1e6937720dc0f2a8b5",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "455ab554acb65ca1940c370b878943336ba6874d748e9b72de4eef575d2891d9"
+      },
+      "observations": {
+        "desktop_limits": [
+          {
+            "requested": 1,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          },
+          {
+            "requested": 255,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 255,
+            "count": 301
+          },
+          {
+            "requested": 256,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 256,
+            "count": 301
+          },
+          {
+            "requested": 300,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 300,
+            "count": 301
+          },
+          {
+            "requested": 301,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 301,
+            "count": 302
+          },
+          {
+            "requested": 1024,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 0,
+            "count": 301
+          },
+          {
+            "requested": 1,
+            "title": "explicit desk",
+            "start": 2,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          },
+          {
+            "requested": 1,
+            "title": "ignore desk",
+            "start": 0,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          }
+        ]
+      },
+      "outcome": "failed"
+    },
+    "finalmonitor": {
+      "sha256": {
+        "out/fvwm3": "11c4fb2bf5d9df2a23a0eab327fdf40329fda7913e0c685cc95bdce37ce6cd29",
+        "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "src/tests/live_x/ewmh_inventory_live.py": "455ab554acb65ca1940c370b878943336ba6874d748e9b72de4eef575d2891d9"
+      },
+      "observations": {
+        "desktop_limits": [
+          {
+            "requested": 1,
+            "title": "ordinary",
+            "start": 1,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          },
+          {
+            "requested": 255,
+            "title": "ordinary",
+            "start": 255,
+            "start_count": 301,
+            "moved": 255,
+            "count": 301
+          },
+          {
+            "requested": 256,
+            "title": "ordinary",
+            "start": 256,
+            "start_count": 301,
+            "moved": 256,
+            "count": 301
+          },
+          {
+            "requested": 300,
+            "title": "ordinary",
+            "start": 300,
+            "start_count": 301,
+            "moved": 300,
+            "count": 301
+          },
+          {
+            "requested": 301,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 301,
+            "count": 302
+          },
+          {
+            "requested": 1024,
+            "title": "ordinary",
+            "start": 0,
+            "start_count": 301,
+            "moved": 0,
+            "count": 301
+          },
+          {
+            "requested": 1,
+            "title": "explicit desk",
+            "start": 2,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          },
+          {
+            "requested": 1,
+            "title": "ignore desk",
+            "start": 0,
+            "start_count": 301,
+            "moved": 1,
+            "count": 301
+          }
+        ],
+        "legacy_tray": [
+          {
+            "step": "map WINDOW",
+            "members": [
+              4194313
+            ]
+          },
+          {
+            "step": "map CARDINAL",
+            "members": [
+              4194313
+            ]
+          },
+          {
+            "step": "map WINDOW",
+            "members": [
+              4194313,
+              4194315
+            ]
+          },
+          {
+            "step": "destroy 4194313",
+            "members": [
+              4194315
+            ]
+          },
+          {
+            "step": "destroy 4194314",
+            "members": [
+              4194315
+            ]
+          },
+          {
+            "step": "destroy 4194315",
+            "members": []
+          }
+        ],
+        "close_requests": [
+          {
+            "format": 8,
+            "style": null,
+            "delivered": false
+          },
+          {
+            "format": 16,
+            "style": null,
+            "delivered": false
+          },
+          {
+            "format": 32,
+            "style": "!Closable",
+            "delivered": false
+          },
+          {
+            "format": 32,
+            "style": "Closable",
+            "delivered": true
+          }
+        ]
+      },
+      "outcome": "passed"
+    }
+  },
+  "shared_on_finalmonitor": {
+    "focus": {
+      "status": "passed",
+      "models": [
+        {
+          "name": "passive",
+          "input": true,
+          "take_focus": false,
+          "request_time": 925499026,
+          "offers": [],
+          "input_focus": 4194306,
+          "active_window": 4194306
+        },
+        {
+          "name": "locally-active",
+          "input": true,
+          "take_focus": true,
+          "request_time": 925499188,
+          "offers": [
+            925499189
+          ],
+          "input_focus": 4194307,
+          "active_window": 4194307
+        },
+        {
+          "name": "globally-active",
+          "input": false,
+          "take_focus": true,
+          "request_time": 925499343,
+          "offers": [
+            925499343
+          ],
+          "input_focus": 4194308,
+          "active_window": 4194308
+        },
+        {
+          "name": "no-input",
+          "input": false,
+          "take_focus": false,
+          "request_time": 925499557,
+          "offers": [],
+          "input_focus": 4194305,
+          "active_window": 4194305
+        }
+      ],
+      "lifecycle": [
+        {
+          "window": 4194305,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194306,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194307,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194308,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194309,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194306,
+          "expected": 3,
+          "observed": [
+            3,
+            2097505
+          ]
+        },
+        {
+          "window": 4194306,
+          "expected": 1,
+          "observed": [
+            1,
+            2097505
+          ]
+        },
+        {
+          "window": 4194306,
+          "expected": 0,
+          "observed": {
+            "property": [
+              0,
+              2097505
+            ]
+          }
+        },
+        {
+          "window": 4194306,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194305,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194307,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194308,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        },
+        {
+          "window": 4194309,
+          "expected": 1,
+          "observed": [
+            1,
+            0
+          ]
+        }
+      ],
+      "failures": [],
+      "limits": [
+        "private Linux X server"
+      ],
+      "sha256": {
+        "/tmp/work16/src/tests/live_x/ewmh_focus_live.py": "7ad22a8c878e017ff444d70479a7cea8db8142aa335389422b7be76b3f80ba0d",
+        "/tmp/work16/out/fvwm3": "11c4fb2bf5d9df2a23a0eab327fdf40329fda7913e0c685cc95bdce37ce6cd29",
+        "/tmp/work16/out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+        "/tmp/work16/src/fvwm/focus.c": "26203742118616df3ac44c066038fedea92e6d02cce916fe3623b836026b7d0b",
+        "/tmp/work16/src/fvwm/ewmh_events.c": "a5b714ac823c9e4736e783d08258f53594a3aa0c61c4d74cccf564190ef4885c"
+      },
+      "invalid_activation_retained": true,
+      "icon_geometry": [
+        0,
+        0,
+        48,
+        20
+      ],
+      "dead_request_recovery": true,
+      "restart_adopted": [
+        4194305,
+        4194307,
+        4194308,
+        4194309
+      ],
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "core": 0
+      }
+    },
+    "count": {
+      "case": "count",
+      "status": "passed",
+      "snapshots": [
+        {
+          "count": 4,
+          "viewport_items": 8,
+          "workarea_items": 16,
+          "first_viewport": [
+            0,
+            0
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 2,
+          "viewport_items": 4,
+          "workarea_items": 8,
+          "first_viewport": [
+            0,
+            0
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        }
+      ],
+      "populated_and_current_shrink_refused": true,
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "core": 0
+      }
+    },
+    "current": {
+      "case": "current",
+      "status": "passed",
+      "snapshots": [
+        {
+          "count": 3,
+          "viewport_items": 6,
+          "workarea_items": 12,
+          "first_viewport": [
+            0,
+            0
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        }
+      ],
+      "root_request_and_real_client_desk": true,
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "core": 0
+      }
+    },
+    "arrays": {
+      "case": "arrays",
+      "status": "passed",
+      "snapshots": [
+        {
+          "count": 1,
+          "viewport_items": 2,
+          "workarea_items": 4,
+          "first_viewport": [
+            0,
+            0
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 301,
+          "viewport_items": 602,
+          "workarea_items": 1204,
+          "first_viewport": [
+            0,
+            0
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 301,
+          "viewport_items": 602,
+          "workarea_items": 1204,
+          "first_viewport": [
+            800,
+            600
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 401,
+          "viewport_items": 802,
+          "workarea_items": 1604,
+          "first_viewport": [
+            800,
+            600
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 301,
+          "viewport_items": 602,
+          "workarea_items": 1204,
+          "first_viewport": [
+            800,
+            600
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        },
+        {
+          "count": 3,
+          "viewport_items": 6,
+          "workarea_items": 12,
+          "first_viewport": [
+            800,
+            600
+          ],
+          "first_workarea": [
+            0,
+            0,
+            800,
+            600
+          ]
+        }
+      ],
+      "oversized_publication_refusal_and_recovery": true,
+      "children_after_cleanup": {
+        "Xvfb": 0,
+        "core": 0
+      }
+    }
+  }
+}

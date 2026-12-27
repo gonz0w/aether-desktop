@@ -344,6 +344,28 @@ are outside this test.
 | boundsfixed | a82496c4f6ed | 455ab554acb6 | Initial requests failed |
 | finalmonitor | 11c4fb2bf5d9 | 455ab554acb6 | Listed IDs and capacity controls passed |
 
+## Shared request checkpoint through #655
+
+The [client observations and binary identities](EWMH-REQUESTS-2026-12-27.json)
+preserve the malformed Close reproduction, both desktop-limit failures
+and their corrections. The #655 manager and FvwmMFL match the
+finalmonitor inventory byte for byte. On the same Linux arm64 profile
+without iconv, four additional Xvfb groups passed.
+
+- `ewmh_focus_live.py` checked four focus models, invalid activation,
+  iconification, withdrawal, remapping, recovery after a dead request
+  and four surviving clients after restart.
+- `desktop_publication_live.py` passed count, current and arrays.
+  Occupied and current desktop shrink requests were refused. A real
+  client's desktop matched the root request. Publication recovered
+  after oversized configured state.
+
+All four groups recorded zero exit statuses for Xvfb and the manager.
+The inventory covers listed placement on one screen. Later ownership
+changes, group and transient placement, implicit growth, pointer-driven
+move and resize, other remaining advertised properties and installed
+Aether qualification remain open.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

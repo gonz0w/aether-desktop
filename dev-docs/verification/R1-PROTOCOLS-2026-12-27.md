@@ -491,6 +491,22 @@ The inventory SHA-256 starts with 1cff0b5b07a8. The baseline and
 corrected manager hashes start with a1f7886a2758 and 5034082473f6.
 FvwmMFL remained 92d6dbfe1781. Use the inventory command below.
 
+## Icon name deletion
+
+With iconv on Linux arm64 Xvfb, deleting `_NET_WM_ICON_NAME` on #661
+left the previous visible label in place past the five-second deadline.
+After correction the property disappeared. Send_WindowList reported
+FVWM transition probe, then new title after a WM_NAME change.
+An explicit icon name equal to the inherited text published
+label-new title and survived another window title change. Removing
+that explicit name exposed the intervening WM_ICON_NAME value legacy.
+The manager now keeps an explicit copy even when the text matches
+the title. The title remains borrowed when neither icon name exists.
+
+Use the iconv inventory command below. The manager changed from
+5034082473f6 to 941ec2dd3fbb. The inventory hash starts with
+061d162f8a7c and FvwmMFL remained 92d6dbfe1781.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

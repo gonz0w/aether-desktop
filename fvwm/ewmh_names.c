@@ -142,7 +142,28 @@ int EWMH_WMIconName(
 
 	if (val == NULL)
 	{
-		SET_HAS_EWMH_WM_ICON_NAME(fw,0);
+		if (ev != NULL && HAS_EWMH_WM_ICON_NAME(fw))
+		{
+			FlocaleNameString fallback = { NULL, NULL };
+
+			FlocaleGetNameProperty(
+				FGetWMIconName, dpy, FW_W(fw), &fallback);
+			if (fallback.name &&
+			    strlen(fallback.name) > MAX_ICON_NAME_LEN)
+			{
+				fallback.name[MAX_ICON_NAME_LEN] = 0;
+			}
+			free_window_names(fw, False, True);
+			SET_HAS_EWMH_WM_ICON_NAME(fw, 0);
+			SET_WAS_ICON_NAME_PROVIDED(fw, fallback.name != NULL);
+			fw->icon_name = fallback;
+			if (fallback.name == NULL)
+			{
+				/* Borrow the title, never its allocation list. */
+				fw->icon_name.name = fw->name.name;
+			}
+			update_window_names(fw, 2);
+		}
 		return 0;
 	}
 	if (IS_ICON_FONT_LOADED(fw) && fw->icon_font != NULL && fw->icon_font->fftf.fftfont[0] == NULL)
@@ -159,8 +180,9 @@ int EWMH_WMIconName(
 	{
 		text[MAX_ICON_NAME_LEN] = 0;
 	}
-	SET_HAS_EWMH_WM_ICON_NAME(fw, 1);
-	if (fw->icon_name.name && strcmp(text, fw->icon_name.name) == 0)
+	/* Equal text can still change an inherited name to an owned one. */
+	if (HAS_EWMH_WM_ICON_NAME(fw) && fw->icon_name.name &&
+	    strcmp(text, fw->icon_name.name) == 0)
 	{
 		/* migo: some apps update their names every second */
 		free(text);
@@ -174,7 +196,8 @@ int EWMH_WMIconName(
 	}
 
 	fw->icon_name.name = text;
-
+	fw->icon_name.name_list = NULL;
+	SET_HAS_EWMH_WM_ICON_NAME(fw, 1);
 	SET_WAS_ICON_NAME_PROVIDED(fw, 1);
 
 	if (ev == NULL)

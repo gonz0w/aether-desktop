@@ -24,6 +24,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 icon name deletion.** Desktop lead owns #16 and #18 from
+d5882f1d5 on `codex/18-icon-name-fallback`. On client deletion
+check that the visible property clears, the latest WM_ICON_NAME
+wins if present and otherwise the icon follows the window title.
+Check equal text and later changes through module snapshots. Retain
+the existing profile selection, formatting and initial title rules.
+Reuse r02-properties within its remaining limits for one baseline
+and one diagnosed correction. Check manual, repository and separate
+review. Queue shared policy and lifetime coverage with #661.
+
+[Icon name results](verification/R1-PROTOCOLS-2026-12-27.md#icon-name-deletion)
+retain the stale label failure and the passing fallback observations.
+Continue #16 and #18 with R03–R06 ownership, mapping and stacking.
+Keep installed and physical checks separate.
+
 **R02 client properties.** Desktop lead owns #16 and #18 from
 93bc8e45a on `codex/18-client-properties`. Verify that PID handling
 preserves the managed role in subsequent module reports, inspect

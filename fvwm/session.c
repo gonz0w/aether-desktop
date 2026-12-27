@@ -111,6 +111,7 @@ static Bool going_to_restart = False;
 static FIceIOErrorHandler prev_handler;
 static FSmcConn ssm_conn = NULL;
 
+static Bool restart_mapping_order = False;
 static int num_match = 0;
 static Match *matches = NULL;
 static Bool does_file_version_match = False;
@@ -338,7 +339,7 @@ SaveVersionInfo(FILE *f)
 }
 
 static int
-SaveWindowStates(FILE *f)
+SaveWindowStates(FILE *f, Bool native_restart)
 {
 	char *client_id;
 	char *window_role;
@@ -351,9 +352,17 @@ SaveWindowStates(FILE *f)
 	int i;
 	int layer;
 
-	for (ewin = get_next_window_in_stack_ring(&Scr.FvwmRoot);
-	     ewin != &Scr.FvwmRoot;
-	     ewin = get_next_window_in_stack_ring(ewin))
+	/* Native restart matches by XID. Keep the stack traversal for
+	 * session saves, where the order of similar clients matters. */
+	if (native_restart)
+	{
+		fprintf(f, "[MAPPING_ORDER]\n");
+	}
+	for (ewin = native_restart ? Scr.FvwmRoot.next :
+		     get_next_window_in_stack_ring(&Scr.FvwmRoot);
+	     ewin != NULL && ewin != &Scr.FvwmRoot;
+	     ewin = native_restart ? ewin->next :
+		     get_next_window_in_stack_ring(ewin))
 	{
 		Bool is_icon_sticky_across_pages;
 
@@ -657,7 +666,7 @@ static Bool matchWin(FvwmWindow *w, Match *m)
 	return found;
 }
 
-static int save_state_file(char *filename)
+static int save_state_file(char *filename, Bool native_restart)
 {
 	FILE *f;
 	int success;
@@ -683,7 +692,8 @@ static int save_state_file(char *filename)
 	}
 
 	success = do_preserve_state
-		? SaveVersionInfo(f) && SaveWindowStates(f) && SaveGlobalState(f)
+		? SaveVersionInfo(f) && SaveWindowStates(f, native_restart) &&
+		    SaveGlobalState(f)
 		: 1;
 	do_preserve_state = True;
 	if (fclose(f) != 0)
@@ -897,7 +907,7 @@ callback_save_yourself2(FSmcConn sm_conn, FSmPointer client_data)
 			__func__, "[FVWM_SMDEBUG][callback_save_yourself2]\n");
 	}
 
-	success = save_state_file(filename);
+	success = save_state_file(filename, False);
 	if (success)
 	{
 		set_sm_properties(sm_conn, filename, FSmRestartIfRunning);
@@ -1220,10 +1230,48 @@ LoadGlobalState(char *filename)
 	return;
 }
 
+Bool restore_restart_client_order(void)
+{
+	FvwmWindow *root = &Scr.FvwmRoot;
+
+	if (!Restarting || !restart_mapping_order)
+	{
+		return False;
+	}
+	/* Capture follows server stacking order. Prepend surviving matches
+	 * in reverse file order, leaving new clients in capture order. Only
+	 * the linear client list changes, never the stack ring. */
+	for (int i = num_match; i-- > 0; )
+	{
+		FvwmWindow *fw;
+
+		if (!matches[i].used)
+		{
+			continue;
+		}
+		fw = find_managed_client(matches[i].win);
+		if (!fw || fw == root->next)
+		{
+			continue;
+		}
+		fw->prev->next = fw->next;
+		if (fw->next)
+		{
+			fw->next->prev = fw->prev;
+		}
+		fw->prev = root;
+		fw->next = root->next;
+		root->next->prev = fw;
+		root->next = fw;
+	}
+	return True;
+}
+
 void
 DisableRestoringState(void)
 {
 	num_match = 0;
+	restart_mapping_order = False;
 
 	return;
 }
@@ -1263,6 +1311,17 @@ LoadWindowStates(char *filename)
 			set_sm_properties(ssm_conn, s1, FSmRestartIfRunning);
 			set_real_state_filename(s1);
 		}
+		else if (!strcmp(s1, "[GLOBAL]"))
+		{
+			/* Global monitors are not client records. In particular,
+			 * a restart with no clients must leave num_match zero. */
+			break;
+		}
+		else if (Restarting && num_match == 0 &&
+			 !strcmp(s, "[MAPPING_ORDER]\n"))
+		{
+			restart_mapping_order = True;
+		}
 		else if (!strcmp(s1, "[CLIENT]"))
 		{
 			sscanf(s, "%*s %lx", &w);
@@ -1298,15 +1357,14 @@ LoadWindowStates(char *filename)
 			       sizeof(window_flags));
 			matches[num_match - 1].used = 0;
 		}
+		else if (num_match == 0)
+		{
+			continue;
+		}
 		else if (!strcmp(s1, "[MONITOR]"))
 		{
 			struct monitor *m;
 
-			if (num_match == 0) {
-				num_match++;
-				matches = fxrealloc(
-					(void *)matches, sizeof(Match), num_match);
-			}
 			sscanf(s, "%*s %i", &pos);
 			m = monitor_by_output(pos);
 			matches[num_match - 1].m = m;
@@ -1621,7 +1679,7 @@ RestartInSession (char *filename, Bool is_native, Bool _do_preserve_state)
 	{
 		going_to_restart = True;
 
-		save_state_file(filename);
+		save_state_file(filename, is_native);
 		set_sm_properties(ssm_conn, filename, FSmRestartImmediately);
 
 		MoveViewport(monitor_get_current(), 0, 0, False);
@@ -1647,7 +1705,7 @@ RestartInSession (char *filename, Bool is_native, Bool _do_preserve_state)
 		exit(0); /* let the SM restart us */
 	}
 
-	save_state_file(filename);
+	save_state_file(filename, is_native);
 	/* return and let Done restart us */
 
 	return;

@@ -9687,7 +9687,10 @@ but it does not save any window states over the restart.
 +
 Without this option, *Restart* preserves most per-window state by
 writing it to a file named _.fs-restart-$HOSTDISPLAY_ in the user's
-home directory.
+home directory. When FVWM restarts itself with state preservation, it
+retains the mapping order of surviving windows in `_NET_CLIENT_LIST`.
+The separate `_NET_CLIENT_LIST_STACKING` reports windows in stacking
+order from bottom to top.
 
 *SaveSession*::
 	Causes a session manager (if any) to save the session. This command

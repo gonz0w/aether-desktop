@@ -21,6 +21,7 @@ void LoadGlobalState(char *filename);
 **  Turn off SM for new windows
 */
 void DisableRestoringState(void);
+Bool restore_restart_client_order(void);
 
 /*
 **  Load and save window states.

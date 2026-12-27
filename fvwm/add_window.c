@@ -3889,6 +3889,10 @@ void CaptureAllWindows(const exec_context_t *exc)
 			}
 		}
 	}
+	if (restore_restart_client_order())
+	{
+		EWMH_SetClientList(monitor_get_current());
+	}
 	Scr.flags.are_windows_captured = 1;
 	if (nchildren > 0)
 	{

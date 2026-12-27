@@ -11,7 +11,7 @@ inventory below ran again. Previous checks apply to their recorded profiles.
 | --- | --- |
 | R01, R02 | The independent client read 63 distinct ATOM/32 names after correction. Table equality checks publication. The behavior of all 63 names, including aliases, still needs review. |
 | R03, R04 | XQueryTree found the check window directly under the screen root. Its WINDOW/32 property pointed back to itself and its UTF8_STRING name was FVWM3. This checks the live hierarchy during one ownership epoch. |
-| R05, R06 | Three clients retained mapping order 1, 2, 3 after raising the first. Root frame order and the stacking list both became 2, 3, 1. Destruction removed the client from both lists. This exercise used one layer. |
+| R05, R06 | Three clients retained mapping order 1, 2, 3 after raising the first. Root frame order and the stacking list both became 2, 3, 1. Destruction removed the client from both lists. See the [restart checkpoint](#restart-order-and-ownership) for multiple layers and a transient. |
 | R07, R08, R09, R10, R12 | [Desktop publication](VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) covers growth, refused occupied shrink and large desktop counts. The inventory checked current range, positive geometry, a viewport pair and a positive work rectangle per desktop on startup. |
 | R11, W06, W07 | [Legacy work areas](VERIFICATION-2026-10-21-WORKAREA.md) and [partial struts](EWMH-PARTIAL-2026-12-27.md) cover edge reservations, precedence, invalid replacements and dummy output changes. Physical hotplug remains open. |
 | W01 | The inventory measured edges 7/7/26/7 then 2/2/2/2 against translated coordinates on three restyled clients. |
@@ -506,6 +506,51 @@ the title. The title remains borrowed when neither icon name exists.
 Use the iconv inventory command below. The manager changed from
 5034082473f6 to 941ec2dd3fbb. The inventory hash starts with
 061d162f8a7c and FvwmMFL remained 92d6dbfe1781.
+
+## Restart order and ownership
+
+R03–R06, #18. A second X connection placed a live foreign child in
+the supporting-window property before Restart. The first fixture
+read too early. After synchronizing the writer, the new manager
+replaced that marker with its own direct root child. That child
+pointed to itself and reported FVWM3 as UTF8_STRING/8. The foreign
+child survived. This tests replacement, not ongoing repair of a
+property written by another client.
+
+The observer compared root children with both lists across layers
+6, 2 and 4. The transient stayed above its parent. Withdrawal removed
+B from both lists. Remapping B and raising A produced mapping A, B
+and stacking B, A. With #662 both lists became B, A on Restart.
+Cam selected stable opening order. FVWM now marks native restart
+records saved in mapping order and relinks matched survivors before
+releasing the capture grab. It leaves stacking and ordinary session
+save order alone. On restart the observer read A, B (6291457,
+8388609) and stack B, A. QueryTree confirmed the stack. Old files
+without the marker retain capture order by source review.
+
+| Linux arm64 Xvfb run | Manager SHA-256 prefix | Inventory SHA-256 prefix |
+| --- | --- | --- |
+| Unsynchronized fixture | 941ec2dd3fbb | f9a17766131f |
+| Synchronized baseline | 941ec2dd3fbb | 4acb6f7f6e04 |
+| Corrected restart | 11e821cd9808 | 2e17d2c95ff7 |
+| GCC 13.3 debug ASan/UBSan | ff8932490088 | 2e17d2c95ff7 |
+
+The iconv inventory passed on both corrected builds. The first
+sanitizer setup misplaced the source argument and did not build.
+With both directories before the options, `--buildtype=debug
+-Db_sanitize=address,undefined` built the manager and FvwmMFL
+(ac8cc6657cff). Both sanitizers halted on errors. Leak detection
+was disabled. No native x86_64, physical or installed result follows.
+The ordinary build passed ewmh-focus-linux, session-clients-policy,
+configure-merge-xvfb and workspace-tools-core. Asciidoctor rendered
+the updated Restart help.
+
+Separate review found that the first global monitor could create a
+synthetic uninitialized client in an empty session. This was a source
+finding. The loader now stops at the global section. The final inventory
+(e9687a168184) checked empty lists after a first restart, then the
+populated sequence above. Both the ordinary manager (b6a1a5061250)
+and the instrumented manager (22096edd0525) passed.
 
 ## Reproduction and evidence
 

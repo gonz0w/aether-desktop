@@ -24,6 +24,57 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R03–R06 ownership and order.** Desktop lead owns #16 and #18 on
+`codex/18-restart-order` from 54edeb5ff. Compare client mapping
+and bottom-to-top lists with a transient, multiple layers, withdrawal,
+remap and restart. Seed a foreign supporting window before restart.
+Require a live self-referencing child, a valid name, exact membership
+and server stacking. Observe whether restart retains mapping order
+when stacking differs. Leave any new persistent ordering policy for
+Cam. No configuration or module changes. Use remaining r02-properties
+limits for a baseline and one diagnosed correction, local checks
+and independent review. Preserve failures and keep native work open.
+
+The baseline passed layer and remap observations, then the observer
+read the root before the second Display flushed its foreign marker.
+Synchronize the writer before readback. Stop on another mismatch.
+
+The synchronized observer passed. Mapping [A, B] became [B, A]
+at restart while actual and published stacking stayed [B, A].
+Cam selected preserving opening order across FVWM Restart on
+December 27. Save native restart records in mapping order and mark
+that order explicitly. Restore matched survivors during capture
+without reordering the stack, leave unmatched clients at the end
+and retain the existing path for old files, ordinary session saves
+and --dont-preserve-state. Check the reversed stack and distinct
+mapping order with a focused corrected inventory. Stop if either
+differs. Keep the same resource limits and review the Restart help.
+
+The corrected inventory passed with opening order [A, B] and
+stacking [B, A] across restart. At this shared ownership checkpoint
+cover #660–#662 and this branch with the queued workspace, session,
+ConfigureRequest and focus groups, plus one instrumented inventory
+for name ownership and list lifetime. Use a separate debug ASan/UBSan
+manager and MFL under the same r02-properties scratch limit. Stop
+on failures and preserve logs. No native or release claim.
+
+Four shared groups passed. Meson rejected src after the sanitizer
+options before setup. Keep that log and place both directory names
+first. Run the pending sanitizer inventory once, no other reruns.
+
+[Restart results](verification/R1-PROTOCOLS-2026-12-27.md#restart-order-and-ownership)
+cover the normal and instrumented inventories and the four queued
+consumer groups. Keep the early observer and setup failures. Continue
+#16 and #18 with the final protocol register and any unresolved
+release dispositions. Installed Aether remains with #52.
+
+Review of 4febafe22 identified an uninitialized synthetic client
+when only a global monitor was saved. The read is indeterminate,
+so a reliable baseline assertion is unavailable. End client parsing
+at the global section and exercise empty and populated restart in
+the corrected normal and instrumented inventories once each. Keep
+the four unchanged consumer results. Require new signed-head review.
+
 **R02 icon name deletion.** Desktop lead owns #16 and #18 from
 d5882f1d5 on `codex/18-icon-name-fallback`. On client deletion
 check that the visible property clears, the latest WM_ICON_NAME

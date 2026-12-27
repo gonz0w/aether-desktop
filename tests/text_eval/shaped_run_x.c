@@ -2,9 +2,10 @@
  * it under the terms of the GNU General Public License, version 2 or later.
  * Standalone retained-layout candidate; no Form/XIM ownership is simulated. */
 #include "config.h"
-#include "shaped_run.h"
+#include "shaped_label.h"
 #include <X11/Xutil.h>
 #include <pango/pangofc-font.h>
+#include <pango/pangofc-fontmap.h>
 #include <errno.h>
 #include <locale.h>
 #include <stdio.h>
@@ -76,6 +77,7 @@ static void cleanup(void)
 static void require(bool condition, const char *message)
 {
 	if (condition) return;
+	fflush(stdout);
 	fprintf(stderr, "shaped-run probe: %s\n", message);
 	exit(2);
 }
@@ -206,6 +208,170 @@ static void draw(struct scene *scene, struct shaped_run *run, int col, int row)
 		304, ROW_HEIGHT - 8};
 	XftDrawSetClipRectangles(scene->draw, 0, 0, &clip, 1);
 	shaped_run_draw(run, scene->draw, &scene->foreground, clip.x, clip.y + 4);
+}
+
+/* Change only this probe's font map. Keep the same label, icon request
+ * and literal bytes across removal and restoration of the extra faces. */
+static void font_change(struct scene *s)
+{
+	static const unsigned char text[] = "A कि";
+	PangoFcFontMap *map = PANGO_FC_FONT_MAP(
+		pango_context_get_font_map(s->context));
+	FcConfig *primary = FcConfigCreate();
+	FcPattern *request = FcPatternBuild(NULL, FC_FAMILY, FcTypeString,
+		"DejaVu Sans", NULL);
+	FcResult result;
+	FcPattern *face;
+	FcChar8 *file;
+	struct shaped_run *run;
+	struct shaped_label *label;
+	struct shaped_label_metrics m;
+	struct shaped_position hit;
+	PangoLayout *layout;
+	int width = 0;
+
+	require(request && primary && !pango_fc_font_map_get_config(map),
+		"default font map");
+	FcDefaultSubstitute(request);
+	face = FcFontMatch(NULL, request, &result);
+	require(face && FcPatternGetString(face, FC_FILE, 0, &file) ==
+		FcResultMatch && FcConfigAppFontAddFile(primary, file),
+		"primary face");
+	FcPatternDestroy(face);
+	FcPatternDestroy(request);
+	run = shaped_run_new(s->context, s->font, s->size, text,
+		sizeof(text) - 1);
+	require(run != NULL, "font change run");
+	layout = shaped_run_layout(run);
+	label = shaped_label_new(s->context, run, "arrow-left:Symbola",
+		s->size);
+	require(label != NULL, "font change label");
+	for (int i = 0; i < 3; i++)
+	{
+		if (i)
+		{
+			pango_fc_font_map_set_config(map, i == 1 ? primary : NULL);
+			pango_context_changed(s->context);
+			require(!shaped_label_hit(label, 1, 1, &hit),
+				"stale font hit");
+		}
+		require(shaped_label_measure(label, 304, &m),
+			"font change measure");
+		int unknown = pango_layout_get_unknown_glyphs_count(layout);
+
+		printf("{\"type\":\"fonts\",\"step\":%d,\"unknown\":%d,"
+			"\"advance\":%d,\"width\":%d}\n",
+			i, unknown, m.advance, m.total_width);
+		require((unknown > 0) == (i == 1) &&
+			m.icon_visible == (i != 1) &&
+			shaped_run_bytes(run) == sizeof(text) - 1 &&
+			!memcmp(text, shaped_run_text(run), sizeof(text) - 1),
+			"font coverage transition");
+		if (!i)
+			width = m.total_width;
+		if (i == 2)
+			require(width == m.total_width, "restored font width");
+	}
+	shaped_label_free(label);
+	shaped_run_free(run);
+	FcConfigDestroy(primary);
+}
+
+static void mixed_labels(struct scene *s, struct input_case *cases)
+{
+	static const char *const names[] = {
+		"ascii", "combining", "arabic", "bidi", "indic-vowel",
+		"hangul-jamo", "edit-insert", "fullwidth"
+	};
+	static const char *const controls[] = {
+		"arrow-left:Absent Test Face", "folder:DejaVu Sans",
+		"unknown:DejaVu Sans", "arrow-left:DejaVu Sans"
+	};
+
+	/* The edit oracles have finished. In mixed mode replace their
+	 * before/after cells with plain, decorated and fallback labels. */
+	XFillRectangle(s->display, s->atlas, s->gc, 0, 18 * ROW_HEIGHT,
+		ATLAS_WIDTH, 8 * ROW_HEIGHT);
+	for (int i = 0; i < 8; i++)
+	{
+		struct input_case *item = NULL;
+		struct shaped_label_metrics m;
+		struct shaped_position plain, hit;
+		struct shaped_run *run;
+		struct shaped_label *label;
+		XRectangle clip = {352, (short)((18 + i) * ROW_HEIGHT),
+			304, ROW_HEIGHT - 8};
+		int advance, width, height;
+		size_t end;
+
+		for (int j = 0; j < CASE_LIMIT; j++)
+			if (!strcmp(cases[j].id, names[i]))
+				item = &cases[j];
+		require(item && item->valid, "mixed input");
+		run = shaped_run_new(s->context, s->font, s->size,
+			item->text, item->bytes);
+		shaped_owned_run = run;
+		require(run != NULL, "mixed layout");
+		label = shaped_label_new(s->context, run,
+			"arrow-left:DejaVu Sans", s->size);
+		require(label && shaped_label_measure(label, clip.width, &m) &&
+			m.icon_visible && m.advance > 0 &&
+			m.total_width <= clip.width, "mixed icon");
+		advance = m.advance;
+		width = m.total_width;
+		height = m.label_height;
+		require(shaped_label_measure(label, width - 1, &m) &&
+			!m.icon_visible && m.advance == 0, "one short");
+		require(shaped_label_measure(label, width, &m) &&
+			m.advance == advance, "exact fit");
+		require(shaped_label_hit(label, advance - 1, 0, &hit) &&
+			!hit.inside && hit.byte_offset == 0, "icon hit");
+		for (int x = 0; x < m.label_width; x++)
+		{
+			require(shaped_run_hit(run, x, height / 2, &plain) &&
+				shaped_label_hit(label, advance + x,
+					height / 2, &hit) &&
+				hit.byte_index == plain.byte_index &&
+				hit.trailing_chars == plain.trailing_chars &&
+				hit.byte_offset == plain.byte_offset &&
+				hit.inside == plain.inside, "translated hit");
+		}
+
+		end = item->bytes;
+		require(shaped_run_insert(run, &end,
+			(const unsigned char *)"!", 1) &&
+			!shaped_label_hit(label, 0, 0, &hit) &&
+			!shaped_label_draw(label, s->draw, &s->foreground,
+				clip.x, clip.y + 4) &&
+			shaped_label_measure(label, clip.width, &m) &&
+			shaped_run_backspace(run, &end) &&
+			end == item->bytes && shaped_run_bytes(run) == end &&
+			!memcmp(shaped_run_text(run), item->text, end) &&
+			shaped_label_measure(label, width, &m) &&
+			m.advance == advance, "mixed edit and remeasure");
+		require(XftDrawSetClipRectangles(s->draw, 0, 0, &clip, 1) &&
+			shaped_label_draw(label, s->draw, &s->foreground,
+				clip.x, clip.y + 4), "mixed paint");
+		shaped_label_free(label);
+
+		draw(s, run, 0, 18 + i);
+		clip.x += 336;
+		label = shaped_label_new(s->context, run,
+			controls[i % 4], s->size);
+		require(label && shaped_label_measure(label,
+			i % 4 == 3 ? width - 1 : clip.width, &m) &&
+			!m.icon_visible && m.advance == 0 &&
+			m.total_width == width - advance, "plain fallback");
+		require(XftDrawSetClipRectangles(s->draw, 0, 0, &clip, 1) &&
+			shaped_label_draw(label, s->draw, &s->foreground,
+				clip.x, clip.y + 4), "fallback paint");
+		printf("{\"type\":\"mixed\",\"id\":\"%s\","
+			"\"advance\":%d,\"width\":%d,\"control\":%d}\n",
+			names[i], advance, width, i % 4);
+		shaped_label_free(label);
+		shaped_run_free(run);
+		shaped_owned_run = NULL;
+	}
 }
 
 static void fonts_json(struct shaped_run *run)
@@ -526,6 +692,7 @@ int main(int argc, char **argv)
 	static struct scene scene = {.font = "DejaVu Sans", .theme = "dark",
 		.size = 16, .width = 240};
 	const char *workload = "tests/text_eval/workload.tsv", *output = NULL;
+	bool mixed = false, fallback = false;
 	PangoFontMap *map;
 	unsigned long ink;
 	for (int i = 1; i < argc; i++)
@@ -538,6 +705,13 @@ int main(int argc, char **argv)
 			scene.size = number(argv[++i], 8, 48);
 		else if (!strcmp(argv[i], "--width"))
 			scene.width = number(argv[++i], 64, 280);
+		else if (!strcmp(argv[i], "--mixed"))
+		{
+			fallback = !strcmp(argv[++i], "fallback");
+			require(fallback || !strcmp(argv[i], "primary"),
+				"expected --mixed primary/fallback");
+			mixed = true;
+		}
 		else if (!strcmp(argv[i], "--theme")) scene.theme = argv[++i];
 		else require(false, "unknown option");
 	}
@@ -584,7 +758,9 @@ int main(int argc, char **argv)
 	invalid_inputs(&scene);
 	for (int i = 0; i < CASE_LIMIT; i++) case_json(&scene, &cases[i], i);
 	edits(&scene);
+	if (mixed) mixed_labels(&scene, cases);
 	ink = atlas(&scene, output);
+	if (fallback) font_change(&scene);
 	cleanup();
 	printf("{\"type\":\"summary\",\"cases\":18,\"edits\":8,\"x_errors\":%u,"
 		"\"ink_pixels\":%lu,\"theme\":", shaped_x_errors, ink);

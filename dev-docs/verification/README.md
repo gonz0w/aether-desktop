@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Mixed labels](MIXED-LABELS-2026-12-27.md) checks fallback, font loss, icon spacing and editable text.
+
 - [Text layouts on Linux AMD64](SHAPING-AMD64-2026-12-27.md) covers shaping, cursor movement, eight edits and dependency costs.
 
 - [SVG rendering on Linux AMD64](VERIFICATION-2026-12-27-SVG-AMD64.md) compares frames, resource use and library costs.

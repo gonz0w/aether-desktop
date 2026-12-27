@@ -17,6 +17,8 @@ from live_x_harness import HarnessRuntime, start_display_server
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ('tests/text_eval/shaped_run.c', 'tests/text_eval/shaped_run.h',
           'tests/text_eval/shaped_run_x.c', 'tests/text_eval/measure.c',
+          'tests/text_eval/shaped_label.c', 'tests/text_eval/shaped_label.h',
+          'libs/title_icon_policy.c', 'libs/title_icon_policy.h',
           'tests/text_eval/sample_shaped_run.py')
 
 

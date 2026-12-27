@@ -16,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ('tests/text_eval/shaped_run.c', 'tests/text_eval/shaped_run.h',
            'tests/text_eval/shaped_run_x.c',
            'tests/text_eval/build_shaped_run.py',
+           'tests/text_eval/shaped_label.c', 'tests/text_eval/shaped_label.h',
+           'libs/title_icon_policy.c', 'libs/title_icon_policy.h',
            'tests/live_x/shaped_run_live.py')
 EDIT_ORACLES = {
     'combining-backspace': ('65cc81', ''),
@@ -31,6 +33,55 @@ EDIT_ORACLES = {
 }
 PROFILES = {'slate-dark': ('dark', 16), 'dune-light': ('light', 16),
             'classic-large': ('classic', 32)}
+
+
+MIXED = ('ascii', 'combining', 'arabic', 'bidi', 'indic-vowel',
+         'hangul-jamo', 'edit-insert', 'fullwidth')
+
+
+def check_mixed(records, cases, rgb, background, coverage):
+    """Compare against the natural column in the same capture, pixel for pixel."""
+    mixed = [r for r in records if r['type'] == 'mixed']
+    assert [r['id'] for r in mixed] == list(MIXED)
+    by_id = {r['id']: i for i, r in enumerate(cases)}
+    missing = {r['id'] for r in cases if r.get('unknown_glyphs')}
+    fallback = {
+        'NotoSansCJK-Regular.ttc': ('hangul-jamo', 'fullwidth'),
+        'NotoSansDevanagari-Regular.ttf': ('indic-vowel',),
+        'Symbola_hint.ttf': ('emoji-zwj', 'emoji-family', 'emoji-flag',
+                             'emoji-modifier', 'edit-insert'),
+    }
+    affected = {key for ids in fallback.values() for key in ids}
+    assert missing == (affected if coverage == 'primary' else set()), missing
+    if coverage == 'fallback':
+        for file, ids in fallback.items():
+            for key in ids:
+                files = cases[by_id[key]]['font_files']
+                assert file in {Path(f).name for f in files}, (key, files)
+
+    def line(row, col, y):
+        start = ((76 * row + y) * 1024 + 16 + 336 * col) * 3
+        return rgb[start:start + 304 * 3]
+
+    for i, item in enumerate(mixed):
+        ref = by_id[item['id']]
+        assert not cases[ref]['clipped'][0]
+        advance = item['advance']
+        assert 0 < advance < 304
+        ink = label = False
+        for y in range(68):
+            plain = line(ref, 0, y)
+            assert plain == line(18 + i, 0, y)
+            combined = line(18 + i, 1, y)
+            control = line(18 + i, 2, y)
+            assert plain == control, (item['id'], 'control', y)
+            assert plain[-advance * 3:] == background * advance
+            assert combined[advance * 3:] == plain[:-advance * 3], (
+                item['id'], 'translated label', y)
+            ink |= combined[:advance * 3] != background * advance
+            label |= plain != background * 304
+        assert ink and label, item
+    return mixed
 
 
 def digest(path):
@@ -89,6 +140,8 @@ def run(args):
                 command = [str(probe), '--workload', str(workload),
                     '--out', str(atlas), '--font', args.font,
                     '--size', str(size), '--width', '240', '--theme', theme]
+                if args.mixed:
+                    command.extend(['--mixed', args.mixed])
                 process = runtime.start(profile, command, profile + '.log',
                     environment=runtime.environment({'DISPLAY': display,
                         'LC_ALL': 'C.UTF-8', 'LANG': 'C.UTF-8'}))
@@ -161,6 +214,13 @@ def run(args):
                 assert rgb[:3] == background, 'capture background mismatch'
                 assert any(rgb[i:i + 3] != background
                            for i in range(0, len(rgb), 3)), 'blank capture'
+                if args.mixed:
+                    job['font_changes'] = [r for r in records
+                                           if r['type'] == 'fonts']
+                    assert len(job['font_changes']) == (
+                        3 if args.mixed == 'fallback' else 0)
+                    job['mixed'] = check_mixed(
+                        records, cases, rgb, background, args.mixed)
                 job.update(summary=summary, cases=cases, edits=edits,
                     protocol=protocol,
                     atlas=atlas.name, atlas_sha256=digest(atlas))
@@ -179,6 +239,8 @@ def parser():
     result.add_argument('--workload', type=Path,
         default=ROOT / 'tests/text_eval/workload.tsv')
     result.add_argument('--font', default='DejaVu Sans')
+    result.add_argument('--mixed', choices=('primary', 'fallback'),
+                        help='check named icons and the private font profile')
     result.add_argument('--profiles', nargs='+', choices=PROFILES,
         default=list(PROFILES))
     result.add_argument('--execution-profile', required=True)

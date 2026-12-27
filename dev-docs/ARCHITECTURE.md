@@ -301,8 +301,12 @@ lock-on-send keeps its existing completion barrier. `stack::new_layer` publishes
 state and highlight identity for each affected transient. Combined frozen
 qualification is locally accepted; native release CI remains separate.
 
-FvwmButtons parses optional `GlyphIcon` names with
-[title_icon_policy.c](../modules/FvwmButtons/title_icon_policy.c).
+FvwmButtons `GlyphIcon` and FvwmForm `GlyphButton` share
+[the name policy](../libs/title_icon_policy.c) and
+[font run](../libs/title_icon_run.c). Form stages independent glyphs
+with label fonts in [form_scale.c](../modules/FvwmForm/form_scale.c)
+and retains the old pair until the new geometry is admitted.
+The Buttons adapter
 [title_icon.c](../modules/FvwmButtons/title_icon.c) acquires the companion
 Flocale font during resource loading and releases it with the button.
 Layout and paint share its measured advance. The glyph is a separate

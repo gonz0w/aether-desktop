@@ -1,0 +1,452 @@
+{
+  "sha256": {
+    "libs/title_icon_run.c": "4b429016529b6e428a0a252ad2e179525cc1fef2d3dff2f32c2d1527a7042183",
+    "libs/title_icon_run.h": "2a777f4d5faaa892a27e6bfceaeaf4d1da60ccc8e29ec43367b50f16ca40ba31",
+    "libs/title_icon_policy.c": "ddd9cf712de8319e825ff41ccb97394d41dadfa616b8c8cdce83d4a0930760b3",
+    "libs/title_icon_policy.h": "fdda571134b5ff9547d8fdf041a348535be2eda59a40dc9e9901e94faf58c26b",
+    "libs/meson.build": "11c1579c145817eb1790e7e5047ba432da33e50757987fbf27009fc7d74bec1b",
+    "modules/FvwmButtons/title_icon.c": "d7ebc7ec8acf0dacfce2f9587f0d15e87605a441d72f37e65d64ec366bd7febb",
+    "modules/FvwmButtons/meson.build": "69fcd3c1975bb55766b07d34e821edd0ad7df652b384711a3d253101285a8b3f",
+    "modules/FvwmForm/FvwmForm.c": "0a9e30c9e1fcd3e1e3ccdda195fb6bd474b532a42e83ced2c453596db5c53468",
+    "modules/FvwmForm/FvwmForm.h": "09ee76a4395d54f91d1fcb0c9c5ee9f474a0570c3c2555f04f5bedad19c393fc",
+    "modules/FvwmForm/form_scale.c": "4cd1d68b6db85667500846b1e7c1e6497edef9a5b378792ff678aedb09b01df4",
+    "tests/live_x/viewport_scale_live.py": "cef6ea5a07bed4722d1fa5caef940a47a3c8c456a6495655eb9e647f8043eb0d",
+    "tests/test_title_icon_policy.c": "bf46d68223ccbd9d03c247a17749c16d1e49d541fd401ee4e164a420b93f5ca4",
+    "tests/meson.build": "7df674fe97c3b14e56b75660d899d3095425acc29d89d35acdda84a751cba77d",
+    "doc/FvwmForm.adoc": "bf0c6ab36823fedce303805f28069b57ed0622ce78e76911304a0c55ce2b90b1",
+    "tests/test_title_icon_x.c": "d0b673e6e82a339c6ba19f995d5b037c30f03a4a73f60c15fb03a9cd9204e279",
+    "tests/live_x/title_icon_live.py": "f9cce59b9098281ad9759bfbdb2a4b5ea55f544908bfbc195493c53dcbaa0386",
+    "modules/FvwmButtons/FvwmButtons.c": "6be02a172900242dc251a56416b73f46e7406e3ffb2f714864203275996e256d",
+    "modules/FvwmButtons/parse.c": "8a6345c4b40ab10f5fb9becb39c09edd7dae26966296581df1db6a44a0a87d0d",
+    "modules/FvwmButtons/button.c": "496becbee8ab709c6dfa556351d0290ebb198ec4f96bf9b5506bb2fdad9a0c35",
+    "modules/FvwmButtons/draw.c": "6f139bfd5a80bd84b3f21db92737661e1b804ff87e9a3b3236020e1e90d6bc7c",
+    "out216/modules/FvwmForm/FvwmForm": "1a532969354e72320bd8f702e70ca3f3d2c493a71aedaf967b2b5fa841a62ce3",
+    "out216/modules/FvwmButtons/FvwmButtons": "a637368af5e8483844cb3cf171d430908677d63336bf89f4b703ad77e8a06aa5",
+    "out216/tests/test-title-icon-x": "0fd872fd58424fee440ed72c16762140f082b6569e7acbad1cffacbf57b4a10f",
+    "out216/fvwm3": "ec48a929ed5cd2b1f84cf9f437891d46f23aa6cd5baa5c3469d4cb480c44a0ca",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88"
+  },
+  "profiles": {
+    "classic-large": {
+      "config": [
+        "Title \"ScaleGlyphs\"",
+        "UIScale monitor",
+        "ButtonFont \"xft:DejaVu Sans:pixelsize=24\"",
+        "Line left",
+        "Button continue \"Back\"",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue \"Back\" F9",
+        "Command Echo back-0",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue",
+        "Command Echo back-misdirected",
+        "Line left",
+        "Button continue \"Éditer\"",
+        "GlyphButton \"scissors:DejaVu Sans\" continue \"Éditer\" F10",
+        "Command Echo back-1",
+        "Line left",
+        "Button continue \"Αρχική\"",
+        "GlyphButton \"arrow-up:DejaVu Sans Mono\" continue \"Αρχική\"",
+        "Command Echo back-2",
+        "Line left",
+        "Button continue \"Нет\"",
+        "GlyphButton \"settings:Missing Family\" continue \"Нет\"",
+        "Command Echo back-3",
+        "Line left",
+        "Button continue \"Folder\"",
+        "GlyphButton \"folder:DejaVu Sans\" continue \"Folder\"",
+        "Command Echo back-4",
+        "Line left",
+        "Button continue \"Unknown\"",
+        "GlyphButton \"unknown:DejaVu Sans\" continue \"Unknown\"",
+        "Command Echo back-5",
+        "Line left",
+        "List picks 40 2",
+        "ListViewport 18 1",
+        "ListVersioned",
+        "ListItem off \"Scale fixture\" file"
+      ],
+      "names": [
+        "Back",
+        "Back",
+        "Éditer",
+        "Éditer",
+        "Αρχική",
+        "Αρχική",
+        "Нет",
+        "Нет",
+        "Folder",
+        "Folder",
+        "Unknown",
+        "Unknown",
+        "picks"
+      ],
+      "samples": [
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            87,
+            121,
+            69,
+            0,
+            0,
+            0
+          ],
+          "capture": "ca469d04b51c81f22eee860048976036efb4e8227db9a5d45a5c45ca5bf7ac6b"
+        },
+        {
+          "quarters": 5,
+          "extra_pixels": [
+            117,
+            159,
+            89,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 6,
+          "extra_pixels": [
+            177,
+            231,
+            129,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 8,
+          "extra_pixels": [
+            283,
+            363,
+            201,
+            0,
+            0,
+            0
+          ],
+          "capture": "9ab83b0a4c2066b0dcb32847b97df8269b6664a4d2c0ececbd21c4575ee16cbc"
+        },
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            87,
+            121,
+            69,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        }
+      ]
+    },
+    "slate-dark": {
+      "config": [
+        "Title \"ScaleGlyphs\"",
+        "UIScale monitor",
+        "ButtonFont \"xft:DejaVu Sans:pixelsize=16\"",
+        "Line left",
+        "Button continue \"Back\"",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue \"Back\" F9",
+        "Command Echo back-0",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue",
+        "Command Echo back-misdirected",
+        "Line left",
+        "Button continue \"Éditer\"",
+        "GlyphButton \"scissors:DejaVu Sans\" continue \"Éditer\" F10",
+        "Command Echo back-1",
+        "Line left",
+        "Button continue \"Αρχική\"",
+        "GlyphButton \"arrow-up:DejaVu Sans Mono\" continue \"Αρχική\"",
+        "Command Echo back-2",
+        "Line left",
+        "Button continue \"Нет\"",
+        "GlyphButton \"settings:Missing Family\" continue \"Нет\"",
+        "Command Echo back-3",
+        "Line left",
+        "Button continue \"Folder\"",
+        "GlyphButton \"folder:DejaVu Sans\" continue \"Folder\"",
+        "Command Echo back-4",
+        "Line left",
+        "Button continue \"Unknown\"",
+        "GlyphButton \"unknown:DejaVu Sans\" continue \"Unknown\"",
+        "Command Echo back-5",
+        "Line left",
+        "List picks 40 2",
+        "ListViewport 18 1",
+        "ListVersioned",
+        "ListItem off \"Scale fixture\" file"
+      ],
+      "names": [
+        "Back",
+        "Back",
+        "Éditer",
+        "Éditer",
+        "Αρχική",
+        "Αρχική",
+        "Нет",
+        "Нет",
+        "Folder",
+        "Folder",
+        "Unknown",
+        "Unknown",
+        "picks"
+      ],
+      "samples": [
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            48,
+            56,
+            37,
+            0,
+            0,
+            0
+          ],
+          "capture": "e8a0228292984b6ccd5030b7be1473fc89e7d12b1f44b6c7aa0c2106ccd3100a"
+        },
+        {
+          "quarters": 5,
+          "extra_pixels": [
+            63,
+            88,
+            54,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 6,
+          "extra_pixels": [
+            87,
+            121,
+            69,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 8,
+          "extra_pixels": [
+            133,
+            183,
+            101,
+            0,
+            0,
+            0
+          ],
+          "capture": "169a7ea629f94c6da6b6f4a4d122ff9dda154546dd1498039edac7cde902d3c1"
+        },
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            48,
+            56,
+            37,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        }
+      ]
+    },
+    "dune-light": {
+      "config": [
+        "Title \"ScaleGlyphs\"",
+        "UIScale monitor",
+        "ButtonFont \"xft:DejaVu Sans:pixelsize=16\"",
+        "Line left",
+        "Button continue \"Back\"",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue \"Back\" F9",
+        "Command Echo back-0",
+        "GlyphButton \"arrow-left:DejaVu Sans\" continue",
+        "Command Echo back-misdirected",
+        "Line left",
+        "Button continue \"Éditer\"",
+        "GlyphButton \"scissors:DejaVu Sans\" continue \"Éditer\" F10",
+        "Command Echo back-1",
+        "Line left",
+        "Button continue \"Αρχική\"",
+        "GlyphButton \"arrow-up:DejaVu Sans Mono\" continue \"Αρχική\"",
+        "Command Echo back-2",
+        "Line left",
+        "Button continue \"Нет\"",
+        "GlyphButton \"settings:Missing Family\" continue \"Нет\"",
+        "Command Echo back-3",
+        "Line left",
+        "Button continue \"Folder\"",
+        "GlyphButton \"folder:DejaVu Sans\" continue \"Folder\"",
+        "Command Echo back-4",
+        "Line left",
+        "Button continue \"Unknown\"",
+        "GlyphButton \"unknown:DejaVu Sans\" continue \"Unknown\"",
+        "Command Echo back-5",
+        "Line left",
+        "List picks 40 2",
+        "ListViewport 18 1",
+        "ListVersioned",
+        "ListItem off \"Scale fixture\" file"
+      ],
+      "names": [
+        "Back",
+        "Back",
+        "Éditer",
+        "Éditer",
+        "Αρχική",
+        "Αρχική",
+        "Нет",
+        "Нет",
+        "Folder",
+        "Folder",
+        "Unknown",
+        "Unknown",
+        "picks"
+      ],
+      "samples": [
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            48,
+            56,
+            37,
+            0,
+            0,
+            0
+          ],
+          "capture": "bb602407d08abcc1457e8cd65c8bd92378b12fc2fa5e02e63ffd245a40665ee7"
+        },
+        {
+          "quarters": 5,
+          "extra_pixels": [
+            63,
+            88,
+            54,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 6,
+          "extra_pixels": [
+            87,
+            121,
+            69,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        },
+        {
+          "quarters": 8,
+          "extra_pixels": [
+            133,
+            183,
+            101,
+            0,
+            0,
+            0
+          ],
+          "capture": "edd8ad7374c01f995dd3543bacd09c465e71c9492bea6171424d4443906c39e3"
+        },
+        {
+          "quarters": 4,
+          "extra_pixels": [
+            48,
+            56,
+            37,
+            0,
+            0,
+            0
+          ],
+          "capture": null
+        }
+      ]
+    }
+  },
+  "scale_quarters": [
+    [
+      "4",
+      "39",
+      "17"
+    ],
+    [
+      "5",
+      "49",
+      "21"
+    ],
+    [
+      "6",
+      "58",
+      "26"
+    ],
+    [
+      "7",
+      "67",
+      "30"
+    ],
+    [
+      "8",
+      "79",
+      "34"
+    ],
+    [
+      "9",
+      "88",
+      "38"
+    ],
+    [
+      "10",
+      "97",
+      "43"
+    ],
+    [
+      "11",
+      "106",
+      "46"
+    ],
+    [
+      "12",
+      "116",
+      "52"
+    ],
+    [
+      "13",
+      "127",
+      "56"
+    ],
+    [
+      "14",
+      "135",
+      "60"
+    ],
+    [
+      "15",
+      "146",
+      "64"
+    ],
+    [
+      "16",
+      "155",
+      "68"
+    ]
+  ],
+  "buttons": {
+    "slate-dark-compact-opaque-focus.png": "1c565a2e1735d4b62316a9f2f6aec2ae404a293325bd72025687dd08f7654296",
+    "slate-dark-compact-opaque-buttons.png": "c11b2ea20145ee67ac4b79bdc24a0b124cb7b28924c7bb78fcf2608a180316f0",
+    "dune-light-comfortable-opaque-focus.png": "c596d120243130b095ebec289e42ab6c81ed873c26a7c1ff2d75e3fc0a53b022",
+    "dune-light-comfortable-opaque-buttons.png": "345b4784411c84f6ec943604f8d284774c99023a2d05fcd949febe65cea0fec8",
+    "ink-dark-comfortable-high-focus.png": "c13c14f63a843ba01675efef5b00fa11f8065442e415c3b58612e8ef94e73f5e",
+    "ink-dark-comfortable-high-buttons.png": "437d5bed5f5ff8c284648d7be79158b96f633cd41af4b2ae26bf709e0937c70f"
+  }
+}

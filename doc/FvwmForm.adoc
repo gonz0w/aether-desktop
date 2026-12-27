@@ -294,6 +294,7 @@ The following commands are accepted before the form is displayed:
  Font
  Fore
  GrabServer
+ GlyphButton
  Input
  InputAppend
  InputFont
@@ -368,7 +369,7 @@ If this option is omitted, FvwmForm starts at the center of the screen.
 +
 This bounded opt-in requires one List on its own Line with ListViewport.
 Supported items are Text/TextHex, fixed-width Label, Input/InputHex, Button,
-List and Timeout. The timeout's remaining ticks and renewal cadence are
+GlyphButton, List and Timeout. The timeout's remaining ticks and renewal cadence are
 preserved, including an empty countdown label used only for idle close.
 Forms containing selection/choice controls, Message fields, Separator items,
 swallowing or multiple Lists keep the complete 1x view and report a diagnostic.
@@ -1005,6 +1006,24 @@ restart:::
   initial ones, and then continues execution.
 quit:::
   FvwmForm quits after sending the commands.
+
+**FvwmForm: GlyphButton "``_name_``:``_family_``" ``_type_ _string_`` [``_key_``]*::
+  Adds an optional named glyph beside an ordinary action button label. The
+  quoted glyph specification precedes the same arguments accepted by Button.
+  Commands and shortcuts use the ordinary button activation path. This example
+  adds an F9 shortcut to a Back button.
++
+....
+*MyForm: GlyphButton "arrow-left:DejaVu Sans" continue "Back" F9
+*MyForm: Command Echo back
+....
++
+See *FvwmButtons*(1) under GlyphIcon for the supported names and family
+syntax. The glyph uses ButtonFont metrics and the existing UTF-8 Xft path.
+The label remains the accessible name. Invalid names or families, unavailable
+glyphs or backends, and insufficient space for the full label leave an ordinary
+text button. No font is supplied by this directive. Monitor scaling follows the
+existing *UIScale monitor* policy where that policy applies to the form.
 
 **FvwmForm: CloseCommand ``_command_``*::
   Send one literal FVWM command when the form accepts a WM_DELETE_WINDOW

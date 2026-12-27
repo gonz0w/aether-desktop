@@ -18,6 +18,9 @@
  * Its now in "modconf.c".
  */
 #include "config.h"
+#ifdef AETHER_SLATE
+#include "aether_slate.h"
+#endif
 #include "libs/fd_safety.h"
 #include "libs/config_line.h"
 
@@ -117,7 +120,7 @@ const char *get_current_read_dir(void)
  */
 static void run_command_stream_origin(
 	cond_rc_t *cond_rc, FILE *f, const exec_context_t *exc,
-	cmdparser_context_t *pc, const char *path)
+	cmdparser_context_t *pc, const char *path, bool memory_stream)
 {
 	char *tline;
 	char *line = NULL;
@@ -129,7 +132,7 @@ static void run_command_stream_origin(
 	int count;
 
 	/* Do not execute commands that could leak an unprotected read stream. */
-	if (!fvwm_fd_set_cloexec(fileno(f), true))
+	if (!memory_stream && !fvwm_fd_set_cloexec(fileno(f), true))
 	{
 		fvwm_debug(__func__, "Read stream close-on-exec setup failed");
 		if (cond_rc != NULL)
@@ -190,7 +193,7 @@ void run_command_stream(
 	cond_rc_t *cond_rc, FILE *f, const exec_context_t *exc,
 	cmdparser_context_t *pc)
 {
-	run_command_stream_origin(cond_rc, f, exc, pc, NULL);
+	run_command_stream_origin(cond_rc, f, exc, pc, NULL, false);
 }
 
 
@@ -241,6 +244,7 @@ int run_command_file(
 	char *source_filename;
 	const char *opened_filename;
 	FILE *f = NULL;
+	bool memory_stream = false;
 
 	/* We attempt to open the filename by doing the following:
 	 *
@@ -265,8 +269,25 @@ int run_command_file(
 
 	if (full_filename[0] == '/')
 	{
-		/* It's an absolute path */
-		f = fopen(full_filename,"r");
+#ifdef AETHER_SLATE
+		/* The process client cannot open absolute paths. Only this
+		 * immutable package input has a descriptor-free stream. */
+		if (strcmp(full_filename, AETHER_SLATE_PATH) == 0)
+		{
+			f = fmemopen((void *)aether_slate, sizeof aether_slate,
+				"r");
+			if (f == NULL)
+			{
+				free(full_filename);
+				return 0;
+			}
+			memory_stream = true;
+		}
+		else
+#endif
+		{
+			f = fopen(full_filename, "r");
+		}
 	} else {
 		/* It's a relative path.  Check in either FVWM_USERDIR or
 		 * FVWM_DATADIR.
@@ -295,7 +316,8 @@ int run_command_file(
 	}
 	/* Diagnostic identity is independent of the existing current-read
 	 * expansion variables. Keep their lookup/spelling behavior unchanged. */
-	source_filename = realpath(opened_filename, NULL);
+	source_filename = memory_stream ? NULL :
+		realpath(opened_filename, NULL);
 	if (source_filename == NULL)
 		source_filename = fxstrdup(opened_filename);
 
@@ -306,7 +328,8 @@ int run_command_file(
 		fclose(f);
 		return 0;
 	}
-	run_command_stream_origin(NULL, f, exc, pc, source_filename);
+	run_command_stream_origin(NULL, f, exc, pc, source_filename,
+		memory_stream);
 	fclose(f);
 	pop_read_file();
 

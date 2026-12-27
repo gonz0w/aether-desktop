@@ -656,7 +656,7 @@ This check does not run the manager or qualify an installed guest session.
 
 Run `python3 -B tools/maintenance/aether_package.py visible-decorations`
 to print an offline JSON proposal for [#541](https://github.com/gonz0w/aether-desktop/issues/541).
-The current visible verifier still requires the seven v1 arguments.
+The default verifier still requires the seven v1 arguments.
 The proposal appends a single `-c` and an absolute Read command. It
 leaves automatic placement, click focus and the headless launch alone.
 
@@ -673,6 +673,33 @@ actions and keeps icons available without a panel. Apply trusted personal
 rules after the fragment. Never source commands from the temporary socket
 directory. No package, default or launch changes follow from this command.
 See the [Linux captures and native gates](../../dev-docs/verification/SLATE-DECORATIONS-2026-12-27.md).
+
+### Build and verify the Slate manager
+
+For [Origins #80](https://github.com/gonz0w/Aether-origins/pull/80)
+add `--slate` to the process build above. The process descriptor client
+rejects absolute filesystem opens. The builder embeds the reviewed ASCII
+bytes in the manager. Only an exact Read of the installed decoration path
+uses a read-only memory stream. It has no file descriptor to inherit.
+Ordinary files and pipes retain their close-on-exec checks. Later commands
+still override the stock rules. Changing the fragment requires rebuilding
+the manager and replacing the two package inputs together.
+
+Use the new 131-file selection with FvwmCommand. Keep the package pins
+and pass `--slate` to both checks. Do not apply the historical command
+client patch to this profile.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-visible-stage --slate \
+    --candidate "$PAIR" --stage-root "$PKG_ROOT" \
+    --manifest-sha256 "$ORIGINS_SHA256" --payload-sha256 "$RECEIPT_SHA256"
+python3 -B tools/maintenance/aether_package.py verify-visible-argv --slate \
+    --record "$RECORD"
+```
+
+Stage verification checks the manager bytes, installed fragment and
+argument data. Record verification compares all 512 bytes exported by
+sys-init. Neither command executes the guest.
 
 ### Terminal source for the visible selection
 

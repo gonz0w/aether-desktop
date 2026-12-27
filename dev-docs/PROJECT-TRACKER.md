@@ -98,6 +98,33 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## Native Slate selection
+
+Cam assigned the Desktop lead the integration PRs for #52 and #541,
+Origins #49 and Aether #246. From Desktop 75f72e02d, Origins 50372c8
+and public Aether 1f7af06, bind the reviewed Slate bytes to a dedicated
+manager build, installed data and the nine-argument launch. Preserve
+the earlier visible and headless selections. No panel or broader file
+access. Require exact package and launch checks, loader, independent
+review and a reviewed offline pair before claiming guest behavior.
+Lead owns /private/tmp/slate541-integration through integration, up to
+2 GiB per host checkout and 8 GiB for separate guest evidence. Keep
+failed evidence and existing disks. No release or physical deployment.
+
+[Origins #80](https://github.com/gonz0w/Aether-origins/pull/80)
+merged at 7d57ee8. The [Slate process build](../tools/maintenance/AETHER-PACKAGING.md#build-and-verify-the-slate-manager)
+uses the pinned module overlay. The older overlay failed its digest
+check. With the repaired overlay, loader checks passed for manager
+`3cc5a999` and module `f408c1c2`. The Aether stage verified 131 files
+across six packages and matched the expected launch record `02251d9d`.
+The first synthetic test left an empty executable directory. Removing
+the unused fixture path restored exact membership. All 97 host tests
+passed. On Linux arm64 Xvfb, with the decoration file absent, the first
+control observer timed out waiting for an unsubscribed Echo. The subscribed
+observer passed focus, maximize, restore, iconify and close. A later
+explicit colorset override passed separately. Keep guest and personal
+configuration acceptance open.
+
 ## R1 protocol evidence and independent X checks
 
 PR #636 handed #541 to Origins and Aether #246. Native worker startup

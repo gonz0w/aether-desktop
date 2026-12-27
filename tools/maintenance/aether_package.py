@@ -750,23 +750,25 @@ def pack_visible_launch(argv):
     return bytes(expected), used
 
 
-def verify_visible_argv(record):
+def verify_visible_argv(record, *, slate=False):
     """Match the complete launch.queryArguments v1 record, including padding."""
     info = record.lstat()
     if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != 512:
         raise ValueError('expected a private 512-byte manager launch record')
     with record.open('rb') as stream:
         data = stream.read(513)
-    argv = visible_manager_argv()
+    profile = visible_decorations() if slate else None
+    argv = profile['argv'] if profile else visible_manager_argv()
     expected, _ = pack_visible_launch(argv)
     if data != expected:
         raise ValueError('packed launch differs from the visible manager contract')
-    return dict(schema='aether-desktop-visible-argv-v1', qualified=False,
-                argv=argv, argv_sha256=VISIBLE_ARGV_SHA256,
+    return dict(schema='aether-desktop-visible-argv-v2' if slate else 'aether-desktop-visible-argv-v1',
+                qualified=False,
+                argv=argv, argv_sha256=profile['argv_sha256'] if profile else VISIBLE_ARGV_SHA256,
                 record_sha256=hashlib.sha256(data).hexdigest())
 
 
-def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256):
+def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256, *, slate=False):
     """Check the visible selection without starting any staged program."""
     evidence = stage_root / 'desktop-evidence'
     if stage_root.is_symlink() or evidence.is_symlink():
@@ -781,18 +783,34 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256)
         'installed/aether-display': ('aether-display', '/usr/libexec/aether/aether-display'),
         'installed/aether-terminal': ('aether-terminal', '/usr/local/bin/aether-terminal'),
     }
+    profile = visible_decorations() if slate else None
+    if slate:
+        del expected['installed/go-command-client']
+        expected['installed/FvwmCommand'] = ('go-command-client', '/usr/local/bin/FvwmCommand')
+        image = candidate / 'stage/usr/local/bin/fvwm3'
+        if profile['config'].encode('ascii') not in image.read_bytes():
+            raise ValueError('candidate lacks embedded Slate rules')
     for source, row in verified.items():
         if row['mode'] == '0755':
             expected[source] = (row['package'], row['path'])
     owners = {owner for owner, _ in expected.values()}
     launch = None
+    fragment = None
+    argv_input = 'installed/aether-slate-manager.argv' if slate else 'installed/aether-visible-manager.argv'
+    argv_hash = profile['argv_sha256'] if slate else VISIBLE_ARGV_SHA256
     programs = {}
     for entry in checked_stage_members(stage_root, members, hashes):
         source = entry['input']
-        if source == 'installed/aether-visible-manager.argv':
+        if slate and source == 'installed/aether-decorations.fvwm':
+            if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
+                    or entry['path'] != profile['path'] or entry['sha256'] != profile['sha256']):
+                raise ValueError('unexpected Slate decoration input')
+            fragment = entry
+            continue
+        if source == argv_input:
             if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
                     or entry['path'] != '/usr/local/share/fvwm3/aether-visible-manager.argv'
-                    or entry['sha256'] != VISIBLE_ARGV_SHA256):
+                    or entry['sha256'] != argv_hash):
                 raise ValueError('unexpected visible manager launch input')
             visible_manager_argv()
             launch = entry
@@ -808,7 +826,10 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256)
         raise ValueError('incomplete visible session program selection')
     if launch is None:
         raise ValueError('missing visible manager launch input')
-    return dict(schema='aether-desktop-visible-stage-v2', qualified=False,
+    if slate and fragment is None:
+        raise ValueError('missing Slate decoration input')
+    return dict(schema='aether-desktop-visible-stage-v3' if slate else 'aether-desktop-visible-stage-v2',
+                qualified=False, **({'decorations': fragment} if slate else {}),
                 launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
                 payload_sha256=payload_sha256, verified=verified,
                 programs=programs, manager_argv=launch, file_count=len(members))
@@ -896,6 +917,8 @@ def main():
     visible.add_argument('--payload-sha256', required=True)
     launch = commands.add_parser('verify-visible-argv', help='verify a packed visible manager launch')
     launch.add_argument('--record', type=Path, required=True)
+    for command in (visible, launch):
+        command.add_argument('--slate', action='store_true', help='require the Slate selection')
     check = commands.add_parser('inspect', help='check a fresh Meson DESTDIR')
     check.add_argument('--build', type=Path, required=True)
     check.add_argument('--destdir', type=Path, required=True)
@@ -920,9 +943,9 @@ def main():
                                  args.payload, args.payload_sha256)
         elif args.action == 'verify-visible-stage':
             result = verify_visible_stage(args.candidate, args.stage_root,
-                                          args.manifest_sha256, args.payload_sha256)
+                                          args.manifest_sha256, args.payload_sha256, slate=args.slate)
         elif args.action == 'verify-visible-argv':
-            result = verify_visible_argv(args.record)
+            result = verify_visible_argv(args.record, slate=args.slate)
         elif args.action == 'slate-plan':
             result = slate_plan()
         elif args.action == 'visible-decorations':

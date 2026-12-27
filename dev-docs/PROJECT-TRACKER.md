@@ -24,7 +24,17 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
-**R02 stacking aliases.** While #52 and #541 remain blocked, Desktop
+**#541 passed.** [Installed evidence](verification/SLATE-RESTORE-2026-12-27.md)
+shows the upper client gaining focus after restore, the personal
+override on relaunch and two clean returns. The driver waits for the
+manager to release the pointer after each title action. Keep #52 open
+for broader packaging and integration. Native worker support remains
+with Aether #411 and #77 and #225 retain their service dependencies.
+Continue #16 and #18 with the remaining R02 state families.
+
+### Prior checkpoints
+
+**R02 stacking aliases.** While #52 and #541 were blocked, Desktop
 lead owns #16 and #18 on `codex/18-stacking-alias` from 2e8cd5e25.
 Check whether one toggle with both ABOVE and STAYS_ON_TOP executes
 twice. Require an independent X client and before/after publication
@@ -40,6 +50,16 @@ and stop on failure. Require repository checks and separate review.
 reproduced the double action. All 12 final state observations passed
 on minimal Linux Xvfb after deduplication. Keep the other state
 families and installed qualification open under #16 and #18.
+
+**#541 restore diagnosis.** Desktop lead on `codex/541-restore-focus`
+from 376713b81 and Aether #582 from a7b6433 under #52 and Aether #246.
+Both stopped traces show a third press and release without SetInputFocus.
+Correct the fixture's missing title-action completion check. Require
+the manager's matching pointer ungrab before the next click, unchanged
+client point, upper focus and stacking, both installed launches and clean
+handback. Check fragmented trace input and fit. Retain prior evidence
+and the same config541 storage and execution limits below. One fresh
+offline pair after independent review. No payload or release changes.
 
 **#541 blocked after restore.** [Installed evidence](verification/SLATE-PERSONAL-2026-12-27.md)
 records three clean package installs. On Aether #582 at a7b6433, both
@@ -307,7 +327,7 @@ restore, minimize and close. The packed record passed the Aether parser.
 The proposed fragment is 1,372 bytes. Origins and Aether #246 own the
 installed selection, launch and boot evidence. Keep #52 and #541 open.
 
-## Backlog — use Slate window decorations by default
+## Accepted R1 scope — Slate window decorations by default
 
 The Desktop lead owns [#541](https://github.com/gonz0w/aether-desktop/issues/541)
 under PORT-01 #52 (R1, P2, Minor). Keep the current execution order.
@@ -487,8 +507,8 @@ give the new order for the open issues. Earlier scheduling notes are historical.
 
 | Order | Open issues and decision |
 | --- | --- |
-| R1 tooling alongside #52 | #14, #40. Reuse #537 platform limits and incremental build checks. Keep #11, #13, #53 dependency and offline checks with package work. |
-| R1 integration and shared contracts | #52, #541, #77, #225, #16, #18, #19, #54, #50, #216. #16 covers protocol conformance. Enforce coding conventions on touched files in review and lint. |
+| R1 tooling alongside #52 | Reuse #537 platform limits and incremental build checks. Keep #11, #13 dependency and offline checks with package work. |
+| R1 integration and shared contracts | #52, #77, #225, #16, #18, #19, #54, #50, #216. #16 covers protocol conformance. Enforce coding conventions on touched files in review and lint. |
 | R1 consumers | #62, #71, #74, #75, #222, #224. Preserve their dependencies and decisions. |
 | R1 qualification | #3, #5, #29, #226, #231, #235, #43, #80, #79. Keep installed acceptance and release checks. |
 | R2 ownership and retirement | #4, #6, #7, #8, #9, #15, #34, #42. Bring shared input, descriptor, process or lifetime fixes into an affected R1 issue when two callers repeat the work or a reproduced defect blocks it. Keep audit remainders and framework migration here. |

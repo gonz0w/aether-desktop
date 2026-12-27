@@ -108,8 +108,8 @@ runtime library search path as appropriate. Aether Desktop does not download or
 install the library. An unavailable or different version refuses an explicitly
 enabled build. Later versions require qualification before changing the pin.
 
-This option changes editing boundaries, not the shaping renderer or filename/
-configuration identity. Assistive Text offsets remain Unicode code points.
+This option changes editing boundaries. Filename and configuration identity
+remain unchanged, and Assistive Text offsets remain Unicode code points.
 See `FvwmForm(1)` for interior-caret behavior and current scope.
 
 ### Optional Form text shaping
@@ -118,8 +118,10 @@ See `FvwmForm(1)` for interior-caret behavior and current scope.
 LabelViewport values and Button and GlyphButton captions in FvwmForm. It is
 disabled by default. Install the Pango development files and expose the
 `pangoxft` and `pangoft2` packages to pkg-config. The target also needs their
-runtime libraries. See `FvwmForm(1)` for the font and locale requirements,
-fallback behavior and current scope.
+runtime libraries. To use the shaped layout in eligible Input fields, also set
+`-Dtext-graphemes=enabled` and install its exact libgrapheme dependency as
+described above. See `FvwmForm(1)` for the font and locale requirements,
+keyboard behavior, fallback and current scope.
 
 ### Optional session bus services and accessibility
 

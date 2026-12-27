@@ -52,6 +52,7 @@ def run(args):
         args.module.read_bytes()).hexdigest(), workload_sha256=hashlib.sha256(
         args.workload.read_bytes()).hexdigest(), observations=[],
         mode='graphemes' if args.graphemes else 'scalar-characterization',
+        shaped_input=args.shaping,
         locale=args.locale,
         scope=('native grapheme navigation/deletion/insertion acceptance'
             if args.graphemes else
@@ -111,11 +112,16 @@ def run(args):
             x.XSetInputFocus(connection, shown, 1, 0)
             x.XSync(connection, 0)
 
-            def key(symbol):
+            def key(symbol, control=False):
                 code = x.XKeysymToKeycode(connection, symbol)
                 assert code
+                modifier = x.XKeysymToKeycode(connection, 0xffe3)
+                if control:
+                    assert modifier and xt.XTestFakeKeyEvent(connection, modifier, 1, 0)
                 for down in (1, 0):
                     assert xt.XTestFakeKeyEvent(connection, code, down, 0)
+                if control:
+                    assert xt.XTestFakeKeyEvent(connection, modifier, 0, 0)
                 x.XSync(connection, 0)
 
             def observe():
@@ -157,13 +163,23 @@ def run(args):
 
                 def check_operation(index, label, keys, wanted):
                     reset(index)
+                    emitted = []
                     for symbol in keys:
-                        key(symbol)
+                        # These oracles assert logical cluster positions.
+                        # Shaped Inputs reserve the arrows for visual movement.
+                        logical = args.shaping and symbol in (0xff51, 0xff53)
+                        actual = ({0xff51: ord('b'), 0xff53: ord('f')}[symbol]
+                                  if logical else symbol)
+                        emitted.append(dict(keysym=actual, control=logical))
+                        key(actual, control=logical)
+                    if args.shaping:
+                        label = label.replace(' Right ', ' Ctrl-F ').replace(
+                            ' Left ', ' Ctrl-B ')
                     values = observe()
                     expected_values = list(original)
                     expected_values[index] = wanted
                     value = dict(id=admitted[index]['id'], operation=label,
-                        keysyms=keys, expected_hex=wanted.hex(),
+                        keysyms=keys, emitted=emitted, expected_hex=wanted.hex(),
                         actual_hex=values[index].hex())
                     evidence['native_operations'].append(value)
                     assert values == expected_values, value
@@ -224,6 +240,8 @@ if __name__ == '__main__':
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--graphemes', action='store_true',
         help='require whole-grapheme deletion and native navigation/insertion')
+    parser.add_argument('--shaping', action='store_true',
+        help='use logical Ctrl-B/F for cluster oracles in a shaped Input build')
     parser.add_argument('--locale', default='C.UTF-8',
         help='locale for the native Form process (default: C.UTF-8)')
     parser.add_argument('--font', default='xft:DejaVu Sans:size=12')

@@ -17,6 +17,7 @@ import signal
 import struct
 import subprocess
 import time
+from xml.sax.saxutils import escape
 
 from colorset_live import WindowAttributes
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
@@ -57,6 +58,45 @@ def remote(environment, options):
     return result.stdout.strip()
 
 
+def private_bus_config(run, address):
+    # No service directories. Even a premature client cannot spawn Fcitx.
+    path = run / 'bus.conf'
+    path.write_text(
+        '<busconfig><type>session</type><auth>EXTERNAL</auth>'
+        f'<listen>{escape(address)}</listen><policy context="default">'
+        f'<allow user="{os.getuid()}"/><allow own="*"/>'
+        '<allow send_destination="*"/><allow receive_sender="*"/>'
+        '</policy></busconfig>')
+    return '--config-file=' + str(path)
+
+
+def bus_pid(environment, name='org.fcitx.Fcitx5'):
+    def query(method):
+        result = subprocess.run([
+            'dbus-send', '--session', '--print-reply', '--reply-timeout=1000',
+            '--dest=org.freedesktop.DBus', '/org/freedesktop/DBus',
+            'org.freedesktop.DBus.' + method, 'string:' + name],
+            env=environment, capture_output=True, text=True, timeout=2,
+            check=True)
+        return result.stdout.splitlines()[-1].split()
+
+    owned = query('NameHasOwner')
+    if owned == ['boolean', 'false']:
+        return None
+    if owned == ['boolean', 'true']:
+        kind, value = query('GetConnectionUnixProcessID')
+        if kind == 'uint32' and value.isdecimal():
+            return int(value)
+    raise RuntimeError('unexpected IME bus response')
+
+
+def check_owner(provider, environment):
+    pid = bus_pid(environment)
+    if provider.poll() is not None or pid != provider.process.pid:
+        raise RuntimeError(f'expected Fcitx PID {provider.process.pid}, got {pid}')
+    return pid
+
+
 def external_hangul(runtime, environment):
     """Own the provider configuration; root style is intentional for isolation."""
     config = runtime.root / 'config' / 'fcitx5'
@@ -76,13 +116,17 @@ def external_hangul(runtime, environment):
         'XDG_CACHE_HOME': str(runtime.root / 'cache'),
         'XDG_RUNTIME_DIR': str(run), 'DBUS_SESSION_BUS_ADDRESS': address,
         'XMODIFIERS': '@im=fcitx'})
-    bus = runtime.start('ime-bus', ['dbus-daemon', '--session', '--nofork',
-        '--address=' + address], 'ime-bus.log', environment=environment)
+    bus = runtime.start('ime-bus', ['dbus-daemon', '--nofork',
+        private_bus_config(run, address)], 'ime-bus.log', environment=environment)
     wait_for_predicate('private IME bus', lambda: (run / 'bus').exists(),
                        time.monotonic() + 3, process=bus)
-    provider = runtime.start('fcitx', ['fcitx5', '-D', '--disable', 'all',
+    executable = Path(shutil.which('fcitx5', path=environment['PATH']))
+    provider = runtime.start('fcitx', [str(executable.resolve(strict=True)), '-D', '--disable', 'all',
         '--enable', 'keyboard,xcb,xim,hangul,dbus,classicui',
         '--verbose', 'key_trace=5'], 'fcitx.log', environment=environment)
+    wait_for_predicate('Fcitx bus owner', lambda: bus_pid(environment),
+                       time.monotonic() + 3, process=provider)
+    check_owner(provider, environment)
     wait_for_predicate('Fcitx service', lambda:
         remote(environment, []) in {'0', '1', '2'},
         time.monotonic() + 3, process=provider)
@@ -251,6 +295,7 @@ def run(args):
         'target': str(target), 'mode': 'form' if args.module else 'reference',
         'instrumented': shim is not None or recorder is not None,
         'target_preload': shim is not None, 'keys': [], 'observations': []}
+    evidence['font'] = 'xft:DejaVu Sans:pixelsize=16' if args.shaping else 'fixed'
     if args.acceptance or args.withdraw_only:
         evidence.update({'qualification': ('instrumented withdrawal diagnostic'
             if args.withdraw_only and shim else 'passive withdrawal diagnostic'
@@ -356,9 +401,14 @@ def run(args):
             provider = external_hangul(runtime, environment)
             x, xt, connection = xlib(display)
             atom = x.XInternAtom(connection, b'@server=fcitx', 0)
-            wait_for_predicate('XIM selection owner', lambda:
+            selection = wait_for_predicate('XIM selection owner', lambda:
                 x.XGetSelectionOwner(connection, atom),
                 time.monotonic() + 3, process=provider)
+            ownership = evidence['ownership'] = {
+                'launched_pid': provider.process.pid,
+                'executable': provider.argv[0],
+                'ready_pid': check_owner(provider, environment),
+                'selection': selection}
             if recorder:
                 record_process = runtime.start('xrecord', [str(recorder),
                     '--display', display, '--output', str(out / 'xrecord.jsonl')],
@@ -435,7 +485,10 @@ def run(args):
                 os.write(producer, packet(1 << 19))
                 transport.receive(lambda: sum('Send_ConfigInfo' in c
                                               for c in transport.commands) >= 2)
-                config = ['Position 0', 'InputFont fixed', 'Line left',
+                # The private module pipe has no manager-supplied colorset.
+                config = ['Position 0', 'InputFont ' + evidence['font'],
+                    *(['ItemFore black', 'ItemBack white'] if args.shaping else []),
+                    'Line left',
                     'Input first 12 ""', 'Line left', 'Input second 12 ""',
                     'Line left', 'Button restart "Restart" F11',
                     'Command Nop ime-restarted', 'Button continue "Observe" F12',
@@ -715,9 +768,19 @@ def run(args):
                 restart()
                 activate()
                 pending()
+                ownership['before_stop_pid'] = check_owner(provider, environment)
+                if x.XGetSelectionOwner(connection, atom) != selection:
+                    raise RuntimeError('XIM selection changed before shutdown')
                 provider.close(time.monotonic() + 2)
                 evidence['provider_teardown_returncode'] = provider.poll()
                 time.sleep(0.25)
+                ownership['after_stop_pid'] = bus_pid(environment)
+                ownership['after_stop_selection'] = x.XGetSelectionOwner(
+                    connection, atom)
+                if (provider.poll() is None or
+                        ownership['after_stop_pid'] is not None or
+                        ownership['after_stop_selection']):
+                    raise RuntimeError('Fcitx still active after shutdown')
                 if form.poll() is not None:
                     raise RuntimeError('Form exited with the input provider')
                 key(ord('z'))
@@ -843,10 +906,14 @@ if __name__ == '__main__':
     parser.add_argument('--acceptance', action='store_true',
         help='full Form sequence; adding --shim makes it diagnostic evidence')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--shaping', action='store_true',
+        help='use the editable pilot Xft font with both build options enabled')
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--withdraw-only', action='store_true',
         help='after ASCII control, isolate pending Hangul hide/remap only')
     options = parser.parse_args()
+    if options.shaping and not options.module:
+        parser.error('--shaping requires --module')
     if not options.acceptance and not options.shim:
         parser.error('provide --shim for diagnosis or --acceptance for full checks')
     if (options.acceptance or options.withdraw_only) and options.reference:

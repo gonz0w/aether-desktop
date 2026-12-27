@@ -228,6 +228,11 @@ bool shaped_run_insert(struct shaped_run *run, size_t *byte,
 	return true;
 }
 
+void shaped_run_single_line(struct shaped_run *run)
+{
+	pango_layout_set_single_paragraph_mode(run->layout, TRUE);
+}
+
 bool shaped_run_mode(struct shaped_run *run, enum shaped_mode mode, int width)
 {
 	if (width < 1 || width > 4096 || mode < SHAPED_NATURAL ||

@@ -47,6 +47,8 @@ bool shaped_run_insert(struct shaped_run *run, size_t *byte,
  * line/line_x preserve the raw index+trailing side separately. */
 bool shaped_run_cursor(struct shaped_run *run, struct shaped_position position,
 	PangoRectangle *strong, PangoRectangle *weak, int *line, int *line_x);
+/* Keep paragraph separators in one editable line without changing bytes. */
+void shaped_run_single_line(struct shaped_run *run);
 bool shaped_run_mode(struct shaped_run *run, enum shaped_mode mode, int width);
 void shaped_run_draw(struct shaped_run *run, XftDraw *draw, XftColor *color,
 	int x_pixel, int y_pixel);

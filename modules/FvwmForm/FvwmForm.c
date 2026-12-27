@@ -2102,6 +2102,8 @@ Bool form_set_input_value(Item *item, const char *value)
   item->input.size = (int)bytes;
   item->input.n = count + 1;
   item->input.left = 0;
+  item->input.shaping_scroll = 0;
+  item->input.shaping_painted = item->input.shaping_affinity = false;
   return True;
 }
 
@@ -2502,6 +2504,9 @@ void form_input_click(Item *item, int x)
 	int origin = BOX_SPC + TEXT_SPC;
 	form_input_measure input = {item, NULL};
 
+	if (form_shaping_input_click(item, x))
+		return;
+
 	if (left < 0)
 		left = 0;
 	else if (left > item->input.n)
@@ -2816,9 +2821,11 @@ void RedrawItem (Item *item, int click, XEvent *pev)
       dt_ptr->dt_Fstr->flags.has_clip_region = True;
       dt_ptr->dt_Fstr->clip_region = region;
     }
-    form_input_view(item, &bstr, &estr);
     XSetForeground(dpy, item->header.dt_ptr->dt_item_GC,
 		   item->header.dt_ptr->dt_colors[c_item_fg]);
+    if (form_shaping_input_draw(item, inter, item == CF.cur_input && !click))
+      break;
+    form_input_view(item, &bstr, &estr);
     item->header.dt_ptr->dt_Fstr->win = item->header.win;
     item->header.dt_ptr->dt_Fstr->gc  = item->header.dt_ptr->dt_item_GC;
     item->header.dt_ptr->dt_Fstr->flags.has_colorset = False;

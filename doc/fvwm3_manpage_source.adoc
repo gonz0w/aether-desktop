@@ -6827,6 +6827,8 @@ _EWMHNoMiniIconOverride_ restores the default.
 +
 _EWMHUseStackingOrderHints_ causes fvwm to use EWMH hints and respect
 EWMH hints which change the window layer.
+When a single state request includes both `_NET_WM_STATE_ABOVE` and
+`_NET_WM_STATE_STAYS_ON_TOP`, fvwm applies their shared layer action once.
 _EWMHIgnoreStackingOrderHints_ causes fvwm to ignore EWMH layer hints.
 +
 An application can ask for some reserved space on the desktop by a

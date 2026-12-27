@@ -24,6 +24,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 stacking aliases.** While #52 and #541 remain blocked, Desktop
+lead owns #16 and #18 on `codex/18-stacking-alias` from 2e8cd5e25.
+Check whether one toggle with both ABOVE and STAYS_ON_TOP executes
+twice. Require an independent X client and before/after publication
+evidence for both orders, individual aliases and distinct states.
+Fix only a reproduced duplicate action. Preserve configuration,
+other action order and startup policy. No guest or wider state rewrite.
+Lead owns `/private/tmp/r02-alias` (128 MiB host through review) and
+one offline Linux lab (2 CPUs, 3 GiB RAM, 4 GiB scratch, 15 minutes).
+One baseline and one incremental correction, then record results
+and stop on failure. Require repository checks and separate review.
+
+[The paired toggle](verification/R1-PROTOCOLS-2026-12-27.md#r02-stacking-aliases-under-18)
+reproduced the double action. All 12 final state observations passed
+on minimal Linux Xvfb after deduplication. Keep the other state
+families and installed qualification open under #16 and #18.
+
 **#541 blocked after restore.** [Installed evidence](verification/SLATE-PERSONAL-2026-12-27.md)
 records three clean package installs. On Aether #582 at a7b6433, both
 stock terminals appeared and maximize and restore worked. The upper

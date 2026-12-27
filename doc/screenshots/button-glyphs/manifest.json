@@ -1,0 +1,271 @@
+{
+  "sha256": {
+    "modules/FvwmButtons/FvwmButtons.c": "6be02a172900242dc251a56416b73f46e7406e3ffb2f714864203275996e256d",
+    "modules/FvwmButtons/FvwmButtons.h": "e820e32cf78b66ec2026d3c4f5ac453edacef413865f5cf15082524afefc67b8",
+    "modules/FvwmButtons/button.c": "496becbee8ab709c6dfa556351d0290ebb198ec4f96bf9b5506bb2fdad9a0c35",
+    "modules/FvwmButtons/draw.c": "6f139bfd5a80bd84b3f21db92737661e1b804ff87e9a3b3236020e1e90d6bc7c",
+    "modules/FvwmButtons/parse.c": "8a6345c4b40ab10f5fb9becb39c09edd7dae26966296581df1db6a44a0a87d0d",
+    "modules/FvwmButtons/meson.build": "a43716e1c613dc859702941bcf40d2d57b9c4abe0fb8ce6383fab0ec2e71ba5b",
+    "modules/FvwmButtons/title_icon.c": "40861d5e1d3d59566e0680a53560c3cb5defb56d962ca9bdaa855687c853d420",
+    "modules/FvwmButtons/title_icon.h": "424b10d3bb219a984bee52e60e566e95c7264b5fbdc67003bd737ec22235d4d3",
+    "modules/FvwmButtons/title_icon_policy.c": "ddd9cf712de8319e825ff41ccb97394d41dadfa616b8c8cdce83d4a0930760b3",
+    "modules/FvwmButtons/title_icon_policy.h": "3954b571a642e905369c13af1a23d72cb5c3951e392f436bec8f4e8d3e2cf8f5",
+    "doc/FvwmButtons.adoc": "cc851949931e1b582044ba0e408c926d40dc9a2d998d6747124041c6f320c8ff",
+    "tests/meson.build": "d594156fcaaf9ed282767f613021362d476d9844c2abdc739367e62735a4f850",
+    "tests/test_title_icon_policy.c": "c9d91e65be8bb8a09918ac70d228ec45b854b4339ab4b28538cc16de0b8a39c2",
+    "tests/test_title_icon_x.c": "4c2683bf41f592d4b30785f7d9998230ee3ac68a7c39cd6a7b9ae13110eec46c",
+    "tests/live_x/title_icon_live.py": "f9cce59b9098281ad9759bfbdb2a4b5ea55f544908bfbc195493c53dcbaa0386",
+    "tests/live_x/theme_menu_live.py": "40e900ae73e42a819b222760d3802208ee30d188f8027092ea40820e7ac08216",
+    "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
+    "tests/live_x/native_surface_acceptance_live.py": "915366fc2029c1c7cb070f64144c96d2bf5ac567e596af8079290c5cad09c0e6",
+    "tests/live_x/theme_matrix_live.py": "3c39015244ea6ffa0be00c5553691eddbb29ef55ba9a1baca9cff04458877913",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out216/fvwm3": "ec48a929ed5cd2b1f84cf9f437891d46f23aa6cd5baa5c3469d4cb480c44a0ca",
+    "out216/modules/FvwmButtons/FvwmButtons": "78900a68a2e1639924c9663ba0260595ac303501eb9e023e80382a461d9f5668",
+    "out216/modules/FvwmForm/FvwmForm": "9ddc745e38ed04b454a62799ee156e85e5b119efa803444bbbcf941cedaf1949",
+    "out216/modules/FvwmMFL/FvwmMFL": "95d682079f49fe19290603f4e26ef960ad37c17700e44fda1fd4542a22a1a2be",
+    "out216/tests/test-title-icon-x": "6cac4f005f29682720ccc66cb87591bf1d13ade3704d998c95d580625bec85cb",
+    "out216/tests/test-title-icon-policy": "45b6d849aa077b4b49beef8e4e64ab90d9e24a05392eac8359d5aec69b108818",
+    "out216/bin/FvwmPrompt/FvwmDesktop": "d13ae339abe75b6100fff9f511ff2900e6d3a6ef3e88d97dfa990bcbea8d06bb",
+    "out216/bin/FvwmPrompt/fvwm-desktop-worker": "3c40bed7f3d7ba26d9705b20b6261cdbb9febea4edc41ade353acab78a328ca6",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf": "c805f9436dbc268644c1d9584f01a601a653e028e08fd74b9b949f6cf8304d88"
+  },
+  "profiles": {
+    "dune-light-comfortable-opaque": {
+      "settings": {
+        "palette": "dune",
+        "appearance": "light",
+        "launcher_density": "comfortable",
+        "transparency": false,
+        "motion": false,
+        "contrast": "normal",
+        "opacity_percent": 100
+      },
+      "configuration": [
+        "Rows 9",
+        "Columns 2",
+        "Geometry 600x396+120+120",
+        "Frame 0",
+        "Padding 0 0",
+        "Font xft:DejaVu Sans:pixelsize=22",
+        "Colorset 80",
+        "DisabledColorset 81",
+        "KeyboardNavigation 1",
+        "(1x1+0+0, Id test00, Title \"Back\", Action \"Echo icon00\")",
+        "(1x1+1+0, Id test10, GlyphIcon \"arrow-left:DejaVu Sans\", Title \"Back\", Action \"Echo icon10\")",
+        "(1x1+0+1, Id test01, Title \"Caf\u00e9\", Action \"Echo icon01\")",
+        "(1x1+1+1, Id test11, GlyphIcon \"arrow-right:DejaVu Sans\", Title \"Caf\u00e9\", Action \"Echo icon11\")",
+        "(1x1+0+2, Id test02, Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon02\")",
+        "(1x1+1+2, Id test12, GlyphIcon \"arrow-up:DejaVu Sans\", Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon12\")",
+        "(1x1+0+3, Id test03, Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon03\")",
+        "(1x1+1+3, Id test13, GlyphIcon \"settings:DejaVu Sans\", Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon13\")",
+        "(1x1+0+4, Id test04, Disabled, Title \"Disabled\", Action \"Echo icon04\")",
+        "(1x1+1+4, Id test14, GlyphIcon \"scissors:DejaVu Sans\", Disabled, Title \"Disabled\", Action \"Echo icon14\")",
+        "(1x1+0+5, Id test05, Title \"No family\", Action \"Echo icon05\")",
+        "(1x1+1+5, Id test15, GlyphIcon \"settings:Missing Family\", Title \"No family\", Action \"Echo icon15\")",
+        "(1x1+0+6, Id test06, Title \"No glyph\", Action \"Echo icon06\")",
+        "(1x1+1+6, Id test16, GlyphIcon \"folder:DejaVu Sans\", Title \"No glyph\", Action \"Echo icon16\")",
+        "(1x1+0+7, Id test07, Title \"Bad name\", Action \"Echo icon07\")",
+        "(1x1+1+7, Id test17, GlyphIcon \"unknown:DejaVu Sans\", Title \"Bad name\", Action \"Echo icon17\")",
+        "(1x1+0+8, Id test08, Title \"Next\", Action \"Echo icon08\")",
+        "(1x1+1+8, Id test18, GlyphIcon \"arrow-right:DejaVu Sans Mono\", Title \"Next\", Action \"Echo icon18\")"
+      ],
+      "normal": "345b4784411c84f6ec943604f8d284774c99023a2d05fcd949febe65cea0fec8",
+      "focus": "c596d120243130b095ebec289e42ab6c81ed873c26a7c1ff2d75e3fc0a53b022",
+      "glyph_pixels": [
+        83,
+        85,
+        90,
+        196,
+        101,
+        0,
+        0,
+        0,
+        56
+      ]
+    },
+    "ink-dark-comfortable-high": {
+      "settings": {
+        "palette": "ink",
+        "appearance": "dark",
+        "launcher_density": "comfortable",
+        "transparency": true,
+        "motion": false,
+        "contrast": "high",
+        "opacity_percent": 100
+      },
+      "configuration": [
+        "Rows 9",
+        "Columns 2",
+        "Geometry 600x576+120+120",
+        "Frame 0",
+        "Padding 0 0",
+        "Font xft:DejaVu Sans:pixelsize=32",
+        "Colorset 80",
+        "DisabledColorset 81",
+        "KeyboardNavigation 1",
+        "(1x1+0+0, Id test00, Title \"Back\", Action \"Echo icon00\")",
+        "(1x1+1+0, Id test10, GlyphIcon \"arrow-left:DejaVu Sans\", Title \"Back\", Action \"Echo icon10\")",
+        "(1x1+0+1, Id test01, Title \"Caf\u00e9\", Action \"Echo icon01\")",
+        "(1x1+1+1, Id test11, GlyphIcon \"arrow-right:DejaVu Sans\", Title \"Caf\u00e9\", Action \"Echo icon11\")",
+        "(1x1+0+2, Id test02, Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon02\")",
+        "(1x1+1+2, Id test12, GlyphIcon \"arrow-up:DejaVu Sans\", Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon12\")",
+        "(1x1+0+3, Id test03, Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon03\")",
+        "(1x1+1+3, Id test13, GlyphIcon \"settings:DejaVu Sans\", Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon13\")",
+        "(1x1+0+4, Id test04, Disabled, Title \"Disabled\", Action \"Echo icon04\")",
+        "(1x1+1+4, Id test14, GlyphIcon \"scissors:DejaVu Sans\", Disabled, Title \"Disabled\", Action \"Echo icon14\")",
+        "(1x1+0+5, Id test05, Title \"No family\", Action \"Echo icon05\")",
+        "(1x1+1+5, Id test15, GlyphIcon \"settings:Missing Family\", Title \"No family\", Action \"Echo icon15\")",
+        "(1x1+0+6, Id test06, Title \"No glyph\", Action \"Echo icon06\")",
+        "(1x1+1+6, Id test16, GlyphIcon \"folder:DejaVu Sans\", Title \"No glyph\", Action \"Echo icon16\")",
+        "(1x1+0+7, Id test07, Title \"Bad name\", Action \"Echo icon07\")",
+        "(1x1+1+7, Id test17, GlyphIcon \"unknown:DejaVu Sans\", Title \"Bad name\", Action \"Echo icon17\")",
+        "(1x1+0+8, Id test08, Title \"Next\", Action \"Echo icon08\")",
+        "(1x1+1+8, Id test18, GlyphIcon \"arrow-right:DejaVu Sans Mono\", Title \"Next\", Action \"Echo icon18\")"
+      ],
+      "normal": "437d5bed5f5ff8c284648d7be79158b96f633cd41af4b2ae26bf709e0937c70f",
+      "focus": "c13c14f63a843ba01675efef5b00fa11f8065442e415c3b58612e8ef94e73f5e",
+      "glyph_pixels": [
+        133,
+        131,
+        155,
+        321,
+        183,
+        0,
+        0,
+        0,
+        88
+      ]
+    },
+    "slate-dark-compact-opaque": {
+      "settings": {
+        "palette": "slate",
+        "appearance": "dark",
+        "launcher_density": "compact",
+        "transparency": false,
+        "motion": false,
+        "contrast": "normal",
+        "opacity_percent": 100
+      },
+      "configuration": [
+        "Rows 9",
+        "Columns 2",
+        "Geometry 600x288+120+120",
+        "Frame 0",
+        "Padding 0 0",
+        "Font xft:DejaVu Sans:pixelsize=16",
+        "Colorset 80",
+        "DisabledColorset 81",
+        "KeyboardNavigation 1",
+        "(1x1+0+0, Id test00, Title \"Back\", Action \"Echo icon00\")",
+        "(1x1+1+0, Id test10, GlyphIcon \"arrow-left:DejaVu Sans\", Title \"Back\", Action \"Echo icon10\")",
+        "(1x1+0+1, Id test01, Title \"Caf\u00e9\", Action \"Echo icon01\")",
+        "(1x1+1+1, Id test11, GlyphIcon \"arrow-right:DejaVu Sans\", Title \"Caf\u00e9\", Action \"Echo icon11\")",
+        "(1x1+0+2, Id test02, Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon02\")",
+        "(1x1+1+2, Id test12, GlyphIcon \"arrow-up:DejaVu Sans\", Title \"\u0391\u03c1\u03c7\u03b9\u03ba\u03ae\", Action \"Echo icon12\")",
+        "(1x1+0+3, Id test03, Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon03\")",
+        "(1x1+1+3, Id test13, GlyphIcon \"settings:DejaVu Sans\", Title \"\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438\", Action \"Echo icon13\")",
+        "(1x1+0+4, Id test04, Disabled, Title \"Disabled\", Action \"Echo icon04\")",
+        "(1x1+1+4, Id test14, GlyphIcon \"scissors:DejaVu Sans\", Disabled, Title \"Disabled\", Action \"Echo icon14\")",
+        "(1x1+0+5, Id test05, Title \"No family\", Action \"Echo icon05\")",
+        "(1x1+1+5, Id test15, GlyphIcon \"settings:Missing Family\", Title \"No family\", Action \"Echo icon15\")",
+        "(1x1+0+6, Id test06, Title \"No glyph\", Action \"Echo icon06\")",
+        "(1x1+1+6, Id test16, GlyphIcon \"folder:DejaVu Sans\", Title \"No glyph\", Action \"Echo icon16\")",
+        "(1x1+0+7, Id test07, Title \"Bad name\", Action \"Echo icon07\")",
+        "(1x1+1+7, Id test17, GlyphIcon \"unknown:DejaVu Sans\", Title \"Bad name\", Action \"Echo icon17\")",
+        "(1x1+0+8, Id test08, Title \"Next\", Action \"Echo icon08\")",
+        "(1x1+1+8, Id test18, GlyphIcon \"arrow-right:DejaVu Sans Mono\", Title \"Next\", Action \"Echo icon18\")"
+      ],
+      "normal": "c11b2ea20145ee67ac4b79bdc24a0b124cb7b28924c7bb78fcf2608a180316f0",
+      "focus": "1c565a2e1735d4b62316a9f2f6aec2ae404a293325bd72025687dd08f7654296",
+      "glyph_pixels": [
+        48,
+        45,
+        48,
+        114,
+        56,
+        0,
+        0,
+        0,
+        32
+      ]
+    }
+  },
+  "scale_quarters": {
+    "4": {
+      "title": 39,
+      "advance": 17
+    },
+    "5": {
+      "title": 49,
+      "advance": 21
+    },
+    "6": {
+      "title": 58,
+      "advance": 26
+    },
+    "7": {
+      "title": 67,
+      "advance": 30
+    },
+    "8": {
+      "title": 79,
+      "advance": 34
+    },
+    "9": {
+      "title": 88,
+      "advance": 38
+    },
+    "10": {
+      "title": 97,
+      "advance": 43
+    },
+    "11": {
+      "title": 106,
+      "advance": 46
+    },
+    "12": {
+      "title": 116,
+      "advance": 52
+    },
+    "13": {
+      "title": 127,
+      "advance": 56
+    },
+    "14": {
+      "title": 135,
+      "advance": 60
+    },
+    "15": {
+      "title": 146,
+      "advance": 64
+    },
+    "16": {
+      "title": 155,
+      "advance": 68
+    }
+  },
+  "names": [
+    "Back",
+    "Back",
+    "Caf\u00e9",
+    "Caf\u00e9",
+    "\u0391\u03c1\u03c7\u03b9\u03ba\u03ae",
+    "\u0391\u03c1\u03c7\u03b9\u03ba\u03ae",
+    "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438",
+    "\u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0438",
+    "Disabled",
+    "Disabled",
+    "No family",
+    "No family",
+    "No glyph",
+    "No glyph",
+    "Bad name",
+    "Bad name",
+    "Next",
+    "Next"
+  ]
+}

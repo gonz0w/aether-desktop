@@ -210,16 +210,7 @@ void InstallWindowColormaps(const FvwmWindow *fw)
 				attributes.colormap = last_cmap;
 			}
 
-			/*
-			 * On Sun X servers, don't install 24 bit TrueColor
-			 * colourmaps.  Despite what the server says, these
-			 * colourmaps are always installed. */
-			if (last_cmap != attributes.colormap
-#if defined(sun) && defined(TRUECOLOR_ALWAYS_INSTALLED)
-			   && !(attributes.depth == 24 &&
-				attributes.visual->class == TrueColor)
-#endif
-				)
+			if (last_cmap != attributes.colormap)
 			{
 				last_cmap = attributes.colormap;
 				XInstallColormap(dpy, last_cmap);
@@ -229,12 +220,7 @@ void InstallWindowColormaps(const FvwmWindow *fw)
 
 	if (!ThisWinInstalled)
 	{
-		if (last_cmap != fw->attr_backup.colormap
-#if defined(sun) && defined(TRUECOLOR_ALWAYS_INSTALLED)
-		   && !(fw->attr_backup.depth == 24 &&
-			fw->attr_backup.visual->class == TrueColor)
-#endif
-			)
+		if (last_cmap != fw->attr_backup.colormap)
 		{
 			last_cmap = fw->attr_backup.colormap;
 			XInstallColormap(dpy, last_cmap);

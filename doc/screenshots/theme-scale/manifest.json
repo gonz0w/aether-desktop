@@ -1,0 +1,678 @@
+{
+  "inputs": {
+    "tests/live_x/theme_menu_live.py": "883b12f0cde9915072c723af3e3853ff1f9465d62f273f3f0dc5dba1af6a651d",
+    "tests/meson.build": "d0175eb2ad24cab449d3aa5ed064c2fbdb0e4420b3c241d8d116f6a60b5368da",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "fvwm/ConfigFvwmDefaults": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+    "out75/fvwm3": "bda9679e1306214e98d06cbf6d825f5619dee6538d9cc4548d5fae145d33df3e",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "1efc0ce3cfd3b15d76cb5583088fc3dfbb5e439422295b0b5acd97ed883690d5",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "b918ffccd8bdffe8b288dcaae7b01a55028bfee26609c9c9a3f4e282da380f80"
+  },
+  "ratio_order": [
+    "normal",
+    "disabled",
+    "selected",
+    "fill"
+  ],
+  "profiles": {
+    "slate-light": {
+      "ratios": [
+        10.62053,
+        4.70263,
+        5.89193,
+        4.87862
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "f6e56517b9c19cc7933f9c163cdc8cfb1da6851f07a1c5a155771400e408d5e8",
+          "last": "c972a4937990cfaaa23823e8cd43aabff92024418ac7ab567873407f67db4649"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "e2d438af5fdce0aa0661d713561ec6622a93086c7498b193f8969784155f1f4e",
+          "last": "05616a13fbde58e18b665fbd7cda2ce3eaf29a246e71389ddfa57c797edbfbc4"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "776200981e5927ded456994911c61ff3bb3d7af1ec400237408b1f3e32146531",
+          "last": "8b2b07f62fa941833b08d4421e476d6b92aacd8a05d71e65dbb34e38c040e608"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "4ca3ef0646f00182c5d1b4e3fee95dbe02222b5159c94904b6a01606fdd56345",
+          "last": "3b010e840522c1d482db0b50eeeac730494d8855ef6e528e47901d268d84c010"
+        }
+      }
+    },
+    "slate-dark": {
+      "ratios": [
+        12.7836,
+        7.29291,
+        7.08178,
+        6.51436
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "d58a5d3d7548dce6b44aaafdf92a27784d3867963025c884bfa3faa585403ee2",
+          "last": "c7153ee47cce81d95537b04a2ea2bb001c66087d9803d89159690bf2225d1678"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "0e62f5aea049de9286d9e4def3a8bc8e103db012e35a59d2e155a753bc23b1f4",
+          "last": "b79ae3fafe54172975bebac96399bbff2293437679c7cea0f20628630ac41af3"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "648012d039727396b416b3cb726ddb3d2bc407d30b49f2426051fb3702b16f25",
+          "last": "6f93519bc480c9bfa25f099a1b1cb93d451f87105debc6a17c07f22bf9a0608e"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "732c8d06fd138277f8b239215a0eb1407b6537f47048d899a5bb54ec10435d77",
+          "last": "d1099003b80d56d424136d5c105bb2d5b016084af54379cf2c554a6a4f728061"
+        }
+      }
+    },
+    "dune-light": {
+      "ratios": [
+        10.54944,
+        4.55296,
+        6.0075,
+        4.90654
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "6814442e3849d9d88ff4b9dc63b3b0f455f428f4ed5ca13d1c7080eaaa4492fb",
+          "last": "0a7053bc0ab29e8b2fe190c5d2a164877035852ed2763261b14146fc71b11d02"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "a02ae3f956f9c9a505d991295a2356f696a98d6832fe88723b3c6f9dd218838e",
+          "last": "ae88eada7cbdb5e01a2052860b2d66a58e22f1560c4a59188b425053cec72bf6"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "2eb0e0767d91b0fd367e97cd209147691cd09ae2622053f1e6c6d16e7eb947cc",
+          "last": "e9997cb5c09ec0a8f8f9b08b34c62f70e72ae1e78bc9e3a09547731a5eec40cb"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "40cb38adabbbcba3f88b2b7f1ae7d6b81941667fa802143f45d27fa45a6538f0",
+          "last": "f7c0a8dd48447c429a8d64a6702b286cd1d45712c94e738dc9b0af8b56838d45"
+        }
+      }
+    },
+    "dune-dark": {
+      "ratios": [
+        12.63864,
+        7.25422,
+        6.93412,
+        6.59037
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "095951e984249d1666a4710912e206062f3ba1ca2282ba30fd9a5296d5202a81",
+          "last": "edf922ae6a91328cd96dc0d95d1fcba739c932e1a63a645b56d4a90ab1790dbe"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "a02c63caf094e42d26d878e1e4b19fac86a9c8f82cbd0f7c9290d542ae78b3d0",
+          "last": "fbbfcd26caae8729adda10ef13f2e4572049a5795b8c64f63d89f6d8b91be1f6"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "75f9e390f2e2f7ee48bcfcbe47e9b729ae06e92ebc19a9ac23a0df777b444b22",
+          "last": "dc42e9e143841cca6a094e25bc4300d9a060012c6f84dfcd19f46a50485ad8a6"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "2c997cc44bc09c84f7cabc55fd66b9ca74b13eda8dd919d21ea7876b88cc296e",
+          "last": "53760776419a612cd104ee3cc26408edec9e1b4927f8c5cc5dcb3dffe261aa5c"
+        }
+      }
+    },
+    "grove-light": {
+      "ratios": [
+        9.75569,
+        4.70291,
+        6.02072,
+        4.95636
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "daae158f4d958abc65b7acff594e8d3e7522180d4d1278f5493ecb3cead2ae1e",
+          "last": "df2b591dbddd0d6e9fae297a08d8846a48ac7220d5971c753e80e5439e4a6f6c"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "5985311edc0709afb98a599187ceec6d2672f04fb576886d45d1c66f408fa0c3",
+          "last": "c0221da29f6196628a0218f79f60a6f32629ae82464e9c7cb7b8c9026cbc7dda"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "91ee66dedb7478f0004978a18d58dad68d5586a54e7a33e915550a5dc2332f92",
+          "last": "cac26358b0c10f644793d077c48b73a034cfc5621c73142a4f2f48f391b8fd1d"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "0baca0bae2cb7d12b7cbf516dfa1511b5b0716640807a93878829f11249ec055",
+          "last": "feebcadd97614c6e912152878617b3fbd827866ab08776cfde8c41e2d28ca45c"
+        }
+      }
+    },
+    "grove-dark": {
+      "ratios": [
+        11.79794,
+        7.2291,
+        8.17201,
+        7.34282
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "035ead86e7031b2f6ae2479f9aa761922570eccf59b135bea4214995eb58ca8b",
+          "last": "3935b29f1d2afd8247feadd794d78a26ae544e7f274db981ca34dd1ad2c566e2"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "c3c43a75ea8133f27a1a93b296fc99536fd9582c935bbaf9f24c28224404f3dc",
+          "last": "b62eabb7ebbbfca17ac5e137aa786527af0eefa6e54eff2d9cf1e00f7d9ae5a6"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "01c406e6b110f5b1197e8588c4981797034511dd749db4bf312cb5dd1dea30aa",
+          "last": "d168eb17fdfaf677ea9d322e801fd949759ada4d7f900f5e13c91a6cbf4a14ad"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "07d78c281a2600abcc14835b1fc8febe1378b019230ed82583c47803a0211c81",
+          "last": "16a1faa3a7e115d960e6d2a95c0ea911c7f7ced048bd3bda18bc6b8cf4e37553"
+        }
+      }
+    },
+    "ink-light": {
+      "ratios": [
+        9.55854,
+        4.64845,
+        6.3855,
+        5.31166
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "d9e1b0bab86924abbdb35c2cad13f10491c39a945ecb3dcce20eddd83086fa94",
+          "last": "0b1815bd180d71b0e43aa69d4eed6b527bafc4d6965ad7e9fba0d47b939cec8e"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "71e5b3fa7f7f22e77485c6eb026121d7ee43a0a314740aa813252db8badc7425",
+          "last": "67f151e770c750d34058cfddf25be2a4d1bf4442c4c01dd0f4b0076f28216984"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "fbde90efe796a49453cd157c6d082dfc8e8289f80caeab039794e28aea6604d7",
+          "last": "c5dbc2aaf0ac644be39a343f32c5ede8796fb9f0e8d42d73ba3896ea644ce14a"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "5fee6130ed1a31e352f23ad707d9d68277692f4bd6a3f074c26ab73c14efda5e",
+          "last": "b64c08e06be252402228b21988d9b92ef0f74713b255dc65b372b96cca85b79d"
+        }
+      }
+    },
+    "ink-dark": {
+      "ratios": [
+        12.30773,
+        7.58195,
+        8.22496,
+        7.54693
+      ],
+      "frames": {
+        "4": {
+          "size": [
+            134,
+            98
+          ],
+          "bands": [
+            [
+              1,
+              32
+            ],
+            [
+              65,
+              96
+            ]
+          ],
+          "first": "2c6a472ae0e8350464df9a7486a56c32293a491d524f453b9461619477dd5163",
+          "last": "ba9cdcccd752c4ce5f3b56b5d868edc669d83d4a0b025b081c03228f4d14d3a2"
+        },
+        "5": {
+          "size": [
+            167,
+            113
+          ],
+          "bands": [
+            [
+              1,
+              37
+            ],
+            [
+              75,
+              111
+            ]
+          ],
+          "first": "0c2ea25e93540e64184de8242d50c908f40966a2a1440084f70a3d7edc4ec6fd",
+          "last": "694635327c7e04ecc34bfa30ec80830581ee95d8b99c5ed0af0b462e560e089d"
+        },
+        "6": {
+          "size": [
+            197,
+            124
+          ],
+          "bands": [
+            [
+              2,
+              41
+            ],
+            [
+              82,
+              121
+            ]
+          ],
+          "first": "2aa9729016db51f61bf3eb21385f9dd0733ddd566ee9e0af2e6bd84d7657033c",
+          "last": "d69e1540b853d7ffa07efedbf3b8c7605c972a4b44127bb33e36f811488361d0"
+        },
+        "8": {
+          "size": [
+            260,
+            151
+          ],
+          "bands": [
+            [
+              2,
+              50
+            ],
+            [
+              100,
+              148
+            ]
+          ],
+          "first": "4aaf95bc085b9d28d309788e88616984e3bbac8ebef9172e017fd1fb74b7ca8d",
+          "last": "b0ffd02b284123c4d01f2e2e660ec35ef49069f466bdefa5f79a04801fc4e1dc"
+        }
+      }
+    }
+  }
+}

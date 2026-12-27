@@ -15,7 +15,7 @@ import (
 
 // Executable prefers the OS-reported image path. A minimal Linux root may lack
 // procfs; then only an explicitly absolute invocation can identify the image.
-// Resolve symlinks in either path: OpenBSD can report the invocation alias.
+// Resolve symlinks in either path to identify the image behind invocation aliases.
 // Never guess through PATH or a working directory that may have changed since
 // process construction.
 func Executable(invoked string) (string, error) {

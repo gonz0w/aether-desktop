@@ -17,6 +17,7 @@ import signal
 import struct
 import subprocess
 import time
+from xml.sax.saxutils import escape
 
 from colorset_live import WindowAttributes
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
@@ -57,11 +58,58 @@ def remote(environment, options):
     return result.stdout.strip()
 
 
-def external_hangul(runtime, environment):
+def private_bus_config(run, address):
+    # No service directories. Even a premature client cannot spawn Fcitx.
+    path = run / 'bus.conf'
+    path.write_text(
+        '<busconfig><type>session</type><auth>EXTERNAL</auth>'
+        f'<listen>{escape(address)}</listen><policy context="default">'
+        f'<allow user="{os.getuid()}"/><allow own="*"/>'
+        '<allow send_destination="*"/><allow receive_sender="*"/>'
+        '</policy></busconfig>')
+    return '--config-file=' + str(path)
+
+
+def bus_pid(environment, name='org.fcitx.Fcitx5'):
+    def query(method):
+        result = subprocess.run([
+            'dbus-send', '--session', '--print-reply', '--reply-timeout=1000',
+            '--dest=org.freedesktop.DBus', '/org/freedesktop/DBus',
+            'org.freedesktop.DBus.' + method, 'string:' + name],
+            env=environment, capture_output=True, text=True, timeout=2,
+            check=True)
+        return result.stdout.splitlines()[-1].split()
+
+    owned = query('NameHasOwner')
+    if owned == ['boolean', 'false']:
+        return None
+    if owned == ['boolean', 'true']:
+        kind, value = query('GetConnectionUnixProcessID')
+        if kind == 'uint32' and value.isdecimal():
+            return int(value)
+    raise RuntimeError('unexpected IME bus response')
+
+
+def check_owner(provider, environment):
+    pid = bus_pid(environment)
+    if provider.poll() is not None or pid != provider.process.pid:
+        raise RuntimeError(f'expected Fcitx PID {provider.process.pid}, got {pid}')
+    return pid
+
+
+def external_hangul(runtime, environment, panel_font=None, contrast=False):
     """Own the provider configuration; root style is intentional for isolation."""
     config = runtime.root / 'config' / 'fcitx5'
     (config / 'conf').mkdir(parents=True)
     (config / 'conf' / 'xim.conf').write_text('UseOnTheSpot=False\n')
+    if panel_font:
+        theme = ''
+        if contrast:
+            from form_ime_fixture import contrast_theme
+            contrast_theme(runtime.root)
+            theme = 'Theme=form-contrast\nUseDarkTheme=False\n'
+        (config / 'conf' / 'classicui.conf').write_text(
+            f'Font={panel_font}\n' + theme)
     (config / 'profile').write_text(
         '[Groups/0]\nName=Default\nDefault Layout=us\nDefaultIM=hangul\n'
         '[Groups/0/Items/0]\nName=keyboard-us\nLayout=\n'
@@ -76,13 +124,17 @@ def external_hangul(runtime, environment):
         'XDG_CACHE_HOME': str(runtime.root / 'cache'),
         'XDG_RUNTIME_DIR': str(run), 'DBUS_SESSION_BUS_ADDRESS': address,
         'XMODIFIERS': '@im=fcitx'})
-    bus = runtime.start('ime-bus', ['dbus-daemon', '--session', '--nofork',
-        '--address=' + address], 'ime-bus.log', environment=environment)
+    bus = runtime.start('ime-bus', ['dbus-daemon', '--nofork',
+        private_bus_config(run, address)], 'ime-bus.log', environment=environment)
     wait_for_predicate('private IME bus', lambda: (run / 'bus').exists(),
                        time.monotonic() + 3, process=bus)
-    provider = runtime.start('fcitx', ['fcitx5', '-D', '--disable', 'all',
+    executable = Path(shutil.which('fcitx5', path=environment['PATH']))
+    provider = runtime.start('fcitx', [str(executable.resolve(strict=True)), '-D', '--disable', 'all',
         '--enable', 'keyboard,xcb,xim,hangul,dbus,classicui',
         '--verbose', 'key_trace=5'], 'fcitx.log', environment=environment)
+    wait_for_predicate('Fcitx bus owner', lambda: bus_pid(environment),
+                       time.monotonic() + 3, process=provider)
+    check_owner(provider, environment)
     wait_for_predicate('Fcitx service', lambda:
         remote(environment, []) in {'0', '1', '2'},
         time.monotonic() + 3, process=provider)
@@ -251,6 +303,19 @@ def run(args):
         'target': str(target), 'mode': 'form' if args.module else 'reference',
         'instrumented': shim is not None or recorder is not None,
         'target_preload': shim is not None, 'keys': [], 'observations': []}
+    evidence['font'] = 'xft:DejaVu Sans:pixelsize=16' if args.shaping else 'fixed'
+    panel_font = None
+    if args.preedit:
+        panel_font = 'Sans 12'
+        if args.preedit == 'large':
+            panel_font = 'Sans 22'
+            evidence['font'] = 'xft:FvwmMissingFamily54:pixelsize=28'
+    if args.font_lifecycle:
+        size = 16 if args.preedit == 'normal' else 28
+        evidence['font'] = f'xft:DejaVu Sans Mono:pixelsize={size}'
+    if args.managed or args.font_lifecycle:
+        fixture = Path(__file__).with_name('form_ime_fixture.py')
+        evidence['fixture_sha256'] = hashlib.sha256(fixture.read_bytes()).hexdigest()
     if args.acceptance or args.withdraw_only:
         evidence.update({'qualification': ('instrumented withdrawal diagnostic'
             if args.withdraw_only and shim else 'passive withdrawal diagnostic'
@@ -330,6 +395,7 @@ def run(args):
         if args.acceptance and recorder else 'passed acceptance'
         if args.acceptance else 'passed diagnostic')
     reference = form = provider = connection = server = None
+    manager = reader = None
     descriptors, streams = [], []
     with HarnessRuntime(prefix='fvwm-ime-isolation-') as runtime:
         try:
@@ -351,14 +417,32 @@ def run(args):
                 ['Xvfb', '-screen', '0', '800x600x24', '-noreset'],
                 'xserver.log', time.monotonic() + 3)
             evidence['display'] = display
+            if args.managed:
+                from form_ime_managed import (Reader, client_window, focus_sink, scene,
+                                              start_manager)
+                manager = start_manager(runtime, args.managed, display, evidence)
+                x, xt, connection = xlib(display)
+                sink = focus_sink(x, connection)
+                evidence['managed'] = dict(scenes={}, fields={}, values=[],
+                                           transitions={}, focus_sink=sink)
             environment = runtime.environment({'DISPLAY': display,
                 'LC_ALL': args.locale, 'LANG': args.locale})
-            provider = external_hangul(runtime, environment)
-            x, xt, connection = xlib(display)
+            provider = external_hangul(runtime, environment, panel_font,
+                                      bool(args.font_lifecycle or args.managed))
+            if args.managed:
+                reader = Reader(runtime, environment)
+                reader.start()
+            else:
+                x, xt, connection = xlib(display)
             atom = x.XInternAtom(connection, b'@server=fcitx', 0)
-            wait_for_predicate('XIM selection owner', lambda:
+            selection = wait_for_predicate('XIM selection owner', lambda:
                 x.XGetSelectionOwner(connection, atom),
                 time.monotonic() + 3, process=provider)
+            ownership = evidence['ownership'] = {
+                'launched_pid': provider.process.pid,
+                'executable': provider.argv[0],
+                'ready_pid': check_owner(provider, environment),
+                'selection': selection}
             if recorder:
                 record_process = runtime.start('xrecord', [str(recorder),
                     '--display', display, '--output', str(out / 'xrecord.jsonl')],
@@ -381,6 +465,10 @@ def run(args):
                     record_ready, time.monotonic() + 3, process=record_process)
                 record_monitor_active = True
             child_environment = dict(environment)
+            if args.font_lifecycle:
+                from form_ime_fixture import private_fonts, observe_font
+                selected = private_fonts(runtime.root, child_environment,
+                                         args.font_lifecycle)
             if shim:
                 child_environment.update(LD_PRELOAD=str(shim),
                     FVWM_XIM_TRACE_FILE=str(out / 'xim-trace.jsonl'))
@@ -435,11 +523,21 @@ def run(args):
                 os.write(producer, packet(1 << 19))
                 transport.receive(lambda: sum('Send_ConfigInfo' in c
                                               for c in transport.commands) >= 2)
-                config = ['Position 0', 'InputFont fixed', 'Line left',
+                # The private module pipe has no manager-supplied colorset.
+                config = ['Position 0', 'InputFont ' + evidence['font'],
+                    *(['ItemFore black', 'ItemBack white'] if args.shaping else []),
+                    'Line left',
                     'Input first 12 ""', 'Line left', 'Input second 12 ""',
                     'Line left', 'Button restart "Restart" F11',
                     'Command Nop ime-restarted', 'Button continue "Observe" F12',
                     'Command Nop ime-values x$(first:Base64) x$(second:Base64)']
+                if args.managed:
+                    config[0] = ('Position 80 75' if args.preedit == 'normal'
+                                 else 'Position -28 -76')
+                    evidence['managed']['position'] = config[0]
+                    for label in ('First', 'Second'):
+                        item = f'Input {label.lower()} 12 ""'
+                        config.insert(config.index(item), f'Text "{label}"')
                 for line in config:
                     os.write(producer, packet(1 << 18, (0, 0, 0),
                                              '*FormImeIsolation' + line))
@@ -448,6 +546,7 @@ def run(args):
                                   in transport.commands)
                 title = 'FormImeIsolation'
             shown = wait_for_predicate(title, lambda:
+                client_window(x, connection) if args.managed else
                 find_frame(x, connection, title), time.monotonic() + 3)
             attributes = WindowAttributes()
             wait_for_predicate('mapped target', lambda:
@@ -493,6 +592,10 @@ def run(args):
                     found, time.monotonic() + 3)
                 evidence['observations'].append({'lookup_barrier': result})
 
+            def read_fields():
+                return wait_for_predicate('Form accessible fields', reader.fields,
+                                          time.monotonic() + 6, process=form)
+
             def snapshot(expected):
                 if reference:
                     previous = sum(r.get('event') == 'snapshot' for r in
@@ -519,6 +622,8 @@ def run(args):
                 evidence['observations'].append({'expected': expected,
                     'actual': values, 'actual_hex': [v.encode().hex()
                     for v in values], 'case': evidence.get('current_case')})
+                if reader:
+                    evidence['managed']['values'].append(read_fields())
                 if values != expected:
                     raise RuntimeError(f'committed values {values} != {expected}')
                 trace_records()
@@ -544,6 +649,28 @@ def run(args):
                 key(0xffc8)
                 transport.receive(lambda: transport.commands.count(
                     'Nop ime-restarted') > before)
+
+            def capture(name):
+                if not args.preedit:
+                    return
+                # Inspect the whole private display. Root-style composition
+                # can appear outside the Form frame. Never grab the host.
+                from PIL import ImageGrab
+                time.sleep(0.25)
+                image = ImageGrab.grab(xdisplay=display)
+                if image.size != (800, 600):
+                    raise RuntimeError('unexpected Xvfb dimensions')
+                path = out / (name + '.png')
+                with path.open('xb') as stream:
+                    image.save(stream, format='PNG')
+                evidence.setdefault('preedit_frames', {})[name] = {
+                    'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+                    'selection': x.XGetSelectionOwner(connection, atom)}
+
+                if reader and name != 'withdrawn':
+                    evidence['managed']['scenes'][name] = scene(
+                        x, connection, shown, sink)
+                    evidence['managed']['fields'][name] = read_fields()
 
             def pending():
                 key(ord('r'))
@@ -622,10 +749,18 @@ def run(args):
                 return
             phase('Hangul Return commit')
             activate()
+            if args.preedit:
+                evidence['panel_font'] = panel_font
+                capture('empty')
             last = max((r.get('seq', 0) for r in
                         trace_records()), default=0)
             pending()
+            capture('pending')
+            if args.font_lifecycle:
+                evidence['font_lifecycle'] = observe_font(
+                    form, selected, child_environment, args.font_lifecycle)
             key(0xff0d)
+            capture('committed')
             if not args.acceptance:
                 barrier('가'.encode().hex(), last)
             snapshot(['가', ''] if form else ['가'])
@@ -636,6 +771,8 @@ def run(args):
                 key(0xff09)
                 activate()
                 pending()
+                if reader:
+                    evidence['managed']['transitions']['keyboard'] = read_fields()
                 key(0xff0d)
                 snapshot(['', '가'])
 
@@ -647,6 +784,8 @@ def run(args):
                 click_input(controls[1])
                 activate()
                 pending()
+                if reader:
+                    evidence['managed']['transitions']['pointer'] = read_fields()
                 key(0xff0d)
                 snapshot(['', '가'])
 
@@ -655,6 +794,7 @@ def run(args):
                 activate()
                 pending()
                 key(0xff08)
+                capture('revised')
                 key(0xff0d)
                 snapshot(['ㄱ', ''])
 
@@ -662,7 +802,9 @@ def run(args):
                 restart()
                 activate()
                 pending()
+                capture('before-restart')
                 restart()
+                capture('restarted')
                 deactivate()
                 key(ord('z'))
                 snapshot(['z', ''])
@@ -672,6 +814,7 @@ def run(args):
                 activate()
                 pending()
                 focus(x.XDefaultRootWindow(connection))
+                capture('unfocused')
                 time.sleep(0.25)
                 focus(shown)
                 activate()
@@ -689,12 +832,21 @@ def run(args):
                     x.XGetWindowAttributes(connection, shown,
                         C.byref(attributes)) and attributes.map_state == 0,
                     time.monotonic() + 3)
+                if manager:
+                    wait_for_predicate('managed withdrawal', lambda:
+                        client_window(x, connection) is None,
+                        time.monotonic() + 3, process=manager)
+                capture('withdrawn')
                 os.write(producer, packet(1 << 18, (0, 0, 0),
                     '*FormImeIsolationMap'))
                 wait_for_predicate('remapped target', lambda:
                     x.XGetWindowAttributes(connection, shown,
                         C.byref(attributes)) and attributes.map_state == 2,
                     time.monotonic() + 3)
+                if manager:
+                    wait_for_predicate('managed remap', lambda:
+                        client_window(x, connection) == shown,
+                        time.monotonic() + 3, process=manager)
                 focus(shown)
                 deactivate()
                 key(ord('z'))
@@ -708,20 +860,42 @@ def run(args):
                     key(ord(character))
                 activate()
                 pending()
+                capture('scrolled')
                 key(0xff0d)
+                capture('scrolled-commit')
                 snapshot([prefix + '가', ''])
 
                 phase('provider loss discards pending Hangul')
                 restart()
                 activate()
                 pending()
+                capture('before-stop')
+                ownership['before_stop_pid'] = check_owner(provider, environment)
+                if x.XGetSelectionOwner(connection, atom) != selection:
+                    raise RuntimeError('XIM selection changed before shutdown')
                 provider.close(time.monotonic() + 2)
                 evidence['provider_teardown_returncode'] = provider.poll()
                 time.sleep(0.25)
+                ownership['after_stop_pid'] = bus_pid(environment)
+                ownership['after_stop_selection'] = x.XGetSelectionOwner(
+                    connection, atom)
+                if (provider.poll() is None or
+                        ownership['after_stop_pid'] is not None or
+                        ownership['after_stop_selection']):
+                    raise RuntimeError('Fcitx still active after shutdown')
                 if form.poll() is not None:
                     raise RuntimeError('Form exited with the input provider')
+                capture('stopped')
                 key(ord('z'))
                 snapshot(['z', ''])
+                capture('fallback')
+                if args.preedit:
+                    evidence['preedit_paint'] = 'captured for visual review'
+            if reader:
+                from form_ime_managed import verify_managed
+                verify_managed(evidence, out)
+                if manager.poll() is not None:
+                    raise RuntimeError('manager exited before the end of input')
             evidence['status'] = passed_status
         except BaseException as error:
             evidence['failure_monotonic'] = time.monotonic()
@@ -732,6 +906,8 @@ def run(args):
                 evidence['stall_processes']['reference'] = process_state(reference)
             raise
         finally:
+            if reader:
+                reader.close()
             record_monitor_active = False
             evidence['process_status_before_cleanup'] = {
                 p.name: p.poll() for p in runtime.processes}
@@ -843,10 +1019,27 @@ if __name__ == '__main__':
     parser.add_argument('--acceptance', action='store_true',
         help='full Form sequence; adding --shim makes it diagnostic evidence')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--shaping', action='store_true',
+        help='use the editable pilot Xft font with both build options enabled')
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--withdraw-only', action='store_true',
         help='after ASCII control, isolate pending Hangul hide/remap only')
+    parser.add_argument('--preedit', choices=('normal', 'large'),
+        help='capture root-style preedit on private Xvfb with Pillow XCB')
+    parser.add_argument('--font-lifecycle', choices=('remove', 'fallback'),
+        help='use private contrast theme and exercise font removal or fallback')
+    parser.add_argument('--managed', type=Path, metavar='BUILD',
+        help='require FVWM, managed panel bounds and AT-SPI field agreement')
     options = parser.parse_args()
+    if options.managed and (not options.preedit or options.font_lifecycle):
+        parser.error('--managed needs --preedit and excludes --font-lifecycle')
+    if options.font_lifecycle and not options.preedit:
+        parser.error('--font-lifecycle requires --preedit')
+    if options.preedit and (not options.acceptance or not options.shaping or
+            options.withdraw_only or options.shim or options.record_helper):
+        parser.error('--preedit needs direct --acceptance --shaping')
+    if options.shaping and not options.module:
+        parser.error('--shaping requires --module')
     if not options.acceptance and not options.shim:
         parser.error('provide --shim for diagnosis or --acceptance for full checks')
     if (options.acceptance or options.withdraw_only) and options.reference:

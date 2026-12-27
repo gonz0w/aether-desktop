@@ -388,9 +388,6 @@ void form_transfer_start(struct event_base *base)
 		goto invalid;
 	address.sun_family = AF_UNIX;
 	strcpy(address.sun_path, transfer.path);
-#if defined(__FreeBSD__) || defined(__OpenBSD__)
-	address.sun_len = sizeof(address);
-#endif
 #ifdef SO_NOSIGPIPE
 	{
 		int enabled = 1;

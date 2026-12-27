@@ -388,7 +388,7 @@ static void method(notify_bus *bus, DBusMessage *call, double now)
 	}
 	if (!strcmp(member, "GetServerInformation"))
 	{
-		const char *name = "FvwmNotify", *vendor = "FVWM-X";
+		const char *name = "FvwmNotify", *vendor = "Aether Desktop";
 		const char *version = VERSION, *spec = "1.3";
 		reply = dbus_message_new_method_return(call);
 		if (!reply || !dbus_message_append_args(reply,

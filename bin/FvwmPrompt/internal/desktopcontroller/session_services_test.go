@@ -147,6 +147,12 @@ func TestSessionObservationAndNotificationOwnerChanges(t *testing.T) {
 	if d.session.lastNotification != 7 || !strings.Contains(d.session.message, "sent") {
 		t.Fatal("notification success not distinguished from ready")
 	}
+	s.Items[3].Operation = ""
+	s.Items[3].State = "unavailable"
+	d.adoptSession(s)
+	if d.session.lastNotification != 0 {
+		t.Fatal("close control survived bus loss")
+	}
 }
 func TestSessionPanelBoundsAndStaleCallback(t *testing.T) {
 	d, commands := fixture(t)
@@ -631,7 +637,7 @@ func TestCompactSettingsWorstCaseStringsAndDistinctMetadata(t *testing.T) {
 		for _, override := range []bool{false, true} {
 			for _, explicit := range []bool{false, true} {
 				for _, submitted := range []bool{false, true} {
-					d, _ := fixture(t)
+					d, commands := fixture(t)
 					for key, value := range (values{"day": "23:59", "night": "00:00", "appearance": "light",
 						"session_bus": "reuse", "session_notifications": "external", "cursor_size": 128,
 						"tray_gap": 64, "tray_padding": 64, "tray_icon_size": 128, "launcher_opacity": 100}) {
@@ -699,6 +705,7 @@ func TestCompactSettingsWorstCaseStringsAndDistinctMetadata(t *testing.T) {
 						d.effective[key] = value.Value()
 					}
 					d.native.observation = desktopsettings.NativeObservation{Readiness: "stop-unknown", ResourceState: "unavailable", Reason: "cleanup-unconfirmed", Run: strings.Repeat("f", 32), Sequence: ^uint64(0), XSerial: ^uint32(0)}
+					checkSettingsEcho(t, d, commands, "all")
 					for _, operation := range []string{"query", "validate"} {
 						request := values{"operation": operation, "scope": "all"}
 						var candidate, effective values
@@ -880,5 +887,190 @@ func TestProviderReplyRechecksOrdinaryCapAfterRemovingSettings(t *testing.T) {
 	}
 	if code(decoded.(map[string]any)) != "provider_reply_too_large" {
 		t.Fatal("oversized remaining diagnostic was retained", string(encoded))
+	}
+}
+
+func TestSessionNoticeTarget(t *testing.T) {
+	t.Setenv(sessionservice.SocketEnvironment, "")
+	for _, change := range []string{"next-id", "recovered", "new-login", "endpoint-lost", "before-redraw"} {
+		t.Run(change, func(t *testing.T) {
+			d, commands := fixture(t)
+			s := sessionSnapshot()
+			s.Config.Notifications = "external"
+			s.Items[3].Operation = strings.Repeat("e", 32)
+			d.adoptSession(s)
+			d.session.lastNotification = 7
+			d.session.view = &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			if err := d.showSession(); err != nil {
+				t.Fatal(err)
+			}
+			old := *d.session.view
+			callback := d.instance + " " + old.token + " " + old.frame + " close-notification"
+			before := len(*commands)
+			s.Operation = strings.Repeat("f", 32)
+			d.adoptSession(s)
+			if err := d.showSession(); err != nil || len(*commands) != before || d.session.view.frame != old.frame {
+				t.Fatal("unrelated session operation disturbed focus")
+			}
+			switch change {
+			case "endpoint-lost":
+				d.applySessionPolicy()
+				if d.session.lastNotification != 0 || strings.Contains(literalCommands(t, (*commands)[before:]), "Close own notice") {
+					t.Fatal("close survived missing owner")
+				}
+				return
+			case "recovered", "new-login":
+				if change == "recovered" {
+					s.Items[3].Operation = strings.Repeat("1", 32)
+				} else {
+					s.Generation = strings.Repeat("2", 32)
+				}
+				d.adoptSession(s)
+				if d.session.lastNotification != 0 {
+					t.Fatal("old ID crossed an ownership change")
+				}
+				d.session.lastNotification = 7 // A new send reused the same numeric ID.
+			default:
+				d.session.lastNotification = 8
+			}
+			if change != "before-redraw" {
+				if err := d.showSession(); err != nil || d.session.view.frame == old.frame {
+					t.Fatal("old panel still addresses a different notice")
+				}
+			}
+			queued := len(d.queue)
+			if err := d.sessionPanelControl(callback); err == nil || len(d.queue) != queued || d.session.work != nil {
+				t.Fatal("stale close submitted")
+			}
+			if err := d.showSession(); err != nil {
+				t.Fatal(err)
+			}
+			current := d.session.view
+			if err := d.sessionPanelControl(d.instance + " " + current.token + " " + current.frame + " close-notification"); err != nil || len(d.queue) != queued+1 || d.session.work == nil || d.session.work.verb != "close" {
+				t.Fatalf("current close did not queue exactly once: %v", err)
+			}
+		})
+	}
+}
+
+func TestSessionPanelOwnerRecovery(t *testing.T) {
+	for _, mode := range []string{"direct", "pending", "lost"} {
+		t.Run(mode, func(t *testing.T) {
+			t.Setenv(sessionservice.SocketEnvironment, "")
+			d, commands := fixture(t)
+			if mode == "pending" {
+				t.Setenv(sessionservice.SocketEnvironment, "/fixture/session")
+			}
+			d.session.view = &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			callback := func(action string) string {
+				v := d.session.view
+				return d.instance + " " + v.token + " " + v.frame + " " + action
+			}
+			if mode == "lost" {
+				d.adoptSession(sessionSnapshot())
+				d.showSession()
+				old := callback("power-reprobe")
+				*commands = nil
+				d.session.work = &sessionWork{verb: "status"}
+				d.finishSessionRequest(job{err: errors.New("owner disconnected")})
+				if err := d.sessionPanelControl(old); err == nil || d.session.work != nil {
+					t.Fatal("lost owner kept stale probe callback")
+				}
+			} else {
+				d.showSession()
+			}
+			panel := d.session.view.projection
+			if strings.Contains(panel, "direct/external") != (mode == "direct") || strings.Contains(panel, "Owned services") {
+				t.Error("incorrect session identity", panel)
+			}
+			if mode != "direct" && !strings.Contains(panel, "Refresh") {
+				t.Error("no recovery guidance")
+			}
+			text := literalCommands(t, *commands)
+			if strings.Contains(text, "power-reprobe") || !strings.Contains(text, callback("refresh")) || !strings.Contains(text, callback("test")) {
+				t.Error("unexpected unobserved panel controls")
+			}
+			if row := d.sessionMenu().Rows[6]; row[1] != "Greyed" {
+				t.Error("menu enabled probe without owner", row)
+			}
+			if err := d.sessionPanelControl(callback("power-reprobe")); err == nil || d.session.work != nil {
+				t.Fatal("probe reached an unobserved owner")
+			}
+			if err := d.sessionPanelControl(callback("refresh")); err != nil || d.session.work == nil || d.session.work.verb != "status" {
+				t.Fatal("refresh did not request status", err)
+			}
+			// Simulate the status and policy replies without running the I/O jobs.
+			complete := func(outcome string, s sessionservice.Snapshot) {
+				delete(d.jobs, "session-services")
+				d.queue = nil
+				d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: s, Outcome: outcome}})
+			}
+			s := sessionSnapshot()
+			complete("ready", s)
+			if d.session.work == nil || d.session.work.verb != "configure" {
+				t.Fatal("refresh skipped the policy handshake")
+			}
+			*commands = nil
+			s.Config, s.Operation = d.requestedSessionConfig(), strings.Repeat("f", 32)
+			complete("applied", s)
+			if !strings.Contains(literalCommands(t, *commands), callback("power-reprobe")) || d.sessionMenu().Rows[6][1] != "SendToModule FvwmDesktop session-power-probe" {
+				t.Fatal("owner observation did not restore discovery")
+			}
+			if err := d.sessionPanelControl(callback("power-reprobe")); err != nil || d.session.work == nil || d.session.work.verb != "power-probe" {
+				t.Fatal("restored control did not request discovery", err)
+			}
+		})
+	}
+}
+
+func TestSessionRefreshAdmission(t *testing.T) {
+	for _, tc := range []struct {
+		name                        string
+		observed, busy, full, saved bool
+	}{
+		{name: "pending status", observed: true, busy: true},
+		{name: "pending saved changes", observed: true, busy: true, saved: true},
+		{name: "full queue", observed: true, full: true},
+		{name: "full queue without status", full: true},
+		{name: "admitted reprobe", observed: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Setenv(sessionservice.SocketEnvironment, "")
+			d, _ := fixture(t)
+			if tc.observed {
+				d.adoptSession(sessionSnapshot())
+			}
+			d.session.configure = tc.saved
+			if tc.busy {
+				d.session.work = &sessionWork{verb: "status"}
+			}
+			if tc.full {
+				for _, key := range []string{"a", "b", "c", "d"} {
+					d.jobs[key] = &job{key: key}
+				}
+			}
+			v := &sessionView{token: newID(16), deadline: time.Now().Add(time.Minute)}
+			d.session.view = v
+			d.showSession()
+			err := d.sessionPanelControl(d.instance + " " + v.token + " " + v.frame + " refresh")
+			if !tc.full && !tc.busy {
+				if err != nil || d.session.work == nil || d.session.work.verb != "reprobe" || !d.session.configure || d.sessionAction("poweroff").allowed {
+					t.Fatal("accepted refresh did not guard the policy handshake", err)
+				}
+				return
+			}
+			if err == nil || len(d.queue) != 0 || d.session.configure != tc.saved {
+				t.Error("refused refresh changed pending policy", err, d.session.configure)
+			}
+			if tc.observed && d.sessionAction("poweroff").allowed == tc.saved {
+				t.Error("refused refresh changed power availability")
+			}
+			if tc.busy {
+				d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: sessionSnapshot(), Outcome: "ready"}})
+				if (d.session.work != nil) != tc.saved || tc.saved && d.session.work.verb != "configure" {
+					t.Fatal("unrelated completion applied the wrong policy intent")
+				}
+			}
+		})
 	}
 }

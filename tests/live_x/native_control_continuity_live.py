@@ -104,6 +104,16 @@ def selection_source(arguments):
     atom = lambda name: x.XInternAtom(d, name.encode(), 0)
     clipboard, targets, utf8, atom_type = map(atom,
         ('CLIPBOARD', 'TARGETS', 'UTF8_STRING', 'ATOM'))
+    png, uri = map(atom, ('image/png', 'text/uri-list'))
+    names = {targets: 'TARGETS', utf8: 'UTF8_STRING', png: 'image/png',
+             uri: 'text/uri-list'}
+    # Patterns 0 and 1 retain the original desktop continuity workload.
+    originals = [{utf8: data} for data in CLIPBOARD_PATTERNS]
+    image = bytes.fromhex(
+        '89504e470d0a1a0a0000000d49484452000000010000000108000000003a7e9b55'
+        '0000000a49444154789c63a8070000810080d394534a0000000049454e44ae426082')
+    mixed = {uri: b'file:///FVWM_FIXTURE%20ONLY\r\n', png: image}
+    originals.extend([{**mixed, utf8: CLIPBOARD_PATTERNS[1]}, mixed])
     window = x.XCreateSimpleWindow(d, client.root, 0, 0, 1, 1, 0, 0, 0)
     assert window
     sequence, pattern, requests = 0, 0, []
@@ -132,10 +142,11 @@ def selection_source(arguments):
                 if value['serial'] > sequence:
                     sequence = value['serial']
                     assert value['operation'] == 'claim'
-                    assert value['pattern'] in (0, 1)
+                    assert type(value['pattern']) is int
+                    assert value['pattern'] in range(len(originals))
                     claim(value['pattern'])
                     atomic_json(root / ('source-result-' + str(sequence) + '.json'),
-                        {'serial': sequence, 'bytes': len(CLIPBOARD_PATTERNS[pattern])})
+                        {'serial': sequence, 'bytes': sum(map(len, originals[pattern].values()))})
             while x.XPending(d):
                 event = Event()
                 x.XNextEvent(d, C.byref(event))
@@ -146,14 +157,14 @@ def selection_source(arguments):
                 prop = request.property or request.target
                 used = 0
                 if request.target == targets:
-                    values = (C.c_ulong * 1)(utf8)
+                    used = len(originals[pattern])
+                    values = (C.c_ulong * used)(*originals[pattern])
                     x.XChangeProperty(d, request.requestor, prop, atom_type, 32, 0,
-                                      C.cast(values, C.c_void_p), 1)
-                    used = 1
-                elif request.target == utf8:
-                    payload = CLIPBOARD_PATTERNS[pattern]
+                                      C.cast(values, C.c_void_p), used)
+                elif request.target in originals[pattern]:
+                    payload = originals[pattern][request.target]
                     value = C.create_string_buffer(payload)
-                    x.XChangeProperty(d, request.requestor, prop, utf8, 8, 0,
+                    x.XChangeProperty(d, request.requestor, prop, request.target, 8, 0,
                                       C.cast(value, C.c_void_p), len(payload))
                     used = len(payload)
                 else:
@@ -164,8 +175,7 @@ def selection_source(arguments):
                     target=request.target, property=prop, time=request.time)
                 assert x.XSendEvent(d, request.requestor, 0, 0, C.byref(reply))
                 x.XSync(d, 0)
-                requests.append({'target': ('TARGETS' if request.target == targets
-                    else 'UTF8_STRING' if request.target == utf8 else 'unsupported'),
+                requests.append({'target': names.get(request.target, 'unsupported'),
                     'units': used, 'pattern': pattern})
                 assert len(requests) <= 128
                 atomic_json(root / 'source-observations.json', requests)
@@ -451,10 +461,13 @@ def clipboard_driver(runtime, args, environment):
     data = json.loads(ready.read_text())
     assert set(data['environment']) == {'FVWM_SESSION_CONTROL_SOCKET',
                                        'FVWM_SESSION_CONTROL_CAPABILITY'}
+    source_environment = environment.copy()
+    for key in data['environment']:
+        source_environment.pop(key, None)
     environment.update(data['environment'])
     source = runtime.start('selection-source', [sys.executable,
         str(Path(__file__).resolve()), '--selection-source',
-        environment['DISPLAY'], str(root)], 'selection-source.log', environment)
+        environment['DISPLAY'], str(root)], 'selection-source.log', source_environment)
     wait_for_predicate('independent clipboard X owner',
         (root / 'source-ready.json').exists, time.monotonic() + 5, process=source)
     return root, process
@@ -478,6 +491,7 @@ def clipboard_cli(args, environment, command):
     assert len(result.stdout) <= 65536 and len(result.stderr) <= 8192
     assert all(pattern.decode() not in result.stdout + result.stderr
                for pattern in CLIPBOARD_PATTERNS)
+    assert 'FVWM_FIXTURE' not in result.stdout + result.stderr
     return result.returncode, json.loads(result.stdout) if result.stdout else None
 
 
@@ -532,10 +546,55 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     listing = next(n for n in first['controls'] if n['role'] == int(assistive.Atspi.Role.LIST))
     assert listing['name'] == 'History metadata', listing
     assert len(listing['rows']) == 1
+    assert ', Text, ' in listing['rows'][0], listing
     assert str(len(CLIPBOARD_PATTERNS[0])) + ' bytes' in listing['rows'][0]
     result['controls'].append(first)
     if capture:
         result['capture'] = capture()
+    # Each filter replaces the Form. Wait for its accessible state and focus
+    # before sending another key, including recovery from an empty list.
+    for key, label, count in [('F6', 'Text filter.', 1),
+                              ('F6', 'PNG filter.', 0),
+                              ('F7', 'Clear history (F9)', 1)]:
+        view.key(key)
+        tree = assistive.wait(CLIPBOARD_TITLE, lambda current:
+            any(n.get_name().startswith(label) for n in current[2]) and
+            any(n.get_role() == assistive.Atspi.Role.LIST and
+                n.get_child_count() == count for n in current[2]))
+        names = {n.get_name() for n in tree[2]}
+        if key == 'F6':
+            assert 'Clear history (F9)' not in names and 'Show all (F7)' in names
+        if not count:
+            assert 'Remove focused (F8)' not in names
+        target = view.wait(CLIPBOARD_TITLE)
+        wait_for_predicate('filtered clipboard focus', lambda: view.within(target),
+            time.monotonic() + 4, process=core)
+        result['controls'].append(assistive.record(CLIPBOARD_TITLE))
+        if capture and key == 'F6':
+            result['text_capture' if count else 'empty_capture'] = capture()
+        if key == 'F6' and not count:
+            view.key('F11')
+            limits = assistive.wait(CLIPBOARD_TITLE, lambda current:
+                any(n.get_name() == 'Back (Esc)' for n in current[2]))
+            labels = {n.get_name() for n in limits[2]}
+            assert {'History slots: 32', 'Bytes per item across all formats: 32768',
+                    'Total payload bytes: 1048576',
+                    'Maximum retention window: 10 minutes'} <= labels, labels
+            assert not any(n.get_role() == assistive.Atspi.Role.LIST for n in limits[2])
+            target = view.wait(CLIPBOARD_TITLE)
+            wait_for_predicate('history limits focus', lambda: view.within(target),
+                time.monotonic() + 4, process=core)
+            result['controls'].append(assistive.record(CLIPBOARD_TITLE))
+            if capture:
+                result['limits_capture'] = capture()
+            view.key('Escape')
+            assistive.wait(CLIPBOARD_TITLE, lambda current:
+                any(n.get_name().startswith('PNG filter.') for n in current[2]))
+            target = view.wait(CLIPBOARD_TITLE)
+            wait_for_predicate('return from history limits', lambda: view.within(target),
+                time.monotonic() + 4, process=core)
+    assert clipboard_rows(assistive) == listing['rows'], 'filter reset changed the displayed row'
+    assert page()['items'] == metadata['items'], 'filters or history limits changed items'
     # Pages advance through configured slots, not the number of live items.
     # The second page is empty but still a genuine supported page.
     view.key('F2')
@@ -549,31 +608,59 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
          str(len(CLIPBOARD_PATTERNS[0])) + ' bytes' in items[0] else None),
         time.monotonic() + 6, process=core)
     before = len(desktop_commands(records))
+    # Hold only the first successful Pin acknowledgment. The fixture
+    # releases its owner mutex before signaling that the action applied.
+    held = root / 'pin-held'
+    (root / 'hold-pin').touch(exist_ok=False)
     view.key('F3')
+    wait_for_predicate('fixture holding applied Pin reply', held.exists,
+        time.monotonic() + 3, process=process)
+    try:
+        pending = assistive.wait(CLIPBOARD_TITLE, lambda tree:
+            any('Clipboard action pending' in n.get_name() for n in tree[2]))
+        buttons = [n.get_name() for n in pending[2]
+                   if n.get_role() == assistive.Atspi.Role.PUSH_BUTTON]
+        assert buttons == ['Close (Esc)'], buttons
+        result['pending_buttons'] = buttons
+        if capture:
+            result['pending_capture'] = capture()
+    finally:
+        held.unlink()
     metadata = wait_for_predicate('native exact item pinned', lambda:
         (value if (value := page()) and value['items'] and value['items'][0]['pinned'] else None),
         time.monotonic() + 6, process=process)
     result['metadata'].append(metadata)
     wait_for_predicate('pinned native metadata row', lambda:
         (items if (items := clipboard_rows(assistive)) and
-         '; pinned' in items[0] else None), time.monotonic() + 6, process=core)
+         ', pinned' in items[0] else None), time.monotonic() + 6, process=core)
     # Replay the actual old native command, rather than inventing its token or
     # selection encoding. The retired view must not submit it to the C owner.
     retired = wait_for_predicate('recorded native pin command', lambda:
         next((command for command in desktop_commands(records)[before:]
               if command.startswith('SendToModule FvwmDesktop clipboard-control ')
               and ' pin ' in command), None), time.monotonic() + 5, process=core)
-    def mutations():
+
+    def fixture_requests():
         path = root / 'requests.jsonl'
         assert path.stat().st_size < 1024 * 1024
-        requests = [json.loads(line) for line in path.read_text().splitlines()]
-        return [request for request in requests if request['verb'] == 'clipboard']
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+    def mutations():
+        return [request for request in fixture_requests() if request['verb'] == 'clipboard']
 
     old_requests = mutations()
     current_view = assistive.record(CLIPBOARD_TITLE)
     current_window = view.wait(CLIPBOARD_TITLE)
+    before_replay = len(desktop_commands(records))
     probe.command(retired)
     probe.barrier()
+    # This intentional rejection opens a timed notice above the list.
+    # Observe it separately so it cannot obscure the next focus check.
+    view.wait('Aether Desktop')
+    notice = '*SlateNoticeForm: TextHex x' + b'Clipboard view is stale; reopen it'.hex()
+    assert notice in desktop_commands(records)[before_replay:]
+    wait_for_predicate('stale notice retired', lambda: view.named('Aether Desktop') is None,
+        time.monotonic() + 12, process=core)
     assert page()['items'] == metadata['items']
     new_requests = mutations()
     assert new_requests == old_requests, 'retired native callback submitted another mutation'
@@ -582,14 +669,15 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         'retired native callback replaced the current view or admitted pending work'
     result['stale_native_command'] = {'command': retired,
         'mutation_requests_before': len(old_requests), 'mutation_requests_after': len(new_requests),
-        'metadata_unchanged': True, 'current_view_unchanged': True}
+        'metadata_unchanged': True, 'current_view_unchanged': True,
+        'stale_notice_retired': True}
     view.key('F4')
     metadata = wait_for_predicate('native exact item unpinned', lambda:
         (value if (value := page()) and value['items'] and not value['items'][0]['pinned'] else None),
         time.monotonic() + 6, process=process)
     result['metadata'].append(metadata)
     wait_for_predicate('unpinned native metadata row', lambda:
-        (items if (items := clipboard_rows(assistive)) and '; unpinned' in items[0] else None),
+        (items if (items := clipboard_rows(assistive)) and ', unpinned' in items[0] else None),
         time.monotonic() + 6, process=core)
     first_ref = metadata['items'][0]['ref']
     view.key('F8')
@@ -620,15 +708,81 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         (items if (items := clipboard_rows(assistive)) and
          str(len(CLIPBOARD_PATTERNS[1])) + ' bytes' in items[0] else None),
         time.monotonic() + 6, process=core)
+    # Exercise a noninitial focus. A one-row page cannot distinguish
+    # preserving the reference from resetting focus to the first row.
+    atomic_json(root / 'source-control.json', {'serial': 2,
+        'operation': 'claim', 'pattern': 0})
+    wait_for_predicate('third independent clipboard claim',
+        (root / 'source-result-2.json').exists, time.monotonic() + 5)
+    metadata = wait_for_predicate('two live clipboard items', lambda:
+        (value if len((value := page())['items']) == 2 else None),
+        time.monotonic() + 8, process=process)
+    result['metadata'].append(metadata)
+    first_item, second_item = metadata['items']
+    assert not first_item['pinned'] and not second_item['pinned']
+    assert first_item['ref'] != second_item['ref']
+
+    def wait_pair(previous, pinned):
+        current = None
+
+        def ready(tree):
+            nonlocal current
+            # A retiring AT-SPI object can lose its application while the
+            # replacement Form is mapping. Retry discovery, never the key.
+            app = tree[0].app
+            if not app or not app.bus_name or app.bus_name == previous:
+                return False
+            listing = next((n for n in tree[2]
+                            if n.get_role() == assistive.Atspi.Role.LIST), None)
+            if listing is None or listing.get_child_count() != 2:
+                return False
+            row = listing.get_child_at_index(1)
+            if not row or not row.get_name().endswith(', pinned' if pinned else ', unpinned'):
+                return False
+            current = app.bus_name
+            return True
+
+        assistive.wait(CLIPBOARD_TITLE, ready)
+        target = view.wait(CLIPBOARD_TITLE)
+        wait_for_predicate('two-row history focus', lambda: view.within(target),
+            time.monotonic() + 4, process=core)
+        return current
+
+    old_bus = assistive.record(CLIPBOARD_TITLE)['bus']
+    view.key('F5')
+    pair_bus = wait_pair(old_bus, False)
+    view.key('Down')
+    view.key('F5')
+    refreshed = wait_pair(pair_bus, False)
+    before_focus = len(mutations())
+    view.key('F3')
+    pinned_bus = wait_pair(refreshed, True)
+    metadata = page()
+    assert metadata['items'] == [first_item, dict(second_item, pinned=True)], metadata
+    if capture:
+        result['focused_capture'] = capture()
+    # Reset the controller's remembered reference to the first item.
+    # Only F9 can now communicate the next Down to the controller.
+    view.key('Up')
+    view.key('F5')
+    reset_bus = wait_pair(pinned_bus, True)
+    view.key('Down')
     view.key('F9')
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         not any(n.get_role() == assistive.Atspi.Role.LIST for n in tree[2]) and
         any('Clear this session' in n.get_name() for n in tree[2]))
     assert page()['items'] == metadata['items'], 'opening confirmation changed history'
     view.key('Escape')
-    wait_for_predicate('clear cancellation restores metadata view',
-        lambda: clipboard_rows(assistive), time.monotonic() + 6, process=core)
+    restored = wait_pair(reset_bus, True)
     assert page()['items'] == metadata['items']
+    view.key('F4')
+    wait_pair(restored, False)
+    metadata = page()
+    assert metadata['items'] == [first_item, second_item], metadata
+    focused = mutations()[before_focus:]
+    assert len(focused) == 2 and all(
+        entry['clipboard']['ref'] == second_item['ref'] for entry in focused), focused
+    result['focus_after_refresh_and_cancel'] = focused
     view.key('F9')
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         not any(n.get_role() == assistive.Atspi.Role.LIST for n in tree[2]) and
@@ -659,7 +813,17 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
     assistive.wait(CLIPBOARD_TITLE, lambda tree:
         any(n.get_role() == assistive.Atspi.Role.LIST and n.get_child_count() == 0 for n in tree[2]) and
         any(n.get_role() == assistive.Atspi.Role.PUSH_BUTTON and n.get_name() == 'Clear history (F9)' for n in tree[2]))
+    # With the replacement Form idle, one CLI observation must continue
+    # from the capability reply without rediscovering a session mid-page.
+    start = len(fixture_requests())
+    code, rejected = clipboard_cli(args, environment,
+        ['list', '--offset', 'FVWM_FIXTURE_invalid_offset'])
+    assert code == 2 and rejected is None and len(fixture_requests()) == start
+    result['invalid_offset_refused_locally'] = True
     assert cli_page()['items'] == []
+    verbs = [entry['verb'] for entry in fixture_requests()[start:]]
+    assert verbs == ['status', 'clipboard-status', 'clipboard-list'], verbs
+    result['cli_page_requests'] = verbs
     result['controls'].append(control('lock'))
     view.key('F5')
     blocked = assistive.wait(CLIPBOARD_TITLE, lambda tree:
@@ -683,7 +847,9 @@ def clipboard_flow(args, view, core, probe, records, assistive, environment,
         view.named(CLIPBOARD_TITLE) is None and view.focus() == caller,
         time.monotonic() + 5, process=core)
     evidence['checks'].extend(['real native clipboard metadata captured and named',
+        'text and empty PNG filters, limits, return and reset',
         'configured-slot next/previous page with empty page',
+        'pending Pin exposes only Close before acknowledgment',
         'exact-reference pin/unpin/remove and stale-reference refusal',
         'clear confirmation cancellation/commit',
         'locked/unavailable controls and keyboard caller return'])
@@ -1053,7 +1219,7 @@ def choice_keyboard(args, profile):
         'scope': 'native Choice Tab/Space order; initial direct Form focus only',
         'module_sha256': digest(module), 'samples': [], 'failures': []}
     with HarnessRuntime(prefix='fvwm-choice-keyboard-') as runtime:
-        connection = process = None
+        connection = process = observer = None
         descriptors = []
         try:
             _, display = start_display_server(runtime, 'Xvfb',
@@ -1130,6 +1296,17 @@ def choice_keyboard(args, profile):
                 evidence['samples'].append(value)
                 assert values == wanted, value
 
+            def capture_choice(name):
+                from theme_menu_live import capture, pixels
+
+                attr = view.attributes(shown)
+                assert attr and attr.map_state == 2
+                rows = pixels(view, shown, attr.width, attr.height)
+                evidence[name] = capture(out / (name + '.png'), rows)
+
+            client = connect_client(display)
+            observer = SessionXErrors(client, evidence).install()
+            view = ControlView(client, observer, process)
             sample('initial', ['one', 'two', 'alpha', ''])
             key(0xff09)
             key(ord(' '))
@@ -1143,6 +1320,7 @@ def choice_keyboard(args, profile):
             key(ord(' '))
             sample('next Tab reaches Remember; Space toggles checkbox',
                    ['one', 'two', 'beta', 'yes'])
+            capture_choice('checked')
             key(0xff09)
             key(ord('x'))
             sample('next Tab reaches Last input', ['one', 'xtwo', 'beta', 'yes'])
@@ -1150,6 +1328,7 @@ def choice_keyboard(args, profile):
             key(ord(' '))
             sample('Shift-Tab returns to Remember and toggles it off',
                    ['one', 'xtwo', 'beta', ''])
+            capture_choice('unchecked')
             key(0xff09, shift=True)
             key(0xff09, shift=True)
             key(ord(' '))
@@ -1164,6 +1343,8 @@ def choice_keyboard(args, profile):
             evidence['failures'].append({'type': type(failure).__name__, 'message': str(failure)})
             raise
         finally:
+            if observer:
+                observer.close_display()
             if connection:
                 x.XCloseDisplay(connection)
             if process:
@@ -1175,7 +1356,7 @@ def choice_keyboard(args, profile):
                 if p.log_path.exists():
                     shutil.copy2(p.log_path, out / p.log_path.name)
             (out / 'evidence.json').write_text(json.dumps(evidence, indent=2) + '\n')
-    assert evidence['form_exit'] == 0
+    assert evidence['form_exit'] == 0 and not observer.unexpected
 
 
 def main():

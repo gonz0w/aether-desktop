@@ -116,7 +116,7 @@ func TestConfiguredSessionClipboardLifetimeAndLockBarrier(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			limits, err := clipboard.DefaultTextLimits(uint64(os.Getpagesize()))
+			limits, err := clipboard.DefaultCaptureLimits(uint64(os.Getpagesize()))
 			if err != nil {
 				t.Fatal(err)
 			}

@@ -57,7 +57,19 @@ func sessionOutcomeMessage(verb, outcome string) string {
 		return "Suspend unavailable: secure readiness unconfirmed."
 	}
 	if verb == "power-probe" {
-		return "Power provider observed; permission is per action."
+		return "Power probe complete. Check each action."
+	}
+	if verb == "poweroff" || verb == "reboot" {
+		switch outcome {
+		case "denied":
+			return title(verb) + " denied."
+		case "authentication-required":
+			return title(verb) + " requires authentication."
+		case "outcome-unconfirmed":
+			return title(verb) + " outcome unknown. No retry."
+		case "requested":
+			return title(verb) + " requested. Completion unconfirmed."
+		}
 	}
 	return title(verb) + ": " + shortSessionText(outcome, 32) + "; completion unconfirmed."
 }
@@ -67,13 +79,19 @@ func sessionOutcomeMessage(verb, outcome string) string {
 // login1's explicit yes is the sole authorization for its power mutation.
 func (d *Controller) sessionAction(action string) sessionActionView {
 	if action == "suspend" {
-		return sessionActionView{detail: "unavailable: secure readiness unconfirmed"}
+		return sessionActionView{detail: "blocked, secure readiness unconfirmed"}
 	}
 	s := d.session.snapshot
 	if s == nil {
 		return sessionActionView{detail: "unavailable: session owner unobserved"}
 	}
 	if action == "lock" {
+		if d.session.lockUnconfirmed {
+			return sessionActionView{detail: "Refresh before retry; protection unconfirmed"}
+		}
+		if s.Locker.RetryUnavailable {
+			return sessionActionView{detail: "Probe power; protection unconfirmed"}
+		}
 		switch s.Locker.State {
 		case "starting", "running":
 			return sessionActionView{detail: s.Locker.State + "; protection unconfirmed"}
@@ -87,32 +105,34 @@ func (d *Controller) sessionAction(action string) sessionActionView {
 		return sessionActionView{detail: "unavailable: policy handshake pending"}
 	}
 	if s.Power.State != "ready" {
-		return sessionActionView{detail: s.Power.State + "; refresh provider"}
-	}
-	for _, c := range s.Power.Capabilities {
-		if c.Action != action {
-			continue
-		}
-		if s.Power.Provider == "portable" && c.Permission == "unknown" {
-			return sessionActionView{allowed: true, detail: "authorization unknown; request-capable"}
-		}
-		if c.Permission == "yes" {
-			return sessionActionView{allowed: true, detail: "available"}
-		}
-		switch c.Permission {
-		case "no":
-			return sessionActionView{detail: "denied"}
-		case "challenge":
-			return sessionActionView{detail: "authentication required"}
-		case "inhibited", "inhibitor-blocked", "challenge-inhibitor-blocked":
-			return sessionActionView{detail: "inhibited (" + c.Permission + ")"}
-		case "na":
-			return sessionActionView{detail: "unavailable"}
+		// The last request outcome is shared across actions. Only a
+		// fresh probe can speak for each action independently.
+		switch s.Power.State {
+		case "unavailable", "failed":
+			return sessionActionView{detail: s.Power.State + ". Probe power again."}
 		default:
-			return sessionActionView{detail: "unknown; request refused"}
+			return sessionActionView{detail: "probe power to check permission"}
 		}
 	}
-	return sessionActionView{detail: "unknown; request refused"}
+	permission, allowed := s.Power.RequestPermission(action)
+	if allowed {
+		if permission == "unknown" {
+			return sessionActionView{allowed: true, detail: "authorization unknown, can request"}
+		}
+		return sessionActionView{allowed: true, detail: "available"}
+	}
+	switch permission {
+	case "no":
+		return sessionActionView{detail: "denied"}
+	case "challenge":
+		return sessionActionView{detail: "authentication required"}
+	case "inhibited", "inhibitor-blocked", "challenge-inhibitor-blocked":
+		return sessionActionView{detail: "inhibited (" + permission + ")"}
+	case "na":
+		return sessionActionView{detail: "unavailable"}
+	default:
+		return sessionActionView{detail: "unknown; request refused"}
+	}
 }
 
 func (d *Controller) sessionProviderRows() []string {
@@ -122,10 +142,27 @@ func (d *Controller) sessionProviderRows() []string {
 	}
 	rows := []string{fmt.Sprintf("Power: saved %v; live %s", d.saved["session_power"], provider)}
 	for _, action := range []string{"poweroff", "reboot", "suspend", "lock"} {
-		rows = append(rows, title(action)+": "+d.sessionAction(action).detail)
+		rows = append(rows, title(action)+": "+sessionPanelActionDetail(d.sessionAction(action).detail))
 	}
 	return rows
 }
+
+// Preserve full provider reasons outside the fixed-width UI projection.
+func sessionPanelActionDetail(detail string) string {
+	switch detail {
+	case "unavailable: session owner unobserved":
+		return "session owner unavailable"
+	case "unavailable: policy handshake pending":
+		return "waiting for settings confirmation"
+	case "Refresh before retry; protection unconfirmed":
+		return "Refresh first, protection unconfirmed"
+	case "inhibited (challenge-inhibitor-blocked)":
+		return "inhibited, authentication required"
+	default:
+		return detail
+	}
+}
+
 func (d *Controller) sessionControlsIdentity() string {
 	text := ""
 	for _, action := range []string{"lock", "poweroff", "reboot"} {
@@ -157,9 +194,13 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 				command = "SendToModule FvwmDesktop confirm " + action
 			}
 		}
-		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + view.detail), command})
+		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + sessionPanelActionDetail(view.detail)), command})
 	}
-	menu.AddMessage(desktopsettings.MenuMessage("Probe power provider"), "SendToModule FvwmDesktop session-power-probe")
+	probe := "Greyed"
+	if d.session.snapshot != nil {
+		probe = "SendToModule FvwmDesktop session-power-probe"
+	}
+	menu.AddMessage(desktopsettings.MenuMessage("Probe power provider"), probe)
 	menu.AddMessage(desktopsettings.MenuMessage("Log out..."), "SendToModule FvwmDesktop confirm logout")
 	menu.AddMessage(desktopsettings.MenuMessage("Restart FVWM"), "Restart")
 	return menu

@@ -13,7 +13,7 @@
 #  include <stdlib.h>
 #endif
 
-#if defined (HAVE_MALLOC_H) && !defined (__FreeBSD__) && !defined (__OpenBSD__) && !defined(__NetBSD__)
+#ifdef HAVE_MALLOC_H
 #  include <malloc.h>
 #endif
 #ifdef HAVE_FCNTL_H
@@ -64,17 +64,12 @@
 #define SUPPRESS_UNUSED_VAR_WARNING(x) \
 do { void *p; p = (void *)&x; (void)p; } while (0);
 
-#ifdef HOST_MACOS
-#undef HAVE_STRLCAT
-#undef HAVE_STRLCPY
-#else
 #ifndef HAVE_STRLCAT
 #   include "libs/strlcat.h"
 #endif
 
 #ifndef HAVE_STRLCPY
 #   include "libs/strlcpy.h"
-#endif
 #endif
 
 #ifndef HAVE_ASPRINTF

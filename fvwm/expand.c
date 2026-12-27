@@ -1370,6 +1370,13 @@ char *expand_vars(
 	const char *string = NULL;
 	Bool is_string = False;
 	FvwmWindow *fw = exc->w.fw;
+#ifdef AETHER_DESKTOP_IPC
+	/* The pre-display module check only submits literal commands.
+	 * Even command names pass through this function. Leave the X
+	 * pointer query and expansion rules intact once connected. */
+	if (dpy == NULL && strchr(input, '$') == NULL)
+		return fxstrdup(input);
+#endif
 	struct monitor	*mon = fw ? fw->m : monitor_get_current();
 	char *args_string = (pc) ? pc->all_pos_args_string : NULL;
 

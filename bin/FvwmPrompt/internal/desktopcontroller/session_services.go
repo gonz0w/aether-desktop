@@ -18,7 +18,20 @@ import (
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 )
 
+type noticeTarget struct {
+	session, server string
+	id              uint32
+}
+
+func (s *sessionControl) noticeTarget() noticeTarget {
+	if s.snapshot == nil || s.lastNotification == 0 {
+		return noticeTarget{}
+	}
+	return noticeTarget{s.snapshot.Generation, s.snapshot.Items[3].Operation, s.lastNotification}
+}
+
 type sessionView struct {
+	notice       noticeTarget
 	token, frame string
 	projection   string
 	deadline     time.Time
@@ -37,6 +50,7 @@ type sessionControl struct {
 	work             *sessionWork
 	configure        bool
 	ownerSeen        bool
+	lockUnconfirmed  bool
 	message          string
 	lastNotification uint32
 	logout           *sessionLogout
@@ -97,6 +111,7 @@ func (d *Controller) applySessionPolicy() {
 	d.session.configure = true
 	if os.Getenv(sessionservice.SocketEnvironment) == "" {
 		d.session.snapshot = nil
+		d.session.lastNotification = 0
 		d.session.message = "Preferences saved; live session owner unavailable."
 		if d.session.view != nil {
 			d.showSession()
@@ -130,6 +145,12 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 		}
 	}
 	switch verb {
+	case "lock":
+		// A previously observed child may already have exited. Leave
+		// duplicate detection to the owner when the reply was coherent.
+		if d.session.lockUnconfirmed {
+			return errors.New("Lock unavailable; refresh the session before retrying")
+		}
 	case "poweroff", "reboot":
 		if !d.sessionAction(verb).allowed {
 			return errors.New("Power capability is unavailable; refresh the provider")
@@ -141,10 +162,10 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 			d.session.message = "Do not disturb: notification suppressed."
 			return nil
 		}
-		request.Summary = "FVWM-X notification test"
+		request.Summary = "Aether Desktop notification test"
 		request.Body = "The existing notification server received this test."
 	case "notify-failure":
-		request.Summary = "FVWM-X desktop service"
+		request.Summary = "Aether Desktop service"
 		request.Body = "A desktop service request failed. Open Session and services to inspect readiness."
 	case "close":
 		if d.session.lastNotification == 0 {
@@ -161,7 +182,7 @@ func (d *Controller) startSessionRequest(verb string, record *operation) error {
 		return errors.New("Desktop service is busy; no session request was sent")
 	}
 	d.session.work = &sessionWork{verb: verb, config: cfg, record: record}
-	d.session.message = "Session request pending; readiness is unconfirmed."
+	d.session.message = "Session request pending. Please wait."
 	d.showSession()
 	return nil
 }
@@ -174,6 +195,9 @@ func (d *Controller) finishSessionRequest(result job) {
 	reply, ok := result.result.(sessionservice.Reply)
 	valid := ok && reply.Version == sessionservice.Version && reply.Status.Validate() == nil
 	if valid {
+		// Only a full owner reply refreshes the locker. Clipboard discovery
+		// also calls adoptSession, but advances just the cached token.
+		d.session.lockUnconfirmed = false
 		d.adoptSession(reply.Status)
 	}
 	failed := result.err != nil || !valid || reply.Error != ""
@@ -188,6 +212,7 @@ func (d *Controller) finishSessionRequest(result job) {
 			// session-bus death. Retain that independent inventory/ID lease.
 			if s := d.session.snapshot; s != nil {
 				if work.verb == "lock" {
+					d.session.lockUnconfirmed = true
 					s.Locker.Detail = "Locker request outcome unconfirmed; refresh before retry."
 				} else {
 					s.Power.State = "outcome-unconfirmed"
@@ -203,15 +228,15 @@ func (d *Controller) finishSessionRequest(result job) {
 				d.sessionSettingsChanged(false)
 			}
 		}
-		d.session.message = "Session request unavailable; desktop and applications remain running."
+		d.session.message = "Session request unavailable. Apps still run."
 		if sessionPowerWork(work.verb) {
-			d.session.message = "Provider request outcome unconfirmed; no fallback or replay. Refresh status."
+			d.session.message = "Provider outcome unknown. No retry."
 			if !uncertain {
-				d.session.message = "Provider request " + shortSessionText(reply.Outcome, 32) + ". Refresh status."
+				d.session.message = "Provider request: " + shortSessionText(reply.Outcome, 28)
 			}
 		}
 		if work.verb == "configure" {
-			d.session.message = "Preferences saved; live application unavailable. Refresh to retry."
+			d.session.message = "Saved. Live changes unconfirmed. Refresh."
 		}
 		if work.verb == "notify" || work.verb == "notify-failure" {
 			fallback = "Notification unavailable; this local notice is the fallback."
@@ -269,7 +294,7 @@ func (d *Controller) finishSessionRequest(result job) {
 	if valid && d.session.configure && (work.verb != "configure" || work.config != d.requestedSessionConfig()) {
 		d.session.configure = false
 		if err := d.startSessionRequest("configure", nil); err != nil {
-			d.session.message = "Preferences saved; live application unavailable. Refresh to retry."
+			d.session.message = "Saved. Live changes unconfirmed. Refresh."
 		} else {
 			// The pending panel is already reconciled. A NeverFocus fallback
 			// must follow it so the panel cannot cover the new notice.
@@ -293,7 +318,7 @@ func (d *Controller) startSessionPanel() error {
 	d.emit("Style SlateSessionPanelForm FPGrabFocus, FPReleaseFocus")
 	if d.session.work == nil {
 		if err := d.startSessionRequest("status", nil); err != nil {
-			d.session.message = "Session owner unavailable; desktop remains usable."
+			d.session.message = "Session owner unavailable. Apps keep running."
 		} else {
 			return d.fatal // startSessionRequest published the pending view.
 		}
@@ -316,8 +341,8 @@ func (d *Controller) showSession() error {
 		// diagnostic context remains in the bounded status observation.
 		lines = append(lines, "Line left", "Text "+quote(sessionPanelText(s)))
 	}
-	add("Owned services; independent apps are observed.")
 	if s := d.session.snapshot; s != nil {
+		add("Owned services; independent apps are observed.")
 		names := []string{"Window manager", "Autostart scan", "Session bus", "Notifications", "Applications"}
 		for i, item := range s.Items {
 			row := names[i] + ": " + item.State + " / " + item.Ownership
@@ -330,7 +355,11 @@ func (d *Controller) showSession() error {
 		add(fmt.Sprintf("Notifications: saved %v; live %s", d.saved["session_notifications"], s.Config.Notifications))
 		add(fmt.Sprintf("Do not disturb: saved %v; live %t", d.saved["notification_dnd"], s.Config.DND))
 	} else {
-		add("No session owner (direct/external login).")
+		if d.sessionOwnerExpected() {
+			add("Session owner unavailable. Refresh to retry.")
+		} else {
+			add("No session owner (direct/external login).")
+		}
 		add("Saved bus: " + fmt.Sprint(d.saved["session_bus"]) + " (next login)")
 		add(fmt.Sprintf("Notifications: saved %v; live unavailable", d.saved["session_notifications"]))
 		add(fmt.Sprintf("Do not disturb: saved %v; live unavailable", d.saved["notification_dnd"]))
@@ -342,25 +371,26 @@ func (d *Controller) showSession() error {
 		add(d.session.message)
 	}
 	if l := d.session.logout; l != nil {
-		add("Logout: " + l.message)
+		add("Logout: " + l.panelMessage())
 	}
 	add("Cancel cannot restore already closed apps.")
 	active, handoff := d.logoutActive(), false
 	if d.session.logout != nil {
 		handoff = d.session.logout.handoff
 	}
-	projection := strings.Join(lines, "\n") + fmt.Sprintf("\ncontrols:%t:%t:%t:%s", d.session.lastNotification != 0, active, handoff, d.sessionControlsIdentity())
-	if v.projection == projection {
+	notice := d.session.noticeTarget()
+	projection := strings.Join(lines, "\n") + fmt.Sprintf("\ncontrols:%t:%t:%s", active, handoff, d.sessionControlsIdentity())
+	if v.projection == projection && v.notice == notice {
 		return d.fatal
 	}
 	// Exactly one Form alias belongs to this view. Retire it on a changed
 	// projection, and retain it across identical polling observations so
 	// native focus and in-flight input cannot churn every500milliseconds.
-	v.projection, v.frame = projection, newID(8)
+	v.projection, v.frame, v.notice = projection, newID(8), notice
 	prefix := "SendToModule FvwmDesktop session-control " + d.instance + " " + v.token + " " + v.frame + " "
 	lines = append(lines, "Line expand", `Button quit "Close" ^[`, "Command "+prefix+"close", `Button continue "Refresh" F5`, "Command "+prefix+"refresh", `Button continue "Settings" F2`, "Command "+prefix+"settings")
 	lines = append(lines, "Line expand", `Button continue "Test notification" F6`, "Command "+prefix+"test")
-	if d.session.lastNotification != 0 {
+	if notice.id != 0 {
 		lines = append(lines, `Button continue "Close own notice" F7`, "Command "+prefix+"close-notification")
 	}
 	lines = append(lines, "Line expand")
@@ -371,7 +401,9 @@ func (d *Controller) showSession() error {
 	} else {
 		lines = append(lines, `Button continue "Log out..." F3`, "Command "+prefix+"logout")
 	}
-	lines = append(lines, "Line expand", `Button continue "Probe power" F8`, "Command "+prefix+"power-reprobe")
+	if d.session.snapshot != nil {
+		lines = append(lines, "Line expand", `Button continue "Probe power" F8`, "Command "+prefix+"power-reprobe")
+	}
 	for _, action := range []string{"lock", "poweroff", "reboot"} {
 		if d.sessionAction(action).allowed {
 			lines = append(lines, "Button continue "+quote(title(action)), "Command "+prefix+action)
@@ -412,11 +444,19 @@ func (d *Controller) sessionPanelControl(argument string) error {
 	case "settings":
 		return d.editSettings("group:session", false, nil)
 	case "refresh":
-		d.session.configure = true
+		verb := "reprobe"
 		if d.session.snapshot == nil {
-			return d.startSessionRequest("status", nil)
+			verb = "status"
 		}
-		return d.startSessionRequest("reprobe", nil)
+		// Admission publishes the pending panel synchronously. On refusal
+		// keep only policy work that already belonged to a prior request.
+		pending := d.session.configure
+		d.session.configure = true
+		if err := d.startSessionRequest(verb, nil); err != nil {
+			d.session.configure = pending
+			return err
+		}
+		return nil
 	case "power-reprobe":
 		return d.startSessionRequest("power-probe", nil)
 	case "poweroff", "reboot":
@@ -435,6 +475,10 @@ func (d *Controller) sessionPanelControl(argument string) error {
 			return d.fatal
 		}
 	case "close-notification":
+		// A new result may arrive before the panel has been redrawn.
+		if v.notice.id == 0 || v.notice != d.session.noticeTarget() {
+			return errors.New("Session panel is stale; reopen it")
+		}
 		return d.startSessionRequest("close", nil)
 	case "logout":
 		return d.handle("confirm", "logout")
@@ -504,18 +548,9 @@ func (d *Controller) startSessionOperation(target string, request values) values
 	if target == "logout" && d.logoutActive() || target != "logout" && d.session.work != nil {
 		return failure("operation_busy")
 	}
-	if len(d.operations) >= 16 {
-		index := -1
-		for i, r := range d.operations {
-			if !r.finished.IsZero() {
-				index = i
-				break
-			}
-		}
-		if index < 0 {
-			return failure("operation_limit")
-		}
-		d.operations = append(d.operations[:index], d.operations[index+1:]...)
+	slot := d.operationSlot()
+	if slot < 0 {
+		return failure("operation_limit")
 	}
 	r := &operation{id: newID(16), generation: newID(16), target: target, state: "accepted", application: "not-submitted"}
 	var err error
@@ -534,8 +569,8 @@ func (d *Controller) startSessionOperation(target string, request values) values
 	if err != nil {
 		return failure("operation_unavailable")
 	}
-	d.operations = append(d.operations, r)
-	return success(values{"owner": "FvwmDesktop", "provider": d.instance, "operation": d.operationSnapshot(r, false), "disconnect": "continue"})
+	d.retainOperation(slot, r)
+	return d.operationReply(r)
 }
 func (d *Controller) sessionRequest(r values) values {
 	op := stringAt(r, "operation")

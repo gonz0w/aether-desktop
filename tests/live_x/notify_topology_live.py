@@ -124,7 +124,7 @@ class Topology:
             if not all(self.contains(area, self.rect(popup_windows[i])) for i in ids):
                 return None
             if center is not None:
-                if n.named('FVWM-X notifications') != center:
+                if n.named('Aether Desktop notifications') != center:
                     return None
                 frame_window = self.managed_frame(center)
                 if frame_window is None:
@@ -224,7 +224,7 @@ def run(options):
         popup = native.popup(identifier)
         native.command('SendToModule FvwmNotify Focus')
         center = wait_for_predicate('managed keyboard center',
-            lambda: native.named('FVWM-X notifications'),
+            lambda: native.named('Aether Desktop notifications'),
             time.monotonic() + 5, process=native.process)
         initial = topology.settled('initial-primary', 'DUMMY0', 4,
             [identifier], center)
@@ -317,7 +317,7 @@ def run(options):
             native.popup(identifier)
             native.command('SendToModule FvwmNotify Focus')
             center = wait_for_predicate('theme keyboard center',
-                lambda: native.named('FVWM-X notifications'),
+                lambda: native.named('Aether Desktop notifications'),
                 time.monotonic() + 5, process=native.process)
             sample = topology.settled(profile + '-2x', 'DUMMY1', 8,
                 [identifier], center)

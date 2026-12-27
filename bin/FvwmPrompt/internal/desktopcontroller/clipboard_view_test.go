@@ -21,13 +21,13 @@ import (
 
 func clipboardViewCapabilities(t *testing.T) clipboard.Capabilities {
 	t.Helper()
-	limits, err := clipboard.DefaultTextLimits(4096)
+	limits, err := clipboard.DefaultCaptureLimits(4096)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return clipboard.Capabilities{Version: clipboard.MetadataVersion, State: "ready", Reason: "ready", Epoch: 19,
 		Mode: clipboard.Unlocked, Limits: &limits, SupportedActions: clipboard.MetadataActions,
-		ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: "UTF8_STRING", XlibReplyMax: 32768}
+		ProcessPrepared: true, RequiredStorage: "native-locked-closed", Format: clipboard.CaptureFormats, XlibReplyMax: 32768}
 }
 
 func clipboardViewPage() clipboard.Page {
@@ -269,7 +269,7 @@ func TestClipboardViewRefusalLateCompletionAndClearConfirmation(t *testing.T) {
 	d, commands := fixture(t)
 	view := clipboardReadyView(t, d)
 	initial := view.token
-	if err := d.clipboardControl(initial + " clear"); err != nil || !view.confirm || view.token == initial || d.clipboardView.work != nil {
+	if err := d.clipboardControl(initial + " clear " + clipboardFocusPacket(2, 0)); err != nil || !view.confirm || view.token == initial || d.clipboardView.work != nil {
 		t.Fatal("clear did not require a fresh explicit confirmation", err)
 	}
 	if err := d.clipboardControl(initial + " confirm-clear"); err == nil || d.clipboardView.work != nil {
@@ -314,11 +314,11 @@ func TestClipboardViewRefusalLateCompletionAndClearConfirmation(t *testing.T) {
 	}
 }
 
-func TestClipboardViewOnlyPresentsNumericMetadataAndAvailability(t *testing.T) {
+func TestClipboardViewOnlyPresentsMetadataAndAvailability(t *testing.T) {
 	d, commands := fixture(t)
 	view := clipboardReadyView(t, d)
 	text := strings.Join(*commands, "\n")
-	for _, want := range []string{"History metadata", "List history 72 8", "ListVersioned", "Item 101; representation 1; 12 bytes; unpinned", "clipboard-control", "Pin focused (F3)"} {
+	for _, want := range []string{"History metadata", "List history 72 8", "ListVersioned", "Item 101, Text, 12 bytes, unpinned", "clipboard-control", "Pin focused (F3)"} {
 		if !strings.Contains(text, want) {
 			t.Fatal("missing usable metadata UI", want, text)
 		}
@@ -446,7 +446,7 @@ func TestClipboardViewReadOnlyLifecycleAndBoundedAdmission(t *testing.T) {
 }
 
 func TestClipboardMetadataRejectsMalformedRepliesAndCancelledRead(t *testing.T) {
-	for _, malformed := range []string{"session", "capabilities", "page-epoch", "page-size"} {
+	for _, malformed := range []string{"session", "capabilities", "page-epoch", "duplicate-ref", "page-size"} {
 		t.Run(malformed, func(t *testing.T) {
 			calls := 0
 			next := clipboardReplySequence(t)
@@ -467,6 +467,8 @@ func TestClipboardMetadataRejectsMalformedRepliesAndCancelledRead(t *testing.T) 
 					page := clipboardViewPage()
 					if malformed == "page-epoch" {
 						page.Epoch++
+					} else if malformed == "duplicate-ref" {
+						page.Items[1].Ref = page.Items[0].Ref
 					} else if malformed == "page-size" {
 						for len(page.Items) <= clipboard.MaxPage {
 							page.Items = append(page.Items, page.Items[0])
@@ -499,7 +501,7 @@ func TestClipboardClearCapturesDisplayedEpochAndRetiresConfirmation(t *testing.T
 	view := clipboardReadyView(t, d)
 	initial, page, caps := view.token, *view.page, *view.caps
 	*commands = nil
-	if err := d.clipboardControl(initial + " clear"); err != nil {
+	if err := d.clipboardControl(initial + " clear " + clipboardFocusPacket(2, 0)); err != nil {
 		t.Fatal(err)
 	}
 	confirmation := view.token
@@ -536,7 +538,7 @@ func TestClipboardClearCapturesDisplayedEpochAndRetiresConfirmation(t *testing.T
 }
 
 func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) {
-	for _, mode := range []string{"unchanged-token", "changed-session", "inconsistent-token", "refresh-failed"} {
+	for _, mode := range []string{"unchanged-token", "changed-session", "inconsistent-token", "locked-success", "refresh-failed"} {
 		t.Run(mode, func(t *testing.T) {
 			next := clipboardReplySequence(t)
 			calls, mutations := 0, 0
@@ -566,6 +568,9 @@ func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) 
 					mutations++
 					reply.Outcome = "applied"
 					reply.Clipboard = &clipboard.Reply{Sequence: 7, Ref: clipboard.Ref{Epoch: 19}, Mode: clipboard.Unlocked}
+					if mode == "locked-success" {
+						reply.Clipboard.Mode = clipboard.Locked
+					}
 				default:
 					if message.Verb != "status" {
 						t.Fatal("unexpected follow-up", message)
@@ -583,9 +588,591 @@ func TestClipboardMetadataFencesChangedReplyAndKeepsAppliedAction(t *testing.T) 
 				if mutations != 1 || calls != 4 || result.action == nil || result.action.Result != clipboard.OK {
 					t.Fatal("lost applied result or replayed mutation", result, calls, mutations)
 				}
+			} else if mode == "locked-success" {
+				if mutations != 1 || calls != 3 || result.action != nil {
+					t.Fatal("locked success accepted or replayed", calls, mutations)
+				}
 			} else if mutations != 0 || calls != 2 {
 				t.Fatal("invalid observation admitted mutation", calls, mutations)
 			}
 		})
+	}
+}
+
+func TestClipboardHistoryFormatRows(t *testing.T) {
+	d, commands := fixture(t)
+	view := clipboardReadyView(t, d)
+	for i, name := range []string{"Text", "PNG", "Text + PNG", "URIs", "Text + URIs", "PNG + URIs", "Text + PNG + URIs"} {
+		*commands = nil
+		item := &view.page.Items[0]
+		item.Representation = uint64(i + 1)
+		item.Ref.Item = ^uint64(0)
+		item.Length = 32768
+		d.showClipboardView()
+		want := "Item 18446744073709551615, " + name + ", 32768 bytes, unpinned"
+		text := strings.Join(*commands, "\n")
+		if len(want) > 72 || !strings.Contains(text, want) || !strings.Contains(text, "Item 102, Text, 24 bytes, pinned") {
+			t.Fatalf("format %d: missing or oversized row %q in %s", i+1, want, text)
+		}
+	}
+}
+
+func TestClipboardSingleByteLabel(t *testing.T) {
+	item := clipboardViewPage().Items[0]
+	item.Length = 1
+	if got := clipboardItemLabel(item); got != "Item 101, Text, 1 byte, unpinned" {
+		t.Fatal(got)
+	}
+}
+
+func TestClipboardSlotRanges(t *testing.T) {
+	caps := clipboardViewCapabilities(t)
+	page := clipboardViewPage()
+	check := func(want string) {
+		t.Helper()
+		if got := clipboardMetadataMessage(clipboardMetadataResult{caps: &caps, page: &page}); got != want {
+			t.Fatalf("got %q, want %q", got, want)
+		}
+	}
+	check("Slots 1-16 of 32. 2 items on this page.")
+	page.Items = nil
+	check("Slots 1-16 of 32. No items here. F2 for more slots.")
+	page.Offset, page.Next, page.Complete = 16, 32, true
+	check("Slots 17-32 of 32. No items here.")
+	page.Slots, page.Next = 17, 17
+	page.Items = []clipboard.Descriptor{{Slot: 16}}
+	check("Slot 17 of 17. 1 item on this page.")
+}
+
+func TestClipboardRefreshAfterOwnerShrinksToOffset(t *testing.T) {
+	caps, page := clipboardViewCapabilities(t), clipboardViewPage()
+	next := clipboardReplySequence(t)
+	request := func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+		reply := next(m)
+		switch m.Verb {
+		case "clipboard-status":
+			reply.ClipboardCapabilities = &caps
+		case "clipboard-list":
+			if m.ClipboardPage.Offset != 0 {
+				t.Fatalf("requested past last slot: %d", m.ClipboardPage.Offset)
+			}
+			reply.ClipboardPage = &page
+		}
+		return reply, nil
+	}
+	result, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{offset: 32})
+	if err != nil || result.page == nil || result.page.Offset != 0 {
+		t.Fatal(result, err)
+	}
+	// A valid page in isolation can still describe a different capacity.
+	page.Slots = 48
+	next = clipboardReplySequence(t)
+	if got, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{}); err == nil || got.page != nil {
+		t.Fatal("accepted mismatched slot count", got, err)
+	}
+
+	page.Slots = 32
+	caps.Limits.PerItem, caps.Limits.Total = 16, 512
+	next = clipboardReplySequence(t)
+	if got, err := runClipboardMetadata(context.Background(), request, clipboardMetadataWork{}); err == nil || got.page != nil {
+		t.Fatal("accepted item over configured byte limit", got, err)
+	}
+
+}
+
+func TestClipboardFilterCycle(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.page.Items[1].Representation = clipboard.FormatPNG | clipboard.FormatURI
+	original := append([]clipboard.Descriptor(nil), v.page.Items...)
+	d.showClipboardView()
+	for _, tc := range []struct {
+		name string
+		want uint64
+	}{
+		{"Text", 101}, {"PNG", 102}, {"URIs", 102}, {"Pinned", 102}, {"All", 0},
+	} {
+		old := v.token
+		*commands = nil
+		if err := d.clipboardControl(old + " filter " + clipboardFocusPacket(len(v.rows()), 0)); err != nil {
+			t.Fatal(err)
+		}
+		text := strings.Join(*commands, "\n")
+		if old == v.token || d.clipboardView.work != nil || !reflect.DeepEqual(v.page.Items, original) || !strings.Contains(text, "Cycle filter (F6)") {
+			t.Fatal("filter did not replace only the view", tc.name)
+		}
+		if err := d.clipboardControl(old + " remove " + clipboardFocusPacket(1, 0)); err == nil {
+			t.Fatal("stale action accepted")
+		}
+		if tc.want == 0 {
+			if len(v.rows()) != 2 || !strings.Contains(text, "Clear history (F9)") || strings.Contains(text, "Show all (F7)") {
+				t.Fatal(text)
+			}
+			continue
+		}
+		if len(v.rows()) != 1 || v.rows()[0].Ref.Item != tc.want || strings.Count(text, "ListItem off") != 1 ||
+			!strings.Contains(text, tc.name+" filter. 1 of 2 items shown.") ||
+			!strings.Contains(text, "Show all (F7)") || strings.Contains(text, "Clear history (F9)") {
+			t.Fatal(tc.name, text)
+		}
+		if err := d.clipboardControl(v.token + " clear"); err == nil || v.confirm {
+			t.Fatal("clear admitted on filtered view")
+		}
+	}
+}
+
+func TestClipboardFilteredExactAction(t *testing.T) {
+	for _, verb := range []string{"pin", "unpin", "remove"} {
+		t.Run(verb, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			v.filter = historyPinned
+			*commands = nil
+			d.showClipboardView()
+			if !strings.Contains(strings.Join(*commands, "\n"), " "+verb+" x$(history:Base64)") {
+				t.Fatal("missing filtered action")
+			}
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(2, 1)); err == nil {
+				t.Fatal("hidden index admitted")
+			}
+			want := v.page.Items[1].Ref
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(1, 0)); err != nil {
+				t.Fatal(err)
+			}
+			w := d.clipboardView.work
+			if w == nil || w.action == nil || w.action.Ref != want {
+				t.Fatal("action used unfiltered index", w)
+			}
+			d.closeClipboardView()
+		})
+	}
+}
+
+func TestClipboardFilterNoMatchesAndRecovery(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	token := v.token
+	for _, bad := range []string{"filter", "filter xBAD", "show-all " + clipboardFocusPacket(2, 0)} {
+		if err := d.clipboardControl(token + " " + bad); err == nil || v.token != token {
+			t.Fatal("accepted", bad)
+		}
+	}
+	for i := 0; i < 2; i++ {
+		*commands = nil
+		if err := d.clipboardControl(v.token + " filter " + clipboardFocusPacket(2, 1)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	text := strings.Join(*commands, "\n")
+	for _, label := range []string{"PNG filter. 0 of 2 items shown.", "Next page (F2)", "Show all (F7)", " show-all"} {
+		if !strings.Contains(text, label) {
+			t.Fatal(label, text)
+		}
+	}
+	for _, bad := range []string{"ListItem off", " focused (", "Clear history", "$(history:Base64)"} {
+		if strings.Contains(text, bad) {
+			t.Fatal(bad, text)
+		}
+	}
+	if err := d.clipboardControl(v.token + " show-all " + clipboardFocusPacket(2, 0)); err == nil {
+		t.Fatal("accepted unexpected focus")
+	}
+	*commands = nil
+	if err := d.clipboardControl(v.token + " show-all"); err != nil || !strings.Contains(strings.Join(*commands, "\n"), "ListFocus 2") {
+		t.Fatal("focus lost after reset", err)
+	}
+}
+
+func TestClipboardFilterSurvivesPageAndRefresh(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.filter = historyPinned
+	d.showClipboardView()
+	caps := clipboardViewCapabilities(t)
+	next := clipboardReplySequence(t)
+	d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+		r := next(m)
+		switch m.Verb {
+		case "clipboard-status":
+			r.ClipboardCapabilities = &caps
+		case "clipboard-list":
+			p := clipboardViewPage()
+			if m.ClipboardPage.Offset == 16 {
+				p.Offset, p.Next, p.Complete = 16, 32, true
+				p.Items = nil
+			}
+			r.ClipboardPage = &p
+		}
+		return r, nil
+	}
+	for _, verb := range []string{"next", "refresh", "previous"} {
+		if err := d.clipboardControl(v.token + " " + verb); err != nil {
+			t.Fatal(err)
+		}
+		if err := d.clipboardControl(v.token + " filter"); err == nil {
+			t.Fatal("filter while pending")
+		}
+		*commands = nil
+		finishClipboardQueued(t, d)
+		if v.filter != historyPinned || !strings.Contains(strings.Join(*commands, "\n"), "Pinned filter.") {
+			t.Fatal(verb, v.message)
+		}
+		if (verb == "previous") != (len(v.rows()) == 1) {
+			t.Fatal(verb, v.rows())
+		}
+	}
+}
+
+func TestClipboardHistoryLimitsReadOnly(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.filter = historyText
+	v.caps.Limits.PerItem = 4096
+	v.caps.Limits.Total = 8192
+	v.caps.Limits.Lifetime = 1234
+	d.showClipboardView()
+	initial := v.token
+	if !strings.Contains(strings.Join(*commands, "\n"), initial+" limits x$(history:Base64)") {
+		t.Fatal("missing focused limits callback")
+	}
+	if err := d.clipboardControl(initial + " limits xBAD"); err == nil {
+		t.Fatal("accepted bad focus")
+	}
+	*commands = nil
+	if err := d.clipboardControl(initial + " limits " + clipboardFocusPacket(2, 1)); err != nil {
+		t.Fatal(err)
+	}
+	text := strings.Join(*commands, "\n")
+	for _, line := range []string{"History slots: 32", "Bytes per item across all formats: 4096", "Total payload bytes: 8192", "Maximum retention window: 1234 milliseconds", "Pinned items still expire.", "Back (Esc)"} {
+		if !strings.Contains(text, line) {
+			t.Fatal(line, text)
+		}
+	}
+	if strings.Contains(text, "ListItem") || strings.Count(text, ": Button ") != 1 || v.token == initial {
+		t.Fatal(text)
+	}
+	token := v.token
+	for _, bad := range []string{"back extra", "refresh", "clear", "confirm-clear", "filter", "remove " + clipboardFocusPacket(2, 0)} {
+		if err := d.clipboardControl(token + " " + bad); err == nil || d.clipboardView.work != nil || v.token != token {
+			t.Fatal(bad)
+		}
+	}
+	*commands = nil
+	if err := d.clipboardControl(token + " back"); err != nil || v.filter != historyText || !strings.Contains(strings.Join(*commands, "\n"), "ListFocus 2") || d.clipboardView.work != nil {
+		t.Fatal("lost original filtered row", err)
+	}
+	if err := d.clipboardControl(token + " back"); err == nil {
+		t.Fatal("accepted stale back")
+	}
+}
+
+func TestClipboardHistoryLimitsEmptyAndUnavailable(t *testing.T) {
+	d, commands := fixture(t)
+	v := clipboardReadyView(t, d)
+	v.page.Items = nil
+	*commands = nil
+	d.showClipboardView()
+	if !strings.Contains(strings.Join(*commands, "\n"), v.token+" limits\n") {
+		t.Fatal("empty page needs a focus-free callback")
+	}
+	if err := d.clipboardControl(v.token + " limits"); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.clipboardControl(v.token + " back"); err != nil {
+		t.Fatal(err)
+	}
+	v.caps.Limits = nil
+	if err := d.clipboardControl(v.token + " limits"); err == nil {
+		t.Fatal("missing limits accepted")
+	}
+	v.page = nil
+	for _, state := range []string{"blocked", "disabled", "unavailable"} {
+		v.caps.State = state
+		*commands = nil
+		d.showClipboardView()
+		if err := d.clipboardControl(v.token + " limits"); err == nil || strings.Contains(strings.Join(*commands, "\n"), "History limits") {
+			t.Fatal(state)
+		}
+	}
+}
+
+func TestClipboardHistoryWindowUnits(t *testing.T) {
+	for ms, want := range map[uint64]string{1: "1 millisecond", 1000: "1 second", 90000: "90 seconds", 60000: "1 minute", 600000: "10 minutes", ^uint64(0): "18446744073709551615 milliseconds"} {
+		if got := historyWindow(ms); got != want {
+			t.Fatal(ms, got)
+		}
+	}
+}
+
+func TestClipboardHistoryFocusAfterRefreshOrCancel(t *testing.T) {
+	for _, mode := range []string{"refresh", "filtered", "moved", "reused-slot", "cancel-clear"} {
+		t.Run(mode, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			want := v.page.Items[1].Ref
+			if mode == "filtered" {
+				v.filter = historyPinned
+				d.showClipboardView()
+			}
+			verb := "refresh"
+			if mode == "cancel-clear" {
+				verb = "clear"
+			}
+			initial := v.token
+			for _, suffix := range []string{"", " xBAD", " " + clipboardFocusPacket(2, 2)} {
+				if err := d.clipboardControl(initial + " " + verb + suffix); err == nil || v.token != initial || v.confirm || d.clipboardView.work != nil {
+					t.Fatal("invalid focus admitted", suffix)
+				}
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), initial+" "+verb+" x$(history:Base64)") {
+				t.Fatal("callback lost the list focus")
+			}
+			next := clipboardReplySequence(t)
+			d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				r := next(m)
+				switch m.Verb {
+				case "status":
+				case "clipboard-status":
+					caps := clipboardViewCapabilities(t)
+					r.ClipboardCapabilities = &caps
+				case "clipboard-list":
+					p := clipboardViewPage()
+					if mode == "moved" {
+						first := p.Items[0]
+						first.Slot = 1
+						first.Ref.Item = 103
+						p.Items = append([]clipboard.Descriptor{first}, p.Items...)
+					}
+					if mode == "reused-slot" {
+						p.Items[1].Ref.Generation++
+					}
+					r.ClipboardPage = &p
+				default:
+					t.Fatal("unexpected mutation", m.Verb)
+				}
+				return r, nil
+			}
+			rows := len(v.rows())
+			if err := d.clipboardControl(initial + " " + verb + " " + clipboardFocusPacket(rows, rows-1)); err != nil {
+				t.Fatal(err)
+			}
+			*commands = nil
+			if mode == "cancel-clear" {
+				if !v.confirm || d.clipboardView.work != nil {
+					t.Fatal("clear bypassed confirmation")
+				}
+				if err := d.clipboardControl(v.token + " cancel-clear"); err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				if d.clipboardView.work.focus != want {
+					t.Fatal("queued wrong item")
+				}
+				finishClipboardQueued(t, d)
+			}
+			focus := "ListFocus 2"
+			if mode == "moved" {
+				focus = "ListFocus 3"
+			}
+			if mode == "filtered" || mode == "reused-slot" {
+				focus = "ListFocus 1"
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), focus) || v.confirm || d.clipboardView.work != nil {
+				t.Fatal("incorrect restored focus", focus, v.message)
+			}
+			if err := d.clipboardControl(initial + " " + verb + " " + clipboardFocusPacket(rows, 0)); err == nil {
+				t.Fatal("old callback reused")
+			}
+		})
+	}
+}
+
+func TestClipboardRefreshWithoutRows(t *testing.T) {
+	for _, mode := range []string{"empty", "blocked", "unavailable"} {
+		t.Run(mode, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			v.page.Items = nil
+			switch mode {
+			case "blocked":
+				v.page.Result = clipboard.Blocked
+				v.page.Next = v.page.Offset
+			case "unavailable":
+				v.page = nil
+				v.caps = nil
+			}
+			*commands = nil
+			d.showClipboardView()
+			text := strings.Join(*commands, "\n")
+			if !strings.Contains(text, v.token+" refresh\n") || strings.Contains(text, "$(history:Base64)") {
+				t.Fatal("refresh requires a nonexistent row")
+			}
+			if err := d.clipboardControl(v.token + " refresh " + clipboardFocusPacket(1, 0)); err == nil {
+				t.Fatal("unexpected focus accepted")
+			}
+			if mode == "empty" {
+				if err := d.clipboardControl(v.token + " clear"); err != nil || !v.confirm {
+					t.Fatal("empty page cannot open clear", err)
+				}
+				if err := d.clipboardControl(v.token + " cancel-clear"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if err := d.clipboardControl(v.token + " refresh"); err != nil || d.clipboardView.work == nil || d.clipboardView.work.action != nil {
+				t.Fatal("no read queued", err)
+			}
+		})
+	}
+}
+
+func TestClipboardLateSessionToken(t *testing.T) {
+	for _, mode := range []string{"close", "reopen", "refresh", "new-operation", "new-owner", "failed"} {
+		t.Run(mode, func(t *testing.T) {
+			d, _ := observedPowerFixture(t)
+			next := clipboardReplySequence(t)
+			d.clipboardView.request = func(_ context.Context, m sessionservice.RequestMessage) (sessionservice.Reply, error) {
+				reply := next(m)
+				if m.Verb == "clipboard-status" {
+					caps := clipboard.DisabledCapabilities()
+					reply.ClipboardCapabilities, reply.Outcome = &caps, caps.State
+				}
+				return reply, nil
+			}
+			if err := d.openClipboardHistory(); err != nil {
+				t.Fatal(err)
+			}
+			// Finish the worker before the close or refresh callback, leaving
+			// its result waiting for the controller's completion handler.
+			j := d.jobs[clipboardViewJob]
+			d.queue = nil
+			value, err := j.run(d.ctx)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want := value.(clipboardMetadataResult).operation
+			switch mode {
+			case "refresh":
+				if err := d.clipboardControl(d.clipboardView.view.token + " refresh"); err != nil {
+					t.Fatal(err)
+				}
+			case "reopen":
+				if err := d.openClipboardHistory(); err != nil {
+					t.Fatal(err)
+				}
+			default:
+				d.closeClipboardView()
+			}
+			s := d.session.snapshot
+			switch mode {
+			case "new-operation":
+				s.Operation = newID(16)
+				want = s.Operation
+			case "new-owner":
+				s.Generation = newID(16)
+				want = s.Operation
+			case "failed":
+				err = errors.New("incomplete reply")
+				want = s.Operation
+			}
+			keepConfirmation := want == s.Operation
+			if e := d.confirmSessionAction("poweroff"); e != nil {
+				t.Fatal(e)
+			}
+			delete(d.jobs, clipboardViewJob)
+			d.finishClipboardView(job{result: value, err: err})
+			if d.session.snapshot.Operation != want || (d.session.confirmation != nil) != keepConfirmation {
+				t.Error("late result left the wrong session token or confirmation")
+			}
+			if mode == "refresh" || mode == "reopen" {
+				if d.clipboardView.view.caps != nil || d.clipboardView.work == nil || len(d.queue) != 1 {
+					t.Fatal("late metadata published or replacement read missing")
+				}
+				finishClipboardQueued(t, d)
+				if d.session.snapshot.Operation != d.clipboardView.view.operation || d.session.snapshot.Operation == want {
+					t.Fatal("replacement read did not advance the session again")
+				}
+			} else if d.clipboardView.view != nil || len(d.queue) != 0 {
+				t.Fatal("closed view revived")
+			}
+		})
+	}
+}
+
+func TestClipboardPendingActionOutcome(t *testing.T) {
+	for _, verb := range []string{"pin", "unpin", "remove", "clear"} {
+		t.Run(verb, func(t *testing.T) {
+			d, commands := fixture(t)
+			v := clipboardReadyView(t, d)
+			*commands = nil
+			if err := d.clipboardControl(v.token + " " + verb + " " + clipboardFocusPacket(2, 1)); err != nil {
+				t.Fatal(err)
+			}
+			if verb == "clear" {
+				*commands = nil
+				if err := d.clipboardControl(v.token + " confirm-clear"); err != nil {
+					t.Fatal(err)
+				}
+			}
+			pending := v.token
+			text := strings.Join(*commands, "\n")
+			if strings.Contains(text, "F5") || strings.Contains(text, pending+" refresh") ||
+				!strings.Contains(text, "Close (Esc)") || !strings.Contains(text, pending+" close") {
+				t.Error("pending action offered Refresh or lost Close")
+			}
+			if err := d.clipboardControl(pending + " refresh"); err == nil || v.wantRefresh || v.token != pending {
+				t.Error("refresh superseded a pending action")
+			}
+			if !d.cancelQueued(clipboardViewJob) {
+				t.Fatal("missing action")
+			}
+			*commands = nil
+			result := clipboardMetadataResult{}
+			var err error
+			want := "refused or stale"
+			switch verb {
+			case "pin", "clear":
+				err = errors.New("Clipboard action outcome unconfirmed; Refresh before another action")
+				want = "outcome unconfirmed"
+			case "remove":
+				result.action = &clipboard.Reply{Result: clipboard.OK}
+				err = errors.New("failed metadata read")
+				want = "action completed"
+			default:
+				result.action = &clipboard.Reply{Result: clipboard.Stale}
+			}
+			d.finishClipboardView(job{result: result, err: err})
+			if d.clipboardView.work != nil || len(d.queue) != 0 || !strings.Contains(v.message, want) || v.page != nil {
+				t.Fatal("lost action result or queued extra work", v.message)
+			}
+			if !strings.Contains(strings.Join(*commands, "\n"), v.token+" refresh") || d.clipboardControl(v.token+" refresh") != nil || d.clipboardView.work == nil || d.clipboardView.work.action != nil {
+				t.Fatal("explicit recovery did not start a read")
+			}
+		})
+	}
+}
+
+func TestClipboardPendingActionReplacement(t *testing.T) {
+	d, _ := fixture(t)
+	v := clipboardReadyView(t, d)
+	if err := d.clipboardControl(v.token + " remove " + clipboardFocusPacket(2, 1)); err != nil {
+		t.Fatal(err)
+	}
+	// A submitted action can finish after Close. Reopening waits for it
+	// before reading current metadata, without displaying its outcome.
+	d.queue = nil
+	if err := d.clipboardControl(v.token + " close"); err != nil {
+		t.Fatal(err)
+	}
+	if err := d.openClipboardHistory(); err != nil {
+		t.Fatal(err)
+	}
+	next := d.clipboardView.view
+	if err := d.clipboardControl(next.token + " refresh"); err != nil {
+		t.Fatal(err)
+	}
+	delete(d.jobs, clipboardViewJob)
+	d.finishClipboardView(job{result: clipboardMetadataResult{}, err: errors.New("old action")})
+	if len(d.queue) != 1 || d.clipboardView.work == nil || d.clipboardView.work.action != nil || d.clipboardView.work.view != next.id || strings.Contains(next.message, "old action") {
+		t.Fatal("replacement did not start one fresh read")
 	}
 }

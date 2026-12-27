@@ -20,6 +20,7 @@
 #include "root_background.h"
 #include "libs/FProperty.h"
 #include "session_ready.h"
+#include "libs/aether_ipc_check.h"
 
 #include <stdio.h>
 #include <signal.h>
@@ -27,10 +28,6 @@
 #include <sys/stat.h>
 #ifdef HAVE_FCNTL_H
 #include <fcntl.h>
-#endif
-#if HAVE_SYS_SYSTEMINFO_H
-/* Solaris has sysinfo instead of gethostname.  */
-#include <sys/systeminfo.h>
 #endif
 
 #include "libs/fvwm_x11.h"
@@ -1692,6 +1689,10 @@ static void reopen_fd(int fd, char* mode, FILE *of)
 
 int main(int argc, char **argv)
 {
+#ifdef AETHER_DESKTOP_IPC
+	if (argc == 2 && strcmp(argv[1], "--aether-ipc-check") == 0)
+		return fvwm_aether_ipc_check();
+#endif
 	unsigned long valuemask;
 	XSetWindowAttributes attributes;
 	int i;
@@ -2028,7 +2029,7 @@ int main(int argc, char **argv)
 	{
 		fvwm_debug(__func__, "can't open display %s",
 			   XDisplayName(display_name));
-		exit (1);
+		exit(fvwm_startup_failure_status(102));
 	}
 	Scr.screen= DefaultScreen(dpy);
 
@@ -2044,7 +2045,7 @@ int main(int argc, char **argv)
 	if (fcntl(x_fd, F_SETFD, 1) == -1)
 	{
 		fvwm_debug(__func__, "close-on-exec failed");
-		exit (1);
+		exit(fvwm_startup_failure_status(103));
 	}
 #endif
 
@@ -2089,7 +2090,7 @@ int main(int argc, char **argv)
 	{
 		fvwm_debug(__func__, "Screen %d is not a valid screen",
 			   (int)Scr.screen);
-		exit(1);
+		exit(fvwm_startup_failure_status(104));
 	}
 
 	{
@@ -2194,7 +2195,7 @@ int main(int argc, char **argv)
 	if (!PictureSetupWhiteAndBlack())
 	{
 		fvwm_debug(__func__, "Cannot allocate visual black/white colors");
-		exit(1);
+		exit(fvwm_startup_failure_status(105));
 	}
 
 	/* make a copy of the visual stuff so that XorPixmap can swap with root
@@ -2315,7 +2316,7 @@ int main(int argc, char **argv)
 	if (!image_async_start_core(dpy, Scr.NoFocusWin))
 	{
 		fprintf(stderr, "Cannot initialize asynchronous image loading\n");
-		return 1;
+		return fvwm_startup_failure_status(106);
 	}
 
 	Scr.gray_bitmap =

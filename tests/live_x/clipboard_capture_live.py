@@ -18,8 +18,17 @@ def main():
     parser.add_argument('--failure-capture', type=Path)
     parser.add_argument('--go-probe', type=Path)
     parser.add_argument('--deadline-capture', type=Path)
+    controls = parser.add_mutually_exclusive_group()
+    controls.add_argument('--memory-limits', dest='control', action='store_const',
+                          const='memory-limits',
+                          help='run only the nonroot production lock-limit control')
+    controls.add_argument('--capacity-costs', dest='control', action='store_const',
+                          const='capacity-costs',
+                          help='measure full histories as a nonroot user')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     args = parser.parse_args()
+    if args.control and (args.failure_capture or args.deadline_capture or args.go_probe):
+        parser.error(f'--{args.control} requires the production child alone')
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     with HarnessRuntime(prefix='fvwm-clipboard-') as runtime:
         try:
@@ -29,6 +38,9 @@ def main():
             environment = runtime.environment({'DISPLAY': display,
                 'FVWM_TEST_PRIVATE_X': '1'})
             jobs = [('capture', [str(args.probe), str(args.capture)])]
+            if args.control:
+                jobs = [(args.control, [str(args.probe), str(args.capture),
+                                        '--' + args.control])]
             if args.failure_capture:
                 jobs.append(('cleanup-failure', [str(args.probe),
                     str(args.failure_capture), '--cleanup-failure']))
@@ -41,7 +53,11 @@ def main():
             environment['FVWM_TEST_NATIVE_CLIPBOARD'] = str(args.capture)
             for name, argv in jobs:
                 process = runtime.start(name, argv, name + '.log', environment)
-                if process.wait_until_exit(time.monotonic() + 30) != 0:
+                timeout = 90 if name == 'capacity-costs' else 30
+                status = process.wait_until_exit(time.monotonic() + timeout)
+                if args.control and status == 77:
+                    raise SystemExit(77)
+                if status != 0:
                     raise HarnessError(name + ' clipboard checkpoint failed')
                 print(process.log_path.read_text())
         finally:

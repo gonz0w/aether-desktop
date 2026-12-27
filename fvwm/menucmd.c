@@ -34,6 +34,8 @@
 #include "misc.h"
 #include "move_resize.h"
 #include "screen.h"
+#include "launcher_batch.h"
+#include "module_records.h"
 #include "menus.h"
 #include "menudim.h"
 #include "menuroot.h"
@@ -180,10 +182,156 @@ void CMD_Menu(F_CMD_ARGS)
 	return;
 }
 
+static void destroy_menu_chain(MenuRoot *mr, Bool do_recreate)
+{
+	MenuRoot *mrContinuation;
+
+	while (mr)
+	{
+		/* A delayed publication can retire the current + target. */
+		if (!do_recreate && Scr.last_added_item.type == ADDED_MENU &&
+		    Scr.last_added_item.item == mr)
+		{
+			set_last_added_item(ADDED_NONE, NULL);
+		}
+		/* save continuation before destroy */
+		mrContinuation = MR_CONTINUATION_MENU(mr);
+		if (!DestroyMenu(mr, do_recreate, True))
+		{
+			return;
+		}
+		/* Don't recreate the continuations */
+		do_recreate = False;
+		mr = mrContinuation;
+	}
+
+	return;
+}
+
+static struct launcher_batch *launcher_for(fmodule *module, const char *name)
+{
+	if (module && name && strcmp(name, LAUNCHER_MENU_NAME) == 0)
+	{
+		return module->launcher_batch;
+	}
+	return NULL;
+}
+
+/* Keep parsed fields, never command text to expand or execute again. */
+static void launcher_append(
+	struct launcher_batch *batch, const char *label, const char *action,
+	bool literal, bool greyed)
+{
+	struct launcher_row *row;
+
+	if (!batch->recreate || !label || batch->count == LAUNCHER_MAX_ROWS)
+	{
+		batch->rejected = true;
+		return;
+	}
+	row = &batch->rows[batch->count++];
+	row->label = fxstrdup(label);
+	row->action = fxstrdup(action ? action : "");
+	row->literal = literal;
+	row->greyed = greyed;
+}
+
+/* A mapped generation keeps all its items until the next safe open. */
+void menu_apply_pending_launcher(MenuRoot *mr)
+{
+	struct launcher_batch *batch;
+	MenuRoot *part;
+	size_t i;
+
+	if (!mr || !mr->s->pending_launcher)
+	{
+		return;
+	}
+	for (part = mr; part; part = MR_CONTINUATION_MENU(part))
+	{
+		if (MR_MAPPED_COPIES(part) || MR_COPIES(part) != 1)
+		{
+			return;
+		}
+	}
+	batch = mr->s->pending_launcher;
+	mr->s->pending_launcher = NULL;
+	destroy_menu_chain(mr, True);
+	MR_SUBMENU_ITEM(mr) = NULL;
+	for (i = 0; i < batch->count; i++)
+	{
+		struct launcher_row *row = &batch->rows[i];
+
+		if (row->literal)
+		{
+			add_to_menu_literal(
+				mr, row->label, row->action, row->greyed);
+		}
+		else
+		{
+			AddToMenu(
+				mr, row->label, row->action, True, True, False);
+		}
+	}
+	launcher_batch_free(batch);
+}
+
+void CMD_Send_Launcher(F_CMD_ARGS)
+{
+	fmodule *module = exc->m.module;
+	struct launcher_batch *batch;
+	MenuRoot *mr;
+	size_t n;
+
+	if (!module || MOD_IS_RETIRED(module) || !action)
+	{
+		return;
+	}
+	batch = module->launcher_batch;
+	module->launcher_batch = NULL;
+	if (strcmp(action, "begin") == 0)
+	{
+		launcher_batch_free(batch);
+		module->launcher_batch = fxcalloc(1, sizeof(*batch));
+		return;
+	}
+	if (!batch)
+	{
+		return;
+	}
+	n = batch->count;
+	if (strcmp(action, "commit") != 0 || batch->rejected ||
+	    !batch->recreate || n < 3 || !batch->rows[0].literal ||
+	    strcmp(batch->rows[0].action, "Title") != 0 ||
+	    !batch->rows[n - 2].literal || batch->rows[n - 2].greyed ||
+	    strcmp(batch->rows[n - 2].action, "Popup SlateSession") != 0 ||
+	    batch->rows[n - 1].literal || !*batch->rows[n - 1].action ||
+	    !StrEquals(batch->rows[n - 1].label, "DynamicPopDownAction"))
+	{
+		fvwm_debug(__func__, "discarding incomplete launcher");
+		launcher_batch_free(batch);
+		return;
+	}
+
+	mr = menus_find_menu(LAUNCHER_MENU_NAME);
+	if (!mr)
+	{
+		mr = NewMenuRoot(LAUNCHER_MENU_NAME);
+	}
+	launcher_batch_free(mr->s->pending_launcher);
+	mr->s->pending_launcher = batch;
+	menu_apply_pending_launcher(mr);
+	if (!mr->s->pending_launcher)
+	{
+		set_last_added_item(ADDED_MENU, mr);
+	}
+}
+
 void CMD_AddToMenu(F_CMD_ARGS)
 {
 	MenuRoot *mr;
 	MenuRoot *mrPrior;
+	struct launcher_batch *batch;
 	char *token, *rest,*item;
 
 	token = PeekToken(action, &rest);
@@ -191,7 +339,17 @@ void CMD_AddToMenu(F_CMD_ARGS)
 	{
 		return;
 	}
+	batch = launcher_for(exc->m.module, token);
+	if (batch)
+	{
+		rest = GetNextToken(rest, &item);
+		/* GetNextToken returns NULL for the empty separator. */
+		launcher_append(batch, item ? item : "", rest, false, false);
+		free(item);
+		return;
+	}
 	mr = menus_find_menu(token);
+	menu_apply_pending_launcher(mr);
 	if (mr && MR_MAPPED_COPIES(mr) != 0)
 	{
 		fvwm_debug(__func__, "menu %s is in use", token);
@@ -226,21 +384,34 @@ void CMD_AddToMenuLocalized(F_CMD_ARGS)
 	char *label = NULL;
 	char *rest;
 	Bool greyed;
+	struct launcher_batch *batch;
 
 	/* Parse the action before lookup so translated text is never code. */
 	rest = GetNextToken(action, &name);
 	rest = GetNextToken(rest, &flavor);
 	rest = GetNextToken(rest, &key);
+	batch = launcher_for(exc->m.module, name);
 	if (name == NULL || *name == 0 || flavor == NULL || key == NULL ||
 	    *key == 0 || (!StrEquals(flavor, "normal") &&
 	    !StrEquals(flavor, "greyed")))
 	{
+		if (batch)
+		{
+			batch->rejected = true;
+		}
 		fvwm_debug(__func__,
 			"expected menu, normal or greyed, and message key");
 		goto cleanup;
 	}
 	greyed = StrEquals(flavor, "greyed");
+	if (batch)
+	{
+		label = localized_menu_label(key);
+		launcher_append(batch, label, rest, true, greyed);
+		goto cleanup;
+	}
 	mr = menus_find_menu(name);
+	menu_apply_pending_launcher(mr);
 	if (mr && MR_MAPPED_COPIES(mr) != 0)
 	{
 		fvwm_debug(__func__, "menu %s is in use", name);
@@ -269,7 +440,7 @@ cleanup:
 void CMD_DestroyMenu(F_CMD_ARGS)
 {
 	MenuRoot *mr;
-	MenuRoot *mrContinuation;
+	struct launcher_batch *batch;
 	Bool do_recreate = False;
 	char *token;
 
@@ -283,26 +454,24 @@ void CMD_DestroyMenu(F_CMD_ARGS)
 		do_recreate = True;
 		token = PeekToken(action, NULL);
 	}
+	batch = launcher_for(exc->m.module, token);
+	if (batch)
+	{
+		if (!do_recreate || batch->recreate)
+		{
+			batch->rejected = true;
+		}
+		batch->recreate = true;
+		return;
+	}
 	mr = menus_find_menu(token);
 	if (Scr.last_added_item.type == ADDED_MENU)
 	{
 		set_last_added_item(ADDED_NONE, NULL);
 	}
-	while (mr)
-	{
-		/* save continuation before destroy */
-		mrContinuation = MR_CONTINUATION_MENU(mr);
-		if (!DestroyMenu(mr, do_recreate, True))
-		{
-			return;
-		}
-		/* Don't recreate the continuations */
-		do_recreate = False;
-		mr = mrContinuation;
-	}
-
-	return;
+	destroy_menu_chain(mr, do_recreate);
 }
+
 
 void CMD_DestroyMenuStyle(F_CMD_ARGS)
 {

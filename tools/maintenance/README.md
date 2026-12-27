@@ -3,7 +3,7 @@
 The documented `./build` options now delegate to the standard-library Python
 wrapper, and Meson documentation targets use `docs.py` / `manuals.json`.
 Modern parser runtime, checked metadata and translation maintenance are adopted.
-The source-release workflow replacement remains an explicit candidate; GitHub
+Meson and the offline source archive share a distribution policy. GitHub
 Actions is disabled and release publishing remains separately owned.
 The build/documentation paths use the existing
 Meson Python requirement (3.7+); other maintenance tools retain their Python
@@ -16,6 +16,13 @@ wrapper is different: it can reuse its explicitly selected Meson build and
 append its log, and wipes only when explicitly requested with `./build -f` or `--wipe`. Do not point it at
 another thread's active build. This is trusted developer workspace tooling,
 not a privileged service or hostile-input sandbox.
+
+For the Aether package inventory, see the [packaging guide](AETHER-PACKAGING.md).
+
+From the repository root, use `make test-source` for source inventory,
+archive safety and reproducibility checks. The Git fixtures commit only
+in private temporary directories. Check for skipped Git cases. These
+fixtures do not qualify a release archive.
 
 Run from the repository root:
 
@@ -96,21 +103,9 @@ Versioned relationships are checked. Unsupported architecture restrictions,
 ambiguous providers and missing dependencies fail. Sizes convert declared KiB
 to bytes; Recommends and Suggests are outside this dependency scope.
 
-`openbsd_package_costs.parse_snapshot(records)` accepts a complete dictionary
-keyed by installed package identifier. Each row contains raw `contents`,
-`requiring`, `required_by` and `size` fields. The first three capture
-`+CONTENTS`, `+REQUIRING` and `+REQUIRED_BY`; the latter two may be `None` when
-their database files are absent. Size is the integer line returned by
-`pkg_info -q -s` for that one package. Forward and reverse dependencies must
-agree, all targets must exist and the packing-list identity must match. Full
-installed identifiers encode version/flavor and serve as exact graph keys and
-version identities. The helper does not execute packing-list instructions or
-reimplement package-spec matching. Its byte totals are package-tool estimates.
-Actual OpenBSD capture qualification remains in the owning verification record.
-
-Both adapters bound input and graph work and use only Python's standard
-library. Keep database/library/owner identities and base/private-file costs
-with the capture; a validated graph alone does not prove installed ownership.
+The Debian adapter bounds input and graph work and uses Python's standard
+library. Keep database, library and owner identities and base/private-file costs
+with the capture. A validated graph alone does not prove installed ownership.
 
 `build.py` uses argv subprocess calls, drains diagnostic output in bounded
 chunks, and returns the failed command's exit status even in verbose mode.
@@ -140,9 +135,11 @@ the legacy entry point remains available and other migrations can proceed.
 macro grammar. Unknown constructs fail rather than producing partial public
 metadata. It checks exact named extended-mask coverage and preserves public
 exports and POD through the checked templates in `metadata/`. The committed
-Constants.pm and Commands.pm are the normal build/install inputs. The two old
-developer entry points now delegate to this generator and require `--output`;
-they do not overwrite runtime metadata. PERL-PROTO-01 owns native packet decoder
+Constants.pm and Commands.pm are the normal build/install inputs. Run
+`make test-metadata` after changing the command table, module constants or
+version. Compare both Perl modules and the embedded Go command catalog with
+the generated files at epoch zero. Review any differences before updating the committed files. Only the
+syntax check needs Perl. PERL-PROTO-01 owns native packet decoder
 qualification. JSON companions provide the same values for future Go/Lua users.
 Use an explicit reproducible epoch for command metadata. `parsers` requires an
 exact declared tool-version pair and records it with outputs. The legacy pair
@@ -214,11 +211,11 @@ Recorded adoption checks and limitations are in the
 | Current tooling | Parallel replacement | Remaining gate |
 | --- | --- | --- |
 | `build` | Adopted `build.py` with legacy options | Original wrapper profiles pass; the [Prompt checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) adds native offline AMD64 Go/Meson evidence using an isolated SDK. Release/toolchain coverage remains separate |
-| `generate_ad_file.sh`, website helper, duplicated lists | Meson adopts `docs.py` / `manuals.json`; legacy helpers retained | Real Asciidoctor output and manifest-reconfiguration comparisons pass on six targets; public website migration deferred to DOCS-01, without blocking other adoption |
-| `create-constants`, `create-commands` | `generate.py metadata` | Locally adopted with PERL-PROTO-01; native values/decoders/dispatch, exports/POD, deterministic inputs and installed consumers pass six targets. See the [current checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) |
+| Manual section extractor | Adopted `docs.py` / `manuals.json`; retired the test-only shell predecessor | All three source sections matched before removal. Independent fixtures cover nested markers, boundaries and invalid input. Historical rendering evidence remains accepted. Public website migration stays with DOCS-01 |
+| Retired developer wrappers for constants and commands | `generate.py metadata` | Locally adopted with PERL-PROTO-01; native values/decoders/dispatch, exports/POD, deterministic inputs and installed consumers pass six targets. See the [current checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) |
 | `fvwmscript-syntax.sh` | Portable wrapper for `generate.py parsers` | GEN-01 locally qualified: eight standard compiler profiles, staged identities, four default BSD servers and scoped feature/sanitizer checks |
 | Retired `po/fvwmpo.sh` and unused GMO binaries | Adopted `translations.py`; Meson builds PO catalogs | Six standard whole-source profiles plus two Linux ARM64 feature profiles, exact installs,138-key parity, deterministic committed-fixture export and reference checks pass |
-| `dist-tarball.sh` | `source.py archive` | Clean reviewed snapshot, source-release layout/build/install and license checks; Meson dist adoption |
+| Retired Bash distribution filter | `distribution.py` | Meson and `source.py archive` share exclusions. Keep complete verification inputs in a separate Git archive. |
 | Ad hoc file/dependency searches | `source.py inventory` | Review reports per target; no automatic removal decisions |
 | Current CI/release/Docker/Nix | CI-01 / REPRO-01 roadmap | Repository/publishing ownership and reviewed immutable pins; no active workflow switched |
 | `conf-cmd.sh`, version helper | Retained | Already suitable for current needs; no gratuitous rewrite |
@@ -239,26 +236,11 @@ qualification.
 
 ### CI asset preflight
 
-`ci_assets.py` materializes CI-01's recorded AnyVM/BSD release inputs into a
-fresh private directory without executing or decompressing them. It validates
-fixed size/SHA256 values for downloads and cache hits, refuses linked/nonregular
-or shared cache files, and bounds each acquisition worker with a total deadline.
-It uses Python's standard library and the existing fresh-output owner. See
-[usage and provider limits](../../dev-docs/ci/README.md) and the
-[six-target checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-13-CI-ASSETS.md).
-It is a developer preflight, not an installed runtime helper or proof of passing
-Actions, VM boot or upstream provider cache enforcement.
-
-### Default BSD server diagnostics
-
-`tests/run_bsd_default_x.py --server-only` separates server readiness and
-authentication from WM/application fixtures. Independent repetition retains
-failed attempts and cancellation; installed server/module hashes, patch inventory
-and final teardown logs identify what ran. The owned QEMU runner's optional
-`--reboot-after-prepare` requires a changed validated native boot identity.
-The [OpenBSD comparison recipes](../../dev-docs/ci/README.md) apply signed updates
-only in a fresh owned image. Ordinary jobs keep their existing lifecycle; no
-WM rebuild or new runtime dependency is required for these diagnostic checks.
+`ci_assets.py` materializes the pinned PNG source in a fresh private directory.
+It validates fixed size and SHA-256 values for downloads and cache hits,
+refuses linked or nonregular files and bounds each acquisition worker. See
+[Linux preparation](../../dev-docs/ci/README.md). A dependency preflight does
+not prove a passing VM, sanitizer or release gate.
 
 ### Initial candidate evidence
 
@@ -307,5 +289,5 @@ It parses `GOVERSION` from the actual executable with automatic toolchain
 selection disabled. Missing, old or prerelease compilers fail configuration;
 the Go-disabled option was retired in M1. It is not an installer: builds use
 vendored inputs with module/toolchain downloads disabled.
-The separate [BSD verification SDK recipe](../../dev-docs/ci/bsd-go-sdk.sh) is
-explicit disposable-job preparation, with fixed official archive hashes.
+The [Linux SDK recipe](../../dev-docs/ci/README.md) prepares a fixed compiler
+for disposable test jobs.

@@ -835,8 +835,8 @@ def main():
         parser.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
     parser.add_argument('--check-file-transfer-propagation', action='store_true')
     args = parser.parse_args()
-    if not sys.platform.startswith(('linux', 'freebsd', 'openbsd')):
-        parser.error('installed service fixture supports Linux/FreeBSD/OpenBSD')
+    if not sys.platform.startswith('linux'):
+        parser.error('installed service fixture supports Linux')
     if args.check_file_transfer_propagation and (args.mode != 'enabled' or
             not sys.platform.startswith('linux') or
             platform.machine().lower() not in ('aarch64', 'arm64')):

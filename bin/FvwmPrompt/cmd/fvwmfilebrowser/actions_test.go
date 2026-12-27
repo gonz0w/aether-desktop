@@ -9,7 +9,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -45,9 +44,6 @@ func TestConfiguredWorkerActionChecksAllBeforeOneLiteralLaunch(t *testing.T) {
 	executable, _ := os.Executable()
 	root := t.TempDir()
 	names := []string{"-dash '$[value] ;`", "line\nnext", string([]byte{'r', 'a', 'w', '-', 0xff})}
-	if runtime.GOOS == "darwin" {
-		names[2] = "raw-host"
-	}
 	for _, name := range names {
 		if err := os.WriteFile(filepath.Join(root, name), []byte("old"), 0600); err != nil {
 			t.Fatal(err)

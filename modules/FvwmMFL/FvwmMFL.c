@@ -7,6 +7,7 @@
  */
 
 #include "config.h"
+#include "libs/aether_ipc_check.h"
 
 #include "fvwm/fvwm.h"
 
@@ -40,11 +41,7 @@
 #include <ctype.h>
 #include <unistd.h>
 
-#ifdef HOST_MACOS
-#include <event.h>
-#else
 #include <event2/event.h>
-#endif
 
 #include <event2/buffer.h>
 #include <event2/bufferevent.h>
@@ -147,6 +144,10 @@ static struct fvwm_msg *handle_packet(unsigned long, unsigned long *, unsigned l
 static struct fvwm_msg *fvwm_msg_new(void);
 static void fvwm_msg_free(struct fvwm_msg *);
 static void register_interest(void);
+#ifdef AETHER_DESKTOP_IPC
+static bool aether_joint;
+static int aether_status = 30;
+#endif
 static void send_version_info(struct client *);
 static void set_pathnames(void);
 static int lock_fvwmmfl(void);
@@ -1082,6 +1083,7 @@ client_local_result(struct client *c, enum mfl_request_kind kind)
 		    !cJSON_AddStringToObject(result, "cancellation",
 			"wait-only") ||
 		    !cJSON_AddBoolToObject(result, "applied_command_results", false) ||
+		    !cJSON_AddBoolToObject(result, "saved_preference_preview", true) ||
 		    !cJSON_AddStringToObject(result, "settings_provider", "FvwmDesktop") ||
 		    !cJSON_AddStringToObject(result, "settings_provider_availability",
 			"on-request") ||
@@ -1275,6 +1277,10 @@ client_request(struct client *c, const char *json)
 		mfl_request_clear(slot);
 		return client_reply(c, request.id, "core_queue_full", NULL);
 	}
+#ifdef AETHER_DESKTOP_IPC
+	if (aether_joint && request.kind == MFL_REQUEST_BARRIER)
+		aether_ipc_mark(164);
+#endif
 	return client_request_timer(c);
 }
 
@@ -1312,6 +1318,11 @@ handle_request_packet(const FvwmPacket *packet)
 				mfl_request_core_result(p->kind, payload);
 			if (!error && !result)
 				error = "invalid_core_reply";
+#ifdef AETHER_DESKTOP_IPC
+			if (aether_joint && !error &&
+			    p->kind == MFL_REQUEST_BARRIER)
+				aether_ipc_mark(166);
+#endif
 			bool queued = client_reply(c, p->id, error, result);
 
 			mfl_request_clear(p);
@@ -1685,7 +1696,14 @@ static void
 fvwm_error_cb(struct bufferevent *bev, short events, void *data)
 {
 	if (events & (BEV_EVENT_EOF | BEV_EVENT_ERROR | BEV_EVENT_TIMEOUT))
+	{
+#ifdef AETHER_DESKTOP_IPC
+		if (aether_joint && bev == fc.input && (events & BEV_EVENT_EOF) &&
+		    !(events & (BEV_EVENT_ERROR | BEV_EVENT_TIMEOUT)))
+			aether_status = 0;
+#endif
 		event_base_loopexit(fc.base, NULL);
+	}
 }
 
 void
@@ -1784,6 +1802,12 @@ lock_fvwmmfl(void)
 
 int main(int argc, char **argv)
 {
+#ifdef AETHER_DESKTOP_IPC
+	const char *ipc = getenv("AETHER_IPC_CHECK");
+	aether_joint = ipc != NULL && strcmp(ipc, "1") == 0;
+	const bool native_socket = aether_joint ||
+		aether_ipc_installed_service();
+#endif
 	struct event_base     *base;
 	struct evconnlistener *fmd_cfd;
 	struct sockaddr_un    sin;
@@ -1805,23 +1829,72 @@ int main(int argc, char **argv)
 		return (1);
 	}
 
-	set_pathnames();
-
-	/* If we're already running... */
-	if ((fvwmmfl_lock_fd = lock_fvwmmfl()) == -1)
+#ifdef AETHER_DESKTOP_IPC
+	if (aether_joint)
 	{
-		perror("FvwmMFL lock");
-		return (1);
+		/* Exec must drop the CLOEXEC endpoint while retaining its peer.
+		 * Check before libevent can reuse either numeric descriptor. */
+		if (!aether_ipc_inherited_check(16, 17))
+			return 1;
+		aether_ipc_mark(172);
+		aether_ipc_mark(163);
+	}
+	/* The Owner enforces exclusive bind. Never unlink before binding or
+	 * try to open a directory lock on the service endpoint. */
+	if (native_socket)
+	{
+		socket_name = fxstrdup(AETHER_IPC_SERVICE);
+	}
+	else
+#endif
+	{
+		set_pathnames();
+
+		/* If we're already running... */
+		if ((fvwmmfl_lock_fd = lock_fvwmmfl()) == -1)
+		{
+			perror("FvwmMFL lock");
+			return (1);
+		}
+
+		unlink(socket_name);
 	}
 
-	unlink(socket_name);
-
 	/* Create new event base */
-	if ((base = event_base_new()) == NULL) {
+#ifdef AETHER_DESKTOP_IPC
+	if (native_socket)
+	{
+		struct event_config *config = event_config_new();
+		if (config == NULL)
+			return 1;
+		/* The pinned overlay builds poll and select. Only poll knows
+		 * the native descriptor service. */
+		if (event_config_avoid_method(config, "select") != 0 ||
+		    event_config_set_flag(config, EVENT_BASE_FLAG_IGNORE_ENV))
+		{
+			event_config_free(config);
+			return 1;
+		}
+		base = event_base_new_with_config(config);
+		event_config_free(config);
+		if (base && (strcmp(event_base_get_method(base), "poll") ||
+		    (aether_joint && !aether_event_pair_ready())))
+		{
+			event_base_free(base);
+			return 1;
+		}
+	}
+	else
+#endif
+		base = event_base_new();
+	if (base == NULL) {
 		fprintf(stderr, "Couldn't start libevent\n");
 		return (1);
 	}
-	setup_signal_handlers(base);
+#ifdef AETHER_DESKTOP_IPC
+	if (!native_socket)
+#endif
+		setup_signal_handlers(base);
 
 	memset(&sin, 0, sizeof(sin));
 	sin.sun_family = AF_LOCAL;
@@ -1843,7 +1916,13 @@ int main(int argc, char **argv)
 	}
 	evconnlistener_set_error_cb(fmd_cfd, accept_error_cb);
 
-	chmod(socket_name, 0600);
+	if (chmod(socket_name, 0600) < 0)
+		err(1, "Cannot protect module socket");
+
+#ifdef AETHER_DESKTOP_IPC
+	if (aether_joint)
+		aether_ipc_mark(169);
+#endif
 
 	/* Setup comms to fvwm3. */
 	fc.fd[0] = fc.m->to_fvwm;
@@ -1899,9 +1978,18 @@ int main(int argc, char **argv)
 	bufferevent_free(fc.input);
 	bufferevent_free(fc.output);
 	evconnlistener_free(fmd_cfd);
-	unlink(socket_name);
+	if (unlink(socket_name) < 0)
+		err(1, "Cannot remove module socket");
+#ifdef AETHER_DESKTOP_IPC
+	if (native_socket)
+		event_base_free(base);
+#endif
 	/* Retain the locked inode: unlinking lets a new instance lock a
 	 * different file while this process still owns the original lock. */
 
+#ifdef AETHER_DESKTOP_IPC
+	if (aether_joint)
+		return aether_status;
+#endif
 	return (0);
 }

@@ -1,12 +1,12 @@
 name: Bug report
-description: Report a reproducible FVWM-X defect.
+description: Report a reproducible Aether Desktop defect.
 labels: ["type:bug", "status:backlog"]
 body:
   - type: textarea
     id: environment
     attributes:
       label: Version and environment
-      description: Commit/version, Linux or BSD version, AMD64/ARM64, X server, build features.
+      description: Commit/version, Aether OS or Linux development build, architecture, X server, build features.
     validations:
       required: true
   - type: textarea

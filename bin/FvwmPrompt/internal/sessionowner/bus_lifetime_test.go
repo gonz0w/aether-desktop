@@ -299,7 +299,7 @@ func TestBusLossFencesAlreadyCompletedProbeAndPreservesProviders(t *testing.T) {
 	state.snapshot.Power.State, state.snapshot.Locker.State = "ready", "running"
 	state.snapshot.Power.Detail, state.snapshot.Locker.Detail = "independent power", "independent locker"
 	job := serviceJob{probe: probe, result: busReply{NotificationID: 8}, request: controlRequest{message: sessionservice.RequestMessage{Verb: "notify"}}, outcome: "sent"}
-	if reply := state.complete(job); reply.Outcome != "failed" || len(state.ids) != 0 || state.snapshot.Items[2].State != "failed" || state.snapshot.Items[3].State != "unavailable" {
+	if reply := state.complete(job); reply.Outcome != "failed" || len(state.ids) != 0 || state.snapshot.Items[2].State != "failed" || state.snapshot.Items[3].State != "unavailable" || state.snapshot.Items[3].Operation != "" {
 		t.Fatalf("completion beat terminal select: %#v", reply)
 	}
 	if state.snapshot.Power.Detail != "independent power" || state.snapshot.Locker.Detail != "independent locker" {
@@ -732,5 +732,28 @@ func TestGuardianWaitDoesNotWaitForDescendantStderr(t *testing.T) {
 			unix.Flock(int(observer.Fd()), unix.LOCK_UN)
 		}
 		t.Fatalf("descendant was not still alive holding inherited FD2: %v", err)
+	}
+}
+
+func TestBusLossAtFinalReply(t *testing.T) {
+	for _, outcome := range []string{"ready", "sent", "closed"} {
+		cfg := defaults(Config{Environment: serviceEnvironment(t, sessionservice.Config{Power: "portable", Bus: "off", Notifications: "external"})})
+		state, err := newServices(&cfg, &reporter{output: io.Discard})
+		if err != nil {
+			t.Fatal(err)
+		}
+		state.adoptProbe(busReply{BusID: "fixture", ServerOwner: ":1.27"}, "owned")
+		var id uint32
+		if outcome != "ready" {
+			id = 7
+		}
+		state.bus = endedTestBus()
+		reply := state.finishBusSuccess(outcome, id)
+		if reply.Outcome != "failed" || reply.Error == "" || reply.NotificationID != 0 || len(state.ids) != 0 || reply.Status.Items[2].State != "failed" {
+			t.Errorf("late %s result survived final loss", outcome)
+		}
+		if status := state.reply("ready", "", 0); status.Outcome != "ready" || status.Error != "" {
+			t.Fatal("ordinary status unavailable")
+		}
 	}
 }

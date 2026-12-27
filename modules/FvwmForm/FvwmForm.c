@@ -45,6 +45,7 @@
 #include "libs/envvar.h"
 #include "libs/Graphics.h"
 #include "libs/Parse.h"
+#include "libs/title_icon_run.h"
 #include "libs/Strings.h"
 #include "libs/System.h"
 #include "libs/XError.h"
@@ -66,6 +67,7 @@
 #include "form_input.h"			/* common FvwmForm stuff */
 #include <limits.h>
 #include "form_accessibility_ui.h"
+#include "form_shaping.h"
 
 /* globals that are exported, keep in sync with externs in FvwmForm.h */
 Form cur_form;			 /* current form */
@@ -188,6 +190,7 @@ typedef struct CommandTable
 static void ct_ActivateOnPress(char *);
 static void ct_Back(char *);
 static void ct_Button(char *);
+static void ct_glyph_button(char *);
 static void ct_ButtonFont(char *);
 static void ct_ButtonInPointer(char *);
 static void ct_ButtonInPointerBack(char *);
@@ -275,6 +278,7 @@ static struct CommandTable ct_table[] =
   {"Font",ct_Font},
   {"Fore",ct_Fore},
   {"Geometry",ct_Geometry},
+  {"GlyphButton",ct_glyph_button},
   {"GrabServer",ct_GrabServer},
   {"Input",ct_Input},
   {"InputAppend",ct_InputAppend},
@@ -510,23 +514,10 @@ static void ct_WarpPointer(char *cp)
 static void ct_Position(char *cp)
 {
   CF.have_geom = 1;
-  CF.gx = atoi(cp);
-  CF.xneg = 0;
-  if (CF.gx < 0)
-  {
-    CF.gx = -1 - CF.gx;
-    CF.xneg = 1;
-  }
+  CF.gx = form_position_offset(cp, &CF.xneg);
   cp = (char *)form_next_argument(cp);
-  CF.gy = atoi(cp);
-  CF.yneg = 0;
-  if (CF.gy < 0)
-  {
-    CF.gy = -1 - CF.gy;
-    CF.yneg = 1;
-  }
-  myfprintf((stderr, "Position @ (%c%d%c%d)\n",
-	     (CF.xneg)?'-':'+',CF.gx, (CF.yneg)?'-':'+',CF.gy));
+  CF.gy = form_position_offset(cp, &CF.yneg);
+  myfprintf((stderr, "Position offsets (%d, %d)\n", CF.gx, CF.gy));
 }
 static void ct_Geometry(char *cp)
 {
@@ -1276,6 +1267,8 @@ static void form_native_cleanup(void)
   CF.close_command = NULL;
   for (p = root_item_ptr; p != NULL; p = p->header.next)
   {
+    if (p->type == I_BUTTON)
+      title_icon_destroy(dpy, p->button.glyph);
     if (p->type == I_TEXT)
     {
       if (p->text.fixed || p->text.value_owned)
@@ -1555,13 +1548,13 @@ static void ct_Choice(char *cp)
 	  item->choice.text, item->header.size_x, item->header.size_y));
   AddToLine(item);
 }
-static void ct_Button(char *cp)
+static void add_button(char *cp, const char *token)
 {
   form_button_args args;
   int alt_key = -1;
 
   /* syntax: *FFButton continue | restart | quit "<text>" */
-  if (!form_parse_button(cp, &args)) {
+  if (!form_parse_button(cp, &args) || (token && !args.quoted_text)) {
     fprintf(stderr, "%s: incomplete Button arguments\n", module->name);
     return;
   }
@@ -1601,6 +1594,20 @@ static void ct_Button(char *cp)
   item->header.size_x = 2 * TEXT_SPC + 2 * BOX_SPC
   + FlocaleTextWidth(item->header.dt_ptr->dt_Ffont, item->button.text,
     item->button.len);
+  if (token && item->button.len && form_native_cleanup_register())
+  {
+	FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
+	struct title_icon *request = title_icon_create(token);
+	int padding = 2 * (TEXT_SPC + BOX_SPC);
+
+	if (!request)
+		fprintf(stderr, "%s: invalid GlyphButton icon\n", module->name);
+	item->button.glyph = title_icon_resolve(
+		dpy, module->name, request, label);
+	title_icon_destroy(dpy, request);
+	item->header.size_x += title_icon_width(item->button.glyph,
+		label, item->header.size_x - padding, 32767 - padding);
+  }
   AddToLine(item);
   cur_button = item;
   myfprintf((stderr,"Created button, fore %s, bg %s, text %s\n",
@@ -1608,9 +1615,34 @@ static void ct_Button(char *cp)
 	     item->header.dt_ptr->dt_color_names[c_item_bg],
 	     item->button.text));
 }
+static void ct_Button(char *cp)
+{
+	add_button(cp, NULL);
+}
+
+static void ct_glyph_button(char *cp)
+{
+	char *token = NULL;
+	char *args = GetNextToken(cp, &token);
+
+	/* A malformed declaration must not redirect following commands to
+	 * the previous button or to the startup command list. */
+	cur_button = NULL;
+	if (token && args && *args)
+		add_button(args, token);
+	else
+		fprintf(stderr, "%s: incomplete GlyphButton\n", module->name);
+	free(token);
+}
+
 static void ct_Command(char *cp)
 {
   /* syntax: *FFCommand <command> */
+  if (!cur_button)
+  {
+    fvwm_debug(__func__, "Command after refused GlyphButton");
+    return;
+  }
   cur_button->button.commands = form_reserve_array(cur_button->button.commands,
       &cur_button->button.button_array_size, cur_button->button.n, 1,
       BUTTON_COMMAND_EXPANSION, sizeof(*cur_button->button.commands));
@@ -2057,6 +2089,8 @@ Bool form_set_input_value(Item *item, const char *value)
   item->input.size = (int)bytes;
   item->input.n = count + 1;
   item->input.left = 0;
+  item->input.shaping_scroll = 0;
+  item->input.shaping_painted = item->input.shaping_affinity = false;
   return True;
 }
 
@@ -2278,19 +2312,6 @@ void RedrawText(Item *item)
   item->header.dt_ptr->dt_Fstr->win = CF.frame;
   item->header.dt_ptr->dt_Fstr->gc  = item->header.dt_ptr->dt_GC;
   item->header.dt_ptr->dt_Fstr->str = item->text.value;
-  if (item->text.viewport)
-  {
-    int available = item->header.size_x - 2 * TEXT_SPC;
-    int length = 0;
-
-    if (!form_label_fit(item->text.value, item->text.n,
-        available > 0 ? available : 0, item->header.dt_ptr->dt_Ffont,
-        form_label_next_character, form_label_measure, display, &length))
-      fprintf(stderr, "%s: refused LabelViewport text measurement\n",
-        module->name);
-    item->header.dt_ptr->dt_Fstr->str = display;
-    item->header.dt_ptr->dt_Fstr->len = length;
-  }
   item->header.dt_ptr->dt_Fstr->x   = item->header.pos_x + TEXT_SPC;
   item->header.dt_ptr->dt_Fstr->y   = item->header.pos_y + ( CF.padVText / 2 ) +
     item->header.dt_ptr->dt_Ffont->ascent;
@@ -2300,11 +2321,35 @@ void RedrawText(Item *item)
     item->header.dt_ptr->dt_Fstr->colorset = GetColorset(colorset);
     item->header.dt_ptr->dt_Fstr->flags.has_colorset = True;
   }
+  if (item->text.viewport)
+  {
+    int available = item->header.size_x - 2 * TEXT_SPC;
+    int length = 0;
+    XRectangle clip = {item->header.pos_x, item->header.pos_y,
+      item->header.size_x, item->header.size_y};
+
+    XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
+    if (form_shaping_draw(dpy, item->header.dt_ptr->dt_Ffont,
+        item->header.dt_ptr->dt_Fstr, clip, NULL, available))
+    {
+      item->header.dt_ptr->dt_Fstr->str = NULL;
+      return;
+    }
+
+    if (!form_label_fit(item->text.value, item->text.n,
+        available > 0 ? available : 0, item->header.dt_ptr->dt_Ffont,
+        form_label_next_character, form_label_measure, display, &length))
+      fprintf(stderr, "%s: refused LabelViewport text measurement\n",
+        module->name);
+    item->header.dt_ptr->dt_Fstr->str = display;
+    item->header.dt_ptr->dt_Fstr->len = length;
+  }
   if (item->text.fixed)
   {
     XRectangle clip = {item->header.pos_x, item->header.pos_y,
       item->header.size_x, item->header.size_y};
-    XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
+    if (!item->text.viewport)
+      XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
     if (!flocale_draw_string_clipped(dpy, item->header.dt_ptr->dt_Ffont,
         item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH, clip))
       fvwm_debug(__func__, "could not prepare fixed label clip");
@@ -2446,6 +2491,9 @@ void form_input_click(Item *item, int x)
 	int origin = BOX_SPC + TEXT_SPC;
 	form_input_measure input = {item, NULL};
 
+	if (form_shaping_input_click(item, x))
+		return;
+
 	if (left < 0)
 		left = 0;
 	else if (left > item->input.n)
@@ -2550,6 +2598,45 @@ static void form_input_view(Item *item, char **begin, char **end)
 	}
 }
 
+static void form_draw_choice_mark(Item *item, int edge)
+{
+	int pad = edge < 16 ? 3 : 5;
+	int size = edge - 2 * pad;
+	int inset;
+	GC gc = item->header.dt_ptr->dt_item_GC;
+
+	/* Keep the indicator inside the separate keyboard focus outline. */
+	if (size < 2)
+		return;
+	XSetForeground(dpy, gc, item->header.dt_ptr->dt_colors[c_item_fg]);
+	if (item->choice.sel->selection.key == IS_MULTIPLE)
+	{
+		XDrawRectangle(dpy, item->header.win, gc, pad, pad, size, size);
+		if (item->choice.on && size >= 4)
+		{
+			int start = pad + (size < 6 ? 1 : 2);
+			int end = edge - start;
+
+			XDrawLine(dpy, item->header.win, gc,
+				start, start, end, end);
+			XDrawLine(dpy, item->header.win, gc,
+				start, end, end, start);
+		}
+	}
+	else
+	{
+		XDrawArc(dpy, item->header.win, gc,
+			pad, pad, size, size, 0, 360 * 64);
+		if (item->choice.on && size >= 4)
+		{
+			inset = (size + 1) / 4;
+			XFillArc(dpy, item->header.win, gc,
+				pad + inset, pad + inset, size - 2 * inset,
+				size - 2 * inset, 0, 360 * 64);
+		}
+	}
+}
+
 /* The ring stays inside the existing choice square and shares its colors.
  * Filled strokes do not mutate line attributes on the shared draw-table GC. */
 static void form_draw_choice_focus(Item *item)
@@ -2601,6 +2688,14 @@ void RedrawItem (Item *item, int click, XEvent *pev)
   inter.y = BOX_SPC;
   inter.width = item->header.size_x - (2 * BOX_SPC) - 2 - TEXT_SPC;
   inter.height = (item->header.size_y - 1) - 2 * BOX_SPC + 1;
+  if (item->type == I_BUTTON)
+  {
+    /* Xft ink can overhang the advance. Clear that ink on every
+     * repaint without touching the two-pixel relief. */
+    inter.x = inter.y = 2;
+    inter.width = item->header.size_x - 4;
+    inter.height = item->header.size_y - 4;
+  }
   if (input_item)
   {
     /* Clear and clip the same complete interior, including the caret's
@@ -2713,9 +2808,11 @@ void RedrawItem (Item *item, int click, XEvent *pev)
       dt_ptr->dt_Fstr->flags.has_clip_region = True;
       dt_ptr->dt_Fstr->clip_region = region;
     }
-    form_input_view(item, &bstr, &estr);
     XSetForeground(dpy, item->header.dt_ptr->dt_item_GC,
 		   item->header.dt_ptr->dt_colors[c_item_fg]);
+    if (form_shaping_input_draw(item, inter, item == CF.cur_input && !click))
+      break;
+    form_input_view(item, &bstr, &estr);
     item->header.dt_ptr->dt_Fstr->win = item->header.win;
     item->header.dt_ptr->dt_Fstr->gc  = item->header.dt_ptr->dt_item_GC;
     item->header.dt_ptr->dt_Fstr->flags.has_colorset = False;
@@ -2748,21 +2845,7 @@ void RedrawItem (Item *item, int click, XEvent *pev)
     /* Erase the previous keyboard ring even when the choice stays checked. */
     XClearWindow(dpy, item->header.win);
     dx = dy = item->header.size_y - 1;
-    if (item->choice.on) {
-	XSetForeground(dpy, item->header.dt_ptr->dt_item_GC,
-		       item->header.dt_ptr->dt_colors[c_item_fg]);
-      if (item->choice.sel->selection.key == IS_MULTIPLE) {
-	xsegs[0].x1 = 5, xsegs[0].y1 = 5;
-	xsegs[0].x2 = dx - 5, xsegs[0].y2 = dy - 5;
-	xsegs[1].x1 = 5, xsegs[1].y1 = dy - 5;
-	xsegs[1].x2 = dx - 5, xsegs[1].y2 = 5;
-	XDrawSegments(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
-		      xsegs, 2);
-      } else {
-	XDrawArc(dpy, item->header.win, item->header.dt_ptr->dt_item_GC,
-		 5, 5, dx - 10, dy - 10, 0, 360 * 64);
-      }
-    }
+    form_draw_choice_mark(item, dx);
     form_eval_draw_begin(choice_scope, GRAPHICS_OPERATION_FORM_CHOICE);
     if (form_eval_choice_outline(item))
     {
@@ -2864,9 +2947,27 @@ void RedrawItem (Item *item, int click, XEvent *pev)
 	XClearArea(dpy, item->header.win,
 		   inter.x, inter.y, inter.width, inter.height, False);
     }
-    FlocaleDrawString(dpy,
-		      item->header.dt_ptr->dt_Ffont,
-		      item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH);
+    if (!form_shaping_draw(dpy, item->header.dt_ptr->dt_Ffont,
+	item->header.dt_ptr->dt_Fstr, inter, item->button.glyph,
+	item->header.size_x - 2 * (BOX_SPC + TEXT_SPC)))
+    {
+	if (item->button.glyph)
+	{
+		FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
+		FlocaleWinString *text = item->header.dt_ptr->dt_Fstr;
+		int width = FlocaleTextWidth(label, text->str, item->button.len);
+		int advance = title_icon_width(item->button.glyph, label,
+			width, item->header.size_x - 2 * (BOX_SPC + TEXT_SPC));
+
+		if (advance)
+		{
+			title_icon_paint(dpy, item->button.glyph, text, inter);
+			text->x += advance;
+		}
+	}
+	FlocaleDrawString(dpy, item->header.dt_ptr->dt_Ffont,
+		item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH);
+    }
     myfprintf((stderr,"Just put %s into a button\n",
 	       item->button.text));
     break;

@@ -1,5 +1,10 @@
 # R1 reference profiles and resource receipts
 
+[December 18 platform amendment](AETHER-DESKTOP-2026-12-18.md) governs
+every row and the associated frozen JSON snapshot. Qualify production only
+on x86_64 Aether OS. Linux supplies development evidence. The earlier BSD
+and six-target requirements are retired, including #232, #233 and #236.
+
 Owner: Cam; #209/#29/#226. This checkpoint freezes reference definitions and
 publishes empirical proposals for review. It does not accept full R1 budgets or
 close those three owners. [The manifest](R1-REFERENCE-PROFILES-2026-10-26.json)

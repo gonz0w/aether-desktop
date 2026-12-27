@@ -1,4 +1,5 @@
 fvwm_sources = [
+    'fvwm/aether_ipc_check.c',
     'fvwm/add_window.c',
     'fvwm/bindings.c',
     'fvwm/borders.c',

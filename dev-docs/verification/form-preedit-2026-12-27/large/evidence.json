@@ -1,0 +1,268 @@
+{
+  "status": "passed acceptance",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "5b53eaacd3bc3b2c6c70fc7018f38758b3f2ec2042d7ade23569572ec06841fe",
+  "provider_version": "5.1.7",
+  "provider_binary_sha256": "5de6edc031ed9cf0f77b2e057bc9e0b39834ad1d453a4ad28bd838f43cf3d578",
+  "ownership": {
+    "launched_pid": 1018,
+    "executable": "/tmp/fcitx/build/src/server/fcitx5",
+    "ready_pid": 1018,
+    "selection": 2097153,
+    "before_stop_pid": 1018,
+    "after_stop_pid": null,
+    "after_stop_selection": 0
+  },
+  "module_exit": {
+    "returncode": 0,
+    "forced_kill": false,
+    "observed_process": "Form",
+    "clean": true,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "form": 0
+  },
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "hide discards pending Hangul"
+    },
+    {
+      "expected": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual_hex": [
+        "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+        ""
+      ],
+      "case": "long prefix and Hangul commit"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "provider loss discards pending Hangul"
+    }
+  ],
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "style": "root (UseOnTheSpot=False)",
+  "font": "xft:FvwmMissingFamily54:pixelsize=28",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "instrumented": false,
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 6291468,
+      "x": 10,
+      "y": 10,
+      "width": 240,
+      "height": 53,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 6291469,
+      "x": 10,
+      "y": 68,
+      "width": 240,
+      "height": 53,
+      "map_state": 2
+    }
+  ],
+  "panel_font": "Sans 22",
+  "preedit_paint": "captured for visual review",
+  "preedit_frames": {
+    "empty": {
+      "sha256": "fbb4823745d8205b2eb9e513a592d98173952e745117fbc58f8330f31db6c4cc",
+      "selection": 2097153
+    },
+    "pending": {
+      "sha256": "00c53ec8aee330b6179f37b9eb45921f192f0fde48ed8053598093aa7263a94e",
+      "selection": 2097153
+    },
+    "committed": {
+      "sha256": "20870894e1ff81a4fb41da7a42e86c47e77cb7e48df4655e8d80fc8c736a4559",
+      "selection": 2097153
+    },
+    "revised": {
+      "sha256": "f6a41b4a6362655b4f2e1de250cf75ce2111e51b59e21e455b72666a4870d92f",
+      "selection": 2097153
+    },
+    "before-restart": {
+      "sha256": "00c53ec8aee330b6179f37b9eb45921f192f0fde48ed8053598093aa7263a94e",
+      "selection": 2097153
+    },
+    "restarted": {
+      "sha256": "d905974b29df0fdbcffd60bb4d4c046d01581a535e7e18d654711d17e5ad1c58",
+      "selection": 2097153
+    },
+    "unfocused": {
+      "sha256": "d905974b29df0fdbcffd60bb4d4c046d01581a535e7e18d654711d17e5ad1c58",
+      "selection": 2097153
+    },
+    "withdrawn": {
+      "sha256": "0e78e1e00e1b64efefcadff280b26c47573f6b85aa1a36b6d7773abfbc2088f9",
+      "selection": 2097153
+    },
+    "scrolled": {
+      "sha256": "5bdba701157a73b701f7a5017549bf6477571545c73a0492ffc7bccc89e78fff",
+      "selection": 2097153
+    },
+    "scrolled-commit": {
+      "sha256": "869eaaf2fece08773baf355122c14def56b5751abb348a6c7d872cb274d335ec",
+      "selection": 2097153
+    },
+    "before-stop": {
+      "sha256": "00c53ec8aee330b6179f37b9eb45921f192f0fde48ed8053598093aa7263a94e",
+      "selection": 2097153
+    },
+    "stopped": {
+      "sha256": "d905974b29df0fdbcffd60bb4d4c046d01581a535e7e18d654711d17e5ad1c58",
+      "selection": 0
+    },
+    "fallback": {
+      "sha256": "54db1874a8f71ed5e158f986957e9ff81b77ff0e5999f2b69e024ed89ab6af0d",
+      "selection": 0
+    }
+  },
+  "provider_teardown_returncode": 0,
+  "current_case": "provider loss discards pending Hangul"
+}

@@ -1,7 +1,7 @@
 # Finite TEXT-01 comparison prototypes
 
 These standalone programs compare the #54 alternatives without changing the
-production build, dependencies or installed programs. The lead owns Linux/BSD
+production build, dependencies or installed programs. The lead owns Linux test
 execution, cost inventories, the adoption decision and integration. A successful
 prototype is not acceptance of the shipped text engine or a support profile.
 
@@ -92,7 +92,7 @@ shape; Unicode candidates have different supported operations. These times
 cannot alone rank equivalent end-to-end widgets. Go also includes allocation of
 its output records inside the timed region; C reuses fixed result records.
 
-`peak_rss_bytes` is whole-process `getrusage` peak RSS (Darwin bytes, Linux/BSD
+`peak_rss_bytes` is whole-process `getrusage` peak RSS (Darwin bytes, Linux
 KiB converted to bytes), not allocation count or incremental library memory.
 Linux `loaded_objects` records mapped files from `/proc/self/maps` after the
 workload; elsewhere it is unavailable. Keep external loader/package tools for
@@ -146,7 +146,9 @@ for source identities, retained failures, reuse and outstanding owner contracts.
 ## Retained shaping-run candidate
 
 `build_shaped_run.py` builds a separate, noninstalled PangoXft candidate using
-existing development packages. It does not modify Meson or production linkage:
+existing development packages. The probe shares [the layout implementation](../../libs/shaped_run.c)
+with the [optional Form renderer](../../INSTALL.md#optional-form-text-shaping).
+The standalone build does not enable that renderer:
 
 ```sh
 python3 tests/text_eval/build_shaped_run.py --out /tmp/shaped-run-build
@@ -207,16 +209,15 @@ private `FONTCONFIG_FILE` and pinned font bytes for controlled-font comparisons;
 these tools do not alter system fonts or configuration.
 
 `platform_costs.py --candidate ELF --baseline NATIVE_ELF --out NEWDIR` collects
-Debian Linux or FreeBSD installed package/ELF costs without executing either
+Debian Linux installed package/ELF costs without executing either
 named binary. Add repeated `--build-root PACKAGE` arguments for the actual
 selected development tools/packages. Output directories must not exist.
-Unresolved package/ELF observations return1 with partial receipts; tool failure
+Unresolved package/ELF observations return 1 with partial receipts; tool failure
 also preserves its status. Runtime package sets and resolved-file bytes are
 separate quantities, not additive or equivalent to RSS/download/install delta.
 An unowned executable, private library or base-system file is not free.
 
-FreeBSD uses installed pkg names, dependency edges, byte sizes and license
-metadata. Debian reuses the existing collector and conservatively resolves
+The Debian collector conservatively resolves
 unique installed virtual providers, using a declared provided version for a
 versioned request. Ambiguous, incompatible and unsupported architecture cases
 remain partial. Historical collector behavior/results remain unchanged.
@@ -226,3 +227,65 @@ closure and provider-policy cases; those tests do not establish native costs.
 Build-root closures do not enumerate the complete compiler/SDK/upstream-source
 build or establish an incremental build cost without a baseline build profile.
 Use the source-bound platform report for executed profiles and outstanding gates.
+
+### Mixed labels
+
+Use a private directory with the four [pinned test fonts](../../dev-docs/verification/MIXED-LABELS-2026-12-27.json).
+Put DejaVuSans.ttf in primary and NotoSansDevanagari-Regular.ttf,
+NotoSansCJK-Regular.ttc and Symbola_hint.ttf in fallback. Use a fresh
+absolute path without XML metacharacters. The driver requires no
+system font changes. After building as above, run from the source root.
+
+```sh
+set -e
+lab=/tmp/text-fixture
+mkdir -p "$lab/cache"
+export PYTHONPATH=tests/live_x
+for mode in primary fallback
+do
+    extra=''
+    if [ "$mode" = fallback ]; then extra="<dir>$lab/fallback</dir>"; fi
+    export FONTCONFIG_FILE="$lab/$mode.conf"
+    echo "<fontconfig><dir>$lab/primary</dir>$extra<cachedir>$lab/cache</cachedir></fontconfig>" >"$FONTCONFIG_FILE"
+    python3 tests/live_x/shaped_run_live.py --mixed "$mode" \
+        --probe /tmp/shaped-run-build/shaped-run-x \
+        --execution-profile 'local Linux Xvfb' --artifacts-dir "$lab/$mode-out"
+done
+```
+
+The lower eight rows now show plain, decorated and suppressed-icon
+labels after the edit checks. The fallback profile also removes and
+restores secondary faces on the same Pango font map. The default
+driver retains its original before/after edit cells.
+
+### Composed emoji
+
+Use the same private directory as above and add the
+[pinned NotoColorEmoji.ttf](../../dev-docs/verification/EMOJI-WRAP-2026-12-27.json)
+under emoji. Keep Symbola available for the icon loss and recovery
+control. The Linux fixture includes the distribution bitmap scaling
+rule and selects Noto for the emoji family. Keep this configuration
+private to the probe. Use paths without XML metacharacters.
+
+```sh
+export FONTCONFIG_FILE="$lab/color.conf"
+cat >"$FONTCONFIG_FILE" <<EOF
+<fontconfig>
+  <dir>$lab/primary</dir>
+  <dir>$lab/emoji</dir>
+  <dir>$lab/fallback</dir>
+  <cachedir>$lab/cache</cachedir>
+  <include>$PWD/tests/text_eval/emoji.conf</include>
+</fontconfig>
+EOF
+PYTHONPATH=tests/live_x python3 tests/live_x/shaped_run_live.py \
+    --probe /tmp/shaped-run-build/shaped-run-x --mixed emoji \
+    --execution-profile 'local Linux Xvfb' --artifacts-dir "$lab/color-out"
+```
+
+Check the first column for natural text up to 304 px and reflow beyond
+that width. The second column wraps at 240 px. The third intentionally
+ellipsizes. The row offsets in the summary include the final bottom edge.
+The probe rejects layouts exceeding its bounded atlas. A successful
+emoji check requires composed clusters and visible pixels in addition
+to complete font coverage.

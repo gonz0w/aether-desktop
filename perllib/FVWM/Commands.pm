@@ -143,6 +143,7 @@ $TIME = 0;
     {name => 'Scroll', cursor => '', window => 0, descr => 'Scroll the desktop viewport'},
     {name => 'Send_ConfigInfo', cursor => '', window => 0, descr => 'Internal, used for module communication'},
     {name => 'Send_Dock', cursor => '', window => 0, descr => 'Internal, bounded durable docking prepare and apply'},
+    {name => 'Send_Launcher', cursor => '', window => 0, descr => 'Internal, publish a complete Desktop launcher'},
     {name => 'Send_Palette', cursor => '', window => 0, descr => 'Internal, guarded palette actions and snapshot release'},
     {name => 'Send_Preview', cursor => '', window => 0, descr => 'Internal, bounded scalar and scoped resource preview leases'},
     {name => 'Send_Query', cursor => '', window => 0, descr => 'Internal, bounded directed state queries'},

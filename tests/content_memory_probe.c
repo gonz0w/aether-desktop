@@ -28,13 +28,6 @@
 #define LOCKED_EXTRA 0
 #endif
 
-#if defined(CONTENT_PROBE_SODIUM_MMAP_NOCORE) && \
-	(!defined(CONTENT_PROBE_SODIUM) || !defined(__OpenBSD__) || \
-	 !defined(MAP_CONCEAL) || !defined(MAP_ANON) || \
-	 CONTENT_PROBE_SODIUM_MMAP_NOCORE != 1 || MAP_CONCEAL == 0)
-#error Configured sodium mmap attestation requires the exact OpenBSD profile
-#endif
-
 /* Non-installed synthetic comparison, never a production allocator. It emits
  * bounded numeric observations only. Configured native support/dump evidence,
  * library allocator model and dependency closure still need qualification. */
@@ -78,9 +71,8 @@ static uint64_t nanoseconds(void)
 }
 
 /* Only this disposable probe changes its own dump policy. Linux core pipes
- * can ignore RLIMIT_CORE, so they additionally require nondumpability. BSD
- * limits still need the owning profile's collector preflight. Neither is a
- * measurement of regional exclusion or protection from privileged inspection.
+ * can ignore RLIMIT_CORE, so they additionally require nondumpability. This
+ * does not measure regional exclusion or protection from privileged inspection.
  */
 static int prepare_dump_guard(void)
 {
@@ -95,8 +87,6 @@ static int prepare_dump_guard(void)
 		prctl(PR_GET_DUMPABLE, 0L, 0L, 0L, 0L) != 0)
 		return 0;
 	return 2;
-#elif defined(__FreeBSD__) || defined(__OpenBSD__)
-	return 1;
 #else
 	return 0;
 #endif
@@ -136,17 +126,12 @@ static enum preparation prepare(struct buffer *buffer, size_t bytes,
 	if ((uintptr_t)buffer->data % page != 0)
 		return ACCESS_REFUSED;
 #else
-#if !defined(__linux__) && !defined(__FreeBSD__) && !defined(__OpenBSD__)
+#if !defined(__linux__)
 	/* No hand-written wipe on an unqualified base-system profile. */
 	return WIPE_UNAVAILABLE;
 #else
 	int flags = MAP_PRIVATE | MAP_ANON;
 
-#if defined(MAP_CONCEAL)
-	flags |= MAP_CONCEAL;
-#elif defined(MAP_NOCORE)
-	flags |= MAP_NOCORE;
-#endif
 	buffer->mapping = mmap(NULL, buffer->mapped, PROT_NONE, flags, -1, 0);
 	if (buffer->mapping == MAP_FAILED)
 	{
@@ -165,19 +150,6 @@ static enum preparation prepare(struct buffer *buffer, size_t bytes,
 	if (madvise(buffer->data, buffer->rounded, MADV_DONTDUMP) < 0)
 		return DUMP_REFUSED;
 	buffer->region_kind = 1;
-#elif defined(MADV_NOCORE)
-	if (madvise(buffer->data, buffer->rounded, MADV_NOCORE) < 0)
-		return DUMP_REFUSED;
-	buffer->region_kind = 1;
-#elif !defined(CONTENT_PROBE_SODIUM) && \
-	(defined(MAP_CONCEAL) || defined(MAP_NOCORE))
-	/* This probe itself applied the checked mapping flag. */
-	buffer->region_kind = 2;
-#elif defined(CONTENT_PROBE_SODIUM_MMAP_NOCORE)
-	/* The owning build must bind exact effective utility macros/object and
-	 * static link input. This is configured-source evidence, not a dump
-	 * observation or evidence of ignored internal protection-call results. */
-	buffer->region_kind = 3;
 #else
 	/* Do not infer the dependency's configured mmap path from an OS macro.
 	 * Its mapping contract needs exact package attestation. */
@@ -213,7 +185,7 @@ static bool cleanup(struct buffer *buffer, bool *wipe_observed)
 		return false;
 #ifdef CONTENT_PROBE_SODIUM
 	sodium_memzero(buffer->data, buffer->rounded);
-#elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
+#elif defined(__linux__)
 	explicit_bzero(buffer->data, buffer->rounded);
 #else
 	return false;

@@ -29,8 +29,7 @@ int session_ready_take(void)
 		return -1;
 	}
 	flags = fcntl(3, F_GETFL);
-	/* FreeBSD pipe ends can be O_RDWR; require write access, not Linux's
-	 * unidirectional access-mode encoding. */
+	/* The readiness pipe must allow writes. */
 	if (flags < 0 || ((flags & O_ACCMODE) != O_WRONLY &&
 	    (flags & O_ACCMODE) != O_RDWR) ||
 	    !(flags & O_NONBLOCK) || fstat(3, &info) != 0 ||
@@ -79,7 +78,7 @@ int session_bus_lifetime_take(void)
 	if (!requested)
 		return -1;
 	flags = fcntl(5, F_GETFL);
-	/* BSD pipe endpoints may be O_RDWR; either writable mode is valid. */
+	/* Both O_WRONLY and O_RDWR permit writing to the FIFO. */
 	if (flags < 0 || ((flags & O_ACCMODE) != O_WRONLY &&
 	    (flags & O_ACCMODE) != O_RDWR) || !(flags & O_NONBLOCK) ||
 	    fstat(5, &info) != 0 || !S_ISFIFO(info.st_mode) ||

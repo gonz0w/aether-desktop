@@ -19,20 +19,12 @@ from urllib.request import HTTPRedirectHandler, build_opener
 
 from common import ROOT, fresh_output
 
-PINS = ROOT / 'dev-docs/ci/ASSET-PINS-2026-10-20.json'
-BOOT_PINS = ROOT / 'dev-docs/ci/BOOT-PINS-2026-10-20.json'
 # Approved upstream release, independently checked against libpng.org.
 PNG_SOURCE = {
     'name': 'libpng-1.6.59.tar.xz',
     'url': 'https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz',
     'size': 1074540,
     'sha256': 'd80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389',
-}
-PROFILES = {
-    'freebsd-amd64': ('freebsd-builder', '2.2.8', 'freebsd-15.1'),
-    'freebsd-arm64': ('freebsd-builder', '2.2.8', 'freebsd-15.1-aarch64'),
-    'openbsd-amd64': ('openbsd-builder', '2.1.1', 'openbsd-8.0'),
-    'openbsd-arm64': ('openbsd-builder', '2.1.1', 'openbsd-8.0-aarch64'),
 }
 CHUNK = 1024 * 1024
 MAX_ASSET = 2 * 1024 * 1024 * 1024
@@ -46,67 +38,11 @@ class HTTPSRedirects(HTTPRedirectHandler):
                                         headers, url)
 
 
-def load_lock(path, expected):
-    with open(path, 'rb') as stream:
-        raw = stream.read(CHUNK + 1)
-    if len(raw) > CHUNK:
-        raise ValueError('asset lock exceeds 1 MiB')
-    lock = json.loads(raw)
-    assets = {}
-    for asset in lock['assets']:
-        name = asset['name']
-        if name not in expected or name in assets:
-            raise ValueError('unexpected or duplicate locked asset')
-        repository, release = expected[name]
-        url = ('https://github.com/anyvm-org/' + repository +
-               '/releases/download/v' + release + '/' + name)
-        digest = asset['download_sha256']
-        size = asset['size']
-        if (asset['repository'] != 'anyvm-org/' + repository or
-                asset['release'] != release or asset['url'] != url or
-                asset['verified_download'] is not True or
-                not isinstance(digest, str) or
-                re.fullmatch('[0-9a-f]{64}', digest) is None or
-                asset['publisher_digest'] != 'sha256:' + digest or
-                type(size) is not int or not 0 < size <= MAX_ASSET):
-            raise ValueError('inconsistent locked asset: ' + name)
-        assets[name] = {'name': name, 'url': url, 'size': size,
-                        'sha256': digest}
-    if assets.keys() != expected.keys():
-        raise ValueError('incomplete asset lock')
-    return assets, hashlib.sha256(raw).hexdigest()
-
-
-def load_assets(path, profile):
-    if profile == 'png-source':
-        raw = json.dumps(PNG_SOURCE, sort_keys=True).encode()
-        return [dict(PNG_SOURCE)], hashlib.sha256(raw).hexdigest()
-    expected = {'anyvm.py': ('anyvm', '0.7.2')}
-    for repository, release, stem in PROFILES.values():
-        for suffix in ('.profile.json', '.qcow2.zst', '.qemu'):
-            expected[stem + suffix] = (repository, release)
-    assets, digest = load_lock(path, expected)
-    if profile == 'all':
-        selected = list(assets.values())
-    else:
-        stem = PROFILES[profile][2]
-        selected = [assets['anyvm.py']] + [assets[stem + suffix] for
-                    suffix in ('.profile.json', '.qcow2.zst', '.qemu')]
-    return selected, digest
-
-
-def load_boot_assets(path, profile):
-    expected = {stem + '-host.id_rsa': (repository, release) for
-                repository, release, stem in PROFILES.values()}
-    firmware = 'QEMU_EFI-2024.02-2ubuntu0.9.fd'
-    expected[firmware] = ('firmware', '0.0.2')
-    assets, digest = load_lock(path, expected)
-    if profile == 'all':
-        return list(assets.values()), digest
-    selected = [assets[PROFILES[profile][2] + '-host.id_rsa']]
-    if profile.endswith('arm64'):
-        selected.append(assets[firmware])
-    return selected, digest
+def load_assets(profile):
+    if profile != 'png-source':
+        raise ValueError('only the approved PNG source is available')
+    raw = json.dumps(PNG_SOURCE, sort_keys=True).encode()
+    return [dict(PNG_SOURCE)], hashlib.sha256(raw).hexdigest()
 
 
 def checked_copy(source, destination, asset):
@@ -222,8 +158,7 @@ def main():
         url, size, digest, destination = sys.argv[2:]
         asset = {'name': Path(destination).name, 'size': int(size),
                  'sha256': digest}
-        allowed = (load_assets(PINS, 'all')[0] +
-                   load_boot_assets(BOOT_PINS, 'all')[0] + [PNG_SOURCE])
+        allowed = [PNG_SOURCE]
         if (url not in {item['url'] for item in allowed} or
                 not 0 < asset['size'] <= MAX_ASSET or
                 re.fullmatch('[0-9a-f]{64}', digest) is None):
@@ -237,13 +172,13 @@ def main():
             checked_copy(source, Path(destination), asset)
         return
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--profile', choices=[*PROFILES, 'all', 'png-source'], required=True)
+    parser.add_argument('--profile', choices=['png-source'], required=True)
     parser.add_argument('--cache', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--timeout', type=int, default=300)
     args = parser.parse_args()
-    assets, lock_hash = load_assets(PINS, args.profile)
+    assets, lock_hash = load_assets(args.profile)
     rows = materialize(assets, lock_hash, args.profile, args.cache,
                        args.output, args.offline, args.timeout)
     print('Verified %d pinned inputs; no files executed.' % len(rows))

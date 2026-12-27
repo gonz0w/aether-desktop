@@ -1,0 +1,30 @@
+{
+  "error": "ValueError: frame bounds",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "01695dff507491daa1a135bb9d377ef6c072c2ae1bce5740f0bc4ce44afab50c",
+  "form_ime_managed.py_sha256": "cc1a2441923aefc34a9bdf9351aee24ac13ae68eb90dd21e64fbfc274df86612",
+  "fvwm3_sha256": "6263f904b8f62f1fd31334d7478e54d19ce2d6c174e97df41a84a5b4fe45e50b",
+  "provider_binary_sha256": "f55185cbcaa95dd9185837abe895e0f714e3992282d61f3f2ba9452ee028c38c",
+  "scene": {
+    "client": 10485767,
+    "frame": 2097233,
+    "bounds": [
+      489,
+      486,
+      827,
+      675
+    ],
+    "panels": [
+      [
+        496,
+        508,
+        534,
+        560
+      ]
+    ]
+  },
+  "frame": {
+    "sha256": "4839c2f453b2e181eecdf6298ce2e274314239af8ab3e8d330291135c02bd4af",
+    "selection": 6291457
+  }
+}

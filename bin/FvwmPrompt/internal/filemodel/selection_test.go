@@ -6,7 +6,6 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
-	"runtime"
 	"strings"
 	"testing"
 
@@ -16,11 +15,6 @@ import (
 func TestSelectionValidatesLiteralPathsAndCompleteObservations(t *testing.T) {
 	root := t.TempDir()
 	names := [][]byte{[]byte("-quote \" $[value];`\n"), {'r', 'a', 'w', '-', 0xff}}
-	// APFS cannot create invalid UTF-8 names; both supported native targets
-	// exercise the original byte case, while host policy retains the other names.
-	if runtime.GOOS == "darwin" {
-		names[1] = []byte("raw-host")
-	}
 	for _, name := range names {
 		if err := os.WriteFile(filepath.Join(root, string(name)), []byte("before"), 0600); err != nil {
 			t.Fatal(err)

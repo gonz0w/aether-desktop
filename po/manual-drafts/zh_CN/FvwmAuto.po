@@ -1,7 +1,7 @@
 # zh_CN FvwmAuto translation draft. Language review is pending.
 msgid ""
 msgstr ""
-"Project-Id-Version: FVWM-X\n"
+"Project-Id-Version: Aether Desktop\n"
 "PO-Revision-Date: 2026-11-29 00:00+0000\n"
 "Last-Translator: Review pending\n"
 "Language-Team: Review pending\n"

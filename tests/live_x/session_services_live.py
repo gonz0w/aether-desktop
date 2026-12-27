@@ -9,10 +9,11 @@ its actual installed optional helper; this fixture does not replace adapters.
 """
 import argparse
 import ctypes as C
+import filecmp
 import hashlib
 import json
 import os
-from settings_snapshot import expanded_settings
+from settings_snapshot import EXPECTED_SETTINGS, expanded_settings
 from pathlib import Path
 import shutil
 import subprocess
@@ -35,6 +36,23 @@ PROFILES = ['slate-dark', 'dune-light', 'classic-large']
 
 class ClassHint(C.Structure):
     _fields_ = [('res_name', C.c_char_p), ('res_class', C.c_char_p)]
+
+
+def starts_selected_mfl(options):
+    # SetRCDefaults runs before the private ModulePath is read. Only trust
+    # the build header for its own core and an explicitly staged module.
+    if not options.modules_dir:
+        return False
+    core = options.build / 'fvwm3'
+    header = options.build / 'config.h'
+    module = options.modules_dir / 'FvwmMFL'
+    if (not core.is_file() or not options.fvwm.samefile(core)
+            or not header.is_file() or not module.is_file()
+            or not os.access(module, os.X_OK)):
+        return False
+    define = f'#define FVWM_MODULEDIR "{options.modules_dir}"'
+    return (define in header.read_text().splitlines()
+            and filecmp.cmp(module, options.mfl, shallow=False))
 
 
 class Session:
@@ -103,9 +121,11 @@ class Session:
             body = body.replace('Sans:size=10:antialias=True',
                                 'DejaVu Sans Mono:size=18:antialias=True')
         source = Path(__file__).resolve().parents[2]
+        default_mfl = getattr(options, 'default_mfl', False)
+        self.evidence['mfl_startup'] = 'core' if default_mfl else 'StartFunction'
         self.config.write_text('ModulePath ' + str(modules) + '\nRead ' +
             str(source / 'fvwm/ConfigFvwmDefaults') + '\n' + body +
-            '\nAddToFunc StartFunction I Module FvwmMFL\n')
+            ('\n' if default_mfl else '\nAddToFunc StartFunction I Module FvwmMFL\n'))
         self.environment_marker = self.home / 'application-environment.json'
         recorder = self.home / 'record-environment.py'
         recorder.write_text('import json, os\nfrom pathlib import Path\nPath(' +
@@ -223,15 +243,7 @@ class Session:
         snapshot = expanded_settings(packet['result'])
         if snapshot.get('settings', {}).get('palette', {}).get('application') != 'submitted-to-fvwm':
             return False
-        expected = {'palette', 'appearance', 'day', 'night', 'transparency',
-            'motion', 'keep_wallpaper', 'launcher_opacity', 'wallpaper_palette',
-            'wallpaper_appearance', 'contrast', 'session_bus',
-            'session_notifications', 'notification_dnd', 'session_power',
-            'tray_enabled', 'tray_gap', 'tray_padding', 'tray_orientation',
-            'tray_modern', 'tray_icon_size', 'native_settings_enabled',
-            'application_font', 'icon_theme', 'cursor_theme', 'cursor_size',
-            'desktop_font', 'desktop_density', 'desktop_border', 'desktop_icon_theme'}
-        assert set(snapshot['settings']) == expected, snapshot
+        assert set(snapshot['settings']) == EXPECTED_SETTINGS, snapshot
         self.settings = snapshot
         return snapshot
 
@@ -504,7 +516,7 @@ class Session:
         # retire the fixture notice through its advertised WM_DELETE path.
         self.command('WindowId ' + str(window) + ' Delete')
         wait_for_predicate('fallback notice cooperative cleanup',
-            lambda: self.named('FVWM-X') is None,
+            lambda: self.named('Aether Desktop') is None,
             time.monotonic() + 5, process=self.process)
         self.evidence.setdefault('notice_cleanup', []).append({
             'window': window, 'witness': 'core-engine WM_DELETE cleanup',
@@ -564,7 +576,14 @@ class Session:
         (self.out / 'configuration.fvwm').write_bytes(self.config.read_bytes())
         for path in self.runtime.root.glob('*.log'):
             shutil.copyfile(path, self.out / path.name)
+        lock_failure = (self.evidence['status'] == 'passed'
+                        and self.evidence['mfl_startup'] == 'core'
+                        and b'FvwmMFL lock:' in (self.out / (self.profile + '.log')).read_bytes())
+        if lock_failure:
+            self.evidence.update(status='failed', message='unexpected MFL lock failure')
         (self.out / 'evidence.json').write_text(json.dumps(self.evidence, indent=2) + '\n')
+        if lock_failure:
+            raise AssertionError(self.evidence['message'])
 
 
 def dismiss_panel(session):
@@ -574,6 +593,56 @@ def dismiss_panel(session):
         wait_for_predicate('native Session panel closed',
             lambda: session.named('Session and services') is None,
             time.monotonic() + 5, process=session.process)
+
+
+def logout_terminal(s, identifier, state, timeout=12):
+    record = s.wait_operation(identifier, state, timeout=timeout)
+    assert record['target'] == 'logout' and record['id'] == identifier, record
+    assert record['application'] == 'cooperative-requests-only', record
+    assert record['result'] == {'state': state, 'logout_completion': 'unconfirmed',
+        'closed_applications_restorable': False}, record
+    assert record['error'] == ('logout_not_completed' if state == 'failed' else None)
+    assert record['rollback'] is False and 0 < record['retention_ms'] <= 300000
+    return record
+
+
+def disconnected_logout(s):
+    # Drop the admitting connection. Only the current operation identity
+    # can stop future closes, and the first Delete is already irreversible.
+    waiting = s.create('Session disconnect during cooperative logout')
+    identifier = s.operation('logout')
+    endpoint = s.rpc.socket.getpeername()
+    s.rpc.close()
+    s.connections.remove(s.rpc)
+    s.rpc = s.connect(endpoint)
+    wait_for_predicate('one Delete after disconnect',
+        lambda: s.pump() and waiting['messages'] == 1 and
+            s.status().get('logout', {}).get('state') == 'waiting',
+        time.monotonic() + 8, process=s.process)
+    current = s.operation_state(identifier)
+    assert current['target'] == 'logout' and not current['cancel_requested']
+    assert current['retention_ms'] is None
+    stale = ('1' if current['generation'][0] == '0' else '0') + current['generation'][1:]
+    fields = dict(resource='operations', operation='cancel',
+        target=identifier, provider=s.provider)
+    s.rpc.send(frame('stale-cancel', method='action', generation=stale, **fields))
+    assert reply(s.rpc, 'stale-cancel', 'error') == 'stale_generation'
+    assert s.operation_state(identifier) == current
+    cancelled = s.cancel(identifier)['operation']
+    assert cancelled['cancel_requested'] and cancelled['state'] == 'cancelled'
+    terminal = logout_terminal(s, identifier, 'cancelled')
+    assert terminal['generation'] != current['generation']
+    s.rpc.send(frame('finished-cancel', method='action',
+        generation=terminal['generation'], **fields))
+    assert reply(s.rpc, 'finished-cancel', 'error') == 'operation_finished'
+    s.control.echo('reconnected-logout-cancelled')
+    s.pump()
+    assert waiting['live'] and waiting['messages'] == 1
+    s.evidence['cases']['disconnect-and-guarded-cancel'] = {
+        'status': 'passed', 'delete_messages': waiting['messages'],
+        'application_alive': True, 'terminal': terminal}
+    s.destroy(waiting)
+    dismiss_panel(s)
 
 
 def focused_cases(session):
@@ -595,7 +664,7 @@ def focused_cases(session):
     s.wait_operation(status_refresh, 'completed')
     window = s.form('Session and services')
     s.key(window, 'F6')
-    fallback = s.form('FVWM-X')
+    fallback = s.form('Aether Desktop')
     # Capture production stacking before the pointer helper raises anything:
     # panel reconciliation must precede the new NeverFocus fallback notice.
     s.assert_notice_above_panel(fallback)
@@ -613,7 +682,7 @@ def focused_cases(session):
     ordinary = s.create('Session cooperative before refusal')
     refusing = s.create('Session non-delete blocker', deletable=False)
     identifier = s.operation('logout')
-    s.wait_operation(identifier, 'failed')
+    logout_terminal(s, identifier, 'failed')
     s.pump()
     assert ordinary['messages'] == 0 and refusing['messages'] == 0
     assert s.process.poll() is None
@@ -631,7 +700,7 @@ def focused_cases(session):
     panel = s.form('Session and services')
     s.capture('session-waiting.png')
     s.key(panel, 'F4')
-    s.wait_operation(identifier, 'cancelled')
+    logout_terminal(s, identifier, 'cancelled')
     s.control.echo('desktop-usable-after-cancel')
     s.pump()
     assert waiting['live'] and waiting['messages'] == 1
@@ -639,6 +708,8 @@ def focused_cases(session):
         'delete_messages': waiting['messages'], 'application_alive': True}
     s.destroy(waiting)
     dismiss_panel(s)
+    if s.profile == s.options.profiles[0]:
+        disconnected_logout(s)
     if s.options.deadline and s.profile == s.options.profiles[0]:
         deadline_probe = s.create('Session thirty-second cooperative deadline')
         identifier = s.operation('logout')
@@ -646,7 +717,7 @@ def focused_cases(session):
         wait_for_predicate('deadline close request',
             lambda: s.pump() and deadline_probe['messages'] == 1,
             time.monotonic() + 8, process=s.process)
-        s.wait_operation(identifier, 'failed', timeout=35)
+        logout_terminal(s, identifier, 'failed', timeout=35)
         elapsed = time.monotonic() - started
         s.control.echo('desktop-usable-after-logout-deadline')
         assert 28 <= elapsed <= 38 and deadline_probe['messages'] == 1
@@ -656,14 +727,14 @@ def focused_cases(session):
         dismiss_panel(s)
     else:
         s.evidence['cases']['thirty-second-deadline'] = {'status': 'skipped',
-            'reason': 'select --deadline for one real30-second timeout in the first profile'}
+            'reason': 'select --deadline for one real 30-second timeout in the first profile'}
     blocker = s.create('Session original waiting for new client')
     identifier = s.operation('logout')
     wait_for_predicate('initial close before new allocation',
         lambda: s.pump() and blocker['messages'] == 1,
         time.monotonic() + 10, process=s.process)
     newcomer = s.create('Session newly mapped blocker', close=True)
-    s.wait_operation(identifier, 'failed')
+    logout_terminal(s, identifier, 'failed')
     s.pump()
     assert newcomer['messages'] == 0 and newcomer['live'] and s.process.poll() is None
     s.evidence['cases']['new-allocation-blocks-final-quit'] = {'status': 'passed',
@@ -699,13 +770,75 @@ def focused_cases(session):
         'witness': 'actual WM_DELETE + client destroy + owned wrapper wait status'}
 
 
+def notification_keys(session, original):
+    """Observe native panel input independently of the operation API."""
+    title = 'Session and services'
+
+    def buttons(window):
+        return sum(1 for child in session.children(window)
+                   if (attrs := session.attrs(child)) and attrs.map_state == 2
+                   and attrs.all_event_masks & (1 << 2))
+
+    def observe(attempts, visible, expected_buttons):
+        item = next(item for item in session.status()['items']
+                    if item['id'] == 'notifications')
+        if item['attempts'] < attempts:
+            return None
+        assert item['attempts'] == attempts and item['operation'] == original['operation'], item
+        panels = session.named_windows(title)
+        if (item['state'] == 'ready' and len(panels) == 1
+                and buttons(panels[0]) == expected_buttons
+                and len(session.named_windows('FvwmNotify popup')) == int(visible)):
+            return item
+        return None
+
+    session.command('SendToModule FvwmDesktop session-panel')
+    session.wait_operation(session.operation('session-status'), 'completed')
+    window = session.form(title)
+    baseline = buttons(window)
+    assert baseline and not session.named_windows('FvwmNotify popup')
+    session.key(window, 'F6')
+    sent = wait_for_predicate('F6 popup and close control',
+        lambda: observe(original['attempts'] + 1, True, baseline + 1),
+        time.monotonic() + 6, process=session.process)
+    session.capture('notice-sent.png')
+    # Refresh must preserve this notice even though it consumes a new
+    # session control token. Wait for the bus probe before sending F7.
+    def bus_attempts():
+        return next(item for item in session.status()['items']
+                    if item['id'] == 'bus')['attempts']
+
+    prior = bus_attempts()
+    session.key(session.form(title), 'F5')
+    wait_for_predicate('F5 bus reprobe', lambda: bus_attempts() > prior,
+        time.monotonic() + 5, process=session.process)
+    session.wait_operation(session.operation('session-status'), 'completed')
+    wait_for_predicate('same notice after F5',
+        lambda: observe(sent['attempts'], True, baseline + 1),
+        time.monotonic() + 5, process=session.process)
+    assert bus_attempts() == prior + 1
+    session.key(session.form(title), 'F7')
+    closed = wait_for_predicate('F7 popup and close control retired',
+        lambda: observe(sent['attempts'] + 1, False, baseline),
+        time.monotonic() + 6, process=session.process)
+    session.capture('notice-closed.png')
+    dismiss_panel(session)
+    return {'attempts': [original['attempts'], sent['attempts'], closed['attempts']],
+            'buttons': [baseline, baseline + 1, baseline],
+            'refresh_attempts': [prior, prior + 1],
+            'captures': session.evidence['captures']}
+
+
 def optional_bus_cases(options, runtime, out):
     evidence = {'status': 'skipped', 'reason': 'optional bus fixture not requested'}
     if not options.optional_bus:
         return evidence
-    daemon, server = shutil.which('dbus-daemon'), shutil.which('dunst')
-    if not daemon or not server:
-        return {'status': 'skipped', 'reason': 'installed dbus-daemon and dunst are required'}
+    daemon = shutil.which('dbus-daemon')
+    server = options.modules_dir / 'FvwmNotify' if options.native_notify else shutil.which('dunst')
+    if not daemon or not server or not os.access(server, os.X_OK):
+        return {'status': 'skipped', 'reason': 'missing dbus-daemon or selected notification server'}
+    helper = (options.modules_dir / 'fvwm-session-bus' if options.modules_dir
+              else options.build / 'bin/fvwm-session-bus')
     results = {}
     for mode in ['reuse', 'start']:
         destination = out / ('optional-' + mode)
@@ -739,15 +872,26 @@ def optional_bus_cases(options, runtime, out):
             inherited = json.loads(session.environment_marker.read_text())['bus']
             assert inherited and inherited.startswith('unix:')
             env = dict(session.env, DBUS_SESSION_BUS_ADDRESS=inherited)
-            notification_server = runtime.start('existing-notification-' + mode,
-                [server], 'notification-' + mode + '.log', env)
-            def ready():
+            def start_server(label):
+                if options.native_notify:
+                    session.control.send(b'Module FvwmNotify\n')
+                    return session.process
+                name = label + '-notification-' + mode
+                return runtime.start(name, [server], name + '.log', env)
+
+            def observe_server(state):
                 identifier = session.operation('session-reprobe')
                 session.wait_operation(identifier, 'completed')
-                return next(item for item in session.status()['items']
-                            if item['id'] == 'notifications')['state'] == 'ready'
-            wait_for_predicate('existing notification server handshake', ready,
+                item = next(item for item in session.status()['items']
+                            if item['id'] == 'notifications')
+                return item if item['state'] == state else None
+
+            notification_server = start_server('existing')
+            original = wait_for_predicate('existing notification server handshake',
+                lambda: observe_server('ready'),
                 time.monotonic() + 10, process=notification_server)
+            assert original['ownership'] == 'borrowed', original
+            keys = notification_keys(session, original) if options.native_notify else None
             identifier = session.operation('notification-test')
             sent = session.wait_operation(identifier, 'completed')
             assert sent['result']['outcome'] == 'sent', sent
@@ -758,22 +902,21 @@ def optional_bus_cases(options, runtime, out):
             identifier = session.operation('notification-test')
             suppressed = session.wait_operation(identifier, 'completed')
             assert suppressed['result']['outcome'] == 'suppressed', suppressed
-            notification_identity = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')['operation']
-            notification_server.process.terminate()
-            notification_server.process.wait(timeout=3)
-            identifier = session.operation('session-reprobe')
-            session.wait_operation(identifier, 'completed')
-            absent = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')
-            assert absent['state'] == 'unavailable', absent
-            notification_server = runtime.start('replacement-notification-' + mode,
-                [server], 'replacement-notification-' + mode + '.log', env)
-            wait_for_predicate('replacement notification server handshake', ready,
+            if options.native_notify:
+                # The core owns the module. Observe loss of the bus name
+                # before asking it to start a replacement.
+                session.control.send(b'KillModule FvwmNotify\n')
+            else:
+                notification_server.process.terminate()
+                notification_server.process.wait(timeout=3)
+            absent = wait_for_predicate('notification server departure',
+                lambda: observe_server('unavailable'),
+                time.monotonic() + 10, process=session.process)
+            notification_server = start_server('replacement')
+            replacement = wait_for_predicate('replacement notification server handshake',
+                lambda: observe_server('ready'),
                 time.monotonic() + 10, process=notification_server)
-            replacement = next(item for item in session.status()['items']
-                if item['id'] == 'notifications')
-            assert replacement['operation'] != notification_identity, replacement
+            assert replacement['operation'] != original['operation'], replacement
             # Restart just the public consumer. The private owner, bus and
             # capability survive; the new provider must obtain fresh controls.
             old_provider = session.provider
@@ -795,6 +938,7 @@ def optional_bus_cases(options, runtime, out):
             if borrowed:
                 assert borrowed.poll() is None, 'session stopped a borrowed bus'
             results[mode] = {'status': 'passed', 'bus': bus_item,
+                'original_provider': original, 'native_keys': keys,
                 'notify': sent, 'close': closed, 'dnd': suppressed,
                 'borrowed_bus_survives_session': borrowed.poll() is None if borrowed else None,
                 'provider_absent_after_stop': absent,
@@ -802,13 +946,20 @@ def optional_bus_cases(options, runtime, out):
                 'desktop_reconnect': {'old_provider': old_provider,
                     'new_provider': session.provider, 'parent_generation': old_generation}}
             if mode == 'start':
-                probe = subprocess.run([str(options.build / 'bin/fvwm-session-bus'), 'probe'],
+                probe = subprocess.run([str(helper), 'probe'],
                     env=env, capture_output=True, text=True, timeout=3)
                 assert probe.returncode == 0, probe.stderr
                 stopped = json.loads(probe.stdout)
                 assert stopped['state'] in ['failed', 'unavailable'], stopped
                 results[mode]['owned_bus_stopped_after_session'] = stopped
+        except BaseException as error:
+            session.evidence.update(status='failed', type=type(error).__name__,
+                                    message=str(error))
+            raise
         finally:
+            if session.evidence['status'] == 'running':
+                session.evidence['status'] = results[mode]['status']
+                session.evidence['cases'][mode] = results[mode]
             session.close()
         if mode == 'reuse' and results[mode]['status'] == 'passed':
             lost_out = out / 'optional-lost-bus'
@@ -830,10 +981,17 @@ def optional_bus_cases(options, runtime, out):
                 assert lost.process.poll() == 0
                 results['borrowed-loss'] = {'status': 'passed', 'bus': failed_bus,
                     'desktop_alive_after_loss': True, 'wrapper_exit_status': 0}
+                lost.evidence['cases']['borrowed-loss'] = results['borrowed-loss']
+                lost.evidence['status'] = 'passed'
+            except BaseException as error:
+                lost.evidence.update(status='failed', type=type(error).__name__,
+                                     message=str(error))
+                raise
             finally:
                 lost.close()
     return {'status': 'passed' if all(item['status'] == 'passed' for item in results.values())
-            else 'partial', 'cases': results}
+            else 'partial', 'cases': results, 'server': str(server),
+            'server_sha256': hashlib.sha256(Path(server).read_bytes()).hexdigest()}
 
 
 def run(options):
@@ -841,7 +999,8 @@ def run(options):
     out.mkdir(parents=True, exist_ok=False)
     evidence = {'status': 'running', 'profiles': {}, 'optional_bus': {'status': 'not-run'}}
     paths = [options.session, options.fvwm, options.mfl, options.desktop,
-             options.form, options.capture, Path(__file__).resolve()]
+             options.form, options.capture, Path(__file__).resolve(),
+             Path(__file__).with_name('settings_snapshot.py')]
     evidence['inputs'] = {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
     try:
         # Short private runtime roots also keep the parent's Unix control socket
@@ -871,7 +1030,12 @@ def run(options):
                         session.close()
                     for log in runtime.root.glob('*.log'):
                         shutil.copyfile(log, destination / log.name)
-            evidence['optional_bus'] = optional_bus_cases(options, runtime, out)
+            try:
+                evidence['optional_bus'] = optional_bus_cases(options, runtime, out)
+            finally:
+                if options.optional_bus:
+                    for log in runtime.root.glob('*.log'):
+                        shutil.copyfile(log, out / log.name)
             evidence['status'] = ('partial' if options.optional_bus and
                 evidence['optional_bus']['status'] != 'passed' else 'passed')
     except BaseException as error:
@@ -890,12 +1054,18 @@ def arguments():
         parser.add_argument('--' + name, type=Path)
     parser.add_argument('--profiles', nargs='+', choices=PROFILES, default=PROFILES)
     parser.add_argument('--deadline', action='store_true',
-        help='Run one real30-second cooperative deadline in the first profile')
+        help='Run one real 30-second cooperative deadline in the first profile')
     parser.add_argument('--optional-bus', action='store_true',
         help='Exercise installed optional adapter with real dbus-daemon/dunst when available')
     parser.add_argument('--optional-only', action='store_true',
         help='Run only requested optional bus cases, reusing prior UI evidence')
+    parser.add_argument('--native-notify', action='store_true',
+        help='Exercise the installed FvwmNotify module on the private buses instead of dunst')
     options = parser.parse_args()
+    if options.native_notify:
+        if not options.modules_dir:
+            parser.error('--native-notify requires an installed --modules-dir')
+        options.optional_bus = True
     if options.optional_only:
         options.optional_bus = True
         options.profiles = []
@@ -912,6 +1082,7 @@ def arguments():
         setattr(options, name, (getattr(options, name) or default).resolve())
     if options.modules_dir:
         options.modules_dir = options.modules_dir.resolve()
+    options.default_mfl = starts_selected_mfl(options)
     return options
 
 

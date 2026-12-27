@@ -257,7 +257,12 @@ static Bool publish(void)
 		if (node.focus)
 			node.states |= FORM_A11Y_STATE(11);
 		if (buttons_accessibility.mapped && buttons_is_focused(b))
+		{
+			/* Orca checks the containing frame before presenting
+			 * focus. Mapping alone does not make the bar active. */
+			nodes[1].states |= FORM_A11Y_STATE(1);
 			node.states |= FORM_A11Y_STATE(12);
+		}
 		nodes[count++] = node;
 	}
 	if (!form_accessibility_publish(buttons_accessibility.bridge,

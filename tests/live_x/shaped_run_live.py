@@ -13,9 +13,11 @@ from live_x_harness import HarnessRuntime, start_display_server
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ('tests/text_eval/shaped_run.c', 'tests/text_eval/shaped_run.h',
+SOURCES = ('libs/shaped_run.c', 'libs/shaped_run.h',
            'tests/text_eval/shaped_run_x.c',
-           'tests/text_eval/build_shaped_run.py',
+           'tests/text_eval/build_shaped_run.py', 'tests/text_eval/emoji.conf',
+           'tests/text_eval/shaped_label.c', 'tests/text_eval/shaped_label.h',
+           'libs/title_icon_policy.c', 'libs/title_icon_policy.h',
            'tests/live_x/shaped_run_live.py')
 EDIT_ORACLES = {
     'combining-backspace': ('65cc81', ''),
@@ -31,6 +33,110 @@ EDIT_ORACLES = {
 }
 PROFILES = {'slate-dark': ('dark', 16), 'dune-light': ('light', 16),
             'classic-large': ('classic', 32)}
+
+
+MIXED = ('ascii', 'combining', 'arabic', 'bidi', 'indic-vowel',
+         'hangul-jamo', 'edit-insert', 'fullwidth')
+
+
+def cell_line(rgb, top, col, y):
+    start = ((top + y) * 1024 + 16 + 336 * col) * 3
+    return rgb[start:start + 304 * 3]
+
+
+def check_rows(cases, rows, rgb, background):
+    assert len(rows) == 27 and rows[0] == 0 and rows[-1] <= 2560
+    assert all(b - a >= 76 for a, b in zip(rows, rows[1:]))
+    for i, case in enumerate(cases):
+        if not case['valid']:
+            continue
+        height = rows[i + 1] - rows[i]
+        assert case['reflowed'] == (case['natural_width'] > 304)
+        assert len(case['wrap_boxes']) == case['wrap_lines']
+        for col, key in enumerate(('display_lines', 'wrap_boxes')):
+            assert case[key]
+            for top, size in case[key]:
+                assert 0 <= top < top + size <= height - 11
+                if case['id'] == 'long-combining':
+                    assert any(cell_line(rgb, rows[i], col, y) != background * 304
+                               for y in range(4 + top, 4 + top + size))
+        if case['id'] == 'long-combining':
+            assert case['reflowed'] and len(case['display_lines']) > 1
+            assert case['ellipsized'] and case['wrap_lines'] > 1
+            assert case['wrap_height'] <= height - 12
+            assert any(cell_line(rgb, rows[i], 2, y) != background * 304
+                       for y in range(4, 4 + case['ellipsis_height']))
+
+
+def check_emoji(cases, edits, rows, rgb, background, size):
+    # Inspect shaped clusters and actual ink independently of glyph coverage.
+    ids = {}
+    for i, case in enumerate(cases):
+        name = case['id']
+        if not name.startswith('emoji-'):
+            continue
+        (offset, glyph, advance), = case['glyphs']
+        assert offset == 0 and 0 < glyph < 0x10000000 and advance > 0
+        assert 0 < case['natural_width'] <= 2 * size
+        assert 0 < case['natural_height'] <= 2 * size
+        assert case['boundaries'] == [0, case['bytes']]
+        assert any(cell_line(rgb, rows[i], 0, y) != background * 304
+                   for y in range(rows[i + 1] - rows[i]))
+        ids[name] = glyph
+    assert len(set(ids.values())) == 4
+    by_name = {edit['name']: edit for edit in edits}
+    inserted = next(c for c in cases if c['id'] == 'edit-insert')
+    assert inserted['glyphs'] == by_name['literal-insert']['glyphs']
+    assert [g[:2] for g in inserted['glyphs'] if 3 <= g[0] < 14] == [
+        [3, ids['emoji-zwj']]]
+    flag = by_name['context-merge-backspace']
+    assert [g[:2] for g in flag['glyphs']] == [[0, ids['emoji-flag']]]
+
+
+def check_mixed(records, cases, rgb, background, coverage, rows):
+    """Compare against the natural column in the same capture, pixel for pixel."""
+    mixed = [r for r in records if r['type'] == 'mixed']
+    assert [r['id'] for r in mixed] == list(MIXED)
+    by_id = {r['id']: i for i, r in enumerate(cases)}
+    missing = {r['id'] for r in cases if r.get('unknown_glyphs')}
+    fallback = {
+        'NotoSansCJK-Regular.ttc': ('hangul-jamo', 'fullwidth'),
+        'NotoSansDevanagari-Regular.ttf': ('indic-vowel',),
+        'Symbola_hint.ttf': ('emoji-zwj', 'emoji-family', 'emoji-flag',
+                             'emoji-modifier', 'edit-insert'),
+    }
+    affected = {key for ids in fallback.values() for key in ids}
+    assert missing == (affected if coverage == 'primary' else set()), missing
+    if coverage == 'emoji':
+        fallback['NotoColorEmoji.ttf'] = fallback.pop('Symbola_hint.ttf')
+    if coverage != 'primary':
+        for file, ids in fallback.items():
+            for key in ids:
+                files = cases[by_id[key]]['font_files']
+                assert file in {Path(f).name for f in files}, (key, files)
+
+    def line(row, col, y):
+        return cell_line(rgb, rows[row], col, y)
+
+    for i, item in enumerate(mixed):
+        ref = by_id[item['id']]
+        assert not cases[ref]['reflowed']
+        advance = item['advance']
+        assert 0 < advance < 304
+        ink = label = False
+        for y in range(68):
+            plain = line(ref, 0, y)
+            assert plain == line(18 + i, 0, y)
+            combined = line(18 + i, 1, y)
+            control = line(18 + i, 2, y)
+            assert plain == control, (item['id'], 'control', y)
+            assert plain[-advance * 3:] == background * advance
+            assert combined[advance * 3:] == plain[:-advance * 3], (
+                item['id'], 'translated label', y)
+            ink |= combined[:advance * 3] != background * advance
+            label |= plain != background * 304
+        assert ink and label, item
+    return mixed
 
 
 def digest(path):
@@ -89,6 +195,9 @@ def run(args):
                 command = [str(probe), '--workload', str(workload),
                     '--out', str(atlas), '--font', args.font,
                     '--size', str(size), '--width', '240', '--theme', theme]
+                if args.mixed:
+                    command.extend(['--mixed', 'primary' if args.mixed == 'primary'
+                                    else 'fallback'])
                 process = runtime.start(profile, command, profile + '.log',
                     environment=runtime.environment({'DISPLAY': display,
                         'LC_ALL': 'C.UTF-8', 'LANG': 'C.UTF-8'}))
@@ -153,7 +262,7 @@ def run(args):
                 with atlas.open('rb') as stream:
                     assert stream.readline() == b'P6\n'
                     width, height = map(int, stream.readline().split())
-                    assert (width, height) == (1024, 2048)
+                    assert (width, height) == (1024, 2560)
                     assert stream.readline() == b'255\n'
                     rgb = stream.read()
                 assert len(rgb) == width * height * 3
@@ -161,6 +270,18 @@ def run(args):
                 assert rgb[:3] == background, 'capture background mismatch'
                 assert any(rgb[i:i + 3] != background
                            for i in range(0, len(rgb), 3)), 'blank capture'
+                rows = summary['row_y']
+                check_rows(cases, rows, rgb, background)
+                if args.mixed == 'emoji':
+                    check_emoji(cases, edits, rows, rgb, background, size)
+                if args.mixed:
+                    job['coverage'] = args.mixed
+                    job['font_changes'] = [r for r in records
+                                           if r['type'] == 'fonts']
+                    assert len(job['font_changes']) == (
+                        0 if args.mixed == 'primary' else 3)
+                    job['mixed'] = check_mixed(
+                        records, cases, rgb, background, args.mixed, rows)
                 job.update(summary=summary, cases=cases, edits=edits,
                     protocol=protocol,
                     atlas=atlas.name, atlas_sha256=digest(atlas))
@@ -179,6 +300,8 @@ def parser():
     result.add_argument('--workload', type=Path,
         default=ROOT / 'tests/text_eval/workload.tsv')
     result.add_argument('--font', default='DejaVu Sans')
+    result.add_argument('--mixed', choices=('primary', 'fallback', 'emoji'),
+                        help='check named icons and the private font profile')
     result.add_argument('--profiles', nargs='+', choices=PROFILES,
         default=list(PROFILES))
     result.add_argument('--execution-profile', required=True)

@@ -7,6 +7,7 @@
 #include "libs/FScreen.h"
 #include "libs/WinMagic.h"
 #include "libs/flocale_font_types.h"
+#include "libs/title_icon_run.h"
 #include "libs/module_ui_scale.h"
 #include "libs/wm_ui_metrics.h"
 #include "libs/ui_layout.h"
@@ -262,7 +263,7 @@ bool form_scale_list_geometry(int units, int columns, int *cell, int *height)
 
 static bool item_dimensions(const form_scale_item_source *source,
 	FlocaleFont *font, const form_scale_metrics *metrics,
-	unsigned int quarters,
+	unsigned int quarters, struct title_icon **glyph,
 	int *width, int *height)
 {
 	Item *p = source->item;
@@ -324,7 +325,12 @@ static bool item_dimensions(const form_scale_item_source *source,
 	}
 	else if (p->type == I_BUTTON)
 	{
-		required_width += 2LL * metrics->box;
+		int padding = 2 * (metrics->box + metrics->text);
+
+		*glyph = title_icon_resolve(dpy, scale.module,
+			p->button.glyph, font);
+		required_width += 2LL * metrics->box +
+			title_icon_width(*glyph, font, text_width, 32767 - padding);
 		required_height = font->height +
 			2LL * (metrics->text + metrics->box);
 	}
@@ -344,6 +350,7 @@ bool form_scale_holds_view(void)
 void form_scale_retry(void)
 {
 	FlocaleFont *fonts[FORM_SCALE_TABLES] = {0};
+	struct title_icon *glyphs[FORM_SCALE_ITEMS] = {0};
 	FlocaleFont *old[FORM_SCALE_TABLES];
 	form_scale_metrics metrics;
 	int widths[FORM_SCALE_ITEMS], heights[FORM_SCALE_ITEMS];
@@ -457,7 +464,7 @@ void form_scale_retry(void)
 			continue;
 		}
 		if (!item_dimensions(source, fonts[source->font], &metrics,
-			monitor->quarters, &widths[i], &heights[i]))
+			monitor->quarters, &glyphs[i], &widths[i], &heights[i]))
 			goto refused;
 	}
 	if (list_font < 0 || !form_scale_cell(monitor->quarters,
@@ -565,6 +572,13 @@ void form_scale_retry(void)
 	for (unsigned int i = 0; i < scale.count; i++)
 		if (scale.items[i].item != list)
 		{
+			Item *p = scale.items[i].item;
+
+			if (p->type == I_BUTTON)
+			{
+				title_icon_destroy(dpy, p->button.glyph);
+				p->button.glyph = glyphs[i];
+			}
 			if (scale.items[i].item->type == I_TEXT &&
 			    scale.items[i].item->text.viewport)
 				scale.items[i].item->text.minimum_width = widths[i];
@@ -638,6 +652,8 @@ refused:
 	scale.state = "refused";
 	fprintf(stderr, "%s: UIScale candidate refused\n", scale.module);
 release:
+	for (unsigned int i = 0; i < scale.count; i++)
+		title_icon_destroy(dpy, glyphs[i]);
 	for (unsigned int i = 0; i < scale.fonts; i++)
 		if (fonts[i] != NULL)
 			FlocaleUnloadFont(dpy, fonts[i]);

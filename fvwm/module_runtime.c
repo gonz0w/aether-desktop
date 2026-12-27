@@ -1,6 +1,7 @@
 /* -*-c-*- */
 
 #include "config.h"
+#include "launcher_batch.h"
 #include "appearance_preview.h"
 #include "action_palette.h"
 #include "workspace_tools.h"
@@ -67,6 +68,7 @@ fmodule *module_create(void)
 	fmodule *module;
 
 	module = fxmalloc(sizeof(*module));
+	module->launcher_batch = NULL;
 	MOD_SET_CMDLINE(module, 0);
 	module->xflags.is_retired = 0;
 	MOD_READFD(module) = -1;
@@ -121,6 +123,7 @@ void module_destroy(fmodule *module)
 	free(MOD_ALIAS(module));
 	fqueue_remove_or_operate_all(
 		&MOD_PIPEQUEUE(module), NULL, NULL, free, NULL);
+	launcher_batch_free(module->launcher_batch);
 	free(module);
 }
 

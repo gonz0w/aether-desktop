@@ -37,6 +37,17 @@ def run(args):
                 assert 'connection_profile' in observer.record()
                 observer.send(b'set echo\n')
                 observer.echo('observer-ready')
+                request = dict(version=1, id='installed-topology', method='query',
+                               resource='topology')
+                result = subprocess.run(
+                    [str(args.command), '-f', str(endpoint), '--request', json.dumps(request)],
+                    capture_output=True, env=env, timeout=12)
+                assert result.returncode == 0, result.stderr
+                reply = json.loads(result.stdout)['reply']
+                assert reply['id'] == request['id'] and reply['status'] == 'ok', reply
+                assert reply['result']['state'] == 'observed', reply
+                assert reply['result']['topology']['monitors'], reply
+                evidence['topology-query'] = 'passed'
                 for label, argv, incoming, expected, direct in [
                     ('explicit', ['-f', str(endpoint), 'Echo', 'command-explicit'], None, ['command-explicit'], False),
                     ('environment', ['Echo', 'command-environment'], None, ['command-environment'], True),
@@ -60,7 +71,8 @@ def run(args):
                     evidence[label] = 'passed'
                 result = subprocess.run([str(args.command), 'Echo bad\nEcho hidden'],
                     capture_output=True, env=dict(env, FVWMMFL_SOCKET=str(endpoint)), timeout=12)
-                assert result.returncode == 1 and b'command must be one line' in result.stderr
+                assert result.returncode == 1 and b'frame must be one line' in result.stderr, (
+                    result.returncode, result.stderr)
                 observer.echo('healthy-after-refusal')
                 evidence['refusal-core-remains-responsive'] = 'passed'
                 assert core.poll() is None

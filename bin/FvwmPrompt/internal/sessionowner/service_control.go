@@ -5,10 +5,21 @@
 // the Free Software Foundation; either version 2, or any later version.
 package sessionowner
 
-import "github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
+import (
+	"context"
+	"errors"
+
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
+)
 
 func (state *serviceState) reply(outcome, message string, id uint32) sessionservice.Reply {
 	state.fenceBusLoss()
+	// The initial lock reply records the successful Start. Keep its required
+	// started/running shape even when Wait is already queued; status consumes
+	// that exit immediately afterward.
+	if outcome != "started" {
+		state.fenceLockerExit()
+	}
 	snapshot := state.snapshot
 	snapshot.Power.Capabilities = append([]sessionservice.PowerCapability(nil), snapshot.Power.Capabilities...)
 	snapshot.Items = append([]sessionservice.Item(nil), snapshot.Items...)
@@ -19,6 +30,7 @@ func (state *serviceState) reply(outcome, message string, id uint32) sessionserv
 // remain active; each admitted mutation consumes the current opaque CAS token.
 func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) (bool, sessionservice.Reply) {
 	state.fenceBusLoss()
+	state.fenceLockerExit()
 	message := request.message
 	if err := message.Validate(); err != nil {
 		return false, state.reply("rejected", err.Error(), 0)
@@ -42,16 +54,11 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 		return false, state.reply("unavailable", "coordinated suspend refused: secure locker readiness is unconfirmed", 0)
 	}
 	if message.Verb == "poweroff" || message.Verb == "reboot" {
-		i := 0
-		if message.Verb == "reboot" {
-			i = 1
-		}
 		power := state.snapshot.Power
 		if power.State != "ready" || len(power.Capabilities) != 3 {
 			return false, state.reply("unavailable", "refresh power provider before requesting an action", 0)
 		}
-		permission := power.Capabilities[i].Permission
-		if power.Provider == "login1" && permission != "yes" || power.Provider == "portable" && permission != "unknown" {
+		if permission, allowed := power.RequestPermission(message.Verb); !allowed {
 			outcome := "unavailable"
 			switch permission {
 			case "no":
@@ -66,6 +73,11 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 	}
 	if busy {
 		return false, state.reply("busy", "a session service operation is already active", 0)
+	}
+	// A probe can remove the next plan while the previous child runs.
+	// Preserve its exit and refuse before spending a token or pausing capture.
+	if message.Verb == "lock" && len(state.plans.Locker) == 0 {
+		return false, state.reply("unavailable", "no locker available; probe providers before retrying", 0)
 	}
 	// Owned-bus termination or unknown guardian loss is terminal for this login. Reject before
 	// consuming a control token or replacing failed/unavailable with starting.
@@ -101,13 +113,19 @@ func (state *serviceState) admit(request controlRequest, cfg Config, busy bool) 
 	}
 	if message.Verb == "power-probe" || sessionservice.IsPowerVerb(message.Verb) || message.Verb == "lock" {
 		if message.Verb == "power-probe" {
+			state.providerDiscoveryStarted = true
 			// Status remains available during the probe. Its intermediate tokens
 			// must never present the previous provider as request capable.
 			state.snapshot.Power = unavailablePower(state.snapshot.Config.Power, operation, "provider probe pending; power confirmations unavailable")
 		}
 		if message.Verb == "lock" {
+			// Bind the attempt before the clipboard barrier or launch can fail.
+			// A later discovery may supply the next plan while this child runs.
+			state.snapshot.Locker.Generation = operation
+			state.snapshot.Locker.Provider = lockerProvider(state.plans.Locker)
 			state.snapshot.Locker.State = "starting"
-			state.snapshot.Locker.Detail = "locker start pending; secure readiness unconfirmed"
+			state.snapshot.Locker.StartupAcknowledged = false
+			state.snapshot.Locker.Detail = "Start pending. Protection unconfirmed."
 		}
 		return true, sessionservice.Reply{}
 	}
@@ -140,11 +158,6 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		return state.completeProvider(job)
 	}
 
-	// An owned daemon is never replaced in this parent lifetime. A probe that
-	// completed before its Wait result cannot revive that terminal lifecycle.
-	if state.bus != nil && state.bus.ended() {
-		return state.reply("failed", "owned session bus ended or guardian ownership was lost; late adapter result discarded", 0)
-	}
 	index := 2
 	if job.request.message.Verb != "reprobe" {
 		index = 3
@@ -156,24 +169,38 @@ func (state *serviceState) complete(job serviceJob) sessionservice.Reply {
 		}
 		state.adoptProbe(job.probe, ownership)
 	}
+	// An owned daemon is never replaced in this parent lifetime. A probe that
+	// completed before its Wait result cannot revive that terminal lifecycle.
+	if state.busLost {
+		return state.reply("failed", "owned session bus ended or guardian ownership was lost; late adapter result discarded", 0)
+	}
 	if job.err != nil {
-		state.snapshot.Items[index].State = "failed"
-		state.snapshot.Items[index].Detail = detail(job.err.Error())
-		if job.probe.BusID == "" || state.identity.BusID != "" && state.identity.BusID != job.probe.BusID {
-			state.snapshot.Items[2].State = "failed"
-			state.snapshot.Items[2].Detail = detail(job.err.Error())
-			state.snapshot.Items[3].State = "unavailable"
-			state.ids = make(map[uint32]bool)
+		if job.probe.BusID == "" || state.identity.BusID != job.probe.BusID {
+			state.invalidateBus(job.err.Error())
+		} else {
+			state.snapshot.Items[index].State = "failed"
+			state.snapshot.Items[index].Detail = detail(job.err.Error())
 		}
 		return state.reply(job.outcome, job.err.Error(), 0)
 	}
-	if job.request.message.Verb == "notify" {
-		state.ids[job.result.NotificationID] = true
+	return state.finishBusSuccess(job.outcome, job.result.NotificationID)
+}
+
+// reply checks the guardian again while assembling the observation. Commit
+// ID ownership only if that final snapshot still belongs to the live bus.
+func (state *serviceState) finishBusSuccess(outcome string, id uint32) sessionservice.Reply {
+	reply := state.reply(outcome, "", id)
+	if state.busLost {
+		reply.Outcome, reply.Error, reply.NotificationID = "failed", reply.Status.Items[2].Detail, 0
+		return reply
 	}
-	if job.request.message.Verb == "close" {
-		delete(state.ids, job.request.message.NotificationID)
+	switch outcome {
+	case "sent":
+		state.ids[id] = true
+	case "closed":
+		delete(state.ids, id)
 	}
-	return state.reply(job.outcome, "", job.result.NotificationID)
+	return reply
 }
 
 func (state *serviceState) completeProvider(job serviceJob) sessionservice.Reply {
@@ -203,11 +230,20 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 		if job.locker != nil {
 			state.locker = job.locker
 			state.snapshot.Locker.State = "running"
+			state.snapshot.Locker.StartupAcknowledged = false
 			state.snapshot.Locker.Generation = state.snapshot.Operation
-			state.snapshot.Locker.Detail = "observed locker child running; secure readiness unconfirmed"
+			state.snapshot.Locker.Detail = "Locker running. Protection unconfirmed."
 		} else {
 			state.snapshot.Locker.State = "failed"
-			state.snapshot.Locker.Detail = detail(job.err.Error())
+			state.snapshot.Locker.Detail = "Locker start failed. Protection unconfirmed."
+			switch {
+			case errors.Is(job.err, context.Canceled):
+				state.snapshot.Locker.Detail = "Lock cancelled. Protection unconfirmed."
+			case errors.Is(job.err, context.DeadlineExceeded):
+				state.snapshot.Locker.Detail = "Lock timed out. Protection unconfirmed."
+			case errors.Is(job.err, errClipboardPause):
+				state.snapshot.Locker.Detail = "Clipboard pause failed. Protection unconfirmed."
+			}
 		}
 	} else {
 		state.snapshot.Power = job.power
@@ -219,11 +255,14 @@ func (state *serviceState) completeProviderWithIdentity(job serviceJob, identity
 			state.plans = job.plans
 			if state.locker == nil {
 				state.snapshot.Locker.Generation = state.snapshot.Operation
+				state.snapshot.Locker.Provider = lockerProvider(job.plans.Locker)
 				state.snapshot.Locker.State = "unavailable"
-				state.snapshot.Locker.Detail = "xlock/slock unavailable; secure readiness unconfirmed"
+				state.snapshot.Locker.StartupAcknowledged = false
+				state.snapshot.Locker.RetryUnavailable = false
+				state.snapshot.Locker.Detail = "Locker unavailable. Protection unconfirmed."
 				if len(job.plans.Locker) > 0 {
 					state.snapshot.Locker.State = "installed"
-					state.snapshot.Locker.Detail = "fixed locker installed; secure readiness unconfirmed"
+					state.snapshot.Locker.Detail = "Locker installed. Protection unconfirmed."
 				}
 			}
 		}

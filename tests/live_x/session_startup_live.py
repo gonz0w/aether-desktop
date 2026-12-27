@@ -13,7 +13,48 @@ import subprocess
 import time
 
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
+from mfl_request_live import frame, reply
 from mfl_stream_live import Connection
+from settings_snapshot import EXPECTED_SETTINGS, expanded_settings
+
+
+def installed_queries(client, process):
+    """Exercise the read-only FvwmMFL examples with the discovered owner."""
+    def query(token, resource, **fields):
+        client.send(frame(token, resource=resource, **fields))
+        return reply(client, token)
+
+    def configured():
+        owner = query('owner-1', 'provider')
+        return owner if owner['lifecycle'] == 'ready' else None
+
+    owner = wait_for_predicate('installed desktop provider', configured,
+        time.monotonic() + 12, process=process)
+    assert owner['schema_version'] == 1 and owner['owner'] == 'FvwmDesktop'
+    assert set(owner['resources']) == {'settings', 'operations', 'session'}
+    provider = owner['provider']
+    settings = expanded_settings(query('settings-1', 'settings'))
+    assert settings['provider'] == provider and set(settings['settings']) == EXPECTED_SETTINGS
+    schedule = expanded_settings(query('schedule-1', 'settings', scope='group:schedule'))
+    assert set(schedule['settings']) == {'day', 'night'}
+
+    def observed():
+        session = query('session-1', 'session', provider=provider)
+        return session if session['state'] == 'observed' else None
+
+    session = wait_for_predicate('installed session projection', observed,
+        time.monotonic() + 10, process=process)
+    assert session['schema_version'] == 2 and session['scope'] == 'session-services'
+    services = sorted(item['id'] for item in session['items'])
+    assert services == ['applications', 'bus', 'core', 'notifications', 'scan']
+    jobs = query('jobs-1', 'operations', provider=provider)
+    assert jobs['provider'] == provider and isinstance(jobs['operations'], list)
+    assert query('browsers', 'files')['providers'] == []
+    client.send(frame('ordered-1', method='barrier'))
+    reply(client, 'ordered-1')
+    return {'settings': len(settings['settings']), 'schedule': sorted(schedule['settings']),
+            'services': services, 'operations': len(jobs['operations']),
+            'file_providers': [], 'barrier': 'passed'}
 
 
 def run(args):
@@ -26,6 +67,14 @@ def run(args):
         'artifacts': {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [args.session, args.fvwm, args.mfl]}}
     source = Path(__file__).resolve().parents[2]
+    if args.installed_data:
+        defaults = args.installed_data / 'ConfigFvwmDefaults'
+        data = args.installed_data / 'default-config'
+        for path in [defaults, data / 'config', args.mfl.parent / 'FvwmDesktop']:
+            evidence['artifacts'][str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        defaults = source / 'fvwm/ConfigFvwmDefaults'
+        data = source / 'default-config'
     runtime = HarnessRuntime(prefix='fvwm-session-startup-')
     connections = []
     try:
@@ -72,27 +121,30 @@ with open(sys.argv[1], 'a') as output:
                 'TryExec=fvwm-session-fixture-program-is-missing\n'))
             config = home / 'configuration.fvwm'
             config.write_text(f'ModulePath {args.mfl.parent}\nRead '
-                + str(source / 'fvwm/ConfigFvwmDefaults') + '\n'
+                + str(defaults) + '\n'
                 'DefaultFont fixed\nEdgeScroll 0 0\nEdgeThickness 0\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n'
                 + ('+ I Wait SessionStartupNeverReady\n' if stalled else ''))
             if mode == 'packaged':
-                modules = home / 'modules'
-                modules.mkdir()
-                build = args.mfl.parents[2]
-                for directory in (build / 'modules').iterdir():
-                    executable = directory / directory.name
-                    if executable.is_file():
-                        (modules / directory.name).symlink_to(executable)
-                (modules / 'FvwmDesktop').symlink_to(build / 'bin/FvwmPrompt/FvwmDesktop')
-                body = (source / 'default-config/config').read_text().replace(
-                    '$[FVWM_DATADIR]/default-config', str(source / 'default-config'))
+                if args.installed_data:
+                    modules = args.mfl.parent
+                else:
+                    modules = home / 'modules'
+                    modules.mkdir()
+                    build = args.mfl.parents[2]
+                    for directory in (build / 'modules').iterdir():
+                        executable = directory / directory.name
+                        if executable.is_file():
+                            (modules / directory.name).symlink_to(executable)
+                    (modules / 'FvwmDesktop').symlink_to(build / 'bin/FvwmPrompt/FvwmDesktop')
+                body = (data / 'config').read_text().replace(
+                    '$[FVWM_DATADIR]/default-config', str(data))
                 config.write_text('ModulePath ' + str(modules) + '\nRead ' +
-                    str(source / 'fvwm/ConfigFvwmDefaults') + '\n' + body +
+                    str(defaults) + '\n' + body +
                     '\nAddToFunc StartFunction I Module FvwmMFL\n')
             env = runtime.environment({'DISPLAY': 'fvwm-session-wrong-inherited:9', 'HOME': str(home),
                 'FVWM_USERDIR': str(home), 'FVWMMFL_SOCKET_PATH': str(home),
-                'FVWM_DESKTOP_ROOT': str(source / 'default-config'),
+                'FVWM_DESKTOP_ROOT': str(data),
                 'XDG_CONFIG_HOME': str(user), 'XDG_CONFIG_DIRS': str(system),
                 'XDG_RUNTIME_DIR': str(private), 'FVWM_SESSION_TEST_PRESERVE': 'kept'})
             env.pop('SESSION_MANAGER', None)
@@ -113,7 +165,7 @@ with open(sys.argv[1], 'a') as output:
             endpoint = home / ('fvwm_mfl_' + display.replace(':', '_') + '.sock')
             wait_for_predicate(name + ' MFL', endpoint.exists,
                 time.monotonic() + 12, process=process)
-            return process, endpoint, marker, forbidden, home
+            return process, endpoint, marker, forbidden, env
 
         def connect(endpoint):
             c = Connection(endpoint)
@@ -129,7 +181,7 @@ with open(sys.argv[1], 'a') as output:
                 lambda: process.poll() is not None, time.monotonic() + 8)
             assert process.poll() == 0, process.poll()
 
-        process, endpoint, marker, forbidden, home = start('owned')
+        process, endpoint, marker, forbidden, owner_env = start('owned')
         c = connect(endpoint)
         wait_for_predicate('one literal NoDisplay launch', lambda: len(rows(marker)) == 1,
             time.monotonic() + 10, process=process)
@@ -177,28 +229,49 @@ with open(sys.argv[1], 'a') as output:
             wm_pid=child, process_identity_before=before_identity,
             process_identity_after=after_identity, independent_application=observed,
             autostart_count=1, reconnect='new MFL connection after old EOF')
+        if args.installed_data:
+            # Use the original login environment and display after exec.
+            # A second WM refusal alone would not prove session exclusion.
+            other = runtime.start('competitor', process.argv, 'competitor.log', owner_env)
+            code = other.wait_until_exit(time.monotonic() + 10)
+            refusal = other.log_path.read_text()
+            assert code > 0 and 'session owner lock' in refusal, (code, refusal)
+            assert 'autostart scan started' not in refusal, refusal
+            assert 'core startup acknowledged' not in refusal, refusal
+            c.echo('original-core-survives-competitor')
+            assert child_identity() == before_identity and process.poll() is None
+            assert rows(marker) == [observed] and not forbidden.exists()
+            evidence['cases']['competing-owner'] = dict(status='passed',
+                returncode=code, owner_lock_refused=True, autostart_count=1,
+                original_core_responsive=True)
         finish(process, c)
 
         for mode in ['no-autostart', 'external', 'direct']:
-            process, endpoint, marker, forbidden, home = start(mode, mode)
+            process, endpoint, marker, forbidden, _ = start(mode, mode)
             c = connect(endpoint)
             c.echo('core-usable-without-autostart')
             finish(process, c)
             assert not marker.exists() and not forbidden.exists(), mode
             evidence['cases'][mode] = {'status': 'passed', 'autostart_count': 0}
 
-        process, endpoint, marker, forbidden, home = start('packaged', 'packaged')
+        process, endpoint, marker, forbidden, _ = start('packaged', 'packaged')
         c = connect(endpoint)
         wait_for_predicate('packaged desktop autostart after core startup',
             lambda: len(rows(marker)) == 1, time.monotonic() + 15, process=process)
         assert not forbidden.exists()
         assert 'core startup acknowledged' in (runtime.root / 'packaged.log').read_text()
+        if args.installed_data:
+            rpc = Connection(endpoint)
+            connections.append(rpc)
+            assert 'connection_profile' in rpc.record()
+            evidence['installed_queries'] = installed_queries(rpc, process)
         finish(process, c)
         evidence['cases']['packaged-desktop-startup'] = {'status': 'passed',
-            'autostart_count': 1, 'source_config': 'default-config/config',
-            'scope': 'source-owned default config and reusable built modules in private stage'}
+            'autostart_count': 1, 'source_config': str(data / 'config'),
+            'scope': 'installed defaults and modules' if args.installed_data else
+                'source-owned default config and reusable built modules in private stage'}
 
-        process, endpoint, marker, forbidden, home = start('stalled', stalled=True)
+        process, endpoint, marker, forbidden, _ = start('stalled', stalled=True)
         c = connect(endpoint)
         log = runtime.root / 'stalled.log'
         wait_for_predicate('real startup acknowledgment deadline',
@@ -227,5 +300,7 @@ if __name__ == '__main__':
     parser.add_argument('--session', type=Path, required=True)
     parser.add_argument('--fvwm', type=Path, required=True)
     parser.add_argument('--mfl', type=Path, required=True)
+    parser.add_argument('--installed-data', type=Path,
+        help='Installed share/fvwm3 directory. Use modules alongside the installed FvwmMFL.')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     run(parser.parse_args())

@@ -336,6 +336,7 @@ void CMD_Send_Preview(F_CMD_ARGS);
 void CMD_Send_Palette(F_CMD_ARGS);
 void CMD_Send_Scratchpad(F_CMD_ARGS);
 void CMD_Send_Dock(F_CMD_ARGS);
+void CMD_Send_Launcher(F_CMD_ARGS);
 void CMD_WorkspaceDock(F_CMD_ARGS);
 void CMD_WorkspaceLayout(F_CMD_ARGS);
 void CMD_Send_Session(F_CMD_ARGS);

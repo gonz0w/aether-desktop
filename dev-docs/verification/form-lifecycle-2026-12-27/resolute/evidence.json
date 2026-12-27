@@ -1,0 +1,213 @@
+{
+  "status": "passed acceptance",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "5b53eaacd3bc3b2c6c70fc7018f38758b3f2ec2042d7ade23569572ec06841fe",
+  "provider_version": "5.1.19",
+  "provider_binary_sha256": "f55185cbcaa95dd9185837abe895e0f714e3992282d61f3f2ba9452ee028c38c",
+  "ownership": {
+    "launched_pid": 2218,
+    "executable": "/usr/bin/fcitx5",
+    "ready_pid": 2218,
+    "selection": 2097153,
+    "before_stop_pid": 2218,
+    "after_stop_pid": null,
+    "after_stop_selection": 0
+  },
+  "module_exit": {
+    "returncode": 0,
+    "forced_kill": false,
+    "observed_process": "Form",
+    "clean": true,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "form": 0
+  },
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "hide discards pending Hangul"
+    },
+    {
+      "expected": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual_hex": [
+        "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+        ""
+      ],
+      "case": "long prefix and Hangul commit"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "provider loss discards pending Hangul"
+    }
+  ],
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "style": "root (UseOnTheSpot=False)",
+  "font": "xft:DejaVu Sans:pixelsize=16",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "instrumented": false,
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 6291468,
+      "x": 10,
+      "y": 10,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 6291469,
+      "x": 10,
+      "y": 49,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    }
+  ],
+  "preedit_paint": "not verified",
+  "provider_teardown_returncode": 0,
+  "current_case": "provider loss discards pending Hangul"
+}

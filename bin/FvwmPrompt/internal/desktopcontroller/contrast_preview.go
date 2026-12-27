@@ -289,8 +289,10 @@ func (p *preview) finishResource(result values) error {
 			return errors.New("Unexpected resource confirmation")
 		}
 		if err := p.desktop.confirmResource(p.control); err != nil {
+			p.finishOperation(reason, recovery, false)
 			p.finish("Runtime "+p.control.resource.label()+" kept; preference was not saved. Reload settings before retrying.", false, false)
 		} else {
+			p.finishOperation(reason, recovery, true)
 			p.finish(title(p.control.resource.label())+" saved. Native resource confirmation completed; rendering is unobserved.", false, true)
 		}
 		return nil
@@ -325,6 +327,7 @@ func (p *preview) finishResource(result values) error {
 		p.blocked = true
 		message += " Theme updates are paused until controller restart."
 	}
+	p.finishOperation(reason, recovery, false)
 	p.finish(message, false, false)
 	if replay && !p.blocked {
 		return p.desktop.theme(true)

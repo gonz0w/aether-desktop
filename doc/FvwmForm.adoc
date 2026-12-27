@@ -58,18 +58,35 @@ cancels pending composition and releases input-method focus before the window
 is unmapped. Input-method focus returns when the mapped form receives focus.
 
 When built with `-Dtext-graphemes=enabled` and libgrapheme 3.0.0 (Unicode
-17.0.0), native editing in UTF-8 locales moves Left/Right and deletes Backspace/Delete by extended grapheme
-clusters. Combining accents, emoji sequences and flags stay together. Pointer
-placement and the horizontal viewport use the same boundaries. This optional
-build feature is disabled by default. Other library versions require a newly
-qualified build profile. Other locales and disabled builds retain the existing
-character editing. Stored values and command substitutions keep
-their original bytes, without normalization. This feature does not change
-shaping, bidirectional layout or font fallback.
+17.0.0), native editing in UTF-8 locales moves the caret and deletes text by
+extended grapheme clusters. Combining accents, emoji sequences and flags stay
+together. Pointer placement and the horizontal viewport use the same
+boundaries. This optional build feature is disabled by default. Other library
+versions require a newly qualified build profile. Other locales and disabled
+builds retain the existing character editing. Stored values and command
+substitutions keep their original bytes, without normalization.
+
+An optional build with `-Dform-shaping=true` uses PangoXft for eligible
+LabelViewport values and Button and GlyphButton captions. It applies in a
+UTF-8 locale with an unrotated, unshadowed Xft font whose scaled size is 8 to
+48 pixels and an opaque foreground. Other cases use the existing renderer.
+The controls retain their geometry and the button's full accessible name.
+This build option is disabled by default.
+
+When both `-Dform-shaping=true` and `-Dtext-graphemes=enabled` are enabled,
+eligible Input fields also use the shaped layout. Left and Right move the
+strong caret visually through mixed-direction text. Clicking positions the
+caret in the displayed text, and the field scrolls horizontally to keep it
+visible. Control-b and Control-f move through the text in logical order.
+Home and End move to the beginning and end of the stored value. Backspace
+and Delete remove whole grapheme clusters. A field that cannot use the
+shaped layout, including text wider than 32767 pixels, retains the existing
+rendering and editing path.
 
 Assistive Text offsets still count Unicode code points. If an assistive client
-places the caret inside a cluster, the next native Left/Right moves to its
-beginning/end; Backspace or Delete removes that whole cluster. Native typing and
+places the caret inside a cluster, the next native Left moves to its logical
+beginning and Right moves to its logical end; Backspace or Delete removes
+that whole cluster. Native typing and
 ordinary paste segments insert after the enclosing cluster. After insertion or deletion joins neighboring
 clusters, the caret moves to the end of the complete resulting cluster. Paste
 keeps its existing tab/newline field-navigation rules. Control-k removes from
@@ -80,9 +97,10 @@ A selection consists of several choices.
 The selection itself is a logical entity that doesn't have any display
 feature.
 
-Each choice is displayed as a push-button followed by a explanatory text
-label. When selected, an exclusive choice shows a circle in the middle,
-while a multiple choice shows a check.
+Each choice has an indicator followed by an explanatory text label. An
+exclusive choice has a circle with a filled dot when selected. A multiple
+choice has a square with an X when selected. The keyboard focus outline is
+separate from the selection indicator.
 
 An action button, when activated sends one or more commands to Fvwm or
 executes shell commands. The shell commands can contain the content of
@@ -130,8 +148,10 @@ names. Invalid tree metadata disables export for that form.
 Collection containers expose their rows and the Selection interface. Assistive
 clients can inspect selected rows, select or deselect a row, select all rows
 within the native limit, and clear selection.
+Oversized labels in versioned single-column lists are shortened with `...`
+when painted. The full row name remains exposed to assistive clients.
 Selection uses the ordinary collection limits and notifications. Row names use
-the displayed labels; selection does not activate a configured command. Hidden
+the full labels; selection does not activate a configured command. Hidden
 collections refuse changes. A replaced collection retires its previous row
 objects; clients must obtain the current children again.
 
@@ -291,6 +311,7 @@ The following commands are accepted before the form is displayed:
  Font
  Fore
  GrabServer
+ GlyphButton
  Input
  InputAppend
  InputFont
@@ -351,7 +372,10 @@ of items on a form, or number of fonts or colors used.
 **FvwmForm: Position ``_x_ _y_``*::
   Puts the FvwmForm window at location (_x_, _y_) on the screen. By
   convention, a negative _x_ (_y_) value measures distance from the
-  right (bottom) of the screen.
+  right (bottom) of the screen. Use *Position -1 -1* to align the
+  window with the bottom-right corner. Each further step moves it one
+  pixel inward. For example, *Position -11 -21* leaves 10 pixels to the
+  right and 20 below.
 +
 If this option is omitted, FvwmForm starts at the center of the screen.
 
@@ -365,7 +389,7 @@ If this option is omitted, FvwmForm starts at the center of the screen.
 +
 This bounded opt-in requires one List on its own Line with ListViewport.
 Supported items are Text/TextHex, fixed-width Label, Input/InputHex, Button,
-List and Timeout. The timeout's remaining ticks and renewal cadence are
+GlyphButton, List and Timeout. The timeout's remaining ticks and renewal cadence are
 preserved, including an empty countdown label used only for idle close.
 Forms containing selection/choice controls, Message fields, Separator items,
 swallowing or multiple Lists keep the complete 1x view and report a diagnostic.
@@ -525,8 +549,9 @@ For example, `TextHex x24286669656c64292025` displays `$(field) %` literally.
   Opt a previously declared named Label into available parent width. The Label
   must be alone on its Line, and the Form must have one ListViewport. Its
   configured width remains the minimum; resizing can expand and shrink the
-  current width. When text overflows, the actual font measures a complete-character
-  prefix followed by `...`. The original value remains available for later
+  current width. When text overflows, the existing renderer shows a
+  complete-character prefix followed by `...`. The optional PangoXft renderer
+  uses a shaped ellipsis. The original value remains available for later
   resizing or replacement. Ordinary Labels retain fixed clipping, including at
   1x. For example:
 +
@@ -1002,6 +1027,24 @@ restart:::
   initial ones, and then continues execution.
 quit:::
   FvwmForm quits after sending the commands.
+
+**FvwmForm: GlyphButton "``_name_``:``_family_``" ``_type_ _string_`` [``_key_``]*::
+  Adds an optional named glyph beside an ordinary action button label. The
+  quoted glyph specification precedes the same arguments accepted by Button.
+  Commands and shortcuts use the ordinary button activation path. This example
+  adds an F9 shortcut to a Back button.
++
+....
+*MyForm: GlyphButton "arrow-left:DejaVu Sans" continue "Back" F9
+*MyForm: Command Echo back
+....
++
+See *FvwmButtons*(1) under GlyphIcon for the supported names and family
+syntax. The glyph uses ButtonFont metrics and the existing UTF-8 Xft path.
+The label remains the accessible name. Invalid names or families, unavailable
+glyphs or backends, and insufficient space for the full label leave an ordinary
+text button. No font is supplied by this directive. Monitor scaling follows the
+existing *UIScale monitor* policy where that policy applies to the form.
 
 **FvwmForm: CloseCommand ``_command_``*::
   Send one literal FVWM command when the form accepts a WM_DELETE_WINDOW

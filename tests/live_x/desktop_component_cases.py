@@ -216,7 +216,7 @@ def run(*, profile, evidence, change, request, barrier, control, client, core,
             lambda: terminal(since, message))
         wait('resource preview Form retired',
             lambda: not named_windows().get('Preview contrast'))
-        notice = named_windows().get('FVWM-X')
+        notice = named_windows().get('Aether Desktop')
         if notice:
             control.send(('WindowId %d Close\n' % notice).encode())
             barrier()

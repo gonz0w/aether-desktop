@@ -1,5 +1,110 @@
 # Verification reports
 
+- [Incremental R1 builds](R1-REUSE-2026-12-27.md) measures wrapper reuse and staged dependencies.
+- [Offline R1 source](R1-OFFLINE-2026-12-27.md) compares Meson archives, three Linux test profiles and two x86_64 Aether builds.
+
+- [Managed Form input](FORM-MANAGED-2026-12-27.md) covers negative offsets, panel placement and AT-SPI text.
+- [Form provider lifecycle](FORM-LIFECYCLE-2026-12-27.md) compares stock releases, contrast and font loss.
+- [Form preedit](FORM-PREEDIT-2026-12-27.md) covers root-style rendering and the stock remap failure.
+- [Form cost comparison](FORM-COST-2026-12-27.md) records five paired runs and dependency costs.
+- [Editable Form text](FORM-EDITING-2026-12-27.md) covers visual navigation, scaling, composed input and verified Hangul provider loss.
+
+- [Optional Form shaping](FORM-SHAPING-2026-12-27.md) covers mixed captions, viewport ellipsis and partial redraw.
+
+- [Composed emoji and reflow](EMOJI-WRAP-2026-12-27.md) covers sequence shaping and complete wrapped rows.
+
+- [Mixed labels](MIXED-LABELS-2026-12-27.md) checks fallback, font loss, icon spacing and editable text.
+
+- [Text layouts on Linux AMD64](SHAPING-AMD64-2026-12-27.md) covers shaping, cursor movement, eight edits and dependency costs.
+
+- [SVG rendering on Linux AMD64](VERIFICATION-2026-12-27-SVG-AMD64.md) compares frames, resource use and library costs.
+
+- [Linux AMD64 builds](VERIFICATION-2026-12-27-BUILD-AMD64.md) compares Meson with two isolated samples and checks the pinned Aether handoff.
+
+- [Workspace effects](EFFECTS-2026-12-27.md) compares five Linux profiles and compositor exit recovery.
+
+- [Live scaling and output loss](MONITOR-2026-12-27.md) maps monitor rows M01–M12 to Linux results and remaining checks.
+- [Fullscreen and client protocols](EWMH-FULLSCREEN-2026-12-27.md) covers monitor selection, focus, extents and lifecycle.
+- [Partial reservations](EWMH-PARTIAL-2026-12-27.md) checks dock hints, per-monitor work areas, unplug and reattach.
+
+- [Form glyphs](ICON-FORM-2026-12-27.md) follows named icons across two outputs and checks Buttons against the earlier captures.
+
+- [Named button glyphs](ICON-BUTTONS-2026-12-27.md) checks mixed titles, missing fonts, keyboard focus and scaled font generations.
+
+- [Orca playback](THEME-PLAYBACK-2026-12-27.md) follows six native surfaces through speech synthesis to a private Linux audio sink.
+
+- [Picom and Orca](THEME-CONSUMERS-2026-12-27.md) checks composited launcher pixels and spoken bar focus across 24 Linux profiles.
+
+- [Session feedback and disabled cues](THEME-SESSION-2026-12-26.md) checks complete explanations and keyboard traversal across all 48 profiles.
+
+- [Linux theme and accessibility matrix](THEME-LINUX-2026-12-26.md) covers native controls, Session feedback and high contrast across all palettes.
+
+- [Readable controls and search results](THEME-READABLE-2026-12-26.md) verifies all four follow-ups from the control walkthrough.
+
+- [Native control states](THEME-CONTROLS-2026-12-26.md) pairs keyboard and AT-SPI observations with 45 captures.
+
+- [Narrow menus and fallback scaling](THEME-NARROW-2026-12-26.md) covers four writing samples, pointer gestures and the Xft size repair.
+
+- [Short-screen launcher navigation](THEME-SHORT-2026-12-26.md) checks More, localized application names, fallback and Session access.
+
+- [Populated launchers](THEME-POPULATED-2026-12-26.md) check 20 and 21 applications and 32 paged profiles.
+
+- [Launcher startup](THEME-PUBLICATION-2026-12-26.md) covers Session during discovery and reopening after publication.
+
+- [Launcher spacing and opacity](THEME-DENSITY-2026-12-26.md) covers 32 settled profiles and an early startup finding.
+
+- [Scaled menus](THEME-SCALE-2026-12-26.md) compares eight theme variants across four monitor scales.
+
+- [Launcher opacity unit](THEME-OPACITY-2026-12-26.md) verifies the percent label in the full settings editor.
+
+- [Keyboard launcher route](THEME-LAUNCHER-2026-12-26.md) follows Super+Space through Appearance to the full editor.
+
+- [Saved appearance](THEME-SAVED-2026-12-26.md) covers grouped Apply, Preview, cancellation and single-setting Save.
+
+- [Appearance editor](THEME-EDITOR-2026-12-26.md) covers keyboard focus, Defaults and cancellation in three themes.
+
+- [Rendered menu selection](THEME-MENU-2026-12-26.md) covers keyboard activation, disabled rows and enlarged opaque menus.
+
+- [Shipped theme roles](THEME-ROLES-2026-12-26.md) checks 16 controller variants and the Grove and Ink menu corrections.
+
+- [Private archive destinations](ARCHIVE-DESTINATION-2026-12-26.md) checks conflicts, disk results, cancellation and rollback.
+- [Bounded libarchive comparison](ARCHIVE-NATIVE-2026-12-26.md) records both formats, interoperability limits and process costs.
+- [libarchive inputs](ARCHIVE-INPUTS-2026-12-26.md) verifies matching packages and identifies the ZIP descriptor difference.
+- [Supervised GNU tar](ARCHIVE-TAR-2026-12-26.md) checks USTAR interoperability, process limits and costs.
+- [Go archive comparison](ARCHIVE-GO-2026-12-26.md) checks USTAR and stored ZIP in memory with independent readback and repeated timings.
+- [Archive manifest](ARCHIVE-MANIFEST-2026-12-26.md) defines shared input bounds and format-independent controls.
+
+- [Offline Shopify build](LUA-INPUTS-2026-12-26.md) isolates the missing header and checks the original binary and reply.
+- [Shopify appearance rule](LUA-SHOPIFY-2026-12-26.md) verifies the pinned source module, editable example and provider behavior.
+- [Complete Lua worker costs](LUA-WORKER-COST-2026-12-26.md) compares launch, CPU, memory and waiting for input across both engines.
+- [Lua snapshot comparison](LUA-SNAPSHOT-2026-12-26.md) covers upstream corrections, numeric branches and worker recovery.
+- [Lua maintenance review](LUA-MAINTENANCE-2026-12-26.md) maps upstream fixes to the worker and identifies the next comparison revision.
+- [Official Lua and Shopify workers](LUA-OFFICIAL-WORKER-2026-12-26.md) compares the same protocol and host lifecycle under both engines.
+- [Palette events and shutdown](LUA-EVENTS-2026-12-26.md) covers event bursts, validation and supervisor teardown.
+- [Palette rule replacement](LUA-RELOAD-2026-12-26.md) covers worker failure, generation changes and pending callbacks.
+
+- [Lua palette suggestions in X11](LUA-X11-2026-12-26.md) covers live settings validation and keyboard dismissal.
+
+- [Matched Lua costs](LUA-COST-2026-12-26.md) compares the same palette rule and lists adoption gaps.
+
+- [Lua source and instruction limits](LUA-SOURCE-2026-12-26.md) checks parser pressure and protected calls.
+
+- [Disposable Lua worker](LUA-DISPOSABLE-2026-12-26.md) covers real palette callbacks, cancellation and cleanup on Linux.
+
+- [Palette proposal validation](LUA-PALETTE-2026-12-26.md) covers cancellation, stale replies and settings IPC.
+
+- [Lua callback budgets](LUA-BUDGET-2026-12-26.md) covers instruction stops, memory limits and recovery.
+
+- [Isolated Lua engines](LUA-ENGINES-2026-12-26.md) compares synthetic settings callbacks, exact identities, coroutine availability and startup costs.
+
+- [Pending clipboard actions](CLIPBOARD-PENDING-2026-12-26.md) records Pin feedback, recovery and command diagnostics on Linux.
+
+- [Session provider checks](SESSION-PROVIDERS-2026-12-26.md) covers manual lock, power, recovery and module startup on Linux.
+
+- [Clipboard focus and action checks](CLIPBOARD-FOCUS-2026-12-26.md) covers two-row keyboard focus, canceled clear, invalid CLI input and locked history.
+
+- [Session notification controls](SESSION-NOTIFICATIONS-2026-12-26.md) covers native F6, F5 and F7, bus loss, replacement and logout on Linux.
+
 - [IME protocol and focus ownership](VERIFICATION-2026-11-29-IME-PROTOCOL.md): passive delayed-reply diagnosis, full direct IME pass and mapped withdrawal correction; provider/timer and broader issue limits explicit.
 
 - [IME withdrawal comparison](VERIFICATION-2026-11-29-IME-WITHDRAWAL.md): unchanged baseline passes; held trace waits in XUnsetICFocus; correction still fails full remap and remains unmerged.

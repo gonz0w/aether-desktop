@@ -8,6 +8,15 @@
 #define CLIPBOARD_FIELDS 7
 #define CLIPBOARD_REPLY_FIELDS 14
 
+/* The native representation IDs double as bits in the numeric LIST mask.
+ * Keep in sync with internal/clipboard and the capture target order. */
+enum clipboard_format { CLIPBOARD_UTF8 = 1, CLIPBOARD_PNG = 2,
+	CLIPBOARD_URI = 4 };
+#define CLIPBOARD_FORMAT_COUNT 3
+struct clipboard_formats {
+	uint32_t text, png, uri, sensitive;
+};
+
 enum clipboard_verb { CLIPBOARD_STATUS = 1, CLIPBOARD_LIST, CLIPBOARD_PIN,
 	CLIPBOARD_REMOVE, CLIPBOARD_CLEAR, CLIPBOARD_STATE, CLIPBOARD_QUIT };
 enum clipboard_mode { CLIPBOARD_UNKNOWN, CLIPBOARD_UNLOCKED,
@@ -40,6 +49,6 @@ bool clipboard_request_parse(const char *text, size_t length, uint64_t epoch,
  * irrespective of its value; never request even the hint's bytes. This is
  * deliberately conservative. Absence does not prove nonsensitive content. */
 enum content_hint clipboard_targets(const uint32_t *atoms, size_t count,
-	uint32_t text, uint32_t sensitive, bool *supported);
+	const struct clipboard_formats *formats, uint32_t *supported);
 
 #endif

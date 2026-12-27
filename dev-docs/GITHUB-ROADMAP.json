@@ -1,696 +1,696 @@
 {
-  "repository": "gonz0w/fvwm-x",
+  "repository": "gonz0w/aether-desktop",
   "project": "https://github.com/users/gonz0w/projects/6",
   "policy": "Manual mirror; tracker execution order remains authoritative. This is a stable ID index, not live status.",
   "issues": [
     {
       "tracker_id": "IPC-01",
       "number": 2,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/2",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/2",
       "stage": 1
     },
     {
       "tracker_id": "GEO-01",
       "number": 1,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/1",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/1",
       "stage": 1
     },
     {
       "tracker_id": "SCRIPT-01",
       "number": 4,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/4",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/4",
       "stage": 1
     },
     {
       "tracker_id": "VERIFY-01",
       "number": 5,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/5",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/5",
       "stage": 1
     },
     {
       "tracker_id": "COMPAT-01",
       "number": 3,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/3",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/3",
       "stage": 1
     },
     {
       "tracker_id": "LIB-02",
       "number": 11,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/11",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/11",
       "stage": 2
     },
     {
       "tracker_id": "LIB-07",
       "number": 13,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/13",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/13",
       "stage": 2
     },
     {
       "tracker_id": "LIB-01",
       "number": 10,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/10",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/10",
       "stage": 2
     },
     {
       "tracker_id": "LIB-03",
       "number": 12,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/12",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/12",
       "stage": 2
     },
     {
       "tracker_id": "MAINT-02",
       "number": 14,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/14",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/14",
       "stage": 2
     },
     {
       "tracker_id": "DATA-01",
       "number": 6,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/6",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/6",
       "stage": 2
     },
     {
       "tracker_id": "IMAGE-01",
       "number": 8,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/8",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/8",
       "stage": 2
     },
     {
       "tracker_id": "FD-01",
       "number": 7,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/7",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/7",
       "stage": 2
     },
     {
       "tracker_id": "PROC-01",
       "number": 15,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/15",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/15",
       "stage": 2
     },
     {
       "tracker_id": "INPUT-01",
       "number": 9,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/9",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/9",
       "stage": 2
     },
     {
       "tracker_id": "STANDARDS-01",
       "number": 16,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/16",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/16",
       "stage": 2
     },
     {
       "tracker_id": "PERL-PROTO-01",
       "number": 20,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/20",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/20",
       "stage": 3
     },
     {
       "tracker_id": "PROMPT-01",
       "number": 21,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/21",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/21",
       "stage": 3
     },
     {
       "tracker_id": "CI-01",
       "number": 17,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/17",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/17",
       "stage": 3
     },
     {
       "tracker_id": "UTIL-01",
       "number": 24,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/24",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/24",
       "stage": 3
     },
     {
       "tracker_id": "QUEUE-01",
       "number": 30,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/30",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/30",
       "stage": 4
     },
     {
       "tracker_id": "OUTPUT-01",
       "number": 26,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/26",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/26",
       "stage": 4
     },
     {
       "tracker_id": "OUTPUT-02",
       "number": 27,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/27",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/27",
       "stage": 4
     },
     {
       "tracker_id": "OUTPUT-03",
       "number": 28,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/28",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/28",
       "stage": 4
     },
     {
       "tracker_id": "PERF-01",
       "number": 29,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/29",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/29",
       "stage": 4
     },
     {
       "tracker_id": "DRAW-01",
       "number": 25,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/25",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/25",
       "stage": 4
     },
     {
       "tracker_id": "STACK-02",
       "number": 32,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/32",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/32",
       "stage": 4
     },
     {
       "tracker_id": "STACK-01",
       "number": 31,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/31",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/31",
       "stage": 4
     },
     {
       "tracker_id": "CLEAN-01",
       "number": 34,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/34",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/34",
       "stage": 4
     },
     {
       "tracker_id": "DEAD-01",
       "number": 35,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/35",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/35",
       "stage": 4
     },
     {
       "tracker_id": "STYLE-01",
       "number": 38,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/38",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/38",
       "stage": 4
     },
     {
       "tracker_id": "STATE-01",
       "number": 37,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/37",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/37",
       "stage": 4
     },
     {
       "tracker_id": "CACHE-01",
       "number": 33,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/33",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/33",
       "stage": 4
     },
     {
       "tracker_id": "LOOP-01",
       "number": 36,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/36",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/36",
       "stage": 4
     },
     {
       "tracker_id": "XIO-01",
       "number": 39,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/39",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/39",
       "stage": 4
     },
     {
       "tracker_id": "MONITOR-01",
       "number": 19,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/19",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/19",
       "stage": 5
     },
     {
       "tracker_id": "EWMH-01",
       "number": 18,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/18",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/18",
       "stage": 5
     },
     {
       "tracker_id": "SELECTION-01",
       "number": 22,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/22",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/22",
       "stage": 5
     },
     {
       "tracker_id": "MODULE-SCALE-01",
       "number": 51,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/51",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/51",
       "stage": 5
     },
     {
       "tracker_id": "BOX-01",
       "number": 41,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/41",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/41",
       "stage": 5
     },
     {
       "tracker_id": "LIB-05",
       "number": 47,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/47",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/47",
       "stage": 5
     },
     {
       "tracker_id": "LINK-01",
       "number": 49,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/49",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/49",
       "stage": 5
     },
     {
       "tracker_id": "LIB-04",
       "number": 46,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/46",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/46",
       "stage": 5
     },
     {
       "tracker_id": "LIB-06",
       "number": 48,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/48",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/48",
       "stage": 5
     },
     {
       "tracker_id": "COMPAT-02",
       "number": 42,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/42",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/42",
       "stage": 5
     },
     {
       "tracker_id": "RUNTIME-GO-01",
       "number": 23,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/23",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/23",
       "stage": 5
     },
     {
       "tracker_id": "LUA-01",
       "number": 50,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/50",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/50",
       "stage": 5
     },
     {
       "tracker_id": "TOOLING-GO-01",
       "number": 55,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/55",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/55",
       "stage": 5
     },
     {
       "tracker_id": "GEN-01",
       "number": 44,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/44",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/44",
       "stage": 5
     },
     {
       "tracker_id": "PORT-01",
       "number": 52,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/52",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/52",
       "stage": 5
     },
     {
       "tracker_id": "I18N-01",
       "number": 45,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/45",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/45",
       "stage": 5
     },
     {
       "tracker_id": "REPRO-01",
       "number": 53,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/53",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/53",
       "stage": 5
     },
     {
       "tracker_id": "DOCS-01",
       "number": 43,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/43",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/43",
       "stage": 5
     },
     {
       "tracker_id": "ARCHIVE-01",
       "number": 40,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/40",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/40",
       "stage": 5
     },
     {
       "tracker_id": "XDG-01",
       "number": 56,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/56",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/56",
       "stage": 5
     },
     {
       "tracker_id": "TEXT-01",
       "number": 54,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/54",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/54",
       "stage": 5
     },
     {
       "tracker_id": "BUTTON-01",
       "number": 58,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/58",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/58",
       "stage": 6
     },
     {
       "tracker_id": "BUTTON-02",
       "number": 59,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/59",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/59",
       "stage": 6
     },
     {
       "tracker_id": "CFG-01",
       "number": 60,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/60",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/60",
       "stage": 6
     },
     {
       "tracker_id": "CFG-02",
       "number": 61,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/61",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/61",
       "stage": 6
     },
     {
       "tracker_id": "IPC-02",
       "number": 70,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/70",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/70",
       "stage": 6
     },
     {
       "tracker_id": "SESSION-01",
       "number": 72,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/72",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/72",
       "stage": 6
     },
     {
       "tracker_id": "FILE-VIEW-01",
       "number": 69,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/69",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/69",
       "stage": 6
     },
     {
       "tracker_id": "FILE-DATA-01",
       "number": 66,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/66",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/66",
       "stage": 6
     },
     {
       "tracker_id": "FILE-ACTION-01",
       "number": 65,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/65",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/65",
       "stage": 6
     },
     {
       "tracker_id": "FILE-JOBS-01",
       "number": 68,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/68",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/68",
       "stage": 6
     },
     {
       "tracker_id": "DESKTOP-ICONS-01",
       "number": 64,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/64",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/64",
       "stage": 6
     },
     {
       "tracker_id": "FILE-INTEGRATION-01",
       "number": 67,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/67",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/67",
       "stage": 6
     },
     {
       "tracker_id": "CONTENT-01",
       "number": 63,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/63",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/63",
       "stage": 6
     },
     {
       "tracker_id": "RETENTION-01",
       "number": 71,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/71",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/71",
       "stage": 6
     },
     {
       "tracker_id": "STORE-01",
       "number": 74,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/74",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/74",
       "stage": 6
     },
     {
       "tracker_id": "CLIPBOARD-01",
       "number": 62,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/62",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/62",
       "stage": 6
     },
     {
       "tracker_id": "SETTINGS-01",
       "number": 73,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/73",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/73",
       "stage": 6
     },
     {
       "tracker_id": "A11Y-01",
       "number": 57,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/57",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/57",
       "stage": 6
     },
     {
       "tracker_id": "THEME-01",
       "number": 75,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/75",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/75",
       "stage": 6
     },
     {
       "tracker_id": "SESSION-02",
       "number": 77,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/77",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/77",
       "stage": 7
     },
     {
       "tracker_id": "NOTIFY-01",
       "number": 76,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/76",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/76",
       "stage": 7
     },
     {
       "tracker_id": "TRAY-01",
       "number": 78,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/78",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/78",
       "stage": 7
     },
     {
       "tracker_id": "RELEASE-01",
       "number": 79,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/79",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/79",
       "stage": 8
     },
     {
       "tracker_id": "I18N-02",
       "number": 80,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/80",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/80",
       "stage": 9
     },
     {
       "tracker_id": "FILE-ADVANCED-01",
       "number": 81,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/81",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/81",
       "stage": 10
     },
     {
       "tracker_id": "MODERNIZE-01",
       "number": 208,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/208",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/208",
       "stage": 10
     },
     {
       "tracker_id": "FOUNDATION-READY-01",
       "number": 209,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/209",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/209",
       "stage": 4
     },
     {
       "tracker_id": "GRAPHICS-01",
       "number": 210,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/210",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/210",
       "stage": 10
     },
     {
       "tracker_id": "GRAPHICS-02",
       "number": 211,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/211",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/211",
       "stage": 10
     },
     {
       "tracker_id": "LAYOUT-01",
       "number": 212,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/212",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/212",
       "stage": 10
     },
     {
       "tracker_id": "BIND-01",
       "number": 213,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/213",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/213",
       "stage": 10
     },
     {
       "tracker_id": "THEME-02",
       "number": 214,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/214",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/214",
       "stage": 10
     },
     {
       "tracker_id": "ICON-01",
       "number": 215,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/215",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/215",
       "stage": 10
     },
     {
       "tracker_id": "ICON-02",
       "number": 216,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/216",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/216",
       "stage": 10
     },
     {
       "tracker_id": "RELOAD-01",
       "number": 217,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/217",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/217",
       "stage": 10
     },
     {
       "tracker_id": "INSPECT-01",
       "number": 218,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/218",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/218",
       "stage": 10
     },
     {
       "tracker_id": "ACTIONS-01",
       "number": 219,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/219",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/219",
       "stage": 10
     },
     {
       "tracker_id": "WORKSPACE-01",
       "number": 220,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/220",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/220",
       "stage": 10
     },
     {
       "tracker_id": "WORKSPACE-02",
       "number": 221,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/221",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/221",
       "stage": 10
     },
     {
       "tracker_id": "WORKSPACE-03",
       "number": 222,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/222",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/222",
       "stage": 10
     },
     {
       "tracker_id": "WORKSPACE-04",
       "number": 223,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/223",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/223",
       "stage": 10
     },
     {
       "tracker_id": "EFFECTS-01",
       "number": 224,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/224",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/224",
       "stage": 10
     },
     {
       "tracker_id": "LOCK-01",
       "number": 225,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/225",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/225",
       "stage": 10
     },
     {
       "tracker_id": "BUILD-PROFILES-01",
       "number": 226,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/226",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/226",
       "stage": 5
     },
     {
       "tracker_id": "FUZZ-01",
       "number": 227,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/227",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/227",
       "stage": 3
     },
     {
       "tracker_id": "HARDEN-01",
       "number": 231,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/231",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/231",
       "stage": 5
     },
     {
       "tracker_id": "BOX-02",
       "number": 232,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/232",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/232",
       "stage": 5
     },
     {
       "tracker_id": "BOX-03",
       "number": 233,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/233",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/233",
       "stage": 5
     },
     {
       "tracker_id": "BOX-04",
       "number": 234,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/234",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/234",
       "stage": 5
     },
     {
       "tracker_id": "VERIFY-02",
       "number": 235,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/235",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/235",
       "stage": 1
     },
     {
       "tracker_id": "VERIFY-03",
       "number": 236,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/236",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/236",
       "stage": 1
     },
     {
       "tracker_id": "DESKTOP-02",
       "number": 455,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/455",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/455",
       "stage": 6
     },
     {
       "tracker_id": "ACTIONS-02",
       "number": 456,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/456",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/456",
       "stage": 6
     },
     {
       "tracker_id": "AGENT-01",
       "number": 457,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/457",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/457",
       "stage": 7
     },
     {
       "tracker_id": "COOP-01",
       "number": 458,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/458",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/458",
       "stage": 7
     },
     {
       "tracker_id": "SPACES-01",
       "number": 459,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/459",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/459",
       "stage": 6
     },
     {
       "tracker_id": "TOUCH-01",
       "number": 460,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/460",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/460",
       "stage": 6
     },
     {
       "tracker_id": "VOICE-01",
       "number": 461,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/461",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/461",
       "stage": 7
     },
     {
       "tracker_id": "TEACH-01",
       "number": 462,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/462",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/462",
       "stage": 6
     }
   ],
@@ -698,210 +698,210 @@
     {
       "parent_tracker_id": "MAINT-02",
       "number": 84,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/84",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/84",
       "stage": 2,
       "scope": "Source inventory/archive memory"
     },
     {
       "parent_tracker_id": "MAINT-02",
       "number": 85,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/85",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/85",
       "stage": 2,
       "scope": "Dependency manifest provenance"
     },
     {
       "parent_tracker_id": "MAINT-02",
       "number": 87,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/87",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/87",
       "stage": 2,
       "scope": "Incremental build reuse and consolidated PR checkpoints"
     },
     {
       "parent_tracker_id": "MAINT-02",
       "number": 89,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/89",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/89",
       "stage": 2,
       "scope": "Referenced documentation/evidence restoration and local file-link checks"
     },
     {
       "parent_tracker_id": "LIB-03",
       "number": 91,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/91",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/91",
       "stage": 2,
       "scope": "Target advisory reachability, unused dependency removal, patched optional compiler/SDK policy and offline/native qualification"
     },
     {
       "parent_tracker_id": "LIB-07",
       "number": 93,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/93",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/93",
       "stage": 2,
       "scope": "Intermittent OpenBSD AMD64 Xorg/VESA startup faults before clients"
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 209,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/209",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/209",
       "stage": 4,
       "scope": "Turn the user's cleanup/optimization-first priority into a finite, reviewable scheduling gate. Existing qualified components stay accepted; planning does not reopen them."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 210,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/210",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/210",
       "stage": 10,
       "scope": "Implement the already approved native graphics baseline using existing X11 drawing/resource owners, before adding another direct renderer."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 211,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/211",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/211",
       "stage": 10,
       "scope": "Compare a bounded direct Cairo module prototype with GRAPHICS-01. Existing SVG/Cairo linkage is not proof of a general UI renderer."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 212,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/212",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/212",
       "stage": 10,
       "scope": "Deliver the existing native-layout-first direction for panels and collection consumers; preserve configured legacy geometry."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 213,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/213",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/213",
       "stage": 10,
       "scope": "Extend accepted CFG/IPC/provider observation into reusable native model/view bindings; reuse existing transport, state and revision authority."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 214,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/214",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/214",
       "stage": 10,
       "scope": "Extend existing palettes/colorsets and the typed settings registry into a small data-driven theme model without replacing FVWM configuration."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 215,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/215",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/215",
       "stage": 10,
       "scope": "Reuse the existing Go XDG icon-theme lookup as a bounded shared resolver for native UI, applications, files and collections."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 216,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/216",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/216",
       "stage": 10,
       "scope": "Support configurable font icons alongside SVG/application icons using the existing font stack and named icon contract."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 217,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/217",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/217",
       "stage": 10,
       "scope": "Build supported live appearance/component authoring on accepted CFG preview/recovery and generation contracts."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 218,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/218",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/218",
       "stage": 10,
       "scope": "Extend accepted IPC binding/colorset/appearance inspection into a native opt-in configuration authoring tool."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 219,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/219",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/219",
       "stage": 10,
       "scope": "Deliver the approved discoverable action palette through existing native collection views, structured queries and command ownership."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 220,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/220",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/220",
       "stage": 10,
       "scope": "Package reusable per-desktop floating, columns/master-stack and snapping policies while retaining FVWM command/configuration flexibility."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 221,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/221",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/221",
       "stage": 10,
       "scope": "Provide configurable reusable scratchpad behavior for terminals, notes and other chosen applications, independently of tiling or compositing."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 222,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/222",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/222",
       "stage": 10,
       "scope": "Build user-owned monitor/workspace/panel placement profiles on existing MONITOR/CFG contracts, without resizing arbitrary client pixels."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 223,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/223",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/223",
       "stage": 10,
       "scope": "Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 224,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/224",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/224",
       "stage": 10,
       "scope": "Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects."
     },
     {
       "parent_tracker_id": "MODERNIZE-01",
       "number": 225,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/225",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/225",
       "stage": 10,
       "scope": "Improve locking through qualified per-OS external providers and the portable session lifecycle; authentication stays outside the WM core."
     },
     {
       "parent_tracker_id": "REPRO-01",
       "number": 226,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/226",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/226",
       "stage": 5,
       "scope": "Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies."
     },
     {
       "parent_tracker_id": "VERIFY-01",
       "number": 227,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/227",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/227",
       "stage": 3,
       "scope": "Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries."
     },
     {
       "parent_tracker_id": "BOX-01",
       "number": 232,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/232",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/232",
       "stage": 5,
       "scope": "Sandbox OpenBSD image workers with pledge and locked unveil."
     },
     {
       "parent_tracker_id": "BOX-01",
       "number": 233,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/233",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/233",
       "stage": 5,
       "scope": "Constrain FreeBSD image workers with Capsicum descriptor rights."
     },
     {
       "parent_tracker_id": "BOX-01",
       "number": 234,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/234",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/234",
       "stage": 5,
       "scope": "Restrict Linux image workers with detected syscall and filesystem controls."
     },
     {
       "parent_tracker_id": "VERIFY-01",
       "number": 235,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/235",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/235",
       "stage": 1,
       "scope": "Verify installed C and Go binary protections on Linux and BSD."
     },
     {
       "parent_tracker_id": "VERIFY-01",
       "number": 236,
-      "url": "https://github.com/gonz0w/fvwm-x/issues/236",
+      "url": "https://github.com/gonz0w/aether-desktop/issues/236",
       "stage": 1,
       "scope": "Exercise ownership and failure paths with OpenBSD allocator auditing."
     }

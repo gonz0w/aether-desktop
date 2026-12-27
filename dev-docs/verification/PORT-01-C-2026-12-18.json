@@ -1,0 +1,318 @@
+{
+  "direct_needed": [
+    "ld-linux-aarch64.so.1",
+    "libX11.so.6",
+    "libXcursor.so.1",
+    "libXext.so.6",
+    "libXfixes.so.3",
+    "libXft.so.2",
+    "libXrandr.so.2",
+    "libXrender.so.1",
+    "libc.so.6",
+    "libevent-2.1.so.7",
+    "libfontconfig.so.1",
+    "libm.so.6",
+    "libpng16.so.16"
+  ],
+  "libraries": {
+    "/lib/ld-linux-aarch64.so.1": {
+      "bytes": 203968,
+      "interpreter": null,
+      "needed": [],
+      "path": "/lib/ld-linux-aarch64.so.1",
+      "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+    },
+    "ld-linux-aarch64.so.1": {
+      "bytes": 203968,
+      "interpreter": null,
+      "needed": [],
+      "path": "/usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1",
+      "sha256": "124e3f166bdc0be365eaa6dc59e415b876b0841a40463edd1b0e084b518bb7cd"
+    },
+    "libX11.so.6": {
+      "bytes": 1390984,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6",
+        "libxcb.so.1"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libX11.so.6",
+      "sha256": "f26491f53363c4597d4e3928d780d2f16fd174c60e9fccb24f51b6b2e72acbe5"
+    },
+    "libXau.so.6": {
+      "bytes": 67640,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXau.so.6",
+      "sha256": "6fff1a9d4b5bc4d91df752b12600f8aedcd8ac33ea01a48295326675243d68c0"
+    },
+    "libXcursor.so.1": {
+      "bytes": 67840,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXfixes.so.3",
+        "libXrender.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXcursor.so.1",
+      "sha256": "b6b7d3d4ef3783743131510469170957994d34bfe1c0b344107e5b29dbc68b91"
+    },
+    "libXdmcp.so.6": {
+      "bytes": 67528,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libbsd.so.0",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXdmcp.so.6",
+      "sha256": "84b6623297efd8eb43f98af678acbb68ca31de7617dab042a1dcc7c6feb8a2ea"
+    },
+    "libXext.so.6": {
+      "bytes": 134600,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXext.so.6",
+      "sha256": "9201e1e51d6dccd7934d4e74883e9c5fa8628c332ae79fbe163e40d73825bb6e"
+    },
+    "libXfixes.so.3": {
+      "bytes": 67624,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXfixes.so.3",
+      "sha256": "9648a5d60429081376126a707a342ebf83c0df535aa99eb56e77327a071dbf0d"
+    },
+    "libXft.so.2": {
+      "bytes": 134344,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libfreetype.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXft.so.2",
+      "sha256": "36e080baabeeaa6304d1ef303af522350b658506f0ad66143e07f9e122c9e27d"
+    },
+    "libXrandr.so.2": {
+      "bytes": 67752,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXext.so.6",
+        "libXrender.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXrandr.so.2",
+      "sha256": "15d767d672acc63335db50327129668d858261f88773d6f4d630a2b3a55f8a4a"
+    },
+    "libXrender.so.1": {
+      "bytes": 67952,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libXrender.so.1",
+      "sha256": "ec225f2428e5759c5087c0b3fd7233256935da1c2a7dcc2a0e6c3f9b25a44979"
+    },
+    "libbrotlicommon.so.1": {
+      "bytes": 198784,
+      "interpreter": null,
+      "needed": [
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libbrotlicommon.so.1",
+      "sha256": "71fdb0eb9f2c43c777ed0e7ab30f0741f76861739798a618ab030c12c792919c"
+    },
+    "libbrotlidec.so.1": {
+      "bytes": 67688,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libbrotlicommon.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libbrotlidec.so.1",
+      "sha256": "18ab766ad16cd9806ff65a9397e6c09c6bea15d7e8ef1b7614bb4b6134a25e58"
+    },
+    "libbsd.so.0": {
+      "bytes": 133944,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6",
+        "libmd.so.0"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libbsd.so.0",
+      "sha256": "6c5348ee0e1777f13e148b7492fa311b6f65adb0dc21a001a67ebc18948e6b3e"
+    },
+    "libbz2.so.1.0": {
+      "bytes": 70504,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libbz2.so.1.0",
+      "sha256": "ac19913f44443f68f2e3ca29d79caaa785cd257bb424b028234bb4a2e8745c07"
+    },
+    "libc.so.6": {
+      "bytes": 1722920,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "needed": [
+        "ld-linux-aarch64.so.1"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libc.so.6",
+      "sha256": "2544e7902ec1bd3a68b526b6af427c34d2a98e56b9dbf8395b4b498dd2112cd6"
+    },
+    "libevent-2.1.so.7": {
+      "bytes": 395568,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libevent-2.1.so.7",
+      "sha256": "930690b0f2a219ccf09574c0edcc1c2dbfcfb2775f0fb3184d07331277891a1d"
+    },
+    "libexpat.so.1": {
+      "bytes": 198712,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libexpat.so.1",
+      "sha256": "b4b445a092ad711e535cfa7241974f709b716194c58227abc75b05e3a3bec7f7"
+    },
+    "libfontconfig.so.1": {
+      "bytes": 395120,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6",
+        "libexpat.so.1",
+        "libfreetype.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libfontconfig.so.1",
+      "sha256": "82c60a33531ebcbc55bb09f6ceab408347c22298f4564d9412cbe0f883254ce7"
+    },
+    "libfreetype.so.6": {
+      "bytes": 854104,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libbrotlidec.so.1",
+        "libbz2.so.1.0",
+        "libc.so.6",
+        "libpng16.so.16",
+        "libz.so.1"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libfreetype.so.6",
+      "sha256": "99245e15654c582d5f421034652fd8c2970a23774bc06b84e335b755de45338f"
+    },
+    "libm.so.6": {
+      "bytes": 591800,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libm.so.6",
+      "sha256": "1bd8c762a2d70a2f6520469f5e014f3ac993bc0e924c7c6eb4cfdfd5e6acfc3b"
+    },
+    "libmd.so.0": {
+      "bytes": 67584,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libmd.so.0",
+      "sha256": "30d117046ce9405745e0d0d4722cff121f532913180bbb9425b38d076319ac08"
+    },
+    "libpng16.so.16": {
+      "bytes": 951344,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6",
+        "libm.so.6",
+        "libz.so.1"
+      ],
+      "path": "/tmp/docking-source/builddir/ci-png/native/prefix/lib/libpng16.so.16",
+      "sha256": "d8357a9decaaf56dc4864c28594aada83467689a5ed685cc767bafe65308a89d"
+    },
+    "libxcb.so.1": {
+      "bytes": 199048,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libXau.so.6",
+        "libXdmcp.so.6",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libxcb.so.1",
+      "sha256": "cc570b1aff9e2ffe32c1add5aa23cb65b041a3615810566bb32efcc0c3f83f28"
+    },
+    "libz.so.1": {
+      "bytes": 133272,
+      "interpreter": null,
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "path": "/usr/lib/aarch64-linux-gnu/libz.so.1",
+      "sha256": "52a1d5c0cbffb3596c7f0636cb1af8e131e00eb77ff92d1353057d5161d420d3"
+    }
+  },
+  "observed": {
+    "c_versions": {
+      "fontconfig": "2.15.0",
+      "freetype2": "26.1.20",
+      "ice": "1.0.10",
+      "libevent": "2.1.12-stable",
+      "libpng": "1.6.59",
+      "x11": "1.8.7",
+      "xcursor": "1.2.1",
+      "xext": "1.3.4",
+      "xfixes": "6.0.0",
+      "xft": "2.3.6",
+      "xrandr": "1.5.2",
+      "xrender": "0.9.10",
+      "xt": "1.2.1",
+      "xtrans": "1.4.0"
+    },
+    "cpu": "aarch64",
+    "development_only": true,
+    "library_dirs": [
+      "/tmp/docking-source/builddir/ci-png/native/prefix/lib",
+      "/usr/lib/aarch64-linux-gnu"
+    ],
+    "runtime_only": false,
+    "system": "linux"
+  },
+  "qualified": false,
+  "schema": "aether-desktop-inventory-v1",
+  "target": "x86_64-aether",
+  "version": "1.1.6"
+}

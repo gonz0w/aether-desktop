@@ -1,0 +1,1259 @@
+{
+  "inputs": {
+    "fvwm/menuitem.c": "deaef7f713207259a174bec6b26f329b61fcbbed8c52ea74cda88439cd37f57f",
+    "fvwm/menuitem.h": "1db8d976dd2c0075a2aea8564461b9552ec9d55f4eee4db55c31ea5a432a2101",
+    "doc/FvwmDesktop.adoc": "1fd837af77c3ee6245a5007c4b64dcb9a2df4e27e61111ce672c71d44aae15ad",
+    "doc/fvwm3_manpage_source.adoc": "6a5307856bc77361df785df2556e256871d88ed059cc6593cd21ee869166c7af",
+    "tests/live_x/native_surface_acceptance_live.py": "915366fc2029c1c7cb070f64144c96d2bf5ac567e596af8079290c5cad09c0e6",
+    "tests/live_x/theme_matrix_live.py": "3c39015244ea6ffa0be00c5553691eddbb29ef55ba9a1baca9cff04458877913",
+    "tests/live_x/menu_interaction_live.py": "d9e72247a3f786e1d64828cac585d0573678fa5ae61886c1a2df9f4aaf829f9d",
+    "bin/FvwmPrompt/internal/desktopcontroller/session_explanation_test.go": "47fd32ae8aa0cc5a35acffa02c9142439a3a2e305acf29524876377a35aa5206",
+    "bin/FvwmPrompt/internal/desktopcontroller/session_power.go": "4caa3a28100e3b86396d6523ba1378d97cf670129ff3cc0613803443e8e7b8fc",
+    "bin/FvwmPrompt/internal/desktopcontroller/session_power_test.go": "96b8774b05363a259a9281a3a5122ad2acafc04ac0880536cd76a392cfaba2f1",
+    "bin/FvwmPrompt/internal/desktopcontroller/session_services.go": "9b8dc9b8e10e364e609a90cf7b3f9793acf2da3d00a1f6cb6cb77053970050e5",
+    "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
+    "tests/live_x/theme_menu_live.py": "21d8231cc73afcbafac1518ff23455a15831e7acf759ff29f4dcff5eb5784c5c",
+    "tests/live_x/log_echo.py": "66eef1a2350f071a13a7d5c377054e850fd6b4b18e78719b058de7ed5bc819ce",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out75/fvwm3": "f08aa2ea9305eca8b31589b86a49a1e90301d92db57d9ae5a6e871700efb26cd",
+    "out75/modules/FvwmForm/FvwmForm": "bbacdbb76ba35e76a1c57d0b9e6af29aaf04a577e2c151fc094eb43384711f44",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/modules/FvwmButtons/FvwmButtons": "d445707b7bc3fe58eba465d41a7cf58fcd9c73429908eff219834b44304adc32",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "b61d6a2dab3c965396e5bb1bb764b4054874286b98e3f3e13ed053c47276745c",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "91fb6e71c997c05f8d15cf00092a3d0dfad5644af84f442b7a050760e37e2ce4",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8"
+  },
+  "profiles": {
+    "slate-dark-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "7c2b110b0109bce1b2e1fd5458fcb5c1f4c2f33607ad2c64b1979efdf538e213",
+        "bar-applications": "69f1412e67d8fac65a1af0ef523a1ba27aac06324bae9834da05872112399650",
+        "bar-session": "1304632169fe80a56241353b8da78fc25bba01f615447ba88c515f4d0ecaf940",
+        "session-menu": "b595259e0ffb6745883b9b38d1c6356ec43fbd8bdf69fe6967f50126b91e8eec"
+      }
+    },
+    "slate-dark-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "7c2b110b0109bce1b2e1fd5458fcb5c1f4c2f33607ad2c64b1979efdf538e213",
+        "bar-applications": "44b4a9b61e68fa95a4dc57a8dc358a0d574baae5ba053b01fe9231361da0a4e6",
+        "bar-session": "123bd44b023ca6da140604ec2808fe12b083d631c7e5a69abc32602fccec4323",
+        "session-menu": "233622a5734482ac27db06562c08f7c072029afbce0e19f256c57250e92729e9"
+      }
+    },
+    "slate-dark-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "ba3c94339199daeb03c8aabb496f9144ac5f4d4a95f8792498a7decd92e1f541",
+        "bar-session": "aba12fdbafd69d677b41538be9b7254bd3c255ed873d9a7fa54535f2d5c5e2a5",
+        "session-menu": "d98c2889281975adaea750d95907c77f37e37499e910e66cfc1f0c2ae068ecb6"
+      }
+    },
+    "slate-dark-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "7c2b110b0109bce1b2e1fd5458fcb5c1f4c2f33607ad2c64b1979efdf538e213",
+        "bar-applications": "e3450bac39c78b71cc28bde9a60b05ef203c8e078f0a309fb59db3fc341483e0",
+        "bar-session": "7876d4d7a9efa1df7674442b11b9cdc1cf893b4baacc1793fd88054c9c3b4aef",
+        "session-menu": "b595259e0ffb6745883b9b38d1c6356ec43fbd8bdf69fe6967f50126b91e8eec"
+      }
+    },
+    "slate-dark-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "7c2b110b0109bce1b2e1fd5458fcb5c1f4c2f33607ad2c64b1979efdf538e213",
+        "bar-applications": "44b4a9b61e68fa95a4dc57a8dc358a0d574baae5ba053b01fe9231361da0a4e6",
+        "bar-session": "123bd44b023ca6da140604ec2808fe12b083d631c7e5a69abc32602fccec4323",
+        "session-menu": "233622a5734482ac27db06562c08f7c072029afbce0e19f256c57250e92729e9"
+      }
+    },
+    "slate-dark-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "ba3c94339199daeb03c8aabb496f9144ac5f4d4a95f8792498a7decd92e1f541",
+        "bar-session": "aba12fdbafd69d677b41538be9b7254bd3c255ed873d9a7fa54535f2d5c5e2a5",
+        "session-menu": "d98c2889281975adaea750d95907c77f37e37499e910e66cfc1f0c2ae068ecb6"
+      }
+    },
+    "slate-light-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "944de68e959a4f7b2ef58e4bd492f80c6f943065d60168b1cdaa6ac5f46c63ee",
+        "bar-applications": "5476d4c8606cc5a7a6ee94b70a65344455a235c9c58fd83bc9744c675c7a14f7",
+        "bar-session": "eb21a901ce1dbe5681503655b6d99270a4e1e2b35545ce860f82b39a29ae6d95",
+        "session-menu": "6c9ff916cc9a0d3dff8773035b262fb9363087b40af0361a4963d0e347853e0c"
+      }
+    },
+    "slate-light-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "944de68e959a4f7b2ef58e4bd492f80c6f943065d60168b1cdaa6ac5f46c63ee",
+        "bar-applications": "2aff2b03ffc61da4840b5f526f173e1cba8a204d95ed321f57d86698ff9bd4a9",
+        "bar-session": "09f8dd4fd8a0acae1478f705fe97645f8d43c2bc39f0c05921a0bb896264c797",
+        "session-menu": "4089466247d0a8d124f340ce6ec8c8ef3ec19c5fa49cc0241d7c4b02cbdea916"
+      }
+    },
+    "slate-light-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "2c6c43ed7e3295c7022d6ec43ae573269d32fe7e8c0c677f9324ee96b48983af",
+        "bar-session": "75c7c082a08b700ebb450c0835d50e530797daa1544387614ff274e4bf90ca61",
+        "session-menu": "e27352a4bb26314da0f700ec389c52cda95ef6da57b74e6d0d8fdf2217966d9a"
+      }
+    },
+    "slate-light-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "944de68e959a4f7b2ef58e4bd492f80c6f943065d60168b1cdaa6ac5f46c63ee",
+        "bar-applications": "64e5e411bba57891c5b1bdbf045e7e03f55d1dd5d6cf43ba22d6152d8e2928d7",
+        "bar-session": "c4a48f63fb124e279134efcfe85798fb1dd8c7f20cdf70270b274aca9b21aaee",
+        "session-menu": "6c9ff916cc9a0d3dff8773035b262fb9363087b40af0361a4963d0e347853e0c"
+      }
+    },
+    "slate-light-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "944de68e959a4f7b2ef58e4bd492f80c6f943065d60168b1cdaa6ac5f46c63ee",
+        "bar-applications": "348e4cf7fcaf3b7a6a60d0ca5246a4880c1d0bb5e8d71af49c0ed687dc685278",
+        "bar-session": "abf9b6687d64b7a9193f0e00e249418dcbbfb859cab36615aea359b11ae09b43",
+        "session-menu": "4089466247d0a8d124f340ce6ec8c8ef3ec19c5fa49cc0241d7c4b02cbdea916"
+      }
+    },
+    "slate-light-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "2e2491146dbe8bdb3437d41107fca2ce0304ee3bb2fa46174e9413aff2357f79",
+        "bar-session": "bf398271d2b71146b704b678f22f6b6faa77fd528cf6f6520c7bfd2ad4ae7ea6",
+        "session-menu": "e27352a4bb26314da0f700ec389c52cda95ef6da57b74e6d0d8fdf2217966d9a"
+      }
+    },
+    "dune-dark-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "c9e56f41206cdb07a0e5ffa0f08bf9c9a7a348c73fb9fcba650199093b71614f",
+        "bar-applications": "e4409cd05579cea2cc294c101abdeafc4181ab3c5911f052fa74151011aa5349",
+        "bar-session": "4c57f32b68fda2872e80a506711820b9a972b5fe1e106eafcfb7bd89d794aa5b",
+        "session-menu": "c45036db807a1343aa238abdb3991cb1fb489dca4265bf3096263f38f9fb5f68"
+      }
+    },
+    "dune-dark-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "c9e56f41206cdb07a0e5ffa0f08bf9c9a7a348c73fb9fcba650199093b71614f",
+        "bar-applications": "f9cc0cfde9b52de91e28bb5a5d54a0db6d7562ef1f2d75a0bb3d804e10a8f135",
+        "bar-session": "fc9219bff7e941a91847079afb53140d50e5edbd0a5d28c96032cf6c652b519d",
+        "session-menu": "e8a8117ab2d838dff3a10423e2bf4a9bd4fa5835881edc4b442dc0a6e1926af7"
+      }
+    },
+    "dune-dark-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "99c7110557d3e82b7216dc1cd0d2a013a64c85b940074e9e4398f514ccaadbe4",
+        "bar-session": "fdf78fd66f930f0d6ee3b1e1b3130a44a5cf9f6a9d051a124e63d5cecee985cc",
+        "session-menu": "250dfa0d018e1197aa906230749057486dfb796f2c41891aecce4d0b85f331d8"
+      }
+    },
+    "dune-dark-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "c9e56f41206cdb07a0e5ffa0f08bf9c9a7a348c73fb9fcba650199093b71614f",
+        "bar-applications": "e4409cd05579cea2cc294c101abdeafc4181ab3c5911f052fa74151011aa5349",
+        "bar-session": "4c57f32b68fda2872e80a506711820b9a972b5fe1e106eafcfb7bd89d794aa5b",
+        "session-menu": "c45036db807a1343aa238abdb3991cb1fb489dca4265bf3096263f38f9fb5f68"
+      }
+    },
+    "dune-dark-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "c9e56f41206cdb07a0e5ffa0f08bf9c9a7a348c73fb9fcba650199093b71614f",
+        "bar-applications": "0f6e934d2c2c7d9a1fe0cab6ac25d18910e3e4f389b3b9695ac2d8aaf7382d69",
+        "bar-session": "689a3275a6526f6d37f8a0907f72bc9b183499fa380ecce702fc861db0c15953",
+        "session-menu": "e8a8117ab2d838dff3a10423e2bf4a9bd4fa5835881edc4b442dc0a6e1926af7"
+      }
+    },
+    "dune-dark-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "99c7110557d3e82b7216dc1cd0d2a013a64c85b940074e9e4398f514ccaadbe4",
+        "bar-session": "fdf78fd66f930f0d6ee3b1e1b3130a44a5cf9f6a9d051a124e63d5cecee985cc",
+        "session-menu": "250dfa0d018e1197aa906230749057486dfb796f2c41891aecce4d0b85f331d8"
+      }
+    },
+    "dune-light-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "648cf24b75f96174983965550fabfa5021d1181f173ad1478098b9c98ab56fde",
+        "bar-applications": "afaf79456adffc6a019e74c7a88c5f86f20fe81b3df834c215617c8b5d18f275",
+        "bar-session": "97e972ea4e7cf760b40ff4d0d3c78450d092aa89d54a0cae9f8eab661b5b16c3",
+        "session-menu": "535487500dc0f50abacd7163cb9f326680628695877d606334adbbc584c83030"
+      }
+    },
+    "dune-light-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "648cf24b75f96174983965550fabfa5021d1181f173ad1478098b9c98ab56fde",
+        "bar-applications": "a58c383fdde0b39c0b8c3f11da228dc3b355e23da03891d9847e038c94f5b8e8",
+        "bar-session": "9569592f5921ecf0b5e51c9393730689a3a637c27c0cc3f5ed0da307010f773f",
+        "session-menu": "9a92bf3336d21efb7afffb965202ff73e6f39dfb449c09717f786ab1726a9ff2"
+      }
+    },
+    "dune-light-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "34b9556e7a249560038685aa78c1971cc3208b323a22b04e675c5d8d1a658b8e",
+        "bar-session": "ee9503dfc5dd83a50d64587b1a8fe6b58b2f16d55caaa12a88e6062a261a3137",
+        "session-menu": "fa6169214a021a27304a1014e330e6380dbd523902d1b2286768a483b761d11a"
+      }
+    },
+    "dune-light-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "648cf24b75f96174983965550fabfa5021d1181f173ad1478098b9c98ab56fde",
+        "bar-applications": "afaf79456adffc6a019e74c7a88c5f86f20fe81b3df834c215617c8b5d18f275",
+        "bar-session": "97e972ea4e7cf760b40ff4d0d3c78450d092aa89d54a0cae9f8eab661b5b16c3",
+        "session-menu": "535487500dc0f50abacd7163cb9f326680628695877d606334adbbc584c83030"
+      }
+    },
+    "dune-light-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "648cf24b75f96174983965550fabfa5021d1181f173ad1478098b9c98ab56fde",
+        "bar-applications": "a58c383fdde0b39c0b8c3f11da228dc3b355e23da03891d9847e038c94f5b8e8",
+        "bar-session": "9569592f5921ecf0b5e51c9393730689a3a637c27c0cc3f5ed0da307010f773f",
+        "session-menu": "9a92bf3336d21efb7afffb965202ff73e6f39dfb449c09717f786ab1726a9ff2"
+      }
+    },
+    "dune-light-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "34b9556e7a249560038685aa78c1971cc3208b323a22b04e675c5d8d1a658b8e",
+        "bar-session": "ee9503dfc5dd83a50d64587b1a8fe6b58b2f16d55caaa12a88e6062a261a3137",
+        "session-menu": "fa6169214a021a27304a1014e330e6380dbd523902d1b2286768a483b761d11a"
+      }
+    },
+    "grove-dark-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "0ab708b5bd15c2355c8f1b8808ecf9593ab6bb7a9269ddeb1e1640a213d3efb4",
+        "bar-applications": "d5472868e9d6cf6481c97c568318f42ae2f2cf72367b93e9b9bd28e9dfa1b1ab",
+        "bar-session": "c1af2a657b628e211e1660c84ac41ab25e892ad3465a1018c5ab9203dd94242b",
+        "session-menu": "a29fa3aed08885fc3aedfbb150665f2430b8fc4df045480baeece9c6f30e5dc3"
+      }
+    },
+    "grove-dark-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "0ab708b5bd15c2355c8f1b8808ecf9593ab6bb7a9269ddeb1e1640a213d3efb4",
+        "bar-applications": "8a6847aa5f41941551684311fc6301d5b4f8dead2edcfa6b5ac801638adbbf23",
+        "bar-session": "43177df488f2927b0ab39ca270dc3b7dd834350efe4679313a21b9f41cdb4cc7",
+        "session-menu": "e1d2c5e6d714b19243c99aea5b984d1ab92135c4e88e3dce14003452b07f3d6d"
+      }
+    },
+    "grove-dark-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "29776e1b4bc9e990098171a0eddf1dc29314955b411607b4d57c836ff9a6b9d2",
+        "bar-session": "4b8854518df8583f754d578e7f9afb8192557ca091d9d3083726243b508fc975",
+        "session-menu": "27b286f5969928624372d5350f1f345193a794b848b0a0ec3bd109b780873d70"
+      }
+    },
+    "grove-dark-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "0ab708b5bd15c2355c8f1b8808ecf9593ab6bb7a9269ddeb1e1640a213d3efb4",
+        "bar-applications": "b6cadfb1f51b355c0cdc29d1fd26aefcd3b40a15fd38c87a81c96fe4fd5814e6",
+        "bar-session": "7e810e9aa8dbb91d98ae288703448e59561dbd8e7eceae097952237eddf530d9",
+        "session-menu": "a29fa3aed08885fc3aedfbb150665f2430b8fc4df045480baeece9c6f30e5dc3"
+      }
+    },
+    "grove-dark-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "0ab708b5bd15c2355c8f1b8808ecf9593ab6bb7a9269ddeb1e1640a213d3efb4",
+        "bar-applications": "d9773dd7ca6aaab92c04b28b8033f4848720d52338c42b6801d6a352f60b309f",
+        "bar-session": "ca510af5a8f1943d87dfb53ef3451b30e6213235de2d14e50077e8099da2d2d2",
+        "session-menu": "e1d2c5e6d714b19243c99aea5b984d1ab92135c4e88e3dce14003452b07f3d6d"
+      }
+    },
+    "grove-dark-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "29776e1b4bc9e990098171a0eddf1dc29314955b411607b4d57c836ff9a6b9d2",
+        "bar-session": "4b8854518df8583f754d578e7f9afb8192557ca091d9d3083726243b508fc975",
+        "session-menu": "27b286f5969928624372d5350f1f345193a794b848b0a0ec3bd109b780873d70"
+      }
+    },
+    "grove-light-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "3ac3fbfc5ba56fcee244545050b308ff8e5941e5c20e694bc64f21c515a819a8",
+        "bar-applications": "15879a6dd7fcc3fa2a700eb9066e3d70d8897bdd738d25fbbbb6603f4b98bbdf",
+        "bar-session": "58236f6c4c1b8a8f5d7cf32b96894696f07e0efa6b868a9cdb1fa38ec5d5f435",
+        "session-menu": "a08cd9a8e941e652c5eec66941e3ce0a89a4e6db0e619146115c9ce85fc3f9d7"
+      }
+    },
+    "grove-light-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "3ac3fbfc5ba56fcee244545050b308ff8e5941e5c20e694bc64f21c515a819a8",
+        "bar-applications": "0bc59010d0ef55c5b38f516ced99f6f7445ba0b3abbc0b498fae7b005cce41da",
+        "bar-session": "8d4b3b8b10b6d226aac15897ab31258ac3066291a5718495325b53917ebd956c",
+        "session-menu": "700f76dcabcd031926fac8cc083b1ddb69d8c825778250c16f01dff5a85532d7"
+      }
+    },
+    "grove-light-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "905c3d3b066687488a23009b014e5ccb1acd9c56139d1478852aa17723929c81",
+        "bar-session": "eceff80665e27ede3dde46456572c030cd0b2a47e99fe37e840c59a4e47cdb5f",
+        "session-menu": "fc5c2b1702069639311b05778197489c38441fb9270fa6c6a7e42417acce8c7b"
+      }
+    },
+    "grove-light-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "3ac3fbfc5ba56fcee244545050b308ff8e5941e5c20e694bc64f21c515a819a8",
+        "bar-applications": "15879a6dd7fcc3fa2a700eb9066e3d70d8897bdd738d25fbbbb6603f4b98bbdf",
+        "bar-session": "58236f6c4c1b8a8f5d7cf32b96894696f07e0efa6b868a9cdb1fa38ec5d5f435",
+        "session-menu": "a08cd9a8e941e652c5eec66941e3ce0a89a4e6db0e619146115c9ce85fc3f9d7"
+      }
+    },
+    "grove-light-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "3ac3fbfc5ba56fcee244545050b308ff8e5941e5c20e694bc64f21c515a819a8",
+        "bar-applications": "0bc59010d0ef55c5b38f516ced99f6f7445ba0b3abbc0b498fae7b005cce41da",
+        "bar-session": "8d4b3b8b10b6d226aac15897ab31258ac3066291a5718495325b53917ebd956c",
+        "session-menu": "700f76dcabcd031926fac8cc083b1ddb69d8c825778250c16f01dff5a85532d7"
+      }
+    },
+    "grove-light-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "42fc57ac228c1eca2e577dd06355c13a11bd788465592005135cbee2e92c1b02",
+        "bar-session": "f16325b62656b940acc161c504f2d9f9ec5bb3a729a1acb55d12bc5229d4d508",
+        "session-menu": "fc5c2b1702069639311b05778197489c38441fb9270fa6c6a7e42417acce8c7b"
+      }
+    },
+    "ink-dark-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "efd5916d51e313bb4a629c6ee93acbd2b1888c158557e45e4e32f61766df375f",
+        "bar-applications": "c502f7beb027a82b9b7ea682a03e4ee8d5b92646b790db6bc1496826f9717bb5",
+        "bar-session": "7bbda15a36c075cddbe94f8a7d4324210f499d71cdb5949ed95558cdcafc2e2e",
+        "session-menu": "df5f2bfeec3cb7895d7d3d3e1ff6066c0a646aebe84a8ef57177cdbb90fc8e46"
+      }
+    },
+    "ink-dark-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "efd5916d51e313bb4a629c6ee93acbd2b1888c158557e45e4e32f61766df375f",
+        "bar-applications": "2fa08f15a0039fe9d0243084e78ffc873264a7f08d26321a8c248191aa6b1455",
+        "bar-session": "c3b0772e8a659e6286d3aa3e575379dcbb8b8c07cd3372009ebea9db3389881f",
+        "session-menu": "16d87ca474f61b8ef9085548543c9c98175e2e8c734cd42c84c04c64aa629620"
+      }
+    },
+    "ink-dark-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "fa999c564656eaaf55c4861ab27a833622cda5829077de3d607673146a36cfc9",
+        "bar-session": "7572d220a3585cf90af03478d10e980364ba9b65d5c925d506af427ce6e65251",
+        "session-menu": "c9cbcadd1fe289a0773d3945ef90915e68f5cecd8321f7b303b6d35dbc20bcd2"
+      }
+    },
+    "ink-dark-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "efd5916d51e313bb4a629c6ee93acbd2b1888c158557e45e4e32f61766df375f",
+        "bar-applications": "b1e0a2bbd0d4d08aa6bb792e1456056365b8098d0dc06d6130604aa65ce1d002",
+        "bar-session": "dc45cd3192f995c14652d9a7ed1fe6e7a9735736966152c210bef53aa02150e9",
+        "session-menu": "df5f2bfeec3cb7895d7d3d3e1ff6066c0a646aebe84a8ef57177cdbb90fc8e46"
+      }
+    },
+    "ink-dark-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "efd5916d51e313bb4a629c6ee93acbd2b1888c158557e45e4e32f61766df375f",
+        "bar-applications": "2c3df6f51ed82d5fba22047822bb6215a0237ae503c4b6161ded905455674507",
+        "bar-session": "7284801a67b772394b13bdc011ec3c1a54d01b0495cd5df5ad60c7480f700258",
+        "session-menu": "16d87ca474f61b8ef9085548543c9c98175e2e8c734cd42c84c04c64aa629620"
+      }
+    },
+    "ink-dark-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "9820a6c37c7e42791be097e93345a34d68964c6fa2002a5280081f53ca28cccf",
+        "bar-applications": "10ee8aab652ac6afecea4904bf6efa6e1d6b9658b851047d82d7284a6453f0d6",
+        "bar-session": "a541adb76782fd24d785666196153be9f910e14bc8d19cbd5f9b07801ba51995",
+        "session-menu": "c9cbcadd1fe289a0773d3945ef90915e68f5cecd8321f7b303b6d35dbc20bcd2"
+      }
+    },
+    "ink-light-compact-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "39b70d6355dee8bd995f1a46e315fda61359454cefe445a595e4ab5169bea59a",
+        "bar-applications": "e2fc233ee42fb0514cbff63e96213da553523084ec0dd85ef32433915cdfe778",
+        "bar-session": "7a6f30da5ad0f4353079c37b6e324e76f256c94195c81b7de09f1fdb9b1d56c7",
+        "session-menu": "81f8130d4713275fff32f40466b7de9c7dc2db3ebd04606bda229d4e2164e0e8"
+      }
+    },
+    "ink-light-compact-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "39b70d6355dee8bd995f1a46e315fda61359454cefe445a595e4ab5169bea59a",
+        "bar-applications": "e4bbaeca365f2a217c5c9179a72a137d984351b7e7794351f7eb54b1f2720719",
+        "bar-session": "3773d902619f2db37bdb49023780277cba230ae3713ddc11b337d48888490fa7",
+        "session-menu": "88bab7d65f308a6e393840dda69bec3cd135bdae613f7060fd6bdf7547fe265a"
+      }
+    },
+    "ink-light-compact-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "9818fd6968089948882ceb2dcae5ba11aac2e7534412111d5c7d60bb91669f32",
+        "bar-session": "978935371d39fc6bc9be445ed12731a0b541f302665fd2d88d923c91982e28ba",
+        "session-menu": "bd2ffcfa19633ad9bdc5485d8de9697936f3b4e73f234d1f43919ddaa9331815"
+      }
+    },
+    "ink-light-comfortable-opaque": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "39b70d6355dee8bd995f1a46e315fda61359454cefe445a595e4ab5169bea59a",
+        "bar-applications": "39e55c4b1c3f0c0b89b3ecb0c29f419a54614cb79922cb947f37761ba442c6ac",
+        "bar-session": "f53209a814a6275dbb3d5dcb15c9d2b91dc011b325cafbcaa19b0017a92e1740",
+        "session-menu": "81f8130d4713275fff32f40466b7de9c7dc2db3ebd04606bda229d4e2164e0e8"
+      }
+    },
+    "ink-light-comfortable-tinted": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "39b70d6355dee8bd995f1a46e315fda61359454cefe445a595e4ab5169bea59a",
+        "bar-applications": "e4bbaeca365f2a217c5c9179a72a137d984351b7e7794351f7eb54b1f2720719",
+        "bar-session": "3773d902619f2db37bdb49023780277cba230ae3713ddc11b337d48888490fa7",
+        "session-menu": "88bab7d65f308a6e393840dda69bec3cd135bdae613f7060fd6bdf7547fe265a"
+      }
+    },
+    "ink-light-comfortable-high": {
+      "menu": {
+        "first": 39,
+        "height": 32,
+        "boxed_rows": [
+          2,
+          5,
+          6
+        ],
+        "keyboard_rows": [
+          0,
+          1,
+          3,
+          4,
+          7,
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "frames": {
+        "session-panel": "59941f03a835829e1c1afcc914019a934fdddf5cb21fc81ce4955d0dc527d657",
+        "bar-applications": "299ac3fe77b3cec3505183a67815593206697a3236675dc9e20024cf62a66acd",
+        "bar-session": "32418ca9aeee18b7be1e7d58391cf63c5f38f7819ebaff6fb4fbd24ba467d731",
+        "session-menu": "bd2ffcfa19633ad9bdc5485d8de9697936f3b4e73f234d1f43919ddaa9331815"
+      }
+    }
+  },
+  "panel_labels": [
+    "No session owner (direct/external login).",
+    "Saved bus: off (next login)",
+    "Notifications: saved off; live unavailable",
+    "Do not disturb: saved false; live unavailable",
+    "Power: saved portable; live unavailable",
+    "Poweroff: session owner unavailable",
+    "Reboot: session owner unavailable",
+    "Suspend: blocked, secure readiness unconfirmed",
+    "Lock: session owner unavailable",
+    "Session request unavailable. Apps still run.",
+    "Cancel cannot restore already closed apps."
+  ]
+}

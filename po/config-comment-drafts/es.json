@@ -4,9 +4,9 @@
   "comments": [
     {
       "id": "baseline.summary",
-      "source_sha256": "1e0859ac015402ae4c13aace7b60f3e66a54c0080fb789c1f563f8d40e8c593a",
-      "source": "FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes.",
-      "translation": "Configuración base de FVWM-X con distribución Slate, lanzador centrado y cuatro paletas intercambiables."
+      "source_sha256": "842687c2cad4bf5236d693981fac075135e81bb6f8e426fc0a0c2f0eb519f0cb",
+      "source": "Aether Desktop baseline: Slate layout, centered launcher, four interchangeable palettes.",
+      "translation": "Configuración base de Aether Desktop con distribución Slate, lanzador centrado y cuatro paletas intercambiables."
     },
     {
       "id": "baseline.personal-overrides",

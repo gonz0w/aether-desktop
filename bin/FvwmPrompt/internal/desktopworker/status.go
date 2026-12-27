@@ -9,7 +9,6 @@ import (
 	"context"
 	"math"
 	"path/filepath"
-	"regexp"
 	"strconv"
 	"strings"
 )
@@ -77,8 +76,6 @@ func battery(value string) *int {
 	result := int(n)
 	return &result
 }
-
-var freePagesPattern = regexp.MustCompile(`(?m)^\s*([0-9]+) pages free$`)
 
 func collectStatus(ctx context.Context, system string, env Environment) Status {
 	status := Status{Network: "Unavailable"}
@@ -152,40 +149,6 @@ func collectStatus(ctx context.Context, system string, env Environment) Status {
 				value := int(math.RoundToEven(float64(sum) / float64(count)))
 				status.Battery = &value
 			}
-		}
-	} else if system == "FreeBSD" || system == "OpenBSD" {
-		query := func(key string) string { return output(ctx, env, "sysctl", "-n", key) }
-		values := strings.FieldsFunc(query("kern.cp_time"), func(c rune) bool { return strings.ContainsRune(", \t\r\n", c) })
-		status.CPU = cpu(values, len(values)-1)
-		total, pagesize := query("hw.physmem"), query("hw.pagesize")
-		var free, level string
-		if system == "FreeBSD" {
-			free = query("vm.stats.vm.v_free_count")
-			level = query("hw.acpi.battery.life")
-		} else {
-			match := freePagesPattern.FindStringSubmatch(output(ctx, env, "vmstat", "-s"))
-			if len(match) == 2 {
-				free = match[1]
-			}
-			state := output(ctx, env, "apm", "-b")
-			if state == "0" || state == "1" || state == "2" || state == "3" {
-				level = output(ctx, env, "apm", "-l")
-			}
-		}
-		status.Memory = usedMemory(total, free, pagesize)
-		status.Battery = battery(level)
-		var current string
-		active := []string{}
-		for _, line := range strings.Split(output(ctx, env, "ifconfig", "-a"), "\n") {
-			if line != "" && line[0] != ' ' && line[0] != '\t' {
-				current, _, _ = strings.Cut(line, ":")
-			} else if strings.Contains(line, "status: active") && !strings.HasPrefix(current, "lo") && current != "" && len(active) < 128 {
-				active = append(active, current)
-			}
-		}
-		status.Network = "Disconnected"
-		if len(active) > 0 {
-			status.Network = strings.Join(active, ", ")
 		}
 	}
 	return status

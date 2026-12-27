@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2, or any later version.
+"""Cross-build the two C programs in the Aether headless probe, offline."""
+import argparse
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import tarfile
+import tempfile
+
+import aether_c_deps as deps
+import aether_process as process
+from aether_clients import verify_overlay
+from aether_package import OPTIONS, plan
+from common import ROOT, fresh_output
+from source import file_identity
+
+# Aether's desktop mapping adapter works before pthread initialization and
+# reads the rebound memory grant after single-threaded fork.
+DESKTOP_RUNTIME = 'bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286'
+CLIENTS = '491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411'
+COMPILER_RT = 'dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229'
+BUILTINS = ('udivti3', 'udivmodti4', 'ashlti3')
+TARGETS = {
+    'fvwm3': {'AddWindow', 'HandleEvents', 'execute_function', 'XOpenDisplay',
+              'XRRGetMonitors', 'XftDrawCreate', 'FT_Init_FreeType', 'FcInit',
+              'png_read_info', *('__' + name for name in BUILTINS)},
+    'modules/FvwmMFL/FvwmMFL': {'ParseModuleArgs', 'mfl_request_parse',
+                                'event_base_dispatch', 'evconnlistener_new_bind'},
+}
+
+
+def extract_runtime(archive, support, notice):
+    # Only these flat, regular inputs are used. Do not unpack LLVM's symlinks.
+    with archive.open('rb') as stream:
+        data = stream.read(2642260 + 1)
+    if hashlib.sha256(data).hexdigest() != COMPILER_RT:
+        raise ValueError('expected pinned compiler-rt 21.1.8 archive')
+    prefix = 'compiler-rt-21.1.8.src/'
+    names = ['int_endianness.h', 'int_lib.h', 'int_types.h', 'int_util.h']
+    names.extend(name + '.c' for name in BUILTINS)
+    wanted = {prefix + 'lib/builtins/' + n: support / n for n in names}
+    wanted[prefix + 'LICENSE.TXT'] = notice
+    with tarfile.open(fileobj=io.BytesIO(data), mode='r:xz') as source:
+        for member in source:
+            if member.name in wanted and member.isfile():
+                wanted.pop(member.name).write_bytes(source.extractfile(member).read())
+    if wanted:
+        raise ValueError('missing compiler-rt inputs')
+
+
+def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False):
+    support = work / 'support'
+    stage = sdk / 'stage'
+    # SDK first even on a case-insensitive host where the source directory
+    # libs/Strings.h otherwise shadows the target's <strings.h>. Suppress only
+    # the unused linker path in compile-only Meson feature checks.
+    cc = [str(tools['clang']), '--no-default-config', '--target=x86_64-linux-musl',
+          f'--sysroot={stage}', '--start-no-unused-arguments',
+          f'--ld-path={tools["lld"]}', '--end-no-unused-arguments',
+          '-nostdinc', '-I', str(stage / 'usr/include')]
+    flags = ['-D_GNU_SOURCE', '-Oz', '-fno-builtin', '-ffunction-sections',
+             '-fdata-sections', f'-ffile-prefix-map={ROOT}=.', '-fstack-protector-strong']
+    # Ninja passes project sources relative to its build directory. Map
+    # those __FILE__ strings as well as absolute standalone inputs.
+    flags.append(f'-ffile-prefix-map={os.path.relpath(ROOT, work)}=.')
+    if extra:
+        flags += ['-DAETHER_DESKTOP_IPC',
+                  '-I' + str(support / 'process' / process.SERVICE)]
+        if startup_diagnostics:
+            flags.append('-DAETHER_STARTUP_DIAGNOSTICS')
+    (support / 'config.h').write_text('/* Standalone TLS word only. */\n')
+
+    def compile_one(source):
+        obj = support / (source.stem + '.o')
+        run([*cc, *flags, '-std=c11', '-I', support, '-c', source, '-o', obj])
+        return str(obj)
+
+    tls = compile_one(ROOT / 'tools/maintenance/aether_tls.c')
+    objects = [compile_one(support / (name + '.c')) for name in BUILTINS]
+    archive = support / 'builtins.a'
+    run([tools['ar'], 'rcsD', archive, *objects])
+    crt = stage / 'usr/lib'
+    link = ['-static', '-nostdlib',
+            '-Wl,-z,noexecstack,-z,relro,--gc-sections,--discard-all,--no-undefined,'
+            '--undefined=fvwm_aether_tls,--undefined=aether_runtime_init',
+            str(crt / 'crt1.o'), str(crt / 'crti.o'), tls, *extra,
+            '-Wl,--whole-archive',
+            str(runtime), '-Wl,--no-whole-archive', str(crt / 'libc.a'),
+            str(crt / 'crtn.o'), str(archive)]
+    pkg = shutil.which('pkg-config')
+    if not pkg:
+        raise ValueError('missing host pkg-config')
+    for arg in [*cc, *flags, *link, str(tools['ar']), str(clients), pkg]:
+        if any(c in arg for c in "'\\\r\n"):
+            raise ValueError('unsupported path in Meson cross file')
+    path = work / 'native.ini'
+    path.write_text(f"""[binaries]
+c = {cc!r}
+ar = '{tools["ar"]}'
+pkg-config = '{pkg}'
+[properties]
+needs_exe_wrapper = true
+aether_process = {'true' if extra else 'false'}
+sys_root = '{clients}'
+pkg_config_libdir = '{clients}/usr/lib/pkgconfig'
+[host_machine]
+system = 'aether'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'
+[built-in options]
+c_args = {flags!r}
+c_link_args = {link!r}
+b_pie = false
+default_library = 'static'
+prefer_static = true
+optimization = 'plain'
+debug = false
+""")
+    return path
+
+
+def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
+          startup_diagnostics=False):
+    if startup_diagnostics and not process_sources:
+        raise ValueError('--startup-diagnostics requires --process-sources')
+    tools = deps.sdk_tools(sdk)
+    runtime_pin = DESKTOP_RUNTIME if process_sources else deps.RUNTIME
+    deps.verify(runtime, runtime_pin)
+    sysroot = verify_overlay(clients, CLIENTS)
+    support = work / 'support'
+    support.mkdir()
+    notice = out / 'compiler-rt-LICENSE.TXT'
+    extract_runtime(compiler_rt, support, notice)
+    cjson = out / 'cJSON-LICENSE.txt'
+    header = (ROOT / 'libs/cJSON.c').read_bytes().split(b'*/', 1)
+    if len(header) != 2 or not header[0].startswith(b'/*\n  Copyright (c) 2009-2017 Dave Gamble'):
+        raise ValueError('unexpected cJSON license header')
+    cjson.write_bytes(header[0] + b'*/\n')
+    # Keep host C flags, pkg-config search paths and user machine files out.
+    env = dict(PATH=os.environ['PATH'], HOME=str(work), TMPDIR=str(work),
+               LC_ALL='C', PYTHONDONTWRITEBYTECODE='1', GOTOOLCHAIN='local',
+               GOPROXY='off', GOSUMDB='off', GOTELEMETRY='off')
+
+    def run(command, capture=False):
+        return subprocess.run(command, cwd=ROOT, env=env, check=True,
+                              stdout=subprocess.PIPE if capture else None,
+                              text=True).stdout
+
+    extra = (process.compile_client(process_sources, support, sdk, tools, run)
+             if process_sources else [])
+    cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra,
+                       startup_diagnostics=startup_diagnostics)
+    options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
+               'freetype', 'xrender', 'xfixes', 'xcursor']
+    args = [f'-D{k}={OPTIONS[k]}' for k in options]
+    run(['meson', 'setup', work, ROOT, '--cross-file', cross, *args,
+         '-Dmandoc=false', '-Dhtmldoc=false', '-Dimage-gzip=/usr/bin/gzip'])
+    run(['ninja', '-C', work, '-j2', *TARGETS])
+    package = plan()
+    files = {}
+    for target, required in TARGETS.items():
+        binary = work / target
+        elf = run([tools['readelf'], '-h', '-l', '-d', '-r', '-W', binary], True)
+        symbols = run([tools['nm'], binary], True)
+        needed = deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'}
+        if process_sources:
+            process.inspect_client(sdk, binary, run)
+            needed.update({'__wrap_socket', 'aether_desktop_socket_read',
+                           'aether_desktop_socket_write', 'aether_desktop_socket_close',
+                           'aether_ipc_mark', 'aether_desktop_socket_restore',
+                           '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
+                           '__wrap_read', '__wrap_write', '__wrap_close'})
+            if target == 'fvwm3':
+                needed.update({'__wrap_stat', '__wrap_socketpair', 'CMD_SetEnv',
+                               'CMD_Send_Reply', '__wrap_connect', 'waitpid',
+                               '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
+                               '__aether_fork_stage', 'copy_rebind', 'execvp',
+                               'aefd_exec', 'aefd_desktop_arguments'})
+            else:
+                needed.update({'__wrap_chmod', '__wrap_unlink',
+                               '__wrap_listen', '__wrap_bind', '__wrap_accept',
+                               '__wrap_socketpair', '__wrap_gettimeofday',
+                               '__wrap_evutil_make_internal_pipe_', '__wrap_poll',
+                               'event_base_new_with_config', 'event_base_get_method',
+                               'aether_event_pair_ready'})
+        deps.check_static(elf, symbols, needed)
+        paths = [p for p in package['headless_probe'] if Path(p).name == binary.name
+                 and package['files'][p]['kind'] == 'c']
+        if len(paths) != 1:
+            raise ValueError(f'expected one package destination for {target}')
+        path = paths[0]
+        dest = out / 'stage' / path.lstrip('/')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(binary, dest)
+        mode = package['files'][path]['mode']
+        dest.chmod(int(mode, 8))
+        files[path] = dict(mode=mode, **file_identity(dest))
+    return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
+            **({'process_client': process.CLIENT} if process_sources else {}),
+            **({'startup_diagnostics': True} if startup_diagnostics else {}),
+            'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
+            'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),
+            'meson': run(['meson', '--version'], True).strip(),
+            'ninja': run(['ninja', '--version'], True).strip(), 'files': files}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for option in ('sdk', 'runtime', 'clients', 'compiler-rt', 'output'):
+        parser.add_argument('--' + option, required=True, type=Path)
+    parser.add_argument('--process-sources', type=Path,
+                        help='opt in to the pinned Aether desktop process client')
+    parser.add_argument('--startup-diagnostics', action='store_true',
+                        help='distinguish process manager startup failures by exit status')
+    args = parser.parse_args()
+    if args.startup_diagnostics and not args.process_sources:
+        parser.error('--startup-diagnostics requires --process-sources')
+    try:
+        inputs = [p.resolve() for p in (args.sdk, args.runtime, args.clients,
+                                        args.compiler_rt)]
+        protected = [*inputs, inputs[1].parent]
+        selected = {}
+        if args.process_sources:
+            selected['process_sources'] = args.process_sources.resolve()
+            protected.append(selected['process_sources'])
+            selected['startup_diagnostics'] = args.startup_diagnostics
+        if any(args.output.resolve().is_relative_to(p) for p in protected):
+            raise ValueError('keep output outside the SDK, clients and runtime')
+        with fresh_output(args.output, ROOT) as out:
+            with tempfile.TemporaryDirectory(dir=out.parent) as work:
+                receipt = build(*inputs, out, Path(work).resolve(), **selected)
+            (out / 'receipt.json').write_text(
+                json.dumps(receipt, sort_keys=True, indent=2) + '\n')
+    except (OSError, ValueError, tarfile.TarError, subprocess.SubprocessError) as exc:
+        parser.exit(1, f'Aether manager: {exc}\n')
+
+
+if __name__ == '__main__':
+    main()

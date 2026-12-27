@@ -24,7 +24,7 @@ class NlsBuildTests(unittest.TestCase):
         self.source = self.root / 'source'
         self.source.mkdir()
         text = (ROOT / 'meson.build').read_text()
-        start = text.index('# BSD ports install gettext')
+        start = text.index('nls_enabled = false')
         end = text.index('\nlibpng = dependency(', start)
         detection = text[start:end]
         start = text.index('if nls_enabled\n    subdir(\'po\')')

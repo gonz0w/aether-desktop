@@ -838,7 +838,7 @@ static bool append_property(form_accessibility *a, DBusMessageIter *iter,
 		if (!strcmp(property, "Name"))
 			text = node->name;
 		else if (!strcmp(property, "ToolkitName"))
-			text = "FVWM-X native modules";
+			text = "Aether Desktop native modules";
 		else if (!strcmp(property, "ToolkitVersion") || !strcmp(property, "Version"))
 			text = VERSION;
 		else if (!strcmp(property, "AtspiVersion"))
@@ -1645,6 +1645,13 @@ static void transition_step(form_accessibility *a)
 					"(iiii)", bounds);
 			}
 			return;
+		case 11:
+			if ((old->states ^ next->states) & FORM_A11Y_STATE(1))
+			{
+				event(a, old->id, "StateChanged", "active",
+					!!(next->states & FORM_A11Y_STATE(1)));
+			}
+			/* fall through */
 		default:
 			cursor->position++;
 			cursor->step = 0;

@@ -225,13 +225,8 @@ static Bool picture_async_compressed_xpm(const char *path)
 static Bool picture_async_identity(const struct stat *left,
 	const struct stat *right)
 {
-#if defined(__APPLE__)
-	const struct timespec lm = left->st_mtimespec, rm = right->st_mtimespec;
-	const struct timespec lc = left->st_ctimespec, rc = right->st_ctimespec;
-#else
 	const struct timespec lm = left->st_mtim, rm = right->st_mtim;
 	const struct timespec lc = left->st_ctim, rc = right->st_ctim;
-#endif
 	return left->st_dev == right->st_dev && left->st_ino == right->st_ino &&
 	    left->st_size == right->st_size &&
 	    left->st_mode == right->st_mode &&

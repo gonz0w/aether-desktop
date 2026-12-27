@@ -38,6 +38,18 @@ without selecting a partial ancestor.
 
 These are the command line options that are recognized by fvwm:
 
+*--aether-ipc-check*::
+
+Run the internal Aether process diagnostic. It requires the dedicated
+sys-init joint probe profile and its installed FvwmMFL module. The module
+uses its normal libevent poll listener and startup over an AF_UNIX stream
+and inherited pipes. The check dispatches a `SetEnv` command and a barrier
+through FVWM's module command engine, checks the correlated reply and waits
+for the module to exit. It also checks socket inheritance across exec and
+the mode and removal of a volatile session socket node. This headless
+diagnostic does not start a graphical session. The option is available only
+in the Aether process build.
+
 *-i* | *--clientid* _id_::
 
 This option is used when fvwm is started by a session manager. Should
@@ -408,7 +420,7 @@ XTerm*Page: 3 2 1
 
 == RANDR MULTI-SCREEN SUPPORT
 
-FVWM-X requires the RandR X11 protocol, version 1.5 or newer. It is
+Aether Desktop requires the RandR X11 protocol, version 1.5 or newer. It is
 recommended to use 'EdgeScroll 0 0' on multi-screen displays to avoid
 changing pages when moving the mouse between screens.
 
@@ -416,8 +428,7 @@ If Fvwm has been compiled with RandR support then it tracks the outputs
 (displays) which it finds. These outputs are stored by name, which can be
 found by running using the xrandr(1) command.
 
-Some framebuffer drivers, including OpenBSD's wsfb driver, provide RandR
-but expose no monitor topology. At startup FVWM-X creates a single monitor
+Some framebuffer drivers provide RandR but expose no monitor topology. At startup Aether Desktop creates a single monitor
 named *FVWM-X-Root* covering the root window. Its physical dimensions are
 unknown, so automatic scaling uses the configured fallback scale. Explicit
 scaling can use 'MonitorScale "FVWM-X-Root" 1.5'. The fallback follows root
@@ -629,7 +640,7 @@ SVG images are decoded in a separate worker process. The default total time
 limit is 5 seconds and the worker memory limit is 1024 MiB. A builder can set
 *-Dimage-svg-timeout=N* (1 to 60 seconds) and
 *-Dimage-svg-memory-limit=N* (128 to 4096 MiB). There is no unlimited value.
-Linux and FreeBSD limit the worker's address space. OpenBSD limits its data.
+On Linux the worker limits its address space.
 Stricter inherited limits remain in force. If the worker cannot set and verify
 its limits, Fvwm refuses the image. SVG relative paths continue to use the
 primary file's directory. Existing SVG rendering options remain available.
@@ -935,8 +946,9 @@ man page).
 Client EWMH properties must have the declared type and format. Text properties
 are limited to 64 KiB, ordinary atom/cardinal lists to 16 KiB, and icon data to
 64 MiB plus 64 KiB for additional icon entries. Fixed records such as
-_NET_WM_STRUT_ and _NET_WM_ICON_GEOMETRY_ must contain exactly four cardinals;
-desktop and process identifiers must contain exactly one. Empty text and
+`_NET_WM_STRUT` and `_NET_WM_ICON_GEOMETRY` must contain exactly four cardinals;
+`_NET_WM_STRUT_PARTIAL` must contain exactly twelve. Desktop and process
+identifiers must contain exactly one. Empty text and
 ordinary lists remain valid. Malformed, partial, or oversized properties are
 ignored and logged when diagnostic logging is enabled. These limits bound
 property acquisition; they do not change FVWM configuration or theme syntax.
@@ -972,6 +984,17 @@ AddToFunc EWMHActivateWindowFunc I Iconify Off
 
 additionally warps the pointer to the center of the window.
 
+A managed client can send a format-32 `_NET_WM_FULLSCREEN_MONITORS`
+message with top, bottom, left and right monitor indexes and a source
+value from 0 through 2. Indexes are zero-based in active RandR server
+order. On acceptance, FVWM publishes the four indexes as CARDINAL/32 on
+the client. A fullscreen client is retargeted immediately. Otherwise FVWM
+remembers the request until the client enters fullscreen. The request does
+not toggle fullscreen or create a separate fullscreen state authority.
+The resulting geometry uses actual monitor pixels rather than work areas.
+When the monitor topology changes, the selection is invalidated and
+fullscreen falls back to a single monitor.
+
 The EWMH specification introduces the notion of Working Area. Without
 ewmh support the Working Area is the full visible screen (or all your
 screens if you have a multi head setup with RandR). However, compliant
@@ -984,8 +1007,21 @@ reserved by the panel is removed (and added again if you pop up the
 panel). The Dynamic Working Area may be used when fvwm places or
 maximizes a window. To know if an application reserves space you can
 type "xprop | grep _NET_WM_STRUT" in a terminal and select the
-application. If four numbers appear then these numbers define the
-reserved space as explained in the *EwmhBaseStruts* command.
+application. `_NET_WM_STRUT` contains four CARDINAL/32 edge distances as
+explained in the *EwmhBaseStruts* command. `_NET_WM_STRUT_PARTIAL` contains
+twelve CARDINAL/32 values. The first four are the same left, right, top and
+bottom distances. They are followed by inclusive start and end pairs for the
+left and right edges on the y axis, then the top and bottom edges on the x
+axis. Distances and coordinates use actual root pixels.
+
+A valid partial strut takes precedence over the legacy strut, including
+when its distances are zero. Deleting the partial property falls back to the
+current legacy value. When both properties are absent, the reservation is
+revoked. A malformed property retains the previous admitted reservation.
+The root work-area rectangle conservatively reserves the whole affected edge.
+Internal sticky-page work areas intersect the ranges with the relevant
+monitors. The static work area remembers a nonzero reservation while the
+dynamic work area tracks a zero reservation when a panel is hidden.
 
 Legacy Motif and Open Look decoration properties are also checked for type,
 format and complete length before use. Four-field Motif records remain
@@ -2803,7 +2839,11 @@ _!ActiveFore_ or _!HilightBack_ menu styles.
 +
 _GreyedColorset_ works exactly like _MenuColorset_, but the foreground
 from the colorset replaces the color given with the _Greyed_ menu
-style. No other parts of the colorset are used.
+style. No other parts of the colorset are used. When the normal and greyed
+foregrounds match and the menu font is at least eight pixels tall, explicitly
+Greyed items show a boxed X beside text in the first column. This includes
+high-contrast menus. The cue does not change runtime
+permissions or action availability.
 +
 _TitleColorset_ works exactly like _MenuColorset_, but is used only
 for menu titles.
@@ -6780,10 +6820,11 @@ and in the maximize command. _EWMHIgnoreStrutHints_ causes fvwm to
 ignore such hints, as _EWMHUseStrutHints_, causes fvwm to use it which
 is the default.
 +
-Legacy _NET_WM_STRUT reservations must contain exactly four CARDINAL/32
+Legacy `_NET_WM_STRUT` reservations must contain exactly four CARDINAL/32
 root-edge distances. Opposing distances must fit the root width or height;
-invalid replacements retain the previous accepted reservation. Deleting the
-property releases both the static and dynamic reservation. An all-zero value
+invalid replacements retain the previous accepted reservation. A present
+`_NET_WM_STRUT_PARTIAL` takes priority. Removing both hints releases both
+the static and dynamic reservation. An all-zero value
 releases the dynamic reservation while retaining the previous nonzero static
 reservation for auto-hiding panels.
 +
@@ -6792,8 +6833,10 @@ sticky across pages and the publishing monitor's base struts, separately for
 each desktop. A window sticky across desktops reserves all published desktops.
 Coordinates are actual pixels relative to the viewport; page movement does not
 add virtual-page offsets. Overlapping reservations can leave an empty work area.
-Partial struts and independent monitor desktop/root authority remain separate
-limitations.
+A partial strut reserves the full edge in this single rectangle. On individual
+monitors only the intersecting outputs reserve space. Spans outside the root
+after an output change are inactive until the record fits again. Independent
+monitor desktop/root authority remains a separate limitation.
 +
 _EWMHIgnoreStateHints_ causes fvwm to ignore initial EWMH state hints
 when a new window is mapped. The default _EWMHUseStateHints_ causes
@@ -7803,7 +7846,7 @@ This concept is similar to how spectrwm or xmonad handles desktops.
 **Note:** these each *DesktopConfiguration* mode can be changed on-the-fly.
 
 *MonitorScale* _exact-name_ _factor_::
-	Assigns an initial scale override to the RandR Monitor whose name is
+	Assigns a scale override to the RandR Monitor whose name is
 	an exact, case-sensitive byte match for _exact-name_.  Numeric monitor
 	indexes and dynamic aliases such as current, global, and primary are
 	not interpreted specially.  Exactly two arguments are required.  An
@@ -7818,22 +7861,26 @@ outside the range are rejected.  Declarations are sequential: the last
 valid declaration for an exact name wins.  A malformed or unsupported
 later declaration emits a diagnostic and leaves the last valid value
 unchanged.  A valid declaration for a disconnected monitor is retained
-and reported as unmatched so the same initial configuration can describe
+and reported as unmatched so the same configuration can describe
 docked layouts.
 +
-Scale configuration is finalized after startup configuration has run.
-Later *MonitorScale* and *MonitorScaleFallback* commands are rejected and
-leave both policy and effective results unchanged; runtime scale reload is
-not provided by this initial-only contract.
+Both commands work at startup and at runtime. Each valid runtime command
+updates the policy and refreshes affected monitors whose effective factors
+change. An unchanged effective factor does not trigger a refresh.
+Use `PrintInfo Scale` to inspect monitor names, factors and sources. To change
+one display, send `MonitorScale "HDMI-1" 1.5` using its exact reported name,
+then request `PrintInfo Scale` again to inspect the result.
 +
 Native modules can receive versioned *MonitorUI* metadata with the effective
 scale and committed monitor geometry in actual pixels.  A module must opt in
 to use that metadata for its own UI; it does not scale arbitrary client pixels.
 Effective factors are recomputed when RandR topology is committed, using the
-initial scale configuration.
+current scale configuration.
+When the primary Xft font has a pixel size, fallback glyph matching requests
+that scaled pixel size. Actual glyph metrics depend on the available fonts.
 
 *MonitorScaleFallback* _factor_::
-	Sets the initial global fallback, using the same canonical factor
+	Sets the global fallback, using the same canonical factor
 	grammar as *MonitorScale*.  Exactly one argument is required.  The
 	last valid declaration wins, while an invalid later declaration leaves
 	the prior fallback unchanged.  This fallback is independent of all
@@ -8717,7 +8764,7 @@ monitor and output order is deterministic.
 +
 Version 4 does not contain effective monitor scale, scale source, or scale
 reason fields.  Existing module packets likewise contain no scale metadata.
-Use `PrintInfo Scale` for the initial scale-policy explanation.
+Use `PrintInfo Scale` for the current scale-policy explanation.
 
 === Conditional Commands
 
@@ -9663,7 +9710,7 @@ the background color. It also sets the highlight and shadow colors to
 values that give a 3d effect unless these have been explicitly set
 with the options below. The special name _Average_ may be used to
 select a color that is the average color of the pixmap. For file-backed
-color images, FVWM-X averages decoded RGB values before display-palette
+color images, Aether Desktop averages decoded RGB values before display-palette
 reduction. Fully transparent pixels are ignored. All other pixels have equal
 weight, including partially transparent pixels. An image with no such pixels
 uses white. This also applies to scaled image variants. The final background

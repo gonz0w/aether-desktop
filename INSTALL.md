@@ -1,7 +1,12 @@
 Installation Instructions
 =========================
 
-FVWM3 uses Meson as its build tooling. `./build` preserves its documented
+These instructions cover **Linux test builds**. Aether OS on
+x86_64 is the sole production target. The [native package and session](https://github.com/gonz0w/Aether/issues/246)
+still require Go and X.Org on Aether. Keep the existing `fvwm3` paths and
+configuration when trying Aether Desktop.
+
+Aether Desktop uses Meson. `./build` preserves its documented
 short options and delegates to `tools/maintenance/build.py`, using Python's
 standard library. Direct Meson use is supported. Documentation targets share
 one manual manifest with the standalone renderer; other maintenance tools
@@ -9,20 +14,22 @@ remain explicit candidates. See [their guide](tools/maintenance/README.md).
 Verification runs locally; GitHub Actions is disabled. Release publishing remains
 a separate maintainer decision.
 
+For the first offline package inventory, see the [Aether packaging guide](tools/maintenance/AETHER-PACKAGING.md).
+
 Dependencies
 ============
 
 Docker
 ======
 
-The `fvwm3` repository has a Dockerfile which can be used to build the
+The Aether Desktop repository has a Dockerfile which can be used to build the
 repository as an optional local environment. Inherited container references
 require their own provenance review; they are not passing validation evidence.
 
 Manually
 ========
 
-FVWM3 has the following dependencies.  Note that across different
+Aether Desktop has the following dependencies.  Note that across different
 distributions, the development package names will differ.  The names listed
 below are examples to help you find the appropriately named package for the
 system in use.
@@ -66,10 +73,9 @@ on machines running the installed executables. The module's `go 1.21` directive
 sets the source language, not the supported compiler baseline. See the
 [approved baseline](dev-docs/decisions/GO-TOOLCHAIN-BASELINE-PROPOSAL.md).
 Use a checksum-verified private SDK when OS packages lag; system packages need
-not change. Bootstrap/install the SDK explicitly before configuring FVWM-X. Disposable Linux
+not change. Bootstrap/install the SDK explicitly before configuring Aether Desktop. Disposable Linux
 jobs can use `sh dev-docs/ci/linux-go-sdk.sh` followed by
-`. builddir/go-sdk-environment.sh`; BSD jobs use `bsd-go-sdk.sh` and
-`builddir-bsd/go-sdk-environment.sh`. These explicit preparation recipes fetch
+`. builddir/go-sdk-environment.sh`. This explicit preparation recipe fetches
 fixed checksum-verified SDKs; configure/build never performs that fetch.
 
 ## Optional dependencies
@@ -98,13 +104,24 @@ Install the exact target development library and expose its `libgrapheme.pc`
 to pkg-config. A private source installation needs a C99 compiler, POSIX make
 and the Unicode data bundled in the release source; it needs no online data
 fetch. Set `PKG_CONFIG_PATH` for a private prefix and configure the target's
-runtime library search path as appropriate. FVWM-X does not download or
+runtime library search path as appropriate. Aether Desktop does not download or
 install the library. An unavailable or different version refuses an explicitly
 enabled build. Later versions require qualification before changing the pin.
 
-This option changes editing boundaries, not the shaping renderer or filename/
-configuration identity. Assistive Text offsets remain Unicode code points.
+This option changes editing boundaries. Filename and configuration identity
+remain unchanged, and Assistive Text offsets remain Unicode code points.
 See `FvwmForm(1)` for interior-caret behavior and current scope.
+
+### Optional Form text shaping
+
+`-Dform-shaping=true` enables an optional PangoXft renderer for eligible
+LabelViewport values and Button and GlyphButton captions in FvwmForm. It is
+disabled by default. Install the Pango development files and expose the
+`pangoxft` and `pangoft2` packages to pkg-config. The target also needs their
+runtime libraries. To use the shaped layout in eligible Input fields, also set
+`-Dtext-graphemes=enabled` and install its exact libgrapheme dependency as
+described above. See `FvwmForm(1)` for the font and locale requirements,
+keyboard behavior, fallback and current scope.
 
 ### Optional session bus services and accessibility
 
@@ -171,12 +188,11 @@ after the owner observes the committed configuration. A changed provider needs
 an explicit power reprobe. See [fvwm-session](doc/fvwm-session.adoc) and
 [FvwmDesktop](doc/FvwmDesktop.adoc) for controls, ownership and logout limits.
 
-The optional adapter has a finite consumer scope; full six-target dependency,
-service-protocol and release qualification remain tracked separately. This does
-not provide a notification server, tray, bundled authentication locker, session
+Dependency, service-protocol and production qualification for the optional
+adapter remain open. It does not provide a notification server, tray, bundled authentication locker, session
 restoration or complete D-Bus desktop integration.
 
-Portable power needs no libdbus: fixed Linux systemctl/shutdown or BSD shutdown
+On Linux, portable power needs no libdbus. The fixed systemctl and shutdown
 commands are discovered through conservative absolute PATH roots. Installation
 means request-capable with authorization unknown. The optional login1 provider
 retains per-action yes/no/challenge/na/inhibited/inhibitor-blocked/
@@ -218,7 +234,7 @@ separately owned. See the [current checkpoint](dev-docs/PROJECT-TRACKER.md).
 
 The pre-FVWM3 `fvwm-convert-2.6` converter is no longer built or installed.
 FVWM3 configuration files remain supported. Migrate older configuration with
-an older FVWM release before using FVWM-X; user files are never rewritten.
+an older FVWM release before using Aether Desktop; user files are never rewritten.
 When upgrading an existing prefix, remove the old converter and
 `share/fvwm3/fvwm-script-ComExample.pl` from that prefix using its previous
 package manifest. A fresh stage has neither file; installing over a prefix does
@@ -270,7 +286,7 @@ SVG decoding uses the installed private `fvwm-image-svg-worker` executable.
 The default total deadline is 5 seconds and the worker memory limit is 1024
 MiB. Set `-Dimage-svg-timeout=N` (1–60 seconds) and
 `-Dimage-svg-memory-limit=N` (128–4096 MiB) to change these finite defaults.
-Linux and FreeBSD use the address-space limit; OpenBSD uses the data limit.
+On Linux the worker uses the address-space limit.
 Stricter inherited limits remain in force. The worker refuses startup if it
 cannot set and verify its limits. Relative SVG images and rendering options
 retain their existing behavior within these bounds.
@@ -316,7 +332,7 @@ and vendor advisory in the build profile. Do not use it for an unpatched or
 unverified package. The legacy API floor of 1.2 applies only with this assertion.
 See the [dependency audit](dev-docs/DEPENDENCY-AUDIT-2026-10-05.md).
 
-The Linux/BSD verification entry points honor an explicit `PKG_CONFIG_PATH`
+The Linux verification entry points honor an explicit `PKG_CONFIG_PATH`
 before system paths. A private patched library also needs its runtime library
 path, such as `LD_LIBRARY_PATH`, when running staged binaries. The entry points
 clear cached dependency lookups on reconfiguration. To assert an audited vendor
@@ -405,34 +421,14 @@ maintenance dependencies are separate from the desktop services discovered
 at runtime; the default desktop uses the existing FVWM components, Go helpers
 and the native Xlib/libpng capture helper.
 
-Native BSD verification
-=======================
+Platform verification
+=====================
 
-FreeBSD uses Xorg from packages; OpenBSD uses the X11 libraries and server
-from its Xenocara sets. Install the build dependencies listed in
-`.github/workflows/bsd.yml`, including Xvfb and DejaVu fonts, then run:
-
-```
-sh tests/run_on_bsd.sh
-```
-
-This builds the WM and modules, runs native policy tests and a nested Xvfb
-session, and stages installation under `builddir-bsd/install-stage`. The
-session checks all eight shade directions for ordinary, fixed-size, and
-maximized clients. It requires no running desktop and does not install into
-the system. Go and documentation generation are disabled for this gate.
-
-The BSD gate checks native build and X session compatibility. Mixed-DPI
-transitions and topology changes also require the Linux Xorg dummy tests;
-physical monitor hotplug and compositor behavior still need desktop testing
-on each target BSD. CI runs both BSD gates in virtual machines.
-
-The release targets AMD64 and ARM64 on Linux, FreeBSD, and OpenBSD. OpenBSD
-follows new releases; 8.0 is the current qualified baseline and 7.9 is out of
-scope. Update fixed inputs and qualify both architectures before claiming a
-newer release. The configured 8.0 VM profiles are locally qualified. See
-[the support matrix](dev-docs/SUPPORT.md) for required gates and
-[the BSD verification guide](dev-docs/BSD.md) for local QEMU use.
+Aether OS x86_64 is the sole production target. Aether QEMU will use software
+X.Org with the authorized Rust display and input path. Native installed
+acceptance remains pending Aether #244 and #246; Go #411 and X.Org #247
+remain with Cam. Linux remains a test platform, including nested-X and sanitizer
+testing, until Aether provides equivalent coverage. See [support](dev-docs/SUPPORT.md).
 
 The optional Meson setting `-Dcolorset-limit=65536` raises the per-process
 colorset count limit above the default 4096. The core and bundled modules use

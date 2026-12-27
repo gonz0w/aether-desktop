@@ -1,5 +1,15 @@
 # Proposals and decisions
 
+- [Workspace effects](WORKSPACE-EFFECTS-2026-12-27.md) records the R1 rejection of two Picom slide profiles.
+
+- [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) records all eight deferrals and the archive comparison.
+
+- [R1 Lua engine and scripting limits](LUA-ENGINE-2026-12-26.md) selects Shopify/go-lua for palette validation and retains the installation gates.
+
+- [Configurable native applications](NATIVE-APPLICATIONS-2026-12-13.md) proposes two R2 trials and a separate mail study.
+
+- [Aether Desktop](AETHER-DESKTOP-2026-12-18.md) supersedes earlier platform scope for all releases. Target x86_64 Aether OS for production and use Linux only for testing.
+
 - [Optional Form grapheme editing](FORM-GRAPHEME-EDITING-2026-11-29.md): pinned Unicode17 boundaries, byte identity, scalar assistive offsets and native editing semantics.
 
 - [R1 Cairo integration](CAIRO-R1-INTEGRATION-DECISION-2026-11-04.md) and
@@ -93,7 +103,7 @@
 
 - [Safety and maintainability closeout](HARDENING-CLOSEOUT-2026-10-21.md): approved priority change; defer remaining performance-only tuning to the next release and use finite safety checkpoints before feature handoff.
 
-- [OpenBSD 8.0 release baseline](OPENBSD-8.0-BASELINE-2026-10-20.md): current qualified baseline on AMD64 and ARM64; follow future OpenBSD releases, exclude 7.9, retain Linux and FreeBSD.
+- [Historical OpenBSD 8.0 baseline](OPENBSD-8.0-BASELINE-2026-10-20.md), retired on December 18.
 
 - [Public repository hosting](PUBLIC-HOSTING-2026-10-16.md): continue public code and PR review with local verification; release ownership remains separate.
 

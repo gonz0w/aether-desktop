@@ -28,7 +28,7 @@ def main():
     try:
         print(supported_version(args.version))
     except ValueError as error:
-        parser.exit(1, 'FVWM-X builds require ' + REQUIREMENT + '.\n'
+        parser.exit(1, 'Aether Desktop builds require ' + REQUIREMENT + '.\n'
                     + str(error) + ': ' + repr(args.version) + '\n'
                     'Install or select a supported compiler; automatic toolchain '
                     'downloads are disabled.\n')

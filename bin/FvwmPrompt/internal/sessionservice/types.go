@@ -233,6 +233,23 @@ type PowerObservation struct {
 func IsPowerVerb(verb string) bool {
 	return verb == "poweroff" || verb == "reboot" || verb == "suspend"
 }
+
+// RequestPermission checks only the selected capability. Callers separately
+// require ready state for admission or requested state for acknowledgment.
+// Portable discovery attests installation, never authorization.
+func (p PowerObservation) RequestPermission(action string) (permission string, allowed bool) {
+	if action != "poweroff" && action != "reboot" {
+		return "", false
+	}
+	for _, c := range p.Capabilities {
+		if c.Action == action {
+			return c.Permission, p.Provider == "portable" && c.Permission == "unknown" ||
+				p.Provider == "login1" && c.Permission == "yes"
+		}
+	}
+	return "", false
+}
+
 func (p PowerObservation) Validate() error {
 	if p.Provider != "portable" && p.Provider != "login1" || !Identity(p.Generation) || !Plain(p.Detail, 512) || !Plain(p.BusID, 128) || !Plain(p.ServerOwner, 255) || len(p.Capabilities) != 3 {
 		return errors.New("invalid power observation")
@@ -261,16 +278,33 @@ func (p PowerObservation) Validate() error {
 
 // A live locker process is only an observation. This checkpoint has no secure
 // readiness witness, including when the process starts, runs or exits normally.
+// Provider identifies the observed plan by its fixed basename. Older peers may
+// omit it; a known provider constrains which startup report can be accepted.
 type LockerObservation struct {
-	Generation  string `json:"generation"`
-	State       string `json:"state"`
-	Detail      string `json:"detail,omitempty"`
-	SecureReady bool   `json:"secure_ready"`
+	Generation          string `json:"generation"`
+	Provider            string `json:"provider,omitempty"`
+	State               string `json:"state"`
+	Detail              string `json:"detail,omitempty"`
+	SecureReady         bool   `json:"secure_ready"`
+	StartupAcknowledged bool   `json:"startup_acknowledged,omitempty"`
+	// The exited provider identifies the last attempt, not the next plan.
+	RetryUnavailable bool `json:"retry_unavailable,omitempty"`
 }
 
 func (l LockerObservation) Validate() error {
 	if !Identity(l.Generation) || !Plain(l.Detail, 512) || l.SecureReady {
 		return errors.New("invalid locker observation")
+	}
+	if l.StartupAcknowledged && (l.State != "running" || l.Provider != "" && l.Provider != "xsecurelock") {
+		return errors.New("invalid locker startup acknowledgment")
+	}
+	if l.RetryUnavailable && l.State != "exited" {
+		return errors.New("invalid locker retry observation")
+	}
+	switch l.Provider {
+	case "", "xlock", "slock", "xsecurelock":
+	default:
+		return errors.New("invalid locker provider")
 	}
 	switch l.State {
 	case "installed", "unavailable", "starting", "running", "exited", "failed":

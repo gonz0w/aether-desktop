@@ -1,0 +1,332 @@
+{
+  "sha256": {
+    "libs/module_accessibility.c": "39c2e146656888bb8535446c58506f3c12d51ea3a47b1d3da4615358ba76c352",
+    "modules/FvwmButtons/buttons_accessibility.c": "fa956f5664daada8c1d812df83e92fbc28962bfe87603f6fbab7cee748d672e7",
+    "tests/live_x/theme_consumers_live.py": "76b6861cd3214f7b11efbeb75c39af8d4fe1a4cb73bc6b9f88e77795acd05efa",
+    "tests/live_x/theme_menu_live.py": "40e900ae73e42a819b222760d3802208ee30d188f8027092ea40820e7ac08216",
+    "tests/live_x/theme_matrix_live.py": "3c39015244ea6ffa0be00c5553691eddbb29ef55ba9a1baca9cff04458877913",
+    "tests/live_x/native_surface_acceptance_live.py": "915366fc2029c1c7cb070f64144c96d2bf5ac567e596af8079290c5cad09c0e6",
+    "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
+    "tests/live_x/buttons_atspi_live.py": "308b091bc8a1774e014443494f92b5366863d430e6b0b334cd7e081415566bfc",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out75/fvwm3": "f08aa2ea9305eca8b31589b86a49a1e90301d92db57d9ae5a6e871700efb26cd",
+    "out75/modules/FvwmForm/FvwmForm": "8f95556149067e45bf23f8184a179de272f4a1aec5c663ec562591152b930f22",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/modules/FvwmButtons/FvwmButtons": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4",
+    "off75/modules/FvwmButtons/FvwmButtons": "8035af2cb5d7aa447bc5312638b07a86389ef02c6ff5cce1a7fb9352ce0825e8",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "e250b3a531402e6abd53515c480b09432c7fefce06ce6aaac7ff8f7e6f159002",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "e96dc30829406701695e21534b085946dc54c3616bc5908e76b430f0434993ff",
+    "out75/bin/fvwm-image-svg-worker": "82eafe79b047fc39e933ec544bd722e8d00499ec7c13252cd505fc01313150a8",
+    "/usr/bin/orca": "1c828aa000ed377ecd17efe255cfb7eb08fe6f483977b4dbc90ad39ead72532f",
+    "/usr/bin/picom": "3f4b6fbb19c86f54534f58219985aa91d75504c4d2456c581d06777eb30b02ef",
+    "/usr/lib/python3/dist-packages/orca/speech.py": "0c26304165d5527ce60fd4c3f624a039011f15b420159046a785a4c88421d55f",
+    "/usr/lib/python3/dist-packages/orca/scripts/default.py": "c8413a6c956ee43642d2e45032538dbc3e443505674a9df947a4a6cad4749490",
+    "/usr/lib/python3/dist-packages/orca/focus_manager.py": "2d1508c6fad153431ad6ac1d944104440db88fad76eb6af83d83b62484f92c59"
+  },
+  "buttons": {
+    "absent-service": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4",
+    "named-controls": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4",
+    "adapter-disabled": "8035af2cb5d7aa447bc5312638b07a86389ef02c6ff5cce1a7fb9352ce0825e8",
+    "keyboard-off": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4",
+    "transient-panel": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4"
+  },
+  "profiles": {
+    "dune-dark-compact-high": {
+      "background": "24211f",
+      "surface": "000000",
+      "field": "000000",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "613146f750587013ad3ec0fbb78982699050d80bf4bf3630e9664b55f556dac5",
+      "opacity": 100
+    },
+    "dune-dark-compact-opaque": {
+      "background": "24211f",
+      "surface": "2b2825",
+      "field": "2b2825",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.153537967982121,
+      "sha256": "c9788c04e2a3ebc00837335dd81b0c4e0ad78a44949afdf33af5839bfc33d915",
+      "opacity": 100
+    },
+    "dune-dark-compact-tinted": {
+      "background": "24211f",
+      "surface": "2b2825",
+      "field": "2a2724",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.315271603479983,
+      "sha256": "1d2814314f2ffb4cffcde5b8f7ce287b94d66bb77a9d48e1f8cb34bd87309a0f",
+      "opacity": 94
+    },
+    "dune-light-compact-high": {
+      "background": "e8dfd0",
+      "surface": "ffffff",
+      "field": "ffffff",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "b0e8ae676d5eb4fa4861c82a4f823d42767ca7b0287dd4f7fb932d894acfdaa4",
+      "opacity": 100
+    },
+    "dune-light-compact-opaque": {
+      "background": "e8dfd0",
+      "surface": "faf6ee",
+      "field": "faf6ee",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.98273654623892,
+      "sha256": "d2bdeef043a770f48246cbcb1125927fa97272650fd4713ebf59459477bb6122",
+      "opacity": 100
+    },
+    "dune-light-compact-tinted": {
+      "background": "e8dfd0",
+      "surface": "faf6ee",
+      "field": "f9f5ec",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.871051886809813,
+      "sha256": "5d2d4cf956ae6a73828f33806b70388eb2eda806e40d939b7cb75a862b270fff",
+      "opacity": 94
+    },
+    "grove-dark-compact-high": {
+      "background": "1c2823",
+      "surface": "000000",
+      "field": "000000",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "0bbd37e5220323a8ddfa8e0011c148f920cc68419873f4d8bb5c6b93d35282b5",
+      "opacity": 100
+    },
+    "grove-dark-compact-opaque": {
+      "background": "1c2823",
+      "surface": "24322a",
+      "field": "24322a",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.314475731146086,
+      "sha256": "fb22e82a68804dd6b708bd5a17e98694dffe9a83467f53a7bef718572ae00b11",
+      "opacity": 100
+    },
+    "grove-dark-compact-tinted": {
+      "background": "1c2823",
+      "surface": "24322a",
+      "field": "233129",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.47492764078766,
+      "sha256": "e9e1777331fec432fd72754bac14af76b673772ba166ef2ca746bf2054a63604",
+      "opacity": 94
+    },
+    "grove-light-compact-high": {
+      "background": "e2e9db",
+      "surface": "ffffff",
+      "field": "ffffff",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "b15f18e49ac384cd62b177e3f8c906c8fffb253bfb11bb816395cc0ef88c6a13",
+      "opacity": 100
+    },
+    "grove-light-compact-opaque": {
+      "background": "e2e9db",
+      "surface": "f6f8ef",
+      "field": "f6f8ef",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.056097277659354,
+      "sha256": "aac5b4f75565d438623cd4c9aa3f1a0e6651282c4b4f77629480040423961fef",
+      "opacity": 100
+    },
+    "grove-light-compact-tinted": {
+      "background": "e2e9db",
+      "surface": "f6f8ef",
+      "field": "f5f8ee",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.029088811535793,
+      "sha256": "6357be3bf09b8fdf6a52e6618dca332d304c23dab8cd248165acfe62791d8fe2",
+      "opacity": 94
+    },
+    "ink-dark-compact-high": {
+      "background": "19212f",
+      "surface": "000000",
+      "field": "000000",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "388b64442471e09ec0e5b48ab434bcca7fc8cf7af8d3c41edb8ae1148654251d",
+      "opacity": 100
+    },
+    "ink-dark-compact-opaque": {
+      "background": "19212f",
+      "surface": "222d3d",
+      "field": "222d3d",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.826484773294624,
+      "sha256": "4da56b72d67cbf5827e1b1662213d3b85a2d0162bdfdd6cd8ef02536e9bc3913",
+      "opacity": 100
+    },
+    "ink-dark-compact-tinted": {
+      "background": "19212f",
+      "surface": "222d3d",
+      "field": "212c3c",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 11.989707251662564,
+      "sha256": "d99fb4a74952d1a3e25db94ea2aa9a774f8a81c5d40775f24e00ba0d64aaec37",
+      "opacity": 94
+    },
+    "ink-light-compact-high": {
+      "background": "e2e8f2",
+      "surface": "ffffff",
+      "field": "ffffff",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "52eb4d2784b34d78865aa437ede3a877a6abdbce91518cab086d183d8a76a01f",
+      "opacity": 100
+    },
+    "ink-light-compact-opaque": {
+      "background": "e2e8f2",
+      "surface": "f7f9fd",
+      "field": "f7f9fd",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 10.901891873635545,
+      "sha256": "921839420620c6195717436bef496f0e441f77b2bb1748f9732ca0f34d261eec",
+      "opacity": 100
+    },
+    "ink-light-compact-tinted": {
+      "background": "e2e8f2",
+      "surface": "f7f9fd",
+      "field": "f6f8fc",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 10.807615622192296,
+      "sha256": "6498e69d7e146fa80a53a1009b2ca61e4518575e03b3e7685eae1c9603be1746",
+      "opacity": 94
+    },
+    "slate-dark-compact-high": {
+      "background": "17232b",
+      "surface": "000000",
+      "field": "000000",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "a33e214e2e680402a2aa583164d8f005ef378cab25792071de190fe9963f5dd6",
+      "opacity": 100
+    },
+    "slate-dark-compact-opaque": {
+      "background": "17232b",
+      "surface": "202a31",
+      "field": "202a31",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.320203839524467,
+      "sha256": "1a27351a62eab8fe670d3dee97ac77ea2fbe8b8c275c68b7165c1db64cc974ca",
+      "opacity": 100
+    },
+    "slate-dark-compact-tinted": {
+      "background": "17232b",
+      "surface": "202a31",
+      "field": "1f2931",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.469148562500022,
+      "sha256": "4fc01fffe6b058bbeb98adc9590548bba48b5efb8c19fc8d04d6496491925945",
+      "opacity": 94
+    },
+    "slate-light-compact-high": {
+      "background": "e0e9eb",
+      "surface": "ffffff",
+      "field": "ffffff",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 21.0,
+      "sha256": "9a51b558e55949f893c56c9d4679fbf6cf069bc986961b458bace787167150cb",
+      "opacity": 100
+    },
+    "slate-light-compact-opaque": {
+      "background": "e0e9eb",
+      "surface": "f6f8f8",
+      "field": "f6f8f8",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.033020063231737,
+      "sha256": "ae6488a223835d1dfb8bf50729989a03bd58b74f7d320e3ccf8baf3736d50bdb",
+      "opacity": 100
+    },
+    "slate-light-compact-tinted": {
+      "background": "e0e9eb",
+      "surface": "f6f8f8",
+      "field": "f5f8f8",
+      "size": [
+        287,
+        324
+      ],
+      "contrast": 12.010988779386091,
+      "sha256": "c59a13d0d0faea55b3c28a823ec4414a01216fbc2dcec579d49926a4640e86a4",
+      "opacity": 94
+    }
+  },
+  "orca": [
+    "Applications push button.",
+    "1 push button.",
+    "2 push button.",
+    "1 push button.",
+    "Applications push button."
+  ]
+}

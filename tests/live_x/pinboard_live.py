@@ -10,7 +10,7 @@ files are controlled. Cells locates targets, while X properties, propagated
 SHAPE, root bindings, actual Form callbacks and committed state bytes establish
 behavior. No native response or worker result is manufactured. --native-only
 is the scoped server contract; --shape-unavailable uses an owned Xvfb server.
-Execution belongs to the lead, including native/BSD and screenshot acceptance.
+Execution belongs to the lead, including Linux execution and screenshot acceptance.
 """
 import argparse
 import base64
@@ -1024,7 +1024,7 @@ def run(args, profile, run_root):
             evidence['native_keyboard'] = dict(open_event=event, cancelled_cells=snapshot)
             # A native Button3 implicit grab must be relinquished before the
             # owner asks the core to acquire a real menu grab. Keep the button
-            # down across the handoff, including on caller-owned BSD displays.
+            # down across the handoff, including on caller-owned displays.
             pin = next(c for c in snapshot[2] if c['visible'])
             committed_shapes = {str(w): oracle.rectangles(w)
                 for w in (canvas, canvas_frame)}

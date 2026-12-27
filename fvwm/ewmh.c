@@ -32,8 +32,6 @@
  *
  * _NET_WM_STATE_DEMANDS_ATTENTION state
  *
- * _NET_WM_STRUT_PARTIAL      should be implemented
- *
  * _NET_WM_USER_TIME  can be used to decide if we give the focus to a newly
  *                    mapped window
  *
@@ -57,6 +55,7 @@
 #include "ewmh_atom_index.h"
 #include "ewmh_desktop_policy.h"
 #include "ewmh_workarea_policy.h"
+#include "ewmh_fullscreen_policy.h"
 
 #include <stdio.h>
 #include <stdarg.h>
@@ -70,6 +69,7 @@
 #include "fvwm.h"
 
 #include "execcontext.h"
+#include "events.h"
 #include "functions.h"
 #include "commands.h"
 #include "misc.h"
@@ -127,6 +127,8 @@ ewmh_atom ewmh_atom_client_win[] =
 	ENTRY("_NET_MOVERESIZE_WINDOW", XA_WINDOW,   ewmh_MoveResizeWindow),
 	ENTRY("_NET_RESTACK_WINDOW",    XA_WINDOW,   ewmh_RestackWindow),
 	ENTRY("_NET_WM_DESKTOP",        XA_CARDINAL, ewmh_WMDesktop),
+	ENTRY("_NET_WM_FULLSCREEN_MONITORS", XA_CARDINAL,
+		ewmh_fullscreen_monitors),
 	ENTRY("_NET_WM_MOVERESIZE",     XA_WINDOW,   ewmh_MoveResize),
 	ENTRY("_NET_WM_STATE",          XA_ATOM,     ewmh_WMState),
 	{NULL,0,0,0}
@@ -223,6 +225,7 @@ ewmh_atom ewmh_atom_property_notify[] =
 	ENTRY("_NET_WM_ICON_NAME",     None,        EWMH_WMIconName),
 	ENTRY("_NET_WM_NAME",          None,        EWMH_WMName),
 	ENTRY("_NET_WM_STRUT",         XA_CARDINAL, ewmh_WMStrut),
+	ENTRY("_NET_WM_STRUT_PARTIAL", XA_CARDINAL, ewmh_WMStrut),
 	{NULL,0,0,0}
 };
 
@@ -593,10 +596,19 @@ void EWMH_SetCurrentDesktop(struct monitor *m)
 	return;
 }
 
-/* Legacy full-edge struts use root coordinates. Retain the existing sticky
- * page selection and publishing monitor's base policy; monitor/root authority
- * and partial-strut adoption have separate owners. Desk-local panels reserve
- * only their own desktop; sticky-across-desks panels reserve every desktop. */
+/* Revalidate against the current root after RandR changes. Keep the
+ * admitted spans so reattaching the same output restores the reservation. */
+static void partial_record(const FvwmWindow *fw, uint32_t values[12])
+{
+	values[0] = fw->strut.left;
+	values[1] = fw->strut.right;
+	values[2] = fw->strut.top;
+	values[3] = fw->strut.bottom;
+	memcpy(values + 4, fw->strut_spans, sizeof(fw->strut_spans));
+}
+
+/* The root has one rectangle per desktop. Conservatively reserve the
+ * entire edge there, but project onto individual monitors below. */
 static void merge_root_strut(long edges[4], const ewmh_strut *strut)
 {
 	edges[0] = max(edges[0], strut->left);
@@ -622,6 +634,14 @@ static void desktop_workareas(struct monitor *m, unsigned count,
 		if (DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
 		    !IS_STICKY_ACROSS_PAGES(fw))
 			continue;
+		if (fw->partial_strut)
+		{
+			uint32_t values[12];
+
+			partial_record(fw, values);
+			if (!fvwm_ewmh_partial_valid(values, width, height))
+				continue;
+		}
 		if (IS_STICKY_ACROSS_DESKS(fw))
 			merge_root_strut(common, &fw->dyn_strut);
 		else if (fw->Desk >= 0 && (unsigned)fw->Desk < count)
@@ -752,6 +772,8 @@ void EWMH_SetWMDesktop(FvwmWindow *fw)
 		FW_W(fw), "_NET_WM_DESKTOP", EWMH_ATOM_LIST_CLIENT_WIN,
 		(unsigned char *)&desk, 1);
 
+	if (fw->partial_strut)
+		EWMH_UpdateAllWorkAreas();
 	if (fw->dyn_strut.left || fw->dyn_strut.right ||
 	    fw->dyn_strut.top || fw->dyn_strut.bottom)
 		ewmh_SetWorkArea(m);
@@ -1006,12 +1028,32 @@ static void update_work_area(struct monitor *m, Bool update_static,
 	 * validation results. No callbacks/publication occur in this walk. */
 	for (fw = Scr.FvwmRoot.next; fw != NULL; fw = fw->next)
 	{
-		if (fw->m != m || DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
+		if (DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
 		    !IS_STICKY_ACROSS_PAGES(fw))
 			continue;
-		if (update_static)
+		if (fw->partial_strut)
+		{
+			struct monitor *root = monitor_get_global();
+			uint32_t values[12], edges[4];
+			ewmh_strut local;
+
+			if (!root || !root->si)
+				continue;
+			partial_record(fw, values);
+			fvwm_ewmh_partial_edges(values, root->si->w, root->si->h,
+				m->si->x, m->si->y, m->si->w, m->si->h, edges);
+			local = (ewmh_strut){edges[0], edges[1], edges[2], edges[3]};
+			if (update_static)
+				merge_work_area_strut(areas, &local);
+			if (update_dynamic && (fw->dyn_strut.left ||
+			    fw->dyn_strut.right || fw->dyn_strut.top ||
+			    fw->dyn_strut.bottom))
+				merge_work_area_strut(areas + 1, &local);
+			continue;
+		}
+		if (fw->m == m && update_static)
 			merge_work_area_strut(areas, &fw->strut);
-		if (update_dynamic)
+		if (fw->m == m && update_dynamic)
 			merge_work_area_strut(areas + 1, &fw->dyn_strut);
 	}
 	for (unsigned i = 0; i < 2; i++)
@@ -1057,6 +1099,17 @@ void ewmh_HandleDynamicWorkArea(struct monitor *m)
 void EWMH_UpdateWorkArea(struct monitor *m)
 {
 	update_work_area(m, True, True);
+}
+
+void EWMH_UpdateAllWorkAreas(void)
+{
+	struct monitor *m;
+
+	RB_FOREACH(m, monitors, &monitor_q)
+	{
+		if (!(m->flags & MONITOR_DISABLED) && m->Desktops && m->si)
+			EWMH_UpdateWorkArea(m);
+	}
 }
 
 void EWMH_GetWorkAreaIntersection(
@@ -1768,6 +1821,9 @@ static void ewmh_check_wm_pid(FvwmWindow *fw)
 void EWMH_WindowInit(FvwmWindow *fw)
 {
 	EWMH_DLOG("Init window 0x%lx", FW_W(fw));
+	fw->fullscreen.target_epoch = 0;
+	ewmh_DeleteProperty(FW_W(fw), "_NET_WM_FULLSCREEN_MONITORS",
+		EWMH_ATOM_LIST_CLIENT_WIN);
 	EWMH_SetWMState(fw, False);
 	EWMH_SetWMDesktop(fw);
 	EWMH_SetAllowedActions(fw);
@@ -1793,6 +1849,12 @@ void EWMH_WindowInit(FvwmWindow *fw)
 /* unmap or reparent: restore state */
 void EWMH_RestoreInitialStates(FvwmWindow *fw, int event_type)
 {
+	if (fw->fullscreen.target_epoch)
+	{
+		fw->fullscreen.target_epoch = 0;
+		ewmh_DeleteProperty(FW_W(fw), "_NET_WM_FULLSCREEN_MONITORS",
+			EWMH_ATOM_LIST_CLIENT_WIN);
+	}
 	EWMH_SetWMState(fw, True);
 	if (HAS_EWMH_INIT_WM_DESKTOP(fw) == EWMH_STATE_HAS_HINT)
 	{
@@ -1983,25 +2045,86 @@ void EWMH_ExitStuff(void)
 	return;
 }
 
+static Bool fullscreen_allowed(FvwmWindow *fw)
+{
+	return is_function_allowed(
+			F_MAXIMIZE, NULL, fw, RQORIG_PROGRAM_US, False) &&
+		is_function_allowed(F_MOVE, NULL, fw, RQORIG_PROGRAM_US, False) &&
+		is_function_allowed(F_RESIZE, NULL, fw, RQORIG_PROGRAM_US, True);
+}
+
+/* Retargeting changes only the maximized geometry. Do not repeat the
+ * entry path, which owns the saved maximized, shade and layer state. */
+static void fullscreen_resize(FvwmWindow *fw)
+{
+	const monitor_topology_snapshot *snapshot = FScreenGetTopologySnapshot();
+	rectangle scr_g;
+	size_borders b;
+	int page_x, page_y;
+	char cmd[128];
+
+	if (!fw->m)
+		update_fvwm_monitor(fw);
+	if (!fw->m || !fw->m->si)
+		return;
+	if (fw->fullscreen.target_epoch && snapshot &&
+	    fw->fullscreen.target_epoch == snapshot->epoch)
+		scr_g = fw->fullscreen.target;
+	else
+		scr_g = (rectangle){fw->m->si->x, fw->m->si->y,
+			fw->m->si->w, fw->m->si->h};
+	get_window_borders(fw, &b);
+	get_page_offset_check_visible(&page_x, &page_y, fw);
+	snprintf(cmd, sizeof(cmd),
+		"ResizeMoveMaximize %dp %dp +%dp +%dp ewmhiwa",
+		scr_g.width, scr_g.height,
+		scr_g.x - b.top_left.width + page_x,
+		scr_g.y - b.top_left.height + page_y);
+	SET_DISABLE_CONSTRAIN_SIZE_FULLSCREEN(fw, 1);
+	execute_function_override_window(NULL, NULL, cmd, NULL, 0, fw);
+	SET_DISABLE_CONSTRAIN_SIZE_FULLSCREEN(fw, 0);
+}
+
+int ewmh_fullscreen_monitors(
+	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
+{
+	const monitor_topology_snapshot *snapshot = FScreenGetTopologySnapshot();
+	int target[4];
+
+	if (!fw || !ev || ev->xclient.window != FW_W(fw) ||
+	    ev->xclient.format != 32 || events_topology_pending() ||
+	    !fullscreen_allowed(fw) ||
+	    !fvwm_ewmh_fullscreen_rect(snapshot, ev->xclient.data.l,
+		monitor_get_all_widths(), monitor_get_all_heights(), target))
+		return 0;
+	fw->fullscreen.target = (rectangle){
+		target[0], target[1], target[2], target[3]};
+	fw->fullscreen.target_epoch = snapshot->epoch;
+	ewmh_ChangeProperty(FW_W(fw), "_NET_WM_FULLSCREEN_MONITORS",
+		EWMH_ATOM_LIST_CLIENT_WIN, (unsigned char *)ev->xclient.data.l, 4);
+	if (IS_EWMH_FULLSCREEN(fw))
+		fullscreen_resize(fw);
+	return 0;
+}
+
+void EWMH_RefreshFullscreen(FvwmWindow *fw)
+{
+	const monitor_topology_snapshot *snapshot = FScreenGetTopologySnapshot();
+
+	if (!fw->fullscreen.target_epoch ||
+	    (snapshot && fw->fullscreen.target_epoch == snapshot->epoch))
+		return;
+	fw->fullscreen.target_epoch = 0;
+	ewmh_DeleteProperty(FW_W(fw), "_NET_WM_FULLSCREEN_MONITORS",
+		EWMH_ATOM_LIST_CLIENT_WIN);
+	if (IS_EWMH_FULLSCREEN(fw))
+		fullscreen_resize(fw);
+}
+
 void EWMH_fullscreen(FvwmWindow *fw)
 {
-	rectangle scr_g = {0};
-	size_borders b;
-	int page_x;
-	int page_y;
-	char cmd[128] = "\0";
-
-	/* maximize with ResizeMoveMaximize */
-	if (
-		!is_function_allowed(
-			F_MAXIMIZE, NULL, fw, RQORIG_PROGRAM_US, False) ||
-		!is_function_allowed(
-			F_MOVE, NULL, fw, RQORIG_PROGRAM_US, False) ||
-		!is_function_allowed(
-			F_RESIZE, NULL, fw, RQORIG_PROGRAM_US, True))
-	{
+	if (!fullscreen_allowed(fw))
 		return;
-	}
 
 	fw->fullscreen.was_maximized = 0;
 	fw->fullscreen.is_shaded = 0;
@@ -2030,24 +2153,6 @@ void EWMH_fullscreen(FvwmWindow *fw)
 	}
 	SET_EWMH_FULLSCREEN(fw,True);
 	apply_decor_change(fw);
-	if (fw->m == NULL)
-	{
-		update_fvwm_monitor(fw);
-	}
-	get_window_borders(fw, &b);
-	if (fw->m != NULL && fw->m->si != NULL)
-	{
-		scr_g.x = fw->m->si->x;
-		scr_g.y = fw->m->si->y;
-		scr_g.width = fw->m->si->w;
-		scr_g.height = fw->m->si->h;
-		get_page_offset_check_visible(&page_x, &page_y, fw);
-		snprintf(cmd, sizeof(cmd),
-			"ResizeMoveMaximize %dp %dp +%dp +%dp ewmhiwa",
-			scr_g.width, scr_g.height,
-			scr_g.x - b.top_left.width + page_x,
-			scr_g.y - b.top_left.height + page_y);
-	}
 	if (DO_EWMH_USE_STACKING_HINTS(fw))
 	{
 		int sl = fw->ewmh_normal_layer;
@@ -2062,12 +2167,7 @@ void EWMH_fullscreen(FvwmWindow *fw)
 			fw->ewmh_normal_layer = sl;
 		}
 	}
-	if (cmd[0] != 0)
-	{
-		SET_DISABLE_CONSTRAIN_SIZE_FULLSCREEN(fw, 1);
-		execute_function_override_window(NULL, NULL, cmd, NULL, 0, fw);
-		SET_DISABLE_CONSTRAIN_SIZE_FULLSCREEN(fw, 0);
-	}
+	fullscreen_resize(fw);
 
 	return;
 }

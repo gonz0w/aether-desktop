@@ -172,7 +172,9 @@ def run(args):
                 '--action', 'Third configured action=' + str(opener),
                 '--action', 'Fourth configured action=' + str(opener)], 'browser.log', env)
             action_count = 4
-            expected_children = 23 + action_count
+            # Include Details, Jobs and both application choosers.
+            browser_children = 27
+            expected_children = browser_children + action_count
             client, pointer = Client(display), None
             pointer = Pointer(client)
             x, d = client.x, client.display
@@ -488,6 +490,113 @@ def run(args):
                 assert command.returncode == 0, command
                 assert json.loads(command.stdout)['reply']['result']['providers'][0]['provider'] == provider
             evidence['file_provider_discovery_and_pages'] = True
+            # Typed requests use the same isolated worker, but acknowledge
+            # admission separately from observed completion. Polling does not
+            # consume native ready records or change the operation identity.
+            def work_request(operation, values):
+                state = rpc(provider=provider, scope='state')['result']
+                reply = rpc(method='action', controlled=True, provider=provider,
+                    generation=state['generation'], operation=operation, values=values)
+                assert reply['status'] == 'ok' and reply['result']['applied'], reply
+                result = reply['result']; work = result['work']
+                assert work['status'] == 'accepted' and result['busy'], result
+                render_state(1)
+                return work['id']
+
+            def work_done(ticket, want):
+                deadline = time.monotonic() + 15
+                while time.monotonic() < deadline:
+                    current = rpc(provider=provider, scope='state')['result']
+                    assert current['work']['id'] == ticket, current
+                    if not current['busy']:
+                        assert current['work']['status'] == want, current
+                        return current
+                    time.sleep(0.02)
+                raise AssertionError('typed work did not finish')
+
+            def worker_recovery():
+                nonlocal control_connection, window
+
+                def refuse_cancel(generation, target, code, writable=True):
+                    denied = rpc(method='action', controlled=writable, provider=provider,
+                        generation=generation, operation='cancel', values={'id': target})
+                    assert denied['error']['code'] == code, denied
+
+                before = rpc(provider=provider, scope='state')['result']
+                ticket = work_request('navigate', {'mode':'path',
+                    'path_bytes':base64.b64encode(os.fsencode(blocked)).decode()})
+                # Drop the admitting socket while the FIFO keeps the worker
+                # busy. Rediscover on a fresh connection without resubmitting.
+                control_connection.close()
+                control_connection = Connection(endpoint)
+                control_connection.socket.settimeout(15)
+                control_connection.record()
+                providers = rpc(controlled=True)['result']['providers']
+                assert [p['provider'] for p in providers] == [provider], providers
+                busy = rpc(controlled=True, provider=provider, scope='state')['result']
+                assert busy['provider'] == provider and busy['busy'], busy
+                assert busy['operation_retention'] == 'latest_accepted', busy
+                assert busy['work'] == dict(id=ticket, operation='navigate', status='accepted'), busy
+                generation = busy['generation']
+                refuse_cancel(generation, ticket, 'read_only', writable=False)
+                refuse_cancel(before['generation'], ticket, 'stale_generation')
+                other = ('1' if ticket[0] == '0' else '0') + ticket[1:]
+                refuse_cancel(generation, other, 'operation_unavailable')
+                denied = rpc(method='action', controlled=True, provider=provider,
+                    generation=generation, operation='refresh', values={})
+                assert denied['error']['code'] == 'busy', denied
+                connection.echo('core-responsive-during-typed-worker')
+                current = rpc(provider=provider, scope='state')['result']
+                assert current['busy'] and current['work'] == busy['work'], current
+                cancelled = rpc(method='action', controlled=True, provider=provider,
+                    generation=current['generation'], operation='cancel', values={'id':ticket})['result']
+                render_state(1)
+                assert cancelled['work']['id'] == ticket and cancelled['busy'], cancelled
+                assert cancelled['work']['status'] == 'cancelling', cancelled
+                window = ready(window)
+                stopped = work_done(ticket, 'cancelled')
+                capture('file-browser-ipc-cancelled.png')
+                assert stopped['path_bytes'] == before['path_bytes'], stopped
+                assert not stopped['availability']['ready'], stopped
+                refuse_cancel(stopped['generation'], ticket, 'not_cancellable')
+                denied = rpc(method='action', controlled=True, provider=provider,
+                    generation=stopped['generation'], operation='custom', values={'index':0})
+                assert denied['error']['code'] == 'not_ready', denied
+                retained = rpc(provider=provider, scope='state')['result']
+                assert retained['work'] == stopped['work'], retained
+                replacement = work_request('refresh', {})
+                window = ready(window)
+                fresh = work_done(replacement, 'loaded')
+                assert fresh['availability']['ready'] and replacement != ticket, fresh
+                refuse_cancel(fresh['generation'], ticket, 'operation_unavailable')
+                assert rpc(provider=provider, scope='state')['result']['work'] == fresh['work']
+                evidence['cancelled_work_refuses_effect_until_refresh'] = True
+                evidence['worker_recovery'] = dict(provider=provider,
+                    recovered=busy['work'], terminal=stopped['work'], replacement=fresh['work'],
+                    read_only_refused=True, stale_generation_refused=True,
+                    unknown_id_refused=True, terminal_cancel_refused=True,
+                    old_id_retired=True, previous_path_preserved=True)
+
+            def verify_retirement():
+                wait_for_predicate('browser provider retired',
+                    lambda: rpc()['result']['providers'] == [],
+                    time.monotonic() + 5, process=core)
+                retired = rpc(provider=provider, scope='state')
+                assert retired['error']['code'] == 'provider_unavailable', retired
+                evidence['worker_recovery']['provider_retired'] = True
+
+            if args.worker_recovery_only:
+                worker_recovery()
+                key(window, b'Escape')
+                callback()
+                wait_for_predicate('browser exit', lambda: app.poll() is not None,
+                    time.monotonic() + 5, process=core)
+                assert app.poll() == 0 and not report.exists()
+                verify_retirement()
+                evidence.update(status='passed', scope='file worker recovery only',
+                    screenshots=['file-browser-ipc-cancelled.png'])
+                return
+
             # A horizontally scrolled text field must reset its viewport when
             # traversing through the list back to that field.
             for _ in range(100): key(window,b'x')
@@ -836,30 +945,6 @@ def run(args):
             watch_state('off')
             evidence['watch_native_refresh_loss_manual_recovery'] = True
             evidence['watch_preserves_input_selection_and_windows'] = True
-            # Typed requests use the same isolated worker, but acknowledge
-            # admission separately from observed completion. Polling does not
-            # consume native ready records or change the operation identity.
-            def work_request(operation, values):
-                state = rpc(provider=provider, scope='state')['result']
-                reply = rpc(method='action', controlled=True, provider=provider,
-                    generation=state['generation'], operation=operation, values=values)
-                assert reply['status'] == 'ok' and reply['result']['applied'], reply
-                result = reply['result']; work = result['work']
-                assert work['status'] == 'accepted' and result['busy'], result
-                render_state(1)
-                return work['id']
-
-            def work_done(ticket, want):
-                deadline = time.monotonic() + 15
-                while time.monotonic() < deadline:
-                    current = rpc(provider=provider, scope='state')['result']
-                    assert current['work']['id'] == ticket, current
-                    if not current['busy']:
-                        assert current['work']['status'] == want, current
-                        return current
-                    time.sleep(0.02)
-                raise AssertionError('typed work did not finish')
-
             # Stale identity is refused in the worker after admission.
             ticket = work_request('navigate', {'mode':'item','id':named[b'00-folder']})
             window = ready(window)
@@ -870,30 +955,7 @@ def run(args):
             window = ready(window); work_done(ticket, 'loaded')
             ticket = work_request('refresh', {})
             window = ready(window); work_done(ticket, 'loaded')
-            ticket = work_request('navigate', {'mode':'path',
-                'path_bytes':base64.b64encode(os.fsencode(blocked)).decode()})
-            busy_state = rpc(provider=provider, scope='state')['result']
-            denied = rpc(method='action', controlled=True, provider=provider,
-                generation=busy_state['generation'], operation='refresh', values={})
-            assert denied['error']['code'] == 'busy', denied
-            connection.echo('core-responsive-during-typed-worker')
-            current = rpc(provider=provider, scope='state')['result']
-            cancelled = rpc(method='action', controlled=True, provider=provider,
-                generation=current['generation'], operation='cancel', values={'id':ticket})['result']
-            render_state(1)
-            assert cancelled['work']['status'] == 'cancelling' and cancelled['busy'], cancelled
-            window = ready(window); work_done(ticket, 'cancelled')
-            capture('file-browser-ipc-cancelled.png')
-            # Cancelled work also leaves last-good data unavailable to effects.
-            state = rpc(provider=provider, scope='state')['result']
-            assert not state['availability']['ready'], state
-            denied = rpc(method='action', controlled=True, provider=provider,
-                generation=state['generation'], operation='custom', values={'index':0})
-            assert denied['error']['code'] == 'not_ready', denied
-            ticket = work_request('refresh', {})
-            window = ready(window)
-            assert work_done(ticket, 'loaded')['availability']['ready']
-            evidence['cancelled_work_refuses_effect_until_refresh'] = True
+            worker_recovery()
             # Configured programs stay local; a client supplies only an index.
             apply_control('selection', {'mode':'replace','ids':[named[b'file-00']]})
             report.unlink(missing_ok=True)
@@ -1001,12 +1063,13 @@ def run(args):
             key(window,b'Escape');callback()
             wait_for_predicate('browser exit',lambda:app.poll() is not None,time.monotonic()+5)
             assert app.poll()==0
+            verify_retirement()
             retired_instances.add(seen_alias.split('-')[1])
             # Exercise the maximum row count and highest bitmap bit through real
             # Form parsing, drawing and MFL callback transport (under 1000 bytes).
             large=runtime.root/'large';large.mkdir()
             for i in range(4096):(large/('entry-%04d'%i)).touch()
-            expected_children = 23
+            expected_children = browser_children
             app=runtime.start('large-browser',[str(args.browser),'--socket',str(endpoint),'--view','grid','--reveal',str(large/'entry-4095')],'large-browser.log',env)
             window=ready();capture('file-browser-4096-grid.png')
             large_frame=(window,sorted(children(window)))
@@ -1232,4 +1295,6 @@ if __name__ == '__main__':
     parser.add_argument('--theme', choices=('fixture', 'slate-dark', 'dune-light',
                         'classic-large'), default='fixture')
     parser.add_argument('--command-client', type=Path)
+    parser.add_argument('--worker-recovery-only', action='store_true',
+        help='Exercise disconnect, guarded cancellation, retention and retirement')
     run(parser.parse_args())

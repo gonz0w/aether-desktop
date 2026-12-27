@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"testing"
 )
@@ -58,25 +57,23 @@ func TestLocatePublishesAllTargetsOrNone(t *testing.T) {
 			t.Fatal("partial or invalid reveal", s, selected, err)
 		}
 	}
-	if runtime.GOOS != "darwin" {
-		raw := []byte(filepath.Join(root, "raw-"))
-		raw = append(raw, 0xff)
-		if err := os.WriteFile(string(raw), nil, 0600); err != nil {
-			t.Fatal(err)
+	raw := []byte(filepath.Join(root, "raw-"))
+	raw = append(raw, 0xff)
+	if err := os.WriteFile(string(raw), nil, 0600); err != nil {
+		t.Fatal(err)
+	}
+	s, selected, err := Locate([][]byte{raw}, false)
+	if err != nil || len(selected) != 1 {
+		t.Fatal(err)
+	}
+	found := false
+	for _, item := range s.Items {
+		if item.ID == selected[0] && bytes.Equal(item.Name, []byte{'r', 'a', 'w', '-', 0xff}) {
+			found = true
 		}
-		s, selected, err := Locate([][]byte{raw}, false)
-		if err != nil || len(selected) != 1 {
-			t.Fatal(err)
-		}
-		found := false
-		for _, item := range s.Items {
-			if item.ID == selected[0] && bytes.Equal(item.Name, []byte{'r', 'a', 'w', '-', 0xff}) {
-				found = true
-			}
-		}
-		if !found {
-			t.Fatal("non-UTF8 target normalized")
-		}
+	}
+	if !found {
+		t.Fatal("non-UTF8 target normalized")
 	}
 }
 

@@ -50,6 +50,7 @@
 #include "stack.h"
 #include "icons.h"
 #include "virtual.h"
+#include "workspace_placement.h"
 #include "libs/monitor_types.h"
 /* ---------------------------- local definitions -------------------------- */
 
@@ -89,7 +90,7 @@ static void init_style(
 
 static void apply_window_updates(
 	FvwmWindow *t, update_win *flags, window_style *pstyle,
-	FvwmWindow *focus_w)
+	FvwmWindow *focus_w, bool scale_only)
 {
 	FvwmWindow old_t;
 	short buttons;
@@ -106,8 +107,11 @@ static void apply_window_updates(
 	/* TA:  2010-07-28:  Conditionally update window states if they're
 	 * present -- i.e., we're preserving states set via Windowstyle.
 	 */
-	CLEAR_USER_STATES(t, S_USER_STATES(SCM(*pstyle)));
-	SET_USER_STATES(t, S_USER_STATES(SCF(*pstyle)));
+	if (!scale_only)
+	{
+		CLEAR_USER_STATES(t, S_USER_STATES(SCM(*pstyle)));
+		SET_USER_STATES(t, S_USER_STATES(SCF(*pstyle)));
+	}
 
 	if (flags->do_setup_focus_policy)
 	{
@@ -280,7 +284,9 @@ static void apply_window_updates(
 
 		if (IS_MAXIMIZED(t))
 		{
-			if (flags->do_redecorate)
+			/* A scale-only refresh changes the space inside a
+			 * maximized frame, never the chosen output bounds. */
+			if (flags->do_redecorate && !scale_only)
 			{
 				int off_x = old_t.g.normal.x - old_t.g.max.x;
 				int off_y = old_t.g.normal.y - old_t.g.max.y;
@@ -536,7 +542,10 @@ static void apply_window_updates(
 	{
 		struct monitor *m = t->m ? t->m : monitor_get_current();
 
-		EWMH_UpdateWorkArea(m);
+		if (t->partial_strut)
+			EWMH_UpdateAllWorkAreas();
+		else
+			EWMH_UpdateWorkArea(m);
 		ewmh_SetWorkArea(m);
 	}
 	if (flags->do_update_ewmh_stacking_hints)
@@ -673,9 +682,75 @@ void apply_decor_change(FvwmWindow *fw)
 	memset(&flags, 0, sizeof(flags));
 	flags.do_redecorate = True;
 	flags.do_update_window_font_height = True;
-	apply_window_updates(fw, &flags, &style, get_focus_window());
+	apply_window_updates(fw, &flags, &style, get_focus_window(), false);
 
 	return;
+}
+
+/* Rebind only the affected owner. The normal decoration update keeps
+ * client pixels and gravity while replacing scale-keyed font leases. */
+void apply_monitor_scale_change(FvwmWindow *fw)
+{
+	window_style style;
+	update_win flags = {0};
+
+	lookup_style(fw, &style);
+	flags.do_update_window_font = True;
+	flags.do_update_icon_font = True;
+	flags.do_update_mini_icon = True;
+	flags.do_update_icon = True;
+	apply_window_updates(fw, &flags, &style, get_focus_window(), true);
+	/* A later crossing must start from the current normal client pixels,
+	 * even if the displayed geometry is maximized or shaded. */
+	if (fw->m && fw->logical_client_valid)
+	{
+		size_borders borders;
+		monitor_scale_factor factor = fw->m->effective_scale.factor;
+
+		get_window_borders(fw, &borders);
+		fw->logical_client_valid =
+			monitor_scale_remove(
+				fw->g.normal.width - borders.total_size.width,
+				factor, &fw->logical_client.width) ==
+				MONITOR_SCALE_CONVERSION_OK &&
+			monitor_scale_remove(
+				fw->g.normal.height - borders.total_size.height,
+				factor, &fw->logical_client.height) ==
+				MONITOR_SCALE_CONVERSION_OK;
+	}
+	fw->last_transition_quarters = 0;
+}
+
+/* Keep saved windows on other virtual pages there. Only a window on
+ * the departing output needs a new visible origin. */
+static void recover_output_geometry(FvwmWindow *fw, rectangle *frame,
+	geometry_transition_kind kind)
+{
+	const struct screen_info *old = fw->m_prev->si;
+	const struct screen_info *dest = fw->m->si;
+	rectangle source = {old->x, old->y, old->w, old->h};
+	rectangle area = {dest->x, dest->y, dest->w, dest->h};
+	rectangle normal;
+
+	if (kind == GEOMETRY_TRANSITION_NORMAL)
+	{
+		if (fvwmrect_do_rectangles_intersect(frame, &source))
+			workspace_fit_frame(frame, area);
+		return;
+	}
+	get_relative_geometry(fw, &normal, &fw->g.normal);
+	if (fvwmrect_do_rectangles_intersect(&normal, &source))
+	{
+		workspace_fit_frame(&normal, area);
+		get_absolute_geometry(fw, &fw->g.normal, &normal);
+	}
+	if (kind == GEOMETRY_TRANSITION_FULLSCREEN &&
+	    fw->fullscreen.was_maximized)
+	{
+		EWMH_GetWorkAreaIntersection(fw->m, &area.x, &area.y,
+			&area.width, &area.height, EWMH_MAXIMIZE_MODE(fw));
+		get_absolute_geometry(fw, &fw->fullscreen.g.max, &area);
+	}
 }
 
 /* Update which monitor a window is on. */
@@ -860,7 +935,13 @@ out:
 			hints.base_height = fw->hints.base_height;
 			hints.win_gravity = fw->hints.win_gravity;
 
-			if ((kind == GEOMETRY_TRANSITION_MAXIMIZED ||
+			/* A span can change the owning monitor while the resize
+			 * is in progress. Preserve the accepted root rectangle. */
+			if (kind == GEOMETRY_TRANSITION_FULLSCREEN && snapshot &&
+			    fw->fullscreen.target_epoch &&
+			    fw->fullscreen.target_epoch == snapshot->epoch)
+				dest_frame = fw->fullscreen.target;
+			else if ((kind == GEOMETRY_TRANSITION_MAXIMIZED ||
 			     kind == GEOMETRY_TRANSITION_FULLSCREEN) &&
 			    fw->m->si != NULL)
 			{
@@ -899,6 +980,9 @@ out:
 			    plan_status !=
 			    GEOMETRY_TRANSITION_INVALID_ARGUMENT)
 			{
+				if (fw->m_prev && fw->m_prev->si && fw->m->si &&
+				    (fw->m_prev->flags & MONITOR_DISABLED))
+					recover_output_geometry(fw, &dest_frame, kind);
 				/* Arm before frame setup can send a ConfigureNotify.
 				 * Unshade must retain the same logical source too. */
 				fw->last_wm_sent_client.width = dest_frame.width;
@@ -1013,7 +1097,7 @@ void flush_window_updates(void)
 			flags.do_update_window_grabs = True;
 		}
 		/* now apply the changes */
-		apply_window_updates(t, &flags, &style, focus_fw);
+		apply_window_updates(t, &flags, &style, focus_fw, false);
 	}
 
 	/* restore the focus; also handles the case that the previously focused

@@ -30,6 +30,7 @@ struct fmodule
 		unsigned is_cmdline_module : 1;
 		unsigned is_retired : 1;
         } xflags;
+	struct launcher_batch *launcher_batch;
 	int xreadPipe;
 	int xwritePipe;
 	/* Numeric descriptor in the child's fork-time table; not owned here. */

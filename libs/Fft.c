@@ -371,12 +371,25 @@ static void MatchFont(Display *dpy,
 			if (!template) {
 				int slant = 0, weight = 0;
 				double font_size = 0.0;
-				FcPatternGetDouble(font->pattern, FC_SIZE, 0, &font_size);
+				const char *size_key = FC_PIXEL_SIZE;
+
+				/* Match and cache at the scaled pixel size.
+				 * FftGetFontAtScale leaves points unchanged. */
+				if (FcPatternGetDouble(font->pattern,
+				    FC_PIXEL_SIZE, 0, &font_size) !=
+				    FcResultMatch ||
+				    font_size <= 0)
+				{
+					size_key = FC_SIZE;
+					FcPatternGetDouble(
+						font->pattern, size_key,
+						0, &font_size);
+				}
 				FcPatternGetInteger(font->pattern, FC_WEIGHT, 0, &weight);
 				FcPatternGetInteger(font->pattern, FC_SLANT, 0, &slant);
 				template = FcPatternBuild(
 				    NULL,
-				    FC_SIZE, FcTypeDouble, font_size,
+				    size_key, FcTypeDouble, font_size,
 				    FC_WEIGHT, FcTypeInteger, weight,
 				    FC_SLANT, FcTypeInteger, slant,
 				    NULL);

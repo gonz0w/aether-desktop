@@ -16,9 +16,7 @@ an existing private frontend runtime. The fixture overrides display, bus, home
 and XDG config/data homes with its own disposable resources. Consumer UI,
 GTK/Qt/browser effects, serial rollover and wider support gates are separate.
 Only explicitly selecting --groups direct permits omitting --frontend.
-FreeBSD/OpenBSD support only direct owned children. Bus PID plus actual Popen
-ownership/Wait and declared binary hashes are recorded without kernel-image
-claims; activation/frontend observations retain their Linux /proc requirement.
+All execution uses the Linux test host and records kernel process identities.
 """
 import argparse
 import ctypes as C
@@ -254,28 +252,14 @@ class PortalProbe:
                 assert result['pid'] == child.process.pid, (result, child.argv)
                 assert child.process.poll() is None, (result, child.argv)
             return result
-        if sys.platform != 'linux':
-            assert child is not None and child in self.children, (
-                'BSD bus owner requires this probe\'s actual owned Popen child')
         result = wait_for_predicate('actual bus owner ' + name, current,
             time.monotonic() + 8, process=child)
-        if sys.platform == 'linux':
-            exe = Path('/proc/%d/exe' % result['pid'])
-            result.update(identity=process_identity(result['pid']),
-                executable=str(exe.resolve()), executable_sha256=digest(exe))
-            if name == NAME and child is None:
-                assert result['executable_sha256'] == (
-                    digest(self.args.helper)), result
-                self.activated = result
-        else:
-            identity = child.portal_identity
-            assert identity and identity['kind'] == 'owned-spawn'
-            assert identity['child'] == result['pid']
-            assert child.process.poll() is None
-            result.update(identity=identity, declared_argv=list(child.argv),
-                executable_input=identity['executable_input'],
-                ownership_observation='owned spawn plus live bus PID',
-                kernel_image='not observed', wait_method=identity['wait_method'])
+        exe = Path('/proc/%d/exe' % result['pid'])
+        result.update(identity=process_identity(result['pid']),
+            executable=str(exe.resolve()), executable_sha256=digest(exe))
+        if name == NAME and child is None:
+            assert result['executable_sha256'] == digest(self.args.helper), result
+            self.activated = result
         self.evidence['portal']['owners'].append(result)
         return result
 
@@ -284,11 +268,7 @@ class PortalProbe:
             'portal-backend-%d' % len(self.runtime.processes),
             [self.args.helper])
         owner = self.wait_owner(NAME, self.backend)
-        if sys.platform == 'linux':
-            assert owner['executable_sha256'] == digest(self.args.helper)
-        else:
-            assert self.backend.argv == [str(self.args.helper)]
-            assert owner['executable_input']['sha256'] == digest(self.args.helper)
+        assert owner['executable_sha256'] == digest(self.args.helper)
         return owner
 
     def start_frontend(self):
@@ -646,25 +626,8 @@ def pressure_cases(probe, observer):
     owner = observer.claim()
     pid = probe.backend.process.pid
     def rss():
-        if sys.platform == 'linux':
-            status = Path('/proc/%d/status' % pid).read_text()
-            return int(re.search(r'^VmRSS:\s+(\d+) kB$', status, re.M)[1])
-        assert sys.platform.startswith(('freebsd', 'openbsd'))
-        assert probe.backend.process.poll() is None
-        argv = [shutil.which('ps'), '-o', 'rss=', '-p', str(pid)]
-        assert argv[0] is not None, 'BSD ps is unavailable'
-        result = subprocess.run(argv, capture_output=True, text=True, timeout=2)
-        assert probe.backend.process.poll() is None
-        assert result.returncode == 0, (argv, result.stderr)
-        assert len(result.stdout) <= 1024 and len(result.stderr) <= 4096
-        assert re.fullmatch(r'\s*[0-9]+\s*', result.stdout), result.stdout
-        value = int(result.stdout)
-        assert value > 0
-        probe.evidence['portal'].setdefault('rss_observations', []).append(dict(
-            argv=argv, returncode=result.returncode, stdout=result.stdout,
-            stderr=result.stderr, rss_kib=value, timeout_seconds=2,
-            ownership='backend Popen alive before and after bounded ps'))
-        return value
+        status = Path('/proc/%d/status' % pid).read_text()
+        return int(re.search(r'^VmRSS:\s+(\d+) kB$', status, re.M)[1])
     before = rss()
     os.kill(child.process.pid, signal.SIGSTOP)
     try:
@@ -721,8 +684,7 @@ def lifecycle_cases(probe, args):
 
 
 def run(args):
-    assert sys.platform == 'linux' or (
-        sys.platform.startswith(('freebsd', 'openbsd')) and args.groups == ['direct'])
+    assert sys.platform == 'linux'
     out = args.artifacts_dir
     out.mkdir(parents=True, exist_ok=False)
     source = Path(__file__).resolve().parents[2]
@@ -755,9 +717,6 @@ def run(args):
     evidence['external_tools'] = {n: dict(path=shutil.which(n),
         sha256=digest(shutil.which(n)))
         for n in ('dbus-daemon', 'dbus-send', 'dbus-monitor', 'gdbus', 'Xvfb')}
-    if sys.platform.startswith(('freebsd', 'openbsd')):
-        evidence['external_tools']['ps'] = dict(path=shutil.which('ps'),
-            sha256=digest(shutil.which('ps')))
     runtime = HarnessRuntime(prefix='fvwm-settings-portal-')
     observer = probe = None
     try:
@@ -897,15 +856,8 @@ def main():
     parser.add_argument('--disabled-helper', type=Path)
     portal_arguments(parser)
     args = parser.parse_args()
-    if sys.platform.startswith(('freebsd', 'openbsd')):
-        if args.groups != ['direct']:
-            parser.error('BSD supports only --groups direct; frontend requires Linux')
-        if args.execution_profile not in ('native-cpu', 'emulated-cpu'):
-            parser.error('BSD requires --execution-profile native-cpu or emulated-cpu')
-        if not shutil.which('ps'):
-            parser.error('unavailable required BSD ps for backend RSS observations')
-    elif sys.platform != 'linux':
-        parser.error('requires a lead-owned Linux, FreeBSD or OpenBSD executor')
+    if sys.platform != 'linux':
+        parser.error('requires a lead-owned Linux executor')
     if not shutil.which('Xvfb'):
         parser.error('unavailable required actual Xvfb server')
     if len(args.groups) != len(set(args.groups)):

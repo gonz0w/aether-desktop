@@ -8,7 +8,7 @@
 
 == NAME
 
-FvwmDesktop - FVWM-X baseline appearance and desktop services
+FvwmDesktop - Aether Desktop baseline appearance and desktop services
 
 == SYNOPSIS
 
@@ -28,8 +28,19 @@ workspaces, window list, clock/calendar, status, appearance, and session
 menus. Other monitors have no reserved bar space. Monitor topology events
 rebuild the bar. Desktop workspaces are global and each has one page.
 
-The centered launcher uses native FVWM menus with arrow-key navigation,
-Enter, Escape and type-to-select. Search applications opens an input form
+The centered launcher uses native FVWM menus with type-to-select. In shipped
+menus, the selected row has an accent fill. Up and Down skip disabled rows,
+Return activates the selected item and Escape dismisses the menu.
+Press Super+Space to open the launcher. On a short screen, press End to
+select *More...* and Right to open the continuation. Repeat as needed to
+reach later entries. When discovery finds more than 20 applications, the
+launcher groups them into pages. Each page link starts with the name of its
+first application followed by an ellipsis. Select a link and press Right to
+open that page.
+During application discovery, the launcher keeps its last complete menu
+available, including *Session*. Close and reopen it to see updated entries.
+
+Search applications opens an input form
 and then shows matching applications. It is a submitted search, rather than
 a live fuzzy-search overlay. Discovery reads freedesktop desktop entries
 without python-xdg, honors user overrides, Hidden, NoDisplay, OnlyShowIn,
@@ -143,6 +154,10 @@ Font descriptions accept at most 128 UTF-8 bytes without control characters; the
 names use letters/digits/underscore/hyphen/dot and exclude dot/dot-dot alone.
 Saving syntactically valid names does not establish that a font or theme exists.
 Existing *motion* also controls the published animation preference when enabled.
+Workspace switching works without a compositor. The desktop does not provide
+coordinated workspace slides or configure an external compositor's animations.
+For immediate switches, turn off external workspace effects in that compositor
+as well as using the desktop's existing motion setting.
 
 The editor reports native publication and cursor-resource state independently.
 Use *Retry native publication* after resolving an unavailable helper, competing
@@ -165,9 +180,10 @@ are not forcibly replaced. See
 `dev-docs/verification/VERIFICATION-2026-10-31-SETTINGS-COMPLETION.md` for exact
 inputs, observations and qualification limits.
 
-New preferences load from older state schemas with off/inherit defaults. Loading
-does not rewrite the file; the next successful save uses schema 11. Existing
-personal FVWM configuration does not need a migration. For an explicit module override:
+New preferences load from older state schemas with off/inherit defaults.
+The helper keeps the original file until the next successful save.
+Existing personal FVWM configuration does not need a migration.
+For an explicit module override:
 
 ....
 *FvwmDesktop: native_settings_enabled on
@@ -342,9 +358,9 @@ The effective value includes explicit *FvwmDesktop options. Application status
 means the helper submitted its known commands to FVWM; it does not prove that
 other modules have repainted. Later personal Style or Colorset commands cannot
 be observed through this registry and are explicitly reported as unobserved.
-The helper never rewrites personal FVWM configuration. Generic saved-setting
-IPC preview remains unavailable; the native editor offers conditional preview
-of eight owned settings, as described below.
+The helper never rewrites personal FVWM configuration. The native editor and
+the settings IPC action offer conditional preview of eight owned settings, as
+described below.
 
 Wallpaper query metadata includes resolved, resolution and composition_version.
 Resolution is explicit, follow or retained. The resolved appearance can be auto:
@@ -424,6 +440,7 @@ is refused; reset group:schedule to restore both times. Reload rereads the saved
 file, validates the combined configuration and reapplies the theme.
 
 The default bar has a Tray button, disabled until tray_enabled is enabled.
+When there is room, a boxed cross marks the disabled button.
 For example:
 
 ....
@@ -487,8 +504,9 @@ The effective value and source identify the saved or module key owner;
 resolution and version 2 component_roles describe the role fallback separately.
 Launcher application means commands were submitted, not that painting was
 acknowledged; Form font changes apply at the next owned Form start.
-Standalone query-settings/inspector records remain self-contained. This avoids
-repeated diagnostics inside the bounded 16 KiB desktop settings IPC reply;
+Standalone query-settings and inspector records carry their own owner and
+generation. The typed format avoids repeated diagnostics inside the bounded
+16 KiB desktop settings IPC reply;
 expanded typed values, choices, limits and requested/unobserved tray status
 remain complete. Each tray row reports its effective value as `requested` and readiness as
 `unobserved`; a submitted request is not proof of tray ownership.
@@ -553,8 +571,8 @@ the same registry, saved/effective values, override precedence and private-file
 revision checks used by the native editor. See FvwmMFL's STRUCTURED REQUESTS
 section for the wire format, bounds and result meanings. A committed preference
 or submitted FVWM command is not completed core rendering. Helper generations
-do not observe external Style/Colorset state. Generic saved-preference preview
-remains unavailable; the separate native consumers below use core-owned leases.
+do not observe external Style/Colorset state. A settings preview can request one
+supported typed choice using a native confirmation dialog and core-owned lease.
 The `ipc-request` module message is reserved for that bounded literal-data
 transport; existing `query-settings` Echo consumers remain supported.
 
@@ -594,9 +612,11 @@ A new preview needs fresh identities and a resolved state. The active lease is
 normally 15 seconds; publication and repaint are separate outcomes.
 
 The separate `preview-opacity` command and FvwmMFL scalar `preview` operation
-remain runtime-only. Generic settings IPC reports `preview: false`; per-setting
-`native_preview` describes conditional native capability, not a generic IPC
-saved-preview action. See FvwmMFL(1) for the shared core lease.
+remain runtime-only. An FvwmMFL settings preview can start the same saved-choice
+flow, with Save or Cancel chosen in the native dialog. Generic settings IPC
+reports `preview: false`, while per-setting `native_preview` describes the
+conditional capability. The operation reports runtime, persistence and
+recovery separately. See FvwmMFL(1) for its requests and the shared core lease.
 
 == RELOAD THEME COLORS
 
@@ -805,7 +825,7 @@ reports are validated before the resident controller presents them.
 Invalid registered *FvwmDesktop settings and unknown desktop options produce a
 native notice and a stderr diagnostic during initial configuration, retained
 configuration replay and live configuration delivery. The notice uses the
-existing FvwmForm viewer (title "FVWM-X"). Initial configuration applies valid
+existing FvwmForm viewer (title "Aether Desktop"). Initial configuration applies valid
 settings through the existing override and settings-generation rules. After
 startup, newly delivered options are validated for diagnostics only: they do
 not change overrides, effective settings or terminal selection. Valid configured
@@ -953,17 +973,15 @@ format. Module queues, packets and generated menus remain bounded; child program
 do not inherit the module protocol descriptors.
 
 Linux CPU/RAM counters come from /proc, and battery/link state from /sys.
-FreeBSD and OpenBSD counters use sysctl and base utilities. RAM accounting is
-used RAM including caches on BSD, and excludes available/reclaimable RAM on
-Linux; the values are not directly comparable. Network status reports active
-interfaces, not a guarantee of Internet access. Missing sensors show as not
+Linux RAM accounting excludes available and reclaimable RAM. Network status
+reports active interfaces, not a guarantee of Internet access. Missing sensors show as not
 reported; no battery is fabricated for a desktop machine.
 
-Sound keys and menu actions use sndioctl on OpenBSD, mixer on FreeBSD, or an
-already installed amixer on Linux. If the backend is absent, the sound menu
-is disabled. Network information uses ifconfig or an existing ip command.
-Settings needing privileges remain the operating system's responsibility.
-No helper automatically invokes sudo or doas.
+Sound keys and menu actions use an already installed amixer on Linux. If the
+backend is absent, the sound menu is disabled. Aether metrics, audio and power
+integration remain pending. Settings needing privileges remain the operating
+system's responsibility.
+No helper automatically invokes sudo.
 
 In a direct/external session, native power requests retain their separate job
 identity; an audio job cannot replace them. Their existing native worker and
@@ -987,9 +1005,12 @@ A terminal is detected from xterm, uxterm, or rxvt. Set FVWM_TERMINAL or the
 terminal option for another command. Terminal tools require a compatible
 -e option; no terminal is installed automatically.
 
-Lock delegates only to an existing xlock or slock. If neither is available,
+Lock looks for xlock, then slock. An owned Linux session also checks for
+xsecurelock if both are absent. If no supported locker is available,
 the Session menu disables Lock and a keyboard request reports unavailable
 protection. No decorative lock window is presented as a security boundary.
+FVWM does not start a locker when the desktop is idle. Display blanking does
+not establish protection, and an explicit Lock request cannot confirm it.
 A portable bundled authentication locker remains separate work. Session-menu
 power off and reboot require confirmation; denied requests are reported.
 Log out requests cooperative application shutdown as described below. Restart FVWM reloads it without closing
@@ -1003,25 +1024,45 @@ Open the native metadata manager with:
 SendToModule FvwmDesktop clipboard-history
 ....
 
-The window lists at most sixteen configured history slots per page. Each row
-shows an opaque item number, representation number, encoded byte count and pin
-state. It does not show clipboard text, images, previews, source titles or
-content-derived search labels. This manager does not enable capture, start a
+The window lists at most sixteen configured history slots per page. Its slot
+range uses one-based inclusive numbers. Each row shows an opaque item number,
+the available formats, their combined encoded byte count and pin state. For
+example, a row can read `Item 101, Text + PNG + URIs, 4096 bytes, unpinned`.
+The window lists only available formats, in the order Text, PNG, URIs.
+It hides clipboard text, images, previews, source titles or content-derived
+search labels. This manager does not enable capture, start a
 history owner, restore an item to CLIPBOARD or change protection and lock policy.
 The ordinary installed session still reports capture as disabled until its
 separate integration is qualified.
 
-Use the arrow keys to focus a metadata row. F1 and F2 move to the previous and
-next pages when available. F3 pins the focused item; F4 unpins it; F8 removes
-it. These actions use the exact displayed owner epoch, item and generation,
-not the slot position or an item from a newer page. Pinning does not extend
-expiry or bypass retention budgets. F9 opens a separate clear confirmation;
+Press F6 to cycle the current page through All, Text, PNG, URIs and Pinned,
+then back to All. The window shows the active filter and matching count. An
+item with several formats matches each format it contains. Use F1 or F2 to
+inspect another page, or F5 to refresh. The active filter remains in effect.
+Press F7 to show all items on the current page. Reopening the window resets
+the filter to All.
+
+On a ready history page, press F11 for History limits. The read-only view
+shows the configured number of slots, combined encoded bytes allowed per item,
+total payload limit and maximum retention window. History is session-only
+and separate from the current clipboard selection. Pinned items
+still expire, and items added later may expire sooner. The view contains no
+payload or item actions and does not enable capture. Press Escape to return
+to the same page, filter and focused item. Press F5 from the list to refresh.
+
+Use the arrow keys to focus a metadata row. F3 pins the focused item; F4
+unpins it; F8 removes it. These actions use the exact displayed owner epoch,
+item and generation, not the slot position or an item from a newer page.
+Pinning does not extend expiry or bypass retention budgets. To clear history,
+first press F7 if the list is filtered. F9 opens a separate clear confirmation;
 press F10 to confirm that owner's history, or Escape to return without
-clearing. Escape in the main window closes the manager. F5 refreshes metadata.
+clearing. Escape in the main window closes the manager.
 
 Unavailable actions are omitted from the window. Disabled, locked,
-unknown-lock and unavailable owners remain explicit; Refresh and Close still
-work. A page can be empty even when later configured slots contain items.
+unknown-lock and unavailable owners remain explicit. While a history action
+is pending, Close remains available and Refresh returns when its outcome
+arrives. A page can be empty even when later configured slots contain items.
+An empty page with more slots shows a hint to press F2 for the next page.
 Metadata is a point-in-time observation. A stale reference, stale session or
 changed owner is refused. Press F5 to refresh before another action. Closing or
 replacing a page retires its callbacks. Failed or uncertain mutations are not
@@ -1044,13 +1085,21 @@ and independent lifetimes remain distinct. Ready is a completed observation,
 not a promise that a future call or application will succeed. Application
 launches are reported without claiming application readiness. Separate Power
 and Locker observations supplement the same five fixed inventory entries.
+If initial startup acknowledgment fails, initial power and locker discovery is
+unavailable. *Probe power* can request a fresh observation. A previously
+observed locker or explicit probe keeps its own observation. The applications
+entry reports failed launch attempts even when other independent applications
+remain running, and retains failures after the observed children exit.
 Panel and menu controls use one per-action capability projection. Visible rows
 are bounded and use an ellipsis; identical observations retain one panel and
 its callback identity.
 
 * *Refresh* (F5) obtains owner status, or reprobes the existing address when an
-  owner is already known. Use it after a stale session request. It does not
-  create a replacement bus or automatically retry an action.
+  owner is already known. If an expected owner is unavailable, use Refresh to
+  retry the observation. A direct or external login reports no session owner.
+  Refresh does not create a replacement bus or automatically retry an action.
+  If the status request is unavailable, the panel explains that applications
+  keep running.
 * *Settings* (F2) opens the four-key saved session editor. Apply (F3) saves;
   Defaults (F2) changes only its draft; Cancel leaves preferences unchanged.
 * *Test notification* (F6) sends fixed plain text to an existing server when
@@ -1058,8 +1107,9 @@ its callback identity.
   produces a local native fallback notice.
 * *Close own notice* (F7) appears after a successful send and requests closure
   only of that remembered notification. A changed bus/server owner retires it.
-* *Probe power* (F8) rediscovers the fixed power and locker providers. It sends
-  no power action and does not create a bus or activate a service.
+* *Probe power* (F8) rediscovers the fixed power and locker providers when an
+  owner observation is available. It sends no power action and does not create
+  a bus or activate a service. Without an observation, Refresh first.
 * *Lock*, *Poweroff* and *Reboot* buttons appear when their action is request-capable.
   Poweroff and Reboot open confirmation. Suspend remains unavailable.
 * *Log out...* (F3) opens confirmation and starts cooperative logout.
@@ -1090,7 +1140,7 @@ is provided. See *fvwm-session*(1) for adapter and ownership limits.
 === Power and manual lock
 
 The default *session_power=portable* selects fixed native tools. Linux uses an
-installed systemctl, otherwise shutdown; FreeBSD and OpenBSD use shutdown.
+installed systemctl, otherwise shutdown. Aether power integration is pending.
 Discovery searches conservative absolute PATH roots. Installed tools are
 request-capable with authorization unknown; discovery never issues a power
 action to test permission. Requests use the operating system's existing policy.
@@ -1122,13 +1172,20 @@ disconnect or uncertain submission. Refresh/probe and inspect the outcome before
 choosing another request. Existing configured commands and direct/external-session
 native fallback remain usable.
 
-For an owned login, the session parent starts and observes at most one fixed
-xlock/slock child. Pending/running observation refuses duplicate admission and
+For an owned login, the session parent starts and observes at most one
+locker. Pending/running observation refuses duplicate admission and
 survives FvwmDesktop or ordinary FVWM Restart. Once started, the parent does not
 terminate the locker on requester loss, request deadline, controller restart or
-WM exit. Started, running and exited describe process state only: protection
-and secure readiness remain unconfirmed. With no observed or intended owner,
+WM exit. XSecureLock can report startup through a one-time callback.
+Protection and secure readiness remain unconfirmed even after that callback.
+With no observed or intended owner,
 the controller retains its existing local locker fallback.
+
+If *Probe power* finds no replacement while an owned locker is running,
+the Session menu disables Lock after that child exits. The exit observation
+remains available. A Lock request is refused before clipboard capture is
+paused. Use *Probe power* again to discover an available provider, then
+explicitly request Lock.
 
 Coordinated suspend is unavailable. Its typed request is refused before any
 native power command or login1 Suspend method: this slice has no qualified
@@ -1253,7 +1310,7 @@ ordinary clients should request a new check instead of reusing those callbacks.
 The editor's apply-settings, defaults-settings and cancel-settings callbacks
 carry an opaque per-instance token and are generated by the helper; ordinary
 command clients should use the documented set, times, reset or reload commands.
-query-settings emits one Echo message per registered setting and a final
+query-settings emits one Echo message per setting in scope and a final
 completion message through the existing module transport. A token has 1 to 64
 letters, digits, underscores or hyphens. Replies have this form:
 
@@ -1263,10 +1320,17 @@ desktop-settings-token done
 ....
 
 Metadata includes type, default, choices or time bounds, description, group,
-owner, capability, availability and preview support. State includes saved,
-effective, source, application, generation and persistence_error. Each reply fits the
-existing core command limit. Refused operations show a native notice and leave
-the prior settings intact; this query is not the future general IPC result API.
+owner and preview support. State includes saved, effective, source,
+application, generation and persistence_error. FVWM preserves literal JSON
+strings, including variable references such as `$[desk]`.
+
+The helper checks the entire reply before sending the first record. If a
+command would exceed 1000 bytes, the record includes `"brief":true` and
+omits repeated component_roles or additional diagnostics such as capability,
+availability and resolution. Values remain intact. Use the typed *FvwmMFL*(1)
+settings query for complete diagnostics. If a record still exceeds the limit,
+the helper shows a native notice and sends no records or completion message.
+
 persistence_error reports a startup read problem that blocks saving until a
 successful reload; individual operation errors are reported by the notice.
 
@@ -1315,6 +1379,8 @@ activates the focused result. Space toggles selection, but activation always
 uses the focused row. Escape or Close returns focus through the normal FVWM
 focus policy. Activating an action disables that Form's later focus return
 before dispatch, so Form teardown cannot override the requested focus.
+If the palette or window overview reports *No matches*, clear Query and
+press F3 to restore the results.
 
 The native list reuses its windows during filtering and refresh, preserving the
 query draft and surviving row selection, focus and scroll anchors. Native type

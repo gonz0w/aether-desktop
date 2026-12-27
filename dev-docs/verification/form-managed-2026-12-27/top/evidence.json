@@ -1,0 +1,781 @@
+{
+  "status": "passed acceptance",
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "provider": "fcitx5/Hangul",
+  "style": "root (UseOnTheSpot=False)",
+  "input": "XTest press/release",
+  "mode": "form",
+  "instrumented": false,
+  "target_preload": false,
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "hide discards pending Hangul"
+    },
+    {
+      "expected": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual_hex": [
+        "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+        ""
+      ],
+      "case": "long prefix and Hangul commit"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "provider loss discards pending Hangul"
+    }
+  ],
+  "font": "xft:DejaVu Sans:pixelsize=16",
+  "fixture_sha256": "28bca8c08304b7ff21b3049b20c12e8e95699f86081b936b605a670eccc6803b",
+  "qualification": "uninstrumented committed values",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "preedit_paint": "captured for visual review",
+  "target_sha256": "019977e60c4ac8f46195498623cf3ea04d9902824953d7d501b23cb2765d5659",
+  "driver_sha256": "df6b8cd3029f91e1dbbec6c37580edaa4949cb413533ae95f960a77da2a30b80",
+  "provider_version": "5.1.19",
+  "provider_binary_sha256": "f55185cbcaa95dd9185837abe895e0f714e3992282d61f3f2ba9452ee028c38c",
+  "fvwm3_sha256": "6263f904b8f62f1fd31334d7478e54d19ce2d6c174e97df41a84a5b4fe45e50b",
+  "FvwmMFL_sha256": "b830473d2b5700c15b6b06ba4cb13c8f50adc26eafd532ede091cb256dd7b325",
+  "form_ime_managed.py_sha256": "bbf35475c17c9b27e34cf07dd62be02345ce1863a051d436e8e875176abc078f",
+  "managed": {
+    "scenes": {
+      "empty": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "pending": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "committed": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      },
+      "revised": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "before-restart": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "restarted": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      },
+      "unfocused": {
+        "client": 10485767,
+        "frame": 2097233,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      },
+      "scrolled": {
+        "client": 10485767,
+        "frame": 2097263,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "scrolled-commit": {
+        "client": 10485767,
+        "frame": 2097263,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      },
+      "before-stop": {
+        "client": 10485767,
+        "frame": 2097263,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": [
+          [
+            87,
+            229,
+            112,
+            262
+          ]
+        ]
+      },
+      "stopped": {
+        "client": 10485767,
+        "frame": 2097263,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      },
+      "fallback": {
+        "client": 10485767,
+        "frame": 2097263,
+        "bounds": [
+          80,
+          75,
+          304,
+          226
+        ],
+        "panels": []
+      }
+    },
+    "fields": {
+      "empty": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "pending": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "committed": {
+        "First": {
+          "text": "가",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      "revised": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "before-restart": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "restarted": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "unfocused": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "scrolled": {
+        "First": {
+          "text": "abcdefghijklmnopqrstuvwx",
+          "caret": 24,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "scrolled-commit": {
+        "First": {
+          "text": "abcdefghijklmnopqrstuvwx가",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      "before-stop": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "stopped": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      "fallback": {
+        "First": {
+          "text": "z",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      }
+    },
+    "values": [
+      {
+        "First": {
+          "text": "a",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "가",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "가",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        },
+        "Second": {
+          "text": "가",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "ㄱ",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      {
+        "First": {
+          "text": "z",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "z",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "z",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      },
+      {
+        "First": {
+          "text": "abcdefghijklmnopqrstuvwx가",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      {
+        "First": {
+          "text": "z",
+          "caret": 1,
+          "focused": true
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        }
+      }
+    ],
+    "transitions": {
+      "keyboard": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      },
+      "pointer": {
+        "First": {
+          "text": "",
+          "caret": 0,
+          "focused": false
+        },
+        "Second": {
+          "text": "",
+          "caret": 0,
+          "focused": true
+        }
+      }
+    },
+    "focus_sink": 2097178,
+    "position": "Position 80 75"
+  },
+  "ownership": {
+    "launched_pid": 9010,
+    "executable": "/usr/bin/fcitx5",
+    "ready_pid": 9010,
+    "selection": 6291457,
+    "before_stop_pid": 9010,
+    "after_stop_pid": null,
+    "after_stop_selection": 0
+  },
+  "current_case": "provider loss discards pending Hangul",
+  "provider_active": {
+    "status": "2",
+    "engine": "hangul"
+  },
+  "panel_font": "Sans 12",
+  "preedit_frames": {
+    "empty": {
+      "sha256": "84021a3a73a71ce9c2668d032bd7899d8b8280c381119fc82bdc1e32e96bbaf0",
+      "selection": 6291457
+    },
+    "pending": {
+      "sha256": "a6fd138a2378c818d6e9f4259352f947d1661610f23e444bf7aa20fd264a8eeb",
+      "selection": 6291457
+    },
+    "committed": {
+      "sha256": "afd8383e4efae73c90a86e054dd513b117821f21e3cb0b6303da30f886c2b525",
+      "selection": 6291457
+    },
+    "revised": {
+      "sha256": "6de7c90e9dbaaa356adc0ba397583ec0377cf67e4cea0963c7ffa2132af70b0c",
+      "selection": 6291457
+    },
+    "before-restart": {
+      "sha256": "a6fd138a2378c818d6e9f4259352f947d1661610f23e444bf7aa20fd264a8eeb",
+      "selection": 6291457
+    },
+    "restarted": {
+      "sha256": "4aa21bdb4ec6df9ec2d9bf6efc400c6f65aa25b3ce3110583b831e9dfb44b101",
+      "selection": 6291457
+    },
+    "unfocused": {
+      "sha256": "4aa21bdb4ec6df9ec2d9bf6efc400c6f65aa25b3ce3110583b831e9dfb44b101",
+      "selection": 6291457
+    },
+    "withdrawn": {
+      "sha256": "0e78e1e00e1b64efefcadff280b26c47573f6b85aa1a36b6d7773abfbc2088f9",
+      "selection": 6291457
+    },
+    "scrolled": {
+      "sha256": "422d0fd1a44eb483d05ba678a1ff661c2d97bb940af1dd80ea3990ce06db5057",
+      "selection": 6291457
+    },
+    "scrolled-commit": {
+      "sha256": "cea428a238c6fd45465d2aadc3b1a11116ae5e59e9dc3a6ea28a8fda4456316f",
+      "selection": 6291457
+    },
+    "before-stop": {
+      "sha256": "a6fd138a2378c818d6e9f4259352f947d1661610f23e444bf7aa20fd264a8eeb",
+      "selection": 6291457
+    },
+    "stopped": {
+      "sha256": "4aa21bdb4ec6df9ec2d9bf6efc400c6f65aa25b3ce3110583b831e9dfb44b101",
+      "selection": 0
+    },
+    "fallback": {
+      "sha256": "ca509fd2a91163b4e267d8d4157f2fe3931532e3b5aef356fd4984fb1fc92388",
+      "selection": 0
+    }
+  },
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 10485772,
+      "x": 66,
+      "y": 10,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 10485773,
+      "x": 74,
+      "y": 49,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    }
+  ],
+  "pointer_events": [
+    {
+      "control": {
+        "name": "second",
+        "window": 10485773,
+        "x": 74,
+        "y": 49,
+        "width": 126,
+        "height": 34,
+        "map_state": 2
+      },
+      "root_x": 224,
+      "root_y": 167,
+      "monotonic": 906566.64465633
+    }
+  ],
+  "provider_teardown_returncode": 0,
+  "process_status_before_cleanup": {
+    "Xvfb": null,
+    "manager": null,
+    "ime-bus": null,
+    "fcitx": 0,
+    "accessibility": null,
+    "form": null
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "manager": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "accessibility": 0,
+    "form": 0
+  },
+  "module_exit": {
+    "returncode": 0,
+    "forced_kill": false,
+    "observed_process": "Form",
+    "clean": true,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  }
+}

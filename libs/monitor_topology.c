@@ -357,6 +357,7 @@ monitor_topology_snapshot_equal(const monitor_topology_snapshot *left,
 		    || left_monitor->mm_width != right_monitor->mm_width
 		    || left_monitor->mm_height != right_monitor->mm_height
 		    || left_monitor->primary != right_monitor->primary
+		    || left_monitor->server_index != right_monitor->server_index
 		    || left_monitor->output_count != right_monitor->output_count
 		    || (left_monitor->output_count > 0
 			&& memcmp(left_monitor->outputs, right_monitor->outputs,

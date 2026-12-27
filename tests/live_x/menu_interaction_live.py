@@ -15,6 +15,7 @@ import time
 from colorset_live import WindowAttributes
 from geometry_transition_live import Client, Pointer
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
+from log_echo import echo_messages
 from mfl_stream_live import Connection
 
 
@@ -65,7 +66,7 @@ def run(args):
                 C.c_int, C.c_ulong]
 
             def observed(tag):
-                return 'CMD_Echo: ' + tag in log.read_text()
+                return tag in echo_messages(log.read_text())
 
             def await_echo(tag):
                 wait_for_predicate(tag, lambda: observed(tag),

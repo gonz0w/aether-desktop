@@ -1,0 +1,7 @@
+/usr/local/bin/fvwm3
+-d
+:0
+-c
+ModulePath /usr/local/libexec/fvwm3/1.1.6
+-c
+Style * TileCascadePlacement, ClickToFocus

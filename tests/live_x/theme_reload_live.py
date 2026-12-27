@@ -429,11 +429,11 @@ def run(args, profile):
                 bytes_hex='20', window=editor, rejected_without_persistence=True)
             palettes_path.write_text(json.dumps(changed) + '\n')
             if profile == 'slate-dark':
-                notice = view.named('FVWM-X')
+                notice = view.named('Aether Desktop')
                 if notice:
                     control.send(('WindowId %d Close\n' % notice).encode())
                     wait('fixture validation notice retired',
-                        lambda: view.named('FVWM-X') is None)
+                        lambda: view.named('Aether Desktop') is None)
                 inspection_since = time.monotonic()
                 if not args.lifecycle_tail:
                     control.send(b'SendToModule FvwmDesktop inspect sources\n')

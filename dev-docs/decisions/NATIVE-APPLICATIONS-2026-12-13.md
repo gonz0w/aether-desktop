@@ -1,9 +1,12 @@
 # Configurable native applications
 
-[APPS-01](https://github.com/gonz0w/fvwm-x/issues/470) proposes two examples
+[APPS-01](https://github.com/gonz0w/aether-desktop/issues/470) proposes two examples
 for future intake. The [tracker](../PROJECT-TRACKER.md#configurable-native-applications)
 owns pickup and acceptance. R1 and the [existing desktop trials](HUMAN-AGENT-DESKTOP-2026-12-13.md)
 keep their scope.
+
+Target x86_64 Aether OS for the trials. Keep Linux results limited to
+development and testing. See the [platform decision](AETHER-DESKTOP-2026-12-18.md).
 
 ## Two configurations
 
@@ -40,10 +43,10 @@ cannot isolate an untrusted helper. Keep blocking work outside the WM core.
 
 ## Optional mail consumer
 
-[MAIL-01](https://github.com/gonz0w/fvwm-x/issues/475) considers an independent
+[MAIL-01](https://github.com/gonz0w/aether-desktop/issues/475) considers an independent
 Aether application using the same controls for folders, threads, messages
 and drafts. The application owns accounts, filters, storage, sync and sending.
-FVWM-X gains no mail library, special message fields or mandatory service.
+Aether Desktop gains no mail library, special message fields or mandatory service.
 
 Try [LibEtPan 2.0.1](https://github.com/dinhvh/libetpan/releases/tag/2.0.1)
 first. Its headless APIs cover Maildir, MIME construction, IMAP and SMTP.

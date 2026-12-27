@@ -585,7 +585,7 @@ def run(options):
                     client.x.XGetWindowAttributes.argtypes = [C.c_void_p, C.c_ulong,
                         C.POINTER(WindowAttributes)]
                     def notice_visible():
-                        window = windows().get('FVWM-X')
+                        window = windows().get('Aether Desktop')
                         attrs = WindowAttributes()
                         return window and x_errors.read(window, 3, lambda:
                             client.x.XGetWindowAttributes(client.display, window,

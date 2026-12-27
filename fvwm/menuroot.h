@@ -22,6 +22,7 @@ struct MenuStyle;
  * copies of the menu */
 typedef struct MenuRootStatic
 {
+	struct launcher_batch *pending_launcher;
 	/* first item in menu */
 	struct MenuItem *first;
 	/* last item in menu */

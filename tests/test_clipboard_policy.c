@@ -57,6 +57,12 @@ static void limits(void)
 	assert(!clipboard_configure(arguments, &config));
 	assert(config.epoch == 0);
 	arguments[2] = "32768";
+	arguments[1] = "33";
+	arguments[3] = "1048576";
+	assert(clipboard_configure(arguments, &config));
+	arguments[3] = "1048577";
+	assert(!clipboard_configure(arguments, &config));
+	arguments[3] = "131072";
 	arguments[1] = "4097";
 	assert(!clipboard_configure(arguments, &config));
 	arguments[1] = "4";
@@ -69,21 +75,31 @@ static void limits(void)
 
 static void discovery(void)
 {
-	bool supported = true;
-	uint32_t normal[] = {11, 12, 13}, sensitive[] = {11, 14};
+	uint32_t supported = 0;
+	struct clipboard_formats formats = {11, 12, 13, 14};
+	uint32_t normal[] = {13, 15, 12, 13, 11}, sensitive[] = {12, 14, 13};
 	uint32_t malformed[] = {11, 0};
 
-	assert(clipboard_targets(normal, 3, 11, 14, &supported) ==
-		CONTENT_HINT_ABSENT && supported);
-	assert(clipboard_targets(sensitive, 2, 11, 14, &supported) ==
-		CONTENT_HINT_SENSITIVE && !supported);
-	assert(clipboard_targets(malformed, 2, 11, 14, &supported) ==
-		CONTENT_HINT_MALFORMED && !supported);
-	assert(clipboard_targets(NULL, 0, 11, 14, &supported) ==
+	assert(clipboard_targets(normal, 5, &formats, &supported) ==
+		CONTENT_HINT_ABSENT && supported == 7);
+	assert(clipboard_targets(normal, 1, &formats, &supported) ==
+		CONTENT_HINT_ABSENT && supported == CLIPBOARD_URI);
+	assert(clipboard_targets(normal + 1, 1, &formats, &supported) ==
 		CONTENT_HINT_ABSENT && !supported);
-	assert(clipboard_targets(NULL, 1, 11, 14, &supported) ==
+	assert(clipboard_targets(normal + 2, 2, &formats, &supported) ==
+		CONTENT_HINT_ABSENT && supported == (CLIPBOARD_PNG | CLIPBOARD_URI));
+	assert(clipboard_targets(sensitive, 3, &formats, &supported) ==
+		CONTENT_HINT_SENSITIVE && !supported);
+	assert(clipboard_targets(malformed, 2, &formats, &supported) ==
 		CONTENT_HINT_MALFORMED && !supported);
-	assert(clipboard_targets(normal, 257, 11, 14, &supported) ==
+	assert(clipboard_targets(NULL, 0, &formats, &supported) ==
+		CONTENT_HINT_ABSENT && !supported);
+	assert(clipboard_targets(NULL, 1, &formats, &supported) ==
+		CONTENT_HINT_MALFORMED && !supported);
+	assert(clipboard_targets(normal, 257, &formats, &supported) ==
+		CONTENT_HINT_MALFORMED && !supported);
+	formats.uri = formats.png;
+	assert(clipboard_targets(normal, 5, &formats, &supported) ==
 		CONTENT_HINT_MALFORMED && !supported);
 }
 

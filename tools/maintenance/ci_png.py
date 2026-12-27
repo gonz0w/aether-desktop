@@ -2,7 +2,7 @@
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
-"""Build the approved PNG input inside an owned Linux/BSD CI job."""
+"""Build the approved PNG input inside an owned Linux test job."""
 import argparse
 import hashlib
 import io
@@ -122,17 +122,10 @@ def check_loader(text, prefix):
     return {name: digest(Path(name).resolve()) for name in sorted(paths)}
 
 
-def symbols(path, log):
-    command(['nm', '-D', '-g', str(path)], log, timeout=30)
-    return {line.split()[-1] for line in log.read_text().splitlines()
-            if len(line.split()) >= 3 and line.split()[-2] != 'U' and
-            line.split()[-1].startswith('png_')}
-
-
 def build(source, output):
     system = platform.system()
-    if system not in ('Linux', 'FreeBSD', 'OpenBSD'):
-        raise ValueError('PNG bootstrap requires an owned Linux/BSD CI job')
+    if system != 'Linux':
+        raise ValueError('PNG bootstrap requires an owned Linux test job')
     output = output.absolute()
     output.mkdir(mode=0o700)
     work = output / 'source'
@@ -145,36 +138,18 @@ def build(source, output):
         raise ValueError('PNG bootstrap requires one installed CC executable')
     build_env = dict(os.environ, CC=compiler)
     configure = ['./configure', '--prefix=' + str(prefix), '--disable-static']
-    if system == 'FreeBSD':
-        configure += ['ac_cv_lib_m_feenableexcept=no', 'ac_cv_func_feenableexcept=no']
     command(configure, output / 'configure.log', work, env=build_env)
-    make = shutil.which('gmake') or shutil.which('make')
-    flags = []
-    if system == 'OpenBSD':
-        # The base package names the same libpng 1.6 API as libpng.so.18.2.
-        # Keep this private alias version explicit; unknown package ABIs refuse.
-        vendor = Path('/usr/local/lib/libpng.so.18.2')
-        if not vendor.is_file():
-            raise ValueError('unexpected OpenBSD PNG package ABI')
-        flags = ['libpng16_la_LDFLAGS=-no-undefined -export-dynamic -version-number 18:2:0']
+    make = shutil.which('make')
     for phase, args in [('compile', ['-j2']), ('check', ['check']),
                         ('install', ['install'])]:
-        command([make, *flags, *args], output / (phase + '.log'), work, env=build_env)
+        command([make, *args], output / (phase + '.log'), work, env=build_env)
     suite = (work / 'test-suite.log').read_text()
     if not all(row in suite for row in ('# TOTAL: 36', '# PASS:  36', '# FAIL:  0')):
         raise ValueError('PNG upstream suite did not pass all 36 tests')
-    pkg_path = (str(prefix / 'lib/pkgconfig') +
-                ':/usr/local/libdata/pkgconfig:/usr/local/lib/pkgconfig:/usr/X11R6/lib/pkgconfig')
+    pkg_path = str(prefix / 'lib/pkgconfig')
     env = dict(os.environ, PKG_CONFIG_PATH=pkg_path,
                LD_LIBRARY_PATH=str(prefix / 'lib'))
     env.pop('LD_BIND_NOW', None)
-    if system == 'OpenBSD':
-        native = prefix / 'lib/libpng16.so.18.2'
-        original = symbols(vendor, output / 'vendor-symbols.log')
-        patched = symbols(native, output / 'patched-symbols.log')
-        if not original or original - patched:
-            raise ValueError('patched PNG omits vendor API symbols')
-        (prefix / 'lib/libpng.so.18.2').symlink_to(native.name)
     command(['pkg-config', '--modversion', 'libpng'], output / 'version.log', env=env)
     if (output / 'version.log').read_text().strip() != '1.6.59':
         raise ValueError('installed PNG metadata differs from approved release')
@@ -197,7 +172,7 @@ def build(source, output):
     loaded = check_loader((output / 'probe-loader.log').read_text(), prefix)
     command([compiler, '--version'], output / 'compiler.log', timeout=30)
     metadata = {'platform': platform.platform(), 'source': ci_assets.PNG_SOURCE,
-        'tar_sha256': TAR_SHA256, 'configure': configure, 'make_flags': flags,
+        'tar_sha256': TAR_SHA256, 'configure': configure, 'make_flags': [],
         'compiler': compiler, 'compiler_sha256': digest(Path(compiler).resolve()),
         'loaded_png': loaded, 'installed': {str(p.relative_to(prefix)): digest(p)
             for p in prefix.rglob('*') if p.is_file() and not p.is_symlink()}}

@@ -3,6 +3,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
 """Exercise CI asset publication with fresh, stale and unsafe cache inputs."""
+import contextlib
 import hashlib
 import importlib.util
 import io
@@ -34,9 +35,9 @@ class AssetTests(unittest.TestCase):
         self.cache.mkdir(mode=0o700)
         self.output = self.root / 'output'
         self.body = b'pinned CI fixture\n'
-        self.asset = {'name': 'anyvm.py', 'size': len(self.body),
+        self.asset = {'name': 'png-source.xz', 'size': len(self.body),
             'sha256': hashlib.sha256(self.body).hexdigest(),
-            'url': 'https://github.com/anyvm-org/anyvm/releases/download/v0.7.2/anyvm.py'}
+            'url': assets.PNG_SOURCE['url']}
         self.cached = self.cache / self.asset['sha256']
 
     def seed(self, body=None):
@@ -52,47 +53,12 @@ class AssetTests(unittest.TestCase):
             self.materialize()
         self.assertFalse(self.output.exists())
 
-    def test_lock_selections(self):
-        for profile in [*assets.PROFILES, 'all', 'png-source']:
-            with self.subTest(profile=profile):
-                selected, digest = assets.load_assets(assets.PINS, profile)
-                expected = 1 if profile == 'png-source' else 13 if profile == 'all' else 4
-                self.assertEqual(len(selected), expected)
-                if profile == 'png-source':
-                    self.assertEqual(selected, [assets.PNG_SOURCE])
-                self.assertEqual(len(digest), 64)
-                self.assertEqual(len({item['name'] for item in selected}), len(selected))
-
-    def test_lock_refuses_inconsistent_records(self):
-        original = json.loads(assets.PINS.read_text())
-        mutations = [
-            ('url', 'http://example.invalid/anyvm.py'),
-            ('url', original['assets'][0]['url'] + '?other'),
-            ('name', '../anyvm.py'), ('size', True), ('size', 0),
-            ('size', assets.MAX_ASSET + 1), ('download_sha256', 'xyz'),
-            ('publisher_digest', 'sha256:' + '0' * 64),
-            ('repository', 'another/repository'), ('release', 'latest'),
-            ('verified_download', False),
-        ]
-        for field, value in mutations:
-            with self.subTest(field=field, value=value):
-                lock = json.loads(json.dumps(original))
-                lock['assets'][0][field] = value
-                path = self.root / 'lock.json'
-                path.write_text(json.dumps(lock))
-                with self.assertRaises(ValueError):
-                    assets.load_assets(path, 'all')
-        for mode in ('missing', 'duplicate', 'oversized'):
-            with self.subTest(mode=mode):
-                lock = json.loads(json.dumps(original))
-                if mode == 'missing':
-                    lock['assets'].pop()
-                elif mode == 'duplicate':
-                    lock['assets'].append(lock['assets'][0])
-                path.write_text(' ' * (assets.CHUNK + 1) if mode == 'oversized'
-                                else json.dumps(lock))
-                with self.assertRaises(ValueError):
-                    assets.load_assets(path, 'all')
+    def test_locked_png_selection(self):
+        selected, digest = assets.load_assets('png-source')
+        self.assertEqual(selected, [assets.PNG_SOURCE])
+        self.assertEqual(len(digest), 64)
+        with self.assertRaises(ValueError):
+            assets.load_assets('retired-profile')
 
     def test_verified_cache_is_independent_private_output(self):
         self.seed()
@@ -189,6 +155,7 @@ class AssetTests(unittest.TestCase):
                 assets.materialize([self.asset], 'hash', 'test', self.cache,
                     self.output, timeout=value)
 
+    @contextlib.contextmanager
     def worker_environment(self, body=None, delay=0):
         # Exercise the real acquisition subprocess without network or TLS
         # infrastructure. sitecustomize only alters this test child's urllib.
@@ -202,7 +169,19 @@ class AssetTests(unittest.TestCase):
             'class Opener:\n'
             '    open = staticmethod(fixture)\n'
             'urllib.request.build_opener = lambda *args: Opener()\n')
-        return patch.dict(os.environ, PYTHONPATH=str(self.root))
+        # Keep the real worker implementation and substitute only its pinned
+        # input, so the small fixture exercises the exact size/digest guard.
+        worker = self.root / 'worker.py'
+        text = Path(assets.__file__).read_text()
+        start = text.index('PNG_SOURCE = {')
+        end = text.index('CHUNK = ', start)
+        worker.write_text(text[:start] + 'PNG_SOURCE = ' + repr(self.asset) +
+                          '\n' + text[end:])
+        path = str(self.root) + os.pathsep + str(ROOT / 'tools/maintenance')
+        with patch.dict(os.environ, PYTHONPATH=path), \
+             patch.object(assets, '__file__', str(worker)):
+            yield
+
 
     def test_real_worker_publishes_download_and_reuses_cache(self):
         with self.worker_environment():

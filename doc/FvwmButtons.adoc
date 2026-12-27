@@ -94,6 +94,8 @@ roles, availability, focus and actual screen-pixel bounds. The accessible name
 is the primary Title, including committed ChangeButton Title updates. Hover
 and press titles do not replace that name. Give supported controls nonempty
 valid UTF-8 Titles of at most 1024 bytes. Action text is never used as a name.
+The exported frame reports active while a mapped, exported named command has
+keyboard focus.
 Panel buttons, Tray slots, swallowed application controls and unnamed icon-only
 controls are outside this profile.
 
@@ -767,6 +769,34 @@ Side - Causes the title to appear on the right hand side of any icon
 or swallowed window, instead of below which is the default. If you use
 small icons, and combine this with the "Left" or "Right" option, you
 can get a look similar to fvwm's menus.
++
+GlyphIcon "name:family":::
+  Draw a named glyph to the left of the title, including hover and press
+  titles. The button must have a primary Title. For example,
++
+....
+  *FvwmButtons: Font xft:DejaVu Sans:pixelsize=16
+  *FvwmButtons: (Title "Back", GlyphIcon "arrow-left:DejaVu Sans", Action Beep)
+....
++
+The supported names and Unicode values are `arrow-left` (U+2190),
+`arrow-right` (U+2192), `arrow-up` (U+2191), `refresh-cw` (U+21BB),
+`scissors` (U+2702), `settings` (U+2699), `search` (U+1F50D),
+`folder` (U+1F4C1), `file` (U+1F4C4) and `trash` (U+1F5D1).
+The family must be a concrete name of 1 to 95 ASCII letters or digits,
+with spaces allowed inside the name. Font patterns are not accepted.
++
+Use a UTF-8 locale and an Xft title font. The glyph shares the title
+baseline and state color. Its pixel size follows the title ascent. The
+gap is one quarter of the title height, at least one pixel. Alignment
+applies to the combined run. Disabled buttons reserve another 30 pixels
+when checking whether the glyph fits.
+The normal label font and accessible title remain unchanged. No font is
+supplied by this option. If the family or glyph is unavailable, the
+backend cannot draw it, or the full title would not fit, the glyph is
+omitted. Existing picture icons take priority. Panels, swallowed clients
+and Tray slots are excluded. This is static configuration. Restart the module
+to change it.
 +
 ActiveTitle name:::
   Specifies the title to be written on the button when the mouse is

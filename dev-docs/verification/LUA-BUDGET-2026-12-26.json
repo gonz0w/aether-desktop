@@ -1,0 +1,78 @@
+{
+  "sha256": {
+    "budget.lua": "23f8fbfeca18df1534fa2c4376ebcfdfe6c21cb1ab1a40e2d88b0913834ae02d",
+    "measure.py": "fb35a1cc808b9a95a7e89fbd1ae4ed86fe1576d45fb117d7158e346994fcce80",
+    "official.c": "054c18fef406184cb537d737fde6c93f5ca40135bab28893f72fdc07b9914954",
+    "shopify.go": "1a9521794ac6bc8ce6329d51f3df041e74b4df8c402048e62ed53a04b183043a",
+    "official": "a48ea85a6d74aef24b6888b13dc275f84fe68790f1d665addfd904aed3e310f6",
+    "shopify": "068b34a7fb6af58cefb16ab971efbc98442440aa5002bbdf05aa4b5af56dec34"
+  },
+  "retired_shopify_kib": [
+    2616,
+    8648
+  ],
+  "official": {
+    "columns_kib": [
+      "ready",
+      "denied"
+    ],
+    "samples": [
+      [
+        1356,
+        1696
+      ],
+      [
+        1356,
+        1696
+      ],
+      [
+        1348,
+        1688
+      ],
+      [
+        1352,
+        1692
+      ],
+      [
+        1356,
+        1696
+      ]
+    ],
+    "median_kib": [
+      1356,
+      1696
+    ]
+  },
+  "shopify": {
+    "columns_kib": [
+      "ready",
+      "allocated"
+    ],
+    "samples": [
+      [
+        2616,
+        8900
+      ],
+      [
+        2616,
+        8900
+      ],
+      [
+        2620,
+        8740
+      ],
+      [
+        2624,
+        9036
+      ],
+      [
+        2616,
+        8904
+      ]
+    ],
+    "median_kib": [
+      2616,
+      8900
+    ]
+  }
+}

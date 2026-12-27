@@ -110,6 +110,12 @@ typedef union _item {
     int size;              /* value size in bytes */
     int width;             /* input field width */
     int left;              /* position of the left-most displayed char */
+    int shaping_scroll;    /* actual-pixel offset of the last shaped paint */
+    int shaping_index, shaping_trailing, shaping_scalar;
+    unsigned long shaping_hash;
+    unsigned int shaping_generation;
+    int shaping_scale, shaping_width;
+    bool shaping_painted, shaping_affinity;
     bool read_only;        /* refuse human edits; setup/reset still set value */
     union _item *next_input;            /* a ring of input fields */
     union _item *prev_input;            /* for tabbing */
@@ -153,6 +159,7 @@ typedef union _item {
     int len;               /* text length */
     char *text;            /* text string */
     int keypress;          /* short cut */
+    struct title_icon *glyph;
     int button_array_size;              /* current size of next array */
     char **commands;    /* Fvwm command to execute */
     int command_refused; /* incomplete appended command: do not execute */

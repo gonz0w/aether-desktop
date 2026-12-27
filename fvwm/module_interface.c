@@ -19,6 +19,7 @@
  *
  */
 #include "config.h"
+#include "libs/aether_ipc_check.h"
 #include "fvwm/module_records.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -285,6 +286,7 @@ static int make_named_packet(
 	return length;
 }
 
+
 void SendName(
 	fmodule *module, unsigned long event_type,
 	unsigned long data1,unsigned long data2, unsigned long data3,
@@ -395,7 +397,13 @@ static module_ui_scale_bundle *prepare_monitor_ui_scale(void)
 	    !monitor_scale_config_is_finalized(monitor_scale_config_get()))
 		return NULL;
 	snapshot = fxcalloc(1, sizeof(*snapshot));
-	snapshot->epoch = topology->epoch;
+	/* A changed factor is a new module transaction even when RandR
+	 * facts did not change. Keep the geometry epoch independent. */
+	if (monitor_scale_config_get()->reload_generation >
+	    UINT64_MAX - topology->epoch)
+		goto invalid;
+	snapshot->epoch = topology->epoch +
+		monitor_scale_config_get()->reload_generation;
 	snapshot->count = topology->monitor_count;
 	snapshot->root_fallback = topology->root_fallback;
 	for (unsigned int i = 0; i < snapshot->count; i++)
@@ -698,6 +706,18 @@ void module_input_execute(struct fmodule_input *input)
 	/* A nested wait can receive more input; release capacity before dispatch. */
 	module_input_dequeue(input);
 	input->module->xactiveInputs++;
+#ifdef AETHER_DESKTOP_IPC
+	/* Only the installed startup check runs before opening a display.
+	 * Its commands have no window or pointer context. */
+	if (dpy == NULL)
+	{
+		ecc.type = EXCT_MODULE;
+		ecc.m.module = input->module;
+		exc = exc_create_context(&ecc, ECC_TYPE | ECC_MODULE);
+		flags = FUNC_DONT_DEFER;
+		goto dispatch;
+	}
+#endif
 	memset(&e, 0, sizeof(e));
 	if (XFindContext(dpy, input->window, FvwmContext,
 				 (caddr_t *)&ecc.w.fw) == XCNOENT)
@@ -738,6 +758,9 @@ void module_input_execute(struct fmodule_input *input)
 	exc = exc_create_context(
 		&ecc, ECC_TYPE | ECC_ETRIGGER | ECC_FW | ECC_W | ECC_WCONTEXT |
 		ECC_MODULE);
+#ifdef AETHER_DESKTOP_IPC
+dispatch:
+#endif
 	execute_function(NULL, exc, input->command, NULL, flags);
 	exc_destroy_context(exc);
 	input->module->xactiveInputs--;

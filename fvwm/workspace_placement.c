@@ -250,7 +250,7 @@ static int fit_axis(int position, int size, int origin, int extent)
 	return position > limit ? limit : position;
 }
 
-static void fit_frame(rectangle *frame, rectangle area)
+void workspace_fit_frame(rectangle *frame, rectangle area)
 {
 	frame->x = fit_axis(frame->x, frame->width, area.x, area.width);
 	frame->y = fit_axis(frame->y, frame->height, area.y, area.height);
@@ -321,7 +321,7 @@ bool workspace_placement_apply(const struct workspace_placement_target *expected
 		frame.height = current.frame.height;
 	}
 	if (mode != WORKSPACE_PLACEMENT_FLOAT)
-		fit_frame(&frame, area);
+		workspace_fit_frame(&frame, area);
 	snapshot = FScreenGetTopologySnapshot();
 	if (monitor_ownership_resolve(&frame, snapshot->monitors,
 		snapshot->monitor_count, fw->m->si->name_atom,
@@ -343,7 +343,7 @@ bool workspace_placement_apply(const struct workspace_placement_target *expected
 		if (fw->Desk != current.desk)
 			EWMH_SetWMDesktop(fw);
 		frame = fw->g.frame;
-		fit_frame(&frame, area);
+		workspace_fit_frame(&frame, area);
 		place_frame(fw, frame);
 	}
 	else if (fw->Desk != destination->desk)

@@ -113,8 +113,16 @@ The current browser checkpoint passes all three configurations, including live
 refresh, selection/properties and list/grid checks. See the
 [source-bound report](verification/VERIFICATION-2026-10-23-BROWSER-DIRECTORY-WATCH.md)
 and [public screenshots/config examples](../doc/development-preview.md).
-Earlier isolated-fixture results retain their original scope; the wider matrix
-below remains open.
+Earlier isolated fixtures retain their original scope. The
+[Linux theme matrix](verification/THEME-LINUX-2026-12-26.md) covers
+the bar, palette, overview, inspector and Session controls. The
+[Picom and Orca check](verification/THEME-CONSUMERS-2026-12-27.md)
+covers launcher presentation and bar focus speech generation on Linux.
+The [playback checkpoint](verification/THEME-PLAYBACK-2026-12-27.md)
+verified Orca and eSpeak NG output on a private virtual audio sink.
+Its scope includes the bar, palette, overview, inspector, settings and
+Session. Physical hardware, real listening and broader screen reader
+and platform qualification remain open.
 
 ## Review matrix and handoff
 

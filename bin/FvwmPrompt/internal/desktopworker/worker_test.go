@@ -33,7 +33,7 @@ func TestRequestOwnership(t *testing.T) {
 			t.Errorf("accepted %q", data)
 		}
 	}
-	for _, data := range []string{`{"version":1,"operation":"status","system":"Linux"}`, `{"version":1,"operation":"apps","directories":[]}`, `{"version":1,"operation":"volume","system":"OpenBSD","action":"mute"}`} {
+	for _, data := range []string{`{"version":1,"operation":"status","system":"Linux"}`, `{"version":1,"operation":"apps","directories":[]}`, `{"version":1,"operation":"volume","system":"Linux","action":"mute"}`} {
 		if _, err := Decode([]byte(data)); err != nil {
 			t.Error(err)
 		}
@@ -117,49 +117,27 @@ func TestApplicationBoundsAndNoDirectoryLinks(t *testing.T) {
 	}
 }
 
-func TestStatusBackendFormats(t *testing.T) {
-	for _, system := range []string{"FreeBSD", "OpenBSD"} {
-		t.Run(system, func(t *testing.T) {
-			counters := "38 0 80 1 11386"
-			expected := [2]int64{11505, 11386}
-			if system == "OpenBSD" {
-				counters = "180,0,147,13,6,3954"
-				expected = [2]int64{4300, 3954}
-			}
-			values := map[string]string{"kern.cp_time": counters, "hw.physmem": "1073741824", "hw.pagesize": "4096", "vm.stats.vm.v_free_count": "1024", "hw.acpi.battery.life": "75"}
-			env := NativeEnvironment()
-			env.Run = func(_ context.Context, argv []string, _ time.Duration) (string, error) {
-				if argv[0] == "sysctl" {
-					return values[argv[2]], nil
-				}
-				if argv[0] == "apm" {
-					if argv[1] == "-b" {
-						return "3", nil
-					}
-					return "75", nil
-				}
-				return map[string]string{"vmstat": "  1024 pages free", "ifconfig": "lo0: flags=UP\n\tstatus: active\nem0: flags=UP\n\tstatus: active\n"}[argv[0]], nil
-			}
-			got := collectStatus(context.Background(), system, env)
-			if got.CPU == nil || *got.CPU != expected || got.Memory == nil || *got.Memory != 1069547520 || got.Battery == nil || *got.Battery != 75 || got.Network != "em0" {
-				t.Fatalf("%+v", got)
-			}
-		})
-	}
+func TestUnavailablePlatformDoesNotRunBackend(t *testing.T) {
 	env := NativeEnvironment()
-	env.Run = func(_ context.Context, argv []string, _ time.Duration) (string, error) {
-		if reflect.DeepEqual(argv, []string{"apm", "-b"}) {
-			return "4", nil
+	env.Run = func(context.Context, []string, time.Duration) (string, error) {
+		t.Fatal("unsupported platform executed a backend")
+		return "", nil
+	}
+	env.LookPath = func(string) (string, error) {
+		t.Fatal("unsupported platform discovered a backend")
+		return "", nil
+	}
+	for _, system := range []string{"Aether", "FreeBSD", "OpenBSD"} {
+		got := collectStatus(context.Background(), system, env)
+		if got.CPU != nil || got.Memory != nil || got.Battery != nil || got.Network != "Unavailable" {
+			t.Fatalf("%s: %+v", system, got)
 		}
-		return "0", nil
-	}
-	if collectStatus(context.Background(), "OpenBSD", env).Battery != nil {
-		t.Fatal("absent battery accepted")
-	}
-	env.Run = func(context.Context, []string, time.Duration) (string, error) { return "", errors.New("unavailable") }
-	got := collectStatus(context.Background(), "FreeBSD", env)
-	if got.CPU != nil || got.Memory != nil || got.Battery != nil || got.Network != "Disconnected" {
-		t.Fatalf("%+v", got)
+		if volume(context.Background(), system, "mute", env) != "" {
+			t.Fatal("unsupported volume backend")
+		}
+		if _, err := Decode([]byte(fmt.Sprintf(`{"version":1,"operation":"status","system":%q}`, system))); err == nil {
+			t.Fatal("unsupported platform accepted")
+		}
 	}
 }
 
@@ -184,74 +162,53 @@ func TestLinuxCountersAndOverflow(t *testing.T) {
 }
 
 func TestAudioAndPowerAreFixedArgv(t *testing.T) {
-	for _, system := range []string{"Linux", "FreeBSD", "OpenBSD"} {
-		for _, action := range []string{"up", "down", "mute"} {
-			t.Run(system+action, func(t *testing.T) {
-				env := NativeEnvironment()
-				env.LookPath = func(name string) (string, error) { return name, nil }
-				var calls [][]string
-				env.Run = func(_ context.Context, argv []string, _ time.Duration) (string, error) {
-					calls = append(calls, argv)
-					if len(argv) > 2 && argv[1] == "-n" {
-						return "1", nil
-					}
-					return "changed", nil
-				}
-				if volume(context.Background(), system, action, env) != "changed" {
-					t.Fatal("no volume result")
-				}
-				var want []string
-				switch system {
-				case "Linux":
-					want = []string{"amixer", "sset", "Master", map[string]string{"up": "5%+", "down": "5%-", "mute": "toggle"}[action]}
-				case "FreeBSD":
-					want = []string{"mixer", map[string]string{"up": "vol.volume=+5%", "down": "vol.volume=-5%", "mute": "vol.mute=toggle"}[action]}
-				case "OpenBSD":
-					want = []string{"sndioctl", map[string]string{"up": "output.level=+0.05", "down": "output.level=-0.05", "mute": "output.mute=0"}[action]}
-				}
-				if !reflect.DeepEqual(calls[len(calls)-1], want) {
-					t.Fatalf("%q != %q", calls, want)
-				}
-			})
-		}
-	}
-	for _, system := range []string{"Linux", "FreeBSD", "OpenBSD"} {
-		for _, action := range []string{"poweroff", "reboot"} {
+	for _, action := range []string{"up", "down", "mute"} {
+		t.Run(action, func(t *testing.T) {
 			env := NativeEnvironment()
-			env.LookPath = func(name string) (string, error) { return "/owned/" + name, nil }
-			env.Run = func(_ context.Context, argv []string, deadline time.Duration) (string, error) {
-				want := []string{"/owned/systemctl", action}
-				if system != "Linux" {
-					flag := "-r"
-					if action == "poweroff" {
-						flag = "-p"
-					}
-					want = []string{"/owned/shutdown", flag, "now"}
-				}
-				if !reflect.DeepEqual(argv, want) || deadline != 3*time.Second {
-					t.Fatalf("%q", argv)
-				}
-				return "", nil
+			env.LookPath = func(name string) (string, error) { return name, nil }
+			var calls [][]string
+			env.Run = func(_ context.Context, argv []string, _ time.Duration) (string, error) {
+				calls = append(calls, argv)
+				return "changed", nil
 			}
-			if power(context.Background(), system, action, env) != "Power request sent." {
-				t.Fatal("power result")
+			if volume(context.Background(), "Linux", action, env) != "changed" {
+				t.Fatal("no volume result")
 			}
-			env.Run = func(context.Context, []string, time.Duration) (string, error) { return "", &exec.ExitError{} }
-			if !strings.Contains(power(context.Background(), system, action, env), "unconfirmed") {
-				t.Fatal("command exit falsely established denial or completion")
+			want := []string{"amixer", "sset", "Master", map[string]string{"up": "5%+", "down": "5%-", "mute": "toggle"}[action]}
+			if len(calls) != 1 || !reflect.DeepEqual(calls[0], want) {
+				t.Fatalf("%q != %q", calls, want)
 			}
+		})
+	}
+	for _, action := range []string{"poweroff", "reboot"} {
+		env := NativeEnvironment()
+		env.LookPath = func(name string) (string, error) { return "/owned/" + name, nil }
+		env.Run = func(_ context.Context, argv []string, deadline time.Duration) (string, error) {
+			want := []string{"/owned/systemctl", action}
+			if !reflect.DeepEqual(argv, want) || deadline != 3*time.Second {
+				t.Fatalf("%q", argv)
+			}
+			return "", nil
+		}
+		if power(context.Background(), "Linux", action, env) != "Power request sent." {
+			t.Fatal("power result")
+		}
+		env.Run = func(context.Context, []string, time.Duration) (string, error) { return "", &exec.ExitError{} }
+		if !strings.Contains(power(context.Background(), "Linux", action, env), "unconfirmed") {
+			t.Fatal("command exit falsely established denial or completion")
 		}
 	}
 }
 
 func TestFailedBackendOwnershipAndInvalidDirectRequest(t *testing.T) {
 	env := NativeEnvironment()
+	env.LookPath = func(name string) (string, error) { return "/owned/" + name, nil }
 	calls := 0
 	env.Run = func(context.Context, []string, time.Duration) (string, error) {
 		calls++
 		return "", context.DeadlineExceeded
 	}
-	if _, err := Run(context.Background(), Request{Version: 1, Operation: "status", System: "FreeBSD"}, env); !errors.Is(err, ErrAbandonedJob) {
+	if _, err := Run(context.Background(), Request{Version: 1, Operation: "power", System: "Linux", Action: "reboot"}, env); !errors.Is(err, ErrAbandonedJob) {
 		t.Fatal(err)
 	}
 	calls = 0

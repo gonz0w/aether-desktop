@@ -12,6 +12,17 @@ import (
 
 const MetadataVersion = 1
 const MaxPage = 16
+
+// CaptureFormats lists the original targets in native capture order.
+const CaptureFormats = "UTF8_STRING,image/png,text/uri-list"
+
+// Descriptor representation bits follow native capture order.
+const (
+	FormatUTF8 uint64 = 1 << iota
+	FormatPNG
+	FormatURI
+	formatMask = FormatUTF8 | FormatPNG | FormatURI
+)
 const (
 	ActionList uint64 = 1 << iota
 	ActionPin
@@ -29,11 +40,13 @@ type Limits struct {
 	Lifetime uint64 `json:"window_lifetime_ms,string"`
 }
 
-// DefaultTextLimits is the owner's selected payload/count/age policy. Physical
-// budgets use the same one-rounded-region plus two-guard-page model as the
-// native owner. This chooses no process, lock source or enabled configuration.
-func DefaultTextLimits(page uint64) (Limits, error) {
+// DefaultCaptureLimits is the owner's selected payload/count/age policy. Physical
+// budgets cover three independent full-size regions per slot with two
+// guard pages each. Only selected regions are allocated. Their actual
+// encoded lengths share one logical item limit.
+func DefaultCaptureLimits(page uint64) (Limits, error) {
 	const items, bytes uint64 = 32, 32768
+	const regions = items * 3
 	if page == 0 {
 		return Limits{}, errors.New("native page size is unavailable")
 	}
@@ -41,16 +54,16 @@ func DefaultTextLimits(page uint64) (Limits, error) {
 	if bytes%page != 0 {
 		pages++
 	}
-	maximum := ^uint64(0) / page / items
+	maximum := ^uint64(0) / page / regions
 	if maximum < 2 || pages > maximum-2 {
-		return Limits{}, errors.New("text page charges overflow")
+		return Limits{}, errors.New("capture page charges overflow")
 	}
-	result := Limits{Items: items, PerItem: bytes, Total: 1048576, Mapped: (pages + 2) * page * items, Locked: pages * page * items, Lifetime: 600000}
+	result := Limits{Items: items, PerItem: bytes, Total: 1048576, Mapped: (pages + 2) * page * regions, Locked: pages * page * regions, Lifetime: 600000}
 	return result, result.Validate()
 }
 
 func (l Limits) Validate() error {
-	if l.Items == 0 || l.Items > 4096 || l.PerItem == 0 || l.PerItem > 32768 || l.Total < l.PerItem || l.Total > l.Items*l.PerItem || l.Mapped == 0 || l.Locked == 0 || l.Locked > l.Mapped || l.Lifetime == 0 {
+	if l.Items == 0 || l.Items > 4096 || l.PerItem == 0 || l.PerItem > 32768 || l.Total < l.PerItem || l.Total > 1048576 || l.Total > l.Items*l.PerItem || l.Mapped == 0 || l.Locked == 0 || l.Locked > l.Mapped || l.Lifetime == 0 {
 		return errors.New("invalid clipboard limits")
 	}
 	return nil
@@ -93,7 +106,7 @@ func (c Capabilities) Validate() error {
 		}
 		return nil
 	}
-	if c.Epoch == 0 || c.Limits == nil || c.Limits.Validate() != nil || c.SupportedActions != MetadataActions || c.RequiredStorage != "native-locked-closed" || c.Format != "UTF8_STRING" || c.XlibReplyMax != 32768 {
+	if c.Epoch == 0 || c.Limits == nil || c.Limits.Validate() != nil || c.SupportedActions != MetadataActions || c.RequiredStorage != "native-locked-closed" || c.Format != CaptureFormats || c.XlibReplyMax != 32768 {
 		return errors.New("invalid configured clipboard capability")
 	}
 	switch c.State {
@@ -126,7 +139,7 @@ func (c *Client) status(ctx context.Context) (Reply, error) {
 
 func (c *Client) Capabilities(ctx context.Context) Capabilities {
 	limits := c.config.limits()
-	result := Capabilities{Version: MetadataVersion, Epoch: c.epoch, Limits: &limits, SupportedActions: MetadataActions, RequiredStorage: "native-locked-closed", Format: "UTF8_STRING", XlibReplyMax: 32768, State: "unavailable", Reason: "native-status-unconfirmed"}
+	result := Capabilities{Version: MetadataVersion, Epoch: c.epoch, Limits: &limits, SupportedActions: MetadataActions, RequiredStorage: "native-locked-closed", Format: CaptureFormats, XlibReplyMax: 32768, State: "unavailable", Reason: "native-status-unconfirmed"}
 	reply, err := c.status(ctx)
 	if err != nil || reply.Result != OK {
 		select {
@@ -206,10 +219,35 @@ func (p Page) Validate(request PageRequest) error {
 	}
 	var previous uint64
 	for i, item := range p.Items {
-		if item.Slot < p.Offset || item.Slot >= p.Next || i > 0 && item.Slot <= previous || item.Ref.Epoch != p.Epoch || item.Ref.Item == 0 || item.Ref.Generation == 0 || item.Representation != 1 || item.Length > 32768 || item.Deadline == 0 {
+		if item.Slot < p.Offset || item.Slot >= p.Next || i > 0 && item.Slot <= previous || item.Ref.Epoch != p.Epoch || item.Ref.Item == 0 || item.Ref.Generation == 0 || item.Representation == 0 || item.Representation&^formatMask != 0 || item.Length > 32768 || item.Deadline == 0 {
 			return errors.New("invalid clipboard descriptor")
 		}
+		// At most 16 slots. A replacement may change generation between
+		// reads, but the same exact action target cannot occupy two slots.
+		for _, prior := range p.Items[:i] {
+			if prior.Ref == item.Ref {
+				return errors.New("duplicate clipboard item reference")
+			}
+		}
 		previous = item.Slot
+	}
+	return nil
+}
+
+// ValidateForOwner binds a page to the ready capabilities observed before
+// listing. Each length covers all formats of one item. Slots are read at
+// different times, so their sum need not represent a single live total.
+func (p Page) ValidateForOwner(request PageRequest, owner Capabilities) error {
+	if err := p.Validate(request); err != nil {
+		return err
+	}
+	if owner.Validate() != nil || owner.State != "ready" || owner.Epoch != p.Epoch || owner.Limits.Items != p.Slots {
+		return errors.New("clipboard page differs from observed owner")
+	}
+	for _, item := range p.Items {
+		if item.Length > owner.Limits.PerItem {
+			return errors.New("clipboard item exceeds configured byte limit")
+		}
 	}
 	return nil
 }

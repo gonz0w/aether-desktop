@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import source
+from distribution import filter_stage
 
 
 class SourcePolicyTests(unittest.TestCase):
@@ -25,6 +26,36 @@ class SourcePolicyTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_dist_filters_private_copy_without_following_links(self):
+        stage = self.root / 'meson-dist/fvwm3-1'
+        stage.mkdir(parents=True)
+        (stage / 'meson.build').touch()
+        (stage / 'AGENTS.md').touch()
+        (stage / '.codex').mkdir()
+        (stage / '.codex/agent').touch()
+        (stage / 'doc').mkdir()
+        (stage / 'doc/.DS_Store').touch()
+        (stage / 'doc/AGENTS.md').touch()
+        (stage / 'dev-docs').symlink_to(self.root)
+        (self.root / 'keep').touch()
+        filter_stage(self.root, stage, self.root)
+        self.assertEqual(sorted(p.name for p in stage.iterdir()), ['doc', 'meson.build'])
+        self.assertEqual(list((stage / 'doc').iterdir()), [stage / 'doc/AGENTS.md'])
+        self.assertTrue((self.root / 'keep').exists())
+
+    def test_dist_rejects_checkout_and_redirected_stage(self):
+        stage = self.root / 'meson-dist/fvwm3-1'
+        stage.mkdir(parents=True)
+        (stage / 'meson.build').touch()
+        (stage / 'AGENTS.md').touch()
+        alias = stage.with_name('fvwm3-alias')
+        alias.symlink_to(stage)
+        for path, source_root in ((stage, stage), (alias, self.root),
+                                  (self.root, stage)):
+            with self.assertRaises(ValueError):
+                filter_stage(self.root, path, source_root)
+        self.assertTrue((stage / 'AGENTS.md').exists())
 
     def go_fixture(self, text):
         path = self.root / 'bin/FvwmPrompt/go.mod'
@@ -144,6 +175,34 @@ class SourcePolicyTests(unittest.TestCase):
             source.archive(self.root, self.root / 'output', epoch=-1)
         self.assertFalse((self.root / 'output').exists())
 
+    def test_dependency_and_workflow_inventory_records_sources_without_a_security_verdict(self):
+        (self.root / 'libs').mkdir()
+        (self.root / 'libs/cJSON.h').write_text(
+            '#define CJSON_VERSION_MAJOR 2\n#define CJSON_VERSION_MINOR 0\n#define CJSON_VERSION_PATCH 1\n')
+        (self.root / 'bin/FvwmPrompt').mkdir(parents=True)
+        (self.root / 'bin/FvwmPrompt/go.mod').write_text(
+            'module fixture\ngo 1.21\nrequire golang.org/x/text v0.9.0\n')
+        (self.root / '.github/workflows').mkdir(parents=True)
+        (self.root / '.github/workflows/fixture.yml').write_text(
+            'steps:\n  - uses: actions/checkout@v5\n  - uses: owner/action@' + 'a' * 40 + '\n')
+        report = source.maintenance_metadata(self.root)
+        self.assertEqual(report['vendored']['cJSON'], '2.0.1')
+        self.assertEqual(report['vendored']['go_modules']['golang.org/x/text'], 'v0.9.0')
+        self.assertEqual([item['full_commit_pin'] for item in report['workflow_references']], [False, True])
+        for reference in report['workflow_references']:
+            self.assertGreater(reference['line'], 0)
+            self.assertIn('Text reference only', reference['note'])
+
+    def test_archive_rejects_traversal_and_unsafe_symlinks(self):
+        for name in ('../escape', '/absolute'):
+            with self.assertRaises(ValueError):
+                source.safe_member(tarfile.TarInfo(name))
+        link = tarfile.TarInfo('safe/link')
+        link.type = tarfile.SYMTYPE
+        link.linkname = '../../escape'
+        with self.assertRaises(ValueError):
+            source.safe_member(link)
+
 
 @unittest.skipUnless(shutil.which('git'), 'real Git controls require Git')
 class SourceGitTests(unittest.TestCase):
@@ -151,22 +210,24 @@ class SourceGitTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory(prefix='fvwm source git ')
         self.root = Path(self.temp.name) / 'checkout'
         self.root.mkdir()
+        self.addCleanup(self.temp.cleanup)
+
+    def commit_fixture(self, data=b'source\n'):
         subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
-        self.data = bytes(range(256)) * 20000
-        (self.root / 'large file').write_bytes(self.data)
-        (self.root / 'executable').write_text('script\n')
-        (self.root / 'executable').chmod(0o755)
-        (self.root / 'link').symlink_to('large file')
+        (self.root / 'dev-docs').mkdir()
+        (self.root / 'dev-docs/evidence').write_text('keep\n')
+        (self.root / 'source name.c').write_bytes(data)
+        (self.root / 'source name.c').chmod(0o755)
+        (self.root / 'link').symlink_to('source name.c')
         (self.root / '.current-version').write_text('test\n')
         subprocess.run(['git', '-C', str(self.root), 'add', '.'], check=True)
         subprocess.run(['git', '-C', str(self.root), '-c', 'commit.gpgsign=false',
                         '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid',
                         'commit', '-qm', 'fixture'], check=True)
 
-    def tearDown(self):
-        self.temp.cleanup()
-
     def test_archive_streams_large_payload_and_manifest_hash_matches(self):
+        data = bytes(range(256)) * 20000
+        self.commit_fixture(data)
         output = Path(self.temp.name) / 'archive'
         with patch.object(Path, 'read_bytes', side_effect=AssertionError('whole-file read')):
             source.archive(self.root, output, epoch=123)
@@ -175,26 +236,57 @@ class SourceGitTests(unittest.TestCase):
         self.assertEqual(manifest['sha256'], hashlib.sha256(target.read_bytes()).hexdigest())
         self.assertEqual(manifest['bytes'], target.stat().st_size)
         with tarfile.open(target) as archive:
-            self.assertEqual(archive.extractfile('large file').read(), self.data)
-            self.assertEqual(archive.getmember('executable').mode, 0o755)
-            self.assertEqual(archive.getmember('link').linkname, 'large file')
+            self.assertEqual(archive.extractfile('source name.c').read(), data)
+            self.assertEqual(archive.getmember('source name.c').mode, 0o755)
+            self.assertEqual(archive.getmember('link').linkname, 'source name.c')
             self.assertTrue(all(item.mtime == 123 for item in archive.getmembers()))
 
     def test_dirty_development_archive_contains_commit_not_worktree(self):
-        (self.root / 'large file').write_text('uncommitted change')
+        data = b'committed source\n'
+        self.commit_fixture(data)
+        (self.root / 'source name.c').write_text('uncommitted change')
         with self.assertRaises(ValueError):
             source.archive(self.root, Path(self.temp.name) / 'refused')
         output = Path(self.temp.name) / 'development'
         source.archive(self.root, output, allow_dirty=True)
         self.assertTrue(json.loads((output / 'archive.json').read_text())['development_only'])
         with tarfile.open(output / 'source.tar.gz') as archive:
-            self.assertEqual(archive.extractfile('large file').read(), self.data)
+            self.assertEqual(archive.extractfile('source name.c').read(), data)
 
     def test_invalid_commit_does_not_create_output(self):
+        self.commit_fixture()
         output = Path(self.temp.name) / 'output'
         with self.assertRaises(subprocess.CalledProcessError):
             source.archive(self.root, output, ref='no-such-ref')
         self.assertFalse(output.exists())
+
+    def test_inventory_handles_spaces_links_and_deleted_files(self):
+        self.commit_fixture()
+        (self.root / 'source name.c').unlink()
+        (self.root / 'new file').write_text('new')
+        files = {item['path']: item for item in source.inventory(self.root, True)['files']}
+        self.assertEqual(files['source name.c']['state'], 'deleted')
+        self.assertEqual(files['link']['kind'], 'symlink')
+        self.assertIn('new file', files)
+
+    def test_archive_is_deterministic_does_not_delete_and_refuses_dirty(self):
+        self.commit_fixture()
+        # Output outside the fixture keeps it clean between archive calls.
+        with tempfile.TemporaryDirectory() as out:
+            for name, mask in (('first', '0002'), ('second', '0077')):
+                subprocess.run(['git', '-C', str(self.root), 'config', 'tar.umask', mask], check=True)
+                source.archive(self.root, Path(out) / name)
+            first = Path(out) / 'first/source.tar.gz'
+            self.assertEqual(first.read_bytes(), (Path(out) / 'second/source.tar.gz').read_bytes())
+            with tarfile.open(first) as archive:
+                self.assertIn('.current-version', archive.getnames())
+                self.assertIn('source name.c', archive.getnames())
+                self.assertEqual(archive.getmember('source name.c').mode, 0o755)
+                self.assertNotIn('dev-docs/evidence', archive.getnames())
+            self.assertTrue((self.root / 'dev-docs/evidence').is_file())
+            (self.root / 'new file').touch()
+            with self.assertRaises(ValueError):
+                source.archive(self.root, Path(out) / 'dirty')
 
 
 if __name__ == '__main__':

@@ -44,6 +44,7 @@ from mfl_stream_live import Connection
 from native_bindings_live import module_proxy, rows
 from native_capture import NativeCapture
 from session_x_errors import SessionXErrors
+from settings_snapshot import expanded_settings
 
 PROFILES = ('slate-dark', 'dune-light', 'classic-large')
 JOB_TITLE = 'File jobs'
@@ -162,7 +163,8 @@ def run(args, profile, run_root):
     binaries = [build / 'fvwm3', build / 'modules/FvwmForm/FvwmForm',
         build / 'bin/FvwmPrompt/fvwm-file-browser', build / 'bin/fvwm-desktop-capture']
     inputs = [Path(__file__).relative_to(source), Path('tests/live_x/native_bindings_live.py'),
-        Path('tests/live_x/browser_continuity_live.py')]
+        Path('tests/live_x/browser_continuity_live.py'),
+        Path('tests/live_x/settings_snapshot.py')]
     inputs += sorted(path.relative_to(source) for path in
         (source / 'bin/FvwmPrompt/internal/filejobs').glob('*.go'))
     inputs += sorted(path.relative_to(source) for path in
@@ -354,19 +356,25 @@ def run(args, profile, run_root):
                 return value['result']
 
             def configured_theme():
-                control.send(b'SendToModule FvwmDesktop query-settings jobs all\n')
-                values = {}
-                deadline = time.monotonic() + 5
-                while time.monotonic() < deadline:
-                    text = control.record().get('echo', {}).get('message', '')
-                    if not text.startswith('desktop-settings-jobs '):
-                        continue
-                    if text.endswith(' done'):
-                        break
-                    _, name, value = text.split(' ', 2)
-                    values[name] = json.loads(value)
-                return values if all(values.get(name, {}).get('effective') == value for name, value in
-                    [('palette', palette), ('appearance', appearance), ('transparency', False)]) else None
+                # A startup echo can succeed before a desktop settings
+                # observation is available. Match the provider reply by ID.
+                nonlocal serial
+                serial += 1
+                token = 'job-theme-' + str(serial)
+                rpc_peer.send(frame(token, resource='settings', scope='all'))
+                packet = rpc_peer.record()['reply']
+                assert packet['version'] == 1 and packet['id'] == token, packet
+                if packet['status'] != 'ok':
+                    assert packet['error']['code'] == 'provider_not_ready', packet
+                    return None
+                values = expanded_settings(packet['result'])['settings']
+                expected = {'palette': palette, 'appearance': appearance, 'transparency': False}
+                if all(values[name]['effective'] == value and
+                       values[name]['application'] == 'submitted-to-fvwm'
+                       for name, value in expected.items()):
+                    return values
+                return None
+
             evidence['theme_settings'] = wait_for_predicate('file jobs requested theme',
                 configured_theme, time.monotonic() + 12, process=core)
 

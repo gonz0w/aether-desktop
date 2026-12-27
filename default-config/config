@@ -1,4 +1,4 @@
-# FVWM-X baseline: Slate layout, centered launcher, four interchangeable palettes.
+# Aether Desktop baseline: Slate layout, centered launcher, four interchangeable palettes.
 # This is the only shipped default. Keep personal overrides in local.config;
 # the desktop never writes to that file or changes application toolkit themes.
 InfoStoreAdd slate_height 36

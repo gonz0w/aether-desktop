@@ -1664,7 +1664,7 @@ def run_profile(args, profile):
                 VmSize=fields.get('VmSize', '').strip(), source='Linux procfs status')
         else:
             evidence['helper_idle_cost']['memory'] = ('not captured; portable PID metadata only'
-                if args.installed_discovery else 'not captured on BSD')
+                if args.installed_discovery else 'not captured; installed discovery omitted')
         evidence['font'] = 'fixed' if args.installed_discovery else \
             ('DejaVu Sans Mono 18' if profile == 'classic-large' else 'Sans 10')
         ui.capture('transfer-ready.png')
@@ -1807,8 +1807,8 @@ def main():
     for name in defaults:
         parser.add_argument('--' + name, type=Path)
     args = parser.parse_args()
-    if not sys.platform.startswith(('linux', 'freebsd', 'openbsd')):
-        parser.error('actual UI fixture supports Linux/FreeBSD/OpenBSD only')
+    if not sys.platform.startswith('linux'):
+        parser.error('actual UI fixture supports Linux only')
     if args.capture_copy_only and (args.startup_only or args.installed_discovery):
         parser.error('--capture-copy-only requires normal themed mode, without '
             '--startup-only/--installed-discovery')

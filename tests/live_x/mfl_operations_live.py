@@ -93,7 +93,14 @@ def run(args):
                 assert time.monotonic() < deadline
                 time.sleep(.01)
             identity, generation = provider['provider'], provider['generation']
-            assert provider['operation_targets'] == ['applications', 'status']
+            assert provider['operation_targets'] == ['applications', 'status',
+                'session-status', 'session-reprobe', 'notification-test',
+                'notification-close', 'logout', 'power-status', 'power-reprobe',
+                'poweroff', 'reboot', 'suspend', 'lock']
+            # A saved preview always needs the typed settings payload.
+            assert provider['saved_preference_preview']['target'] == 'settings-preview'
+            assert request(method='action', operation='start', target='settings-preview',
+                provider=identity, generation=generation, expected=True) == 'invalid_request'
             request(method='set_mode', resource=None, mode='read-only', connection=observer)
             request(method='watch', resource='operations', provider=identity, connection=observer)
             request(method='action', operation='start', target='applications',

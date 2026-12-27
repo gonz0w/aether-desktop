@@ -57,6 +57,16 @@ func parse(args []string) (options, error) {
 	if len(args) == 0 {
 		return opt, nil
 	}
+	// Bound flag's own error formatting before it can quote arbitrary input.
+	// The longest call is a verb, three option/value pairs and a final --.
+	if len(args) > 8 {
+		return opt, errors.New("too many command arguments")
+	}
+	for _, arg := range args {
+		if len(arg) > len("--generation=18446744073709551615") {
+			return opt, errors.New("argument too long for a metadata option or decimal number")
+		}
+	}
 	opt.command = args[0]
 	flags := flag.NewFlagSet("fvwm-clipboard", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
@@ -75,7 +85,18 @@ func parse(args []string) (options, error) {
 		return opt, errors.New("unknown metadata command")
 	}
 	if err := flags.Parse(args[1:]); err != nil {
-		return opt, err
+		// The flag package includes rejected names and values in err, even
+		// with its output discarded. Only return fixed guidance to the CLI.
+		switch opt.command {
+		case "status":
+			return opt, errors.New("status takes no options")
+		case "list":
+			return opt, errors.New("use --offset and --limit at most once each with decimal values")
+		case "clear":
+			return opt, errors.New("clear needs one --epoch with a positive decimal value")
+		default:
+			return opt, errors.New("use --epoch, --item and --generation once each with positive decimal values")
+		}
 	}
 	if flags.NArg() != 0 {
 		return opt, errors.New("unexpected command arguments")
@@ -107,25 +128,39 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
+	fail := func(err error) int { fmt.Fprintln(diagnostics, "fvwm-clipboard:", err); return 1 }
+	status, err := request(ctx, sessionservice.RequestMessage{Version: sessionservice.Version, Verb: "status"})
+	if err != nil {
+		return fail(errors.New("session control request failed"))
+	}
+	if !sessionservice.Identity(status.Generation) || !sessionservice.Identity(status.Operation) {
+		return fail(errors.New("invalid session control identity"))
+	}
+	generation, operation := status.Generation, status.Operation
 	call := func(message sessionservice.RequestMessage) (sessionservice.Reply, error) {
-		status, err := request(ctx, sessionservice.RequestMessage{Version: sessionservice.Version, Verb: "status"})
-		if err != nil {
-			return sessionservice.Reply{}, errors.New("session control request failed")
-		}
-		if !sessionservice.Identity(status.Generation) || !sessionservice.Identity(status.Operation) {
-			return sessionservice.Reply{}, errors.New("invalid session control identity")
-		}
-		message.Version, message.Generation, message.Operation = sessionservice.Version, status.Generation, status.Operation
+		message.Version, message.Generation, message.Operation = sessionservice.Version, generation, operation
 		reply, err := request(ctx, message)
 		if err != nil {
 			return sessionservice.Reply{}, errors.New("session control request failed")
 		}
+		// Request validates the wire reply. Continue this observation with
+		// the next token from the same owner.
+		if reply.Generation != generation || !sessionservice.Identity(reply.Operation) || reply.Operation == operation {
+			return sessionservice.Reply{}, errors.New("session control reply unavailable or stale")
+		}
+		operation = reply.Operation
 		return reply, nil
 	}
 	emit := func(value any, success bool) int {
 		if err := json.NewEncoder(output).Encode(value); err != nil {
-			fmt.Fprintln(diagnostics, "fvwm-clipboard: output failed")
-			return 1
+			// An output error cannot undo a validated owner acknowledgment.
+			if _, action := value.(*clipboard.Reply); action {
+				if success {
+					return fail(errors.New("action applied but output failed"))
+				}
+				return fail(errors.New("action refused and output failed"))
+			}
+			return fail(errors.New("output failed"))
 		}
 		if success {
 			return 0
@@ -142,7 +177,6 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		}
 		return reply.ClipboardCapabilities, nil
 	}
-	fail := func(err error) int { fmt.Fprintln(diagnostics, "fvwm-clipboard:", err); return 1 }
 	if opt.command == "status" || opt.command == "list" {
 		caps, err := capabilities()
 		if err != nil {
@@ -154,12 +188,15 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		if caps.State != "ready" {
 			return emit(caps, false)
 		}
+		if opt.offset.value > caps.Limits.Items {
+			return fail(errors.New("offset exceeds configured clipboard slots"))
+		}
 		pageRequest := clipboard.PageRequest{Epoch: caps.Epoch, Offset: opt.offset.value, Limit: opt.limit.value}
 		reply, err := call(sessionservice.RequestMessage{Verb: "clipboard-list", ClipboardPage: &pageRequest})
 		if err != nil {
 			return fail(err)
 		}
-		if reply.ClipboardPage == nil || reply.ClipboardPage.Validate(pageRequest) != nil {
+		if reply.ClipboardPage == nil || reply.ClipboardPage.ValidateForOwner(pageRequest, *caps) != nil {
 			return fail(errors.New("invalid clipboard page reply"))
 		}
 		return emit(reply.ClipboardPage, reply.ClipboardPage.Result == clipboard.OK)
@@ -176,11 +213,8 @@ func run(args []string, output, diagnostics io.Writer, request requester) int {
 		native.Verb = clipboard.Clear
 	}
 	reply, err := call(sessionservice.RequestMessage{Verb: "clipboard", Clipboard: &native})
-	if err != nil {
-		return fail(err)
-	}
-	if reply.Clipboard == nil || reply.Clipboard.ValidateFor(native) != nil {
-		return fail(errors.New("invalid clipboard action reply"))
+	if err != nil || reply.Clipboard == nil || reply.Clipboard.ValidateFor(native) != nil {
+		return fail(errors.New("action outcome unconfirmed. Check fvwm-clipboard list before retrying"))
 	}
 	return emit(reply.Clipboard, reply.Clipboard.Result == clipboard.OK)
 }

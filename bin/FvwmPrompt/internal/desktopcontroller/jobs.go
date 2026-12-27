@@ -29,10 +29,14 @@ type ioResult struct {
 	err  error
 }
 
+func child(ctx context.Context, argv []string, input []byte, limit int, deadline time.Duration) ([]byte, error) {
+	return childWithEnv(ctx, argv, input, limit, deadline, os.Environ())
+}
+
 // The owner alone reaps/signals the leader. Reader/writer goroutines own only
 // their pipe ends; cancellation kills the group before a wait can release its
 // PID. Never signal a group after Wait4 has reaped its leader.
-func child(ctx context.Context, argv []string, input []byte, limit int, deadline time.Duration) ([]byte, error) {
+func childWithEnv(ctx context.Context, argv []string, input []byte, limit int, deadline time.Duration, env []string) ([]byte, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, err
 	}
@@ -60,7 +64,7 @@ func child(ctx context.Context, argv []string, input []byte, limit int, deadline
 		return nil, err
 	}
 	defer null.Close()
-	process, err := os.StartProcess(executable, argv, &os.ProcAttr{Env: os.Environ(), Files: []*os.File{inR, outW, null}, Sys: &syscall.SysProcAttr{Setpgid: true}})
+	process, err := os.StartProcess(executable, argv, &os.ProcAttr{Env: env, Files: []*os.File{inR, outW, null}, Sys: &syscall.SysProcAttr{Setpgid: true}})
 	if err != nil {
 		return nil, err
 	}

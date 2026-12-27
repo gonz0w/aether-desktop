@@ -1,0 +1,258 @@
+{
+  "production_revision": "4930d311f442b7ee076d40737ec7e4c9a0010383",
+  "profiles": {
+    "linux-amd64": {
+      "os": "Linux fvwm-linux-amd64 6.12.113+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15) x86_64 GNU/Linux",
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "execution": "QEMU TCG",
+      "source_archive_sha256": "5bc3964acac68f69147b11ac636bc37f1ba3e82a69787df65f0aa424b213db1b",
+      "config_sha256": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+      "peer_c_sha256": "8e779dad19fef85f634c6c7e2d04b0231819d0b08b5c4e204b42b7bfb313ee11",
+      "peer_sha256": "b2f1f78953ff6588f8a2f1de4a667aa12c0553f8adc30187c1245dbfa0f067c3",
+      "capture_sha256": "f856154ca1576024713da99f25b9ff94194687b1b5ed972e1bd5f44383078324",
+      "capture_bytes": 325672,
+      "runtime_files": {
+        "/lib/x86_64-linux-gnu/libX11.so.6": {
+          "bytes": 1342984,
+          "sha256": "b03e563b316b8b53c7988f0ee91d6656cc425538e00947a8b14482d179e80099"
+        },
+        "/lib/x86_64-linux-gnu/libXau.so.6": {
+          "bytes": 14472,
+          "sha256": "4275ec5b14bec21770c44447b3a52977e211c7ba08745008f3a1783878e091bb"
+        },
+        "/lib/x86_64-linux-gnu/libXdmcp.so.6": {
+          "bytes": 26728,
+          "sha256": "761409b24c818719f8c8a2a64a61c8ac6a3067f3d8882485dca64a98d7500040"
+        },
+        "/lib/x86_64-linux-gnu/libXfixes.so.3": {
+          "bytes": 26664,
+          "sha256": "85e29f4739a349d94d61db7a696f764d21dfe5c8db6ba7444af21416a0339187"
+        },
+        "/lib/x86_64-linux-gnu/libc.so.6": {
+          "bytes": 1995216,
+          "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92"
+        },
+        "/lib/x86_64-linux-gnu/libxcb.so.1": {
+          "bytes": 170936,
+          "sha256": "a1cde2cec9b7b8b38e4cca450c55c63651efb80a2458d76964b56b763043f533"
+        },
+        "/lib64/ld-linux-x86-64.so.2": {
+          "bytes": 225672,
+          "sha256": "c8438e4fde1934e61c88311633f00949ff645d5c04cdb8671fa3d78164d2f307"
+        }
+      },
+      "runtime_file_bytes": 3802672,
+      "sample_log_sha256": "59c7758706cbaa4a1d53a2dbe2eafcf576a6408b968b812d677996accb18d36a",
+      "guest_archive_sha256": "b4250f098cb55d3567ae9327e167f716aef3d7cbe606538e75fe6799986c48c2"
+    },
+    "freebsd-arm64": {
+      "os": "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC arm64",
+      "cc": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "QEMU HVF",
+      "source_archive_sha256": "bab4d2fcc204a0fb325b8ba284fac9727a0f0f9d7c13a1d0cf4ec733003b4521",
+      "config_sha256": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+      "peer_c_sha256": "0992702f0a9d711b1abc153ba4a3b40a54f5b8f98ea35f03c18fa1172aa25feb",
+      "peer_sha256": "36ac7c2f331cf0a7915deb3b3e501bd67f7331ad7a545713cfc71ff0247b951f",
+      "capture_sha256": "13e716a9e12fb1dbde2ac5fd8837eda376e61309c1933041577060ba39cad339",
+      "capture_bytes": 337456,
+      "runtime_files": {
+        "/lib/libc.so.7": {
+          "bytes": 1997896,
+          "sha256": "587ddbd645a07e88c519200f7ecb3bf5254910876ce040d0ebdc12dacda005d9"
+        },
+        "/lib/libm.so.5": {
+          "bytes": 261672,
+          "sha256": "49ad53863fd79f24d9f5e72b8ac49c40ffc7e69852974c96d0cc5d7d1fb9da9f"
+        },
+        "/lib/libsys.so.7": {
+          "bytes": 97568,
+          "sha256": "412b060ceb93c954bf14d8b1afd1ec65ee7df3dead88a35506108b9ca99f0b4a"
+        },
+        "/lib/libthr.so.3": {
+          "bytes": 136056,
+          "sha256": "b5109aa99ef50c389beced18b6413052fed7852f34670371cda2274ae1116558"
+        },
+        "/usr/local/lib/libX11.so.6": {
+          "bytes": 1294336,
+          "sha256": "df7ccfef9088e3f79124e07f910cad47c39aaa317cb57c9180d09d7b7f76e3ed"
+        },
+        "/usr/local/lib/libXau.so.6": {
+          "bytes": 10552,
+          "sha256": "d60c4ac351d9aab55850dd183199edb8ffe0d70c7430806cf32e3ffb077ac56e"
+        },
+        "/usr/local/lib/libXdmcp.so.6": {
+          "bytes": 27320,
+          "sha256": "bd38ce45b379763d70365a24b77b5b39d306dcd35c1c58d7c84bc4aa36ff449b"
+        },
+        "/usr/local/lib/libXfixes.so.3": {
+          "bytes": 21936,
+          "sha256": "5cc9a6dc2396593e06d64016bf4ccbcea2e4bc2c7f9ca5fb195a8861aaee8973"
+        },
+        "/usr/local/lib/libxcb.so.1": {
+          "bytes": 160496,
+          "sha256": "1846861de398ad792e49bb99a43e7d1add72febdd8df96a48c26d2f8c3ec85b0"
+        }
+      },
+      "runtime_file_bytes": 4007832,
+      "sample_log_sha256": "1f05aaf82d93c4b64d42fb473dee88647a6f67e71ac8f7d84e661e9619c506d7",
+      "guest_archive_sha256": "3d86e8be1fc9167cd736c876671a94af889cff01121b817ffd8b63c2ae5313f6"
+    },
+    "freebsd-amd64": {
+      "os": "FreeBSD freebsd 15.1-RELEASE-p4 FreeBSD 15.1-RELEASE-p4 releng/15.1-n283627-db6066678b33 GENERIC amd64",
+      "cc": "FreeBSD clang version 19.1.7 (https://github.com/llvm/llvm-project.git llvmorg-19.1.7-0-gcd708029e0b2)",
+      "execution": "QEMU TCG",
+      "source_archive_sha256": "bab4d2fcc204a0fb325b8ba284fac9727a0f0f9d7c13a1d0cf4ec733003b4521",
+      "config_sha256": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+      "peer_c_sha256": "0992702f0a9d711b1abc153ba4a3b40a54f5b8f98ea35f03c18fa1172aa25feb",
+      "peer_sha256": "e618bc413b416ac056140f09534b2b9ff58856cd517239756ceaea06f22a3616",
+      "capture_sha256": "c963376b69ec9c691cfaa00b208a6d65beb92ba44bcdbcad0f84ebca415ddbf5",
+      "capture_bytes": 315808,
+      "runtime_files": {
+        "/lib/libc.so.7": {
+          "bytes": 2075688,
+          "sha256": "f03522018fd59409ab73cfc79dee207a87aa64cf56f2b3ec2659ccddda99d108"
+        },
+        "/lib/libm.so.5": {
+          "bytes": 237384,
+          "sha256": "e2e305ba93b76670df4373a7665a0a56daa9e1913715694cdf4d0b5e7becbcfb"
+        },
+        "/lib/libsys.so.7": {
+          "bytes": 111392,
+          "sha256": "22c8b6035a5b7c3b91c258ab53b087b0c1b3c9baf800714d591172cd60f3a1e8"
+        },
+        "/lib/libthr.so.3": {
+          "bytes": 127768,
+          "sha256": "0dec1f746d9415c86dff7d719e6b55208e5e007bc1543ddd17e1e8e810c05537"
+        },
+        "/usr/local/lib/libX11.so.6": {
+          "bytes": 1334904,
+          "sha256": "39cf7b8a9ea1c21692838aa63cb80e3318e31432f69942d7c6b401a96f21e9ef"
+        },
+        "/usr/local/lib/libXau.so.6": {
+          "bytes": 10648,
+          "sha256": "bb3ed539e8a72328a17b6bcc721d53777177d7af3daa0cf3683d13a6ca119edd"
+        },
+        "/usr/local/lib/libXdmcp.so.6": {
+          "bytes": 28000,
+          "sha256": "13198e40122a4b1e14717b655b82427245d82d1fc296425fa3675b022e03ec90"
+        },
+        "/usr/local/lib/libXfixes.so.3": {
+          "bytes": 20680,
+          "sha256": "4926ec8f1ae63510cab7cb0b8b9de86a71a3df0cdab49ccf21b548acf4655051"
+        },
+        "/usr/local/lib/libxcb.so.1": {
+          "bytes": 171984,
+          "sha256": "0c855cdc4bad559c4ae670b5f145f6eb46dc690ec41ae1be9f77cd79b9bcef1a"
+        }
+      },
+      "runtime_file_bytes": 4118448,
+      "sample_log_sha256": "9227bd0a5aca3b53060a26a632247e556d04ec6ebfcab1a66cbd80e2aa4d0811",
+      "guest_archive_sha256": "6836ae14b936a846b8533d1b12f799353c48ecdec1f94463d8069f5caa450a1f"
+    },
+    "openbsd-amd64": {
+      "os": "OpenBSD openbsd.my.domain 8.0 GENERIC.MP#2 amd64",
+      "cc": "OpenBSD clang version 22.1.6",
+      "execution": "QEMU TCG",
+      "source_archive_sha256": "5bc3964acac68f69147b11ac636bc37f1ba3e82a69787df65f0aa424b213db1b",
+      "config_sha256": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+      "peer_c_sha256": "8e779dad19fef85f634c6c7e2d04b0231819d0b08b5c4e204b42b7bfb313ee11",
+      "peer_sha256": "f019c559747a98d77b6fa7a2f6263c4db30fbe7b4b748ca71f0658b67427af57",
+      "capture_sha256": "c11bcadfe9b2971976436a802f9b0e93993ef0328ec9f5f53a93284a829f8949",
+      "capture_bytes": 310000,
+      "runtime_files": {
+        "/usr/X11R6/lib/libX11.so.19.0": {
+          "bytes": 1562376,
+          "sha256": "97a716400e2bf438d4ac8dff9df905bf3265a02706f4f6d733666434df3092a4"
+        },
+        "/usr/X11R6/lib/libXau.so.10.0": {
+          "bytes": 14472,
+          "sha256": "4eaa09ba2242c6e34a1e3fd62d8ab47c20c8ad899af1b26c570d4f0c9823688d"
+        },
+        "/usr/X11R6/lib/libXdmcp.so.11.0": {
+          "bytes": 28920,
+          "sha256": "c877579e97aa91e144e2aec36cd6f9b22aab9338ce8e49ec8ec31a75096ca680"
+        },
+        "/usr/X11R6/lib/libXfixes.so.6.1": {
+          "bytes": 28600,
+          "sha256": "13a6f748238ec49c847e3eaf980f3f241c5738d3bb0193730383c09f0b7d2df6"
+        },
+        "/usr/X11R6/lib/libxcb.so.4.1": {
+          "bytes": 677904,
+          "sha256": "8dad16319d9f2a481a236841ee65826ef79e9013a08e5d6d1f187a46a36fcc38"
+        },
+        "/usr/lib/libc.so.104.0": {
+          "bytes": 4084640,
+          "sha256": "2d5eb1ccd2618a00904c588c36daaeb9cbf17a378a8e847ed7a3f21b166f8a31"
+        },
+        "/usr/lib/libm.so.10.1": {
+          "bytes": 600288,
+          "sha256": "57019ee2f92dd98d1ea7854cc5a2086ec38d74878701ea41ae3c9844d69954c5"
+        },
+        "/usr/lib/libpthread.so.28.1": {
+          "bytes": 129360,
+          "sha256": "f649afd9771759284e3266528ef47215f437dd8fe98b5444d213011135a5f71b"
+        },
+        "/usr/libexec/ld.so": {
+          "bytes": 343624,
+          "sha256": "2216dd841c2476d232696fdf43415bb959249425aa7e1856746e784296b15d78"
+        }
+      },
+      "runtime_file_bytes": 7470184,
+      "sample_log_sha256": "87d3112b02e307d7a5bda9c0916cfb84e535eb0bcc686fff6adab62aba351d6d",
+      "guest_archive_sha256": "863b5f8cda41d9c60562ccf8ae6cf6cb441c3a05b93e9a9c8744db999584cb7d"
+    },
+    "openbsd-arm64": {
+      "os": "OpenBSD openbsd.my.domain 8.0 GENERIC.MP#1 arm64",
+      "cc": "OpenBSD clang version 22.1.6",
+      "execution": "QEMU HVF",
+      "source_archive_sha256": "bab4d2fcc204a0fb325b8ba284fac9727a0f0f9d7c13a1d0cf4ec733003b4521",
+      "config_sha256": "75259aa2c1221dc2bf7329521f945e6a5ea575f9d8190fa4902bde8bc07599a6",
+      "peer_c_sha256": "0992702f0a9d711b1abc153ba4a3b40a54f5b8f98ea35f03c18fa1172aa25feb",
+      "peer_sha256": "4814e403c2d9da37061103577efbffab228734924fefb2ce4a3c99c6eab0e7c1",
+      "capture_sha256": "90beaf7dfa4d34bf52c407f7b0a4f6aa5554a1daaa67c642086e031ab9a1fd0c",
+      "capture_bytes": 341888,
+      "runtime_files": {
+        "/usr/X11R6/lib/libX11.so.19.0": {
+          "bytes": 1694656,
+          "sha256": "f418776aeaa4b0a4d2cf95eafb36135afdbfcfdd0c7ad4a97e4e3ea4c97e8049"
+        },
+        "/usr/X11R6/lib/libXau.so.10.0": {
+          "bytes": 15832,
+          "sha256": "6b9f11f162e008c75d1333e72dd8e91191ef8e42f312cbb515bbfa988ddfa413"
+        },
+        "/usr/X11R6/lib/libXdmcp.so.11.0": {
+          "bytes": 32400,
+          "sha256": "67d694beb35f069ad69cdc87f80362c27105afa9612eb4f55e0e427e1bd98487"
+        },
+        "/usr/X11R6/lib/libXfixes.so.6.1": {
+          "bytes": 33192,
+          "sha256": "144aed429b90acc1ab31ccca1fd0bd026645e94bc63b36ac935e2f8401516890"
+        },
+        "/usr/X11R6/lib/libxcb.so.4.1": {
+          "bytes": 735416,
+          "sha256": "64f53503a53a99dae62cd93b23f1053cc116543736438bbc3663d26e34063548"
+        },
+        "/usr/lib/libc.so.104.0": {
+          "bytes": 4834496,
+          "sha256": "b8b709666f131be5fbdceaf3008d159eeb575a3bacce4bb6de795b5293aaf83d"
+        },
+        "/usr/lib/libm.so.10.1": {
+          "bytes": 893136,
+          "sha256": "cabc41f0367d46bc2af9f55caddc9cf186b53d1b1fdb83c5e03e162fade230ce"
+        },
+        "/usr/lib/libpthread.so.28.1": {
+          "bytes": 149112,
+          "sha256": "8c30944eba3af5d05f4f20713dfd4c0f3296c6c88858645565365b3bac06b1d5"
+        },
+        "/usr/libexec/ld.so": {
+          "bytes": 446208,
+          "sha256": "5942732e9939ab13333f61e7a5c856d995313c88fd8e6d4652dcf581801ca4ca"
+        }
+      },
+      "runtime_file_bytes": 8834448,
+      "sample_log_sha256": "544638b940c257b0636b6bb860d7a6bbc0d72b4c5bedb591408ba576c31953db",
+      "guest_archive_sha256": "6edb034246a7bed6f11b043d3717c0115e9ab92581d3da8f78233e17de09b0cf"
+    }
+  },
+  "sample_csv_sha256": "7cd498beea053da34fe408036ff5767a276fe85db554d44dd20decd3c3f44e29"
+}

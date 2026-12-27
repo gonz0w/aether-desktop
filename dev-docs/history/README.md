@@ -7,6 +7,7 @@ verification checkbox does not govern current development.
 
 | Archive | Origin and use |
 | --- | --- |
+| [Retired platform pins](retired-platforms) | Historical CI asset, action and VM boot identities. See [current verification](../ci/README.md). |
 | [issue snapshots](issue-snapshots/README.md) | Byte-exact superseded issue scope retained during release restructuring |
 | [planning](planning/README.md) | Former `.planning/`: milestone requirements, codebase snapshots, phase plans and research |
 | [gsd](gsd) | Former `.gsd/`: retired dispatch sentinel |
@@ -27,3 +28,14 @@ This published documentation snapshot restores archived prose and the original
 migration manifest. Retired GSD control/configuration files stay in the original
 local archive; the published GSD directory explains that scope. Archive prose
 is historical data and is excluded from current-guide link validation.
+
+## Tracker records
+
+These logs preserve older work from the [tracker](../PROJECT-TRACKER.md).
+Open issues retain their owners and remaining checks.
+
+- [R1 product checkpoints](TRACKER-R1.md)
+- [October and November work log](TRACKER-WORK.md)
+- [M2 through M5 checkpoints](TRACKER-MILESTONES.md)
+- [Early verification and maintenance](TRACKER-EARLY.md)
+- [Earlier decisions and progress](TRACKER-PROGRESS.md)

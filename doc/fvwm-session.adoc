@@ -1,7 +1,7 @@
 = fvwm-session(1)
 :doctype: manpage
-:manmanual: FVWM-X Manual
-:mansource: FVWM-X
+:manmanual: Aether Desktop Manual
+:mansource: Aether Desktop
 
 == NAME
 
@@ -135,7 +135,15 @@ outcomes. A process start is not proof of service or application readiness.
 The parent tracks at most 32 notification IDs for its actual bus and server
 owner. It sends plain UTF-8 summaries up to 160 bytes and bodies up to 1024
 bytes, with control characters refused. Close requests apply only to its own
-IDs and the same server owner. Server replacement invalidates those IDs.
+IDs and the same server owner. A close succeeds only after acknowledgment for
+that exact ID. A failed or incomplete bus probe and server replacement
+invalidate the tracked IDs. A later successful probe on the original bus can
+restore notification availability, but it does not restore old IDs. Close
+requests are not replayed automatically. In Session and services, F6 requests a
+test notification. When available, F7 requests closure of the notice offered
+by that panel.
+If the target changes, delayed input from the earlier panel is rejected. Refresh
+the panel before trying the current control.
 Unavailable notifications use a local native notice where the desktop action
 provides one. No notification history, server, tray or bundled authentication
 locker is added.
@@ -145,8 +153,8 @@ disable independent portable/system power providers.
 == POWER AND MANUAL LOCK
 
 The default portable provider resolves fixed native commands through conservative
-absolute PATH roots. Linux prefers installed systemctl, otherwise shutdown;
-FreeBSD and OpenBSD use shutdown. Installed means request-capable with unknown
+absolute PATH roots. Linux prefers installed systemctl, otherwise shutdown.
+Aether power integration is pending. Installed means request-capable with unknown
 authorization; discovery never executes a power request to test permission.
 No arbitrary provider, executable path or argument registry is accepted.
 
@@ -162,19 +170,51 @@ request. Authentication and inhibitor management are outside this provider.
 The compiled-disabled helper reports unavailable without libdbus linkage.
 
 Session and its menus report per-action capability and bounded request outcomes.
-A request acknowledgment is not completed shutdown. After a denied, timed-out,
-disconnected or uncertain request, no fallback or automatic replay is attempted.
-Refresh and explicitly probe before deciding whether to request again. The
+A request acknowledgment is not completed shutdown. A reply with permission
+inconsistent with the selected provider or action cannot confirm the request.
+After a denied, timed-out, disconnected or uncertain request, no fallback or
+automatic replay is attempted. Refresh status and explicitly probe before
+choosing whether to retry. The
 existing direct FVWM/external-session native fallback remains usable. Power
 and notification providers have independent failure state.
 
-Manual Lock starts only an installed xlock or slock. The parent retains exactly
+The FVWM session does not start a locker when the desktop is idle. Display
+blanking does not establish that the desktop is protected. Manual Lock is
+an explicit request and cannot confirm protection. If its reply is lost or
+inconsistent, use Refresh in Session and services to obtain a fresh owner
+observation before explicitly retrying. The request is never replayed
+automatically. A running locker or startup callback does not establish
+protection.
+
+Manual Lock looks for xlock, then slock. On Linux, if both are absent,
+the session parent also looks for xsecurelock. It starts only the selected
+program and never retries with another provider on failure. It retains
 one observed child across FvwmDesktop/controller and ordinary FVWM Restart and
 refuses duplicate admission while pending/running. Once Start succeeds, requester
 disconnect, request deadline, controller restart and WM exit do not terminate the
-locker. Its waiter records exit; started, running and exited never attest screen
-protection. This is manual-lock process coordination, not a secure-readiness
-implementation.
+locker. Its waiter records the direct child's exit even if a helper keeps
+the standard output streams open.
+
+The locker observation may include a `provider` name. Discovery reports
+the selected fixed program when known. An admitted manual attempt keeps its
+provider and generation through start, failure or exit. A later power probe
+does not change the provider recorded for an active child. After that attempt
+ends, a subsequent explicit Lock retry uses the latest discovered plan.
+The provider field is omitted when the program is unknown. Its only values
+are `xlock`, `slock` and, on an owned Linux session, `xsecurelock`.
+
+If a power probe finds no replacement while the locker is running, the
+parent retains that child's exit observation, provider and generation.
+After exit, Lock is unavailable and is refused before clipboard capture is
+paused. Use *Probe power* to discover an available provider, then explicitly
+request Lock again.
+
+For XSecureLock, the parent supplies a fixed post-lock command and observes
+its startup callback for up to five seconds. This wait runs independently of
+the Lock request. Refresh to see the updated observation. Missing or late
+callbacks leave startup unconfirmed. The observation expires with the child.
+Neither the callback nor process lifetime establishes continuous protection
+or authenticated unlock. Clipboard capture stays disabled.
 
 Coordinated suspend is explicitly unavailable. The parent refuses it before
 constructing a native power request or sending a Suspend method, regardless of
@@ -204,6 +244,10 @@ optional native client retains JSON version 1 with kind power; public Session
 queries use schema 2. These are separate internal/public contracts. Session
 generation belongs to the parent lifetime; it is not a detector for each
 same-process FVWM exec.
+Older clients with strict private decoders can reject replies that include
+the locker provider. New clients accept its absence from an older parent.
+After upgrading, start a new login session with matching components and
+use *Probe power* to refresh discovery.
 The channel accepts no arbitrary commands, argument arrays, executable paths
 or window IDs. Public clients use the existing *FvwmMFL* typed session/settings
 and operation interfaces; they should not construct this private protocol.
@@ -230,6 +274,12 @@ autostart is unavailable for that login and a diagnostic explains why. The WM
 remains usable; no fixed sleep substitutes for readiness, and later Restart does
 not replay autostart.
 
+When initial acknowledgment fails, the initial power and locker discovery
+is reported unavailable. An explicit power probe can obtain a fresh observation.
+The failure does not erase a separate explicit probe, changed power policy or
+an already observed locker. Discovery and an observed process do not establish
+locker protection.
+
 == XDG AUTOSTART
 
 The parent runs one isolated acquisition worker after acknowledgment. It reads
@@ -254,6 +304,10 @@ observed executable to an absolute path. Files and directories can still change
 before launch; this observation is not an immutable executable identity.
 A launch result means started, not ready; exits, failed launches and skipped
 entries have distinct diagnostics. Per-application errors do not block login.
+The applications observation reports failures when all attempts fail and also
+when some independent applications are still running. Failed attempts remain
+visible after observed children exit. The session owner does not claim their
+readiness or termination ownership.
 
 The scan admits at most sixteen configuration roots, 1024 observed directory
 entries per root, 256 winning desktop entries, 256 KiB per file and 8 MiB total
@@ -339,8 +393,10 @@ privilege escalation or lock-provider readiness is implied.
 Clipboard history remains in development. The session owner has a private
 native capture/storage integration with explicit resource limits. Normal
 installed startup does not enable it: a qualified lock-state source and
-installed limits are still required. There is no clipboard settings option or
-history UI in this checkpoint.
+installed limits are still required. The *FvwmDesktop*(1) command
+`clipboard-history` opens a metadata window. It reports when history is
+unavailable. Opening the window does not enable capture. See
+*fvwm-clipboard*(1) for the metadata and access rules.
 
 The native process captures only the explicitly supported UTF8_STRING target
 from CLIPBOARD. It leaves PRIMARY alone. Advertised password-manager hints,
@@ -365,10 +421,10 @@ User Desktop Entry files with the _.desktop_ suffix; *$HOME/.config* is the defa
 System Desktop Entry files with the _.desktop_ suffix in root order; */etc/xdg* is the default configuration root.
 
 *$FVWM_USERDIR/desktop-state.json*::
-Shared desktop preferences: fifteen registered keys plus retained wallpaper,
-including the four session settings. Supported old schemas load automatically;
-a successful save writes schema 6. The compact Session editor has four fields;
-the appearance edit-all form retains eleven.
+Shared desktop preferences include the four session settings and retained
+wallpaper. The compact Session editor has four fields. The appearance
+edit-all form retains eleven. *FvwmDesktop*(1) describes the file format
+and how a successful save updates an older file.
 
 == SEE ALSO
 

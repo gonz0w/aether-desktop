@@ -41,6 +41,25 @@ PROFILES = ('slate-dark', 'dune-light', 'classic-large')
 COUNTERS = ('invalidations', 'started', 'published', 'rejected')
 
 
+def desktop_bindings(control, token):
+    control.send(('SendToModule FvwmDesktop bindings ' + token + '\n').encode())
+    deadline = time.monotonic() + 5
+    result = {}
+    while time.monotonic() < deadline:
+        message = control.record().get('echo', {}).get('message', '')
+        if message.startswith('FVWM_BINDINGS_1 ' + token + ' '):
+            _, _, domain, encoded = message.split()
+            assert domain in ('settings', 'apps', 'system')
+            assert domain not in result
+            entry = json.loads(bytes.fromhex(encoded))
+            assert entry['policy']['sources'] <= 8
+            assert entry['policy']['identity_bytes'] <= 2560
+            result[domain] = entry
+            if len(result) == 3:
+                return result
+    raise AssertionError('desktop binding diagnostics unavailable')
+
+
 def worker_proxy(real, directory, browser=False):
     """Gate original bytes, then execute the real isolated filesystem worker."""
     root = Path(directory)
@@ -235,22 +254,7 @@ def run(args, profile):
                 nonlocal serial
                 serial += 1
                 token = 'binding-stat-%d' % serial
-                control.send(('SendToModule FvwmDesktop bindings ' + token + '\n').encode())
-                deadline = time.monotonic() + 5
-                result = {}
-                while time.monotonic() < deadline:
-                    message = control.record().get('echo', {}).get('message', '')
-                    if message.startswith('FVWM_BINDINGS_1 ' + token + ' '):
-                        _, _, domain, encoded = message.split()
-                        assert domain in ('settings', 'apps', 'system')
-                        assert domain not in result
-                        entry = json.loads(bytes.fromhex(encoded))
-                        assert entry['policy']['sources'] <= 8
-                        assert entry['policy']['identity_bytes'] <= 2560
-                        result[domain] = entry
-                        if len(result) == 3:
-                            return result
-                raise AssertionError('desktop binding diagnostics unavailable')
+                return desktop_bindings(control, token)
 
             def settled_desktop():
                 state = desktop()
@@ -390,10 +394,10 @@ def run(args, profile):
             received = [row['text'] for row in rows(native) if row['direction'] == 'in']
             assert old_callback in received, (old_callback, received[-32:])
             assert not marker.exists(), 'old mapped application action used a new publication'
-            notice = view.wait('FVWM-X')
+            notice = view.wait('Aether Desktop')
             command('WindowId ' + str(notice) + ' Close')
             wait_for_predicate('stale-action notice dismissed',
-                lambda: not view.named('FVWM-X'), time.monotonic() + 4,
+                lambda: not view.named('Aether Desktop'), time.monotonic() + 4,
                 process=core)
             hook_rows = [row['text'] for row in rows(native) if
                 row['direction'] == 'out' and 'DynamicPopDownAction' in row['text']]

@@ -1,4 +1,4 @@
-# FVWM-X security maintenance status
+# Aether Desktop security maintenance status
 
 Updated 2026-10-21. This is an ongoing audit, not a security certification.
 The active work list and acceptance criteria are in
@@ -61,7 +61,7 @@ explicit. Selected configuration-view and Script packet/value policies are
 already covered; the selected interaction pickup is now qualified above.
 Broad audit owners remain open; PR142 is merged.
 
-OpenBSD 8.0 is the current qualified release on both VM architectures;
+OpenBSD 8.0 was the historical baseline on both VM architectures;
 [its checkpoint](verification/VERIFICATION-2026-10-20-OPENBSD-80.md) resolves
 the previously missing required entries. Follow future releases; 7.9 is out of
 scope. Older VESA/startup observations below remain dated historical evidence,

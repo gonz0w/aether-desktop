@@ -126,7 +126,7 @@ func (d *Controller) notice(text string) {
 	if len(text) > 8192 {
 		text = "Diagnostic text exceeds the display limit; context unavailable"
 	}
-	lines := []string{`Title "FVWM-X"`}
+	lines := []string{`Title "Aether Desktop"`}
 	for _, row := range strings.Split(text, "\n") {
 		lines = diagnosticText(lines, row)
 	}
@@ -388,17 +388,10 @@ func (d *Controller) systemMenu() {
 	system.AddMessage(desktopsettings.MenuMessage("Screenshot"), "SendToModule FvwmDesktop screenshot")
 	system.AddMessage(desktopsettings.MenuMessage("System monitor"), "SendToModule FvwmDesktop monitor")
 	menus = append(menus, system)
-	backend := "amixer"
-	if d.system == "OpenBSD" {
-		backend = "sndioctl"
-	}
-	if d.system == "FreeBSD" {
-		backend = "mixer"
-	}
 	sound := desktopsettings.NewLocalizedMenu("SlateSound", desktopsettings.MenuMessage("Sound"))
 	if !available {
 		sound.AddMessage(desktopsettings.MenuMessage("Sound control unavailable; waiting for desktop worker"), "Greyed")
-	} else if found(backend) == "" {
+	} else if d.system != "Linux" || found("amixer") == "" {
 		sound.AddMessage(desktopsettings.MenuMessage("No sound control backend is available"), "Greyed")
 	} else {
 		sound.AddMessage(desktopsettings.MenuMessage("Volume up"), "SendToModule FvwmDesktop volume up")

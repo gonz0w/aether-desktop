@@ -12,6 +12,15 @@ project(
     ],
 )
 
+host = host_machine.system()
+if host == 'aether' and host_machine.cpu_family() == 'x86_64'
+    platform_role = 'Production target (qualification pending)'
+elif host == 'linux'
+    platform_role = 'Testing only'
+else
+    error('Select x86_64 Aether or a Linux test environment.')
+endif
+
 add_project_arguments(
     [
         '-fno-common',
@@ -20,10 +29,6 @@ add_project_arguments(
     ],
     language: 'c',
 )
-
-# This script is used to clean up the release tarball when calling
-# "meson dist".
-meson.add_dist_script('meson-scripts/dist-tarball.sh')
 
 cc = meson.get_compiler('c')
 
@@ -36,7 +41,7 @@ endforeach
 
 # Apply defenses that are independent of distributor CFLAGS.
 hardening_flags = ['-fstack-protector-strong']
-if host_machine.system() == 'linux'
+if host == 'linux'
     hardening_flags += '-fstack-clash-protection'
 endif
 if (
@@ -79,15 +84,13 @@ endforeach
 
 # Do not rely on GCC distribution specs: Clang/lld may default to lazy
 # binding. Require complete RELRO and a non-executable stack where supported.
-if host_machine.system() == 'linux'
+if host == 'linux'
     foreach flag : ['-Wl,-z,relro', '-Wl,-z,now', '-Wl,-z,noexecstack']
         if cc.has_link_argument(flag)
             add_project_link_arguments(flag, language: 'c')
         endif
     endforeach
 endif
-
-host = host_machine.system() # This is the target system when cross compiling
 
 m_dep = cc.find_library('m', required: false)
 if m_dep.found()
@@ -130,11 +133,6 @@ if host_machine.endian() == 'big'
     conf.set('WORDS_BIGENDIAN', true)
 endif
 
-if host_machine.system() == 'darwin'
-    conf.set10('HOST_MACOS', true)
-    add_project_arguments(['-Wno-nonportable-include-path'], language: 'c')
-endif
-
 # Set static configuration.
 conf.set_quoted('VERSION', meson.project_version())
 conf.set_quoted('VERSIONINFO', fvwm_vcs_versioninfo)
@@ -159,7 +157,7 @@ conf.set('fd_set_size_t', 'int')
 conf.set('EXECUTABLE_EXTENSION', 'NULL')
 
 # Enable FTMs
-if host_machine.system() == 'linux'
+if host == 'linux'
     conf.set10('_DEFAULT_SOURCE', true) # usleep
 endif
 
@@ -179,7 +177,6 @@ headers = [
     'strings.h',
     'sys/select.h',
     'sys/stat.h',
-    'sys/systeminfo.h',
     'sys/time.h',
     'sys/wait.h',
     'unistd.h',
@@ -203,7 +200,7 @@ int main(void)
         (sigaction)(SIGTERM, &action, 0);
 }
 ''', dependencies: syslibs, name: 'POSIX signal installation')
-    error('FVWM-X requires POSIX sigaction and sigemptyset')
+    error('Aether Desktop requires POSIX sigaction and sigemptyset')
 endif
 # End POSIX signal installation requirement.
 
@@ -313,6 +310,8 @@ else
     py = py_mod.find_installation(get_option('python'))
 endif
 
+meson.add_dist_script(py, files('tools/maintenance/distribution.py'))
+
 # Perl is a required dependency, we generate shebangs at buildtime
 perl = find_program('perl', required: true)
 
@@ -355,6 +354,8 @@ if fribidi.found()
 endif
 
 # Segmentation belongs only to consumers extracting the private adapter.
+form_shaping = get_option('form-shaping')
+conf.set10('HAVE_FORM_SHAPING', form_shaping)
 text_graphemes = dependency(
     'libgrapheme',
     version: '=3.0.0',
@@ -364,31 +365,7 @@ conf.set10('HAVE_TEXT_GRAPHEMES', text_graphemes.found())
 
 iconv_warning = false
 
-# BSD builds also search ports headers. Meson's libc probe does not,
-# so a ports iconv.h can otherwise select libiconv symbols without
-# linking the library that supplies them. OpenBSD also needs the explicit
-# ports library directory to discover its optional iconv implementation.
-use_ports_iconv = false
-if host in ['freebsd', 'openbsd'] and not get_option('iconv').disabled()
-    use_ports_iconv = cc.has_header_symbol(
-        'iconv.h', '_LIBICONV_VERSION', args: ['-I/usr/local/include'],
-    )
-endif
-if use_ports_iconv
-    ports_iconv = cc.find_library(
-        'iconv', dirs: ['/usr/local/lib'], required: get_option('iconv'),
-    )
-    if ports_iconv.found()
-        iconv = declare_dependency(
-            dependencies: ports_iconv,
-            compile_args: ['-I/usr/local/include'],
-        )
-    else
-        iconv = dependency('iconv', required: get_option('iconv'))
-    endif
-else
-    iconv = dependency('iconv', required: get_option('iconv'))
-endif
+iconv = dependency('iconv', required: get_option('iconv'))
 if iconv.found()
     iconv_code = '''
     #include <iconv.h>
@@ -448,24 +425,8 @@ if text_graphemes.found()
 endif
 conf.set10('HAVE_FORM_GRAPHEME_CODESET', form_grapheme_codeset)
 
-# BSD ports install gettext outside the compiler's default library search.
-# Select its headers and library together, as with the ports iconv above.
 nls_enabled = false
-if host in ['freebsd', 'openbsd'] and not get_option('nls').disabled()
-    ports_libintl = cc.find_library(
-        'intl', dirs: ['/usr/local/lib'], required: false,
-    )
-    if ports_libintl.found()
-        libintl = declare_dependency(
-            dependencies: ports_libintl,
-            compile_args: ['-I/usr/local/include'],
-        )
-    else
-        libintl = dependency('intl', required: get_option('nls'))
-    endif
-else
-    libintl = dependency('intl', required: get_option('nls'))
-endif
+libintl = dependency('intl', required: get_option('nls'))
 if libintl.found()
     nls_msgfmt = find_program('msgfmt', required: get_option('nls'))
     nls_enabled = nls_msgfmt.found()
@@ -733,12 +694,6 @@ configure_file(
 install_mask_755 = 'rwxr-xr-x'
 
 includedirs = []
-# To be consistent with the autotools build, we need to add /usr/local/include
-# to the include path on *BSD.
-if host in ['freebsd', 'openbsd']
-    usrlocal_includes = include_directories('/usr/local/include')
-    includedirs += usrlocal_includes
-endif
 lib_includes = include_directories('.')
 fvwm_includes = include_directories('fvwm')
 
@@ -874,6 +829,7 @@ summary(
 )
 
 environment_summary = {
+    'Aether Desktop': platform_role,
     'Build': build_machine.system(),
     'Build CPU Family': build_machine.cpu_family(),
     'Host CPU Family': host_machine.cpu_family(),
@@ -918,6 +874,7 @@ summary(
 
 featurevals = {
     'BiDi': fribidi.found() ? fribidi : false,
+    'Form shaping': form_shaping,
     'Grapheme editing': text_graphemes.found() ? text_graphemes : false,
     'FreeType': freetype.found() ? freetype : false,
     'Go Modules': true,

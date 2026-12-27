@@ -104,7 +104,7 @@ attempt remain available; a later failure does not erase preceding evidence.
 
 ## Asset review and remaining CI gates
 
-[Asset pins](../ci/ASSET-PINS-2026-10-12.json) record exact downloaded bytes for
+[Asset pins](../history/retired-platforms/ASSET-PINS-2026-10-12.json) record exact downloaded bytes for
 AnyVM 0.7.2 and four VM image/profile/launch triples, from the official
 [AnyVM release](https://github.com/anyvm-org/anyvm/releases/tag/v0.7.2),
 [FreeBSD builder release](https://github.com/anyvm-org/freebsd-builder/releases/tag/v2.2.8)

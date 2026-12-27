@@ -4,7 +4,7 @@ Describe the concrete problem, final behavior and bounded scope.
 
 ## Roadmap and compatibility
 
-Refs gonz0w/fvwm-x#N for broader/partial work. Use Closes only when every
+Refs gonz0w/aether-desktop#N for broader/partial work. Use Closes only when every
 criterion of that issue is satisfied on merge. Link tracker IDs and decisions.
 State whether supported configuration names, arguments or formats change.
 Name the R1/R2/R3 target, Major/Minor work breadth and exact acceptance criteria

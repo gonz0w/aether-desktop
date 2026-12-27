@@ -12,8 +12,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools/maintenance'))
-import qemu_bsd as qemu
 import qemu_storage as storage
+from common import fresh_output
 
 
 class StorageTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class StorageTests(unittest.TestCase):
             expected = gitdir.resolve().parents[2]
         self.assertEqual(self.real_canonical(ROOT), expected)
         # End-to-end positive publication stays in the measured canonical root.
-        with qemu.fresh_output(out, self.checkout) as stage:
+        with fresh_output(out, self.checkout) as stage:
             (stage / 'receipt').write_text('tiny accepted fixture\n')
         self.assertEqual((out / 'receipt').read_text(), 'tiny accepted fixture\n')
         self.assertFalse((self.checkout / 'builddir').exists())
@@ -147,29 +147,6 @@ class StorageTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 storage.preflight(self.args(), self.checkout, 1, 1)
 
-    def test_run_refusal_precedes_source_parsing_publication_and_producers(self):
-        source = self.root / 'source.tgz'
-        source.write_bytes(b'tiny not-yet-parsed input')
-        script = self.root / 'run.sh'
-        script.write_text('true\n')
-        args = self.args(source_archive=source, run_script=script,
-                         prepare_script=None, profile='freebsd-amd64',
-                         boot_timeout=1, run_timeout=1)
-        with patch.object(qemu, 'preflight_storage', side_effect=ValueError('full')), \
-             patch.object(qemu, 'fresh_output') as publish, \
-             patch.object(qemu, 'validate_source') as parse, \
-             patch.object(qemu.ci_assets, 'materialize') as acquire, \
-             patch.object(qemu, 'command') as command, \
-             patch.object(qemu, 'LoggedVM') as vm:
-            with self.assertRaisesRegex(ValueError, 'full'):
-                qemu.run(args)
-            self.assertGreater(qemu.preflight_storage.call_args.args[2], qemu.MAX_IMAGE)
-            self.assertGreater(qemu.preflight_storage.call_args.args[3], 0)
-            for blocked in (publish, parse, acquire, command, vm):
-                blocked.assert_not_called()
-        self.assertEqual(source.read_bytes(), b'tiny not-yet-parsed input')
-        self.assertFalse(args.output.exists())
-        self.assertFalse(args.cache.exists())
 
 
 if __name__ == '__main__':

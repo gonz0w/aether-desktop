@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import shutil
 import sys
 import tempfile
 import unittest
@@ -39,11 +38,7 @@ if name == 'go':
         out.write(json.dumps(['offline-env', [os.environ.get(key) for key in
             ('GOTOOLCHAIN', 'GOPROXY', 'GOSUMDB')]])+"\\n")
 if name == 'uname':
-    print(os.environ.get('NATIVE_GATE_TEST_RELEASE', '8.0') if args == ['-r']
-          else os.environ['NATIVE_GATE_TEST_OS'])
-if name == 'sysctl':
-    print(os.environ.get('NATIVE_GATE_TEST_KERNEL',
-                         'OpenBSD 8.0 (GENERIC.MP) #1'))
+    print(os.environ['NATIVE_GATE_TEST_OS'])
 if name == 'python3':
     if args == ['--version']:
         print('Python contract stub')
@@ -68,7 +63,7 @@ if name == 'meson':
             exe.chmod(0o755)
 '''
         for name in ('uname', 'meson', 'cc', 'readelf', 'file', 'go',
-                     'python3', 'sysctl'):
+                     'python3'):
             path = self.bin / name
             path.write_text(stub)
             path.chmod(0o755)
@@ -87,45 +82,16 @@ if name == 'meson':
         return next(args for name, args in calls if name == 'meson' and
             args and args[0] == 'setup')
 
-    def test_openbsd_refuses_other_releases_before_build(self):
-        self.env['NATIVE_GATE_TEST_OS'] = 'OpenBSD'
-        for version in ('7.9', '8.0-current', '8.1'):
-            with self.subTest(version=version):
-                self.env['NATIVE_GATE_TEST_RELEASE'] = version
-                calls = self.run_gate(succeeds=False)
-                self.assertFalse(any(name == 'meson' for name, _ in calls))
-                self.log.unlink()
-
-    def test_openbsd_refuses_snapshot_kernel_with_release_uname(self):
-        self.env['NATIVE_GATE_TEST_OS'] = 'OpenBSD'
-        self.env['NATIVE_GATE_TEST_RELEASE'] = '8.0'
-        for kernel in ('OpenBSD 8.0-current (GENERIC.MP) #1',
-                       'OpenBSD 8.0-stable (GENERIC.MP) #1', ''):
-            with self.subTest(kernel=kernel):
-                self.env['NATIVE_GATE_TEST_KERNEL'] = kernel
-                calls = self.run_gate(succeeds=False)
-                self.assertFalse(any(name == 'meson' for name, _ in calls))
-                self.log.unlink()
-
-    def test_platform_wrappers_and_staging(self):
-        for system, entry in [('Linux', 'run_on_linux.sh'),
-                ('FreeBSD', 'run_on_bsd.sh'), ('OpenBSD', 'run_on_bsd.sh')]:
-            with self.subTest(system=system):
-                self.env['NATIVE_GATE_TEST_OS'] = system
-                calls = self.run_gate(entry)
-                args = self.setup_args(calls)
-                self.assertIn('--buildtype=debugoptimized', args)
-                self.assertIn('-Dlive-x-tests=true', args)
-                self.assertIn('-Dpng-security-backport=true', args)
-                self.assertFalse(any(arg.startswith('-Dgolang=') for arg in args))
-                self.assertIn(['offline-env', ['local', 'off', 'off']], calls)
-                pkg = next(arg for arg in args if arg.startswith('-Dpkg_config_path='))
-                self.assertIn('/private/test-libs', pkg)
-                if system != 'Linux':
-                    self.assertIn('/usr/X11R6/lib/pkgconfig', pkg)
-                self.assertTrue((self.build / 'install-stage/usr/local/bin/fvwm3').exists())
-                self.log.unlink()
-                shutil.rmtree(self.build)
+    def test_linux_wrapper_and_staging(self):
+        calls = self.run_gate('run_on_linux.sh')
+        args = self.setup_args(calls)
+        self.assertIn('--buildtype=debugoptimized', args)
+        self.assertIn('-Dlive-x-tests=true', args)
+        self.assertIn('-Dpng-security-backport=true', args)
+        self.assertFalse(any(arg.startswith('-Dgolang=') for arg in args))
+        self.assertIn(['offline-env', ['local', 'off', 'off']], calls)
+        self.assertIn('-Dpkg_config_path=/private/test-libs', args)
+        self.assertTrue((self.build / 'install-stage/usr/local/bin/fvwm3').exists())
 
     def test_go_profile_is_offline_and_stages_only_clients(self):
         calls = self.run_gate(flags=('--go-clients',))
@@ -182,10 +148,9 @@ if name == 'meson':
                 self.log.unlink()
 
     def test_wrong_platform_refuses_before_setup(self):
-        for system, entry, flags in [('Darwin', 'run_native_gate.sh', ()),
-                ('OpenBSD', 'run_on_linux.sh', ()),
-                ('Linux', 'run_on_bsd.sh', ()),
-                ('FreeBSD', 'run_native_gate.sh', ('--sanitizers',))]:
+        for system, entry, flags in [('OtherOS', 'run_native_gate.sh', ()),
+                ('OtherOS', 'run_on_linux.sh', ()),
+                ('OtherOS', 'run_native_gate.sh', ('--sanitizers',))]:
             with self.subTest(system=system, entry=entry):
                 self.env['NATIVE_GATE_TEST_OS'] = system
                 calls = self.run_gate(entry, flags, succeeds=False)

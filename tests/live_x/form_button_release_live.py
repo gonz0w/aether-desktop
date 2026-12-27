@@ -13,7 +13,7 @@ The default additionally checks ordinary clicks, orphan/wrong-button/outside
 releases, cross-button release, keyboard, unmap/remap, ActivateOnPress,
 GrabServer restoration and one observed 2x UI-scaled click. No command callback
 or X button event is synthesized. Negative observations use the same one-second
-receipt window. Linux/FreeBSD/OpenBSD only; broader UI/platform gates remain.
+receipt window. Linux only; broader UI/platform gates remain.
 --lifecycle-tail-only skips the first seven groups explicitly and runs the four
 lifecycle/activation/scale groups on a fresh Normal Form. It excludes fast-only.
 """
@@ -561,8 +561,8 @@ def main():
     for name in ('fvwm', 'mfl', 'form'):
         parser.add_argument('--' + name, type=Path)
     args = parser.parse_args()
-    if not sys.platform.startswith(('linux', 'freebsd', 'openbsd')):
-        parser.error('fixture requires Linux/FreeBSD/OpenBSD X11 execution')
+    if not sys.platform.startswith('linux'):
+        parser.error('fixture requires Linux X11 execution')
     args.build = args.build.resolve(strict=True)
     args.config_header = (args.config_header or args.build /
         'config.h').resolve(strict=True)

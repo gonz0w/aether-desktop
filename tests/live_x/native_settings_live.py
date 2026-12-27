@@ -14,8 +14,6 @@ Default --groups wire controller runs raw pipe checks once on the first profile
 and controller/GTK/editor checks on every selected profile. --groups wire runs
 only the first profile, without Desktop, GTK, Xcursor consumers or captures.
 --groups controller omits the raw helper cases explicitly.
-FreeBSD/OpenBSD permit only --groups wire, using actual owned child Wait and
-declared executable input hashes; Linux /proc identity is not inferred there.
 --installed-helper-lookup removes the helper override from the owned Desktop
 process environment; supply explicit absolute --desktop and --helper installed
 paths. The latter remains the expected real child identity and hash input.
@@ -82,21 +80,9 @@ def digest(path):
 
 
 def owned_spawn_identity(process, argv, env):
-    """Keep Linux kernel evidence; BSD records only the owned Popen contract."""
-    if sys.platform == 'linux':
-        return child_identity(process.pid, os.getpid())
-    assert sys.platform.startswith(('freebsd', 'openbsd'))
-    arguments = [str(v) for v in argv]
-    executable = (arguments[0] if '/' in arguments[0] else
-        shutil.which(arguments[0], path=env.get('PATH', os.defpath)))
-    assert executable is not None, arguments
-    path = Path(executable).resolve()
-    assert path.is_file() and os.access(path, os.X_OK), path
-    return dict(kind='owned-spawn', child=process.pid, parent=os.getpid(),
-        platform=sys.platform, declared_argv=arguments,
-        executable_input=dict(path=str(path), sha256=digest(path)),
-        kernel_image='not observed; declared executable input only',
-        wait_method='owned Popen.wait; actual returncode recorded on teardown')
+    """Record the owned child's kernel identity on the Linux test host."""
+    assert sys.platform == 'linux'
+    return child_identity(process.pid, os.getpid())
 
 
 def decode_xsettings(data):
@@ -1267,8 +1253,7 @@ def controller_cases(args, profile, runtime, env, out, evidence, observer, nativ
 
 
 def run(args, profile):
-    assert sys.platform == 'linux' or (
-        sys.platform.startswith(('freebsd', 'openbsd')) and args.groups == ['wire'])
+    assert sys.platform == 'linux'
     source = Path(__file__).resolve().parents[2]
     out = args.artifacts_dir / profile
     out.mkdir(parents=True, exist_ok=False)
@@ -1447,13 +1432,8 @@ def main():
         if any(getattr(args, name) is None or not getattr(args, name).is_absolute()
                 for name in ('desktop', 'helper')):
             parser.error('--installed-helper-lookup requires absolute --desktop and --helper')
-    if sys.platform.startswith(('freebsd', 'openbsd')):
-        if args.groups != ['wire']:
-            parser.error('BSD supports only --groups wire; controller requires Linux')
-        if args.execution_profile not in ('native-cpu', 'emulated-cpu'):
-            parser.error('BSD requires --execution-profile native-cpu or emulated-cpu')
-    elif sys.platform != 'linux':
-        parser.error('requires an owning Linux, FreeBSD or OpenBSD executor')
+    if sys.platform != 'linux':
+        parser.error('requires an owning Linux executor')
     if not shutil.which('Xvfb'):
         parser.error('unavailable required actual Xvfb server')
     args.build, args.artifacts_dir = args.build.resolve(), args.artifacts_dir.resolve()

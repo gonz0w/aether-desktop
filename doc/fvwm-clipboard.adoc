@@ -1,7 +1,7 @@
 = fvwm-clipboard(1)
 :doctype: manpage
-:manmanual: FVWM-X Manual
-:mansource: FVWM-X
+:manmanual: Aether Desktop Manual
+:mansource: Aether Desktop
 
 == NAME
 
@@ -47,12 +47,36 @@ When *FvwmDesktop*(1) is running, open its native metadata manager with:
 SendToModule FvwmDesktop clipboard-history
 ....
 
-The window shows only numeric identifiers, representation, byte count and pin
-state. It uses the same private session endpoint and exact-reference controls
-as this command. Arrows focus a row; F3 pins, F4 unpins, F8 removes, and F5
-refreshes. F1/F2 page through configured slots when available. F9 opens a clear
-confirmation; F10 confirms and Escape cancels. Escape in the main window closes
-it and returns focus by the existing FVWM policy.
+The window shows an item number, format names, combined encoded byte count and
+pin state. A row can read `Item 101, Text + PNG + URIs, 4096 bytes, unpinned`.
+Only available formats appear, in the order Text, PNG, URIs.
+Each page shows at most sixteen configured slots, with a one-based inclusive
+slot range. An empty page with more slots shows a hint to press F2 for the next
+page. The command's *--offset* remains zero-based and its representation
+remains a numeric mask, as described below.
+
+Press F6 to cycle the current page through All, Text, PNG, URIs and Pinned,
+then back to All. The window shows the active filter and matching count. An
+item with several formats matches each format it contains. F1/F2 change pages
+and F5 refreshes while keeping the filter. After refresh, focus stays on the
+same item if it is still displayed. Otherwise, focus moves to the first visible
+row, if any. F7 shows all items on the current page. Reopening the window
+resets the filter to All.
+
+On a ready history page, press F11 for History limits. The read-only view
+shows the configured number of slots, combined encoded bytes allowed per item,
+total payload limit and maximum retention window. History is session-only
+and separate from the current clipboard selection. Pinned items
+still expire, and items added later may expire sooner. The view contains no
+payload or item actions and does not enable capture. Press Escape to return
+to the same page, filter and focused item. Press F5 from the list to refresh.
+
+The window uses the same private session endpoint and exact-reference controls
+as this command. Arrows focus a row; F3 pins, F4 unpins and F8 removes. To
+clear history, press F7 first if the list is filtered. F9 opens a clear
+confirmation; F10 confirms and Escape cancels. Canceling returns to the focused
+row. Escape in the main window closes it and returns focus by the existing FVWM
+policy.
 
 Disabled, blocked, unavailable and empty states are explicit. The window does
 not enable capture, show content or previews, search protected data, or restore
@@ -71,16 +95,25 @@ remain separate work.
   unprotected storage.
 
 *list* [*--offset* _slot_] [*--limit* _count_]::
-  List a page of numeric text-source descriptors. The offset defaults to 0;
+  List a page of numeric content descriptors. The offset defaults to 0;
   the limit defaults to 16 and must be from 1 through 16. A page can contain
   fewer items than the limit when slots are empty. Use the returned page
   position to continue. A slot is a page position, not an item identity.
+  Each invocation requests one page from the session that reported the
+  capabilities. An offset equal to the configured slot count returns an empty,
+  complete page when the owner is ready and the request succeeds. A larger
+  offset is refused before a page is requested. If the session changes or the
+  request token expires during the read, the command fails without printing a
+  partial page. The client does not retry automatically. Run *list* again to
+  start a fresh observation.
 
 *pin* | *unpin* | *remove*::
   Act on the exact item reference supplied by *--epoch*, *--item* and
   *--generation*. The values are positive decimal unsigned 64-bit integers.
   Pinning does not extend an item's expiry or bypass capacity limits. Removing
   an item retires it; native cleanup releases its resource charge afterward.
+  A reply that reports success while the owner state is locked or unknown
+  leaves the action unconfirmed. The client does not retry it automatically.
 
 *clear* *--epoch* _epoch_::
   Clear the history for the specified current owner epoch. Clear waits for an
@@ -96,7 +129,10 @@ reference before trying another action. The client does not retry an action
 against a different reference. State changes and native-owner shutdown are not
 public commands. Closing a read-only observation does not end the session
 history owner. A cancelled submitted mutation remains uncertain and can retire
-the native owner; it is never retried against a new reference.
+the native owner; it is never retried against a new reference. A missing or
+invalid reply after a pin, unpin, remove or clear attempt also leaves the
+outcome unconfirmed. List current history before deciding whether to retry.
+The client never replays the action automatically.
 
 == OUTPUT CONTRACT
 
@@ -113,26 +149,41 @@ Each returned item has an exact epoch/item/generation reference, representation,
 encoded byte count, native deadline and pin state. Native deadlines are
 monotonic milliseconds, not Unix timestamps. Pages are observations rather than
 payload leases or transactions: capture and expiry can change history between
-requests. A refused or blocked page contains no item descriptors.
+requests. A refused or blocked page contains no item descriptors. The window
+and command both reject an observation if its owner epoch, configured slot
+count or per-item size is inconsistent with the ready owner. They publish no
+partial rows and do not retry the observation automatically.
+
+The representation is a numeric mask. Bit 1 denotes UTF8_STRING, bit 2
+denotes image/png and bit 4 denotes text/uri-list. Add the bits for an item
+with more than one representation, so the mask ranges from 1 through 7.
+The encoded byte count is the combined length of those representations.
 
 == HISTORY AND LOCKS
 
 The selected history policy is session-only and persistence is off. Capture
 uses CLIPBOARD; PRIMARY is not synchronized. Advertised password-manager
 hints exclude an item. An absent hint does not prove that copied data is
-nonsensitive. The current native subset accepts the advertised UTF8_STRING
-target as original format-8 bytes; this metadata command does not validate or
-show those bytes.
+nonsensitive. The configured native capture path selects every advertised
+UTF8_STRING, image/png and text/uri-list target, in that order. It retains
+original format-8 bytes. If any selected target fails, it publishes none of
+that item. It does not decode content or resolve URIs. This metadata command
+does not show or validate the bytes.
 
-The selected defaults for text history are 32 items, 1 MiB of encoded text
-payload in total, 32 KiB per text item and a maximum lifetime of 10 minutes.
-These limits are to be configurable in the completed integration. This command
-does not configure them or enable capture. Image limits are separate.
+The selected history limits are 32 items, 1 MiB of encoded payload in total,
+32 KiB combined across each item's representations and a maximum lifetime of
+10 minutes. These limits are to be configurable in the completed integration.
+This command does not configure them or enable capture.
 
 Native allocations are page-rounded and include guard pages. Locked-memory
 charges and the owner process's resident memory are separate from the encoded
-payload budget. Configured budgets do not guarantee that the operating system
-will grant the required memory locks.
+payload budget. Each representation uses a separate protected mapping, so an
+item with multiple representations can require more locked memory.
+The *status* command reports configured budgets. At startup, the capture process
+limits its total locked-memory reservations to the smaller of its configured
+budget and the soft memory-lock limit it inherits. Retired items keep their
+reservations until cleanup finishes. Each memory lock must still succeed, so
+the available reservation budget does not guarantee a successful capture.
 
 Unknown or locked state blocks capture and history access. Existing history is
 retained while blocked, subject to its original expiry. A locker start or exit
@@ -152,7 +203,7 @@ establish that cleanup completed.
 
 == EXAMPLES
 
-From an owned FVWM-X session, inspect availability and the first page:
+From an owned Aether Desktop session, inspect availability and the first page:
 
 ----
 fvwm-clipboard status
@@ -176,9 +227,14 @@ This command does not provide a text preview, search, restore or export action.
   can successfully report that capture is disabled or unavailable.
 *1*::
   The endpoint or owner was unavailable, access was blocked, the reference
-  was stale, transport failed or the requested action was refused.
+  was stale, transport failed or the requested action was refused. If writing
+  JSON fails after a valid action reply, the reported standard-error diagnostic
+  distinguishes an applied action from a refused one. A terminated process or
+  broken pipe may prevent the diagnostic from being delivered.
 *2*::
-  The command syntax or an argument was invalid.
+  The command syntax or an argument was invalid. The diagnostic shows usage
+  without repeating supplied argument values. No session request is sent for
+  a syntax error.
 
 == ENVIRONMENT
 

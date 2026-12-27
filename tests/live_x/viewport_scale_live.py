@@ -76,6 +76,7 @@ def run(args, profile, destination):
         binary_sha256={str(p.relative_to(build)): hashlib.sha256(p.read_bytes()).hexdigest() for p in
             [build/'fvwm3', build/'modules/FvwmForm/FvwmForm', build/'bin/FvwmPrompt/fvwm-file-browser']})
     with HarnessRuntime(prefix='fvwm-viewport-scale-') as runtime:
+        assistive = None
         core = client = errors = control = rpc_peer = browser = None
         try:
             # Large actual monitor modes keep 18pt at 2x and fixed browser
@@ -156,6 +157,9 @@ def run(args, profile, destination):
                 'FVWM_DESKTOP_ROOT':str(assets),'FVWMMFL_SOCKET_PATH':str(runtime.root),
                 'FVWM_TEST_FORM_SCALE_FAIL_FILE':str(arm), 'LANG':'C.UTF-8','LC_ALL':'C.UTF-8',
                 'XDG_DATA_HOME':str(runtime.root/'data'),'XDG_DATA_DIRS':str(runtime.root/'absent')})
+            if args.glyph_buttons:
+                from native_control_continuity_live import AssistiveView
+                assistive = AssistiveView(runtime, env, Path('/usr/libexec/at-spi-bus-launcher'))
             core = runtime.start('core',[str(build/'fvwm3'),'-d',display,'-f',str(config),'-v','-o','-'],'core.log',env)
             endpoint = runtime.root/('fvwm_mfl_'+display.replace(':','_')+'.sock')
             wait_for_predicate('scale fixture MFL',endpoint.exists,time.monotonic()+12,process=core)
@@ -212,10 +216,10 @@ def run(args, profile, destination):
                 time.monotonic()+12,process=core)
             # A startup diagnostic can cover the first Form even after Focus.
             # Retire only the fixture desktop's notice before pointer probes.
-            evidence['startup_notice'] = view.named('FVWM-X')
+            evidence['startup_notice'] = view.named('Aether Desktop')
             command('KillModule FvwmForm SlateNoticeForm')
             wait_for_predicate('startup notice withdrawn',
-                lambda: not view.named('FVWM-X'), time.monotonic()+5, process=core)
+                lambda: not view.named('Aether Desktop'), time.monotonic()+5, process=core)
 
             def scale(alias):
                 token = 's'+os.urandom(8).hex()
@@ -500,6 +504,218 @@ def run(args, profile, destination):
                 assert waited['child']==started[0]['child'] and waited['returncode']==0,waited
                 evidence.setdefault('generic_child_cleanup',[]).append(dict(alias=alias,
                     proxy=started[0]['proxy'],waited=waited))
+
+            if args.shaped_input:
+                alias = 'ScaleBidi'
+                value = 'אבג'
+                window, ids = form(alias, [
+                    'InputFont "xft:DejaVu Sans:pixelsize=16"', 'Line left',
+                    'InputHex rtl 16 x'+value.encode().hex(),
+                    'Button continue "Read" F8',
+                    'Command Echo bidi-value x$(rtl:Base64)'])
+                field = view.children(window)[0]
+                evidence['bidi'] = []
+
+                def check_value(expected):
+                    key(window, 'F8')
+                    encoded = receipt('bidi-value x').split()[1][1:]
+                    actual = base64.urlsafe_b64decode(encoded+'===').decode()
+                    assert actual == expected, (actual, expected)
+                    return actual
+
+                for step, q in enumerate((4, 5, 6, 8, 4)):
+                    monitor = 'DUMMY0' if q == 4 else 'DUMMY1'
+                    if step in (1, 4):
+                        move(window, monitor)
+                    elif step:
+                        physical(q)
+                    state = ready(alias, window, q, monitor)
+                    assert sorted(view.children(window)) == ids
+                    # Retain the previous visual insertion point through
+                    # the scale change before testing a fresh arrow move.
+                    if step:
+                        key(window, 'x')
+                        check_value('אxבג')
+                        key(window, 'BackSpace')
+                    key(window, 'Home')
+                    key(window, 'Left')
+                    key(window, 'x')
+                    inserted = check_value('אxבג')
+                    key(window, 'BackSpace')
+                    evidence['bidi'].append(dict(scale=state, field=geometry(field),
+                        inserted=inserted, restored=check_value(value)))
+                assert evidence['bidi'][3]['field'][3] > evidence['bidi'][0]['field'][3]
+                kill_form(alias)
+                evidence['status'] = 'passed'
+                return
+
+            if args.glyph_buttons:
+                from theme_menu_live import capture as save_png
+                from collections import Counter
+
+                alias = 'ScaleGlyphs'
+                pairs = [('Back', 'arrow-left:DejaVu Sans'),
+                         ('Éditer', 'scissors:DejaVu Sans'),
+                         ('Αρχική', 'arrow-up:DejaVu Sans Mono'),
+                         ('Нет', 'settings:Missing Family'),
+                         ('Folder', 'folder:DejaVu Sans'),
+                         ('Unknown', 'unknown:DejaVu Sans')]
+                size = 24 if profile == 'classic-large' else 16
+                lines = [f'Title "{alias}"', 'UIScale monitor',
+                         f'ButtonFont "xft:DejaVu Sans:pixelsize={size}"']
+                if args.shaping:
+                    for name in ('libs/shaped_run.c', 'libs/shaped_run.h',
+                                 'modules/FvwmForm/form_shaping.c',
+                                 'modules/FvwmForm/form_shaping.h'):
+                        evidence['source_sha256'][name] = hashlib.sha256(
+                            (source/name).read_bytes()).hexdigest()
+                    pairs[-1] = ('سلام office', 'unknown:DejaVu Sans')
+                    value = 'office سلام 123 — ' + 'long text ' * 12
+                    lines += [f'Font "xft:DejaVu Sans:pixelsize={size}"',
+                              'Line left', f'Label title 20 "{value}"', 'LabelViewport title']
+                    if args.shaping != 'legacy':
+                        reference = json.loads(Path(args.shaping).read_text())
+                        assert reference['profile'] == profile
+                        assert reference['status'] == 'passed'
+                        assert reference['glyph_config'][:len(lines)] == lines
+                for i, (label, token) in enumerate(pairs):
+                    shortcut = {0: ' F9', 1: ' F10'}.get(i, '')
+                    lines += ['Line left', f'Button continue "{label}"',
+                              f'GlyphButton "{token}" continue "{label}"{shortcut}',
+                              f'Command Echo back-{i}']
+                    if not i:
+                        lines += ['GlyphButton "arrow-left:DejaVu Sans" continue',
+                                  'Command Echo back-misdirected']
+                lines += ['Line left', 'List picks 40 2', 'ListViewport 18 1',
+                          'ListVersioned', 'ListItem off "Scale fixture" file']
+                evidence['glyph_config'] = lines
+                for line in lines:
+                    control.send(('*'+alias+': '+line+'\n').encode())
+                command('Module FvwmForm '+alias)
+                window = view.wait(alias)
+                ids = sorted(view.children(window))
+                assert len(ids) == 13, ids
+                owners.update({child:window for child in [window,*ids]})
+                evidence['glyph_samples'] = []
+                initial = None
+
+                def raster(child):
+                    _, _, w, h = geometry(child)
+                    data = pixels(child, 0, 0, w, h)
+                    return [data[y*w:y*w+w] for y in range(h)]
+
+                def ink(rows):
+                    bg = Counter(p for row in rows for p in row).most_common(1)[0][0]
+                    return {(a,b): p for b,row in enumerate(rows[3:-3],3)
+                            for a,p in enumerate(row[3:-3],3) if p != bg}
+
+                for step, q in enumerate((4, 5, 6, 8, 4)):
+                    monitor = 'DUMMY0' if q == 4 else 'DUMMY1'
+                    if step in (1,4):
+                        move(window, monitor)
+                    elif step:
+                        physical(q)
+                    state = ready(alias, window, q, monitor)
+                    assert sorted(view.children(window)) == ids
+                    names = [n.get_name() for n in assistive.wait(alias)[2]]
+                    expected = [label for label,_ in pairs for _ in range(2)]
+                    if args.shaping:
+                        expected.insert(0, value)
+                    assert names[:len(expected)] == expected, names
+                    buttons = sorted(ids, key=lambda c: (geometry(c)[1], geometry(c)[0]))[:12]
+                    # Child buttons may paint before the parent label, or
+                    # show the icon while the caption is still being drawn.
+                    previous_frame = None
+
+                    def painted():
+                        nonlocal previous_frame
+                        images = [raster(c) for c in buttons]
+                        if not all(ink(r) for r in images):
+                            return None
+                        if not args.shaping:
+                            return images, None
+                        label = pixels(window, 0, 0, geometry(window)[2],
+                                       geometry(buttons[0])[1])
+                        if len(set(label)) <= 3:
+                            return None
+                        frame = images, label
+                        if frame == previous_frame:
+                            return frame
+                        previous_frame = frame
+                        return None
+
+                    images, label = wait_for_predicate('painted buttons', painted,
+                        time.monotonic()+5, process=core)
+                    sample = dict(boxes=[geometry(c) for c in buttons])
+                    if args.shaping:
+                        # Damage just one ink pixel. A partial Expose must
+                        # restore it without erasing the rest of the line.
+                        width = geometry(window)[2]
+                        height = sample['boxes'][0][1]
+                        background = Counter(label).most_common(1)[0][0]
+                        y, col = divmod(next(i for i, pixel in enumerate(label)
+                                             if pixel != background), width)
+                        x.XClearArea.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
+                            C.c_int, C.c_uint, C.c_uint, C.c_int]
+                        x.XClearArea(d, window, col, y, 1, 1, 1)
+                        x.XSync(d, 0)
+                        wait_for_predicate('whole label after partial expose',
+                            lambda: pixels(window, 0, 0, width, height) == label,
+                            time.monotonic()+5, process=core)
+                        sample['damage'] = [col, y]
+                        for key_name, data in [('viewport', label), ('caption', images[10])]:
+                            sample[key_name] = hashlib.sha256(repr(data).encode()).hexdigest()
+                            if args.shaping != 'legacy':
+                                old = reference['glyph_samples'][step]
+                                assert old['boxes'] == sample['boxes']
+                                assert old[key_name] != sample[key_name], (q, key_name)
+                    if step in (0,3):
+                        path = out / f'buttons-{q}.png'
+                        w = geometry(window)[2]
+                        h = max(y+height for _,y,_,height in sample['boxes'])
+                        rows = []
+                        for top in range(0,h,128):
+                            data = pixels(window,0,top,w,min(128,h-top))
+                            rows.extend(data[i:i+w] for i in range(0,len(data),w))
+                        sample['sha256'] = save_png(path, rows)
+                    counts = []
+                    for i,(label,_) in enumerate(pairs):
+                        plain, decorated = images[i*2:i*2+2]
+                        if i >= 3:
+                            assert plain == decorated, (label,q)
+                            counts.append(0)
+                            continue
+                        left, right = ink(plain), ink(decorated)
+                        advance = max(a for a,b in right) - max(a for a,b in left)
+                        translated = {(a+advance,b):p for (a,b),p in left.items()}
+                        extra = right.keys() - translated.keys()
+                        missing = translated.items() - right.items()
+                        if missing:
+                            print('ink mismatch', label, q, advance, len(missing), len(left),
+                                  sorted(missing)[:8], sample, flush=True)
+                            save_png(out/'plain.png',plain)
+                            save_png(out/'decorated.png',decorated)
+                        assert advance > 0 and not missing, (label,q,advance)
+                        assert len(extra) >= 6 and max(a for a,b in extra) < min(a for a,b in translated)
+                        counts.append(len(extra))
+                    if step == 0:
+                        initial = images
+                    elif step == 4:
+                        assert images == initial
+                    key(window, 'F9')
+                    assert receipt('back-') == 'back-0'
+                    # The next ordinary shortcut is a barrier for stray
+                    # commands attached to Back by a refused declaration.
+                    key(window, 'F10')
+                    assert receipt('back-') == 'back-1'
+                    if step == 3:
+                        click(buttons[3])
+                        assert receipt('back-') == 'back-1'
+                    sample.update(scale=state, names=names, extra=counts)
+                    evidence['glyph_samples'].append(sample)
+                kill_form(alias)
+                evidence['status'] = 'passed'
+                return
 
             # Native wakeups are opt-in and remain latched until the exact
             # subscription ACK. Ordinary status is an observer/barrier only.
@@ -1450,6 +1666,7 @@ def run(args, profile, destination):
                 try: action()
                 except BaseException as failure:
                     evidence['cleanup_failures'].append(dict(step=label,type=type(failure).__name__,message=str(failure)))
+            if assistive: cleanup('close accessibility',assistive.close)
             if control: cleanup('close control',control.close)
             if rpc_peer: cleanup('close RPC',rpc_peer.close)
             if errors: cleanup('close X observer',errors.close_display)
@@ -1478,11 +1695,24 @@ def main():
     parser.add_argument('--build',type=Path,required=True)
     parser.add_argument('--artifacts-dir',type=Path,required=True)
     parser.add_argument('--xorg-config',type=Path,default=Path(__file__).with_name('xorg-dummy.conf'))
+    parser.add_argument('--glyph-buttons', action='store_true')
+    parser.add_argument('--shaped-input', action='store_true',
+        help='check visual RTL input through live monitor changes')
+    parser.add_argument('--shaping', metavar='legacy|FILE',
+        help='glyph buttons with mixed text, optionally compare legacy evidence.json')
     parser.add_argument('--fault-form',type=Path)
     parser.add_argument('--profiles',nargs='+',choices=PROFILES,default=list(PROFILES))
     args=parser.parse_args(); args.artifacts_dir.mkdir(parents=True,exist_ok=True)
     destination=Path(tempfile.mkdtemp(prefix='viewport-scale-',dir=args.artifacts_dir.resolve()))
-    for profile in args.profiles: run(args,profile,destination)
+    if args.shaped_input and (args.glyph_buttons or args.fault_form):
+        parser.error('shaped input requires a normal standalone Form profile')
+    if args.shaping and not args.glyph_buttons:
+        parser.error('shaping requires --glyph-buttons')
+    if args.glyph_buttons and (len(args.profiles)!=1 or args.fault_form):
+        parser.error('glyph buttons require one private accessibility bus per profile and normal Form')
+    for profile in args.profiles:
+        run(args,profile,destination)
+        assert json.loads((destination/profile/'evidence.json').read_text())['status']=='passed'
     return 0
 
 

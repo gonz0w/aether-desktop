@@ -42,8 +42,6 @@ static unsigned process_kind(void)
 {
 #ifdef __linux__
 	return 2;
-#elif defined(__FreeBSD__) || defined(__OpenBSD__)
-	return 1;
 #else
 	return 0;
 #endif
@@ -386,6 +384,29 @@ static enum content_payload_result prepare_region(
 	region->locked = true;
 	return close_region(owner, region, error);
 }
+
+#ifdef CONTENT_REGION_PROBE
+#ifdef CONTENT_PAYLOAD_TEST
+#error Regional observation requires direct production syscalls
+#endif
+/* Manual synthetic guest fixture only. No process guard is prepared, and no
+ * owner is initialized: expose exactly the production regional preparation. */
+enum content_payload_result content_region_probe_prepare(size_t page,
+	struct content_payload_region *region,
+	struct content_payload_error *error)
+{
+	struct content_payload_owner owner = {.page = page};
+
+	if (!error_init(error))
+		return CONTENT_PAYLOAD_INVALID;
+	if (!region)
+		return CONTENT_PAYLOAD_INVALID;
+	*region = (struct content_payload_region){
+		.capacity = {.encoded = page}
+	};
+	return prepare_region(&owner, region, error);
+}
+#endif
 
 enum content_payload_result content_payload_set_admission(
 	struct content_payload_owner *owner, bool enabled, bool paused,
@@ -1170,7 +1191,7 @@ static enum content_payload_result clean_region(
 			os_error(error, CONTENT_PAYLOAD_PROTECT);
 			return poison(owner, error);
 		}
-#if defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__)
+#ifdef __linux__
 		explicit_bzero(region->data + region->wiped, amount);
 #else
 		error->operation = CONTENT_PAYLOAD_PROTECT;

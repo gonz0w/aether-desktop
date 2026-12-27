@@ -6,7 +6,7 @@
 import argparse
 import json
 import os
-from settings_snapshot import expanded_settings
+from settings_snapshot import EXPECTED_SETTINGS, expanded_settings
 from pathlib import Path
 import shlex
 import shutil
@@ -62,6 +62,42 @@ def provider_stub():
                 data = b'{"result":{"owner":"independent-fixture","state":"observed"}}'
                 send(prefix + ' part 0 ' + data.hex())
                 send(prefix + ' end 1')
+
+
+def legacy_settings(writer, token, scope, expected):
+    # Use the same module for the end marker so the core cannot
+    # acknowledge a later client command ahead of pending desktop output.
+    marker = 'settings-after-' + scope.replace(':', '-')
+    writer.send(('SendToModule FvwmDesktop query-settings ' + token + ' ' + scope +
+        '\nSendToModule FvwmDesktop barrier ' + marker + '\n').encode())
+    prefix = 'desktop-settings-' + token + ' '
+    seen, brief = [], []
+    done = False
+    for _ in range(len(expected) + 2):
+        text = writer.record()['echo']['message']
+        if text == marker:
+            assert done, (text, seen)
+            break
+        assert not done and text.startswith(prefix), text
+        if text == prefix + 'done':
+            assert set(seen) == set(expected), seen
+            done = True
+            continue
+        key, raw = text[len(prefix):].split(' ', 1)
+        assert key in expected and key not in seen, key
+        row = json.loads(raw)
+        if row.pop('brief', False):
+            brief.append(key)
+        for field in ('type', 'default', 'description', 'group', 'owner',
+                      'preview', 'native_preview', 'saved', 'effective',
+                      'source', 'application', 'generation', 'persistence_error'):
+            assert row[field] == expected[key][field], (key, field)
+        for field, value in row.items():
+            assert expected[key][field] == value, (key, field)
+        seen.append(key)
+    else:
+        raise AssertionError('missing ordered desktop barrier')
+    return dict(rows=seen, brief=brief, completion_before_barrier=True)
 
 
 def run(args):
@@ -138,16 +174,7 @@ def run(args):
             snapshot = query(raw=True)
             assert snapshot['owner'] == 'FvwmDesktop' and not snapshot['preview']
             assert query(provider=snapshot['provider'])['provider'] == snapshot['provider']
-            expected_settings = {'palette', 'appearance', 'day', 'night',
-                'transparency', 'motion', 'keep_wallpaper', 'launcher_opacity',
-                'wallpaper_palette', 'wallpaper_appearance', 'contrast',
-                'session_bus', 'session_notifications', 'notification_dnd',
-                'session_power', 'tray_enabled', 'tray_gap', 'tray_padding',
-                'tray_orientation', 'tray_modern', 'tray_icon_size',
-                'native_settings_enabled', 'application_font', 'icon_theme',
-                'cursor_theme', 'cursor_size', 'desktop_font', 'desktop_density',
-                'desktop_border', 'desktop_icon_theme'}
-            assert set(snapshot['settings']) == expected_settings, snapshot
+            assert set(snapshot['settings']) == EXPECTED_SETTINGS, snapshot
             assert snapshot['persistence_error'] is None, snapshot
             for key, item in snapshot['settings'].items():
                 # Public IPC rows inherit common metadata from the envelope.
@@ -181,9 +208,16 @@ def run(args):
             assert tray['readiness'] == 'unobserved'
             assert tray['application'] == 'requested-state-submitted'
             evidence['settings_metadata'] = dict(
-                finite_keys=sorted(expected_settings),
+                finite_keys=sorted(EXPECTED_SETTINGS),
                 inherited_fields=['owner', 'generation', 'preview', 'persistence_error'],
                 native_preview_per_setting=True, optional_tray_readiness='unobserved')
+            legacy = evidence['legacy_settings'] = {}
+            legacy['all'] = legacy_settings(writer, 'jobs', 'all', snapshot['settings'])
+            desktop = query(scope='group:desktop', provider=snapshot['provider'])
+            legacy['desktop'] = legacy_settings(writer, 'a-0_' * 16,
+                'group:desktop', desktop['settings'])
+            assert 'desktop_density' in legacy['all']['brief']
+            assert 'component_roles' in desktop['settings']['desktop_density']
             state = user / 'desktop-state.json'
             assert not state.exists()
             writer.send(frame('provider-query', resource='provider', provider=snapshot['provider']))
@@ -212,6 +246,8 @@ def run(args):
             reader.send(frame('restrict', method='set_mode', mode='read-only'))
             reply(reader, 'restrict')
             observed = query(reader)
+            action('preview', observed['generation'], expected='read_only',
+                   c=reader, values={'palette': 'ink'})
             action('set', observed['generation'], expected='read_only', c=reader,
                    values={'palette': 'ink'})
             assert not state.exists()
@@ -279,7 +315,7 @@ def run(args):
 
             numeric = action('set', changed['generation'], values={'launcher_opacity': 73})
             assert numeric['settings']['launcher_opacity']['saved'] == 73
-            assert json.loads(state.read_text())['schema_version'] == 11
+            assert json.loads(state.read_text())['schema_version'] == 12
             before_numeric = state.read_bytes()
             for invalid in [True, 73.5, -1, 101, '73']:
                 action('set', numeric['generation'], values={'launcher_opacity': invalid},
@@ -287,7 +323,7 @@ def run(args):
                 assert state.read_bytes() == before_numeric
             action('reset', numeric['generation'], scope='launcher_opacity')
             changed = query(provider=snapshot['provider'])
-            evidence['typed_integer_setting'] = dict(saved=73, schema=11,
+            evidence['typed_integer_setting'] = dict(saved=73, schema=12,
                 malformed_refused=True, reset=94)
             saved = state.read_bytes()
             assert json.loads(saved)['palette'] == 'grove'
@@ -356,13 +392,22 @@ def run(args):
                 time.monotonic() + 5, process=core)
             writer.send(frame('cancelled-write', resource='settings',
                               provider=snapshot['provider']))
-            reloaded = reply(writer, 'cancelled-write')
+            reloaded = expanded_settings(reply(writer, 'cancelled-write'))
             assert reloaded['settings']['palette']['effective'] == 'dune'
             writer.send(b'KillModule FvwmDesktop\nModule FvwmDesktop\n')
             writer.echo('settings-restart-submitted')
             restarted = query()
             assert restarted['generation'] != reloaded['generation']
             action('reset', reloaded['generation'], scope='all', expected='deadline_exceeded')
+            # FVWM expansion must not reinterpret literal application fonts.
+            font = '$[desk] <&> "A" ' + 'é' * 32
+            action('set', restarted['generation'], provider=restarted['provider'],
+                   values={'application_font': font})
+            typed = query(scope='application_font', provider=restarted['provider'])
+            assert typed['settings']['application_font']['effective'] == font
+            legacy['literal'] = legacy_settings(writer, 'literal',
+                'application_font', typed['settings'])
+            assert query(provider=restarted['provider'])['generation'] == typed['generation']
             evidence['real_provider'] = dict(
                 settings=len(snapshot['settings']), scoped_queries=True,
                 atomic_changes=True, targeted_multiple_owners=True,

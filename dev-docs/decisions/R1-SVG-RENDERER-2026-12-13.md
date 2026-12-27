@@ -15,9 +15,8 @@ and disabled profile stay in effect.
 | Linux ARM64 | [Measured](../verification/VERIFICATION-2026-12-13-SVG-COMPARISON.md). Lower sample CPU and RSS for two inputs. Missing offset effect, empty relative image from a different directory, rejected SVGZ and incorrect aspect ratio. |
 | FreeBSD ARM64 | [Measured](../verification/VERIFICATION-2026-12-13-SVG-BSD.md). Same gaps plus invisible text. Added a thread library to the sample link. Peak readings were unreliable. |
 | OpenBSD ARM64 | [Measured](../verification/VERIFICATION-2026-12-13-SVG-BSD.md). Same gaps plus invisible text. Short sample CPU costs unresolved. |
-| Linux AMD64 | Deferred to finishing validation. |
-| FreeBSD AMD64 | Deferred to finishing validation. |
-| OpenBSD AMD64 | Deferred to finishing validation. |
+| Linux AMD64 | [Measured under emulation](../verification/VERIFICATION-2026-12-27-SVG-AMD64.md). The same content and refusal gaps persisted. |
+| FreeBSD and OpenBSD AMD64 | Retired unmeasured under the [December 18 platform decision](AETHER-DESKTOP-2026-12-18.md). |
 
 The reports record versions, builds, test inputs and per-process
 costs. The [previous consolidation](../verification/VERIFICATION-2026-10-25-M4-SVG.md)
@@ -37,14 +36,13 @@ rebuilding it. The program still needs the background and effects
 paths. Smaller dynamic dependency lists alone do not establish a
 smaller desktop.
 
-## Finishing checks and reconsideration
+## December 27 closeout and reconsideration
 
-The choice is settled. Keep #46 open for cost evidence only.
-At finishing validation, record the three deferred
-targets and reconcile incremental and complete installed bytes,
-toolchains, dependency and license closure with #226. Keep BSD
-measurement gaps explicit. Preserve the MIT, FreeType and stb
-inventory from the Linux report for the component review.
+The Linux comparison completes #46. Keep the existing worker and the
+earlier BSD measurement limits. The sample has a smaller linked library
+set but adds 5,841,800 executable bytes on AMD64. The report separates
+toolchain, notice and incremental file costs from installed Aether
+profile measurements under #226. No adoption or migration applies.
 
 Reconsider only a separately scoped adapter that first passes the
 existing filter, sibling image, font, aspect and SVGZ controls and

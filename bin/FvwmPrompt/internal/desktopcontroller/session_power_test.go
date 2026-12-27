@@ -57,10 +57,10 @@ func TestSessionPowerMenuAndPanelSharePerActionProjection(t *testing.T) {
 			}
 			menu := d.sessionMenu()
 			row := menu.Rows[3] // shared fixed order: lock, poweroff, reboot, suspend
-			if !strings.Contains(row[0], sessionPanelText("Poweroff: "+view.detail)) || (row[1] != "Greyed") != view.allowed {
+			if !strings.Contains(row[0], sessionPanelText("Poweroff: "+sessionPanelActionDetail(view.detail))) || (row[1] != "Greyed") != view.allowed {
 				t.Fatal("menu diverged from action projection", menu)
 			}
-			if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, "Poweroff: "+view.detail) || !strings.Contains(rows, "secure readiness unconfirmed") {
+			if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, "Poweroff: "+sessionPanelActionDetail(view.detail)) || !strings.Contains(rows, "secure readiness unconfirmed") {
 				t.Fatal("panel diverged", rows)
 			}
 		})
@@ -161,9 +161,35 @@ func TestUnconfirmedLockerAndSuspendAreIndependentOfBackendPermission(t *testing
 	}
 }
 
+func TestLockerRetryAvailabilityFollowsLatestProbe(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	s := *d.session.snapshot
+	s.Locker.State, s.Locker.Provider = "exited", "xlock"
+	s.Locker.RetryUnavailable = true
+	d.adoptSession(s)
+	row := d.sessionMenu().Rows[2]
+	if row[1] != "Greyed" || !strings.Contains(row[0], "Probe power") || !strings.Contains(row[0], "protection unconfirmed") {
+		t.Fatal("menu offered retry without a plan", row)
+	}
+	if rows := strings.Join(d.sessionProviderRows(), "\n"); !strings.Contains(rows, d.sessionAction("lock").detail) {
+		t.Fatal("panel omitted recovery", rows)
+	}
+	_, locker := publicSessionProviders(s)
+	if locker != s.Locker {
+		t.Fatal("public result lost retry observation", locker)
+	}
+	s.Locker.State, s.Locker.Provider = "installed", "slock"
+	s.Locker.RetryUnavailable = false
+	d.adoptSession(s)
+	if row := d.sessionMenu().Rows[2]; row[1] != "SendToModule FvwmDesktop lock" {
+		t.Fatal("probe did not restore Lock", row)
+	}
+}
+
 func TestProviderOperationResultRetainsBoundedTypedObservation(t *testing.T) {
 	d, _ := observedPowerFixture(t)
 	s := *d.session.snapshot
+	s.Locker.Provider = "xsecurelock"
 	s.Power.Detail, s.Locker.Detail = strings.Repeat("<", 512), strings.Repeat("<", 512)
 	for i := range s.Power.Capabilities {
 		s.Power.Capabilities[i].Detail = strings.Repeat("<", 512)
@@ -178,6 +204,9 @@ func TestProviderOperationResultRetainsBoundedTypedObservation(t *testing.T) {
 	result := r.result.(map[string]any)
 	if result["power"] == nil || result["locker"] == nil || result["outcome"] != "denied" {
 		t.Fatal("provider observation missing from retained result", result)
+	}
+	if locker, ok := result["locker"].(sessionservice.LockerObservation); !ok || locker.Provider != "xsecurelock" || len(locker.Detail) > 48 {
+		t.Fatal("locker identity or bounded detail lost from public result", result["locker"])
 	}
 }
 
@@ -216,5 +245,91 @@ func TestObservedOwnerLossCannotSelectDirectNativeFallback(t *testing.T) {
 	d.lock()
 	if d.session.snapshot != nil || !d.sessionOwnerExpected() || d.jobs["power"] != nil || d.lockerPending || len(d.queue) != 0 {
 		t.Fatal("observed owner loss selected direct native fallback")
+	}
+}
+
+func TestPowerPanelShowsFullOutcomeAndReprobeHint(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	for _, verb := range []string{"poweroff", "reboot"} {
+		for outcome, want := range map[string]string{
+			"denied":                  "denied",
+			"authentication-required": "requires authentication",
+			"outcome-unconfirmed":     "outcome unknown. No retry.",
+			"requested":               "requested. Completion unconfirmed.",
+		} {
+			msg := sessionOutcomeMessage(verb, outcome)
+			if sessionPanelText(msg) != msg || !strings.Contains(msg, title(verb)+" "+want) {
+				t.Fatal(outcome, msg)
+			}
+			d.session.snapshot.Power.State = outcome
+			for _, action := range []string{"poweroff", "reboot"} {
+				view := d.sessionAction(action)
+				row := title(action) + ": " + view.detail
+				if view.allowed || sessionPanelText(row) != row || view.detail != "probe power to check permission" {
+					t.Fatal(verb, outcome, row)
+				}
+			}
+		}
+	}
+}
+
+func TestLostLockNeedsOwnerObservation(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	d.session.work = &sessionWork{verb: "lock"}
+	d.finishSessionRequest(job{err: errors.New("lost reply")})
+	// Clipboard discovery only advances the token in the cached inventory.
+	next := *d.session.snapshot
+	next.Operation = strings.Repeat("e", 32)
+	d.adoptSession(next)
+	if row := d.sessionMenu().Rows[2]; row[1] != "Greyed" || !strings.Contains(row[0], "Refresh") {
+		t.Error("offered stale retry", row)
+	}
+	if !d.sessionAction("poweroff").allowed || d.sessionAction("suspend").allowed {
+		t.Fatal("lost reply changed independent power policy")
+	}
+	d.lock()
+	if d.session.work != nil || len(d.queue) != 0 {
+		t.Fatal("command retried with uncertain owner state")
+	}
+	if r := d.startSessionOperation("lock", values{"generation": d.generation}); code(r) != "operation_unavailable" || d.session.work != nil {
+		t.Fatal("API retried with uncertain owner state", r)
+	}
+	d.session.work = &sessionWork{verb: "status"}
+	d.finishSessionRequest(job{result: sessionservice.Reply{Version: sessionservice.Version, Status: sessionSnapshot(), Outcome: "ready"}})
+	if !d.sessionAction("lock").allowed || len(d.queue) != 0 {
+		t.Fatal("refresh did not restore explicit retry or replayed Lock")
+	}
+	d.lock()
+	if d.session.work == nil || d.session.work.verb != "lock" {
+		t.Fatal("fresh observation did not permit explicit Lock")
+	}
+}
+
+func TestConfirmedLockLeavesDuplicateCheckWithOwner(t *testing.T) {
+	d, _ := observedPowerFixture(t)
+	d.session.snapshot.Locker.State = "running"
+	d.lock()
+	if d.session.work == nil || d.session.work.verb != "lock" || d.lockerPending {
+		t.Fatal("cached child prevented the owner checking for exit")
+	}
+}
+
+func TestPortablePowerRejectsClaimedAuthorization(t *testing.T) {
+	for i, action := range []string{"poweroff", "reboot"} {
+		d, _ := observedPowerFixture(t)
+		d.session.snapshot.Power.Capabilities[i].Permission = "yes"
+		if d.sessionAction(action).allowed || d.sessionMenu().Rows[3+i][1] != "Greyed" {
+			t.Error("portable provider claimed authorization", action)
+		}
+		if d.confirmSessionAction(action) == nil || d.session.confirmation != nil {
+			t.Error("offered confirmation", action)
+		}
+		r := d.startSessionOperation(action, values{"generation": d.generation})
+		if code(r) != "operation_unavailable" || d.session.work != nil || len(d.queue) != 0 {
+			t.Error("submitted inconsistent request", action, r)
+		}
+		if !d.sessionAction([]string{"reboot", "poweroff"}[i]).allowed {
+			t.Fatal("unrelated capability was lost")
+		}
 	}
 }

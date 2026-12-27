@@ -1,7 +1,7 @@
 = FvwmNotify(1)
 :doctype: manpage
-:manmanual: FVWM-X Manual
-:mansource: FVWM-X
+:manmanual: Aether Desktop Manual
+:mansource: Aether Desktop
 :manversion: @VERSION@
 
 == Name
@@ -50,7 +50,7 @@ The portable default build does not install FvwmNotify. Without a usable bus,
 the rest of the desktop remains available. Do not add a second server if your
 session already starts one.
 
-The existing `session_notifications=external` preference allows FVWM-X's
+The existing `session_notifications=external` preference allows Aether Desktop's
 notification client to use this server, just as it uses another selected server.
 It does not start FvwmNotify. The `off` preference disables that outbound client;
 it does not stop applications from using a manually started server.
@@ -149,7 +149,7 @@ IDs are nonzero and increase without recycling during one server process. A new
 server owner starts a new ID sequence; clients must discard old IDs when that
 owner changes. Replacement and close use the standard server-global active IDs; they are not an authentication boundary.
 This supports clients that use a new bus connection for each request, including
-FVWM-X's transient notification helper. A replacement binds subsequent actions
+Aether Desktop's transient notification helper. A replacement binds subsequent actions
 and closure signals to the new submitting connection. Unknown replacement IDs
 are refused rather than adopted, an explicit initial interoperability limit.
 Closing an unknown or already retired ID returns an error.

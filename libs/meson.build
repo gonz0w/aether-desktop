@@ -95,6 +95,8 @@ libfvwm3_sources = files(
     'monitor_topology.c',
     'wm_ui_metrics.c',
     'ui_layout.c',
+    'title_icon_policy.c',
+    'title_icon_run.c',
     'safemalloc.c',
     'setpgrp.c',
     'strtonum.c',
@@ -107,11 +109,7 @@ string_sources = files(
     'strlcpy.c',
 )
 
-# We don't build the string sources on macOS
-# We probably could check for target_system, but nobody is cross-compiling _to_ macOS
-if not (host_machine.system() == 'darwin')
-    libfvwm3_sources += string_sources
-endif
+libfvwm3_sources += string_sources
 
 libfvwm3 = static_library(
     'fvwm3',

@@ -12,11 +12,17 @@ enum content_selection_status {
 	CONTENT_SELECTION_PAYLOAD
 };
 typedef bool (*content_selection_clock)(void *context, uint64_t *now_ms);
+struct content_selection_part {
+	uint32_t representation;
+	Atom target;
+};
 struct content_selection_options {
 	Display *display;
 	Atom selection, target, property;
 	Time time;
 	int timeout_ms;
+	/* Optional smaller aggregate limit. Zero uses the 32 KiB cap. */
+	size_t maximum;
 	FSelectionSource source;
 	FSelectionSourceCurrent current;
 	FSelectionService service;
@@ -40,9 +46,9 @@ struct content_selection_result {
  * its capacity (up to the 32-KiB role cap) bounds transport before delivery.
  * It remains caller-owned if argument/clock/producer preflight fails. After
  * successful preflight producer_taken records ownership of completion: publish
- * once on complete
- * transfer, otherwise retire the exact ref. It never releases cleanup charges;
- * caller must schedule cleanup, preserve failures and stop a fatal owner.
+ * once on complete transfer, otherwise retire the exact ref. It never
+ * releases cleanup charges. The caller schedules cleanup, preserves
+ * failures and stops a fatal owner.
  * No concurrent/reentrant receive or independent writes to this producer.
  *
  * Options are snapshotted. Clock is bounded/nonblocking and cannot pump events
@@ -58,6 +64,22 @@ struct content_selection_result {
 enum content_selection_status content_selection_receive(
 	struct content_payload_owner *owner, struct content_ref ref,
 	uint32_t representation,
+	const struct content_selection_options *options,
+	struct content_selection_result *result);
+
+/* As above, for all 1..CONTENT_REPRESENTATIONS_MAX encoded regions in
+ * reservation order. Use distinct nonzero targets and options->target=None.
+ * The caller supplies the ID-to-target mapping after sensitivity discovery.
+ * This adapter transports original bytes without parsing their format.
+ *
+ * One monotonic millisecond clock, source token, total timeout and 32 KiB
+ * aggregate transport limit cover the set. Only the complete item becomes
+ * readable. On success length is the sum, type is None for multiple parts.
+ * Read individual lengths from the published descriptor. Never retry a
+ * subset of an attempt after producer_taken. */
+enum content_selection_status content_selection_receive_set(
+	struct content_payload_owner *owner, struct content_ref ref,
+	const struct content_selection_part *parts, size_t count,
 	const struct content_selection_options *options,
 	struct content_selection_result *result);
 

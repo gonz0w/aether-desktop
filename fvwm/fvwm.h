@@ -644,6 +644,9 @@ typedef struct FvwmWindow
 	ewmh_strut strut;
 	/* for the dynamic working area */
 	ewmh_strut dyn_strut;
+	/* Dynamic depths are either the static ones or all zero. */
+	uint32_t strut_spans[8];
+	Bool partial_strut;
 	/* memories for the icons we set on the */
 	int ewmh_icon_height;
 	/* _NET_WM_ICON */
@@ -668,6 +671,8 @@ typedef struct FvwmWindow
 		int is_iconified;
 		int is_shaded;
 		int was_maximized;
+		rectangle target;
+		uint64_t target_epoch;
 	} fullscreen;
 
 	/* multi purpose scratch structure */
@@ -684,6 +689,7 @@ typedef struct FvwmWindow
 	Bool logical_client_valid;
 	Atom last_transition_name_atom;
 	unsigned int last_transition_quarters;
+	bool scale_update_pending;
 	int last_transition_kind;
 	size_rect last_wm_sent_client;
 } FvwmWindow;

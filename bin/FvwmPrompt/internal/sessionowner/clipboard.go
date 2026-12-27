@@ -12,6 +12,8 @@ import (
 	"github.com/fvwmorg/FvwmPrompt/internal/clipboard"
 )
 
+var errClipboardPause = errors.New("clipboard pause unconfirmed; locker request refused")
+
 func runClipboardJob(request controlRequest, owner *clipboard.Client) serviceJob {
 	job := serviceJob{request: request, outcome: "unavailable"}
 	if request.message.Verb == "clipboard-status" {
@@ -59,7 +61,7 @@ func pauseClipboard(ctx context.Context, owner *clipboard.Client, epoch uint64) 
 	reply, err := owner.Call(ctx, clipboard.Request{Verb: clipboard.State, Ref: clipboard.Ref{Epoch: epoch}, Value: clipboard.Locked})
 	if err != nil || reply.Result != clipboard.OK || reply.Mode != clipboard.Locked {
 		owner.Close()
-		return errors.New("clipboard pause unconfirmed; locker request refused")
+		return errClipboardPause
 	}
 	// A running/exited locker is not qualified unlocked evidence. No lifecycle
 	// callback resumes capture or history access; only a future qualified source

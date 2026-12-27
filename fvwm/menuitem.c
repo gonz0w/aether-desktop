@@ -19,6 +19,7 @@
 #include "menu_image.h"
 #include "libs/picture_view.h"
 #include <stdio.h>
+#include <limits.h>
 
 #include "libs/fvwmlib.h"
 #include "libs/Picture.h"
@@ -243,6 +244,24 @@ struct MenuItem *menuitem_clone(struct MenuItem *mi)
 	return new_mi;
 }
 
+enum {
+	disabled_mark_max = 32,
+	disabled_spacing = 4,
+	disabled_gap_max = disabled_mark_max + disabled_spacing
+};
+
+static void draw_disabled_mark(
+	Window window, GC gc, int x, int y, int height, int gap)
+{
+	int side = gap - disabled_spacing;
+	int edge = side - 1;
+
+	y += (height - side) / 2;
+	XDrawRectangle(dpy, window, gc, x, y, edge, edge);
+	XDrawLine(dpy, window, gc, x + 2, y + 2, x + edge - 2, y + edge - 2);
+	XDrawLine(dpy, window, gc, x + 2, y + edge - 2, x + edge - 2, y + 2);
+}
+
 /* Calculate the size of the various parts of the item.  The sizes are returned
  * through mipst. */
 void menuitem_get_size(
@@ -254,6 +273,7 @@ void menuitem_get_size(
 	int w;
 
 	memset(mipst, 0, sizeof(MenuItemPartSizesT));
+	mi->disabled_gap = 0;
 	if (MI_IS_POPUP(mi) && mr != NULL)
 	{
 		mipst->triangle_width = mr->s->popup_triangle_width;
@@ -299,6 +319,21 @@ void menuitem_get_size(
 			MI_LABEL_STRLEN(mi)[i] = strlen(MI_LABEL(mi)[i]);
 			w = FlocaleTextWidth(
 				font, MI_LABEL(mi)[i], MI_LABEL_STRLEN(mi)[i]);
+			/* Explicitly disabled labels can share the normal
+			 * foreground in high contrast. Reserve the mark before
+			 * alignment, leaving label bytes and hotkeys intact. */
+			if (i == 0 && mr && MI_SHOULD_BE_GREYED(mi) &&
+			    font->height >= 8 && w > 0 &&
+			    w <= INT_MAX - disabled_gap_max &&
+			    GetColorset(MST_CSET_GREYED(mr))->fg ==
+			    GetColorset(MST_CSET_MENU(mr))->fg)
+			{
+				int side = font->height - font->height / 3;
+
+				mi->disabled_gap = min(disabled_mark_max,
+					max(7, side)) + disabled_spacing;
+				w += mi->disabled_gap;
+			}
 			MI_LABEL_OFFSET(mi)[i] = w;
 			if (mipst->label_width[i] < w)
 			{
@@ -700,6 +735,8 @@ void menuitem_paint(
 			Bool draw_string = True;
 			int text_width;
 			int tmp_cs;
+			int gap = (i == 0) ? mi->disabled_gap : 0;
+			int left = MI_LABEL_OFFSET(mi)[i];
 
 			if (MI_LABEL_OFFSET(mi)[i] >= lit_x_start &&
 			    MI_LABEL_OFFSET(mi)[i] < lit_x_end)
@@ -720,8 +757,9 @@ void menuitem_paint(
 				fws->flags.has_colorset = 1;
 			}
 			fws->str = MI_LABEL(mi)[i];
-			b.x = fws->x = MI_LABEL_OFFSET(mi)[i];
-			b.width = text_width = FlocaleTextWidth(
+			b.x = left;
+			fws->x = left + gap;
+			b.width = text_width = gap + FlocaleTextWidth(
 				font, fws->str, strlen(fws->str));
 
 			if (!item_cleared && mpip->ev)
@@ -730,7 +768,7 @@ void menuitem_paint(
 				if (frect_get_seg_intersection(
 					    mpip->ev->xexpose.x,
 					    mpip->ev->xexpose.width,
-					    fws->x, text_width,
+					    left, text_width,
 					    &s_x, &s_w))
 				{
 					b.x = s_x;
@@ -755,6 +793,12 @@ void menuitem_paint(
 				{
 					XClearArea(dpy, mpip->w, b.x, b.y,
 						   b.width, b.height, False);
+				}
+				if (gap)
+				{
+					draw_disabled_mark(mpip->w, fws->gc,
+						left, text_y - font->ascent,
+						font->height, gap);
 				}
 				FlocaleDrawString(dpy, font, fws, 0);
 

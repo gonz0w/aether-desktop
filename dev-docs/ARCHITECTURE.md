@@ -1,4 +1,20 @@
-# FVWM-X architecture
+# Aether Desktop architecture
+
+The [Aether OS integration plan](decisions/AETHER-DESKTOP-2026-12-18.md)
+defines the target boundary. The C core manages X11 windows. Go helpers and
+isolated modules implement desktop services. Aether will own the display,
+seat, authentication and process grants. Linux providers remain development
+fixtures until those native interfaces are available.
+
+Desktop owns the [visible FVWM launch input](../tools/maintenance/aether-visible-manager.argv)
+and [XCB terminal frontend](../aether/terminal/xcb-terminal.c). The frontend
+uses Aether's descriptor and PTY interfaces. Origins owns the package recipe.
+The [launch check](../tools/maintenance/AETHER-PACKAGING.md#verify-the-visible-manager-launch)
+compares the record packed by sys-init with the Desktop policy.
+
+The [Slate selection](../tools/maintenance/AETHER-PACKAGING.md#plan-slate-startup)
+projects stock panel dependencies from the full Desktop inventory.
+It is separate from the installed manager launch record.
 
 Native layout uses `libs/ui_layout.c` for bounded row/grid policy. Opt-in Buttons
 content rows and Form collection viewports publish prepared native rectangles;
@@ -32,7 +48,7 @@ X events, module commands, timers and configuration
 
 One core process owns managed-window state. Modules are separate processes;
 they own their UI and communicate actions through the command/protocol boundary.
-External compositors own compositing. Helpers do not create a second authority
+External compositors own compositing. [Workspace switching](decisions/WORKSPACE-EFFECTS-2026-12-27.md) stays independent of their animations. Helpers do not create a second authority
 for core windows, monitor state or command order.
 
 The approved [file-manager primitives](decisions/FILE-MANAGER-PRIMITIVES-2026-10-06.md)
@@ -65,12 +81,32 @@ with no new source entry points or runtime availability claimed here.
 The approved [runtime language scope](decisions/RUNTIME-GO-LUA-2026-10-06.md)
 targets Python/Perl runtime helpers for Go migration and explicitly retires
 Perl-specific framework interfaces after qualification. Existing source rows
-still describe today's implementation. Lua policies live in an isolated Go host
+still describe today's implementation. The plan places Lua policies in an isolated Go host
 over native primitive/module/IPC contracts; C owns rendering, resources and
 authoritative X/window state. Script states/callbacks use serialized ownership
 and generations; sensitive content remains in its qualified owner. Native C Lua
 embedding, a Go runtime in the WM and arbitrary Perl translation are outside
-this scope. Concrete entry points and dependency profiles remain queued.
+this scope. The [palette callback policy](../bin/FvwmPrompt/internal/desktopsettings/palette_worker.go)
+keeps one host ticket and returns only a settings validation request.
+The [provider](../bin/FvwmPrompt/internal/desktopcontroller/ipc.go) checks
+the original target at dispatch. The [one-shot job](../bin/FvwmPrompt/internal/desktopcontroller/palette_job.go)
+runs a [disposable test worker](../tests/lua_eval/palette) off the owner loop.
+A separate [replacement check](verification/LUA-RELOAD-2026-12-26.md)
+executes trusted candidate source on synthetic inputs. Only a successful
+check can retire the current rule and publish the copied source.
+The [event owner](../bin/FvwmPrompt/internal/desktopcontroller/palette_events.go)
+retains only the latest validated observation while a retired callback
+drains. [Shutdown](verification/LUA-EVENTS-2026-12-26.md) cancels both
+supervisors and signals when both have finished.
+The [worker comparison](verification/LUA-OFFICIAL-WORKER-2026-12-26.md)
+uses a shared Go protocol with either Shopify or an opt-in official Lua
+adapter. Only the disposable test module uses the `officiallua` build tag.
+The [snapshot checks](verification/LUA-SNAPSHOT-2026-12-26.md) cover both
+workers after reviewing upstream interpreter corrections.
+The [Shopify decision](decisions/LUA-ENGINE-2026-12-26.md) pins the isolated
+module. The [example driver](../tests/lua_eval/palette/try_palette/main.go)
+uses synthetic identities and the shared ticket policy without dispatching
+IPC. Installed startup remains disabled.
 
 | Area | Source entry points | Responsibility |
 | --- | --- | --- |
@@ -97,18 +133,18 @@ this scope. Concrete entry points and dependency profiles remain queued.
 | Window lifetime / stack | [add_window.c](../fvwm/add_window.c), [fvwm.h](../fvwm/fvwm.h), [initial_window_options.h](../fvwm/initial_window_options.h), [stack.c](../fvwm/stack.c) | Managed records, XID identities, transient relationships and ordering; initial-window options expose a complete layout only to startup/placement field consumers |
 | Geometry / input | [geometry.c](../fvwm/geometry.c), [move_resize.c](../fvwm/move_resize.c), [virtual.c](../fvwm/virtual.c), [interaction.c](../fvwm/interaction.c), [interaction_policy.c](../fvwm/interaction_policy.c) | Placement/constraints, shared Move/Resize/viewport readiness, checked button masks and cancellation. Audited service preserves borrowed monitor/window state; common final release waits use the same pump with 20-ms pointer fallback. Lifecycle/topology and image publication remain at outer unwind; viewport locally qualified; active menus reuse the audited owner with bounded motion and pure monotonic submenu timing; their separate checkpoint is locally qualified |
 | Monitors / scale | [FScreen.c](../libs/FScreen.c), [private refresh adapters](../libs/fscreen_adapters.h), [monitor_topology.c](../libs/monitor_topology.c), [monitor_scale.c](../libs/monitor_scale.c), [monitor_scale_config.c](../fvwm/monitor_scale_config.c), [geometry_transition.c](../libs/geometry_transition.c) | Committed topology, rational scale, ownership and transitions |
-| Style / rendering | [style.c](../fvwm/style.c), [update.c](../fvwm/update.c), [borders.c](../fvwm/borders.c), [Picture.c](../libs/Picture.c), [Flocale.c](../libs/Flocale.c) | Ordered styles, decorations and generation/scale-aware image/font resources; [update/barrier ownership](decisions/WINDOW-UPDATE-BARRIERS-2026-10-15.md), [actual-core style baseline](verification/VERIFICATION-2026-10-15-STYLE-PROFILE.md). [style_id_filter.c](https://github.com/gonz0w/fvwm-x/blob/4a65f590b5fbc1e92d243cf97edf253eab28b07c/fvwm/style_id_filter.c) conservatively rejects unique IDs within one simplification pass; it retains no rule pointers and moves no update barrier. [style_match.c](https://github.com/gonz0w/fvwm-x/blob/5d063475ba6ccfa61987f31079b42bdd719efb12/fvwm/style_match.c) prepares pointer-free selector metadata at rule publication and borrows window identities for one synchronous lookup; necessary-domain queries share lazy field hashes/lengths and compatibility representatives while preserving final matching and ordered precedence |
+| Style / rendering | [style.c](../fvwm/style.c), [update.c](../fvwm/update.c), [borders.c](../fvwm/borders.c), [Picture.c](../libs/Picture.c), [Flocale.c](../libs/Flocale.c) | Ordered styles, decorations and generation/scale-aware image/font resources; [update/barrier ownership](decisions/WINDOW-UPDATE-BARRIERS-2026-10-15.md), [actual-core style baseline](verification/VERIFICATION-2026-10-15-STYLE-PROFILE.md). [style_id_filter.c](https://github.com/gonz0w/aether-desktop/blob/4a65f590b5fbc1e92d243cf97edf253eab28b07c/fvwm/style_id_filter.c) conservatively rejects unique IDs within one simplification pass; it retains no rule pointers and moves no update barrier. [style_match.c](https://github.com/gonz0w/aether-desktop/blob/5d063475ba6ccfa61987f31079b42bdd719efb12/fvwm/style_match.c) prepares pointer-free selector metadata at rule publication and borrows window identities for one synchronous lookup; necessary-domain queries share lazy field hashes/lengths and compatibility representatives while preserving final matching and ordered precedence |
 | Private layout comparison | [contract](decisions/CLAY-LAYOUT-COMPARISON-2026-11-04.md) | Default-disabled, non-installed Buttons experiment; native layout remains the baseline and evaluation is pending. |
 | Private drawing comparison | [painter](../libs/graphics_eval.c), [policy](../libs/graphics_eval_policy.c), [prototype scope](decisions/DRAWING-COMPARISON-PROTOTYPE-2026-11-03.md), [observer contract](decisions/DRAWING-OBSERVER-CONTRACT-2026-11-04.md) | Default-disabled, non-installed Form/Buttons comparison; evaluation and adoption remain pending. |
 | Scoped text drawing | [Flocale.c](../libs/Flocale.c), [contract](../libs/Flocale.h), [real-X fixture](../tests/test_flocale_clip_x.c) | `flocale_draw_string_clipped` borrows font/string/GC synchronously, pairs the prepared rectangle with GC and Xft clipping, restores descriptor fields and clears its GC clip. Form fixed labels and Buttons titles retain geometry, background and resource ownership. No persistent GC clip is permitted on entry. |
 | Image acquisition / decode | [PictureImageLoader.c](../libs/PictureImageLoader.c), [image_input.c](../libs/image_input.c), [image_decompress.c](../libs/image_decompress.c), [image_xbm.c](../libs/image_xbm.c), [image_svg_client.c](../libs/image_svg_client.c), [fvwm-image-svg-worker.c](../bin/fvwm-image-svg-worker.c), [image_svg_protocol.c](../libs/image_svg_protocol.c) | Opened-file snapshots, checked XBM parsing, finite literal process transport and verified resource-limited SVG rendering; typed results keep X state in the caller, with synchronous module callers and asynchronous core completion; [picture_async.c](../libs/picture_async.c), [picture_argb.c](../libs/picture_argb.c) and [picture_view.c](../libs/picture_view.c) prepare bounded transport, acknowledged X conversion and owner-specific immutable views. Normal-startup core wiring in [image_async.c](../fvwm/image_async.c) and [image_async_wait.c](../fvwm/image_async_wait.c) connects readiness, safe-boundary commits and shutdown; typed per-view owner bindings preserve old images and invalidate cancelled decorations; colorsets and decor scale variants have focused coverage, and normal startup/restart pass focused checks; combined local qualification is accepted |
 | Native content lifetime foundation | [metadata policy](../libs/content_policy.h), [implementation](../libs/content_policy.c) | Payload-free identity, admission, reserved producer ranges, initialized-length publication, exact lease-access checks and retirement accounting for the future isolated content owner. Logical and mapped/locked physical reservations use explicit caller-supplied limits; no capture, storage, transport or installed consumer. See the [contract](decisions/CONTENT-LIFETIME-2026-11-01.md). |
-| Native content payload owner | [owner and contract](../libs/content_payload.h), [implementation](../libs/content_payload.c), [native fault fixture](../tests/test_content_payload.c) | One caller-bounded serialized C owner binds base-system mappings to the shared lifetime policy. Producer prefixes, scoped reads/comparison/pins, explicit process preflight and incremental cleanup pass the [shared Linux Q1](verification/VERIFICATION-2026-11-01-CONTENT-DEDUP-PINNING.md); other-target/installed acceptance remains queued. The [session capture integration](../bin/clipboard_capture.c) composes this owner; installed enablement and actual consumer/UI acceptance remain separate. |
+| Native content payload owner | [owner and contract](../libs/content_payload.h), [implementation](../libs/content_payload.c), [native fault fixture](../tests/test_content_payload.c) | One caller-bounded serialized C owner binds base-system mappings to the shared lifetime policy. Producer prefixes, scoped reads/comparison/pins, explicit process preflight and incremental cleanup pass the [shared Linux Q1](verification/VERIFICATION-2026-11-01-CONTENT-DEDUP-PINNING.md); other-target/installed acceptance remains queued. The [session capture integration](../bin/clipboard_capture.c) composes this owner. The [memory-limit check](verification/VERIFICATION-2026-12-14-CLIPBOARD-MEMORY-LIMITS.md) covers partial capacity and reuse on Linux ARM64. The [full-history measurements](verification/VERIFICATION-2026-12-14-CLIPBOARD-CAPACITY-COSTS.md) compare one and three formats at the same encoded limit. The [five additional profiles](verification/VERIFICATION-2026-12-15-CLIPBOARD-PLATFORM-COSTS.md) cover Linux AMD64 and both BSD architectures. The [production checks](verification/VERIFICATION-2026-12-15-CLIPBOARD-PRODUCTION-PROTECTION.md) distinguish the child’s aggregate reservation ceiling from OS lock and access controls. A separate [regional core check](verification/VERIFICATION-2026-12-15-CLIPBOARD-REGIONS.md) exercises the same mapping routine with public test pages. Installed enablement and actual consumer/UI acceptance remain separate. |
 | Private content memory comparison | [probe](../tests/content_memory_probe.c), [direct-child supervisor](../tests/content_memory_timeout.c), [capture oracle](../tests/content_memory_control.py) | Explicit non-installed synthetic preparation/access/refusal/cleanup observations; no allocator adoption or always-passing fault test. See the [memory contract](decisions/CONTENT-MEMORY-EVALUATION-2026-11-01.md). |
-| Content selection sink | [bounded property delivery](../libs/FProperty.h), [exact sink transport](../libs/FSelection.h), [native producer adapter](../libs/content_selection.h), [independent fixture](../tests/test_content_selection_x.c) | Module-only borrowed format-8/direct/INCR delivery avoids project aggregate copies and rechecks source, capacity, expiry and exact producer prefixes. [Original source checkpoint](verification/VERIFICATION-2026-11-02-CONTENT-SELECTION-SOURCE.md) and [composed Linux positive gate](verification/VERIFICATION-2026-11-02-SELECTION-OBSERVER.md) retain exact runtime scope and server-absence gap. Capture remains uninstalled. The [owner copy/lock decisions](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md) are explicit; transport source alone does not qualify installed capture. |
+| Content selection sink | [bounded property delivery](../libs/FProperty.h), [exact sink transport](../libs/FSelection.h), [native producer adapter](../libs/content_selection.h), [independent fixture](../tests/test_content_selection_x.c) | Module-only borrowed format-8 direct/INCR delivery publishes one complete set under a shared source, byte and time limit, avoids project aggregate copies and rechecks source, capacity, expiry and exact producer prefixes. [Original source checkpoint](verification/VERIFICATION-2026-11-02-CONTENT-SELECTION-SOURCE.md) and [composed Linux positive gate](verification/VERIFICATION-2026-11-02-SELECTION-OBSERVER.md) retain their original scope. The [selection checkpoint](verification/VERIFICATION-2026-12-14-SELECTION.md) verifies missing XFixes on Xorg. Installed capture stays off. The [owner copy/lock decisions](decisions/CLIPBOARD-PRIMITIVES-2026-10-06.md) are explicit; transport source alone does not qualify installed capture. |
 | Ordered selection observation | [pure source policy](../libs/selection_source_policy.h), [optional native observer](../libs/selection_observer.h), [independent fixture](../tests/test_selection_observer_x.c) | One caller-owned module observer binds display/selection, unique epoch and nonwrapping generation. Optional XFixes notifications invalidate same-window ownership changes; query barriers plus bounded raw-queue scans preserve unrelated FIFO and refuse uncertainty. No core-loop use or installed capture/default; [finite contract](decisions/SELECTION-SOURCE-OBSERVER-2026-11-02.md). |
-| Session clipboard capture | [native child](../bin/clipboard_capture.c), [numeric policy](../bin/clipboard_policy.h), [Go supervisor](../bin/FvwmPrompt/internal/clipboard/owner.go), [session handoff](../bin/FvwmPrompt/internal/sessionowner/clipboard.go) | One session-owned isolated C process composes the protected owner and ordered CLIPBOARD observer. Strict metadata discovery precedes bounded UTF8_STRING capture, window-bounded retention/dedup, exact-ref pin/remove and incremental cleanup. Numeric controls never carry content. Initial/uncertain lock state blocks; admitted lock requests await a pause barrier. Installed enablement still depends on qualified lock observations and selected limits; no automatic resume, preview/export, persistence or UI. See [C1 contract](decisions/CLIPBOARD-CAPTURE-2026-11-02.md). |
-| Clipboard metadata handoff | [capabilities and bounded pages](../bin/FvwmPrompt/internal/clipboard/capabilities.go), [CLI](../bin/FvwmPrompt/cmd/fvwmclipboard/main.go), [manual](../doc/fvwm-clipboard.adoc), [session fixture](../bin/FvwmPrompt/internal/sessionowner/clipboard_lifecycle_test.go) | Versioned numeric descriptors and operation-shaped results use the existing correlated session endpoint. Configured text limits derive checked physical charges without promising future OS locks. Pages drop descriptors on blocked observations; canceled reads drain independently of frontend lifetime, while mutations/barriers fail closed. Installed capture remains off; runtime orchestration and the full consumer qualify at the shared checkpoint. |
+| Session clipboard capture | [native child](../bin/clipboard_capture.c), [numeric policy](../bin/clipboard_policy.h), [Go supervisor](../bin/FvwmPrompt/internal/clipboard/owner.go), [session handoff](../bin/FvwmPrompt/internal/sessionowner/clipboard.go) | One session-owned isolated C process composes the protected owner and ordered CLIPBOARD observer. Strict metadata discovery precedes [bounded UTF8_STRING, image/png and text/uri-list capture](verification/VERIFICATION-2026-12-14-CONTENT-REPRESENTATIONS.md), window-bounded retention/dedup, exact-ref pin/remove and incremental cleanup. Numeric controls never carry content. Initial/uncertain lock state blocks; admitted lock requests await a pause barrier. Installed enablement still depends on qualified lock observations and protection checks; no automatic resume, preview/export, persistence or UI. See [C1 contract](decisions/CLIPBOARD-CAPTURE-2026-11-02.md). |
+| Clipboard metadata handoff | [capabilities and bounded pages](../bin/FvwmPrompt/internal/clipboard/capabilities.go), [CLI](../bin/FvwmPrompt/cmd/fvwmclipboard/main.go), [manual](../doc/fvwm-clipboard.adoc), [session fixture](../bin/FvwmPrompt/internal/sessionowner/clipboard_lifecycle_test.go) | Versioned numeric descriptors and operation-shaped results use the existing correlated session endpoint. One numeric mask and combined length describe each item. Configured limits derive checked physical charges for each protected region without promising future OS locks. Pages drop descriptors on blocked observations; canceled reads drain independently of frontend lifetime, while mutations/barriers fail closed. The [slot reuse check](verification/VERIFICATION-2026-12-14-CONTENT-ACTIONS.md) joins the actual CLI and native child through a private fixture. Installed capture stays off and controls remain metadata-only. |
 | X data / properties | [FProperty.c](../libs/FProperty.c), [FSelection.c](../libs/FSelection.c), [icccm2.c](../fvwm/icccm2.c), [ewmh.c](../fvwm/ewmh.c), [XError.c](../libs/XError.c) | Bounded data acquisition, selection lifetime, desktop properties and errors |
 | Module transport | [module_list.c](../fvwm/module_list.c), [module_runtime.c](../fvwm/module_runtime.c), [module_queue.c](../fvwm/module_queue.c), [Module.h](../libs/Module.h) | Processes, partial packets, queue ownership, producer ordering and compatibility |
 | Status / IPC | [FvwmMFL.c](../modules/FvwmMFL/FvwmMFL.c), [stream.c](../modules/FvwmMFL/stream.c), [request policy](../modules/FvwmMFL/request.c), [core query formatter](../fvwm/query_json.c), [state-X fixture](../tests/live_x/mfl_core_state_live.py), [core-X fixture](../tests/live_x/mfl_request_live.py), [settings-provider fixture](../tests/live_x/mfl_settings_live.py) | Private bounded event/request transport: MFL owns connection/capabilities, the core owns desktop/stream position and directed topology/workspace/binding observations (global, regular/fallback menus, normalized placement masks and modifier/context policy), plus bounded published colorset pages/exact IDs/summary with independent owner generations and preparation state. Appearance configuration hooks share a conservative revision across style/decor/menu/default-font/colorset owners; bounded menu/decor pages expose configured policy without window/face state or conditional application, and FvwmDesktop owns registry/settings generations and persistence. Typed settings requests/results cross existing directed module messages as bounded literal data; partial assemblies expire/cancel with their slot. Provider watches keep one bounded connection-local filter and forward identity/generation invalidations without a second settings cache; conditional queries stay with the preference owner. Its existing worker pool also owns bounded typed catalog/status operations, independent generations/results, cancellation by output discard and finite reconnect retention; MFL forwards coalesced identity/state invalidations without owning job execution. Local pending snapshots expose only waiting state; cancellation never retracts submitted actions. Non-publishing candidate validation shares the desktop owner's commit preparation. Read-only admission, serials and an incarnation cookie isolate stale work. Preference commit and command submission are distinct from core application/asynchronous completion; no second state authority or X11 sandbox claim. |
@@ -120,7 +156,7 @@ this scope. Concrete entry points and dependency profiles remain queued.
 | Script base/runtime teardown | [FvwmScript.c](../modules/FvwmScript/FvwmScript.c), [ColorUtils.c](../libs/ColorUtils.c) | After widget callbacks, an idle shutdown releases initialized base color references/GC, transferred strings, owned script IDs and scratch records. Active callbacks retain their base; dead-pipe cleanup stays heap-only. Selection cleanup retires its own hidden owner windows, and cursor caller references end after attachment. The shared color helper exposes allocation success separately from pixel zero. |
 | Shared shadow rendering | [font_shadow.c](../libs/font_shadow.c), [Flocale.c](../libs/Flocale.c), [add_window.c](../fvwm/add_window.c), [Pager](../modules/FvwmPager/init_pager.c), [Form](../modules/FvwmForm/FvwmForm.c) | Checked finite per-draw positions, direct legacy-order Center border iteration and prepare-before-release font ownership; broader font/cache/glyph budgets remain open |
 | Installed self-worker paths | [runtimepath](../bin/FvwmPrompt/internal/runtimepath), [resident entry](../bin/FvwmPrompt/cmd/fvwmdesktop), [menu](../bin/FvwmPrompt/cmd/fvwmmenudesktop), [browser](../bin/FvwmPrompt/cmd/fvwmfilebrowser), [directory reuse](../bin/FvwmPrompt/cmd/fvwmmenudirectory) | Prefer the OS image path; when procfs is absent, resolve only an explicitly absolute invocation and its symlinks. Unknown relative locations fail rather than inventing a worker path. No new dependency or configuration syntax. |
-| Resident desktop controller | [resident package](../bin/FvwmPrompt/internal/desktopcontroller), [installed entry](../bin/FvwmPrompt/cmd/fvwmdesktop), [native capture helper](../bin/desktop_capture.c), [independent packet peers](../tests/test_desktop_worker.py) | One event loop owns typed settings/editor/core-preview state and native module framing. Private commits use existing vendored Unix syscall wrappers for anchored openat/flock/fsync/renameat on Linux/BSD; no payload or dependency version is added. Acquisition/capture children have bounded duplex I/O and process groups signalled before leader reaping. Queued/running operation cancellation remains distinct from rollback. Owned-session power/lock controls route to the parent; shared Session/menu projection explains per-action capability and confirmations capture policy, desktop generation, parent CAS and provider generation. A stale confirmation dismisses without mutation. Direct/external-session native power retains a separate job identity from audio and its controller-local detached locker fallback. No uncertain power action falls back or replays; process lifetime never attests secure readiness. |
+| Resident desktop controller | [resident package](../bin/FvwmPrompt/internal/desktopcontroller), [installed entry](../bin/FvwmPrompt/cmd/fvwmdesktop), [native capture helper](../bin/desktop_capture.c), [independent packet peers](../tests/test_desktop_worker.py) | One event loop owns typed settings/editor/core-preview state and native module framing. Private commits use existing vendored Unix syscall wrappers for anchored openat/flock/fsync/renameat; no payload or dependency version is added. Acquisition/capture children have bounded duplex I/O and process groups signalled before leader reaping. Queued/running operation cancellation remains distinct from rollback. Owned-session power/lock controls route to the parent; shared Session/menu projection explains per-action capability and confirmations capture policy, desktop generation, parent CAS and provider generation. A stale confirmation dismisses without mutation. Direct/external-session native power retains a separate job identity from audio and its controller-local detached locker fallback. No uncertain power action falls back or replays; process lifetime never attests secure readiness. |
 | Native desktop UI | [modules](../modules), [default-config](../default-config), [Go resident](../bin/FvwmPrompt/internal/desktopcontroller), [wallpaper generator](../default-config/generate_wallpapers.py) | Existing modules, the frozen default configuration and portable desktop-service policy; newer artwork generators and desktop consumers retain separate source ownership and qualification |
 | Action palette | [core bridge](../fvwm/action_palette.c), [pure C policy](../fvwm/palette_policy.h), [typed Go model](../bin/FvwmPrompt/internal/actionpalette), [native owner](../bin/FvwmPrompt/internal/desktopcontroller/palette.go), [contract](decisions/ACTION-PALETTE-2026-10-27.md) | Four bounded providers reuse the existing Desktop resident and Form collection. Module-owned copied snapshots carry window allocation identities and topology guards; typed managed effects use the command engine. Native updates are acknowledged; event subscriptions are the union of active overview and configured scratchpad consumers. Lazy snapshot storage has a fixed global budget and explicit view/module cleanup. |
 | Workspace tools | [core registry and fixed plans](../fvwm/workspace_tools.c), [lease policy](../fvwm/workspace_tools_policy.c), [Desktop scratchpads](../bin/FvwmPrompt/internal/desktopcontroller/scratchpads.go), [overview](../bin/FvwmPrompt/internal/desktopcontroller/workspace_tools.go), [contract](decisions/WORKSPACE-TOOLS-2026-11-07.md) | Sixteen core-owned named exact-match records retain allocation identities, launch leases and uncertainty across helper loss. Go launches literal user argv once per grant. Overview shares the palette snapshot slot and native virtualized Form; workspace/page moves and interactive pointer Move use fixed command-engine plans with fresh identity/topology checks. No compositor, thumbnail capture or second window authority. |
@@ -134,14 +170,14 @@ this scope. Concrete entry points and dependency profiles remain queued.
 | File transfer | [native helper](../bin/file_transfer.c), [native policy](../bin/file_transfer_policy.c), [metadata codec](../libs/file_transfer_protocol.c), [Form adapter](../modules/FvwmForm/file_transfer_form.c), [browser policy](../bin/FvwmPrompt/cmd/fvwmfilebrowser/file_transfer.go), [manual](../doc/fvwm-file-browser.adoc) | The opt-in browser owns transfer coordination and file jobs; the helper owns X selections and XDND, while Form owns list input and gesture state. Shared Form buttons retain a matching item/button press and cancel it before commands or withdrawal. A private metadata link connects Form and helper; URI data stays on the private browser/helper channel. See the [contract](decisions/FILE-TRANSFER-2026-10-31.md). |
 | FileManager1 adapter | [service owner](../bin/FvwmPrompt/cmd/fvwmfilebrowser/filemanager_service.go), [request planner](../bin/FvwmPrompt/cmd/fvwmfilebrowser/filemanager_plan.go), [native bridge](../bin/file_manager_bus.c), [manual](../doc/fvwm-file-browser.adoc) | Explicit opt-in service uses the existing browser admission and optional native session-bus helper. The planner groups bounded local URI requests; the bridge owns the bus name and dispatch. Broader #67/#77 qualification remains open. |
 | Native notification server | `modules/FvwmNotify/notify.c`, `notify_model.c`, `notify_bus.c`, `notify_startup.c` | Optional isolated libdbus/native UI module with a process-owned startup termination timer. Bounded model owns IDs/actions/history; adapter owns one non-replacing session-bus name; renderer consumes existing colorset, monitor scale and work-area publications. Passive popups never take focus; explicit managed center uses the command engine. Desktop projects the existing DND preference; no second settings store. |
-| Session power / manual locker | [fixed native policy](../bin/FvwmPrompt/internal/sessionprovider/policy.go), [parent provider owner](../bin/FvwmPrompt/internal/sessionowner/providers.go), [CAS admission](../bin/FvwmPrompt/internal/sessionowner/service_control.go), [shared UI projection](../bin/FvwmPrompt/internal/desktopcontroller/session_power.go), [public operations](../modules/FvwmMFL/request.c) | session_power defaults portable; Linux systemctl/shutdown and BSD shutdown use literal plans and conservative absolute executable roots. Installed means request-capable with authorization unknown. login1 pins the observed bus/unique owner; denial, challenge, inhibition, unknown and ambiguous submission never cause fallback/replay. Power changes require explicit reprobe and never clear independent notification ownership. One actual xlock/slock child has exact Wait ownership, survives controller/core Restart and is never signalled for request loss, deadline or WM exit; running is protection unconfirmed. Coordinated suspend refuses before helper/method construction because no qualified secure-readiness witness exists. Fixed public power-status/power-reprobe/poweroff/reboot/suspend/lock targets reuse retained operation records and unchanged 8 KiB MFL/16 KiB private caps. No auth/inhibitor implementation or full platform/security acceptance follows. |
+| Session power / manual locker | [fixed native policy](../bin/FvwmPrompt/internal/sessionprovider/policy.go), [parent provider owner](../bin/FvwmPrompt/internal/sessionowner/providers.go), [CAS admission](../bin/FvwmPrompt/internal/sessionowner/service_control.go), [shared UI projection](../bin/FvwmPrompt/internal/desktopcontroller/session_power.go), [public operations](../modules/FvwmMFL/request.c) | session_power defaults portable; Linux systemctl/shutdown use literal plans and conservative absolute executable roots. Aether power integration remains pending. Installed means request-capable with authorization unknown. login1 pins the observed bus/unique owner; denial, challenge, inhibition, unknown and ambiguous submission never cause fallback/replay. Power changes require explicit reprobe and never clear independent notification ownership. The parent waits for one direct locker across controller/core Restart. It never signals the locker on request loss, deadline or WM exit. Only owned Linux sessions add XSecureLock after xlock and slock. [Locker observations](verification/VERIFICATION-2026-12-14-LOCKER-PROVIDERS.md) bind the provider name and generation at admission. Rediscovery can change the next plan without relabeling a live child. A [private datagram](../bin/FvwmPrompt/internal/sessionowner/locker_startup.go) reports startup for this child only. Its receipt never establishes secure readiness or authenticated unlock. Coordinated suspend refuses before helper/method construction because no qualified secure-readiness witness exists. Fixed public power-status/power-reprobe/poweroff/reboot/suspend/lock targets reuse retained operation records and unchanged 8 KiB MFL/16 KiB private caps. No auth/inhibitor implementation or full platform/security acceptance follows. |
 | Cooperative application logout | [core scope/actions](../fvwm/session_clients.c), [pure identities/limits](../fvwm/session_clients_policy.c), [native coordinator](../bin/FvwmPrompt/internal/desktopcontroller/session_logout.go), [public transport](../modules/FvwmMFL/request.c) | Complete bounded membership/allocation identities guard ordinary Delete and the final empty-set Quit through the shared command engine. Class/instance exclusions for active modules are descriptive, not authenticated identity; unmanaged clients and unsaved-work state are outside coverage. The controller sends each original close once, observes survivors/new clients, and stops further requests on Cancel/deadline. Already sent effects cannot be recalled; final handoff is requested, not confirmed WM exit. External XSMP delegates under its existing policy with no cancellation promise. |
-| Desktop acquisition/actions | [Go worker policy](../bin/FvwmPrompt/internal/desktopworker), [executable owner](../bin/FvwmPrompt/cmd/fvwmdesktopworker), [resident owner](../bin/FvwmPrompt/internal/desktopcontroller), [independent peers](../tests/test_desktop_worker.py) | M2.1 moves application discovery, Linux/BSD metrics, audio and power queries to a bounded nonresident Go process. Applications reuse the shared Desktop Entry Exec, locale, visibility and base-directory policy. Declared actions become bounded ordinary records with parent launch context; the existing menu generations reject stale callbacks. The bounded acquisition walker remains local and launches retain literal argv. Strict typed JSON and pre-publication validation separate worker data from FVWM commands. The Go resident retains two active workers/four jobs and native publication; the executable/bridge own process-group retirement and partial-I/O deadlines. M2.4 moves commits, generations, editor/preview coordination and module dispatch together to Go. M2.5 ports capture to C without new libraries. Native screenshot capture uses a separately supervised Xlib/libpng helper; disabled PNG refuses before job admission. The [shared runtime path](../bin/FvwmPrompt/internal/runtimepath) resolves successful OS invocation aliases and absolute fallbacks before adjacent helper lookup. [Platform handoff](verification/VERIFICATION-2026-10-24-M2-PLATFORM-HANDOFF.md). |
+| Desktop acquisition/actions | [Go worker policy](../bin/FvwmPrompt/internal/desktopworker), [executable owner](../bin/FvwmPrompt/cmd/fvwmdesktopworker), [resident owner](../bin/FvwmPrompt/internal/desktopcontroller), [independent peers](../tests/test_desktop_worker.py) | M2.1 moves application discovery and Linux test-host metrics, audio and power queries to a bounded nonresident Go process. Applications reuse the shared Desktop Entry Exec, locale, visibility and base-directory policy. Declared actions become bounded ordinary records with parent launch context; the existing menu generations reject stale callbacks. The bounded acquisition walker remains local and launches retain literal argv. Strict typed JSON and pre-publication validation separate worker data from FVWM commands. The Go resident retains two active workers/four jobs and native publication; the executable/bridge own process-group retirement and partial-I/O deadlines. M2.4 moves commits, generations, editor/preview coordination and module dispatch together to Go. M2.5 ports capture to C without new libraries. Native screenshot capture uses a separately supervised Xlib/libpng helper; disabled PNG refuses before job admission. The [shared runtime path](../bin/FvwmPrompt/internal/runtimepath) resolves successful OS invocation aliases and absolute fallbacks before adjacent helper lookup. [Platform handoff](verification/VERIFICATION-2026-10-24-M2-PLATFORM-HANDOFF.md). |
 | Files-menu browser handoff | [bounded launch owner](../bin/FvwmPrompt/internal/desktopcontroller/browser_handoff.go), [native fixture](../tests/live_x/browser_handoff_live.py) | A current opaque menu token binds the committed folder to literal browser argv. Up to eight detached launches retain exact Wait ownership; only the resident loop releases admission and emits failure notices. The optional command uses a build sibling or installed PATH after explicit override selection. Files-only label elision never changes stored references or callback identities. Existing typed reuse/presentation stays with the browser/core command engine. |
 | Configuration checking | [Go source walker](../bin/FvwmPrompt/internal/desktopcheck), [worker](../bin/FvwmPrompt/internal/desktopworker), [resident report consumer](../bin/FvwmPrompt/internal/desktopcontroller) | Read-only literal Read/settings analysis, source hashes and include locations, inode-cycle detection and finite byte/line/file/depth/diagnostic/time limits. Paths preserve filesystem symlink/parent traversal. Go directly reuses the settings registry; resident code validates the entire result before native report publication. No configuration execution, preference commit or generation/preview authority moves. |
 | Native configuration inspector | [bounded model/collector](../bin/FvwmPrompt/internal/desktopinspect), [native view owner](../bin/FvwmPrompt/internal/desktopcontroller/inspector.go), [shared source decoder](../bin/FvwmPrompt/internal/configsource), [shared command catalog](../bin/FvwmPrompt/internal/commandmeta) | Three fixed [policy-origin owners](../libs/policy_origin.c) retain aggregate placement/modifier last-value-change sources, independently capped at64KiB. Policy rows precede binding enumeration; retained unavailable metadata and parse-error effects remain explicit. Binding records retain budgeted immutable origins in [Bindings.c](../libs/Bindings.c); existing paged queries carry current source, replacement and selection facts, with event-context limits. The inspector and controller share strict source decoding. One opt-in worker snapshot combines registry policy, existing core/MFL observations and literal source candidates without an atomic-state or exact runtime-origin claim. Private results are validated/redacted before native Form publication; stable view close tokens and frame-bound controls isolate delayed jobs. Query transport admits read-only on its own connection; embedded generated commands share Prompt completion. Literal native Form hex fields avoid interpreting displayed/filter bytes as configuration. |
 | Desktop settings | [Go policy and UI plans](../bin/FvwmPrompt/internal/desktopsettings), [resident owner](../bin/FvwmPrompt/internal/desktopcontroller), [policy tests](../bin/FvwmPrompt/internal/desktopcontroller), [actual-X consumer](../tests/live_x/desktop_live.py) | M2.2 moves the CFG-01 registry, strict types/schema migration, pure candidates/query metadata and settings/appearance/schedule/preview Form plans to Go. The M2.4 Go resident owns direct file commits, saved/effective generations, module publication and editor/preview lifetimes; the Go policy cannot read/write files or run commands. Complete bounded UI plans are validated before publication, and failed editor construction preserves the old draft. Policy calls are direct Go imports; no transitional scalar cache, policy subprocess or second mutable settings authority remains. One bounded generation-bound draft edits saved values; scoped Defaults/Cancel never publish, and accepted changes/reload/restart retire stale consumers. Private schema-versioned storage serializes writers without waiting, refuses stale snapshots, and commits before in-memory/application changes. Module overrides retain precedence; conditional native preview covers eight owned settings. The launcher-opacity preference adds bounded integer metadata. [Theme composition](decisions/THEME-COMPOSITION-2026-10-26.md) centralizes validated semantic color roles and independent wallpaper resolution; strict historical file schemas migrate to schema 11 on save, retaining selection-policy/source metadata and wallpaper precedence. [Desktop component metrics](decisions/DESKTOP-COMPONENT-METRICS-2026-11-02.md) add a pure versioned font/spacing/border projection for the named launcher and future owned forms; a submitted tuple remains separate from pending intent behind preview recovery. [Desktop icon preference](decisions/DESKTOP-ICON-PREFERENCE-2026-11-02.md) adds independent reserved-tray theme submission and a native acquisition-generation fence while leaving application and installed-menu profiles independent. The current 30 registered preferences share this atomic store; the four session keys have a compact editor while appearance edit-all retains eleven fields. Session-only commits and their live-owner handshake preserve unrelated appearance drafts without theme replay, distinguish saved/requested from active next-login bus policy and apply session_power live only after observation. High-contrast composition shares one presentation resolver for opaque commands, request-preserving metadata and preview admission/recovery; it adds no new state authority. Its native consumer confirms the existing core lease before a revision-checked scoped file save, without theme replay. One captured editor draft transfers/resumes under fresh tokens; an independent native timeout retires orphan preview Forms. Generic IPC saved-preview stays unavailable. |
-| Build / verification | [meson.build](../meson.build), [Go compiler policy](../tools/maintenance/go_version.py), [tests](../tests), [maintenance tools](../tools/maintenance/README.md) | Feature detection, targets, installed files and reproducible checks. Required Go checks the actual local compiler against the approved stable patch baseline; it never fetches a toolchain. The explicit BSD verification recipe bootstraps a fixed SDK privately. |
+| Build / verification | [meson.build](../meson.build), [Go compiler policy](../tools/maintenance/go_version.py), [tests](../tests), [maintenance tools](../tools/maintenance/README.md) | Feature detection, targets, installed files and reproducible checks. Required Go checks the actual local compiler against the approved stable patch baseline; it never fetches a toolchain. The Linux test recipe can bootstrap a fixed SDK privately. |
 | Serializer comparison | [manual probe](../tests/status_serializer_probe.c), [independent oracle](../tests/compare_status_serializers.py), [frozen scope](decisions/STATUS-SERIALIZER-COMPARISON-2026-11-01.md) | LIB-06 explicitly compares patched cJSON and pinned external yyjson using synthetic native documents, ownership/failure controls and distinct tracked/native allocation modes. Non-installed and excluded from default builds; production serializers/parsers stay unchanged. |
 | Resource reference reports | [profile_report.py](../tools/maintenance/profile_report.py), [R1 profiles](decisions/R1-REFERENCE-PROFILES-2026-10-26.md) | Developer-only normalized receipt validation and proposed empirical comparisons. Existing live-X/session observers collect data; the report helper starts no processes and does not accept budgets or change runtime defaults. |
 | Named menu icons | [request policy](../bin/FvwmPrompt/internal/xdgmenu/icon.go), [resolver](../bin/FvwmPrompt/internal/xdgsource/icons.go), [presentation](../bin/FvwmPrompt/internal/iconrender), [directory worker](../bin/FvwmPrompt/cmd/fvwmmenudirectory/icons.go) | Application and opt-in directory menus share quarter-scale/state/override requests, source-generation lookup and bounded private content copies. Directory mode resolves four roles in an isolated worker; legacy callbacks remain configured by the user. Explicit tray Refresh/Reload also invalidates same-profile sources after the final configuration snapshot; automatic snapshots preserve the acquisition. Exported menu paths persist across worker exit; private tray batches and acknowledged pinboard generations own their narrower retirement. No browser picture transport or new decoder is introduced. |
@@ -176,8 +212,7 @@ guest sanitizers and exact entry-point dispositions. [Report](verification/VERIF
 The optional browser's [directory observer](../bin/FvwmPrompt/cmd/fvwmfilebrowser/watch.go)
 owns one process slot and one coalesced invalidation, separately from the existing
 enumeration/action worker. [Private observer I/O](../bin/FvwmPrompt/cmd/fvwmfilebrowser/watch_worker.go)
-contains filesystem calls and finite leases; platform files implement Linux
-inotify and BSD kqueue. Observer events never become authoritative entries or
+contains filesystem calls and finite leases; the Linux test host uses inotify. Other platforms use manual fallback. Observer events never become authoritative entries or
 actions: the existing worker/snapshot/native publication path performs refresh.
 Manual fallback, supersession and reap ownership follow the
 [watch contract](decisions/BROWSER-DIRECTORY-WATCH-2026-10-23.md).
@@ -269,6 +304,17 @@ accepts the whole frozen checkpoint across all six targets.
 lock-on-send keeps its existing completion barrier. `stack::new_layer` publishes
 state and highlight identity for each affected transient. Combined frozen
 qualification is locally accepted; native release CI remains separate.
+
+FvwmButtons `GlyphIcon` and FvwmForm `GlyphButton` share
+[the name policy](../libs/title_icon_policy.c) and
+[font run](../libs/title_icon_run.c). Form stages independent glyphs
+with label fonts in [form_scale.c](../modules/FvwmForm/form_scale.c)
+and retains the old pair until the new geometry is admitted.
+The Buttons adapter
+[title_icon.c](../modules/FvwmButtons/title_icon.c) acquires the companion
+Flocale font during resource loading and releases it with the button.
+Layout and paint share its measured advance. The glyph is a separate
+run, so action matching and AT-SPI continue to use the title alone.
 
 FvwmButtons owns opt-in keyboard focus and held-key state in
 `modules/FvwmButtons/keyboard.c`, separately from pointer hover/press records.
@@ -493,9 +539,7 @@ Module-side packet reads use the shared atomic termination wrapper in
 `libs/fvwmsignal.c`; nonterminal interruption retains byte progress and declared
 word counts are checked before body-byte arithmetic. The core incremental receiver
 remains separate. Terminal session-authentication cleanup clears its owned entry
-and path pointers. OpenBSD nested verification uses explicit server-locked Xvfb
-displays with child-ownership/readiness checks, bounded candidates and independent
-teardown; other platforms retain displayfd allocation.
+and path pointers. Linux nested verification uses displayfd allocation.
 
 Native module producers use checked stack command frames in `libs/Module.c`;
 partial writes retain progress and incomplete output requests termination before
@@ -573,6 +617,13 @@ are borrowed from their item owners; timeout drawing borrows its temporary outpu
 only for the draw call and clears the pointer before freeing the buffer.
 [Focused evidence](verification/VERIFICATION-2026-10-08-FORM-READINESS.md).
 
+
+Optional Form shaping uses [one retained layout](../libs/shaped_run.c)
+per [control paint or edit operation](../modules/FvwmForm/form_shaping.c).
+With grapheme editing enabled, Input keeps a pixel scroll offset and
+validated visual cursor affinity. Its [editing checks](verification/FORM-EDITING-2026-12-27.md)
+cover pointer placement, logical versus visual movement and live scale changes.
+Form keeps its pixel allocations, icon policy and original control strings.
 
 Form composed input: `modules/FvwmForm/ReadXServer.c` owns one bounded XIM
 context and its current field, viewability and focus intent. Keys/protocol are
@@ -694,7 +745,16 @@ Pager retains derived desktop policy, and Rearrange prepares checked inset geome
 before publishing its area/desk. Disabled Pager selections use active fallbacks.
 [Development evidence](verification/VERIFICATION-2026-10-08-MODULE-MONITOR.md).
 
-The core-owned `MonitorUI` v1 snapshot carries a committed topology epoch,
+After initial configuration, `monitor_scale_config.c` stages one command
+against all active facts. It commits the policy and computed results
+together. Changed factors mark affected owners for the outer dispatch loop
+to refresh their scale-keyed decorations. A committed DPI change uses the
+same owner marks. On output loss, the monitor transition fits affected
+normal and saved rectangles with the workspace placement helper.
+See [monitor verification](verification/MONITOR-2026-12-27.md).
+
+The core-owned `MonitorUI` v1 snapshot carries a publication epoch
+(the committed topology epoch plus effective runtime scale revisions),
 effective quarter factors, monitor identity and actual-pixel rectangles over
 `M_CONFIG_INFO`. `libs/module_ui_scale.c/h` bounds and stages the snapshot for
 atomic consumer publication and uses existing monitor ownership for selection.
@@ -795,57 +855,14 @@ service preserves the existing requestor/deadline and event queue.
 
 ## Native verification and protocol inventory — 2026-10-12
 
-CI-01's `tools/maintenance/ci_assets.py` owns checked materialization of the
-fixed release-asset lock into private independent files. `common.fresh_output`
-owns complete-directory publication; one acquisition subprocess owns the total
-download deadline. Cache bytes are opened relative to a pinned private directory
-and hashed from the descriptor copied to output. This helper does not execute downloaded inputs. The approved
-`tools/maintenance/qemu_bsd.py` owns four fixed BSD profiles, bounded private
-source/script snapshots, fresh disk expansion, loopback SSH, job-key rotation,
-scoped evidence and process/cancellation cleanup. Before job publication,
-[`qemu_storage.py`](../tools/maintenance/qemu_storage.py) checks the
-[aggregate budget and filesystem reserves](ci/README.md#qemu-storage-preflight).
-Validated archive modes are
-preserved under the private workspace; live phase and final failure/cleanup
-status snapshots publish atomically. `BOOT-PINS-2026-10-13.json`
-adds independently verified published bootstrap keys and ARM firmware. OpenBSD
-job storage uses `/home`; only the owned disposable image is changed. Its
-inactive candidate replaces the downloaded AnyVM runtime and mutable prepared
-cache path. Optional `reboot_prepared_guest` requires a changed, validated BSD
-boot identity before accepting updated guest preparation. Default-server/package
-qualification remains profile-specific; review runs locally with Actions
-disabled. See [CI upkeep](ci/README.md).
-
-CI-01’s `tools/maintenance/ci_png.py` owns the approved fixed PNG tar payload,
-private native Linux/BSD build/upstream tests and core/SVG transitive loader receipts.
-Built-only and installed checks have independent immutable evidence directories;
-explicit repeated observations require a fresh output.
-`ci_assets.py` acquires the pinned release; `qemu_bsd.py --png-bootstrap`
-transfers its verified payload. CI recipes apply the environment only within
-the disposable job. System package installation and production policy remain
-separate from the private prefix.
-
-`tests/run_native_gate.sh` owns shared Linux/BSD setup, test and staged-install
-behavior; the platform wrappers retain their entry points. Linux sanitizer mode
-uses the same feature/dependency assertions and tests instrumented binaries.
-`tests/test_native_gate.py` checks orchestration failure/path/profile contracts.
-Its optional `--go-clients` profile delegates to `tests/run_go_clients.sh` for
-bounded transport/client tests, seven tagged client/utility stages and Linux actual-client
-race checks. Meson producers and tests share one cache inside their own build
-directory; a non-installed build target also compiles test-only dependencies
-before the runtime gate. Vendored inputs and offline toolchain policy remain
-unchanged.
-`tests/run_bsd_default_x.py` owns an isolated authenticated default
-Xorg through the existing bounded harness; `_x11` receives authority access on
-OpenBSD. It checks a cookie-less client's refusal and reuses installed
-Command/Prompt fixtures. Server-only repetition starts no WM/client fixture;
-each attempt owns its result, phase, server/module/patch identities and final
-teardown logs. A stale vendor log cannot stand in for a failed new start; any
-failed attempt fails the aggregate and cancellation stops further attempts. Its `--xlock-only` and `--directory-only` modes qualify the installed utilities
-through real PipeRead/menu map/dismiss checks without executing lock actions.
-Prompt fixture readiness requires a successful MFL
-connection; the shared Connection closes failed construction. No core or native
-module state moves into this harness. See the [client-profile/default-X report](verification/VERIFICATION-2026-10-12-CI-PROFILES.md).
+The Linux test recipes use `tools/maintenance/ci_assets.py` to verify
+pinned PNG source and `ci_png.py` to build and check the selected dependency.
+`tests/run_native_gate.sh` owns Linux setup, tests and staged install behavior.
+Sanitizer mode exercises instrumented Linux binaries. The optional
+`--go-clients` profile tests client transport and staged utilities. These checks
+are separate from Aether installed qualification. See the
+[local verification recipe](ci/README.md) and retained
+[historical client report](verification/VERIFICATION-2026-10-12-CI-PROFILES.md).
 
 `tests/live_x/script_text_list_live.py` uses a same-X-stream Script key binding
 to acknowledge earlier input before querying over MFL. It adds no production
@@ -878,8 +895,8 @@ packet contracts. See the [module-wait checkpoint](verification/VERIFICATION-202
 
 `ewmh.c` owns immutable scoped/ALL atom-ID and name indexes rebuilt with its existing atom
 initialization, paired static/dynamic work-area aggregation and immediate root
-client-list publication. [Atom index policy](https://github.com/gonz0w/fvwm-x/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_atom_index.c)
-retains duplicate priority; [client snapshot ownership](https://github.com/gonz0w/fvwm-x/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_client_list.c)
+client-list publication. [Atom index policy](https://github.com/gonz0w/aether-desktop/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_atom_index.c)
+retains duplicate priority; [client snapshot ownership](https://github.com/gonz0w/aether-desktop/blob/773958f73893fb8bd3e2084f4d3d881fce7f870a/fvwm/ewmh_client_list.c)
 keeps only operation-local IDs, with inline storage and checked growth/refusal.
 No window references survive these operations, and current query/property
 publication barriers remain with their existing owners.
@@ -897,9 +914,9 @@ zero-slack alignment can prove disjointness without changing the matcher,
 retained metadata or update ownership. Raw scans are bounded; uncertain larger
 patterns retain their records. [Anchor checkpoint](verification/VERIFICATION-2026-10-19-STYLE-ANCHORS.md).
 
-STYLE-01's [prepared matcher](https://github.com/gonz0w/fvwm-x/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.c) derives unescaped minimum
+STYLE-01's [prepared matcher](https://github.com/gonz0w/aether-desktop/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.c) derives unescaped minimum
 lengths, literal suffix spans and single-star classification from immutable
-selector strings. [Operation-local subjects](https://github.com/gonz0w/fvwm-x/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.h) lazily cache
+selector strings. [Operation-local subjects](https://github.com/gonz0w/aether-desktop/blob/ee180b0684f74c10984ddec75a43099987211139/fvwm/style_match.h) lazily cache
 byte lengths only when needed; fresh subjects reset them on identity changes.
 No managed record or selector string is retained across an operation. Escaped
 patterns retain `libs/wild.c`; unescaped families now use the spans/cursors below.
@@ -912,7 +929,7 @@ outer-call counters in policy/core probes. Its standalone real-client observer
 runs Xlib calls in a supervised worker; the controller retains bounded child
 teardown and automatic placement. Current status/evidence remain in the tracker.
 
-STYLE-01's [repeated-ID simplifier](https://github.com/gonz0w/fvwm-x/blob/122b03bf10f9c77fe17528636c692c938fd1951e/fvwm/style.c) reuses immutable selector fingerprints and
+STYLE-01's [repeated-ID simplifier](https://github.com/gonz0w/aether-desktop/blob/122b03bf10f9c77fe17528636c692c938fd1951e/fvwm/style.c) reuses immutable selector fingerprints and
 an 8-KiB operation-local filter with conservative first-occurrence bounds.
 `window_style.simplify_ordinal` is scratch for one pass; full record moves retain
 the destination position. No summary retains a pointer into a retired rule.
@@ -1185,11 +1202,11 @@ is idempotent across the status sweep and close watch, preserving other peers. `
 is an independent libSM peer for real authentication, automatic registration retry
 and response progression. This is separate from the future desktop session owner.
 
-Core record dependencies: [module_records.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/module_records.h) owns
+Core record dependencies: [module_records.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/module_records.h) owns
 complete module/input/store/deferred-packet layouts and access macros;
 [module_list.h](../fvwm/module_list.h) retains opaque public pointers and iterator
-state. [icon_boxes.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/icon_boxes.h) belongs to style/icon/window field
-consumers. [event_filter.h](https://github.com/gonz0w/fvwm-x/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/event_filter.h) keeps property-event scratch
+state. [icon_boxes.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/icon_boxes.h) belongs to style/icon/window field
+consumers. [event_filter.h](https://github.com/gonz0w/aether-desktop/blob/cb515d726cba7897e60c36175d684b9209a40d46/fvwm/event_filter.h) keeps property-event scratch
 arguments beside events.c. Exact code/data parity and measured dependencies
 are recorded in the [core-record report](verification/VERIFICATION-2026-10-20-CORE-RECORD-BOUNDARIES.md).
 
@@ -1212,14 +1229,25 @@ work-area snapshot. `ewmh_desktop_policy.h` owns pure count/index admission and
 server-request arithmetic; `ewmh_events.c` validates pager formats before owner
 adoption. Populated/current-desktop shrink requests are refused, not relocated.
 The 1024-record publication budget does not restrict configured FVWM desktops.
-Legacy root work areas now merge accepted dynamic struts in one window walk,
+Root work areas merge accepted dynamic struts in one window walk,
 with common all-desktop reservations and bounded per-desktop edge storage in
 the existing publication buffer. `ewmh_workarea_policy.h` owns unsigned range
 admission and contained geometry. Typed property results distinguish malformed
 replacement from revocation; an all-zero value retains the static auto-hide
 reservation. Mutation, deletion, base/style/desk updates and destruction publish
-through the existing single-threaded paths. Partial struts, nonsticky-page
-panels and multi-monitor root authority remain separately owned.
+through the existing single-threaded paths. Partial hints take precedence,
+with inclusive root spans retained alongside the last nonzero depths.
+The monitor walk projects those edges locally and RandR refreshes the
+caches before monitor publication. [Linux observations](verification/EWMH-PARTIAL-2026-12-27.md)
+cover both outputs. Nonsticky-page panels and multi-monitor root
+authority remain separately owned.
+
+Fullscreen requests use the server index captured before RandR monitor
+sorting. `ewmh_fullscreen_policy.h` resolves the four edges in one
+committed snapshot. The window retains the rectangle and epoch alongside
+its saved geometry. The existing maximize path applies it, and monitor
+updates revoke stale choices after a topology change. See the
+[fullscreen checks](verification/EWMH-FULLSCREEN-2026-12-27.md).
 
 The browser's [provider transport](../bin/FvwmPrompt/cmd/fvwmfilebrowser/provider.go)
 registers the owner, reconciles current native selection, publishes acknowledged
@@ -1372,12 +1400,12 @@ Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c)
 [grapheme adapter](../libs/text_grapheme.h) separates byte/scalar boundaries
 and uses a private library linked only by Form. Its [contract](decisions/FORM-GRAPHEME-EDITING-2026-11-29.md)
 keeps assistive code-point offsets and native cluster editing distinct. Shared
-shaping/default-path and full support acceptance remain under #54. The isolated
-[retained candidate](../tests/text_eval/shaped_run.h) owns one PangoLayout for
+shaping/default-path and full support acceptance remain under #54. The shared
+[retained run](../libs/shaped_run.h) owns one PangoLayout for
 same-object measurement/draw/hit/cursor and bounded literal edits. Its
-[real-X probe](../tests/text_eval/shaped_run_x.c) is noninstalled evaluation code;
-no production font/cache/lifetime ownership or dependency changes. See the
-[candidate boundary](decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md).
+[real-X probe](../tests/text_eval/shaped_run_x.c) is noninstalled evaluation code.
+The [optional Form pilot](verification/FORM-SHAPING-2026-12-27.md) uses
+measurement and paint only. See the original [candidate boundary](decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md).
 
 Form assistive [row/selection ownership](decisions/FORM-ASSISTIVE-SELECTION-2026-11-29.md)
 keeps native list mutation and watch notifications on the UI thread. Replaced

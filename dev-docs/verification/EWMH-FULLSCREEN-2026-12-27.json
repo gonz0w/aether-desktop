@@ -1,0 +1,457 @@
+{
+  "sha256": {
+    "fvwm/ewmh.c": "53aa0a82300e72801f13ebecf931869a7641cd66f37053baa2bd1f7dbe02e423",
+    "fvwm/ewmh.h": "bce88ad76423298ec01593be22380dd1a5f45883dce4c4311a0313cea62b36af",
+    "fvwm/ewmh_intern.h": "58228b75e46509acdced8fd1516269dc32cfdb90f3ef1979f807b33e7907f148",
+    "fvwm/ewmh_events.c": "44650fc663645dbc70ebaf956a74851e84402ec27efb6289e8639965cdb4b238",
+    "fvwm/events.c": "adaa73feaf04519bd3afaaefcdcba4e7f875fb5c7204836c1d0e09222c96f03c",
+    "fvwm/fvwm.h": "44d1f82509a1fadd55b6bd50b64a4733199073476967ab8379b8eb4667895ffb",
+    "fvwm/ewmh_fullscreen_policy.h": "00e520c7e950cdf810c33f3d388ab372ed02819d4a45f7fa9fd7926185435e3d",
+    "libs/FScreen.c": "3ae2c0900cfdca5a6e0bf338ceed157cbbd434f455f51798b9fecb7bf180b94b",
+    "libs/monitor_topology.c": "9acac2b6215f78e3390c0e4630cc6abfc601a275ba105d5abbd6d5d032c09e2b",
+    "libs/monitor_topology.h": "1614534cac2a458b66761491228671e4a81fed079b3e767d51b941c89ed81501",
+    "tests/meson.build": "219d079ed8117778912760f8007d190ce6f38b6ada9bda6cc34292606bdbe2ca",
+    "tests/test_ewmh_fullscreen_policy.c": "f9dc6ca784e9b341e6343546e19d447e24fce8fa09b1286a1c6209fc3b748dac",
+    "tests/live_x/ewmh_inventory_live.py": "d83a320c9ab11b676df25651cc49d880b19d3aa1e853716b2cfaca0fc0839400",
+    "tests/live_x/ewmh_fullscreen_live.py": "701e39b906d81f82fe4181134de497282de703a505530481f57ac74bbece6ab4",
+    "tests/live_x/ewmh_focus_live.py": "7ad22a8c878e017ff444d70479a7cea8db8142aa335389422b7be76b3f80ba0d",
+    "doc/fvwm3_manpage_source.adoc": "3cb14e94188e0e783f6deb40d6c60a004eeaaa86fcb8bc3b3c3b85dce0d77ff2",
+    "fvwm/update.c": "3db50ca739d536da509d65d1411872aa09ce842a297dfa7685b62a6b175aa51e",
+    "fvwm/move_resize.c": "efedc61ddc0608decdd0dfc901e391a523bf5e1d8897af480da1a16f9778f9c9",
+    "tests/atom_batch_start.c": "25c612c678b84b52ec40ba54b2cc9645cadf4b2830fe157f20d96f5ef3f7de5d",
+    "out18/fvwm3": "bfa10db369b08a55d024e6a981359ed082f280efea34e6b2f17cd1489cebfbe5",
+    "out18/modules/FvwmMFL/FvwmMFL": "91b82f7e6bb1df193683ac8d85c07bfbbc76b0b2165c837519d0745739243c22",
+    "out18/tests/test-ewmh-fullscreen-policy": "b033d04c04d2acdf12735359f57c26829e1eba11e6a2571ac2bfb0dac46d3c31"
+  },
+  "fullscreen": {
+    "status": "passed",
+    "xinerama": {
+      "1920": 0,
+      "0": 1
+    },
+    "observations": [
+      [
+        "selection without entry",
+        [
+          107,
+          126,
+          200,
+          120
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        false
+      ],
+      [
+        "span",
+        [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "invalid requests retained",
+        [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "retarget",
+        [
+          1920,
+          0,
+          1280,
+          1024
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        true
+      ],
+      [
+        "repeat add and legacy source",
+        [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "restore",
+        [
+          107,
+          126,
+          200,
+          120
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        false
+      ],
+      [
+        "maximized entry",
+        [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "maximized restore",
+        [
+          7,
+          26,
+          1426,
+          723
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        false
+      ],
+      [
+        "leave maximize",
+        [
+          107,
+          126,
+          200,
+          120
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        false
+      ],
+      [
+        "single toggle for repeated atom",
+        [
+          0,
+          0,
+          3200,
+          1080
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        true
+      ],
+      [
+        "changed topology",
+        [
+          0,
+          0,
+          1920,
+          1080
+        ],
+        null,
+        true
+      ],
+      [
+        "restore after unplug",
+        [
+          107,
+          126,
+          200,
+          120
+        ],
+        null,
+        false
+      ]
+    ]
+  },
+  "focus": {
+    "status": "passed",
+    "models": [
+      {
+        "name": "passive",
+        "input": true,
+        "take_focus": false,
+        "request_time": 879970385,
+        "offers": [],
+        "input_focus": 4194306,
+        "active_window": 4194306
+      },
+      {
+        "name": "locally-active",
+        "input": true,
+        "take_focus": true,
+        "request_time": 879970545,
+        "offers": [
+          879970545
+        ],
+        "input_focus": 4194307,
+        "active_window": 4194307
+      },
+      {
+        "name": "globally-active",
+        "input": false,
+        "take_focus": true,
+        "request_time": 879970712,
+        "offers": [
+          879970712
+        ],
+        "input_focus": 4194308,
+        "active_window": 4194308
+      },
+      {
+        "name": "no-input",
+        "input": false,
+        "take_focus": false,
+        "request_time": 879970932,
+        "offers": [],
+        "input_focus": 4194305,
+        "active_window": 4194305
+      }
+    ],
+    "lifecycle": [
+      {
+        "window": 4194305,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194306,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194307,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194308,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194309,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194306,
+        "expected": 3,
+        "observed": [
+          3,
+          2097505
+        ]
+      },
+      {
+        "window": 4194306,
+        "expected": 1,
+        "observed": [
+          1,
+          2097505
+        ]
+      },
+      {
+        "window": 4194306,
+        "expected": 0,
+        "observed": {
+          "property": [
+            0,
+            2097505
+          ]
+        }
+      },
+      {
+        "window": 4194306,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194305,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194307,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194308,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      },
+      {
+        "window": 4194309,
+        "expected": 1,
+        "observed": [
+          1,
+          0
+        ]
+      }
+    ],
+    "invalid_activation_retained": true,
+    "icon_geometry": [
+      0,
+      0,
+      48,
+      20
+    ],
+    "dead_request_recovery": true,
+    "restart_adopted": [
+      4194305,
+      4194307,
+      4194308,
+      4194309
+    ]
+  },
+  "inventory": {
+    "advertisement": {
+      "_NET_WM_STRUT_PARTIAL": true,
+      "_NET_WM_FULLSCREEN_MONITORS": true,
+      "_NET_WM_USER_TIME": false,
+      "_NET_WM_USER_TIME_WINDOW": false,
+      "_NET_WM_PING": false,
+      "_NET_WM_SYNC_REQUEST": false,
+      "_NET_REQUEST_FRAME_EXTENTS": false
+    },
+    "clients_and_extents": {
+      "mapping_order": [
+        4194305,
+        6291457,
+        8388609
+      ],
+      "stacking_after_raise": [
+        6291457,
+        8388609,
+        4194305
+      ],
+      "actual_pixel_extents": [
+        [
+          7,
+          7,
+          26,
+          7
+        ],
+        [
+          7,
+          7,
+          26,
+          7
+        ],
+        [
+          7,
+          7,
+          26,
+          7
+        ]
+      ],
+      "after_restyle": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  "atoms": {
+    "normal": [
+      "atom-mapping-selection-supported: passed",
+      "atom-batches: 28/9/66 + startup 4; partial-fallback: 0"
+    ],
+    "partial": [
+      "atom-mapping-selection-supported: passed",
+      "atom-batches: 28/9/66 + startup 4; partial-fallback: 4"
+    ]
+  }
+}

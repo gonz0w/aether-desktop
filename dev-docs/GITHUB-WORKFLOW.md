@@ -1,7 +1,7 @@
 # GitHub work and local acceptance
 
-Repository: [gonz0w/fvwm-x](https://github.com/gonz0w/fvwm-x), initially private.
-Project: [FVWM-X roadmap](https://github.com/users/gonz0w/projects/6).
+Repository: [gonz0w/aether-desktop](https://github.com/gonz0w/aether-desktop), initially private.
+Project: [Aether Desktop roadmap](https://github.com/users/gonz0w/projects/6).
 The [stable issue index](GITHUB-ROADMAP.md) links every imported tracker ID.
 
 The tracker owns execution order, scope and accepted evidence. GitHub organizes
@@ -11,6 +11,10 @@ Split broad planning into reviewed implementation slices when picked up. Do not
 restart accepted work or interpret a local checkpoint as physical/release acceptance.
 
 ## Release roadmap
+
+Apply the [Aether Desktop platform decision](decisions/AETHER-DESKTOP-2026-12-18.md)
+to all milestones. Archive retired platform cards and close the issues as
+not planned. Preserve the distinction from completed work.
 
 The [2026-10-26 release plan](decisions/RELEASE-PLAN-2026-10-26.md) supersedes
 cleanup-first scheduling. Milestones are R1 Configurable Desktop Lite, R2

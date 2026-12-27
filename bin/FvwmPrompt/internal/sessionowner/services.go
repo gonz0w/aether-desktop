@@ -189,6 +189,9 @@ func serviceHelper(parent context.Context, cfg Config, environment []string, arg
 	if reply.BusID == "" || reply.ServerOwner != "" && !strings.HasPrefix(reply.ServerOwner, ":") {
 		return busReply{}, errors.New("missing authenticated bus/server identity")
 	}
+	if len(args) == 1 && args[0] == "probe" && (reply.State != "ready" || reply.NotificationID != 0) {
+		return busReply{}, errors.New("invalid session bus probe reply")
+	}
 	return reply, nil
 }
 
@@ -248,14 +251,15 @@ func busEnvironment(environment []string, address string) []string {
 }
 
 type serviceState struct {
-	snapshot  sessionservice.Snapshot
-	bus       *ownedBus
-	busLost   bool
-	identity  busReply
-	ids       map[uint32]bool
-	plans     providerPlans
-	locker    *ownedLocker
-	clipboard *clipboard.Client
+	snapshot                 sessionservice.Snapshot
+	bus                      *ownedBus
+	busLost                  bool
+	identity                 busReply
+	ids                      map[uint32]bool
+	plans                    providerPlans
+	locker                   *ownedLocker
+	clipboard                *clipboard.Client
+	providerDiscoveryStarted bool
 }
 
 func newServices(cfg *Config, report *reporter) (*serviceState, error) {
@@ -348,15 +352,27 @@ func (state *serviceState) adoptProbe(probe busReply, ownership string) {
 		state.fenceBusLoss()
 		return
 	}
-	if state.identity.BusID != probe.BusID || state.identity.ServerOwner != probe.ServerOwner {
+	if state.snapshot.Items[3].Operation == "" || state.identity.BusID != probe.BusID || state.identity.ServerOwner != probe.ServerOwner {
 		state.ids = make(map[uint32]bool)
+		// A poll can miss the outage and see the same server again. Bind
+		// this uninterrupted lifetime to the operation that established it.
+		identity := sha256.Sum256([]byte(state.snapshot.Operation + "\x00" + probe.BusID + "\x00" + probe.ServerOwner))
+		state.snapshot.Items[3].Operation = hex.EncodeToString(identity[:16])
 	}
 	state.identity = probe
 	state.snapshot.Items[2].State = "ready"
 	state.snapshot.Items[2].Ownership = ownership
 	state.snapshot.Items[2].Detail = "authenticated session bus"
-	identity := sha256.Sum256([]byte(probe.BusID + "\x00" + probe.ServerOwner))
-	state.snapshot.Items[3].Operation = hex.EncodeToString(identity[:16])
+	state.refreshNotifications()
+}
+
+func (state *serviceState) invalidateBus(reason string) {
+	// Keep the login bus pinned but retire every server-specific claim.
+	state.identity = busReply{BusID: state.identity.BusID}
+	state.snapshot.Items[2].State = "failed"
+	state.snapshot.Items[2].Detail = detail(reason)
+	state.snapshot.Items[3].Operation = ""
+	state.ids = make(map[uint32]bool)
 	state.refreshNotifications()
 }
 
@@ -400,7 +416,6 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 		return job
 	}
 	probe, err := serviceHelper(request.ctx, cfg, cfg.Environment, "probe")
-	job.probe = probe
 	if err != nil {
 		job.err = err
 		return job
@@ -413,6 +428,9 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 		job.err = errors.New("session bus identity changed; existing apps retain the original address")
 		return job
 	}
+	// The helper can report an authenticated bus ID before capability
+	// discovery fails. Only publish a complete probe to the owner.
+	job.probe = probe
 	if request.message.Verb == "reprobe" {
 		job.outcome = "ready"
 		return job
@@ -441,7 +459,7 @@ func runServiceJob(request controlRequest, cfg Config, identity busReply, ownedI
 	if job.err == nil && request.message.Verb == "notify" && (job.result.State != "sent" || job.result.NotificationID == 0) {
 		job.err = errors.New("notification server did not return a sent notification ID")
 	}
-	if job.err == nil && request.message.Verb == "close" && job.result.State != "closed" {
+	if job.err == nil && request.message.Verb == "close" && (job.result.State != "closed" || job.result.NotificationID != request.message.NotificationID) {
 		job.err = errors.New("notification close was not acknowledged")
 	}
 	if job.err == nil {

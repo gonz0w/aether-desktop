@@ -10,6 +10,22 @@
 #include <stdio.h>
 #include <string.h>
 
+static void test_position_offsets(void)
+{
+	int far;
+
+	assert(form_position_offset("80 75", &far) == 80 && !far);
+	assert(form_position_offset("0", &far) == 0 && !far);
+	assert(form_position_offset("-1", &far) == 0 && far);
+	assert(form_position_offset("-28 -76", &far) == -27 && far);
+	assert(form_position_offset(" -76", &far) == -75 && far);
+	assert(form_position_offset("", &far) == 0 && !far);
+	assert(form_position_offset("-999999999999999999999", &far)
+		== -32768 && far);
+	assert(form_position_offset("999999999999999999999", &far)
+		== 32767 && !far);
+}
+
 static void test_workarea(void)
 {
 	module_ui_scale_snapshot snapshot = {.epoch = 1, .count = 2,
@@ -477,6 +493,7 @@ static void test_focus_geometry(void)
 
 int main(void)
 {
+	test_position_offsets();
 	test_workarea();
 	test_workarea_limits();
 	test_initial_size();

@@ -42,6 +42,39 @@ def workload(path):
     return rows
 
 
+def process_sample(pid):
+    # Linux stat fields after the parenthesized command start at field 3.
+    with open(f'/proc/{pid}/stat', 'rb') as stream:
+        fields = stream.read(4096).rsplit(b') ', 1)[1].split()
+    return dict(cpu_ticks=int(fields[11]) + int(fields[12]),
+                rss_bytes=int(fields[21]) * os.sysconf('SC_PAGE_SIZE'),
+                time_ns=time.monotonic_ns())
+
+
+def sample_cost(pid, started, rows, expected, key, observe):
+    ready = process_sample(pid)
+    time.sleep(1)
+    idle = process_sample(pid)
+    edits = []
+    for i, row in enumerate(rows):
+        key(0xff57)  # End
+        times = []
+        for symbol, suffix in ((ord('x'), b'x'), (0xff08, b'')):
+            wanted = expected.copy()
+            wanted[i] += suffix
+            begin = time.monotonic_ns()
+            key(symbol)
+            actual = observe()
+            times.append(time.monotonic_ns() - begin)
+            if actual != wanted:
+                raise RuntimeError(f"unexpected edit in {row['id']}")
+        edits.append(dict(id=row['id'], append_ns=times[0], restore_ns=times[1]))
+        key(0xff09)
+    return dict(started_ns=started, ready=ready, idle=idle,
+                end=process_sample(pid), ticks_per_second=os.sysconf('SC_CLK_TCK'),
+                edits=edits)
+
+
 def run(args):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     out = args.artifacts_dir.resolve()
@@ -52,10 +85,14 @@ def run(args):
         args.module.read_bytes()).hexdigest(), workload_sha256=hashlib.sha256(
         args.workload.read_bytes()).hexdigest(), observations=[],
         mode='graphemes' if args.graphemes else 'scalar-characterization',
+        shaped_input=args.shaping,
         locale=args.locale,
         scope=('native grapheme navigation/deletion/insertion acceptance'
             if args.graphemes else
             'production scalar deletion characterization; not grapheme acceptance'))
+    if args.sample_cost:
+        evidence.update(mode='cost', scope='Linux Form append/restore round trips',
+                        shaped_input=None, font=args.font)
     with HarnessRuntime(prefix='fvwm-text-workload-') as runtime:
         process = connection = None
         descriptors = []
@@ -69,6 +106,7 @@ def run(args):
             incoming, producer = os.pipe()
             consumer, outgoing = os.pipe()
             descriptors = [incoming, producer, consumer, outgoing]
+            started = time.monotonic_ns()
             process = runtime.start('form', [str(args.module.resolve()),
                 str(outgoing), str(incoming), '/dev/null', '0', '0',
                 'FormTextWorkload'], 'form.log', environment=environment,
@@ -111,11 +149,16 @@ def run(args):
             x.XSetInputFocus(connection, shown, 1, 0)
             x.XSync(connection, 0)
 
-            def key(symbol):
+            def key(symbol, control=False):
                 code = x.XKeysymToKeycode(connection, symbol)
                 assert code
+                modifier = x.XKeysymToKeycode(connection, 0xffe3)
+                if control:
+                    assert modifier and xt.XTestFakeKeyEvent(connection, modifier, 1, 0)
                 for down in (1, 0):
                     assert xt.XTestFakeKeyEvent(connection, code, down, 0)
+                if control:
+                    assert xt.XTestFakeKeyEvent(connection, modifier, 0, 0)
                 x.XSync(connection, 0)
 
             def observe():
@@ -130,7 +173,13 @@ def run(args):
                         for v in raw[len('Nop text-values '):].split()]
 
             expected = [r['value'] for r in admitted]
-            assert observe() == expected
+            if observe() != expected:
+                raise RuntimeError('initial text differs from workload')
+            if args.sample_cost:
+                evidence['cost'] = sample_cost(process.process.pid, started,
+                    admitted, expected, key, observe)
+                evidence['status'] = 'passed cost sample'
+                return
             for i, row in enumerate(admitted):
                 key(0xff57)  # End
                 key(0xff08)  # Backspace
@@ -157,13 +206,23 @@ def run(args):
 
                 def check_operation(index, label, keys, wanted):
                     reset(index)
+                    emitted = []
                     for symbol in keys:
-                        key(symbol)
+                        # These oracles assert logical cluster positions.
+                        # Shaped Inputs reserve the arrows for visual movement.
+                        logical = args.shaping and symbol in (0xff51, 0xff53)
+                        actual = ({0xff51: ord('b'), 0xff53: ord('f')}[symbol]
+                                  if logical else symbol)
+                        emitted.append(dict(keysym=actual, control=logical))
+                        key(actual, control=logical)
+                    if args.shaping:
+                        label = label.replace(' Right ', ' Ctrl-F ').replace(
+                            ' Left ', ' Ctrl-B ')
                     values = observe()
                     expected_values = list(original)
                     expected_values[index] = wanted
                     value = dict(id=admitted[index]['id'], operation=label,
-                        keysyms=keys, expected_hex=wanted.hex(),
+                        keysyms=keys, emitted=emitted, expected_hex=wanted.hex(),
                         actual_hex=values[index].hex())
                     evidence['native_operations'].append(value)
                     assert values == expected_values, value
@@ -224,9 +283,16 @@ if __name__ == '__main__':
     parser.add_argument('--artifacts-dir', type=Path, required=True)
     parser.add_argument('--graphemes', action='store_true',
         help='require whole-grapheme deletion and native navigation/insertion')
+    parser.add_argument('--shaping', action='store_true',
+        help='use logical Ctrl-B/F for cluster oracles in a shaped Input build')
     parser.add_argument('--locale', default='C.UTF-8',
         help='locale for the native Form process (default: C.UTF-8)')
     parser.add_argument('--font', default='xft:DejaVu Sans:size=12')
     parser.add_argument('--foreground', default='black')
     parser.add_argument('--background', default='white')
-    run(parser.parse_args())
+    parser.add_argument('--sample-cost', action='store_true',
+        help='measure matching append/restore operations instead of deletion tests')
+    args = parser.parse_args()
+    if args.sample_cost and (args.shaping or args.graphemes):
+        parser.error('cost sampling uses one common configuration')
+    run(args)

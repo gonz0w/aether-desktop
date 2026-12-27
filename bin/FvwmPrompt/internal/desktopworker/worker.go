@@ -142,10 +142,10 @@ func validateRequest(request Request) (Request, error) {
 		return request, errors.New("unexpected inspector payload")
 	}
 
-	if request.System == "" {
-		request.System = map[string]string{"linux": "Linux", "freebsd": "FreeBSD", "openbsd": "OpenBSD"}[runtime.GOOS]
+	if request.System == "" && runtime.GOOS == "linux" {
+		request.System = "Linux"
 	}
-	if request.Operation != "apps" && request.Operation != "check" && request.Operation != "files" && request.System != "Linux" && request.System != "FreeBSD" && request.System != "OpenBSD" {
+	if request.Operation != "apps" && request.Operation != "check" && request.Operation != "files" && request.System != "Linux" {
 		return request, errors.New("unsupported system")
 	}
 
@@ -309,28 +309,7 @@ func output(ctx context.Context, env Environment, argv ...string) string {
 func available(env Environment, name string) bool { _, err := env.LookPath(name); return err == nil }
 
 func volume(ctx context.Context, system, action string, env Environment) string {
-	if system == "OpenBSD" && available(env, "sndioctl") {
-		setting := "output.level=-0.05"
-		if action == "up" {
-			setting = "output.level=+0.05"
-		}
-		if action == "mute" {
-			current := output(ctx, env, "sndioctl", "-n", "output.mute")
-			if current != "0" && current != "1" {
-				return ""
-			}
-			setting = "output.mute=1"
-			if current == "1" {
-				setting = "output.mute=0"
-			}
-		}
-		return output(ctx, env, "sndioctl", setting)
-	}
-	if system == "FreeBSD" && available(env, "mixer") {
-		setting := map[string]string{"up": "vol.volume=+5%", "down": "vol.volume=-5%", "mute": "vol.mute=toggle"}[action]
-		return output(ctx, env, "mixer", setting)
-	}
-	if available(env, "amixer") {
+	if system == "Linux" && available(env, "amixer") {
 		return output(ctx, env, "amixer", "sset", "Master", map[string]string{"up": "5%+", "down": "5%-", "mute": "toggle"}[action])
 	}
 	return ""

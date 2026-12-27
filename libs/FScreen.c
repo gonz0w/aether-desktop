@@ -757,6 +757,7 @@ fscreen_refresh_topology_with_adapters(Display *dpy, Window root,
 					     "name; retaining last topology");
 			goto fail;
 		}
+		target->server_index = i;
 		target->name_atom    = source->name;
 		target->x	     = source->x;
 		target->y	     = source->y;

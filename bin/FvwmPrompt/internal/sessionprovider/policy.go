@@ -35,13 +35,11 @@ func NativePlan(system, action string, lookPath func(string) (string, error)) ([
 	if action != "poweroff" && action != "reboot" {
 		return nil, errors.New("unsupported power action")
 	}
-	if system != "Linux" && system != "FreeBSD" && system != "OpenBSD" {
+	if system != "Linux" {
 		return nil, errors.New("unsupported power platform")
 	}
-	if system == "Linux" {
-		if path, err := resolve(lookPath, "systemctl"); err == nil {
-			return []string{path, action}, nil
-		}
+	if path, err := resolve(lookPath, "systemctl"); err == nil {
+		return []string{path, action}, nil
 	}
 	path, err := resolve(lookPath, "shutdown")
 	if err != nil {
@@ -59,6 +57,20 @@ func NativePlan(system, action string, lookPath func(string) (string, error)) ([
 func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
 	for _, name := range []string{"xlock", "slock"} {
 		if path, err := resolve(lookPath, name); err == nil {
+			return []string{path}, nil
+		}
+	}
+	return nil, errors.New("no supported locker installed")
+}
+
+// OwnedLockerPlan adds the Linux provider whose callback the session parent
+// can observe. Direct-desktop locker selection remains separate.
+func OwnedLockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
+	if plan, err := LockerPlan(lookPath); err == nil {
+		return plan, nil
+	}
+	if system == "Linux" {
+		if path, err := resolve(lookPath, "xsecurelock"); err == nil {
 			return []string{path}, nil
 		}
 	}

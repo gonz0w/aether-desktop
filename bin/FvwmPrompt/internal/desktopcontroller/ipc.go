@@ -270,6 +270,7 @@ func (d *Controller) settingsRequest(r values) values {
 	op := stringAt(r, "operation")
 	fields := map[string][]string{
 		"query": {"operation", "scope"}, "provider": {"operation"},
+		"preview":  {"operation", "provider", "generation", "values"},
 		"set":      {"operation", "provider", "generation", "values"},
 		"validate": {"operation", "provider", "generation", "values"},
 		"reset":    {"operation", "provider", "generation", "scope"},
@@ -316,8 +317,9 @@ func (d *Controller) settingsRequest(r values) values {
 		return success(values{"owner": "FvwmDesktop", "schema_version": 1, "provider": d.instance, "generation": d.generation,
 			"lifecycle": lifecycle, "lifecycle_scope": "desktop-preferences", "availability": available,
 			"failure_reason": nil, "persistence_error": persistence, "resources": []string{"settings", "operations", "session"},
-			"operations": []string{"query", "validate", "set", "reset", "reload"}, "operation_targets": append([]string{"applications", "status"}, sessionOperationTargets()...),
-			"operation_limit": 16, "operation_retention_ms": 300000, "notifications": "invalidation-only", "preview": false,
+			"operations": []string{"query", "validate", "set", "reset", "reload", "preview"}, "operation_targets": append([]string{"applications", "status"}, sessionOperationTargets()...),
+			"saved_preference_preview": preferenceCapability(),
+			"operation_limit":          16, "operation_retention_ms": 300000, "notifications": "invalidation-only", "preview": false,
 			"application_completion": "unknown", "service_lifecycle": d.sessionObserved()})
 	}
 	if !d.ready {
@@ -340,6 +342,10 @@ func (d *Controller) settingsRequest(r values) values {
 		if op != "query" && g != d.generation {
 			return failure("stale_generation")
 		}
+	}
+	if op == "preview" {
+		changes, _ := r["values"].(values)
+		return d.startPreference(changes)
 	}
 	keys, err := desktopsettings.Scope(scope)
 	if err != nil {
@@ -459,6 +465,29 @@ func (d *Controller) expireOperations() {
 	}
 	d.operations = kept
 }
+
+// Reserve capacity without evicting history on a rejected start. Admission
+// and retention run in the same single-threaded dispatch.
+func (d *Controller) operationSlot() int {
+	if len(d.operations) < 16 {
+		return len(d.operations)
+	}
+	for i, r := range d.operations {
+		if !r.finished.IsZero() {
+			return i
+		}
+	}
+	return -1
+}
+func (d *Controller) retainOperation(slot int, r *operation) {
+	if slot < len(d.operations) {
+		d.operations = append(d.operations[:slot], d.operations[slot+1:]...)
+	}
+	d.operations = append(d.operations, r)
+}
+func (d *Controller) operationReply(r *operation) values {
+	return success(values{"owner": "FvwmDesktop", "provider": d.instance, "operation": d.operationSnapshot(r, false), "disconnect": "continue"})
+}
 func (d *Controller) operationSnapshot(r *operation, summary bool) values {
 	var retention any
 	if !r.finished.IsZero() {
@@ -544,18 +573,9 @@ func (d *Controller) operationRequest(r values) values {
 		if _, ok := d.jobs[key]; ok || len(d.jobs) >= 4 {
 			return failure("operation_busy")
 		}
-		if len(d.operations) >= 16 {
-			index := -1
-			for i, r := range d.operations {
-				if !r.finished.IsZero() {
-					index = i
-					break
-				}
-			}
-			if index < 0 {
-				return failure("operation_limit")
-			}
-			d.operations = append(d.operations[:index], d.operations[index+1:]...)
+		slot := d.operationSlot()
+		if slot < 0 {
+			return failure("operation_limit")
 		}
 		args := values{}
 		if key == "status" {
@@ -565,7 +585,7 @@ func (d *Controller) operationRequest(r values) values {
 			return failure("operation_unavailable")
 		}
 		record = &operation{id: newID(16), generation: newID(16), target: target, state: "accepted", application: "not-submitted"}
-		d.operations = append(d.operations, record)
+		d.retainOperation(slot, record)
 		d.operationJobs[key] = record
 	} else {
 		if _, ok := r["target"]; !ok {
@@ -595,6 +615,14 @@ func (d *Controller) operationRequest(r values) values {
 			if !record.finished.IsZero() {
 				return failure("operation_finished")
 			}
+			if record.target == preferenceTarget {
+				p := &d.preview
+				if !p.decisionOpen() || p.control.record != record || p.action(p.control.view, "revert") != nil {
+					return failure("cancellation_unavailable")
+				}
+				record.cancelRequested = true
+				return d.operationReply(record)
+			}
 			if sessionTarget(record.target) {
 				if record.target != "logout" {
 					return failure("cancellation_unavailable")
@@ -606,7 +634,7 @@ func (d *Controller) operationRequest(r values) values {
 					return failure("cancellation_unavailable")
 				}
 				record.cancelRequested = true
-				return success(values{"owner": "FvwmDesktop", "provider": d.instance, "operation": d.operationSnapshot(record, false), "disconnect": "continue"})
+				return d.operationReply(record)
 			}
 			key := record.target
 			if key == "applications" {
@@ -622,7 +650,7 @@ func (d *Controller) operationRequest(r values) values {
 			}
 		}
 	}
-	return success(values{"owner": "FvwmDesktop", "provider": d.instance, "operation": d.operationSnapshot(record, false), "disconnect": "continue"})
+	return d.operationReply(record)
 }
 
 // Replies travel as hexadecimal JSON over the private module channel, never as

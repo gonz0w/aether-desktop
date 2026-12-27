@@ -6,6 +6,7 @@
 package clipboard
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
@@ -58,5 +59,49 @@ func TestRepliesBindToTheirOperationShape(t *testing.T) {
 	}
 	if reply.ValidateFor(Request{Verb: List, Ref: Ref{Epoch: 19}}) == nil {
 		t.Fatal("successful empty list item accepted")
+	}
+}
+
+func TestOriginalFormatMasksAndSharedLimit(t *testing.T) {
+	for mask := 0; mask <= 8; mask++ {
+		for _, length := range []int{0, 32768, 32769} {
+			line := fmt.Sprintf("1 5 0 19 7 2 %d %d 10000 1 1 2 131072 98304\n", mask, length)
+			reply, err := parseReply([]byte(line))
+			want := mask >= 1 && mask <= 7 && length <= 32768
+			if (err == nil) != want || want && (reply.Representation != uint64(mask) || reply.Length != uint64(length)) {
+				t.Fatalf("mask %d length %d: %+v %v", mask, length, reply, err)
+			}
+		}
+	}
+}
+
+func TestHistoryReplyMode(t *testing.T) {
+	epoch := Ref{Epoch: 19}
+	item := Ref{19, 7, 2}
+	for _, mode := range []uint64{Unknown, Locked, Unlocked} {
+		for _, req := range []Request{
+			{Verb: Pin, Ref: item, Value: 1}, {Verb: Pin, Ref: item}, {Verb: Remove, Ref: item},
+			{Verb: Clear, Ref: epoch}, {Verb: State, Ref: epoch, Value: mode}, {Verb: Status, Ref: epoch},
+			{Verb: List, Ref: epoch}, {Verb: Quit, Ref: epoch},
+		} {
+			reply := Reply{Sequence: 1, Ref: epoch, Mode: mode}
+			if req.Verb == Pin || req.Verb == Remove {
+				if (reply.ValidateFor(req) == nil) != (mode == Unlocked) {
+					t.Errorf("item success for %+v mode %d", req, mode)
+				}
+				if mode != Unlocked {
+					reply.Result = Blocked
+					if err := reply.ValidateFor(req); err != nil {
+						t.Error(err)
+					}
+				}
+			} else if req.Verb != List && reply.ValidateFor(req) != nil {
+				t.Errorf("refused control %+v mode %d", req, mode)
+			}
+			reply.Result = Empty
+			if (reply.ValidateFor(req) == nil) != (req.Verb == List && mode == Unlocked) {
+				t.Errorf("empty slot result for %+v mode %d", req, mode)
+			}
+		}
 	}
 }

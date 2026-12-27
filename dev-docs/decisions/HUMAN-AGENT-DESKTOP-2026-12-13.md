@@ -1,9 +1,12 @@
 # A lightweight desktop for people working with optional agents
 
 Cam selected this direction for future exploration on December 13, 2026.
-[DESKTOP-02](https://github.com/gonz0w/fvwm-x/issues/455) compares the
+[DESKTOP-02](https://github.com/gonz0w/aether-desktop/issues/455) compares the
 interactions. The [tracker](../PROJECT-TRACKER.md#human-and-agent-collaboration)
-owns selection and pickup. R1 retains its current scope.
+owns selection and pickup. Coordinate with
+[Aether’s agent roadmap](https://github.com/gonz0w/Aether/issues/398).
+The desktop owns the interaction. Aether OS owns grants, revocation and
+trusted approval. These trials add no R1 dependency.
 
 ## What the desktop should make possible
 

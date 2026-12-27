@@ -143,7 +143,10 @@ func run(ctx context.Context, args []string) error {
 	}
 	home, _ := os.UserHomeDir()
 	data := environment("FVWM_DATADIR", dataDirectory)
-	system := map[string]string{"linux": "Linux", "freebsd": "FreeBSD", "openbsd": "OpenBSD"}[runtime.GOOS]
+	var system string
+	if runtime.GOOS == "linux" {
+		system = "Linux"
+	}
 	worker, err := adjacent("fvwm-desktop-worker", "FVWM_DESKTOP_WORKER")
 	if err != nil {
 		return err

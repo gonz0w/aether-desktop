@@ -79,7 +79,7 @@ func TestMain(m *testing.M) {
 				if state != Unlocked {
 					fmt.Printf("1 %s 1 %s 0 0 0 0 0 0 %d 0 0 0\n", sequence, epoch, state)
 				} else if slot == 0 {
-					fmt.Printf("1 %s 0 %s 7 2 1 5 10000 0 1 1 65536 32768\n", sequence, epoch)
+					fmt.Printf("1 %s 0 %s 7 2 7 5 10000 0 1 1 65536 32768\n", sequence, epoch)
 				} else {
 					fmt.Printf("1 %s 7 %s 0 0 0 0 0 0 1 1 65536 32768\n", sequence, epoch)
 				}
@@ -272,5 +272,22 @@ func TestClosedOwnerRejectsNewSubmissionBeforeWait(t *testing.T) {
 	}
 	if len(owner.calls) != 0 {
 		t.Fatal("closed owner queued work while Wait was still pending")
+	}
+}
+
+func TestOwnerRefusesLockedItemSuccess(t *testing.T) {
+	// The echo peer acknowledges every mutation, even when locked.
+	owner := peer(t, "echo")
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if _, err := owner.Call(ctx, Request{Verb: State, Ref: Ref{Epoch: 19}, Value: Locked}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := owner.Call(ctx, Request{Verb: Remove, Ref: Ref{19, 7, 2}}); err == nil {
+		t.Fatal("accepted locked removal")
+	}
+	terminal, err := owner.Wait(ctx)
+	if err != nil || !terminal.Reaped || terminal.Clean {
+		t.Fatalf("bad peer was not retired: %+v %v", terminal, err)
 	}
 }

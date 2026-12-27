@@ -1,5 +1,12 @@
 # Third-party notices
 
+## Shopify/go-lua
+
+The [isolated palette worker](tests/lua_eval/palette/go.mod) selects
+Shopify/go-lua at `91a00493ef08bdb8d3fd0d21ab137dd5ca7bca5d`.
+Retain its [MIT license and copyright](tests/lua_eval/palette/Shopify-LICENSE.md)
+with copies of the worker.
+
 ## Agent Temper method bundle
 
 The eight upstream files listed in [.agent-temper/SOURCE.md](.agent-temper/SOURCE.md)

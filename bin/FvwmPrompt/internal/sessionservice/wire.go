@@ -177,26 +177,44 @@ func checkedReply(message RequestMessage, reply Reply) (Reply, error) {
 	return reply, nil
 }
 
+// checkedReply validates the inventory shape before checking verb results.
+func (s Snapshot) notificationsReady() bool {
+	return s.Config.Notifications == "external" && s.Items[2].State == "ready" &&
+		s.Items[3].State == "ready" && s.Items[3].Operation != ""
+}
+
 func (r Reply) matchesResult(m RequestMessage) bool {
 	switch m.Verb {
-	case "status", "reprobe":
+	case "status":
 		return r.Outcome == "ready"
+	case "reprobe":
+		return r.Outcome == "ready" && r.Status.Items[2].State == "ready"
 	case "configure":
 		// ActiveBusPolicy remains the login-time choice until the next login.
 		return r.Outcome == "applied" && m.Config != nil && r.Status.Config == *m.Config
 	case "notify":
-		return r.Outcome == "sent" && r.NotificationID != 0 ||
+		return r.Outcome == "sent" && r.NotificationID != 0 && !r.Status.Config.DND && r.Status.notificationsReady() ||
 			r.Outcome == "suppressed" && r.NotificationID == 0 && r.Status.Config.DND
 	case "close":
-		return r.Outcome == "closed" && r.NotificationID == m.NotificationID
+		return r.Outcome == "closed" && r.NotificationID == m.NotificationID && r.Status.notificationsReady()
 	case "lock":
-		return r.Outcome == "started" && r.Status.Locker.State == "running"
+		// The owner binds this attempt before launch. Startup callbacks
+		// are observed separately, after the start reply is assembled.
+		l := r.Status.Locker
+		return r.Outcome == "started" && l.State == "running" &&
+			l.Generation == r.Operation && !l.StartupAcknowledged
 	case "power-probe":
 		return r.Outcome == r.Status.Power.State && (r.Outcome == "ready" || r.Outcome == "unavailable" || r.Outcome == "failed")
 	case "poweroff", "reboot":
+		if r.Outcome != r.Status.Power.State || r.Status.Power.Generation != m.ProviderGeneration {
+			return false
+		}
 		switch r.Outcome {
-		case "requested", "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
-			return r.Outcome == r.Status.Power.State && r.Status.Power.Generation == m.ProviderGeneration
+		case "requested":
+			_, allowed := r.Status.Power.RequestPermission(m.Verb)
+			return allowed
+		case "denied", "authentication-required", "inhibited", "unavailable", "stale", "failed", "outcome-unconfirmed":
+			return true
 		}
 	case "clipboard-status":
 		c := r.ClipboardCapabilities

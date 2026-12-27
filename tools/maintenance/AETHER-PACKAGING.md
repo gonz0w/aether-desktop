@@ -1,0 +1,730 @@
+# First Aether package inventory
+
+This guide supports [PORT-01 #52](https://github.com/gonz0w/aether-desktop/issues/52)
+and its dependency and packaging work (#11, #13 and #53). It inventories a
+staged installation; it does not establish Aether ABI compatibility or package
+acceptance. Native staging, dependency and license closure, recovery and the
+installed session remain open.
+
+## Build and inspect a Linux development stage
+
+Use a clean checkout or an extracted source archive. Follow the
+[build requirements](../../INSTALL.md), including the patched Go SDK,
+libpng and Asciidoctor. For the inventory, use Python 3.9 or later.
+Inspection also needs GNU `readelf` and the host Go tool for
+`go version -m`. The inspector never executes staged files.
+
+Run from the source root with fresh `b` and `stage` directories.
+Keep both private and stationary during inspection. The paths embedded
+in the binaries use the final prefix. Stage with `DESTDIR` so the prefix
+stays independent of the build directory.
+
+```sh
+set -eu
+umask 022
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOTELEMETRY=off
+python3 -B tools/maintenance/aether_package.py plan
+meson setup b . --prefix=/usr/local --libexecdir=libexec \
+    --wrap-mode=nodownload -Dauto_features=disabled -Dmandoc=true \
+    -Dpng=enabled -Dfreetype=enabled -Dxrender=enabled \
+    -Dxfixes=enabled -Dxcursor=enabled
+DESTDIR="$PWD/stage" ninja -C b -j2 install
+python3 -B tools/maintenance/aether_package.py inspect \
+    --build b --destdir "$PWD/stage" --linux-development
+```
+
+Both inventory commands write JSON to stdout. Save the output outside
+the stage. `plan` lists expected paths, modes, Go packages, build and
+runtime inputs and source notices. In `inspect`, `observed` identifies
+the actual platform. Compare both runs against the same source snapshot.
+Inspection checks Meson options, destinations, staged files, modes and
+shipped defaults. Full inspection also compares the 30 configuration
+files and two desktop entries with the source snapshot. The session
+launcher and communication example must use the configured paths under
+`/usr/local`. Inspect the package before applying local customizations.
+The report includes SHA-256, byte counts, ELF dependencies,
+interpreters and Go build identities. On failure read stderr, correct the
+inputs and repeat with a fresh stage. Do not install an unchecked tree.
+
+Omitting `--linux-development` requires a Meson host of `aether` on
+`x86_64`. The first inspector understands little-endian ELF64 and uses
+`GOOS=aether`, `GOARCH=amd64` as provisional expectations. Revisit those
+checks with the actual toolchain and loader before native use. Static ELF
+headers cannot prove an OS ABI. The receipt always says `qualified: false`.
+
+This first software profile leaves SVG, XPM, D-Bus, NLS and other automatic
+features off. It still installs refusal helpers for the bus and portal, the
+image worker for software effects, and shell and Perl compatibility tools.
+The scripts need target interpreter paths. Check any compiled-in gzip path
+and supply target fonts, keymaps, X.Org and a graphical terminal separately.
+The notice hashes identify inputs for license review. They do not install
+the notices or establish complete dependency or license coverage.
+
+## Plan Slate startup
+
+From the Desktop source root, print the proposed stock Slate startup
+selection without building or staging files.
+
+```sh
+python3 -B tools/maintenance/aether_package.py slate-plan
+```
+
+The JSON identifies the manager, the stock `FvwmMFL`, `FvwmBacker`,
+`FvwmDesktop`, `FvwmButtons` as `SlateBar`, and two `FvwmEvent` instances
+for topology and workspace events. It includes the adjacent
+`fvwm-desktop-worker`, default configuration data and source notice
+identities. It also accounts for the other Go outputs in the full
+inventory. These identities describe source inputs and do not supply
+installed notices or establish license closure.
+
+FVWM reads `ConfigFvwmDefaults` during core initialization.
+The stock `default-config/config` reads `desktop.fvwm`, whose
+`StartFunction` launches the panel and its modules. `FvwmDesktop` reads
+`palettes.json` during initialization and requests application and status
+data from the worker. If the worker cannot start or return valid data, the
+application binding becomes unavailable and the panel reports status as
+unavailable. The startup selection alone does not provide every menu action.
+For example, search and command forms use `FvwmForm`, the workspace menu
+uses `FvwmPager`, and the file browser is a separate executable. The
+[display manager entry](../../contrib/xsession/fvwm3.desktop.in) invokes
+`fvwm-session` before FVWM. This plan assumes sys-init starts the manager
+directly. The stock `StartFunction` does not launch the session wrapper.
+
+The [pinned visible manager arguments](#verify-the-visible-manager-launch)
+use explicit `-c` commands.
+They do not select this stock configuration or launch its panel. Treat the
+plan as input to package and launch review, and keep the installed selection
+and Desktop source pin unchanged until their owners select a replacement.
+The plan does not test execution, qualify an installed session, or select
+the OS grants and external display, fonts and terminal needed to run it.
+
+## Compare an Aether development stage
+
+For the installed desktop work in [Aether #246](https://github.com/gonz0w/Aether/issues/246),
+use a private, stationary staging root. It contains
+`desktop-evidence/origins.json`, `desktop-evidence/payloads.json` and package
+files under `stage/<package>/usr/`. Set `root` to that directory and set
+`manifest_sha` and `payload_sha` to the independently reviewed SHA-256
+digests of the Origins manifest and payload receipt. Run from the source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py compare-stage \
+    --stage-root "$root" --manifest-sha256 "$manifest_sha" \
+    --payload-sha256 "$payload_sha"
+```
+
+The comparison checks the pinned receipts, the Desktop plan hash, and staged
+file hashes and modes. Its report lists matched and missing planned paths,
+additional staged paths and counts by kind. A match means the target path and
+mode agree with the plan. It does not establish ABI compatibility, equivalent
+builds or source identity, runtime behavior or package qualification. The
+comparison does not execute staged files. The development `go-command-client`
+has its own path and does not satisfy the planned `FvwmCommand` path.
+
+## Inspect the C runtime before target Go is available
+
+Use the same Meson setup above. The patched host Go SDK is still required
+for setup. Target Go can wait until the full build. From the source root,
+use a POSIX shell and a fresh `cstage` directory.
+
+```sh
+set -eu
+targets=$(python3 -B tools/maintenance/aether_package.py c-targets)
+meson compile -C b -j2 $targets
+meson install -C b --no-rebuild --tags runtime --destdir "$PWD/cstage"
+python3 -B tools/maintenance/aether_package.py inspect \
+    --build b --destdir cstage --linux-development --runtime-only
+```
+
+The unquoted `$targets` deliberately splits the 24 executable selectors.
+Meson's runtime tag stages 15 C programs including `fvwm3` and `FvwmMFL`,
+plus the `fvwm-perllib` script. The receipt marks this incomplete tree with
+`observed.runtime_only`. The planned headless probe also needs the Go
+`FvwmCommand` client. Keep this tree separate and inactive. Continue with
+the full install above using a fresh `stage` when target Go is ready.
+Both inspections check Meson's reported versions for 14 C dependencies.
+
+Optionally add `--sysroot PATH` and repeated `--libdir /target/path` arguments
+to audit the ELF loader and recursive shared libraries. Resolution uses only
+the explicitly ordered directories, with no host fallback. Keep the trusted
+sysroot stationary during inspection. Symlinks must resolve within it. Host `/`
+is allowed only for Linux development, for example with
+`--libdir /usr/lib/aarch64-linux-gnu` and matching libraries including libpng.
+Check the selected paths and hashes in `libraries` against the intended
+providers. The audit does not verify patch levels of runtime libraries,
+symbols, dynamically loaded plugins, script interpreters, licenses or ABI
+acceptance. Omit both options to skip the recursive check.
+
+A native stage requires a real cross file selecting `host_machine`, compiler,
+sysroot and pkg-config paths. Obtain those settings from the Aether SDK
+owner before attempting the cross build.
+
+### Inspect the Aether measurement runtime
+
+The [native C measurement](../../dev-docs/verification/PORT-01-C-2026-12-24.md)
+retains a separate Aether x86_64 build directory. To inspect its runtime tag,
+set `work` to that absolute build path and `stage` to a fresh absolute
+directory. Keep the stage private and inactive. Put an Aether-capable
+`readelf` on `PATH`. The recorded inspection used the pinned SDK's
+`llvm-readelf` through a local `readelf` symlink.
+
+Run the commands from the Desktop source root.
+
+```sh
+meson install -C "$work" --no-rebuild --tags runtime --destdir "$stage"
+python3 -B tools/maintenance/aether_package.py inspect \
+    --build "$work" --destdir "$stage" --measurement-runtime
+```
+
+This profile requires `mandoc=false`, `default_library=static` and
+`prefer_static=true`. It checks the 100 Meson install declarations without
+manuals and the exact runtime stage of 15 C programs and one Perl script.
+The C programs must have no dynamic dependencies. The standard full and
+`--runtime-only` inspections retain their manual requirements. Do not
+combine `--measurement-runtime` with `--runtime-only` or
+`--linux-development`.
+
+This inspection does not establish runtime or ABI compatibility, package
+qualification, or the provenance of process-enabled images. It does not
+authorize execution of the staged programs.
+
+## Prepare the C image and font overlay
+
+Use the candidate native musl SDK and UTC v3 runtime selected by
+[Aether's runtime pins](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/scripts/home_runtime.py).
+The public repository identifies these inputs. Obtain the actual SDK and
+runtime from the OS build owner and keep them stationary. This first recipe
+uses the exact Homebrew LLVM and lld 21.1.8 binaries in the SDK's
+`tools.lock.json` on macOS. Before the offline build, place these files
+in a separate source directory.
+
+- `zlib-1.3.2.tar.gz` from <https://zlib.net/fossils/zlib-1.3.2.tar.gz>,
+  pinned by Aether's `pkg-mgr/recipes/zlib/source.kv`.
+- [libpng-1.6.59.tar.xz](https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz)
+  pinned in [ci_assets.py](ci_assets.py).
+- `freetype-2.14.3.tar.xz` from
+  <https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz>.
+
+From the desktop source root, set `AETHER`, `inputs` and `out` to absolute
+paths. Choose a fresh output directory outside the inputs. If a digest
+or tool check fails, restore the pinned inputs before retrying.
+
+```sh
+python3 -B tools/maintenance/aether_c_deps.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --sources "$inputs" --output "$out"
+```
+
+The static overlay under `$out/sysroot/usr` supplies headers, archives,
+notices and pkg-config entries. Keep the base SDK separate. FreeType uses
+the portable stdio backend and the staged PNG and zlib providers. Its
+pkg-config version 26.6.20 is the interface version of release 2.14.3.
+Query only the overlay with the following command.
+
+```sh
+PKG_CONFIG_LIBDIR="$out/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$out/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs freetype2 libpng zlib
+```
+
+Check `$out/receipt.json` for the input and output hashes. The helper uses
+Aether's `x86_64-linux-musl` compiler convention with the SDK headers,
+startup objects, runtime and libc. It links the desktop's `image_png.c`
+and `ImageSafety.c` into `$out/probe.elf` and inspects the ELF and symbols.
+Do not run the probe on the host. Guest startup, font rendering, PNG
+decoding and the full desktop build still need separate checks.
+
+To include the desktop libraries, place these additional pinned source
+archives in the same input directory.
+
+- [libevent-2.1.13-stable.tar.gz](https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/libevent-2.1.13-stable.tar.gz)
+- [expat-2.11.0.tar.xz](https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz)
+- [fontconfig-2.18.4.tar.gz](https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz)
+
+The build runs Python generators from the verified fontconfig archive
+and GNU gperf 3.0.3 from `/Library/Developer/CommandLineTools/usr/bin/gperf`.
+The receipt records the host Python and gperf hashes. Use a fresh output
+directory for the six-library build.
+
+```sh
+python3 -B tools/maintenance/aether_c_deps.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --sources "$inputs" --output "$out" --desktop-libs
+```
+
+The overlay adds static libevent, Expat and fontconfig. Libevent uses
+poll and select with threads and OpenSSL disabled. Fontconfig uses Expat
+and FreeType. The overlay includes their headers, notices and pkg-config
+entries, plus `/etc/fonts/fonts.conf` and its DTD. Query the static
+dependencies using only the staged metadata.
+
+```sh
+PKG_CONFIG_LIBDIR="$out/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$out/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs libevent fontconfig
+```
+
+The build links `$out/event.elf` and `$out/font.elf` alongside `probe.elf`.
+Do not execute them on the host. The helper checks the 1.5 MiB application
+file limit. Repeat the [Aether parser checks](../../dev-docs/verification/PORT-01-EVENT-FONTS-2026-12-18.md)
+for mapped pages and address limits. No fonts or caches are supplied.
+The guest still needs configuration, font files and runtime checks.
+
+## Prepare the client SDK and partial module build
+
+Keep the six-library overlay from the desktop-libs build separate. Place
+these pinned archives in a client source directory before the offline build.
+
+- From <https://xorg.freedesktop.org/archive/individual/lib/>, obtain
+  `libX11-1.8.14.tar.gz`, `libXext-1.3.7.tar.gz`,
+  `libXrender-0.9.13.tar.gz`, `libXrandr-1.5.5.tar.xz`,
+  `libXfixes-6.0.2.tar.xz`, `libXcursor-1.2.3.tar.xz`,
+  `libXft-2.3.9.tar.xz`, `libXt-1.3.1.tar.xz`,
+  `libICE-1.1.2.tar.xz`, `libSM-1.2.6.tar.xz`,
+  `libXau-1.0.12.tar.xz` and `xtrans-1.6.0.tar.xz`.
+- From <https://xorg.freedesktop.org/archive/individual/proto/>, obtain
+  `xorgproto-2026.1.tar.xz`.
+- From <https://xcb.freedesktop.org/dist/>, obtain
+  `xcb-proto-1.17.0.tar.xz` and `libxcb-1.17.0.tar.xz`.
+
+Obtain the current #415 XCB build recipe with the development SDK from the
+OS owner. Its `build.py` includes the Unix socket address fix and has
+SHA-256 `a1fe1dd990112e82d548bdf0b8d22e426493ababf6f3cea13dc6080c5edb857b`.
+The earlier #247 recipe at `523bce1f12cc7ea7aaf622baafe5655fa6212c15`
+is historical and does not satisfy this pin. The builder checks the contents
+of `build.py`, `authority.c` and `xcb-link.c` before running the recipe in
+a private copy. Set `x11_src`, `clients` and `stage` to absolute paths.
+Choose a fresh output directory. Keep inputs stationary. Host generators use
+Python 3.11 or newer and `/usr/bin/clang`.
+
+```sh
+python3 -B tools/maintenance/aether_clients.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --overlay "$out" \
+    --x11-recipe "$x11_src/userland/experiments/x11" \
+    --sources "$clients" --output "$stage"
+```
+
+The client overlay in `$stage/sysroot` includes the six earlier libraries,
+X11 client archives, headers, Xlib locale data and notices. Retain the
+base SDK for libc and startup objects. Use the staged metadata for static
+links, keeping host search paths empty.
+
+```sh
+PKG_CONFIG_LIBDIR="$stage/sysroot/usr/lib/pkgconfig" \
+PKG_CONFIG_SYSROOT_DIR="$stage/sysroot" PKG_CONFIG_PATH= \
+    pkg-config --static --cflags --libs x11 xt ice xtrans xext xft xrandr \
+        xcursor xrender xfixes libevent fontconfig freetype2 libpng
+```
+
+Only the command module is staged under `$stage/runtime`. The builder
+uses a private configuration for this module and records the installed
+path in `$stage/receipt.json`. The module requires the window manager's
+arguments and pipes. Never run the target files on the host.
+
+Check the images with the [host parser procedure](../../dev-docs/verification/PORT-01-CLIENTS-2026-12-18.md#repeat-the-loader-check).
+The combined X11 and Xft diagnostic exceeds the trial limits. Keep all
+four probes out of the runtime package. Go, the X.Org server and guest
+session checks remain separate.
+
+## Build and measure the native window manager
+
+Use the pinned SDK and runtime above and the client output containing
+`sysroot`. Set `stage`, `compiler_rt` and `wm` to absolute paths, with a
+fresh `wm` output directory. The compiler runtime source is
+[compiler-rt-21.1.8.src.tar.xz](https://github.com/llvm/llvm-project/releases/download/llvmorg-21.1.8/compiler-rt-21.1.8.src.tar.xz),
+SHA-256 `dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229`.
+The host needs Meson 1.9.1, Ninja 1.13.0, pkg-config, Perl, Python and gzip.
+The project-supported host Go is needed only for the configure check.
+
+```sh
+python3 -B tools/maintenance/aether_wm.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$AETHER/.deps/native-utc-v3/runtime/libaether_runtime.a" \
+    --clients "$stage" --compiler-rt "$compiler_rt" --output "$wm"
+```
+
+The outputs include `$wm/stage/usr/local/bin/fvwm3`,
+`$wm/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL`, `$wm/receipt.json`
+and `$wm/compiler-rt-LICENSE.TXT`. This stage replaces the earlier
+standalone module for the probe. The host and target gzip path is
+`/usr/bin/gzip`.
+Do not execute the target programs on the host.
+
+To repeat the host-only loader check with Zig 0.16.0, use a fresh scratch
+directory and an unchanged Aether checkout at
+`eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2`. Set `scratch` and `os_src`
+to absolute paths and run these commands from the desktop source root.
+
+```sh
+mkdir -p "$scratch/arch/x86_64"
+cp tools/maintenance/aether_wm_check.zig "$scratch/"
+cp "$os_src/kernel/native_launch.zig" "$os_src/kernel/native_elf.zig" "$scratch/"
+cp "$os_src/kernel/arch/x86_64/native_fs_roles.zig" \
+    "$os_src/kernel/arch/x86_64/native_import_roles.zig" "$scratch/arch/x86_64/"
+cp "$wm/stage/usr/local/bin/fvwm3" "$wm/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL" "$scratch/"
+(cd "$scratch" && zig run -O ReleaseSmall --cache-dir zig-local \
+    --global-cache-dir zig-global aether_wm_check.zig)
+```
+
+See the [manager build and loader measurements](../../dev-docs/verification/PORT-01-WM-2026-12-18.md).
+These checks do not establish guest execution or full package acceptance.
+
+### Link the native module process client
+
+For the process trial, use the same host tools, SDK, client overlay and
+compiler-rt source as above. Set `os_src` to the absolute path of the public
+Aether checkout at [8e58516](https://github.com/gonz0w/Aether/commit/8e58516fdcd9838de9cbf69e17e6cc6e1fc81ced).
+Set `process_stage` to a fresh absolute output path. The
+[#52 pair](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8035050551)
+is historical and used the earlier client overlay. The #415 selection uses
+the repaired overlay above with the same descriptor client at `8e58516`.
+The historical replay used `$PWD/builddir/port52-installed/candidate`
+and the inputs linked in that record.
+The version script emits `released` from a clean source archive or linked
+worktree. In a checkout with a `.git` directory it can embed a Git
+description instead. Changing the output depth can change source paths
+embedded in the manager. The SDK must include
+its sealed musl 1.2.6 archive. Build the desktop runtime in a fresh directory
+under `userland/build`. The manager needs its memory grant before any pthread
+service starts. After fork the child must use its own grant.
+
+```sh
+rt="$os_src/userland/build/desktop-runtime"
+python3 -B "$os_src/userland/experiments/native-service-runtime/build.py" \
+    --sdk "$AETHER/.deps/native-current/sdk" --desktop --output "$rt"
+python3 -B tools/maintenance/aether_wm.py \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$rt/libaether_runtime.a" \
+    --clients "$stage" --compiler-rt "$compiler_rt" \
+    --process-sources "$os_src" --output "$process_stage"
+
+(cd "$os_src" && python3 -B tests/check_desktop_loader.py \
+    "$process_stage/stage/usr/local/bin/fvwm3" \
+    "$process_stage/stage/usr/local/libexec/fvwm3/1.1.6/FvwmMFL")
+```
+
+The recorded loader check used the Aether test fixture with the missing
+`total_ticks` constant set to zero. If the unmodified loader fails to compile,
+report that separately from a failure to admit either image.
+
+For startup diagnostics, use a separate fresh output directory and add
+`--startup-diagnostics` to the `aether_wm.py` command above. The option
+requires `--process-sources`. Keep this diagnostic output separate from the
+selected package pair. The default process build returns status 1 for the
+failure branches below. Both builds retain status 101 for the existing RandR
+initialization failure.
+
+The diagnostic manager reports these startup failures as exit statuses.
+
+| Status | Observed failure |
+| --- | --- |
+| 102 | `XOpenDisplay` returned no display |
+| 103 | Setting close-on-exec on the X descriptor failed. This check is present only with `HAVE_X11_FD`. |
+| 104 | The root window was `None` |
+| 105 | Allocating visual black and white colors failed |
+| 106 | Initializing asynchronous image loading failed |
+
+These statuses identify the branch reached. They do not establish the
+underlying cause. Other statuses, including 1, can have multiple causes.
+Linked Xlib and XCB call-site checks do not establish a successful display
+handshake. Preserve the run evidence and use the applicable guest review
+and execution limits before another attempt.
+
+The process build verifies the desktop runtime pin and checks that
+`aether_wait_syscall` calls `getauxval` in both installed binaries.
+Omit `--process-sources` and use the original runtime for the measurement build.
+The helper checks the client source and header digest, compiles the
+descriptor adapters and stages musl's `_Fork` with Aether's child rebind
+and musl's own thread repair. It checks linked call sites in both programs
+and records the client digest in `receipt.json`. The Owner check needs
+Rust 1.98.0 with the `x86_64-unknown-none` target, Zig 0.16.0 and the
+macOS tools listed in Aether's `docs/NATIVE-DESKTOP.md`.
+
+This trial accepts only the installed FvwmMFL path and the six-argument
+module invocation. The installed kernel lacks `access(X_OK)`. The process
+build resolves the exact installed FvwmMFL path, or the bare name when
+ModulePath is exactly `/usr/local/libexec/fvwm3/1.1.6`. Other lookups
+retain the usual search. Selection does not grant execution. The client
+validates the arguments and the Owner checks the sealed image and inherited
+pipes. The client routes descriptor I/O to the native service.
+For the earlier separate cold entries see the
+[process checks](../../dev-docs/verification/PORT-01-PROCESS-2026-12-18.md).
+For the four-program Aether #246 selection, use client digest
+`970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70`.
+Both programs wrap ioctl so Xlib and libevent can query FIONREAD.
+For Aether #415 rebuild the client overlay with the pinned X11 recipe.
+The updated libxcb initializes the complete Unix socket address before
+connect. The manager link checks follow XOpenDisplay through XCB to the
+wrapped connect, setup request (poll and writev) and reply (recv and poll).
+After setup, Xlib asks for the maximum request length. On a fresh
+connection with ordinary resource IDs, XCB queries `BIG-REQUESTS` before
+Xlib creates the default graphics context. This 20-byte QueryExtension
+request and 32-byte reply each exceed the installed 16-byte transfer
+limit. Check both the request flush and the queued reply reader. A
+setup write alone does not establish that the manager received the reply.
+
+Before the default module launch, `FScreenInit` requires RandR 1.5 or
+later and a committed initial topology. It exits with status 101 on
+failure. A root-sized fallback can satisfy this check. The manager link
+checks cover the version query and reply, topology refresh and event
+selection. They also follow key binding lookup through XKB extension
+and map requests to their reply readers. A successful startup cannot
+tell us which keyboard map was used or demonstrate input delivery.
+
+The checks require direct calls or tail jumps in the pinned x86_64
+disassembly. For musl startup they check the manager or module entry
+callback address in the first argument register and the transfer to
+`__libc_start_main`. These checks do not establish a live display.
+Keep `cJSON-LICENSE.txt` beside the compiler runtime notice for pkg-mgr.
+Use the installed package pins with `--joint` to start FVWM on display :0.
+The installed services profile supplies `FVWMMFL_SOCKET_PATH=/tmp/f`
+without `AETHER_IPC_CHECK`. In this process build, the exact value names
+the Owner's socket. FvwmMFL binds it directly without pre-unlinking or
+opening a directory lock. The Owner enforces exclusive bind and role
+checks. The module sets mode 0600 and uses the poll backend.
+
+Each of X11 and the module service needs one listener and two connected
+endpoints. That consumes all six slots. The installed module has no
+signal subscriptions, so its pinned libevent adapter skips signal
+initialization. Recheck the initial invalid signal descriptors, teardown
+and signal usage before changing the backend or enabling subscriptions.
+Ordinary desktop builds retain their directory and lock handling.
+
+### Installed session teardown
+
+The installed Go client selects read-only mode. That connection cannot
+issue `Quit`. Preserve the four replies and client close. Any subsequent
+shutdown needs an authorized session action. The ordinary FVWM `Quit`
+command enters `Done` synchronously. Keep the X server available through
+display close. Do not expect a barrier reply after Quit.
+
+The manager retires its modules before exiting. When a module command
+is still executing, the input reference can defer pipe closure past
+`module_cleanup`. The process owner must release the manager's pipe ends
+on exit. FvwmMFL needs the resulting input EOF and permission to remove
+its socket during teardown. The installed module skips signal handlers.
+Its event loop can also stop on an error or timeout and return zero
+after cleanup. Check EOF and resource retirement independently of exit
+status. Linked cleanup calls alone cannot establish a clean shutdown
+or filesystem export.
+
+### Two-program diagnostic
+
+Run this diagnostic only without the four-program package pins.
+
+For the joint check, supply `--joint` when preparing the installed pool
+in Aether's `tests/check_desktop_vm.py`. Follow its native desktop guide
+for single-use media, review and boot. Only this process build links the
+headless diagnostic. Sys-init selects `fvwm3 --aether-ipc-check` and sets
+`AETHER_IPC_CHECK=1` for the module. The manager forks and execs the
+installed module with two inherited pipes and a socket pair. The module checks
+that one socket survives exec and the close-on-exec socket does not. It uses
+its regular libevent listener and buffered callbacks. The manager dispatches
+startup frames through FVWM's module command engine and checks the environment
+and masks before connecting. It submits `SetEnv` and a barrier, checks the
+environment change and receives the normal `Send_Reply` response. It requires
+the correlated processed result, both EOFs and child status.
+
+The diagnostic uses Aether's nonblocking stream FDs and poll backend.
+Its internal socket pair leaves both inherited pipes available for module
+traffic. Timers use CLOCK_MONOTONIC. FvwmMFL initializes wall-clock
+samples on failure because the current runtime lacks CLOCK_REALTIME.
+The listener creates a socket node in the volatile session `/tmp` filesystem,
+sets mode 0600 and unlinks it on exit. The manager checks the node's type and
+mode, then confirms its removal. Joint mode skips filesystem locks and signal
+setup.
+
+To check short transfers and errors without a guest, use a fresh directory
+in `scratch` and the same public checkout in `os_src`.
+
+```sh
+touch "$scratch/config.h"
+clang -std=c11 -Wall -Wextra -Werror -DAETHER_DESKTOP_IPC \
+    -I"$scratch" -I. -I"$os_src/userland/experiments/filesystem-service" \
+    fvwm/test_aether_ipc_check.c -o "$scratch/transfer"
+"$scratch/transfer"
+```
+
+Repeat with `-DAETHER_STARTUP_DIAGNOSTICS` in the compiler flags to check
+the diagnostic statuses alongside the same transfer and error cases.
+
+The Owner allows six endpoints in this session. Socket names are restricted
+to single-component `/tmp` paths of up to 16 bytes. The authenticated manager
+and its first module can inherit socket descriptors across fork and exec.
+The headless diagnostic admits only its selected commands because it has no
+display context. General clients, Go, graphical startup and release
+qualification retain separate acceptance.
+
+### Verify the installed process pair
+
+Compare the process build's two staged programs and two notices with the
+installed selection before handing them off. Use a private, stationary
+`process_stage` from the build above. Set `manifest` and `payload` to the
+installed Origins manifest and payload receipt. Set `manifest_sha` and
+`payload_sha` to their independently reviewed SHA-256 digests. The
+[Aether #246 selection](https://github.com/gonz0w/Aether/issues/246#issuecomment-8035404875)
+records one such pair of digests. Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-pair \
+    --candidate "$process_stage" --manifest "$manifest" \
+    --manifest-sha256 "$manifest_sha" --payload "$payload" \
+    --payload-sha256 "$payload_sha"
+```
+
+The command checks the installed launch profile and the selected files'
+package owners, target paths, modes and hashes. On success it prints a JSON
+report with `qualified: false`. It checks the staged `fvwm3` and `FvwmMFL`
+and the cJSON and compiler runtime notices. It does not execute those files
+or verify the build receipt. Other packages, license approval, guest behavior
+and release qualification need their own checks.
+
+If the command fails, read its diagnostic and check the selected manifest,
+independent pins and candidate paths. Restore the intended inputs or rebuild
+in a fresh output directory before retrying. A failure produces no report.
+Use `compare-stage` above for a development package tree and its Desktop
+plan pin. The installed launch manifest has a different contract.
+
+### Verify the installed visible stage
+
+Set `stage_root` to the separate installed visible pkg-mgr root. It must
+contain `desktop-evidence/origins.json`, `desktop-evidence/payloads.json`
+and `stage`. Use the retained `process_stage` and independently approved
+manifest and payload SHA-256 values as `manifest_sha` and `payload_sha`.
+Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-visible-stage \
+    --candidate "$process_stage" --stage-root "$stage_root" \
+    --manifest-sha256 "$manifest_sha" --payload-sha256 "$payload_sha"
+```
+
+The v2 report checks the process pair and every selected staged member,
+including notices. It requires the v1 launch input under `aether-desktop`
+at `/usr/local/share/fvwm3/aether-visible-manager.argv` with mode `0644`.
+The earlier 128-file stage lacks this input and fails the current check.
+The six executable roles are Xvfb, fvwm3, FvwmMFL,
+go-command-client, aether-display and aether-terminal. The visible
+session launches the terminal twice. A successful report has
+`qualified: false`. This inspection does not qualify a guest, endpoint
+behavior or Zsh.
+
+### Verify the visible manager launch
+
+The Desktop-owned `tools/maintenance/aether-visible-manager.argv` is the
+118-byte v1 launch input. It is inert ASCII with seven LF-terminated lines.
+Each line is one literal argument. Do not parse it as a shell command. The
+v1 SHA-256 is recorded in `aether_package.py`.
+
+```text
+/usr/local/bin/fvwm3
+-d
+:0
+-c
+ModulePath /usr/local/libexec/fvwm3/1.1.6
+-c
+Style * TileCascadePlacement, ClickToFocus
+```
+
+This input is for the visible session. FVWM starts one FvwmMFL from
+`SetRCDefaults`, so the arguments do not add another module launch. The
+headless launch retains its existing arguments. The
+[compact Linux regression](../../dev-docs/verification/PORT-01-TERMINALS-2026-12-24.md#compact-placement-regression)
+records the placement and focus results and their limits.
+
+Set `record` to a private, stationary 512-byte sys-init
+`launch.queryArguments` dump. Run from the Desktop source root.
+
+```sh
+python3 -B tools/maintenance/aether_package.py verify-visible-argv \
+    --record "$record"
+```
+
+The check compares the complete packed record with the v1 arguments and the
+environment values `DISPLAY=:0`, `FVWM_USERDIR=/tmp/f` and
+`FVWMMFL_SOCKET_PATH=/tmp/f`. It checks counts, offsets, terminators and
+zero padding. Success prints a JSON report with `qualified: false` and
+the argument-file and record digests. Failure prints a diagnostic and no
+report. Check the record and the pinned argument file before retrying.
+This check does not run the manager or qualify an installed guest session.
+
+### Terminal source for the visible selection
+
+The [terminal sources](../../aether/terminal) and their BSD license came
+from Aether commit `5e75e06936dfed49740eef7de61d9e873def11ba` under
+`userland/experiments/x11` and the repository root respectively.
+Desktop maintains the XCB frontend, font, terminal state and state test.
+Origins builds the terminal against Aether's descriptor and PTY interfaces.
+The selected executable at Desktop `2e33218b5` still shows fragments of
+Zsh's bracketed-paste controls in the compact lab. The
+[renderer correction](../../dev-docs/verification/PORT-01-TERMINALS-2026-12-24.md#bracketed-paste-display-follow-up)
+is a separate source revision. Keep the selected executable and its
+original source pin together until Origins selects a replacement.
+
+## Aether handoff
+
+Cam owns [Go on Aether #411](https://github.com/gonz0w/Aether/issues/411)
+and [X.Org on Aether #247](https://github.com/gonz0w/Aether/issues/247).
+The first headless probe under [Aether #417](https://github.com/gonz0w/Aether/issues/417)
+uses `fvwm3`, `FvwmMFL` and the Go `FvwmCommand`; the window manager starts the
+module. This is a first probe, not a minimum package or a claim of Aether test
+readiness. [Aether #246](https://github.com/gonz0w/Aether/issues/246) owns the
+full package and installed session.
+
+To repeat the command probe against a trusted Linux development build with
+Xvfb, use the staged binaries from above and a fresh evidence directory.
+This separate test executes programs. The inspector does not.
+
+```sh
+prefix="$PWD/stage/usr/local"
+python3 -B tests/live_x/command_client_live.py \
+    --fvwm "$prefix/bin/fvwm3" \
+    --mfl "$prefix/libexec/fvwm3/$(cat .current-version)/FvwmMFL" \
+    --command "$prefix/bin/FvwmCommand" --artifacts-dir "$PWD/probe"
+```
+
+The fixture sets the module path, starts FvwmMFL through the window
+manager and verifies a correlated, read-only topology query. Check
+`probe/results.json` and the exit status. It does not exercise the full
+configured login session or Aether seat permissions.
+
+### Check two graphical Zsh sessions on Linux
+
+Use a private Linux development installation with Xvfb, XTEST, xterm,
+Zsh, `tee`, procfs and the X11 test dependencies. Build FVWM with an
+absolute prefix for this test. Install FvwmMFL in the compiled module
+directory under that prefix. The default module starts before the
+command-line `ModulePath` setting, so a relocated stage alone is
+insufficient. Run from the Desktop source root with a fresh output
+directory and set `prefix` to the configured installation prefix.
+
+```sh
+timeout 75 python3 -B tests/live_x/aether_terminal_live.py \
+    --fvwm "$prefix/bin/fvwm3" \
+    --mfl "$prefix/libexec/fvwm3/$(cat .current-version)/FvwmMFL" \
+    --zsh "$(command -v zsh)" --artifacts-dir "$PWD/terminal-check"
+```
+
+The default display is 1280×800. For the installed Xvfb test geometry,
+repeat with `--compact` and a different output directory. That test
+stacks the windows on a 320×240 display. Both use built-in X fonts.
+Check `evidence.json` for a pass and `terminals.xwd` for two complete
+frames. Compare the two managed IDs with the `window_name` events in
+`window-events.jsonl` for
+`Aether Terminal` and `Aether Terminal 2`. A repeated title update for
+one window cannot establish the second session. Verify input in both
+shells and continued use of the survivor after the first shell exits.
+If startup fails, check the module path and X server log before running
+again. This test uses Linux PTYs and xterm. Aether still needs its own
+terminal, display and input owners, installed Zsh and serial recovery.
+
+### Development image boundary
+
+The Aether development image's [AETC0003 ALP1 description](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/sys-init/docs/DEVELOPMENT-IMAGE.md)
+describes a single program, not a multi-file package. The
+[offline base profile](https://github.com/gonz0w/Aether/blob/eafeabe2442e383edbbd99b1989e0d2c5dcbf0b2/pkg-mgr/docs/OFFLINE-BASE.md)
+is closed; package and session integration remain with their owners.

@@ -281,20 +281,10 @@ int ewmh_WMDesktop(
 			execute_function_override_window(
 				NULL, NULL, "Stick on", NULL, 0, fw);
 		}
-		else if (d <= INT_MAX)
+		else if (fvwm_ewmh_desktop_index(ev->xclient.data.l[0],
+			fw->m->ewmhc.CurrentNumberOfDesktops))
 		{
-			struct monitor *m = fw->m;
-			unsigned count;
-
-			/* Validate before clearing stickiness or moving the client. */
-			if (!fvwm_ewmh_desktop_count(m->ewmhc.NumberOfDesktops,
-				m->virtual_scr.CurrentDesk, (int)d,
-				m->ewmhc.MaxDesktops, XMaxRequestSize(dpy), &count)
-			    || d >= count)
-			{
-				fvwm_debug(__func__, "unpublishable desktop %lu", d);
-				return 0;
-			}
+			/* Only a listed destination can clear stickiness. */
 			if (IS_STICKY_ACROSS_PAGES(fw) ||
 			    IS_STICKY_ACROSS_DESKS(fw))
 			{

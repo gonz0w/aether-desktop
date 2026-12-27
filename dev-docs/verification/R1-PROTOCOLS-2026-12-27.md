@@ -366,6 +366,25 @@ changes, group and transient placement, implicit growth, pointer-driven
 move and resize, other remaining advertised properties and installed
 Aether qualification remain open.
 
+## Listed desktops under #18
+
+Cam chose listed desktops only for ordinary window requests. This
+supersedes the pending decision in the #655 observations below. The
+live handler now uses the same index check as initial placement before
+changing stickiness. Neither path requests growth for an ordinary ID.
+
+On Linux arm64 Xvfb the eight placement cases passed. With IDs 0–300
+listed, the initial request for 301 stayed on 0. Eight ordered changes
+also passed. Moving from 1 to 301 retained 1 and the count of 301.
+The same refusal retained the all-desktops value. A separate count
+request published 302 desktops, after which moving to 301 succeeded.
+Returning to 0 allowed the count to shrink. Both existing sticky
+sentinels still passed. The fvwm3 manual rendered without diagnostics.
+
+Manager SHA-256 `61c53db149482aa065afbec6950c23ab6d25b015d3f86048f91f380ff0104056`.
+Inventory SHA-256 `d037f42c6bcaa8b14fc5f76c9b4d5447a15b246134d65a9d4cd8b6c08834c71b`.
+One virtual screen only.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

@@ -24,6 +24,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Listed desktops, December 27.** Cam resolved the #655 question.
+An app opening or moving a window can select only a desktop already
+listed on the destination monitor. A user should never see the list
+grow as a side effect. Keep both all-desktops values, separate pager
+count requests and explicit FVWM commands. Desktop lead owns #16 and
+#18 on `codex/18-listed-desktops` from bfe9eba57. Reuse #655's
+ID 301 failure, verify no movement or loss of stickiness, then add
+a desktop separately and move there. Compare the installed help
+source with that flow and render it. One focused correction, local
+checks and independent review. Use /private/tmp/r02-listed for this
+and the following related requests, 128 MiB host retained by the lead
+through review and evidence export. One offline Linux lab, two CPUs,
+3 GiB RAM and 4 GiB scratch, removed at 20 minutes. Preserve failures.
+No new configuration or installed qualification claim.
+
+[Listed desktop verification](verification/R1-PROTOCOLS-2026-12-27.md#listed-desktops-under-18)
+passed eight placement cases and eight ordered changes. This resolves
+the pending growth question in earlier entries. Continue with move,
+resize and stacking under #18. Keep installed acceptance open.
+
 **Shared W03 checkpoint.** Desktop lead owns #16 and #18 on
 `codex/18-request-checkpoint` from 2d93a3655 after #652 through
 #655. Run one Linux arm64 Xvfb group with the r02-requests binaries

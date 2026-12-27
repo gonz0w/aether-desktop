@@ -470,6 +470,14 @@ other.
 
 == INITIALIZATION
 
+The opt-in personal Slate development profile on Aether reads
+`/home/fvwm/config` after the stock Slate configuration. From serial Zsh,
+the user can write this file with trusted FVWM commands to customize the
+next desktop launch. The profile reads one startup snapshot of up to 4095
+bytes, with no NUL bytes. An absent or empty file leaves the stock Slate
+configuration in place. The FvwmMFL socket directory is not a configuration
+location.
+
 During initialization, fvwm searches for a configuration file which
 describes key and button bindings, and many other things. The format of
 these files is described later. Fvwm first searches for configuration

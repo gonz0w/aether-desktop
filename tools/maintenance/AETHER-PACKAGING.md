@@ -701,6 +701,28 @@ Stage verification checks the manager bytes, installed fragment and
 argument data. Record verification compares all 512 bytes exported by
 sys-init. Neither command executes the guest.
 
+### Personal configuration on Aether
+
+For the personal profile add `--personal-config` to the manager build
+with `--slate --process-sources`. Use Aether's
+`installed-visible-personal.json` receipt. The Origins manifest and
+nine arguments stay the same. Run both Slate checks above with the new
+payload digest. Older managers and the headless profile stay separate.
+
+From serial Zsh, before starting the next desktop session, a user with
+no existing config can try the following command. Redirection replaces
+any existing rules, so save those first.
+
+```sh
+print -r -- 'Colorset 2 fg #e5edf0, bg #883366' > /home/fvwm/config
+```
+
+The user owns this directory. The manager can only read a startup
+snapshot of this one file. Missing or empty input leaves Slate in place.
+Use at most 4,095 bytes without NULs. Only use trusted configuration
+because FVWM interprets it as commands. Restart the session to refresh
+the snapshot. The socket directory never supplies personal rules.
+
 ### Terminal source for the visible selection
 
 The [terminal sources](../../aether/terminal) and their BSD license came

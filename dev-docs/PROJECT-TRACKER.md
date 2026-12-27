@@ -24,6 +24,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Personal Slate configuration.** Cam authorized FVWM read-only access
+to a dedicated user configuration directory. Desktop lead owns #541
+under #52 and Aether #246 on `codex/541-personal-slate` from 9a0cacea3
+and public Aether `codex/246-fvwm-config` from da64b07. Load the user's
+`/home/fvwm/config` after Slate on visible startup. Confine lookup to
+the home owner, pass only bounded immutable bytes to the manager and
+keep the socket directory, module, earlier profiles and headless
+launch separate. Check absence, rejection, overrides, controls, fresh
+session state, package and launch identity, independent review and
+installed guest evidence before closure. No panel or release change.
+Lead owns /private/tmp/config541 through review and evidence export,
+2 GiB per checkout and 8 GiB for fresh guest artifacts. Preserve the
+prior pair. Use one offline Linux lab (2 CPUs, 3 GiB RAM, 4 GiB
+scratch) for the focused control tests. Each native trial needs a
+separate reviewed proposal, bindings, stop and cleanup checks.
+
 **Installed Slate checkpoint.** [Two terminals on Aether](verification/SLATE-AETHER-2026-12-27.md)
 passed under #52 and #541. Keep the tested inputs frozen. The next
 installed checks cover title buttons, trusted personal overrides and

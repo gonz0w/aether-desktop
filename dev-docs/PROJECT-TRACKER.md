@@ -50,7 +50,7 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
-| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Completed #182. Keep [#46](decisions/R1-SVG-RENDERER-2026-12-13.md) in validation. #70 and #72 complete. Final profile and cost checks stay under #29/#226 with #5/#79. |
+| R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Completed #182 and [#46](decisions/R1-SVG-RENDERER-2026-12-13.md). #70 and #72 complete. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
@@ -79,6 +79,26 @@ without automatically running every OS; preserve full milestone/release coverage
 Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
+
+## LIB-04 — SVG comparison closeout
+
+Desktop lead owns [#46](https://github.com/gonz0w/aether-desktop/issues/46)
+on #617. Compare the frozen Linux AMD64 worker and isolated LunaSVG
+sample for fidelity, refusal, timing, memory and complete versus
+incremental dependency costs. Reconcile #226 and review the signed
+evidence separately. Keep the renderer decision, #52 inputs and
+SVG-off evidence. Exclude migration, BSD, OS edits and guest runs.
+
+Lead owns builddir/svg46 (128 MiB through review, 664 GiB free),
+desktop46-fetch for package downloads and desktop46-build for offline
+execution (two CPUs, 3 GiB RAM, 5 GiB temporary files, 60 minutes).
+Retire containers after verified export. One comparison and separate
+memory controls, up to two diagnosed fixture corrections. Stop on a
+repeated unexplained failure.
+
+[AMD64 results](verification/VERIFICATION-2026-12-27-SVG-AMD64.md) complete #46.
+Each renderer reproduced its ARM64 outcomes. Keep librsvg/Cairo.
+The modeled library costs exclude installed Aether qualification (#226).
 
 ## BUILD-EVAL-01 — Linux AMD64 finishing comparison
 
@@ -2994,10 +3014,10 @@ Partial work on several issues does not select concurrent batches.
 
 | Window | Open issues in order | Next outcome |
 | --- | --- | --- |
-| Early evaluations | See finishing checks | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
+| Early evaluations | #182 and #46 complete | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
 | Session and clipboard | #225, #74, #71, #62, #77 | Reuse typed operations and session work. Retain the #22 transfer and #63 content results. Qualify real locker readiness, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #75, #216, #18, #19, #224 | Finish Lua, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
-| Finishing checks | #46, #54, #222 | Finish the renderer cost comparison. Reuse shaping passes. Linux AMD64 and both OpenBSD architectures remain for text. Physical docking stays outstanding. |
+| Finishing checks | #54, #222 | Reuse shaping passes. Linux AMD64 remains for text. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
@@ -3949,7 +3969,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | BOX-01 | P2 / queued | #41 defines minimal Aether capability grants per worker mode, with denial, revocation and cleanup tests. |
 | LIB-05 | Done / PR207 | PR144 removes unused xkbcommon. M3.4 completes actual target/dependency/interpreter-floor inventory, separating declared/exercised minima and unqualified legacy guards. Xt/Xtrans headers and real Xlib/libevent/Xft remain. #47 closed completed; M4/M6/M7 retirements remain separate. [Floors](verification/DEPENDENCY-FLOORS-2026-10-25.md), [combined report](verification/VERIFICATION-2026-10-25-M3-CLOSURE.md). |
 | LINK-01 | Done / PR207 | Production ownership merged in PR204–206. M3.4 validates default/reduced on six targets, both Linux Clang profiles and cairo-svg, full offline installs/staged identities, affected X and static archive/transitive/package-license-size records. No all-static ELF, package removal or speed claim. #184/#49 closed completed. [Report](verification/VERIFICATION-2026-10-25-M3-CLOSURE.md). |
-| LIB-04 | P2 / #46 in validation | Reuse [#183 consolidation](verification/VERIFICATION-2026-10-25-M4-SVG.md). The [Linux](verification/VERIFICATION-2026-12-13-SVG-COMPARISON.md) and [BSD](verification/VERIFICATION-2026-12-13-SVG-BSD.md) ARM64 comparisons support [Cam's decision](decisions/R1-SVG-RENDERER-2026-12-13.md) to retain librsvg/Cairo and defer LunaSVG. Only cost validation remains. |
+| LIB-04 | P2 / #46 complete | Reuse [#183 consolidation](verification/VERIFICATION-2026-10-25-M4-SVG.md). The [Linux](verification/VERIFICATION-2026-12-13-SVG-COMPARISON.md) and [BSD](verification/VERIFICATION-2026-12-13-SVG-BSD.md) ARM64 comparisons support [Cam's decision](decisions/R1-SVG-RENDERER-2026-12-13.md) to retain librsvg/Cairo and defer LunaSVG. [Linux AMD64 costs and checks](verification/VERIFICATION-2026-12-27-SVG-AMD64.md) complete the comparison. |
 | LIB-06 | Done; retain cJSON/defer integration, PR332 | Retain patched cJSON for R1; defer yyjson integration with finite later conditions. Six comparison profiles and actual MFL/status component evidence are retained. Compare cJSON and yyjson on actual bounded serialization, numeric/UTF-8/failure behavior, memory, latency, maintenance and pinned/transitive licenses. Record adopt/defer/reject; no automatic replacement. See [dependency decision](decisions/DEPENDENCY-SIMPLIFICATION-2026-10-23.md) and the [shared six-target comparison](decisions/LIBRARY-EVALUATIONS-2026-10-25.md). |
 | COMPAT-02 | P2 / full Perl retirement approved; Later #180 and #179/#50 handoffs; implementation queued | User explicitly requests Perl out of the future runtime install, superseding optional default-preserving packaging. Inventory and retire FvwmPerl/perllib/Perl-only tooling with precise compatibility/migration notices, updated install/manifests/references and qualified Go utility/Lua selected-use-case handoffs. No transparent translation of arbitrary Perl or deletion of user configs; preserve unrelated FVWM/Script configuration and update native producers/consumers together. Stage 5 retirement gate; see [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |
 | UTIL-01 | P2 / utility-family port milestone locally qualified | [Xlock checkpoint](verification/VERIFICATION-2026-10-12-XLOCK-PORT.md), [directory checkpoint](verification/VERIFICATION-2026-10-12-DIRECTORY-PORT.md) and [converter checkpoint](verification/VERIFICATION-2026-10-12-CONVERTER-PORT.md) install Go when enabled and retain disabled-Go Perl. The converter preserves ordinary heuristic bytes with finite input/reference work and atomic private outputs. [Consumer classification](verification/RECONCILIATION-2026-10-12-UTILITY-CONSUMERS.md) separates the installed Script FIFO example, development cursor generator, optional status recipes and full XDG provider/frontend. The [Script example checkpoint](verification/VERIFICATION-2026-10-12-SCRIPT-COM-PORT.md) qualifies stdlib Go/paired selection, bounded owned FIFOs, staged and actual native widget checks. Copied explicit Perl invocations remain usable. The [full XDG provider/frontend fixture checkpoint](verification/VERIFICATION-2026-10-12-XDG-FIXTURES.md) now passes across six targets; its [inactive input-policy foundation](verification/VERIFICATION-2026-10-12-XDG-POLICY.md) is qualified at `d33f`, with [discovery/preference policy](verification/VERIFICATION-2026-10-12-XDG-DISCOVERY.md) qualified at `9337` and [ordered allocation](verification/VERIFICATION-2026-10-12-XDG-ALLOCATION.md) at `be8e`; the [full coordinated Go provider/native Form port](verification/VERIFICATION-2026-10-12-XDG-PORT.md) is now locally qualified and adopted at `04c1`. COMPAT-02 retirement remains a separate stage5 gate. This supersedes earlier Python port recommendations. Preserve applicable configured behavior. See [runtime scope](decisions/RUNTIME-GO-LUA-2026-10-06.md). |

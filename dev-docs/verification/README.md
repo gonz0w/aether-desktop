@@ -1,5 +1,7 @@
 # Verification reports
 
+- [SVG rendering on Linux AMD64](VERIFICATION-2026-12-27-SVG-AMD64.md) compares frames, resource use and library costs.
+
 - [Linux AMD64 builds](VERIFICATION-2026-12-27-BUILD-AMD64.md) compares Meson with two isolated samples and checks the pinned Aether handoff.
 
 - [Workspace effects](EFFECTS-2026-12-27.md) compares five Linux profiles and compositor exit recovery.

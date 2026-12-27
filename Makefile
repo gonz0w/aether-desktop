@@ -2,7 +2,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
 # Developer entry points; production builds remain Meson / ./build.
-.PHONY: check lint test verify hooks test-aether test-build test-metadata
+.PHONY: check lint test verify hooks test-aether test-build test-metadata test-source
 
 check:
 	python3 tools/maintenance/check_repo.py
@@ -22,6 +22,9 @@ test-build:
 
 test-metadata:
 	python3 -B tools/temper/run_retained.py maintenance_metadata -- python3 tools/maintenance/tests/test_metadata.py -v
+
+test-source:
+	python3 -B tools/temper/run_retained.py maintenance_source -- python3 tools/maintenance/tests/test_source.py -v
 
 test:
 	python3 -B tools/temper/run_retained.py maintenance -- python3 -m unittest discover -s tools/maintenance/tests -v

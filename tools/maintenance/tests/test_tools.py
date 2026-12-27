@@ -8,10 +8,8 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -21,7 +19,6 @@ import build
 from common import ROOT, fresh_output, source_file
 import docs
 import generate
-import source
 import translations
 
 
@@ -364,74 +361,6 @@ exit 2
                 translations.maintain(ROOT, self.root / 'po', 'build', 'fr')
         self.assertFalse((self.root / 'po').exists())
         self.assertEqual(hashlib.sha256(po.read_bytes()).hexdigest(), digest)
-
-    def git_fixture(self):
-        subprocess.run(['git', 'init', '-q', str(self.root)], check=True)
-        (self.root / 'source name.c').write_text('source\n')
-        (self.root / 'source name.c').chmod(0o755)
-        (self.root / '.current-version').write_text('test\n')
-        (self.root / 'dev-docs').mkdir()
-        (self.root / 'dev-docs/evidence').write_text('keep\n')
-        (self.root / 'link').symlink_to('source name.c')
-        subprocess.run(['git', '-C', str(self.root), 'add', '.'], check=True)
-        subprocess.run(['git', '-C', str(self.root), '-c', 'user.name=Fixture',
-                        '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'fixture'], check=True)
-
-    def test_inventory_handles_spaces_links_and_deleted_files(self):
-        self.git_fixture()
-        (self.root / 'source name.c').unlink()
-        (self.root / 'new file').write_text('new')
-        files = {item['path']: item for item in source.inventory(self.root, True)['files']}
-        self.assertEqual(files['source name.c']['state'], 'deleted')
-        self.assertEqual(files['link']['kind'], 'symlink')
-        self.assertIn('new file', files)
-
-    def test_archive_is_deterministic_does_not_delete_and_refuses_dirty(self):
-        self.git_fixture()
-        # Output outside the fixture keeps it clean between archive calls.
-        with tempfile.TemporaryDirectory() as out:
-            for name, mask in (('first', '0002'), ('second', '0077')):
-                subprocess.run(['git', '-C', str(self.root), 'config', 'tar.umask', mask], check=True)
-                source.archive(self.root, Path(out) / name)
-            first = Path(out) / 'first/source.tar.gz'
-            self.assertEqual(first.read_bytes(), (Path(out) / 'second/source.tar.gz').read_bytes())
-            with tarfile.open(first) as archive:
-                self.assertIn('.current-version', archive.getnames())
-                self.assertIn('source name.c', archive.getnames())
-                self.assertEqual(archive.getmember('source name.c').mode, 0o755)
-                self.assertNotIn('dev-docs/evidence', archive.getnames())
-            self.assertTrue((self.root / 'dev-docs/evidence').is_file())
-            (self.root / 'new file').touch()
-            with self.assertRaises(ValueError):
-                source.archive(self.root, Path(out) / 'dirty')
-
-    def test_dependency_and_workflow_inventory_records_sources_without_a_security_verdict(self):
-        (self.root / 'libs').mkdir()
-        (self.root / 'libs/cJSON.h').write_text(
-            '#define CJSON_VERSION_MAJOR 2\n#define CJSON_VERSION_MINOR 0\n#define CJSON_VERSION_PATCH 1\n')
-        (self.root / 'bin/FvwmPrompt').mkdir(parents=True)
-        (self.root / 'bin/FvwmPrompt/go.mod').write_text(
-            'module fixture\ngo 1.21\nrequire golang.org/x/text v0.9.0\n')
-        (self.root / '.github/workflows').mkdir(parents=True)
-        (self.root / '.github/workflows/fixture.yml').write_text(
-            'steps:\n  - uses: actions/checkout@v5\n  - uses: owner/action@' + 'a' * 40 + '\n')
-        report = source.maintenance_metadata(self.root)
-        self.assertEqual(report['vendored']['cJSON'], '2.0.1')
-        self.assertEqual(report['vendored']['go_modules']['golang.org/x/text'], 'v0.9.0')
-        self.assertEqual([item['full_commit_pin'] for item in report['workflow_references']], [False, True])
-        for reference in report['workflow_references']:
-            self.assertGreater(reference['line'], 0)
-            self.assertIn('Text reference only', reference['note'])
-
-    def test_archive_rejects_traversal_and_unsafe_symlinks(self):
-        for name in ('../escape', '/absolute'):
-            with self.assertRaises(ValueError):
-                source.safe_member(tarfile.TarInfo(name))
-        link = tarfile.TarInfo('safe/link')
-        link.type = tarfile.SYMTYPE
-        link.linkname = '../../escape'
-        with self.assertRaises(ValueError):
-            source.safe_member(link)
 
 
 if __name__ == '__main__':

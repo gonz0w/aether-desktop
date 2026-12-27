@@ -1026,6 +1026,40 @@ def run(options):
                         time.monotonic()+5, process=core)
                 evidence['visible_icon_name'] = property_value(
                     windows[0], icon, 'UTF8_STRING', 8).decode()
+                icon_hint = atom('_NET_WM_ICON_NAME')
+                x.XDeleteProperty(d, windows[0], icon_hint)
+                wait_for_predicate('removed visible icon name', lambda:
+                    property_value(windows[0], icon, 'UTF8_STRING', 8,
+                        optional=True) is None,
+                    time.monotonic()+5, process=core)
+                def expect_icon(value):
+                    def matches():
+                        report = window_snapshot(connection, windows[0])
+                        return report['icon_name']['name'] == value
+                    wait_for_predicate('icon name ' + value, matches,
+                        time.monotonic()+5, process=core)
+
+                expect_icon('FVWM transition probe')
+                x.XStoreName(d, windows[0], b'new title')
+                x.XSync(d, 0)
+                expect_icon('new title')
+                # An explicit icon name can equal the inherited title.
+                x.XChangeProperty(d, windows[0], icon_hint, atom('UTF8_STRING'),
+                    8, 0, b'new title', 9)
+                wait_for_predicate('explicit inherited text', lambda:
+                    property_value(windows[0], icon, 'UTF8_STRING', 8,
+                        optional=True) == b'label-new title',
+                    time.monotonic()+5, process=core)
+                x.XStoreName(d, windows[0], b'FVWM transition probe')
+                x.XChangeProperty(d, windows[0], atom('WM_ICON_NAME'),
+                    atom('STRING'), 8, 0, b'legacy', 6)
+                x.XSync(d, 0)
+                expect_icon('new title')
+                x.XDeleteProperty(d, windows[0], icon_hint)
+                x.XSync(d, 0)
+                expect_icon('legacy')
+                evidence['icon_fallback'] = ['FVWM transition probe',
+                    'new title', 'legacy']
             wait_for_predicate('mapping order publication', lambda:
                 property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32) == windows,
                 time.monotonic()+5, process=core)

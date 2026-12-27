@@ -80,6 +80,27 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — Linux AMD64 shaping checks
+
+Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)
+on #618. Replay the retained PangoXft probe, 18 cases, eight edits,
+three Xvfb scenes, five samples and package/ELF accounting against
+native Form. Require visual inspection, receipt checks and separate
+signed-head review. Exclude adoption, production edits, BSD and OS runs.
+
+Lead owns builddir/text54 (128 MiB through review, 675 GiB free),
+desktop54-build (offline AMD64, 2 CPUs, 3 GiB RAM, 5 GiB scratch,
+60 minutes) and a separate dependency fetch container if needed.
+Retire containers after verified export. One checkpoint and at most
+two diagnosed corrections per fixture. Stop on repeated unexplained
+failure.
+
+[Linux AMD64 verification](verification/SHAPING-AMD64-2026-12-27.md) passed three
+Xvfb scenes, eight edit oracles per scene, five samples and the
+specified dependency checks. Single-font glyph gaps and clipped
+long rows remain visible. Keep #54 open for adoption, real controls,
+fallback and installed input. No new OS dependency.
+
 ## LIB-04 — SVG comparison closeout
 
 Desktop lead owns [#46](https://github.com/gonz0w/aether-desktop/issues/46)
@@ -3017,7 +3038,7 @@ Partial work on several issues does not select concurrent batches.
 | Early evaluations | #182 and #46 complete | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
 | Session and clipboard | #225, #74, #71, #62, #77 | Reuse typed operations and session work. Retain the #22 transfer and #63 content results. Qualify real locker readiness, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #75, #216, #18, #19, #224 | Finish Lua, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
-| Finishing checks | #54, #222 | Reuse shaping passes. Linux AMD64 remains for text. Physical docking stays outstanding. |
+| Finishing checks | #54, #222 | Reuse the [Linux AMD64 checks](verification/SHAPING-AMD64-2026-12-27.md). Qualify production text, fallback and input. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |
@@ -4008,7 +4029,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | EWMH-01 | P1 / [fullscreen and protocol checks on Linux](verification/EWMH-FULLSCREEN-2026-12-27.md), installed open | Reconcile ICCCM 2.0/EWMH 1.5 implementation, advertised atoms and independent-client evidence. Classify required vs optional hints, then implement bounded agreed gaps such as partial struts/multi-monitor fullscreen and protocol responsiveness with MONITOR/INPUT/DRAW/DATA owners. No speculative defect claim or parallel geometry authority. The [stage3 audit](verification/RECONCILIATION-2026-10-12-STAGE3.md) independently checks63 advertised atoms, identity/client order/extents and records the reproduced initial empty-work-area gap. The [fixed requirement register](verification/STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md), R01–R12/W01–W12, now separates exact historical checks from unqualified semantics and defines desktop/viewport/work-area acceptance. The bounded [desktop-publication checkpoint](verification/VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) qualifies pager admission, count adoption/refusal and matching dependent arrays. Reserved-edge/dock geometry, multi-monitor root authority and broader clauses remain open; stage5 follows interaction/publication contracts. |
 | SELECTION-01 | P1 / adopted R1 roles qualified | [S01–S16](verification/SELECTION-2026-12-14-ROLES.md) and [source-bound transfer results](verification/VERIFICATION-2026-12-14-SELECTION.md) cover the core, Script, Form, file-only clipboard/XDND and configured capture. S15 is conditional under #62. File actions remain with #65/#67/#68. Release and hardware gates remain separate. |
 | XDG-01 | Done / #56 closed by merged PR301; all four frozen criteria qualified | Exact adopted Desktop Entry Exec/field-code parsing, lookup/visibility/localization/actions, startup notification, base-directory rules, MIME application roles and inherited icon lookup. Reuse launcher/UTIL/PROC/parser contracts and existing providers; preserve legacy FVWM paths. Native independent fixtures, safe literal arguments, absent providers and installed-platform acceptance. Stage 5 after underlying parser/process work; autostart remains SESSION-01-owned. |
-| TEXT-01 | In progress / grapheme and IME subsets qualified; retained shaping candidate qualified, production adoption open | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
+| TEXT-01 | In progress / grapheme and IME subsets qualified; retained shaping candidate checked on [Linux AMD64](verification/SHAPING-AMD64-2026-12-27.md), production adoption open | Define Unicode data/version, grapheme editing, bidi/shaping/font fallback and XIM/IME composition for FVWM-owned controls. Audit existing locale/font helpers first; preserve legacy encodings and client pixels. Coordinate SCRIPT-01/I18N-01, review any dependency contract explicitly, and test real composed input plus pure boundaries. Stage 5 before dependent desktop primitives. |
 | SETTINGS-01 | P2 / complete; closed on merged PR319 | Publish supported CFG-01 preferences through native XSETTINGS/X resources and, when enabled, the selected settings portal path. Single ownership, typed bounded updates, serials, restart and actual toolkit/browser observations; do not claim every toolkit obeys every key. Native bridge in stage 6 after CFG/session contracts; optional bridge in stage 7 with SESSION-02. GTK/Qt theme creation remains deferred. |
 | A11Y-01 | Done / #57 closed by merged PR422 | Apply [native accessibility guidance](THEME-STANDARDS.md): complete keyboard paths and visible focus with BUTTON-01/02; define accessible names/roles/states/actions/events for selected FVWM UI and optional AT-SPI profiles. Real keyboard and assistive-client evidence, focus return, scaling and unavailable-service tests. The [completion checkpoint](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md) maps all five frozen criteria to selected native keyboard/assistive consumer evidence, supported profiles, stale/scale/absence checks and inspected themes. Optional profile exclusions and physical/release gates remain explicit. No new mandatory GUI toolkit. |
 | THEME-01 | P2 / SVG artwork adopted; focused native Linux review passed | Apply [THEME-STANDARDS.md](THEME-STANDARDS.md) to all shipped palettes/modes/states, bootstrap/assets, density/targets, opacity, enlarged text and keyboard paths. Keep Slate layout/local overrides; record numeric contrast separately from native visual/interaction evidence. Earlier focused text/disabled-role review is preserved in the [standards report](verification/VERIFICATION-2026-10-06-STANDARDS-THEME.md). The user-approved richer SVG artwork replaces 377 geometric PNG assets, with PNG retained for screenshots and existing raster inputs. Native Linux ARM64 passes 51 policy checks, the full desktop/two-monitor gate, 377 worker render/install comparisons, 12 scale renders and 48 meaningful-glyph contrast pairs; SVG/PNG-disabled Session fallback also passes. See the [SVG theme report](verification/VERIFICATION-2026-10-06-SLATE-SVG.md) and [decision](decisions/THEME-SVG-ARTWORK-2026-10-06.md). Six-target/enlarged-text/physical-display/assistive/native-CI qualification remains pending; asynchronous core image activation stays IMAGE-01-owned. Full theme acceptance before RELEASE-01. |

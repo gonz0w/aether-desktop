@@ -17,7 +17,7 @@ import tempfile
 import aether_c_deps as deps
 import aether_process as process
 from aether_clients import verify_overlay
-from aether_package import OPTIONS, plan
+from aether_package import OPTIONS, plan, visible_decorations
 from common import ROOT, fresh_output
 from source import file_identity
 
@@ -55,7 +55,7 @@ def extract_runtime(archive, support, notice):
         raise ValueError('missing compiler-rt inputs')
 
 
-def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False):
+def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False):
     support = work / 'support'
     stage = sdk / 'stage'
     # SDK first even on a case-insensitive host where the source directory
@@ -73,6 +73,13 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_dia
     if extra:
         flags += ['-DAETHER_DESKTOP_IPC',
                   '-I' + str(support / 'process' / process.SERVICE)]
+        if slate:
+            fragment = visible_decorations()
+            header = support / 'process/aether_slate.h'
+            data = ','.join(map(str, fragment['config'].encode('ascii')))
+            header.write_text(f'#define AETHER_SLATE_PATH "{fragment["path"]}"\n'
+                              f'static const unsigned char aether_slate[] = {{{data}}};\n')
+            flags += ['-DAETHER_SLATE', '-I' + str(header.parent)]
         if startup_diagnostics:
             flags.append('-DAETHER_STARTUP_DIAGNOSTICS')
     (support / 'config.h').write_text('/* Standalone TLS word only. */\n')
@@ -128,7 +135,9 @@ debug = false
 
 
 def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
-          startup_diagnostics=False):
+          startup_diagnostics=False, slate=False):
+    if slate and not process_sources:
+        raise ValueError('--slate requires --process-sources')
     if startup_diagnostics and not process_sources:
         raise ValueError('--startup-diagnostics requires --process-sources')
     tools = deps.sdk_tools(sdk)
@@ -157,7 +166,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
     extra = (process.compile_client(process_sources, support, sdk, tools, run)
              if process_sources else [])
     cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra,
-                       startup_diagnostics=startup_diagnostics)
+                       startup_diagnostics=startup_diagnostics, slate=slate)
     options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
                'freetype', 'xrender', 'xfixes', 'xcursor']
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
@@ -179,6 +188,10 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                            '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
                            '__wrap_read', '__wrap_write', '__wrap_close'})
             if target == 'fvwm3':
+                if slate:
+                    needed.add('fmemopen')
+                    if visible_decorations()['config'].encode('ascii') not in binary.read_bytes():
+                        raise ValueError('missing embedded Slate rules')
                 needed.update({'__wrap_stat', '__wrap_socketpair', 'CMD_SetEnv',
                                'CMD_Send_Reply', '__wrap_connect', 'waitpid',
                                '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
@@ -205,6 +218,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
         files[path] = dict(mode=mode, **file_identity(dest))
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.CLIENT} if process_sources else {}),
+            **({'slate_sha256': visible_decorations()['sha256']} if slate else {}),
             **({'startup_diagnostics': True} if startup_diagnostics else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),
@@ -218,9 +232,12 @@ def main():
         parser.add_argument('--' + option, required=True, type=Path)
     parser.add_argument('--process-sources', type=Path,
                         help='opt in to the pinned Aether desktop process client')
+    parser.add_argument('--slate', action='store_true', help='embed reviewed visible decorations')
     parser.add_argument('--startup-diagnostics', action='store_true',
                         help='distinguish process manager startup failures by exit status')
     args = parser.parse_args()
+    if args.slate and not args.process_sources:
+        parser.error('--slate requires --process-sources')
     if args.startup_diagnostics and not args.process_sources:
         parser.error('--startup-diagnostics requires --process-sources')
     try:
@@ -231,6 +248,7 @@ def main():
         if args.process_sources:
             selected['process_sources'] = args.process_sources.resolve()
             protected.append(selected['process_sources'])
+            selected['slate'] = args.slate
             selected['startup_diagnostics'] = args.startup_diagnostics
         if any(args.output.resolve().is_relative_to(p) for p in protected):
             raise ValueError('keep output outside the SDK, clients and runtime')

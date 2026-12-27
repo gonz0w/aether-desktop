@@ -58,6 +58,18 @@ class VisibleArguments(unittest.TestCase):
         return ['aether_package.py', 'verify-visible-argv', '--record',
                 str(self.record)]
 
+    def test_slate_requires_explicit_profile_and_exact_padding(self):
+        with self.assertRaises(ValueError):
+            package.verify_visible_argv(self.record, slate=True)
+        packed, _ = package.pack_visible_launch(package.visible_decorations()['argv'])
+        self.reject(packed)
+        result = package.verify_visible_argv(self.record, slate=True)
+        self.assertEqual(result['record_sha256'],
+                         '02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5')
+        self.record.write_bytes(packed[:-1] + b'X')
+        with self.assertRaises(ValueError):
+            package.verify_visible_argv(self.record, slate=True)
+
     def test_exact_record_and_literal_arguments_without_execution(self):
         self.assertEqual(len(ARGV_TEXT), 118)
         self.assertEqual(hashlib.sha256(ARGV_TEXT).hexdigest(), ARGV_SHA256)

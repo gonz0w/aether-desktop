@@ -429,6 +429,51 @@ class VisibleStageVerification(InstalledFixture):
                 '--manifest-sha256', manifest_sha or self.manifest_sha,
                 '--payload-sha256', self.payload_sha]
 
+    def test_slate_requires_matching_manager_launch_and_rules(self):
+        def check():
+            return package.verify_visible_stage(self.candidate, self.stage_root,
+                                                self.manifest_sha, self.payload_sha, slate=True)
+
+        profile = package.visible_decorations()
+        fragment = profile['config'].encode('ascii')
+        with self.assertRaises(ValueError):
+            check()
+        for selected in self.manifest['packages']:
+            for row in selected['files'][:]:
+                if row['input'] in (self.LAUNCH, 'installed/go-command-client'):
+                    selected['files'].remove(row)
+                    old = self.paths.pop(row['input'])
+                    old.unlink()
+                    if row['input'] == 'installed/go-command-client':
+                        old.parent.rmdir()
+                        old.parent.parent.rmdir()
+                    del self.payload['files'][row['input']]
+        self.add_staged('go-command-client', 'installed/FvwmCommand',
+                        'usr/local/bin/FvwmCommand', executable())
+        self.add_staged('aether-desktop', 'installed/aether-slate-manager.argv',
+                        'usr/local/share/fvwm3/aether-visible-manager.argv',
+                        ('\n'.join(profile['argv']) + '\n').encode(), '0644')
+        self.seal()
+        with self.assertRaisesRegex(ValueError, 'embedded'):
+            check()
+        for path in (self.candidate / 'stage/usr/local/bin/fvwm3', self.paths['installed/fvwm3']):
+            path.write_bytes(executable() + fragment)
+        self.payload['files']['installed/fvwm3'] = digest(executable() + fragment)
+        self.seal()
+        with self.assertRaisesRegex(ValueError, 'missing Slate'):
+            check()
+        name = 'installed/aether-decorations.fvwm'
+        self.add_staged('aether-desktop', name, profile['path'][1:], fragment, '0644')
+        self.seal()
+        self.assertEqual(check()['decorations']['sha256'], profile['sha256'])
+        with self.assertRaises(ValueError):
+            self.verify()
+        self.paths[name].write_bytes(fragment + b'Quit\n')
+        self.payload['files'][name] = digest(fragment + b'Quit\n')
+        self.seal()
+        with self.assertRaisesRegex(ValueError, 'unexpected Slate'):
+            check()
+
     def test_exact_visible_programs_and_pair_without_execution(self):
         with patch.object(package, 'tool', side_effect=AssertionError('no execution')), patch.object(
                 package.subprocess, 'run', side_effect=AssertionError('no execution')):

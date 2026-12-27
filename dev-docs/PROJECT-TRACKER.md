@@ -94,6 +94,19 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## Backlog — use Slate window decorations by default
+
+The Desktop lead owns [#541](https://github.com/gonz0w/aether-desktop/issues/541)
+under PORT-01 #52 (R1, P2, Minor). Keep the current execution order.
+Reuse the shipped Slate decoration rules in the visible Aether session.
+Coordinate any launch and package updates with Aether and Origins.
+
+On a clean installed boot, capture both terminals before and after switching
+focus by click. Verify flat Slate title bars, borders and buttons, and check
+that the active colors follow focus. Preserve automatic placement, window
+controls, personal decoration overrides and the headless launch. The panel,
+wallpaper and full desktop module startup are outside this story.
+
 ## R1 development and minimal profile reuse
 
 [PR #632](https://github.com/gonz0w/aether-desktop/pull/632) merged at

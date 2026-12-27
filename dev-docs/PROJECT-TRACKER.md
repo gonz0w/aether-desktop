@@ -80,6 +80,31 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — root-style preedit
+
+Desktop lead owns #54's root-style XIM preedit batch at 5ca3b435.
+Following the Form manual, a Hangul user should see pending text, revise
+it with Backspace and commit or cancel without stale ink or wrong-field
+text. Inspect real Xvfb captures and committed bytes, including withdrawal
+and provider loss. Compare PID-verified Ubuntu 5.1.7 with the retained
+XCB-fixed provider, preserving any stock failure separately. Use the
+retained Form binaries, ordinary and enlarged provider text and a missing-
+family fallback. No inline XIM style change, new product dependency, OS
+change, guest or #52 repin. One bounded Linux AMD64 series, up to two
+diagnosed fixture corrections per affected check, stop on unexplained
+recurrence. Require source-bound evidence, manual review, static checks,
+signed DCO and independent review. Lead owns pre54-fetch and pre54-run
+(two CPUs each, 3 GiB scratch each until export), builddir/pre54 (64 MiB
+through review and replacement). Product inspection via temper_product,
+final review via temper_reviewer, no delegated execution.
+
+[Linux preedit results](verification/FORM-PREEDIT-2026-12-27.md)
+cover 26 inspected frames and 20 matching observations with the patched
+test provider. Stock Ubuntu Fcitx owned the name but remap timed out
+after seven observations. Preserve that failure. Keep #54 open for stock
+behavior, broader adoption, live font loss and installed input under
+[Aether #554](https://github.com/gonz0w/Aether/issues/554).
+
 ## TEXT-01 — Form cost comparison
 
 Desktop lead owns #54's repeated Form cost comparison after #623. Compare

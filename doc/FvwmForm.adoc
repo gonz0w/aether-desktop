@@ -67,6 +67,14 @@ character editing. Stored values and command substitutions keep
 their original bytes, without normalization. This feature does not change
 shaping, bidirectional layout or font fallback.
 
+An optional build with `-Dform-shaping=true` uses PangoXft for eligible
+LabelViewport values and Button and GlyphButton captions. It applies in a
+UTF-8 locale with an unrotated, unshadowed Xft font whose scaled size is 8 to
+48 pixels and an opaque foreground. Other cases use the existing renderer.
+The controls retain their geometry and the button's full accessible name.
+Input fields retain their existing rendering and editing behavior. This build
+option is disabled by default.
+
 Assistive Text offsets still count Unicode code points. If an assistive client
 places the caret inside a cluster, the next native Left/Right moves to its
 beginning/end; Backspace or Delete removes that whole cluster. Native typing and
@@ -529,8 +537,9 @@ For example, `TextHex x24286669656c64292025` displays `$(field) %` literally.
   Opt a previously declared named Label into available parent width. The Label
   must be alone on its Line, and the Form must have one ListViewport. Its
   configured width remains the minimum; resizing can expand and shrink the
-  current width. When text overflows, the actual font measures a complete-character
-  prefix followed by `...`. The original value remains available for later
+  current width. When text overflows, the existing renderer shows a
+  complete-character prefix followed by `...`. The optional PangoXft renderer
+  uses a shaped ellipsis. The original value remains available for later
   resizing or replacement. Ordinary Labels retain fixed clipping, including at
   1x. For example:
 +

@@ -112,6 +112,15 @@ This option changes editing boundaries, not the shaping renderer or filename/
 configuration identity. Assistive Text offsets remain Unicode code points.
 See `FvwmForm(1)` for interior-caret behavior and current scope.
 
+### Optional Form text shaping
+
+`-Dform-shaping=true` enables an optional PangoXft renderer for eligible
+LabelViewport values and Button and GlyphButton captions in FvwmForm. It is
+disabled by default. Install the Pango development files and expose the
+`pangoxft` and `pangoft2` packages to pkg-config. The target also needs their
+runtime libraries. See `FvwmForm(1)` for the font and locale requirements,
+fallback behavior and current scope.
+
 ### Optional session bus services and accessibility
 
 D-Bus session/notification and login1 power integration are disabled by default.

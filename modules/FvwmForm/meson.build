@@ -19,6 +19,7 @@ install_data(
 fvwmform_sources = [
     'FvwmForm.c',
     'form_input.c',
+    'form_shaping.c',
     'form_accessibility_ui.c',
     'file_transfer_form.c',
     'form_list.c',
@@ -32,6 +33,11 @@ fvwmform_sources = [
 form_dependencies = all_compile_deps + localized_text_runtime_deps + [
     module_accessibility_dep, text_grapheme_dep, summary_depvals['libevent'],
 ]
+if form_shaping
+    form_dependencies += [dependency('pangoxft'), dependency('pangoft2')]
+    fvwmform_sources += ['../../libs/shaped_run.c']
+endif
+
 fvwm_form = executable(
     'FvwmForm',
     fvwmform_sources,

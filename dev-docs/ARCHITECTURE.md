@@ -614,6 +614,10 @@ only for the draw call and clears the pointer before freeing the buffer.
 [Focused evidence](verification/VERIFICATION-2026-10-08-FORM-READINESS.md).
 
 
+Optional Form shaping uses [one retained layout](../libs/shaped_run.c)
+per [viewport or button paint](../modules/FvwmForm/form_shaping.c).
+Form keeps its pixel allocations, icon policy and original control strings.
+
 Form composed input: `modules/FvwmForm/ReadXServer.c` owns one bounded XIM
 context and its current field, viewability and focus intent. Keys/protocol are
 filtered before external-IME cancellation; explicit local Compose preserves
@@ -1389,12 +1393,12 @@ Text qualification uses an [exact Flocale probe](../tests/text_eval/flocale_x.c)
 [grapheme adapter](../libs/text_grapheme.h) separates byte/scalar boundaries
 and uses a private library linked only by Form. Its [contract](decisions/FORM-GRAPHEME-EDITING-2026-11-29.md)
 keeps assistive code-point offsets and native cluster editing distinct. Shared
-shaping/default-path and full support acceptance remain under #54. The isolated
-[retained candidate](../tests/text_eval/shaped_run.h) owns one PangoLayout for
+shaping/default-path and full support acceptance remain under #54. The shared
+[retained run](../libs/shaped_run.h) owns one PangoLayout for
 same-object measurement/draw/hit/cursor and bounded literal edits. Its
-[real-X probe](../tests/text_eval/shaped_run_x.c) is noninstalled evaluation code;
-no production font/cache/lifetime ownership or dependency changes. See the
-[candidate boundary](decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md).
+[real-X probe](../tests/text_eval/shaped_run_x.c) is noninstalled evaluation code.
+The [optional Form pilot](verification/FORM-SHAPING-2026-12-27.md) uses
+measurement and paint only. See the original [candidate boundary](decisions/SHAPED-RUN-CANDIDATE-2026-12-01.md).
 
 Form assistive [row/selection ownership](decisions/FORM-ASSISTIVE-SELECTION-2026-11-29.md)
 keeps native list mutation and watch notifications on the UI thread. Replaced

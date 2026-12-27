@@ -146,7 +146,9 @@ for source identities, retained failures, reuse and outstanding owner contracts.
 ## Retained shaping-run candidate
 
 `build_shaped_run.py` builds a separate, noninstalled PangoXft candidate using
-existing development packages. It does not modify Meson or production linkage:
+existing development packages. The probe shares [the layout implementation](../../libs/shaped_run.c)
+with the [optional Form renderer](../../INSTALL.md#optional-form-text-shaping).
+The standalone build does not enable that renderer:
 
 ```sh
 python3 tests/text_eval/build_shaped_run.py --out /tmp/shaped-run-build

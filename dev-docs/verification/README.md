@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Optional Form shaping](FORM-SHAPING-2026-12-27.md) covers mixed captions, viewport ellipsis and partial redraw.
+
 - [Composed emoji and reflow](EMOJI-WRAP-2026-12-27.md) covers sequence shaping and complete wrapped rows.
 
 - [Mixed labels](MIXED-LABELS-2026-12-27.md) checks fallback, font loss, icon spacing and editable text.

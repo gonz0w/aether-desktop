@@ -67,6 +67,7 @@
 #include "form_input.h"			/* common FvwmForm stuff */
 #include <limits.h>
 #include "form_accessibility_ui.h"
+#include "form_shaping.h"
 
 /* globals that are exported, keep in sync with externs in FvwmForm.h */
 Form cur_form;			 /* current form */
@@ -2322,19 +2323,6 @@ void RedrawText(Item *item)
   item->header.dt_ptr->dt_Fstr->win = CF.frame;
   item->header.dt_ptr->dt_Fstr->gc  = item->header.dt_ptr->dt_GC;
   item->header.dt_ptr->dt_Fstr->str = item->text.value;
-  if (item->text.viewport)
-  {
-    int available = item->header.size_x - 2 * TEXT_SPC;
-    int length = 0;
-
-    if (!form_label_fit(item->text.value, item->text.n,
-        available > 0 ? available : 0, item->header.dt_ptr->dt_Ffont,
-        form_label_next_character, form_label_measure, display, &length))
-      fprintf(stderr, "%s: refused LabelViewport text measurement\n",
-        module->name);
-    item->header.dt_ptr->dt_Fstr->str = display;
-    item->header.dt_ptr->dt_Fstr->len = length;
-  }
   item->header.dt_ptr->dt_Fstr->x   = item->header.pos_x + TEXT_SPC;
   item->header.dt_ptr->dt_Fstr->y   = item->header.pos_y + ( CF.padVText / 2 ) +
     item->header.dt_ptr->dt_Ffont->ascent;
@@ -2344,11 +2332,35 @@ void RedrawText(Item *item)
     item->header.dt_ptr->dt_Fstr->colorset = GetColorset(colorset);
     item->header.dt_ptr->dt_Fstr->flags.has_colorset = True;
   }
+  if (item->text.viewport)
+  {
+    int available = item->header.size_x - 2 * TEXT_SPC;
+    int length = 0;
+    XRectangle clip = {item->header.pos_x, item->header.pos_y,
+      item->header.size_x, item->header.size_y};
+
+    XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
+    if (form_shaping_draw(dpy, item->header.dt_ptr->dt_Ffont,
+        item->header.dt_ptr->dt_Fstr, clip, NULL, available))
+    {
+      item->header.dt_ptr->dt_Fstr->str = NULL;
+      return;
+    }
+
+    if (!form_label_fit(item->text.value, item->text.n,
+        available > 0 ? available : 0, item->header.dt_ptr->dt_Ffont,
+        form_label_next_character, form_label_measure, display, &length))
+      fprintf(stderr, "%s: refused LabelViewport text measurement\n",
+        module->name);
+    item->header.dt_ptr->dt_Fstr->str = display;
+    item->header.dt_ptr->dt_Fstr->len = length;
+  }
   if (item->text.fixed)
   {
     XRectangle clip = {item->header.pos_x, item->header.pos_y,
       item->header.size_x, item->header.size_y};
-    XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
+    if (!item->text.viewport)
+      XClearArea(dpy, CF.frame, clip.x, clip.y, clip.width, clip.height, False);
     if (!flocale_draw_string_clipped(dpy, item->header.dt_ptr->dt_Ffont,
         item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH, clip))
       fvwm_debug(__func__, "could not prepare fixed label clip");
@@ -2941,23 +2953,27 @@ void RedrawItem (Item *item, int click, XEvent *pev)
 	XClearArea(dpy, item->header.win,
 		   inter.x, inter.y, inter.width, inter.height, False);
     }
-    if (item->button.glyph)
+    if (!form_shaping_draw(dpy, item->header.dt_ptr->dt_Ffont,
+	item->header.dt_ptr->dt_Fstr, inter, item->button.glyph,
+	item->header.size_x - 2 * (BOX_SPC + TEXT_SPC)))
     {
-	FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
-	FlocaleWinString *text = item->header.dt_ptr->dt_Fstr;
-	int width = FlocaleTextWidth(label, text->str, item->button.len);
-	int advance = title_icon_width(item->button.glyph, label,
-		width, item->header.size_x - 2 * (BOX_SPC + TEXT_SPC));
-
-	if (advance)
+	if (item->button.glyph)
 	{
-		title_icon_paint(dpy, item->button.glyph, text, inter);
-		text->x += advance;
+		FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
+		FlocaleWinString *text = item->header.dt_ptr->dt_Fstr;
+		int width = FlocaleTextWidth(label, text->str, item->button.len);
+		int advance = title_icon_width(item->button.glyph, label,
+			width, item->header.size_x - 2 * (BOX_SPC + TEXT_SPC));
+
+		if (advance)
+		{
+			title_icon_paint(dpy, item->button.glyph, text, inter);
+			text->x += advance;
+		}
 	}
+	FlocaleDrawString(dpy, item->header.dt_ptr->dt_Ffont,
+		item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH);
     }
-    FlocaleDrawString(dpy,
-		      item->header.dt_ptr->dt_Ffont,
-		      item->header.dt_ptr->dt_Fstr, FWS_HAVE_LENGTH);
     myfprintf((stderr,"Just put %s into a button\n",
 	       item->button.text));
     break;

@@ -1,4 +1,10 @@
 option(
+    'form-shaping',
+    type: 'boolean',
+    value: false,
+    description: 'Shape Form viewport labels and button captions with PangoXft',
+)
+option(
     'text-graphemes',
     type: 'feature',
     value: 'disabled',

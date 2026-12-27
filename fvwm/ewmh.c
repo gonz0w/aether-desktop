@@ -32,8 +32,6 @@
  *
  * _NET_WM_STATE_DEMANDS_ATTENTION state
  *
- * _NET_WM_STRUT_PARTIAL      should be implemented
- *
  * _NET_WM_USER_TIME  can be used to decide if we give the focus to a newly
  *                    mapped window
  *
@@ -223,6 +221,7 @@ ewmh_atom ewmh_atom_property_notify[] =
 	ENTRY("_NET_WM_ICON_NAME",     None,        EWMH_WMIconName),
 	ENTRY("_NET_WM_NAME",          None,        EWMH_WMName),
 	ENTRY("_NET_WM_STRUT",         XA_CARDINAL, ewmh_WMStrut),
+	ENTRY("_NET_WM_STRUT_PARTIAL", XA_CARDINAL, ewmh_WMStrut),
 	{NULL,0,0,0}
 };
 
@@ -593,10 +592,19 @@ void EWMH_SetCurrentDesktop(struct monitor *m)
 	return;
 }
 
-/* Legacy full-edge struts use root coordinates. Retain the existing sticky
- * page selection and publishing monitor's base policy; monitor/root authority
- * and partial-strut adoption have separate owners. Desk-local panels reserve
- * only their own desktop; sticky-across-desks panels reserve every desktop. */
+/* Revalidate against the current root after RandR changes. Keep the
+ * admitted spans so reattaching the same output restores the reservation. */
+static void partial_record(const FvwmWindow *fw, uint32_t values[12])
+{
+	values[0] = fw->strut.left;
+	values[1] = fw->strut.right;
+	values[2] = fw->strut.top;
+	values[3] = fw->strut.bottom;
+	memcpy(values + 4, fw->strut_spans, sizeof(fw->strut_spans));
+}
+
+/* The root has one rectangle per desktop. Conservatively reserve the
+ * entire edge there, but project onto individual monitors below. */
 static void merge_root_strut(long edges[4], const ewmh_strut *strut)
 {
 	edges[0] = max(edges[0], strut->left);
@@ -622,6 +630,14 @@ static void desktop_workareas(struct monitor *m, unsigned count,
 		if (DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
 		    !IS_STICKY_ACROSS_PAGES(fw))
 			continue;
+		if (fw->partial_strut)
+		{
+			uint32_t values[12];
+
+			partial_record(fw, values);
+			if (!fvwm_ewmh_partial_valid(values, width, height))
+				continue;
+		}
 		if (IS_STICKY_ACROSS_DESKS(fw))
 			merge_root_strut(common, &fw->dyn_strut);
 		else if (fw->Desk >= 0 && (unsigned)fw->Desk < count)
@@ -752,6 +768,8 @@ void EWMH_SetWMDesktop(FvwmWindow *fw)
 		FW_W(fw), "_NET_WM_DESKTOP", EWMH_ATOM_LIST_CLIENT_WIN,
 		(unsigned char *)&desk, 1);
 
+	if (fw->partial_strut)
+		EWMH_UpdateAllWorkAreas();
 	if (fw->dyn_strut.left || fw->dyn_strut.right ||
 	    fw->dyn_strut.top || fw->dyn_strut.bottom)
 		ewmh_SetWorkArea(m);
@@ -1006,12 +1024,32 @@ static void update_work_area(struct monitor *m, Bool update_static,
 	 * validation results. No callbacks/publication occur in this walk. */
 	for (fw = Scr.FvwmRoot.next; fw != NULL; fw = fw->next)
 	{
-		if (fw->m != m || DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
+		if (DO_EWMH_IGNORE_STRUT_HINTS(fw) ||
 		    !IS_STICKY_ACROSS_PAGES(fw))
 			continue;
-		if (update_static)
+		if (fw->partial_strut)
+		{
+			struct monitor *root = monitor_get_global();
+			uint32_t values[12], edges[4];
+			ewmh_strut local;
+
+			if (!root || !root->si)
+				continue;
+			partial_record(fw, values);
+			fvwm_ewmh_partial_edges(values, root->si->w, root->si->h,
+				m->si->x, m->si->y, m->si->w, m->si->h, edges);
+			local = (ewmh_strut){edges[0], edges[1], edges[2], edges[3]};
+			if (update_static)
+				merge_work_area_strut(areas, &local);
+			if (update_dynamic && (fw->dyn_strut.left ||
+			    fw->dyn_strut.right || fw->dyn_strut.top ||
+			    fw->dyn_strut.bottom))
+				merge_work_area_strut(areas + 1, &local);
+			continue;
+		}
+		if (fw->m == m && update_static)
 			merge_work_area_strut(areas, &fw->strut);
-		if (update_dynamic)
+		if (fw->m == m && update_dynamic)
 			merge_work_area_strut(areas + 1, &fw->dyn_strut);
 	}
 	for (unsigned i = 0; i < 2; i++)
@@ -1057,6 +1095,17 @@ void ewmh_HandleDynamicWorkArea(struct monitor *m)
 void EWMH_UpdateWorkArea(struct monitor *m)
 {
 	update_work_area(m, True, True);
+}
+
+void EWMH_UpdateAllWorkAreas(void)
+{
+	struct monitor *m;
+
+	RB_FOREACH(m, monitors, &monitor_q)
+	{
+		if (!(m->flags & MONITOR_DISABLED) && m->Desktops && m->si)
+			EWMH_UpdateWorkArea(m);
+	}
 }
 
 void EWMH_GetWorkAreaIntersection(

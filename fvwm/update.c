@@ -536,7 +536,10 @@ static void apply_window_updates(
 	{
 		struct monitor *m = t->m ? t->m : monitor_get_current();
 
-		EWMH_UpdateWorkArea(m);
+		if (t->partial_strut)
+			EWMH_UpdateAllWorkAreas();
+		else
+			EWMH_UpdateWorkArea(m);
 		ewmh_SetWorkArea(m);
 	}
 	if (flags->do_update_ewmh_stacking_hints)

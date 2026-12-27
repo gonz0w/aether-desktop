@@ -37,6 +37,7 @@ void EWMH_ManageKdeSysTray(Window w, int type);
 void EWMH_SetClientList(struct monitor *);
 void EWMH_SetClientListStacking(struct monitor *);
 void EWMH_UpdateWorkArea(struct monitor *);
+void EWMH_UpdateAllWorkAreas(void);
 void EWMH_GetWorkAreaIntersection(
 	struct monitor *mon, int *x, int *y, int *w, int *h, int type);
 float EWMH_GetBaseStrutIntersection(struct monitor *m,

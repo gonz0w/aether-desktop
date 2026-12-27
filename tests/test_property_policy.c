@@ -22,6 +22,23 @@ test_fixed_properties_require_complete_wire_values(void)
 	assert(!FPropertySizeIsSafe(5, 32, 0, limits, &bytes));
 	assert(!FPropertySizeIsSafe(4, 16, 0, limits, &bytes));
 	assert(!FPropertySizeIsSafe(4, 32, 4, limits, &bytes));
+	limits = fvwm_ewmh_property_limits("_NET_WM_STRUT_PARTIAL", 32);
+	assert(limits.min_bytes == 48 && limits.max_bytes == 48);
+	assert(limits.format == 32);
+	for (unsigned long fields = 0; fields <= 13; fields++)
+		assert(FPropertySizeIsSafe(fields, 32, 0, limits, &bytes) ==
+			(fields == 12));
+	assert(bytes == 0);
+	assert(!FPropertySizeIsSafe(12, 32, 4, limits, &bytes));
+	assert(!FPropertySizeIsSafe(ULONG_MAX, 32, 0, limits, &bytes));
+	for (int format = 8; format <= 16; format += 8)
+	{
+		limits = fvwm_ewmh_property_limits("_NET_WM_STRUT_PARTIAL",
+			format);
+		assert(!FPropertySizeIsSafe(48 / (format / 8), format, 0,
+			limits, &bytes));
+		assert(bytes == 0);
+	}
 	limits = fvwm_ewmh_property_limits("_NET_WM_PID", 32);
 	assert(FPropertySizeIsSafe(1, 32, 0, limits, &bytes) && bytes == 4);
 	assert(!FPropertySizeIsSafe(0, 32, 0, limits, &bytes));

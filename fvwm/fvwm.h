@@ -644,6 +644,9 @@ typedef struct FvwmWindow
 	ewmh_strut strut;
 	/* for the dynamic working area */
 	ewmh_strut dyn_strut;
+	/* Dynamic depths are either the static ones or all zero. */
+	uint32_t strut_spans[8];
+	Bool partial_strut;
 	/* memories for the icons we set on the */
 	int ewmh_icon_height;
 	/* _NET_WM_ICON */

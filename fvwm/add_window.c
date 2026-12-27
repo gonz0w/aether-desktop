@@ -3499,6 +3499,8 @@ void destroy_window(FvwmWindow *fw)
 		}
 		fw->next = NULL;
 		fw->prev = NULL;
+		if (fw->partial_strut)
+			EWMH_UpdateAllWorkAreas();
 
 		/****** also remove it from the stack ring ******/
 

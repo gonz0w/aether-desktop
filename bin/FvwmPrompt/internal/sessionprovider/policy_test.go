@@ -74,18 +74,18 @@ func TestLockerDiscoveryIsLiteralAndSafe(t *testing.T) {
 		{map[string]string{"slock": "/usr/local/bin/slock"}, []string{"/usr/local/bin/slock"}},
 		{map[string]string{"xlock": "./xlock", "slock": "/usr/bin/slock"}, []string{"/usr/bin/slock"}},
 	} {
-		got, err := LockerPlan(tools(item.paths))
+		got, err := LockerPlan("Linux", tools(item.paths))
 		if err != nil || !reflect.DeepEqual(got, item.want) {
 			t.Fatalf("%q %v", got, err)
 		}
 	}
-	if _, err := LockerPlan(tools(map[string]string{"xlock": "./xlock"})); err == nil {
+	if _, err := LockerPlan("Linux", tools(map[string]string{"xlock": "./xlock"})); err == nil {
 		t.Fatal("unsafe locker accepted")
 	}
 }
 
 func TestOwnedLockerCallbackProviderIsLinuxFallback(t *testing.T) {
-	for _, system := range []string{"Linux", "Other"} {
+	for _, system := range []string{"Linux"} {
 		paths := map[string]string{"xsecurelock": "/usr/bin/xsecurelock"}
 		plan, err := OwnedLockerPlan(system, tools(paths))
 		if system == "Linux" {
@@ -111,7 +111,32 @@ func TestOwnedLockerCallbackProviderIsLinuxFallback(t *testing.T) {
 			t.Fatalf("accepted %q", path)
 		}
 	}
-	if _, err := LockerPlan(tools(map[string]string{"xsecurelock": "/usr/bin/xsecurelock"})); err == nil {
+	if _, err := LockerPlan("Linux", tools(map[string]string{"xsecurelock": "/usr/bin/xsecurelock"})); err == nil {
 		t.Fatal("direct provider unexpectedly selected callback locker")
+	}
+}
+
+func TestUnsupportedLockerPlatformNeverDiscoversExecutables(t *testing.T) {
+	for _, system := range []string{"", "Aether", "aether", "Other", "FreeBSD", "OpenBSD"} {
+		for _, plan := range []func(string, func(string) (string, error)) ([]string, error){LockerPlan, OwnedLockerPlan} {
+			got, err := plan(system, func(name string) (string, error) {
+				t.Fatalf("%q attempted discovery of %q", system, name)
+				return "/usr/bin/" + name, nil
+			})
+			if err == nil || got != nil {
+				t.Fatalf("%q admitted an unsupported locker: %q, %v", system, got, err)
+			}
+		}
+	}
+}
+
+func TestNativePowerAdmissionDoesNotNeedDiscovery(t *testing.T) {
+	for _, system := range []string{"", "Aether", "Linux", "Other", "FreeBSD", "OpenBSD"} {
+		for _, action := range []string{"poweroff", "reboot", "suspend", "lock", "poweroff; id"} {
+			want := system == "Linux" && (action == "poweroff" || action == "reboot")
+			if NativePowerSupported(system, action) != want {
+				t.Fatalf("unexpected admission for %q %q", system, action)
+			}
+		}
 	}
 }

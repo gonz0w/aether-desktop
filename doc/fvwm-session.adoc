@@ -174,9 +174,11 @@ A request acknowledgment is not completed shutdown. A reply with permission
 inconsistent with the selected provider or action cannot confirm the request.
 After a denied, timed-out, disconnected or uncertain request, no fallback or
 automatic replay is attempted. Refresh status and explicitly probe before
-choosing whether to retry. The
-existing direct FVWM/external-session native fallback remains usable. Power
-and notification providers have independent failure state.
+choosing whether to retry. The direct FVWM/external-session native fallback
+is available on Linux when its provider is present. On Aether, direct Poweroff
+and Reboot are unavailable while their integration is pending. Existing
+configured commands remain usable. Power and notification providers have
+independent failure state.
 
 The FVWM session does not start a locker when the desktop is idle. Display
 blanking does not establish that the desktop is protected. Manual Lock is
@@ -186,8 +188,9 @@ observation before explicitly retrying. The request is never replayed
 automatically. A running locker or startup callback does not establish
 protection.
 
-Manual Lock looks for xlock, then slock. On Linux, if both are absent,
-the session parent also looks for xsecurelock. It starts only the selected
+On Linux, manual Lock looks for xlock, then slock. If both are absent, the
+session parent also looks for xsecurelock. Aether locker integration is
+pending, so direct Lock is unavailable. The parent starts only the selected
 program and never retries with another provider on failure. It retains
 one observed child across FvwmDesktop/controller and ordinary FVWM Restart and
 refuses duplicate admission while pending/running. Once Start succeeds, requester
@@ -201,7 +204,7 @@ provider and generation through start, failure or exit. A later power probe
 does not change the provider recorded for an active child. After that attempt
 ends, a subsequent explicit Lock retry uses the latest discovered plan.
 The provider field is omitted when the program is unknown. Its only values
-are `xlock`, `slock` and, on an owned Linux session, `xsecurelock`.
+are `xlock`, `slock` and `xsecurelock` for an owned Linux session.
 
 If a power probe finds no replacement while the locker is running, the
 parent retains that child's exit observation, provider and generation.

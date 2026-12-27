@@ -1324,8 +1324,9 @@ interactive=false. No authentication or inhibitor bypass is provided.
 Locker contains its own `generation`, `state`, bounded `detail` and
 `secure_ready: false`. Installed, starting, running, exited and failed are
 process/discovery observations, never evidence that the screen is protected.
-The optional `provider` is `xlock`, `slock` or, for an owned Linux session,
-`xsecurelock`. It is omitted when unknown. Discovery identifies the selected
+The optional `provider` is `xlock`, `slock` or `xsecurelock` for an
+owned Linux session. Aether locker integration is pending. The provider is
+omitted when unknown. Discovery identifies the selected
 fixed program. An admitted Lock attempt retains its provider and generation
 through failure or exit. A later power probe does not relabel an active child;
 the next explicit Lock retry after the attempt ends uses the latest plan.
@@ -1383,7 +1384,8 @@ mutation. Results retain bounded typed provider observations and request outcome
 never confirmation that shutdown or reboot completed. Denial, timeout, loss and
 outcome-unconfirmed never cause fallback or automatic action replay. Notification
 and power failures retain their independent provider observations. Existing
-configured direct/external-session native fallbacks remain available.
+configured commands remain usable. Direct/external-session native fallbacks
+are available on Linux when their providers are present.
 
 Notification text is fixed by the desktop action; this is not an
 arbitrary payload, daemon or method-execution API. Close applies only to the

@@ -983,10 +983,12 @@ integration remain pending. Settings needing privileges remain the operating
 system's responsibility.
 No helper automatically invokes sudo.
 
-In a direct/external session, native power requests retain their separate job
-identity; an audio job cannot replace them. Their existing native worker and
-controller-local xlock/slock fallback remain available. Owned-session requests
-use the parent provider described below. Duplicate or capacity-limited requests
+In a direct/external Linux test session, native power requests retain their
+separate job identity; an audio job cannot replace them. The native worker and
+controller-local xlock/slock fallback are available when their providers are
+present. On Aether, direct Lock, Poweroff and Reboot are unavailable while
+their integrations are pending. Owned-session requests use the parent provider
+described below. Duplicate or capacity-limited requests
 report refusal. Backend authorization remains with the operating system. A
 failed or uncertain submission never selects another provider or retries the
 action automatically. Starting or retaining a locker does not prove protection.
@@ -1005,8 +1007,9 @@ A terminal is detected from xterm, uxterm, or rxvt. Set FVWM_TERMINAL or the
 terminal option for another command. Terminal tools require a compatible
 -e option; no terminal is installed automatically.
 
-Lock looks for xlock, then slock. An owned Linux session also checks for
-xsecurelock if both are absent. If no supported locker is available,
+On Linux, Lock looks for xlock, then slock. An owned Linux session also checks
+for xsecurelock if both are absent. Aether locker integration is pending.
+If no supported locker is available,
 the Session menu disables Lock and a keyboard request reports unavailable
 protection. No decorative lock window is presented as a security boundary.
 FVWM does not start a locker when the desktop is idle. Display blanking does
@@ -1169,8 +1172,9 @@ sending the action. Request results acknowledge a request or report unavailable,
 denied, stale, failed or outcome-unconfirmed; they never confirm completed power
 off or reboot. No provider fallback or automatic replay follows denial, timeout,
 disconnect or uncertain submission. Refresh/probe and inspect the outcome before
-choosing another request. Existing configured commands and direct/external-session
-native fallback remain usable.
+choosing another request. Existing configured commands remain usable. The
+direct/external-session native fallback is available on Linux when its provider
+is present.
 
 For an owned login, the session parent starts and observes at most one
 locker. Pending/running observation refuses duplicate admission and
@@ -1178,8 +1182,8 @@ survives FvwmDesktop or ordinary FVWM Restart. Once started, the parent does not
 terminate the locker on requester loss, request deadline, controller restart or
 WM exit. XSecureLock can report startup through a one-time callback.
 Protection and secure readiness remain unconfirmed even after that callback.
-With no observed or intended owner,
-the controller retains its existing local locker fallback.
+With no observed or intended owner, the controller can use its local locker
+fallback on Linux.
 
 If *Probe power* finds no replacement while an owned locker is running,
 the Session menu disables Lock after that child exits. The exit observation

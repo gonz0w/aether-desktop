@@ -1,5 +1,7 @@
 # Proposals and decisions
 
+- [Workspace effects](WORKSPACE-EFFECTS-2026-12-27.md) records the R1 rejection of two Picom slide profiles.
+
 - [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) records all eight deferrals and the archive comparison.
 
 - [R1 Lua engine and scripting limits](LUA-ENGINE-2026-12-26.md) selects Shopify/go-lua for palette validation and retains the installation gates.

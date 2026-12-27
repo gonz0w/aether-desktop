@@ -44,7 +44,7 @@ X events, module commands, timers and configuration
 
 One core process owns managed-window state. Modules are separate processes;
 they own their UI and communicate actions through the command/protocol boundary.
-External compositors own compositing. Helpers do not create a second authority
+External compositors own compositing. [Workspace switching](decisions/WORKSPACE-EFFECTS-2026-12-27.md) stays independent of their animations. Helpers do not create a second authority
 for core windows, monitor state or command order.
 
 The approved [file-manager primitives](decisions/FILE-MANAGER-PRIMITIVES-2026-10-06.md)

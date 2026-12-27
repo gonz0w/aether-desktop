@@ -65,7 +65,7 @@ after the keys before sending the pipe command. All 13 observations
 passed, including inserting a decomposed accent between Hebrew letters
 and deleting the entire cluster with one Backspace.
 
-## External Hangul remains unresolved
+## External Hangul and provider ownership
 
 Stock Ubuntu Fcitx 5.1.7 passed seven observations before the Form hide
 deadline expired. Cleanup killed Form. The [private provider comparison](VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md#provider-provenance-and-limits)
@@ -77,6 +77,20 @@ activation. In the second run the auto-started process acquired the
 service name and the intended provider exited. Stopping that process
 did not remove the active IME. The private comparison cannot establish
 provider identity or behavior on loss. Neither run qualifies this gate.
+
+Cam approved one corrected comparison. The private bus has no service
+directories. The driver uses dbus-send to check the name and PID before
+running fcitx5-remote. PID 8088 owned the name at readiness and just
+before shutdown. Its sampled Linux process mappings included the patched
+XCB module, private XIM and system Hangul plugins. The XIM selection
+window stayed the same at both checks. Both owners disappeared after
+shutdown. All ten committed-value checks passed on the final enabled
+binary, including hide and remap, focus changes and a lone z after loss
+of pending Hangul. Form and the provider exited with status zero.
+See the [receipt](FORM-EDITING-2026-12-27.json) under owned-ime.
+This covers root-style committed values with the patched test provider.
+It leaves stock-provider behavior, preedit painting and installed input
+unqualified.
 
 ## Reproduction
 
@@ -102,4 +116,15 @@ python3 tests/live_x/form_atspi_live.py --module "$form" \
     --grapheme-regressions-only --artifacts-dir paste
 python3 tests/live_x/viewport_scale_live.py --build out --shaped-input \
     --profiles slate-dark --artifacts-dir scale
+```
+
+For the external comparison, stage the private provider linked above in
+/tmp/provider with bin and addons as listed in the receipt. Include
+dbus-send and dbus-daemon in the lab.
+
+```sh
+PATH=/tmp/provider/bin:$PATH FCITX_ADDON_DIRS=/tmp/provider/addons \
+    FCITX_DATA_DIRS=/usr/share/fcitx5 \
+    timeout 90 python3 tests/live_x/form_ime_isolation_live.py \
+    --module "$form" --artifacts-dir owned-ime --acceptance --shaping
 ```

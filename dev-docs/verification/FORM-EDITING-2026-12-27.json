@@ -202,6 +202,202 @@
       "current_case": "provider loss discards pending Hangul",
       "provider_log": "0fef6ec6766cc9f7b08498e414e32af6904133dd9bbefb50c360cdf5a802665d",
       "bus_log": "7933d18d9c21a0cab923b4ac3f648a0dc69f1f4dddfa20fb9a164c5d17f65cb7"
+    },
+    "owned-ime": {
+      "status": "passed acceptance",
+      "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+      "driver_sha256": "5fb79822a96e1684e87ff1c131e6117701b688fbc626d492a86bbdc27a113509",
+      "provider_binary_sha256": "5de6edc031ed9cf0f77b2e057bc9e0b39834ad1d453a4ad28bd838f43cf3d578",
+      "ownership": {
+        "launched_pid": 8088,
+        "executable": "/tmp/fcitx/build/src/server/fcitx5",
+        "ready_pid": 8088,
+        "selection": 2097153,
+        "before_stop_pid": 8088,
+        "after_stop_pid": null,
+        "after_stop_selection": 0
+      },
+      "provider_teardown_returncode": 0,
+      "module_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "observed_process": "Form",
+        "clean": true,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      },
+      "observations": [
+        {
+          "expected": [
+            "a",
+            ""
+          ],
+          "actual": [
+            "a",
+            ""
+          ],
+          "actual_hex": [
+            "61",
+            ""
+          ],
+          "case": "ASCII control"
+        },
+        {
+          "expected": [
+            "가",
+            ""
+          ],
+          "actual": [
+            "가",
+            ""
+          ],
+          "actual_hex": [
+            "eab080",
+            ""
+          ],
+          "case": "Hangul Return commit"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after Tab owner transition"
+        },
+        {
+          "expected": [
+            "",
+            "가"
+          ],
+          "actual": [
+            "",
+            "가"
+          ],
+          "actual_hex": [
+            "",
+            "eab080"
+          ],
+          "case": "Hangul after pointer owner transition"
+        },
+        {
+          "expected": [
+            "ㄱ",
+            ""
+          ],
+          "actual": [
+            "ㄱ",
+            ""
+          ],
+          "actual_hex": [
+            "e384b1",
+            ""
+          ],
+          "case": "Backspace edits pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "restart discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "focus loss discards pending Hangul"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "hide discards pending Hangul"
+        },
+        {
+          "expected": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual": [
+            "abcdefghijklmnopqrstuvwx가",
+            ""
+          ],
+          "actual_hex": [
+            "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+            ""
+          ],
+          "case": "long prefix and Hangul commit"
+        },
+        {
+          "expected": [
+            "z",
+            ""
+          ],
+          "actual": [
+            "z",
+            ""
+          ],
+          "actual_hex": [
+            "7a",
+            ""
+          ],
+          "case": "provider loss discards pending Hangul"
+        }
+      ],
+      "mappings": [
+        "8088 /tmp/fcitx/build/src/frontend/xim/libxim.so",
+        "8088 /tmp/fcitx/build/src/lib/fcitx-config/libFcitx5Config.so.5.1.7",
+        "8088 /tmp/fcitx/build/src/lib/fcitx-utils/libFcitx5Utils.so.5.1.7",
+        "8088 /tmp/fcitx/build/src/lib/fcitx/libFcitx5Core.so.5.1.7",
+        "8088 /tmp/fcitx/build/src/modules/dbus/libdbus.so",
+        "8088 /tmp/fcitx/build/src/modules/xcb/libxcb.so",
+        "8088 /tmp/fcitx/build/src/server/fcitx5",
+        "8088 /tmp/fcitx/build/src/ui/classic/libclassicui.so",
+        "8088 /usr/lib/x86_64-linux-gnu/fcitx5/libhangul.so"
+      ],
+      "stage_sha256": {
+        "/tmp/provider/bin/fcitx5": "5de6edc031ed9cf0f77b2e057bc9e0b39834ad1d453a4ad28bd838f43cf3d578",
+        "/tmp/provider/bin/fcitx5-remote": "6f25e5a9e578e61389a39b2b6460d53846545d7d007ff904b4692d3c807affdc",
+        "/tmp/provider/addons/libclassicui.so": "e5052607c75c01746ce7456a5c498d323107e43e6faccfb3eef52038abd99091",
+        "/tmp/provider/addons/libdbus.so": "9df274e3e10da7541ebb11cbad4272e86abfe341afb7bb7b8b37fdc9b57ba675",
+        "/tmp/provider/addons/libhangul.so": "e69dc22c6c92db8d6c86ac4d33f1e2dfaa7dad4a22a78dcad2df790831f8f934",
+        "/tmp/provider/addons/libxcb.so": "c6a7600356cd6467f2c0a15dcf3b0771e7c1ce367d83c9c0b9d49c993549143d",
+        "/tmp/provider/addons/libxim.so": "1b9eb42d4f4e4af2c9896ee22405495de34cb71ef7b2f131fa6f64b11d692028"
+      }
     }
   },
   "enabled_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",

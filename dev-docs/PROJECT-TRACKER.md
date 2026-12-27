@@ -110,10 +110,12 @@ one full external comparison. Keep the stock failure separate.
 cover 80 edits, 13 local Compose observations, assistive caret and paste,
 three bidi profiles, five monitor steps and scoped sanitizer passes.
 The external comparison reached its limit. An auto-activated provider
-won the bus name, invalidating provider-loss verification. Keep the
-merge blocked pending Cam's decision on one corrected comparison using
-non-activating readiness and actual owner identification. Retain the
-existing provider logs and both failed receipts. No new OS blocker.
+won the bus name, invalidating provider-loss verification. Cam authorized one
+corrected comparison with activation disabled and verified owner PID.
+All ten observations passed with the patched provider, including loss
+of pending composition. Both owners cleared and both processes exited
+cleanly. Retain the earlier failures separately. Require final review.
+Stock Fcitx, preedit painting and installed input remain unqualified.
 
 ## TEXT-01 — optional Form rendering
 

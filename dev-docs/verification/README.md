@@ -1,6 +1,6 @@
 # Verification reports
 
-- [Editable Form text](FORM-EDITING-2026-12-27.md) covers visual navigation, scaling, composed input and outstanding IME work.
+- [Editable Form text](FORM-EDITING-2026-12-27.md) covers visual navigation, scaling, composed input and verified Hangul provider loss.
 
 - [Optional Form shaping](FORM-SHAPING-2026-12-27.md) covers mixed captions, viewport ellipsis and partial redraw.
 

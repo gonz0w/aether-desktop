@@ -11,6 +11,8 @@ module_sources = [
     'draw.c',
     'dynamic.c',
     'icons.c',
+    'title_icon.c',
+    'title_icon_policy.c',
     'misc.c',
     'output.c',
     'parse.c',

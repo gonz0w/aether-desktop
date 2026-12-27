@@ -301,6 +301,13 @@ lock-on-send keeps its existing completion barrier. `stack::new_layer` publishes
 state and highlight identity for each affected transient. Combined frozen
 qualification is locally accepted; native release CI remains separate.
 
+FvwmButtons parses optional `GlyphIcon` names with
+[title_icon_policy.c](../modules/FvwmButtons/title_icon_policy.c).
+[title_icon.c](../modules/FvwmButtons/title_icon.c) acquires the companion
+Flocale font during resource loading and releases it with the button.
+Layout and paint share its measured advance. The glyph is a separate
+run, so action matching and AT-SPI continue to use the title alone.
+
 FvwmButtons owns opt-in keyboard focus and held-key state in
 `modules/FvwmButtons/keyboard.c`, separately from pointer hover/press records.
 Its pure `buttons_navigation` policy ranks actual laid-out rectangles. Its

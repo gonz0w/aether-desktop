@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Named button glyphs](ICON-BUTTONS-2026-12-27.md) checks mixed titles, missing fonts, keyboard focus and scaled font generations.
+
 - [Orca playback](THEME-PLAYBACK-2026-12-27.md) follows six native surfaces through speech synthesis to a private Linux audio sink.
 
 - [Picom and Orca](THEME-CONSUMERS-2026-12-27.md) checks composited launcher pixels and spoken bar focus across 24 Linux profiles.

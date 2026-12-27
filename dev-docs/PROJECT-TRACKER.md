@@ -80,6 +80,30 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## ICON-02 — named glyphs beside button titles
+
+Desktop lead owns [#216](https://github.com/gonz0w/aether-desktop/issues/216)
+after #610. Keep #75 open for hardware and installed checks. A user
+configuring FvwmButtons can pair an existing icon name and explicit
+font family with an ordinary title. Use the shared text path and
+preserve the full label, accessible name, existing images, actions and
+states. No new fonts, dependencies, shaping system, defaults, OS edits
+or guest runs. Verify mapping and fit, builds, real X fallback, focus,
+disabled state, multilingual labels and different sizes. Review
+captures and require independent signed-head clearance before merge.
+
+Lead owns offline Linux lab `desktop216-buttons` (two CPUs, 3 GiB RAM,
+4 GiB scratch, one hour). Remove after export. Keep private evidence
+under `builddir/icon216/buttons` within 96 MiB through review
+(675 GiB free). One endpoint probe then one shared focused checkpoint,
+up to four diagnosed corrections. Preserve unexpected results and stop
+on repeated unexplained failure.
+
+[GlyphIcon results](verification/ICON-BUTTONS-2026-12-27.md)
+cover ten names, paired fallback and focus in three configurations,
+13 font scales and scoped sanitizer checks. Keep #216 open for
+broader integration and qualification. No new OS dependency surfaced.
+
 ## THEME-01 — Linux screen reader and audio playback
 
 Desktop lead owns #75 after #609. Follow focus and speech through
@@ -3852,7 +3876,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | BIND-01 | Done / #213 closed by merged PR269 | [#213](https://github.com/gonz0w/aether-desktop/issues/213). Extend accepted CFG/IPC/provider observation into reusable native model/view bindings; reuse existing transport, state and revision authority. |
 | THEME-02 | P2 / In progress; F1 Shared contracts | [#214](https://github.com/gonz0w/aether-desktop/issues/214). Extend existing palettes/colorsets and the typed settings registry into a small data-driven theme model without replacing FVWM configuration. |
 | ICON-01 | P2 / In progress; F1 Shared contracts | [#215](https://github.com/gonz0w/aether-desktop/issues/215). Reuse the existing Go XDG icon-theme lookup as a bounded shared resolver for native UI, applications, files and collections. |
-| ICON-02 | P2 / Backlog; F2 Native UI | [#216](https://github.com/gonz0w/aether-desktop/issues/216). Support configurable font icons alongside SVG/application icons using the existing font stack and named icon contract. |
+| ICON-02 | P2 / FvwmButtons glyphs verified; F2 Native UI | [#216](https://github.com/gonz0w/aether-desktop/issues/216). Support configurable font icons alongside SVG/application icons using the existing font stack and named icon contract. |
 | RELOAD-01 | Done / #217 closed by merged PR369; F2 Native UI | [#217](https://github.com/gonz0w/aether-desktop/issues/217). Build supported live appearance/component authoring on accepted CFG preview/recovery and generation contracts. |
 | INSPECT-01 | P2 / In progress; V1 binding origins; F2 Native UI | [#218](https://github.com/gonz0w/aether-desktop/issues/218). Extend accepted IPC binding/colorset/appearance inspection into a native opt-in configuration authoring tool. |
 | ACTIONS-01 | P2 / Done; merged PR270; F3 Workspace tools | [#219](https://github.com/gonz0w/aether-desktop/issues/219). Deliver the approved discoverable action palette through existing native collection views, structured queries and command ownership. |

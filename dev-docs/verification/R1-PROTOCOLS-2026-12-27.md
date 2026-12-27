@@ -227,6 +227,26 @@ inspection. The observation checks client publication on the minimal
 Linux Xvfb profile. It does not qualify individual module controls,
 all permission combinations or installed Aether.
 
+## R02 window types under #18
+
+On Linux arm64 Xvfb the inventory mapped eight clients in sequence.
+NORMAL before DOCK and DIALOG before TOOLBAR both kept the ordinary
+frame and actions. This distinguishes the fallback from the first
+choice without claiming a visual distinction between NORMAL and DIALOG.
+After an unknown first atom, DOCK won over NORMAL. DOCK and DESKTOP
+published sticky and both skip hints and omitted minimize and both
+maximize actions. TOOLBAR kept those actions. MENU skipped both lists
+without becoming sticky. NOTIFICATION before NORMAL became viewable
+directly under the root outside the client list. A CARDINAL carrying
+DOCK behaved like an ordinary window. Each removal cleared membership.
+
+The #650 manager and FvwmMFL from the visibility lab passed the shared
+Meson checkpoint with this inventory, ewmh-visibility-xvfb, style-flags,
+mfl-event-flags and action-palette-snapshots. Five passed, none skipped.
+The inventory SHA-256 was
+`7afd9e83c4d5327cd0f1b0eb3445ea2590f6f059d4faf29803773543d1d0885c`.
+No installed Aether or physical monitor coverage is inferred.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

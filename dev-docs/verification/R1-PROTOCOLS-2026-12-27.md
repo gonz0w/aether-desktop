@@ -73,6 +73,31 @@ parent fvwm3.adoc passed. The earlier report and counts below describe
 the earlier binaries. For the current direct invocation below append
 `--without-iconv` when iconv is disabled.
 
+## R02 stacking aliases under #18
+
+With `EWMHUseStackingOrderHints` enabled, one `_NET_WM_STATE` toggle
+containing both `_NET_WM_STATE_ABOVE` and `_NET_WM_STATE_STAYS_ON_TOP`
+applied the same action twice. The [independent client observations](EWMH-STACKING-ALIASES-2026-12-27.json)
+show both names absent after the paired toggle on Desktop `2e8cd5e25`.
+Either name alone and the identical atom twice worked.
+
+The dispatcher now invokes a shared state handler once per message.
+A following request changes SKIP_TASKBAR on a second window. Waiting
+for that later publication avoids accepting a transient change from
+the first action. On Linux arm64 Xvfb all 12 on/off observations
+passed after incremental compilation. These cover either spelling,
+a repeated atom, both alias orders and a distinct second action.
+The latter toggled both the stacking state and SKIP_TASKBAR.
+
+Run the inventory command below with `--without-iconv` for this
+minimal profile. The first invocation omitted that flag and stopped at
+the name count. With the flag, the initial style ignored stacking
+requests. The test now explicitly selects stacking hints. The final
+before and after runs used the same test and module. Only the manager
+changed. These results concern state publication. Physical stacking
+across monitors, other state families and installed Aether acceptance
+remain separate.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

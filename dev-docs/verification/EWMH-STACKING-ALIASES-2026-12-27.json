@@ -1,0 +1,233 @@
+{
+  "before": {
+    "binaries_and_test_sha256": {
+      "out/fvwm3": "7c0e78dbcbb5f23bb87c599d317d8ae5d0ac543f5d6228999a27d1fa757e9b56",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "9deb97bbb35d282483ad6b36b975fb788d00dc2589548a3c80dc14370846094f"
+    },
+    "observations": [
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          null
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          null
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": []
+      }
+    ],
+    "source_sha256": "44650fc663645dbc70ebaf956a74851e84402ec27efb6289e8639965cdb4b238"
+  },
+  "after": {
+    "binaries_and_test_sha256": {
+      "out/fvwm3": "f2e06abadd65324c14c32b0287f94e1e7a330b515413f295c6c2665a90cf5650",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "9deb97bbb35d282483ad6b36b975fb788d00dc2589548a3c80dc14370846094f"
+    },
+    "observations": [
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          null
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          null
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_ABOVE"
+        ],
+        "expected": [],
+        "observed": []
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_SKIP_TASKBAR"
+        ],
+        "expected": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_SKIP_TASKBAR"
+        ],
+        "observed": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_STAYS_ON_TOP",
+          "_NET_WM_STATE_SKIP_TASKBAR"
+        ]
+      },
+      {
+        "request": [
+          "_NET_WM_STATE_ABOVE",
+          "_NET_WM_STATE_SKIP_TASKBAR"
+        ],
+        "expected": [],
+        "observed": []
+      }
+    ],
+    "source_sha256": "650a45ad734194bc58bacd7c9a388f18eb63405b1faf1325b2040e12032d5b08"
+  }
+}

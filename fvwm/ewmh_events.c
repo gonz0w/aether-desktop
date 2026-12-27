@@ -481,7 +481,9 @@ int ewmh_WMState(
 		{
 			maximize |= a1->action(fw, ev, NULL, 0);
 		}
-		if (a2 != NULL && a2 != a1)
+		/* ABOVE and STAYS_ON_TOP name the same operation. Running
+		 * both would immediately undo a toggle. */
+		if (a2 != NULL && (a1 == NULL || a2->action != a1->action))
 		{
 			maximize |= a2->action(fw, ev, NULL, 0);
 		}

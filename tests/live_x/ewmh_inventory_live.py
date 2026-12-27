@@ -14,8 +14,54 @@ import shutil
 import time
 
 from geometry_transition_live import Client
+from legacy_property_live import Event
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
+
+
+def check_stacking_aliases(client, windows, atom, property_value, core, evidence):
+    """Observe the final state after a second client acknowledges the queue."""
+    x, display = client.x, client.display
+    x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int, C.c_long,
+        C.POINTER(Event)]
+    target, witness = windows
+    above = '_NET_WM_STATE_ABOVE'
+    legacy = '_NET_WM_STATE_STAYS_ON_TOP'
+    skip = '_NET_WM_STATE_SKIP_TASKBAR'
+    assert {above, legacy, skip} <= set(evidence['advertisement']['names'])
+
+    def send(window, action, first, second=None):
+        event = Event()
+        msg = event.message
+        msg.type, msg.display, msg.window = 33, display, window
+        msg.message_type, msg.format = atom('_NET_WM_STATE'), 32
+        msg.data[:] = [action, atom(first), atom(second) if second else 0, 1, 0]
+        assert x.XSendEvent(display, client.root, 0, (1 << 19) | (1 << 20),
+            C.byref(event))
+
+    def states(window):
+        return property_value(window, '_NET_WM_STATE', 'ATOM', 32,
+            optional=True) or []
+
+    observations = evidence['stacking_aliases'] = []
+    for first, second in [(above, None), (legacy, None), (above, above),
+                          (above, legacy), (legacy, above), (above, skip)]:
+        for enabled in (True, False):
+            # A paired toggle may transiently publish ABOVE then undo it.
+            # Wait for a later request on the same connection before sampling.
+            send(target, 2, first, second)
+            send(witness, int(enabled), skip)
+            x.XSync(display, 0)
+            wait_for_predicate('ordered state witness', lambda:
+                (atom(skip) in states(witness)) == enabled,
+                time.monotonic() + 5, process=core)
+            current = states(target)
+            seen = [key for key in (above, legacy, skip) if atom(key) in current]
+            expected = ([above, legacy] + ([skip] if second == skip else [])
+                if enabled else [])
+            observations.append(dict(request=[first, second], expected=expected,
+                observed=seen))
+            assert seen == expected, observations[-1]
 
 
 def run(options):
@@ -32,7 +78,7 @@ def run(options):
                     'xserver.log', time.monotonic()+10)
             config = runtime.root / 'config'
             config.write_text(f'ModulePath {options.mfl.parent}\n'
-                'Style * TileCascadePlacement, IconTitleFormat label-%i\n'
+                'Style * TileCascadePlacement, EWMHUseStackingOrderHints, IconTitleFormat label-%i\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
             core = runtime.start('core', [str(options.fvwm), '-d', display,
                 '-f', str(config)], 'core.log', runtime.environment({
@@ -258,6 +304,8 @@ def run(options):
                 property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32) == windows[1:] and
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == windows[1:],
                 time.monotonic()+5, process=core)
+            check_stacking_aliases(clients[1], windows[1:], atom, property_value,
+                core, evidence)
             connection.echo('inventory-recovered')
             evidence['client_death_and_continued_commands'] = 'passed'
         finally:

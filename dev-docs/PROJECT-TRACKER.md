@@ -24,6 +24,17 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 window types.** Desktop lead owns #16 and #18 from 811276f67
+on `codex/18-window-types`. Check the seven advertised types, preference
+order and wrong property type in the remaining r02-skip lab budget.
+One inventory, one diagnosed correction if needed, then the shared
+inventory, visibility and flag checkpoint. Preserve evidence, require
+local gates and separate review. No new window roles or native claims.
+
+[Eight type cases](verification/R1-PROTOCOLS-2026-12-27.md#r02-window-types-under-18)
+and five shared checks passed. Continue with the KDE extensions and
+remaining request and property families. Keep #16 and #18 open.
+
 **R02 allowed actions.** Desktop lead owns #16 and #18 on
 `codex/18-action-publication` from a3a30d612. Compare published
 actions with six reversible style policies and the ten advertised

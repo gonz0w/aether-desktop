@@ -13,10 +13,80 @@ import re
 import shutil
 import time
 
+from colorset_live import WindowAttributes
 from geometry_transition_live import Client
 from legacy_property_live import Event
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
+
+
+def check_window_types(client, atom, prop, core, evidence):
+    prefix = '_NET_WM_WINDOW_TYPE_'
+    roles = {'NORMAL', 'DIALOG', 'DESKTOP', 'DOCK', 'MENU', 'TOOLBAR',
+        'NOTIFICATION'}
+    assert {prefix + role for role in roles} == {
+        name for name in evidence['advertisement']['names'] if name.startswith(prefix)}
+    x, d = client.x, client.display
+    x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+        C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+    x.XGetWindowAttributes.argtypes = [C.c_void_p, C.c_ulong,
+        C.POINTER(WindowAttributes)]
+    rows = evidence['window_types'] = []
+
+    def listed():
+        return window in (prop(client.root, '_NET_CLIENT_LIST', 'WINDOW',
+            32, optional=True) or [])
+
+    for hints, kind, role in [
+            (['NORMAL', 'DOCK'], 'ATOM', 'NORMAL'),
+            (['DIALOG', 'TOOLBAR'], 'ATOM', 'DIALOG'),
+            (['UNKNOWN', 'DOCK', 'NORMAL'], 'ATOM', 'DOCK'),
+            (['MENU'], 'ATOM', 'MENU'), (['TOOLBAR'], 'ATOM', 'TOOLBAR'),
+            (['DESKTOP'], 'ATOM', 'DESKTOP'),
+            (['NOTIFICATION', 'NORMAL'], 'ATOM', 'NOTIFICATION'),
+            (['DOCK'], 'CARDINAL', 'NORMAL')]:
+        window = x.XCreateSimpleWindow(d, client.root, 40, 40, 120, 80, 0, 0, 0)
+        try:
+            values = (C.c_ulong * len(hints))(*(atom(prefix + h) for h in hints))
+            x.XChangeProperty(d, window, atom('_NET_WM_WINDOW_TYPE'), atom(kind),
+                32, 0, C.byref(values), len(hints))
+            x.XMapWindow(d, window)
+            x.XSync(d, 0)
+            attrs = WindowAttributes()
+            wait_for_predicate('visible ' + role, lambda:
+                x.XGetWindowAttributes(d, window, C.byref(attrs)) and
+                attrs.map_state == 2, time.monotonic()+5, process=core)
+            managed = role != 'NOTIFICATION'
+            if managed:
+                wait_for_predicate('listed ' + role, listed,
+                    time.monotonic()+5, process=core)
+            row = dict(hints=hints, kind=kind, expected=role, listed=listed(),
+                framed=client.parent(window) != client.root)
+            rows.append(row)
+            assert row['listed'] == row['framed'] == managed, row
+            if managed:
+                states = prop(window, '_NET_WM_STATE', 'ATOM', 32, optional=True) or []
+                actions = prop(window, '_NET_WM_ALLOWED_ACTIONS', 'ATOM', 32)
+                row['states'] = [key for key in ('STICKY', 'SKIP_PAGER',
+                    'SKIP_TASKBAR') if atom('_NET_WM_STATE_' + key) in states]
+                row['actions'] = [key for key in ('MINIMIZE', 'MAXIMIZE_HORZ',
+                    'MAXIMIZE_VERT') if atom('_NET_WM_ACTION_' + key) in actions]
+        finally:
+            x.XDestroyWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('type removal', lambda: not listed(),
+                time.monotonic()+5, process=core)
+    for row in rows:
+        role = row['expected']
+        if role == 'NOTIFICATION':
+            continue
+        sticky = role in ('DESKTOP', 'DOCK', 'TOOLBAR')
+        expected = ['STICKY'] if sticky else []
+        if sticky or role == 'MENU':
+            expected += ['SKIP_PAGER', 'SKIP_TASKBAR']
+        assert row['states'] == expected, row
+        assert row['actions'] == ([] if role in ('DESKTOP', 'DOCK') else
+            ['MINIMIZE', 'MAXIMIZE_HORZ', 'MAXIMIZE_VERT']), row
 
 
 def check_allowed_actions(window, connection, atom_name, prop, evidence):
@@ -454,6 +524,7 @@ def run(options):
                 findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
+            check_window_types(client, atom, property_value, core, evidence)
             # Publish group modality and one visibility hint before mapping.
             def initial_taskbar(window):
                 x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,

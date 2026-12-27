@@ -255,3 +255,35 @@ The lower eight rows now show plain, decorated and suppressed-icon
 labels after the edit checks. The fallback profile also removes and
 restores secondary faces on the same Pango font map. The default
 driver retains its original before/after edit cells.
+
+### Composed emoji
+
+Use the same private directory as above and add the
+[pinned NotoColorEmoji.ttf](../../dev-docs/verification/EMOJI-WRAP-2026-12-27.json)
+under emoji. Keep Symbola available for the icon loss and recovery
+control. The Linux fixture includes the distribution bitmap scaling
+rule and selects Noto for the emoji family. Keep this configuration
+private to the probe. Use paths without XML metacharacters.
+
+```sh
+export FONTCONFIG_FILE="$lab/color.conf"
+cat >"$FONTCONFIG_FILE" <<EOF
+<fontconfig>
+  <dir>$lab/primary</dir>
+  <dir>$lab/emoji</dir>
+  <dir>$lab/fallback</dir>
+  <cachedir>$lab/cache</cachedir>
+  <include>$PWD/tests/text_eval/emoji.conf</include>
+</fontconfig>
+EOF
+PYTHONPATH=tests/live_x python3 tests/live_x/shaped_run_live.py \
+    --probe /tmp/shaped-run-build/shaped-run-x --mixed emoji \
+    --execution-profile 'local Linux Xvfb' --artifacts-dir "$lab/color-out"
+```
+
+Check the first column for natural text up to 304 px and reflow beyond
+that width. The second column wraps at 240 px. The third intentionally
+ellipsizes. The row offsets in the summary include the final bottom edge.
+The probe rejects layouts exceeding its bounded atlas. A successful
+emoji check requires composed clusters and visible pixels in addition
+to complete font coverage.

@@ -775,6 +775,25 @@ def check_state_requests(client, windows, atom, property_value, core, evidence,
     evidence['skip_style'] = 'passed'
 
 
+def restart_manager(connection, endpoint, core):
+    connection.send(b'Restart\n')
+    connection.expect_closed()
+    connection.close()
+
+    def reconnect():
+        try:
+            return Connection(endpoint)
+        except (ConnectionRefusedError, FileNotFoundError):
+            return None
+
+    replacement = wait_for_predicate('replacement MFL', reconnect,
+        time.monotonic() + 12, process=core)
+    replacement.record()
+    replacement.send(b'set echo\n')
+    replacement.echo('inventory-restarted')
+    return replacement
+
+
 def check_maximize_controls(client, connection, endpoint, atom, prop, core,
                             evidence, query_tree, windows):
     normal = client.geometry(client.frame())
@@ -834,22 +853,8 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
     # The property observer uses a different Display.
     x.XSync(d, 0)
     assert prop(client.root, marker, 'WINDOW', 32) == [foreign]
-    connection.send(b'Restart\n')
-    connection.expect_closed()
-    connection.close()
-
-    def reconnect():
-        try:
-            return Connection(endpoint)
-        except (ConnectionRefusedError, FileNotFoundError):
-            return None
-
-    replacement = wait_for_predicate('replacement MFL', reconnect,
-        time.monotonic() + 12, process=core)
+    replacement = restart_manager(connection, endpoint, core)
     try:
-        replacement.record()
-        replacement.send(b'set echo\n')
-        replacement.echo('maximize-restarted')
         owner, = prop(client.root, marker, 'WINDOW', 32)
         children = query_tree(client.root)[2]
         assert foreign in children and owner in children and owner != foreign
@@ -1028,6 +1033,8 @@ def run(options):
                 findings.append('EWMH 1.5 section 3.9: workarea needs positive dimensions')
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
+            connection = restart_manager(connection, endpoint, core)
+            check_lists(client, [], property_value, query_tree, evidence, 'empty restart')
             check_window_types(client, atom, property_value, core, evidence, connection)
             check_icon_geometry(client, atom, property_value, core, evidence, connection)
             check_legacy_tray(client, atom, property_value, core, evidence)

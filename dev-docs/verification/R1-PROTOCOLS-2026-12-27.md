@@ -545,6 +545,13 @@ The ordinary build passed ewmh-focus-linux, session-clients-policy,
 configure-merge-xvfb and workspace-tools-core. Asciidoctor rendered
 the updated Restart help.
 
+Separate review found that the first global monitor could create a
+synthetic uninitialized client in an empty session. This was a source
+finding. The loader now stops at the global section. The final inventory
+(e9687a168184) checked empty lists after a first restart, then the
+populated sequence above. Both the ordinary manager (b6a1a5061250)
+and the instrumented manager (22096edd0525) passed.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

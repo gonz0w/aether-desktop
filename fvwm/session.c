@@ -1311,6 +1311,12 @@ LoadWindowStates(char *filename)
 			set_sm_properties(ssm_conn, s1, FSmRestartIfRunning);
 			set_real_state_filename(s1);
 		}
+		else if (!strcmp(s1, "[GLOBAL]"))
+		{
+			/* Global monitors are not client records. In particular,
+			 * a restart with no clients must leave num_match zero. */
+			break;
+		}
 		else if (Restarting && num_match == 0 &&
 			 !strcmp(s, "[MAPPING_ORDER]\n"))
 		{
@@ -1351,15 +1357,14 @@ LoadWindowStates(char *filename)
 			       sizeof(window_flags));
 			matches[num_match - 1].used = 0;
 		}
+		else if (num_match == 0)
+		{
+			continue;
+		}
 		else if (!strcmp(s1, "[MONITOR]"))
 		{
 			struct monitor *m;
 
-			if (num_match == 0) {
-				num_match++;
-				matches = fxrealloc(
-					(void *)matches, sizeof(Match), num_match);
-			}
 			sscanf(s, "%*s %i", &pos);
 			m = monitor_by_output(pos);
 			matches[num_match - 1].m = m;

@@ -68,6 +68,13 @@ consumer groups. Keep the early observer and setup failures. Continue
 #16 and #18 with the final protocol register and any unresolved
 release dispositions. Installed Aether remains with #52.
 
+Review of 4febafe22 identified an uninitialized synthetic client
+when only a global monitor was saved. The read is indeterminate,
+so a reliable baseline assertion is unavailable. End client parsing
+at the global section and exercise empty and populated restart in
+the corrected normal and instrumented inventories once each. Keep
+the four unchanged consumer results. Require new signed-head review.
+
 **R02 icon name deletion.** Desktop lead owns #16 and #18 from
 d5882f1d5 on `codex/18-icon-name-fallback`. On client deletion
 check that the visible property clears, the latest WM_ICON_NAME

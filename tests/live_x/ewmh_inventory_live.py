@@ -165,6 +165,72 @@ def check_allowed_actions(window, connection, atom_name, prop, evidence):
         assert row['expected'] == row['observed'], row
 
 
+def send_request(client, window, name, atom, values, fmt=32):
+    x, d = client.x, client.display
+    x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int, C.c_long,
+        C.POINTER(Event)]
+    event = Event()
+    msg = event.message
+    msg.type, msg.display, msg.window = 33, d, window
+    msg.message_type, msg.format = atom(name), fmt
+    msg.data[:] = values
+    assert x.XSendEvent(d, client.root, 0, (1 << 19) | (1 << 20), C.byref(event))
+
+
+def check_close(client, witness, atom, prop, connection, core, evidence):
+    x, d = client.x, client.display
+    x.XCheckTypedWindowEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
+        C.POINTER(Event)]
+    x.XSetWMProtocols.argtypes = [C.c_void_p, C.c_ulong, C.POINTER(C.c_ulong),
+        C.c_int]
+    delete = C.c_ulong(atom('WM_DELETE_WINDOW'))
+    target = x.XCreateSimpleWindow(d, client.root, 10, 10, 90, 60, 0, 0, 0)
+    rows = evidence['close_requests'] = []
+    try:
+        x.XStoreName(d, target, b'close probe')
+        assert x.XSetWMProtocols(d, target, C.byref(delete), 1)
+        x.XMapWindow(d, target)
+        x.XSync(d, 0)
+        wait_for_predicate('close probe adoption', lambda:
+            target in prop(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+            time.monotonic()+5, process=core)
+        skip = atom('_NET_WM_STATE_SKIP_TASKBAR')
+
+        def skipped():
+            return skip in (prop(witness, '_NET_WM_STATE', 'ATOM', 32,
+                optional=True) or [])
+
+        initial = skipped()
+        for fmt, style in [(8, None), (16, None), (32, '!Closable'), (32, 'Closable')]:
+            if style:
+                connection.send(f'Style "close probe" {style}\nUpdateStyles\n'.encode())
+                connection.echo('close-' + style)
+            enabled = not skipped()
+            send_request(client, target, '_NET_CLOSE_WINDOW', atom,
+                [0, 2, 0, 0, 0], fmt)
+            send_request(client, witness, '_NET_WM_STATE', atom,
+                [int(enabled), skip, 0, 1, 0])
+            x.XSync(d, 0)
+            wait_for_predicate('ordered close witness', lambda:
+                skipped() == enabled, time.monotonic()+5, process=core)
+            event = Event()
+            delivered = bool(x.XCheckTypedWindowEvent(d, target, 33, C.byref(event)))
+            if delivered:
+                msg = event.message
+                assert msg.message_type == atom('WM_PROTOCOLS') and msg.format == 32
+                assert msg.data[0] == delete.value
+                assert not x.XCheckTypedWindowEvent(d, target, 33, C.byref(event))
+            rows.append(dict(format=fmt, style=style, delivered=delivered))
+        assert skipped() == initial
+        assert [r['delivered'] for r in rows] == [False, False, False, True], rows
+    finally:
+        x.XDestroyWindow(d, target)
+        x.XSync(d, 0)
+        wait_for_predicate('close probe removal', lambda:
+            target not in prop(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+            time.monotonic()+5, process=core)
+
+
 def check_state_requests(client, windows, atom, property_value, core, evidence,
                          connection):
     """Use a second window as an ordered witness for each state request."""
@@ -620,6 +686,8 @@ def run(options):
             assert atom('_NET_WM_STATE_MODAL') in initial
             evidence['initial_group_modal'] = True
             evidence['initial_taskbar_only'] = True
+            check_close(client, windows[1], atom, property_value, connection,
+                core, evidence)
             check_allowed_actions(windows[1], connection, atom_name,
                 property_value, evidence)
             connection.send(f'WindowId {windows[0]} Raise\n'.encode())

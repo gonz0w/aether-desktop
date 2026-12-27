@@ -87,6 +87,7 @@ typedef struct _match
 	int x_max, y_max, w_max, h_max;
 	int width_defect_max, height_defect_max;
 	int max_x_offset, max_y_offset;
+	unsigned int max_axes;
 	struct monitor *m;
 	int desktop;
 	int layer;
@@ -482,7 +483,7 @@ SaveWindowStates(FILE *f)
 		get_visible_icon_geometry(ewin, &ig);
 		fprintf(
 			f, "  [GEOMETRY] %i %i %i %i %i %i %i %i %i %i %i %i"
-			" %i %i %i\n",
+			" %i %i %i %u\n",
 			save_g.x, save_g.y, save_g.width, save_g.height,
 			ewin->g.max.x, ewin->g.max.y, ewin->g.max.width,
 			ewin->g.max.height, ewin->g.max_defect.width,
@@ -490,7 +491,8 @@ SaveWindowStates(FILE *f)
 			ig.x + ((!is_icon_sticky_across_pages) ? m->virtual_scr.Vx : 0),
 			ig.y + ((!is_icon_sticky_across_pages) ? m->virtual_scr.Vy : 0),
 			ewin->hints.win_gravity,
-			ewin->g.max_offset.x, ewin->g.max_offset.y);
+			ewin->g.max_offset.x, ewin->g.max_offset.y,
+			ewin->g.max_axes);
 		fprintf(f, "  [MONITOR] %i\n", (int)ewin->m->si->rr_output);
 		fprintf(f, "  [DESK] %i\n", ewin->Desk);
 		/* set the layer to the default layer if the layer has been
@@ -1279,6 +1281,7 @@ LoadWindowStates(char *filename)
 			matches[num_match - 1].y = 0;
 			matches[num_match - 1].w = 100;
 			matches[num_match - 1].h = 100;
+			matches[num_match - 1].max_axes = 0;
 			matches[num_match - 1].x_max = 0;
 			matches[num_match - 1].y_max = 0;
 			matches[num_match - 1].w_max = monitor_get_all_widths();
@@ -1311,7 +1314,7 @@ LoadWindowStates(char *filename)
 		else if (!strcmp(s1, "[GEOMETRY]"))
 		{
 			sscanf(s, "%*s %i %i %i %i %i %i %i %i %i %i %i %i"
-			       " %i %i %i",
+			       " %i %i %i %1u",
 			       &(matches[num_match - 1].x),
 			       &(matches[num_match - 1].y),
 			       &(matches[num_match - 1].w),
@@ -1326,7 +1329,8 @@ LoadWindowStates(char *filename)
 			       &(matches[num_match - 1].icon_y),
 			       &(matches[num_match - 1].gravity),
 			       &(matches[num_match - 1].max_x_offset),
-			       &(matches[num_match - 1].max_y_offset));
+			       &(matches[num_match - 1].max_y_offset),
+			       &(matches[num_match - 1].max_axes));
 		}
 		else if (!strcmp(s1, "[DESK]"))
 		{
@@ -1558,6 +1562,8 @@ MatchWinToSM(
 				matches[i].height_defect_max;
 			ewin->g.max_offset.x = matches[i].max_x_offset;
 			ewin->g.max_offset.y = matches[i].max_y_offset;
+			ewin->g.max_axes = matches[i].max_axes <=
+			    EWMH_MAXIMIZE_FULL ? matches[i].max_axes : 0;
 			SET_STICKY_ACROSS_PAGES(
 				ewin, IS_STICKY_ACROSS_PAGES(&(matches[i])));
 			SET_STICKY_ACROSS_DESKS(

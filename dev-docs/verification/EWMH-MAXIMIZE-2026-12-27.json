@@ -1,0 +1,956 @@
+{
+  "base": "44666fbff9239156be07c6302ec43a079bba1fdf",
+  "profile": "arm64 Linux Xvfb minimal without iconv",
+  "baseline": {
+    "files": {
+      "out/fvwm3": "f2e06abadd65324c14c32b0287f94e1e7a330b515413f295c6c2665a90cf5650",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "b2421e9ad3f9eefcd0b73812f1eb4e8badd27d4178de1fd5dbfe125d5f91ee50"
+    },
+    "result": "AssertionError: {'request': [1, '_NET_WM_STATE_MAXIMIZED_HORZ', None], 'expected': ['_NET_WM_STATE_MAXIMIZED_HORZ', '_NET_WM_STATE_MAXIMIZED_HORIZ'], 'observed': ['_NET_WM_STATE_MAXIMIZED_HORZ', '_NET_WM_STATE_MAXIMIZED_HORIZ', '_NET_WM_STATE_MAXIMIZED_VERT'], 'geometry': (0, 0, 800, 124), 'goal': (0, 0, 800, 124)}",
+    "requests": [
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_HORZ"
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          214,
+          0,
+          204,
+          600
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MAXIMIZED_HORZ"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      }
+    ]
+  },
+  "corrected": {
+    "files": {
+      "out/fvwm3": "7d8037d8c43bd584fa3a259f16305603bd69567789f59c7c2db84a102184820e",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "b2421e9ad3f9eefcd0b73812f1eb4e8badd27d4178de1fd5dbfe125d5f91ee50"
+    },
+    "result": "Independent EWMH advertisement, identity, clients and extents passed"
+  },
+  "controls": {
+    "files": {
+      "out/fvwm3": "7d8037d8c43bd584fa3a259f16305603bd69567789f59c7c2db84a102184820e",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "574051ba895d7f3b304539262987f187ce5ad06d49e9d670d9cd5e6a67d3753c"
+    },
+    "result": "AssertionError: {'step': 'restart', 'axes': 'hv', 'geometry': (0, 0, 800, 600)}",
+    "controls": [
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "on 0 100",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 0 0",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "fullscreen on",
+        "axes": "",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "fullscreen off",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "restart",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      }
+    ]
+  },
+  "final": {
+    "files": {
+      "out/fvwm3": "f1fe2828dc43dd362e0751ed29363f722f398f31d2d64c3b223a4a4df7ced7d4",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "574051ba895d7f3b304539262987f187ce5ad06d49e9d670d9cd5e6a67d3753c"
+    },
+    "result": "AssertionError: {'step': 'restore', 'axes': '', 'geometry': (214, 0, 214, 153)}",
+    "controls": [
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "on 0 100",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 0 0",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "fullscreen on",
+        "axes": "",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "fullscreen off",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "restart",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "restore",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          214,
+          153
+        ]
+      }
+    ]
+  },
+  "matched": {
+    "files": {
+      "out/fvwm3": "f1fe2828dc43dd362e0751ed29363f722f398f31d2d64c3b223a4a4df7ced7d4",
+      "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+      "src/tests/live_x/ewmh_inventory_live.py": "a03a4c6cba2305b20c8dc4fec1ec7c4c2cb448f370aea942a121449e5c1d1256"
+    },
+    "result": "Independent EWMH advertisement, identity, clients and extents passed",
+    "requests": [
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          214,
+          0,
+          204,
+          600
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          214,
+          0,
+          204,
+          600
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_HORZ"
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          null
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          214,
+          0,
+          204,
+          600
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          600
+        ]
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MAXIMIZED_HORZ"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          null
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_MAXIMIZED_VERT",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ"
+        ],
+        "expected": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "observed": [
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_HORIZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ],
+        "goal": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_MAXIMIZED_HORZ",
+          "_NET_WM_STATE_MAXIMIZED_VERT"
+        ],
+        "expected": [],
+        "observed": [],
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ],
+        "goal": [
+          214,
+          0,
+          204,
+          124
+        ]
+      }
+    ],
+    "controls": [
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "on 0 100",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 0 0",
+        "axes": "hv",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "off",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      },
+      {
+        "step": "on 100 0",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "fullscreen on",
+        "axes": "",
+        "geometry": [
+          0,
+          0,
+          800,
+          600
+        ]
+      },
+      {
+        "step": "fullscreen off",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "restart",
+        "axes": "h",
+        "geometry": [
+          0,
+          0,
+          800,
+          124
+        ]
+      },
+      {
+        "step": "restore",
+        "axes": "",
+        "geometry": [
+          214,
+          0,
+          204,
+          124
+        ]
+      }
+    ]
+  },
+  "restart_trace": [
+    "AX save 600001 axes=1 max=800x124 hints=0,2 fs=0",
+    "AX match 600001 axes=1 max=800x124 hints=2,1 fs=0",
+    "AX adopt 600001 axes=1 max=800x124 hints=0,2 fs=0",
+    "AX maximize 600001 axes=1 max=800x124 hints=0,2 fs=0"
+  ]
+}

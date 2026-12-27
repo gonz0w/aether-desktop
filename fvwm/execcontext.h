@@ -28,6 +28,7 @@ typedef enum
 	EXCT_QUIT = 'Q',
 	EXCT_TORESTART = 'r',
 	EXCT_EVENT ='E',
+	EXCT_EWMH_MAXIMIZE = 'X',
 	EXCT_MODULE ='M',
 	EXCT_MENULOOP ='m',
 	EXCT_PAGING = 'P',

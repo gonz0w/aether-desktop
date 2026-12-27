@@ -393,6 +393,13 @@ typedef struct snap_attraction_t
 	} types;
 } snap_attraction_t;
 
+enum maximize_axis
+{
+	EWMH_MAXIMIZE_HORIZ = 1,
+	EWMH_MAXIMIZE_VERT = 2,
+	EWMH_MAXIMIZE_FULL = EWMH_MAXIMIZE_HORIZ | EWMH_MAXIMIZE_VERT
+};
+
 typedef struct window_g
 {
 	rectangle frame;
@@ -406,6 +413,8 @@ typedef struct window_g
 	/* original delta between normalized and maximized window,
 	 * used to keep unmaximized window at same screen position */
 	position max_offset;
+	/* Zero denotes legacy geometry without per-axis information. */
+	unsigned int max_axes;
 } window_g;
 
 /* for each window that is on the display, one of these structures

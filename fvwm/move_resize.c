@@ -5402,6 +5402,7 @@ static void unmaximize_fvwm_window(
 	if (fw->fullscreen.was_maximized) {
 		fw->fullscreen.was_maximized = 0;
 		fw->g.max = fw->fullscreen.g.max;
+		fw->g.max_axes = fw->fullscreen.g.max_axes;
 		fw->g.max_defect = fw->fullscreen.g.max_defect;
 		fw->g.max_offset = fw->fullscreen.g.max_offset;
 		apply_decor_change(fw);
@@ -5511,8 +5512,9 @@ static void unmaximize_fvwm_window(
 }
 
 static void maximize_fvwm_window(
-	FvwmWindow *fw, rectangle *geometry)
+	FvwmWindow *fw, rectangle *geometry, unsigned int axes)
 {
+	fw->g.max_axes = axes;
 	SET_MAXIMIZED(fw, 1);
 	fw->g.max_defect.width = 0;
 	fw->g.max_defect.height = 0;
@@ -5844,6 +5846,22 @@ void CMD_Maximize(F_CMD_ARGS)
 	}
 	else /* maximize */
 	{
+		unsigned int axes = 0;
+
+		/* A client replaces the set of maximized axes atomically.
+		 * Native commands retain the current size on a zero axis. */
+		if (exc->type == EXCT_EWMH_MAXIMIZE && IS_MAXIMIZED(fw))
+			get_relative_geometry(fw, &new_g, &fw->g.normal);
+		else if (IS_MAXIMIZED(fw))
+			axes = fw->g.max_axes ? fw->g.max_axes :
+			    EWMH_MAXIMIZE_FULL;
+		if (val1 > 0)
+			axes |= EWMH_MAXIMIZE_HORIZ;
+		if (val2 > 0)
+			axes |= EWMH_MAXIMIZE_VERT;
+		if (val1 == 0 && val2 == 0)
+			axes = EWMH_MAXIMIZE_FULL;
+
 		/* handle command line arguments */
 		if (grow_up || grow_down)
 		{
@@ -5897,7 +5915,7 @@ void CMD_Maximize(F_CMD_ARGS)
 			new_g.width = scr.width;
 		}
 		/* now maximize it */
-		maximize_fvwm_window(fw, &new_g);
+		maximize_fvwm_window(fw, &new_g, axes);
 	}
 	EWMH_SetWMState(fw, False);
 
@@ -5931,7 +5949,7 @@ void CMD_ResizeMaximize(F_CMD_ARGS)
 		max_g.y -= m->virtual_scr.Vy;
 		fw->g.normal = normal_g;
 		/* and mark it as maximized */
-		maximize_fvwm_window(fw, &max_g);
+		maximize_fvwm_window(fw, &max_g, EWMH_MAXIMIZE_FULL);
 	}
 	EWMH_SetWMState(fw, False);
 	update_fvwm_monitor(fw);
@@ -5960,7 +5978,7 @@ void CMD_ResizeMoveMaximize(F_CMD_ARGS)
 		max_g.y -= m->virtual_scr.Vy;
 		fw->g.normal = normal_g;
 		/* and mark it as maximized */
-		maximize_fvwm_window(fw, &max_g);
+		maximize_fvwm_window(fw, &max_g, EWMH_MAXIMIZE_FULL);
 	}
 	EWMH_SetWMState(fw, False);
 	update_fvwm_monitor(fw);

@@ -98,6 +98,36 @@ changed. These results concern state publication. Physical stacking
 across monitors, other state families and installed Aether acceptance
 remain separate.
 
+## R02 independent maximize axes under #18
+
+The [request and restart observations](EWMH-MAXIMIZE-2026-12-27.json)
+compare both horizontal spellings and vertical maximization with the
+actual outer frame. Use the inventory command below with
+`--without-iconv` on the minimal profile. A later state change on a
+second window marks the end of each request.
+
+On 44666fbff a horizontal request gave an 800×124 frame on an 800×600
+screen but published both axes. Adding vertical left the height at 124.
+Removing horizontal cleared both states. The corrected handler applies
+the request to the saved axes once, through the command engine.
+Only the EWMH request restores removed axes from normal geometry.
+
+All 12 client observations passed after the first correction. Additional
+controls found restart reapplying a stale vertical hint to saved
+horizontal geometry. A temporary diagnostic in the isolated lab
+confirmed 800×124 and mask 1 at save, match and adoption before another
+maximize command. A matched session now honors the explicit axes.
+The optional last geometry field leaves older records readable.
+
+The next run preserved horizontal state. Its final restore compared
+a temporary border-only frame with the original title and borders.
+The 200×120 client implies 204×124 and 214×153 respectively. The
+fixture now loads the same style on restart. The final manager passed
+all 12 requests, 12 stacking checks and 10 native command, fullscreen,
+restart and restore observations. The manual rendered without warnings.
+Installed Aether, different decorations across restart and physical
+multi-monitor qualification remain open.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

@@ -7,12 +7,17 @@ covers the same checks. See [platform support](SUPPORT.md) and the
 [verification guide](ci/README.md).
 
 [Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52) remains
-open. Keep the installed inputs at `2e33218b`. The [host checks](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md)
-cover package selection, launch records and seed admission. The
-[reproducibility report](verification/PORT-01-AF09-2026-12-25.md) records
-matching AF09 engines and seed payloads for pair `cec2abd9`. Aether
-owns the integrated candidate and the single reviewed guest run.
-Track newer guest evidence separately from this pinned handoff.
+open. For new [Aether #246](https://github.com/gonz0w/Aether/issues/246)
+development builds, the OS integration lead [resolves Desktop main once](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8106756419)
+per candidate and records its commit and tree. Build the manager and
+FvwmMFL together, refresh notices and check the installed package and
+launch record before guest review. Freeze each reviewed candidate.
+Aether owns guest execution. The [same-boot restart](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8109928059)
+result applies to its recorded inputs.
+
+Keep `2e33218b` for replay of the [serial handoff](verification/PORT-01-SERIAL-HANDOFF-2026-12-24.md).
+The [AF09 report](verification/PORT-01-AF09-2026-12-25.md) retains its
+original pair `cec2abd9`. Historical pins below describe those trials.
 
 [Active backlog](#active-backlog) · [Prior checkpoint logs](history/README.md#tracker-records)
 · [Verification reports](verification/README.md)
@@ -21,7 +26,7 @@ Track newer guest evidence separately from this pinned handoff.
 
 **December 27 follow-up.** [The R1 cleanup checkpoint](#r1-offline-source-and-tool-retirement)
 resolves the archive blocker for #14 and #40 with #53. Continue #52
-on its existing installed pins. [Local reuse checks](#r1-development-and-minimal-profile-reuse)
+with the candidate procedure above. [Local reuse checks](#r1-development-and-minimal-profile-reuse)
 cover all four profiles. Keep #11, #13 and #226 with their actual
 candidate qualification and carry shared repairs with affected callers.
 
@@ -35,12 +40,11 @@ package pins. No cleanup item grants a new guest run.
 **Desktop pickup.** [Aether #464](https://github.com/gonz0w/Aether/issues/464)
 closed after the [graphical shell run](https://github.com/gonz0w/Aether/issues/464#issuecomment-8099969333).
 [Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8125231796)
-has the Slate startup selection in PR #628. Keep the original installed
-inputs pinned. Clipboard capture remains disabled.
+has the Slate startup selection in PR #628. Keep reviewed inputs
+frozen for replay. Clipboard capture remains disabled.
 
-**2026-12-25 update.** Resume #52 after completing [#537](https://github.com/gonz0w/aether-desktop/issues/537)
-with the installed pair pinned to `2e33218b`. Earlier platform matrices and
-BSD follow-ups below are historical.
+[Desktop #537](https://github.com/gonz0w/aether-desktop/issues/537)
+supersedes earlier platform matrices and BSD follow-ups below.
 
 **Integrated desktop direction, 2026-12-22.** Follow the [integrated desktop priority](#integrated-desktop-os)
 and [Aether platform decision](#aether-desktop-transition). Complete the

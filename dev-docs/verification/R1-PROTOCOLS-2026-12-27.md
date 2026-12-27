@@ -291,6 +291,24 @@ Root geometry and viewport checks follow separately.
 Inventory SHA-256 `0aeec0b5e1ec99ccce85e5d1a8c1b35a78a35970722734b0029c7336574acd84`.
 Manager changed from `f7fd4a30881d` to `e876c45f370b`.
 
+## R02 desktop requests under #18
+
+All 16 ordered Xvfb requests passed on the #653 Linux arm64 manager.
+A request for two horizontal pages published 1600 by 600. Advancing
+the viewport by 800 moved the client frame left by exactly 800 pixels.
+Format 8 and 16 requests to reset the viewport left both the published
+position and the frame unchanged. Format 32 returned the frame to
+its original coordinates. The client restored the original page size.
+
+The root accepted two desktops, current desktop 1 and return to 0.
+The window published desktop 1, then 0. Both the standard all-desktops
+value and the legacy -2 request published 0xffffffff. Moving back to
+desktop 0 cleared each. The final count returned to one. A state request
+on another window established order before each sample. This checks
+one screen and representable desktop IDs only.
+
+Inventory SHA-256 `0ed4c9774fbbe7594efa3f0ba91c344ff39d6c4676f76cb0f528bfefe09f3431`.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

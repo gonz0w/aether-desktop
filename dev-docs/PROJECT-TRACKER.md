@@ -24,6 +24,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 desktop requests.** Desktop lead owns #16 and #18 on
+`codex/18-desktop-requests` from 73282152d. Check the root table
+against actual page motion, geometry, count and current desktop.
+Check WM_DESKTOP requests against the advertised set and sticky
+sentinels. Reuse r02-requests within existing bounds. One observation
+and a focused diagnosed correction only. Preserve failures and
+require local gates and separate review. Keep existing commands,
+multi-monitor policy and installed acceptance separate.
+
+[Desktop requests](verification/R1-PROTOCOLS-2026-12-27.md#r02-desktop-requests-under-18)
+passed 16 observations. Source review found different limits for
+initial hints, live moves and root publication. Check those bounds
+under W03 before geometry requests. Leave #16 and #18 open.
+
 **R02 and W03 client messages.** Desktop lead owns #16 and #18
 from 6c8062559 on `codex/18-window-requests`. Check Close delivery,
 wrong message formats, permissions and continued dispatch using

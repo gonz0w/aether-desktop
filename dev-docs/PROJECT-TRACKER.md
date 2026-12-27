@@ -24,6 +24,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Shared W03 checkpoint.** Desktop lead owns #16 and #18 on
+`codex/18-request-checkpoint` from 2d93a3655 after #652 through
+#655. Run one Linux arm64 Xvfb group with the r02-requests binaries
+for focus, lifecycle and desktop publication. Reuse the finalmonitor
+inventory for placement and tray. Stop and record any failure.
+Keep growth policy, multiple physical outputs and installed acceptance
+separate. Require repository checks and independent review.
+
+[Shared results](verification/R1-PROTOCOLS-2026-12-27.md#shared-request-checkpoint-through-655)
+passed four Xvfb groups, including restart and desktop publication
+recovery. Keep #16 and #18 open. The next decision is whether an app
+can create a desktop by requesting it on a window. Until resolved,
+preserve existing implicit growth for live moves only. Remaining
+request work includes move, resize and stacking.
+
 **W03 application desktop limits.** Desktop lead owns #16 and #18
 on `codex/18-desktop-bounds` from 56256067f. Compare initial and
 live desktop hints against root publication at normal IDs, the old

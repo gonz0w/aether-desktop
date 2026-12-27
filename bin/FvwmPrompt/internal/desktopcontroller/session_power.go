@@ -9,9 +9,11 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"time"
 
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionprovider"
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionservice"
 )
 
@@ -24,6 +26,26 @@ type sessionConfirmation struct {
 type sessionActionView struct {
 	allowed bool
 	detail  string
+}
+
+func (d *Controller) directLockerPlan() ([]string, error) {
+	return sessionprovider.LockerPlan(d.system, exec.LookPath)
+}
+
+func (d *Controller) directSessionAction(action string) sessionActionView {
+	if action == "lock" {
+		if _, err := d.directLockerPlan(); err != nil {
+			return sessionActionView{detail: "unavailable: no platform provider"}
+		}
+		if d.closed || d.lockerPending {
+			return sessionActionView{detail: "unavailable; protection unconfirmed"}
+		}
+		return sessionActionView{allowed: true, detail: "request-capable; protection unconfirmed"}
+	}
+	if !sessionprovider.NativePowerSupported(d.system, action) {
+		return sessionActionView{detail: "unavailable: no platform provider"}
+	}
+	return sessionActionView{allowed: d.workerAvailable(), detail: "native request; permission unknown"}
 }
 
 // A configured endpoint is an intended owner even before the first handshake
@@ -176,22 +198,14 @@ func (d *Controller) sessionMenu() desktopsettings.Menu {
 	menu.AddMessage(desktopsettings.MenuMessage("Session settings..."), "SendToModule FvwmDesktop edit-settings group:session")
 	for _, action := range []string{"lock", "poweroff", "reboot", "suspend"} {
 		view := d.sessionAction(action)
+		if !d.sessionOwnerExpected() && action != "suspend" {
+			view = d.directSessionAction(action)
+		}
 		command := "Greyed"
-		if d.sessionOwnerExpected() {
-			if view.allowed {
-				command = "SendToModule FvwmDesktop confirm " + action
-				if action == "lock" {
-					command = "SendToModule FvwmDesktop lock"
-				}
-			}
-		} else if action != "suspend" {
-			view.detail = "native request; permission unknown"
+		if view.allowed {
+			command = "SendToModule FvwmDesktop confirm " + action
 			if action == "lock" {
-				if found("xlock") != "" || found("slock") != "" {
-					command = "SendToModule FvwmDesktop lock"
-				}
-			} else if d.workerAvailable() {
-				command = "SendToModule FvwmDesktop confirm " + action
+				command = "SendToModule FvwmDesktop lock"
 			}
 		}
 		menu.Rows = append(menu.Rows, desktopsettings.Row{sessionPanelText(title(action) + ": " + sessionPanelActionDetail(view.detail)), command})
@@ -235,7 +249,11 @@ func (d *Controller) confirmSessionAction(action string) error {
 	if action != "poweroff" && action != "reboot" {
 		return errors.New("Unknown session confirmation")
 	}
-	if d.sessionOwnerExpected() && !d.sessionAction(action).allowed {
+	view := d.sessionAction(action)
+	if !d.sessionOwnerExpected() {
+		view = d.directSessionAction(action)
+	}
+	if !view.allowed {
 		return errors.New("Power capability unavailable; refresh Session and services")
 	}
 	d.dismissSessionConfirmation()
@@ -275,7 +293,7 @@ func (d *Controller) sessionConfirmationControl(argument string) error {
 	if s := d.session.snapshot; s != nil {
 		stale = stale || c.owner != s.Generation || c.operation != s.Operation || c.provider != s.Power.Generation || !d.sessionAction(c.action).allowed
 	} else {
-		stale = stale || c.owner != "" || d.sessionOwnerExpected()
+		stale = stale || c.owner != "" || d.sessionOwnerExpected() || !d.directSessionAction(c.action).allowed
 	}
 	if stale {
 		return errors.New("Session confirmation is stale; refresh the provider")

@@ -29,13 +29,18 @@ func resolve(lookPath func(string) (string, error), name string) (string, error)
 	return path, nil
 }
 
+// NativePowerSupported admits fixed Linux test requests before discovery.
+func NativePowerSupported(system, action string) bool {
+	return system == "Linux" && (action == "poweroff" || action == "reboot")
+}
+
 // NativePlan returns a literal command for poweroff or reboot. An installed
 // tool does not establish permission, and a failed request must not be replayed.
 func NativePlan(system, action string, lookPath func(string) (string, error)) ([]string, error) {
 	if action != "poweroff" && action != "reboot" {
 		return nil, errors.New("unsupported power action")
 	}
-	if system != "Linux" {
+	if !NativePowerSupported(system, action) {
 		return nil, errors.New("unsupported power platform")
 	}
 	if path, err := resolve(lookPath, "systemctl"); err == nil {
@@ -52,9 +57,12 @@ func NativePlan(system, action string, lookPath func(string) (string, error)) ([
 	return []string{path, flag, "now"}, nil
 }
 
-// LockerPlan discovers a fixed locker. Successful discovery, process start and
-// process lifetime never establish secure readiness for coordinated suspend.
-func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
+// LockerPlan discovers a fixed Linux test provider. Successful discovery,
+// process start and lifetime never establish secure readiness for suspend.
+func LockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
+	if system != "Linux" {
+		return nil, errors.New("unsupported locker platform")
+	}
 	for _, name := range []string{"xlock", "slock"} {
 		if path, err := resolve(lookPath, name); err == nil {
 			return []string{path}, nil
@@ -66,13 +74,14 @@ func LockerPlan(lookPath func(string) (string, error)) ([]string, error) {
 // OwnedLockerPlan adds the Linux provider whose callback the session parent
 // can observe. Direct-desktop locker selection remains separate.
 func OwnedLockerPlan(system string, lookPath func(string) (string, error)) ([]string, error) {
-	if plan, err := LockerPlan(lookPath); err == nil {
+	if system != "Linux" {
+		return nil, errors.New("unsupported locker platform")
+	}
+	if plan, err := LockerPlan(system, lookPath); err == nil {
 		return plan, nil
 	}
-	if system == "Linux" {
-		if path, err := resolve(lookPath, "xsecurelock"); err == nil {
-			return []string{path}, nil
-		}
+	if path, err := resolve(lookPath, "xsecurelock"); err == nil {
+		return []string{path}, nil
 	}
 	return nil, errors.New("no supported locker installed")
 }

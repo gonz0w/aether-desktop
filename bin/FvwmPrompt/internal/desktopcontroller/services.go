@@ -22,6 +22,7 @@ import (
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopcheck"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopworker"
+	"github.com/fvwmorg/FvwmPrompt/internal/sessionprovider"
 	"github.com/fvwmorg/FvwmPrompt/internal/startuplaunch"
 	"github.com/fvwmorg/FvwmPrompt/internal/xdgmenu"
 )
@@ -149,15 +150,12 @@ func (d *Controller) lock() {
 		d.notice("A lock request is already pending; protection is unconfirmed.")
 		return
 	}
-	path := found("xlock")
-	if path == "" {
-		path = found("slock")
-	}
-	if path == "" {
+	plan, err := d.directLockerPlan()
+	if err != nil {
 		d.notice("No secure X11 locker is available. The screen has NOT been locked.")
 		return
 	}
-	command, err := d.startDetached([]string{path}, "")
+	command, err := d.startDetached(plan, "")
 	if err != nil {
 		d.notice("Could not start locker; the screen has NOT been locked: " + err.Error())
 		return
@@ -183,6 +181,10 @@ func (d *Controller) power(action string) {
 		if err := d.startSessionRequest(action, nil); err != nil {
 			d.notice("Session power request unavailable; no fallback was sent. Refresh Session and services.")
 		}
+		return
+	}
+	if !sessionprovider.NativePowerSupported(d.system, action) {
+		d.notice("Power control is unavailable: no platform provider.")
 		return
 	}
 	if d.closed || d.systemBinding.lost {

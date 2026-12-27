@@ -98,6 +98,28 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 session fallback
+
+Desktop lead owns #77 and #225 on `codex/77-aether-session-fallback`
+from 563e0a220. In direct sessions, keep Lock, Power off and Reboot
+disabled when the platform lacks providers. Refuse keyboard and stale
+requests too. Test with misleading executable names and a ready worker.
+Preserve Linux development behavior, session-owner handoff, explicit
+commands, logout and restart. No new provider or suspend support.
+Require separate review and focused offline regressions. Lead owns
+/private/tmp/desktop77-fallback (128 MiB) and one disposable offline
+Linux container (3 GiB memory, 2 CPUs, 2 GiB scratch) through review.
+No host locker or power operations. Keep installed checks open.
+
+The direct menu and keyboard paths now reject unsupported platforms
+even with executable test doubles and a ready worker. A stale Linux
+confirmation cannot bypass the check. Linux arm64 Go 1.27.2 tests passed
+for desktopcontroller, desktopworker, sessionprovider and sessionowner.
+The first sessionowner run needed writable /tmp for socket fixtures.
+It passed in a replacement offline container. Asciidoctor rendered
+FvwmDesktop, FvwmMFL and fvwm-session without warnings. Queue live menu
+checks for the shared checkpoint. Aether #465 and #468 remain open.
+
 ## Native Slate selection
 
 Cam assigned the Desktop lead the integration PRs for #52 and #541,

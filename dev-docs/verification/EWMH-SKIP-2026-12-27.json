@@ -1,0 +1,180 @@
+{
+  "base": "8496ed969407019e73c09f415e8235aeb999380a",
+  "profile": "arm64 Linux Xvfb minimal without iconv",
+  "files": {
+    "out/fvwm3": "f1fe2828dc43dd362e0751ed29363f722f398f31d2d64c3b223a4a4df7ced7d4",
+    "out/modules/FvwmMFL/FvwmMFL": "b46b01b856a3ff6178bb985e9521744b6afa5cefa70eafafbf76c454625e74c9",
+    "src/tests/live_x/ewmh_inventory_live.py": "e8a53bcc184cd987c4a9b1d9d43f0d893342c6bedec1ea5ee34fe6c7fc1e1607"
+  },
+  "insert_before": "    horizontal = '_NET_WM_STATE_MAXIMIZED_HORZ'",
+  "insert_lines": [
+    "    pager = '_NET_WM_STATE_SKIP_PAGER'",
+    "    assert pager in evidence['advertisement']['names']",
+    "    skips = evidence['skip_visibility'] = []",
+    "    for index, (action, first, second, wanted) in enumerate([",
+    "            (1, pager, None, [pager]), (0, pager, None, []),",
+    "            (1, skip, None, [skip]), (0, skip, None, []),",
+    "            (2, pager, skip, [pager, skip]), (0, pager, skip, []),",
+    "            (2, skip, pager, [pager, skip]), (0, skip, pager, []),",
+    "            (1, pager, skip, [pager, skip]), (0, pager, None, [skip]),",
+    "            (1, pager, skip, [pager, skip]), (0, skip, None, [pager]),",
+    "            (0, pager, skip, [])]):",
+    "        current = request(action, first, second, index % 2 == 0)",
+    "        seen = [name for name in (pager, skip) if atom(name) in current]",
+    "        skips.append(dict(request=[action, first, second], expected=wanted,",
+    "            observed=seen))",
+    "    assert all(row['expected'] == row['observed'] for row in skips), skips",
+    ""
+  ],
+  "observations": [
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        2,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": []
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        2,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": []
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": []
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "observed": []
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [],
+      "observed": []
+    }
+  ]
+}

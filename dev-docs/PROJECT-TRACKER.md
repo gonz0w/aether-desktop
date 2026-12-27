@@ -24,6 +24,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 pager and taskbar visibility.** Desktop lead owns #16 and #18
+on `codex/18-skip-state-review` from 8496ed969. Check separate and
+paired client requests against advertised states, then map the effect
+on existing WindowListSkip consumers. Reuse the exact #646 manager,
+module and remaining offline lab time and storage below. One observation
+sequence. Preserve any failed assertion and stop before changing
+user-facing visibility policy. No new package or interface selection.
+Require independent review and repository checks.
+
+[Six of 13 visibility observations](verification/R1-PROTOCOLS-2026-12-27.md#r02-visibility-requests-under-18)
+failed. The manager shares one flag across both requests. Keep explicit
+WindowListSkip intact. Cam to decide whether either application hint,
+only the taskbar hint or neither should exclude windows from WindowList,
+the action palette and workspace placement. Retaining either exclusion
+preserves their current behavior. Keep #16 and #18 open.
+
 **R02 maximize axes.** Desktop lead owns #16 and #18 on
 `codex/18-maximize-axes` from 44666fbff. Verify independent requests,
 aliases, paired transitions and restoration against actual X frame

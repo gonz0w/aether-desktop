@@ -30,10 +30,6 @@ add_project_arguments(
     language: 'c',
 )
 
-# This script is used to clean up the release tarball when calling
-# "meson dist".
-meson.add_dist_script('meson-scripts/dist-tarball.sh')
-
 cc = meson.get_compiler('c')
 
 # A missing declaration can silently narrow a returned pointer on LP64.
@@ -313,6 +309,8 @@ else
     message('Trying to find python3: ' + get_option('python'))
     py = py_mod.find_installation(get_option('python'))
 endif
+
+meson.add_dist_script(py, files('tools/maintenance/distribution.py'))
 
 # Perl is a required dependency, we generate shebangs at buildtime
 perl = find_program('perl', required: true)

@@ -3,7 +3,7 @@
 The documented `./build` options now delegate to the standard-library Python
 wrapper, and Meson documentation targets use `docs.py` / `manuals.json`.
 Modern parser runtime, checked metadata and translation maintenance are adopted.
-The source-release workflow replacement remains an explicit candidate; GitHub
+Meson and the offline source archive share a distribution policy. GitHub
 Actions is disabled and release publishing remains separately owned.
 The build/documentation paths use the existing
 Meson Python requirement (3.7+); other maintenance tools retain their Python
@@ -215,7 +215,7 @@ Recorded adoption checks and limitations are in the
 | Retired developer wrappers for constants and commands | `generate.py metadata` | Locally adopted with PERL-PROTO-01; native values/decoders/dispatch, exports/POD, deterministic inputs and installed consumers pass six targets. See the [current checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) |
 | `fvwmscript-syntax.sh` | Portable wrapper for `generate.py parsers` | GEN-01 locally qualified: eight standard compiler profiles, staged identities, four default BSD servers and scoped feature/sanitizer checks |
 | Retired `po/fvwmpo.sh` and unused GMO binaries | Adopted `translations.py`; Meson builds PO catalogs | Six standard whole-source profiles plus two Linux ARM64 feature profiles, exact installs,138-key parity, deterministic committed-fixture export and reference checks pass |
-| `dist-tarball.sh` | `source.py archive` | Clean reviewed snapshot, source-release layout/build/install and license checks; Meson dist adoption |
+| Retired Bash distribution filter | `distribution.py` | Meson and `source.py archive` share exclusions. Keep complete verification inputs in a separate Git archive. |
 | Ad hoc file/dependency searches | `source.py inventory` | Review reports per target; no automatic removal decisions |
 | Current CI/release/Docker/Nix | CI-01 / REPRO-01 roadmap | Repository/publishing ownership and reviewed immutable pins; no active workflow switched |
 | `conf-cmd.sh`, version helper | Retained | Already suitable for current needs; no gratuitous rewrite |

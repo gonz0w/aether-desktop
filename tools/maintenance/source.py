@@ -17,11 +17,8 @@ import tarfile
 import tempfile
 
 from common import ROOT, fresh_output, source_file
+from distribution import EXCLUDE, excluded
 
-# Release exclusions only: originals and historical evidence remain in Git.
-EXCLUDE = {'.git', '.github', '.planning', '.gsd', '.agents', '.codex',
-           'dev-docs', 'AGENTS.md', '.disabled-travis.yml', '.DS_Store',
-           '.clang-format', '.editorconfig', '.gitignore', '.mailmap'}
 DEPENDENCIES = ['x11', 'xrandr', 'xext', 'xft', 'fontconfig', 'xt', 'ice',
                 'xtrans', 'libevent', 'libpng', 'librsvg-2.0',
                 'cairo', 'freetype2', 'fribidi', 'sm', 'xcursor', 'xfixes',
@@ -188,7 +185,7 @@ def archive(root, output, ref='HEAD', epoch=0, allow_dirty=False):
                 with tarfile.open(fileobj=zipped, mode='w', format=tarfile.PAX_FORMAT) as dest:
                     for member in sorted(source.getmembers(), key=lambda item: item.name):
                         name = safe_member(member)
-                        if name.parts[0] in EXCLUDE or '.DS_Store' in name.parts:
+                        if excluded(name.parts):
                             continue
                         # Git archive's default tar.umask can emit group-writable
                         # modes; normalize permissions while retaining executability.

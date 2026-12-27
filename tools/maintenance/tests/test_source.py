@@ -16,6 +16,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import source
+from distribution import filter_stage
 
 
 class SourcePolicyTests(unittest.TestCase):
@@ -25,6 +26,36 @@ class SourcePolicyTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp.cleanup()
+
+    def test_dist_filters_private_copy_without_following_links(self):
+        stage = self.root / 'meson-dist/fvwm3-1'
+        stage.mkdir(parents=True)
+        (stage / 'meson.build').touch()
+        (stage / 'AGENTS.md').touch()
+        (stage / '.codex').mkdir()
+        (stage / '.codex/agent').touch()
+        (stage / 'doc').mkdir()
+        (stage / 'doc/.DS_Store').touch()
+        (stage / 'doc/AGENTS.md').touch()
+        (stage / 'dev-docs').symlink_to(self.root)
+        (self.root / 'keep').touch()
+        filter_stage(self.root, stage, self.root)
+        self.assertEqual(sorted(p.name for p in stage.iterdir()), ['doc', 'meson.build'])
+        self.assertEqual(list((stage / 'doc').iterdir()), [stage / 'doc/AGENTS.md'])
+        self.assertTrue((self.root / 'keep').exists())
+
+    def test_dist_rejects_checkout_and_redirected_stage(self):
+        stage = self.root / 'meson-dist/fvwm3-1'
+        stage.mkdir(parents=True)
+        (stage / 'meson.build').touch()
+        (stage / 'AGENTS.md').touch()
+        alias = stage.with_name('fvwm3-alias')
+        alias.symlink_to(stage)
+        for path, source_root in ((stage, stage), (alias, self.root),
+                                  (self.root, stage)):
+            with self.assertRaises(ValueError):
+                filter_stage(self.root, path, source_root)
+        self.assertTrue((stage / 'AGENTS.md').exists())
 
     def go_fixture(self, text):
         path = self.root / 'bin/FvwmPrompt/go.mod'

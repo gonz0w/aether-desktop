@@ -88,6 +88,27 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 offline source and tool retirement
+
+Cam selected [#53](https://github.com/gonz0w/aether-desktop/issues/53)
+to unblock #14 and #40. Desktop lead on `codex/53-offline-source` from
+`c6d55c1f6`. Use the source candidate's exclusions in Meson as well.
+Keep repository guidance in Git and the verification archive. Retain
+licenses, build inputs, user files and the #52 installed pins.
+
+Require an actual Meson dist comparison, repeatable source archives,
+offline setup, build, focused test and private install for minimal,
+desktop and desktop plus Lucide icons, and a separate x86_64 Aether
+#52 process pair build. Compare generated inputs, modes and package
+plans. Verify host versus target, tool and license records, local gates
+and separate review. No guest, publication, OS edits or release acceptance.
+Lead owns /private/tmp/r1-53 (6 GiB, 675 GiB free) and one isolated
+offline Linux container at a time (2 CPUs, 3 GiB RAM, 8 GiB output,
+1.7 TiB free). Retain compact evidence and failures through handoff.
+Discard successful container scratch. Allow 20 minutes per profile,
+one explained correction per failure, stop on unexplained repetition.
+Preserve all other worktrees, caches and lab inputs.
+
 ## R1 source archive comparison
 
 [PR #630](https://github.com/gonz0w/aether-desktop/pull/630) merged at

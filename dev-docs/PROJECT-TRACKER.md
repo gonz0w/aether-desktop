@@ -24,6 +24,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 and W03 client messages.** Desktop lead owns #16 and #18
+from 6c8062559 on `codex/18-window-requests`. Check Close delivery,
+wrong message formats, permissions and continued dispatch using
+disposable X clients. Keep command policy intact. No expansion of
+the advertised set. One baseline and one diagnosed correction,
+incremental build, local gates and separate review. Continue related
+request checks in the same lab. Lead retains /private/tmp/r02-requests
+through review and evidence export, 128 MiB host. One offline Linux
+lab, 2 CPUs, 3 GiB RAM, 4 GiB scratch for 20 minutes, then automatic
+removal. Preserve failures. Installed acceptance remains separate.
+
+[Close delivery](verification/R1-PROTOCOLS-2026-12-27.md#r02-and-w03-close-delivery-under-18)
+failed for both wrong formats. The common format guard passed all four
+cases after incremental compilation. Retain close and closefixed.
+Continue #16 and #18 with the root table, then geometry requests.
+Keep wider lifecycle and installed checks open.
+
 **R02 KDE properties.** Desktop lead owns #16 and #18 from e94d697fc
 on `codex/18-property-coverage`. Compare the KDE frame alias with
 measured edges and legacy tray membership with real clients through

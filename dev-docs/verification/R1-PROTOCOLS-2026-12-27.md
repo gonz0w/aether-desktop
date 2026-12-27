@@ -274,6 +274,23 @@ and after
 `f7fd4a30881df409ad9f36f7b57f8763b5b5494d9792b5c7473aa1bc68a79b4f`.
 The legacy list is separate from the #78 tray service.
 
+## R02 and W03 Close delivery under #18
+
+On #652 both format 8 and format 16 `_NET_CLOSE_WINDOW` requests
+delivered WM_DELETE_WINDOW to a disposable client. The client stayed
+alive and recorded the WM_PROTOCOLS messages. A subsequent state
+change on a second window established ordering before every sample.
+
+Only format 32 messages now reach either EWMH action table. Known
+malformed requests are consumed. Unrelated messages retain their
+existing route. In the same Linux arm64 Xvfb inventory, neither invalid
+format delivered a message. Format 32 delivered none under !Closable
+and exactly one under Closable. This exercises the window table.
+Root geometry and viewport checks follow separately.
+
+Inventory SHA-256 `0aeec0b5e1ec99ccce85e5d1a8c1b35a78a35970722734b0029c7336574acd84`.
+Manager changed from `f7fd4a30881d` to `e876c45f370b`.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

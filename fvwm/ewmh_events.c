@@ -1499,7 +1499,8 @@ Bool EWMH_ProcessClientMessage(const exec_context_t *exc)
 		     ev->xclient.message_type, EWMH_ATOM_LIST_CLIENT_ROOT)) !=
 	    NULL)
 	{
-		if (ewmh_a->action != None)
+		/* Consume malformed EWMH messages without forwarding them. */
+		if (ev->xclient.format == 32 && ewmh_a->action != None)
 		{
 			ewmh_a->action(fw, ev, NULL, 0);
 		}
@@ -1513,12 +1514,16 @@ Bool EWMH_ProcessClientMessage(const exec_context_t *exc)
 		return False;
 	}
 
+	if (ev->xclient.format != 32)
+	{
+		return True;
+	}
 	if (ev->xclient.window == None)
 	{
 		return False;
 	}
 
-	/* these one are special: we can get it on an unamaged window */
+	/* Restack and configure requests can target unmanaged windows. */
 	if (StrEquals(ewmh_a->name, "_NET_MOVERESIZE_WINDOW") ||
 	    StrEquals(ewmh_a->name, "_NET_RESTACK_WINDOW"))
 	{
@@ -1531,19 +1536,11 @@ Bool EWMH_ProcessClientMessage(const exec_context_t *exc)
 		return False;
 	}
 
-
-	if ((ewmh_a = (ewmh_atom *)ewmh_GetEwmhAtomByAtom(
-		     ev->xclient.message_type, EWMH_ATOM_LIST_CLIENT_WIN)) !=
-	    NULL)
+	if (ewmh_a->action != None)
 	{
-		if (ewmh_a->action != None)
-		{
-			ewmh_a->action(fw, ev, NULL, 0);
-		}
-		return True;
+		ewmh_a->action(fw, ev, NULL, 0);
 	}
-
-	return False;
+	return True;
 }
 
 void EWMH_ProcessPropertyNotify(const exec_context_t *exc)

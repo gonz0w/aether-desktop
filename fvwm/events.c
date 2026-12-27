@@ -3564,6 +3564,7 @@ HandleUnmapNotify(const evh_args_t *ea)
 	XEvent		  map_event;
 	const XEvent	 *te = ea->exc->x.etrigger;
 	Bool		  focus_grabbed;
+	Bool		  destroyed;
 	Bool		  must_return = False;
 	Bool		  do_map      = False;
 	FvwmWindow *const fw	      = ea->exc->w.fw;
@@ -3620,8 +3621,9 @@ HandleUnmapNotify(const evh_args_t *ea)
 	 * won't cause it to get mapped) and then throw away all state (pretend
 	 * that we've received a DestroyNotify).
 	 */
-	if (!FCheckTypedWindowEvent(
-		dpy, te->xunmap.window, DestroyNotify, &dummy)
+	destroyed = FCheckTypedWindowEvent(
+		dpy, te->xunmap.window, DestroyNotify, &dummy);
+	if (!destroyed
 	    && XTranslateCoordinates(dpy, te->xunmap.window, Scr.Root, 0, 0,
 		&dstx, &dsty, &dumwin)) {
 		MyXGrabServer(dpy);
@@ -3658,7 +3660,9 @@ HandleUnmapNotify(const evh_args_t *ea)
 	if (focus_grabbed == True) {
 		CoerceEnterNotifyOnCurrentWindow();
 	}
-	EWMH_ManageKdeSysTray(te->xunmap.window, te->type);
+	/* A consumed DestroyNotify cannot retire the tray entry later. */
+	EWMH_ManageKdeSysTray(
+		te->xunmap.window, destroyed ? DestroyNotify : te->type);
 	EWMH_WindowDestroyed();
 	if (do_map == True) {
 		map_event.xmaprequest.window = cw;

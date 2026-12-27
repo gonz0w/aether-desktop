@@ -56,6 +56,9 @@ records the open backlog and implementation order.
 [PR #632](https://github.com/gonz0w/aether-desktop/pull/632) completed
 #53, #14 and #40. Use the [incremental build evidence](../verification/R1-REUSE-2026-12-27.md)
 for local development. Continue #52 on the selected installed inputs.
+[Installed Slate focus and overrides](../verification/SLATE-RESTORE-2026-12-27.md)
+passed under #541. Continue #16 and #18 while #52, #77 and #225 await
+their platform dependencies.
 Finish #226 against the installed candidate with #29 at release testing.
 
 ## Owner-approved prototype cutoff — 2026-11-07

@@ -1,0 +1,368 @@
+{
+  "aether": "a6b1c47a379ae1ecf2a0b6fe101af7f014d0473c",
+  "cold": {
+    "export": {
+      "before": "0564ef085e8daa6af4705e9d07ddc662d2111b63bd4e1ff10b2cf66705b17191",
+      "pair": "34c7d397a7f1a2d6de0c856945008063c38ffcc00dca766625fb64b3a0073253",
+      "result": "4cf1c2c6ed1948594bcde72e4011ea5ea8240b31df26c46c437cd1fdc9cbfc75",
+      "stopped": "b0cda710a582446e5ba6f74425623501f6fdad6db0d2b43265ef567495dc5dd1"
+    },
+    "result": {
+      "outcome": "pass",
+      "seconds": 135.2292355831014,
+      "serial": "7d41280d68e6a08b5d75076665d3926545d79686124a630861a55082e397c922",
+      "sha256": "4a95e1b9d09f6467b70e1e2736511cb98bf337df60c087079d31f289b24c6108"
+    },
+    "serial_sha256": "7d41280d68e6a08b5d75076665d3926545d79686124a630861a55082e397c922"
+  },
+  "desktop": "ca1a0a22b23e37be87ca20256858abd127866e4a",
+  "engine_sha256": "9f6dd2c2ffd0c6005b606e10b000af1ba936d3253fd96b0477bfd56009aa3469",
+  "first_pty_slots": [
+    5,
+    7
+  ],
+  "headless_records_sha256": {
+    "manager-arguments.bin": "1930398ddff5ac6ad171d7b622ed502fd2aa35142b81e5f06ed1d237ac3bd36c",
+    "module-arguments.bin": "5ef3d103fc68f599a9e6540a2b9da06220186253139fb963c8774d7a3a8225d1",
+    "module-startup.bin": "5f33634f3b6db9a9fff214348c2f76899aaa230c40fef09537bc1cffdf8945bb"
+  },
+  "inputs": {
+    "cold": "4a95e1b9d09f6467b70e1e2736511cb98bf337df60c087079d31f289b24c6108",
+    "driver": "4ed8b7d78fba41135d43b301e629890b617ce825020c5e18b5ff07e5d765b722",
+    "focus": "c578eba9ef48fc24fd930002bf3a824e5fb112f6be95dac398afbe0c18948a01",
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "profile": {
+      "aether-decorations.fvwm": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+      "aether-slate-manager.argv": "77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd",
+      "slate-manifest.json": "04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98"
+    },
+    "roles": [
+      "seed",
+      "cold"
+    ],
+    "seed": "bff74c666102ce893846b9819dafe67b2adaa4c1052656b2e6a52893df138258",
+    "transport": "12484f5718b648d1d48b49b0ae5f58b2b33e5fe871e53160110687f53ea6e65c"
+  },
+  "linux_controls": [
+    [
+      0,
+      0,
+      268,
+      196
+    ],
+    [
+      0,
+      0,
+      320,
+      240
+    ],
+    "restore",
+    "iconify",
+    "restore via command",
+    "close"
+  ],
+  "origins": "7d57ee8094c4cc9bf81fc1e7993af4e73614f042",
+  "owner_sha256": "c3c8611b13c157b6949a0a8be9a80e2bf852a08479eac8b7ab9c5ae8a7dafab5",
+  "pair_sha256": "34c7d397a7f1a2d6de0c856945008063c38ffcc00dca766625fb64b3a0073253",
+  "peer_sha256": "28f2fbbf774ec28130115f6bdf42a17c1d55554e79fd81bc9e40a529e8fd129b",
+  "programs": {
+    "installed/FvwmCommand": {
+      "bytes": 45555,
+      "input": "installed/FvwmCommand",
+      "mode": "0755",
+      "package": "go-command-client",
+      "path": "/usr/local/bin/FvwmCommand",
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150"
+    },
+    "installed/FvwmMFL": {
+      "bytes": 328656,
+      "input": "installed/FvwmMFL",
+      "mode": "0755",
+      "package": "fvwm-mfl",
+      "path": "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL",
+      "sha256": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c"
+    },
+    "installed/Xvfb": {
+      "bytes": 1361552,
+      "input": "installed/Xvfb",
+      "mode": "0755",
+      "package": "xvfb-aether",
+      "path": "/usr/libexec/aether/Xvfb",
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+    },
+    "installed/aether-display": {
+      "bytes": 5824,
+      "input": "installed/aether-display",
+      "mode": "0755",
+      "package": "aether-display",
+      "path": "/usr/libexec/aether/aether-display",
+      "sha256": "e1f8c6dfaeaa0cb00c3d930635219e9edfcb97224563c8634bba2bd7ee485e87"
+    },
+    "installed/aether-terminal": {
+      "bytes": 156176,
+      "input": "installed/aether-terminal",
+      "mode": "0755",
+      "package": "aether-terminal",
+      "path": "/usr/local/bin/aether-terminal",
+      "sha256": "3dc6fe3762cac7a9268d82edfd254557884a79d8ed9c123b09ee50e4acc20f19"
+    },
+    "installed/fvwm3": {
+      "bytes": 3762520,
+      "input": "installed/fvwm3",
+      "mode": "0755",
+      "package": "aether-desktop",
+      "path": "/usr/local/bin/fvwm3",
+      "sha256": "d8a7786f92df248d8569f352574cbeefba91928f9408233986c7b428df3b8f3b"
+    }
+  },
+  "receipt_sha256": "bacfdaa79c35907633a5b4a2ac19e01b0f5c77ca51cd4cf91f5c2e2d506ffd50",
+  "screens": {
+    "blue": {
+      "colors": [
+        [
+          "202a31",
+          "536570"
+        ],
+        [
+          "883366",
+          "63b7bb"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "15031616dbf6b4f1bb7a8b2d0c04c7644b937624669d64648e9da7bc5153cb50",
+      "rgb_sha256": "4885b4d0f8813596d5ecbc0699454c3df3a719ec22606c4d48430b011b670034",
+      "titles": [
+        7,
+        5
+      ]
+    },
+    "focused": {
+      "colors": [
+        [
+          "26343d",
+          "63b7bb"
+        ],
+        [
+          "202a31",
+          "536570"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "64a763aad482c89f708f3612da0918a5829b26185cd3cc355d4559ffc01aebb4",
+      "rgb_sha256": "d652a6a8d7e0f659e3aced89973bc0ba4d3f0f13f04d87405510b8c715d908bc",
+      "titles": [
+        5,
+        null
+      ]
+    },
+    "maximized": {
+      "png_sha256": "b61e49ac1a46049902aca9d1e22d25644143011f8ad4b0c8029092cfa0c754df"
+    },
+    "red": {
+      "colors": [
+        [
+          "883366",
+          "63b7bb"
+        ],
+        [
+          "202a31",
+          "536570"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "04b0a59fa4922ba006f1aa4fa68cf9595a4fe13cf3342c074fd9866bf1817e18",
+      "rgb_sha256": "e3c25139298f569f5e57c4b42156bcf3df02c45a8b390d4daa372662e478347e",
+      "titles": [
+        7,
+        null
+      ]
+    },
+    "restored": {
+      "colors": [
+        [
+          "202a31",
+          "536570"
+        ],
+        [
+          "26343d",
+          "63b7bb"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "9fad4a360411ffcd91134de27d5d4b090ce08693a0cb45433197693981774ac0",
+      "rgb_sha256": "3e2da9f000b4c124decd32a13e0b76950b15885268e58a3681fd3111507220a4",
+      "titles": [
+        5,
+        7
+      ]
+    },
+    "windows1": {
+      "colors": [
+        [
+          "202a31",
+          "536570"
+        ],
+        [
+          "26343d",
+          "63b7bb"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "0607117cf295f41ffc1c0fa320595f98767613f77da6853d0ccc67e0d35a8163",
+      "rgb_sha256": "25d6d99f25c5cf8437930a6105dee373a7037c97fcfa88fb0b90017dd859f7b4",
+      "titles": [
+        5,
+        7
+      ]
+    },
+    "windows2": {
+      "colors": [
+        [
+          "202a31",
+          "536570"
+        ],
+        [
+          "883366",
+          "63b7bb"
+        ]
+      ],
+      "frames": [
+        [
+          0,
+          0,
+          268,
+          196
+        ],
+        [
+          20,
+          40,
+          288,
+          236
+        ]
+      ],
+      "png_sha256": "1ac26180d3825afc4b063b1b4ce69b0be9de523e7137ac81f424f16de9735359",
+      "rgb_sha256": "85d562c896b5bc4b3ac46f8763c6b67cb3e975e00818215e5defc2a7466e4e14",
+      "titles": [
+        7,
+        5
+      ]
+    }
+  },
+  "seed": {
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "34c7d397a7f1a2d6de0c856945008063c38ffcc00dca766625fb64b3a0073253",
+      "result": "800a00985186aa19aa861346bb69a062a64219b6229933311e62f6b277560b5b",
+      "stopped": "0564ef085e8daa6af4705e9d07ddc662d2111b63bd4e1ff10b2cf66705b17191"
+    },
+    "result": {
+      "elapsed_monotonic_ns": 844690962125,
+      "elapsed_wall_ns": 844701430000,
+      "finished_unix_ns": 1798407919181060000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "4e1dc29487eba93494f6cba9386974d3802ff42740cdb1699fdc524b7f752e45",
+      "sha256": "bff74c666102ce893846b9819dafe67b2adaa4c1052656b2e6a52893df138258"
+    },
+    "serial_sha256": "4e1dc29487eba93494f6cba9386974d3802ff42740cdb1699fdc524b7f752e45"
+  },
+  "slate_record_sha256": "02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5",
+  "snapshot_sha256": "2dbd06b42b8f8ec077ae2eb7b2092b958da917ef4577fe3e65284fc96e52f799",
+  "stock_trace": [
+    "NATIVE X11 tick=1996 wm=2 slot5=0 slot7=0 fragments=401691",
+    "NATIVE X11 tick=2012 wm=4 slot5=0 slot7=0 fragments=404739",
+    "NATIVE X11 tick=2037 wm=1 slot5=0 slot7=0 fragments=409425",
+    "NATIVE X11 tick=2046 wm=1 slot5=0 slot7=0 fragments=411001",
+    "NATIVE X11 tick=2055 wm=1 slot5=0 slot7=0 fragments=412585",
+    "NATIVE X11 tick=2125 wm=100 slot5=0 slot7=0 fragments=425071",
+    "NATIVE X11 tick=2131 wm=10 slot5=0 slot7=10 fragments=426075",
+    "NATIVE X11 tick=2134 wm=8 slot5=0 slot7=8 fragments=426659",
+    "NATIVE X11 tick=2187 wm=0 slot5=0 slot7=40 fragments=436117",
+    "NATIVE X11 tick=2187 wm=0 slot5=0 slot7=40 fragments=436239",
+    "NATIVE X11 tick=2303 wm=80 slot5=0 slot7=0 fragments=465733",
+    "NATIVE X11 tick=2319 wm=2 slot5=0 slot7=0 fragments=470307",
+    "NATIVE X11 tick=2322 wm=1 slot5=0 slot7=0 fragments=471009",
+    "NATIVE X11 tick=2334 wm=4 slot5=0 slot7=0 fragments=473971",
+    "NATIVE X11 tick=2352 wm=100 slot5=0 slot7=0 fragments=478685",
+    "NATIVE X11 tick=2359 wm=10 slot5=0 slot7=0 fragments=480275",
+    "NATIVE X11 tick=2359 wm=0 slot5=0 slot7=10 fragments=480301",
+    "NATIVE X11 tick=2362 wm=8 slot5=0 slot7=8 fragments=481051",
+    "NATIVE X11 tick=2431 wm=0 slot5=40 slot7=0 fragments=498835",
+    "NATIVE X11 tick=2432 wm=0 slot5=40 slot7=0 fragments=499201",
+    "NATIVE X11 tick=3011 wm=80 slot5=0 slot7=0 fragments=665637",
+    "NATIVE X11 tick=3255 wm=2 slot5=0 slot7=0 fragments=711983",
+    "NATIVE X11 tick=3257 wm=1 slot5=0 slot7=0 fragments=712353",
+    "NATIVE X11 tick=3259 wm=0 slot5=8 slot7=0 fragments=712651",
+    "NATIVE X11 tick=3259 wm=10 slot5=0 slot7=10 fragments=712683",
+    "NATIVE X11 tick=3260 wm=8 slot5=0 slot7=0 fragments=712829",
+    "NATIVE X11 tick=3346 wm=0 slot5=40 slot7=0 fragments=727275",
+    "NATIVE X11 tick=3365 wm=200 slot5=0 slot7=0 fragments=732383",
+    "NATIVE X11 tick=3366 wm=80 slot5=0 slot7=0 fragments=732479",
+    "NATIVE X11 tick=3367 wm=0 slot5=2 slot7=0 fragments=732951"
+  ]
+}

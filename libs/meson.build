@@ -95,6 +95,8 @@ libfvwm3_sources = files(
     'monitor_topology.c',
     'wm_ui_metrics.c',
     'ui_layout.c',
+    'title_icon_policy.c',
+    'title_icon_run.c',
     'safemalloc.c',
     'setpgrp.c',
     'strtonum.c',

@@ -153,6 +153,7 @@ typedef union _item {
     int len;               /* text length */
     char *text;            /* text string */
     int keypress;          /* short cut */
+    struct title_icon *glyph;
     int button_array_size;              /* current size of next array */
     char **commands;    /* Fvwm command to execute */
     int command_refused; /* incomplete appended command: do not execute */

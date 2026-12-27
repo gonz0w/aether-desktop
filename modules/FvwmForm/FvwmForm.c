@@ -45,6 +45,7 @@
 #include "libs/envvar.h"
 #include "libs/Graphics.h"
 #include "libs/Parse.h"
+#include "libs/title_icon_run.h"
 #include "libs/Strings.h"
 #include "libs/System.h"
 #include "libs/XError.h"
@@ -188,6 +189,7 @@ typedef struct CommandTable
 static void ct_ActivateOnPress(char *);
 static void ct_Back(char *);
 static void ct_Button(char *);
+static void ct_glyph_button(char *);
 static void ct_ButtonFont(char *);
 static void ct_ButtonInPointer(char *);
 static void ct_ButtonInPointerBack(char *);
@@ -275,6 +277,7 @@ static struct CommandTable ct_table[] =
   {"Font",ct_Font},
   {"Fore",ct_Fore},
   {"Geometry",ct_Geometry},
+  {"GlyphButton",ct_glyph_button},
   {"GrabServer",ct_GrabServer},
   {"Input",ct_Input},
   {"InputAppend",ct_InputAppend},
@@ -1276,6 +1279,8 @@ static void form_native_cleanup(void)
   CF.close_command = NULL;
   for (p = root_item_ptr; p != NULL; p = p->header.next)
   {
+    if (p->type == I_BUTTON)
+      title_icon_destroy(dpy, p->button.glyph);
     if (p->type == I_TEXT)
     {
       if (p->text.fixed || p->text.value_owned)
@@ -1555,13 +1560,13 @@ static void ct_Choice(char *cp)
 	  item->choice.text, item->header.size_x, item->header.size_y));
   AddToLine(item);
 }
-static void ct_Button(char *cp)
+static void add_button(char *cp, const char *token)
 {
   form_button_args args;
   int alt_key = -1;
 
   /* syntax: *FFButton continue | restart | quit "<text>" */
-  if (!form_parse_button(cp, &args)) {
+  if (!form_parse_button(cp, &args) || (token && !args.quoted_text)) {
     fprintf(stderr, "%s: incomplete Button arguments\n", module->name);
     return;
   }
@@ -1601,6 +1606,20 @@ static void ct_Button(char *cp)
   item->header.size_x = 2 * TEXT_SPC + 2 * BOX_SPC
   + FlocaleTextWidth(item->header.dt_ptr->dt_Ffont, item->button.text,
     item->button.len);
+  if (token && item->button.len && form_native_cleanup_register())
+  {
+	FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
+	struct title_icon *request = title_icon_create(token);
+	int padding = 2 * (TEXT_SPC + BOX_SPC);
+
+	if (!request)
+		fprintf(stderr, "%s: invalid GlyphButton icon\n", module->name);
+	item->button.glyph = title_icon_resolve(
+		dpy, module->name, request, label);
+	title_icon_destroy(dpy, request);
+	item->header.size_x += title_icon_width(item->button.glyph,
+		label, item->header.size_x - padding, 32767 - padding);
+  }
   AddToLine(item);
   cur_button = item;
   myfprintf((stderr,"Created button, fore %s, bg %s, text %s\n",
@@ -1608,9 +1627,34 @@ static void ct_Button(char *cp)
 	     item->header.dt_ptr->dt_color_names[c_item_bg],
 	     item->button.text));
 }
+static void ct_Button(char *cp)
+{
+	add_button(cp, NULL);
+}
+
+static void ct_glyph_button(char *cp)
+{
+	char *token = NULL;
+	char *args = GetNextToken(cp, &token);
+
+	/* A malformed declaration must not redirect following commands to
+	 * the previous button or to the startup command list. */
+	cur_button = NULL;
+	if (token && args && *args)
+		add_button(args, token);
+	else
+		fprintf(stderr, "%s: incomplete GlyphButton\n", module->name);
+	free(token);
+}
+
 static void ct_Command(char *cp)
 {
   /* syntax: *FFCommand <command> */
+  if (!cur_button)
+  {
+    fvwm_debug(__func__, "Command after refused GlyphButton");
+    return;
+  }
   cur_button->button.commands = form_reserve_array(cur_button->button.commands,
       &cur_button->button.button_array_size, cur_button->button.n, 1,
       BUTTON_COMMAND_EXPANSION, sizeof(*cur_button->button.commands));
@@ -2640,6 +2684,14 @@ void RedrawItem (Item *item, int click, XEvent *pev)
   inter.y = BOX_SPC;
   inter.width = item->header.size_x - (2 * BOX_SPC) - 2 - TEXT_SPC;
   inter.height = (item->header.size_y - 1) - 2 * BOX_SPC + 1;
+  if (item->type == I_BUTTON)
+  {
+    /* Xft ink can overhang the advance. Clear that ink on every
+     * repaint without touching the two-pixel relief. */
+    inter.x = inter.y = 2;
+    inter.width = item->header.size_x - 4;
+    inter.height = item->header.size_y - 4;
+  }
   if (input_item)
   {
     /* Clear and clip the same complete interior, including the caret's
@@ -2888,6 +2940,20 @@ void RedrawItem (Item *item, int click, XEvent *pev)
     {
 	XClearArea(dpy, item->header.win,
 		   inter.x, inter.y, inter.width, inter.height, False);
+    }
+    if (item->button.glyph)
+    {
+	FlocaleFont *label = item->header.dt_ptr->dt_Ffont;
+	FlocaleWinString *text = item->header.dt_ptr->dt_Fstr;
+	int width = FlocaleTextWidth(label, text->str, item->button.len);
+	int advance = title_icon_width(item->button.glyph, label,
+		width, item->header.size_x - 2 * (BOX_SPC + TEXT_SPC));
+
+	if (advance)
+	{
+		title_icon_paint(dpy, item->button.glyph, text, inter);
+		text->x += advance;
+	}
     }
     FlocaleDrawString(dpy,
 		      item->header.dt_ptr->dt_Ffont,

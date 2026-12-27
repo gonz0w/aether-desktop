@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Form glyphs](ICON-FORM-2026-12-27.md) follows named icons across two outputs and checks Buttons against the earlier captures.
+
 - [Named button glyphs](ICON-BUTTONS-2026-12-27.md) checks mixed titles, missing fonts, keyboard focus and scaled font generations.
 
 - [Orca playback](THEME-PLAYBACK-2026-12-27.md) follows six native surfaces through speech synthesis to a private Linux audio sink.

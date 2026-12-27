@@ -1,5 +1,5 @@
-#ifndef FVWMBUTTONS_TITLE_ICON_POLICY_H
-#define FVWMBUTTONS_TITLE_ICON_POLICY_H
+#ifndef FVWMLIB_TITLE_ICON_POLICY_H
+#define FVWMLIB_TITLE_ICON_POLICY_H
 
 #include <stdbool.h>
 #include <stdint.h>

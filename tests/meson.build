@@ -5074,7 +5074,7 @@ test('buttons-packet', buttons_packet_test)
 title_icon_policy_test = executable(
     'test-title-icon-policy',
     ['test_title_icon_policy.c',
-        '../modules/FvwmButtons/title_icon_policy.c'],
+        '../libs/title_icon_policy.c'],
     include_directories: includedirs,
     c_args: ['-UNDEBUG'],
 )
@@ -5083,8 +5083,7 @@ test('title-icon-policy', title_icon_policy_test)
 if linux_live_x
     executable(
         'test-title-icon-x',
-        ['test_title_icon_x.c', '../modules/FvwmButtons/title_icon.c',
-         '../modules/FvwmButtons/title_icon_policy.c'],
+        ['test_title_icon_x.c', '../modules/FvwmButtons/title_icon.c'],
         dependencies: all_found_deps,
         include_directories: includedirs,
         link_with: libfvwm3,

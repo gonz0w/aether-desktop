@@ -9,7 +9,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
-#include "modules/FvwmButtons/title_icon_policy.h"
+#include "libs/title_icon_policy.h"
 
 static void expect_invalid(const char *token)
 {

@@ -55,6 +55,7 @@
 #endif
 
 #include "FvwmForm.h"
+#include "form_shaping.h"
 #include "form_graphics_eval.h"
 #include "file_transfer_form.h"
 #include "form_input.h"
@@ -700,6 +701,13 @@ void ReadXServer (void)
 	buf[n] = '\0';
 	myfprintf((stderr, "Keypress [%s]\n", buf));
 	keypress = buf[0];
+	if ((ks == XK_Left || ks == XK_Right) &&
+	    !(event.xkey.state & (ControlMask | Mod1Mask | Mod4Mask)) &&
+	    form_shaping_input_move(CF.cur_input, ks == XK_Left ? -1 : 1))
+	  goto redraw_newcursor;
+	/* Logical movement and edits start a new strong-caret position. */
+	if (CF.cur_input)
+		CF.cur_input->input.shaping_affinity = false;
 	if (n == 0) {  /* not a regular key, translate it into one */
 	  switch (ks) {
 	  case XK_Tab:

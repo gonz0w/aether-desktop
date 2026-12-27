@@ -80,6 +80,41 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — editable Form pilot
+
+Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)
+on Cam's editable text request. With Form shaping and grapheme editing
+enabled together, users should see and place a caret in mixed-direction
+Input text, navigate visually with arrow keys, compose and delete without
+losing original bytes. Keep logical control shortcuts, existing selection
+ownership, assistive scalar offsets, read-only behavior and legacy fallback.
+No general default change, new IME provider, OS edits, guest or #52 repin.
+Installed input remains with [Aether #554](https://github.com/gonz0w/Aether/issues/554).
+
+Verify enabled and disabled builds, real Linux Form cursor, click, scroll,
+grapheme and composed input cases, inspect representative themes, render
+the manual and require static checks, signed DCO and separate review.
+Lead owns edit54-build/fetch (5 GiB scratch plus packages, two CPUs each)
+until export and builddir/edit54 (128 MiB through review and replacement).
+One focused checkpoint with up to two diagnosed corrections per check.
+Stop and preserve evidence at the limit or repeated unexplained failure.
+
+The installed Ubuntu 5.1.7 Fcitx provider timed out before hiding the
+Form. For the external Hangul check only, reuse the [private provider
+comparison](verification/VERIFICATION-2026-12-01-NATIVE-CONTROL-ACCEPTANCE.md#provider-provenance-and-limits)
+with the recorded upstream XCB fix. Same lead and lab limits. One
+provider build with focused setup corrections, no system replacement,
+one full external comparison. Keep the stock failure separate.
+
+[Editable control results](verification/FORM-EDITING-2026-12-27.md)
+cover 80 edits, 13 local Compose observations, assistive caret and paste,
+three bidi profiles, five monitor steps and scoped sanitizer passes.
+The external comparison reached its limit. An auto-activated provider
+won the bus name, invalidating provider-loss verification. Keep the
+merge blocked pending Cam's decision on one corrected comparison using
+non-activating readiness and actual owner identification. Retain the
+existing provider logs and both failed receipts. No new OS blocker.
+
 ## TEXT-01 — optional Form rendering
 
 Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)

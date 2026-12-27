@@ -58,26 +58,35 @@ cancels pending composition and releases input-method focus before the window
 is unmapped. Input-method focus returns when the mapped form receives focus.
 
 When built with `-Dtext-graphemes=enabled` and libgrapheme 3.0.0 (Unicode
-17.0.0), native editing in UTF-8 locales moves Left/Right and deletes Backspace/Delete by extended grapheme
-clusters. Combining accents, emoji sequences and flags stay together. Pointer
-placement and the horizontal viewport use the same boundaries. This optional
-build feature is disabled by default. Other library versions require a newly
-qualified build profile. Other locales and disabled builds retain the existing
-character editing. Stored values and command substitutions keep
-their original bytes, without normalization. This feature does not change
-shaping, bidirectional layout or font fallback.
+17.0.0), native editing in UTF-8 locales moves the caret and deletes text by
+extended grapheme clusters. Combining accents, emoji sequences and flags stay
+together. Pointer placement and the horizontal viewport use the same
+boundaries. This optional build feature is disabled by default. Other library
+versions require a newly qualified build profile. Other locales and disabled
+builds retain the existing character editing. Stored values and command
+substitutions keep their original bytes, without normalization.
 
 An optional build with `-Dform-shaping=true` uses PangoXft for eligible
 LabelViewport values and Button and GlyphButton captions. It applies in a
 UTF-8 locale with an unrotated, unshadowed Xft font whose scaled size is 8 to
 48 pixels and an opaque foreground. Other cases use the existing renderer.
 The controls retain their geometry and the button's full accessible name.
-Input fields retain their existing rendering and editing behavior. This build
-option is disabled by default.
+This build option is disabled by default.
+
+When both `-Dform-shaping=true` and `-Dtext-graphemes=enabled` are enabled,
+eligible Input fields also use the shaped layout. Left and Right move the
+strong caret visually through mixed-direction text. Clicking positions the
+caret in the displayed text, and the field scrolls horizontally to keep it
+visible. Control-b and Control-f move through the text in logical order.
+Home and End move to the beginning and end of the stored value. Backspace
+and Delete remove whole grapheme clusters. A field that cannot use the
+shaped layout, including text wider than 32767 pixels, retains the existing
+rendering and editing path.
 
 Assistive Text offsets still count Unicode code points. If an assistive client
-places the caret inside a cluster, the next native Left/Right moves to its
-beginning/end; Backspace or Delete removes that whole cluster. Native typing and
+places the caret inside a cluster, the next native Left moves to its logical
+beginning and Right moves to its logical end; Backspace or Delete removes
+that whole cluster. Native typing and
 ordinary paste segments insert after the enclosing cluster. After insertion or deletion joins neighboring
 clusters, the caret moves to the end of the complete resulting cluster. Paste
 keeps its existing tab/newline field-navigation rules. Control-k removes from

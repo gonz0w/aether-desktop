@@ -615,7 +615,10 @@ only for the draw call and clears the pointer before freeing the buffer.
 
 
 Optional Form shaping uses [one retained layout](../libs/shaped_run.c)
-per [viewport or button paint](../modules/FvwmForm/form_shaping.c).
+per [control paint or edit operation](../modules/FvwmForm/form_shaping.c).
+With grapheme editing enabled, Input keeps a pixel scroll offset and
+validated visual cursor affinity. Its [editing checks](verification/FORM-EDITING-2026-12-27.md)
+cover pointer placement, logical versus visual movement and live scale changes.
 Form keeps its pixel allocations, icon policy and original control strings.
 
 Form composed input: `modules/FvwmForm/ReadXServer.c` owns one bounded XIM

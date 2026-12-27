@@ -505,6 +505,50 @@ def run(args, profile, destination):
                 evidence.setdefault('generic_child_cleanup',[]).append(dict(alias=alias,
                     proxy=started[0]['proxy'],waited=waited))
 
+            if args.shaped_input:
+                alias = 'ScaleBidi'
+                value = 'אבג'
+                window, ids = form(alias, [
+                    'InputFont "xft:DejaVu Sans:pixelsize=16"', 'Line left',
+                    'InputHex rtl 16 x'+value.encode().hex(),
+                    'Button continue "Read" F8',
+                    'Command Echo bidi-value x$(rtl:Base64)'])
+                field = view.children(window)[0]
+                evidence['bidi'] = []
+
+                def check_value(expected):
+                    key(window, 'F8')
+                    encoded = receipt('bidi-value x').split()[1][1:]
+                    actual = base64.urlsafe_b64decode(encoded+'===').decode()
+                    assert actual == expected, (actual, expected)
+                    return actual
+
+                for step, q in enumerate((4, 5, 6, 8, 4)):
+                    monitor = 'DUMMY0' if q == 4 else 'DUMMY1'
+                    if step in (1, 4):
+                        move(window, monitor)
+                    elif step:
+                        physical(q)
+                    state = ready(alias, window, q, monitor)
+                    assert sorted(view.children(window)) == ids
+                    # Retain the previous visual insertion point through
+                    # the scale change before testing a fresh arrow move.
+                    if step:
+                        key(window, 'x')
+                        check_value('אxבג')
+                        key(window, 'BackSpace')
+                    key(window, 'Home')
+                    key(window, 'Left')
+                    key(window, 'x')
+                    inserted = check_value('אxבג')
+                    key(window, 'BackSpace')
+                    evidence['bidi'].append(dict(scale=state, field=geometry(field),
+                        inserted=inserted, restored=check_value(value)))
+                assert evidence['bidi'][3]['field'][3] > evidence['bidi'][0]['field'][3]
+                kill_form(alias)
+                evidence['status'] = 'passed'
+                return
+
             if args.glyph_buttons:
                 from theme_menu_live import capture as save_png
                 from collections import Counter
@@ -1652,12 +1696,16 @@ def main():
     parser.add_argument('--artifacts-dir',type=Path,required=True)
     parser.add_argument('--xorg-config',type=Path,default=Path(__file__).with_name('xorg-dummy.conf'))
     parser.add_argument('--glyph-buttons', action='store_true')
+    parser.add_argument('--shaped-input', action='store_true',
+        help='check visual RTL input through live monitor changes')
     parser.add_argument('--shaping', metavar='legacy|FILE',
         help='glyph buttons with mixed text, optionally compare legacy evidence.json')
     parser.add_argument('--fault-form',type=Path)
     parser.add_argument('--profiles',nargs='+',choices=PROFILES,default=list(PROFILES))
     args=parser.parse_args(); args.artifacts_dir.mkdir(parents=True,exist_ok=True)
     destination=Path(tempfile.mkdtemp(prefix='viewport-scale-',dir=args.artifacts_dir.resolve()))
+    if args.shaped_input and (args.glyph_buttons or args.fault_form):
+        parser.error('shaped input requires a normal standalone Form profile')
     if args.shaping and not args.glyph_buttons:
         parser.error('shaping requires --glyph-buttons')
     if args.glyph_buttons and (len(args.profiles)!=1 or args.fault_form):

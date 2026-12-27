@@ -1,0 +1,272 @@
+{
+  "profiles": {
+    "slate-checked": {
+      "font": "xft:DejaVu Sans:pixelsize=16",
+      "background": "#202a34",
+      "foreground": "#e5edf3",
+      "captures": [
+        {
+          "name": "rtl-left.png",
+          "sha256": "ed9d5f7f5c9a731b89d969bd634f7560e4b0336364463b917b468756e8af100d"
+        },
+        {
+          "name": "mixed-left.png",
+          "sha256": "47fdfa55a8a1e647070b0d8673c97cf650b11a7d4452fc4e132cc1c01c4c3a7f"
+        },
+        {
+          "name": "long-scrolled.png",
+          "sha256": "8fdd70c9ea6e5d7474014abfdf970bc377875df11dc920165bdc95c9312f31c3"
+        }
+      ],
+      "keys": 81,
+      "caret_x": {
+        "rtl-home": 33,
+        "rtl-left": 22,
+        "rtl-end": 6,
+        "rtl-right": 13,
+        "mixed-logical-five": 56,
+        "mixed-visual-left": 47,
+        "mixed-visual-right": 67,
+        "pointer-1-before": 56,
+        "pointer-1-after": 56,
+        "long-home": 6,
+        "pointer-2-before": 212,
+        "pointer-2-after": 212,
+        "expose-before": 56
+      }
+    },
+    "dune": {
+      "font": "xft:DejaVu Sans:pixelsize=16",
+      "background": "#f7f1df",
+      "foreground": "#29241f",
+      "captures": [
+        {
+          "name": "rtl-left.png",
+          "sha256": "f3138d49f571885d73dcfceee7c2a48e157da22f3795fddc5af81ce729229ef5"
+        },
+        {
+          "name": "mixed-left.png",
+          "sha256": "6b18f3d7c107a5197a24d976ab990b5a724fd28c1f630a5deb1411286559fcae"
+        },
+        {
+          "name": "long-scrolled.png",
+          "sha256": "34764c737defc9eb587de54bbcb09f2d83e8ddc3deb8cd7d4f977311f2aae875"
+        }
+      ],
+      "keys": 81,
+      "caret_x": {
+        "rtl-home": 33,
+        "rtl-left": 22,
+        "rtl-end": 6,
+        "rtl-right": 13,
+        "mixed-logical-five": 56,
+        "mixed-visual-left": 47,
+        "mixed-visual-right": 67,
+        "pointer-1-before": 56,
+        "pointer-1-after": 56,
+        "long-home": 6,
+        "pointer-2-before": 212,
+        "pointer-2-after": 212,
+        "expose-before": 56
+      }
+    },
+    "large": {
+      "font": "xft:DejaVu Sans:pixelsize=28",
+      "background": "#222222",
+      "foreground": "white",
+      "captures": [
+        {
+          "name": "rtl-left.png",
+          "sha256": "4ff043763cd4d89d51d5239489224df90c8c1c02135996e5e87d63ca1e33486e"
+        },
+        {
+          "name": "mixed-left.png",
+          "sha256": "70d92ad463ed2839a482ebc96fbf653ec51cbcdf050e16a621af5dbc0809e327"
+        },
+        {
+          "name": "long-scrolled.png",
+          "sha256": "d741516731593b1a2d7710622860f9717f750cac2730d2b15e29d3f691004c0f"
+        }
+      ],
+      "keys": 81,
+      "caret_x": {
+        "rtl-home": 53,
+        "rtl-left": 34,
+        "rtl-end": 6,
+        "rtl-right": 18,
+        "mixed-logical-five": 93,
+        "mixed-visual-left": 77,
+        "mixed-visual-right": 112,
+        "pointer-1-before": 93,
+        "pointer-1-after": 93,
+        "long-home": 6,
+        "pointer-2-before": 362,
+        "pointer-2-after": 362,
+        "expose-before": 93
+      }
+    }
+  },
+  "checks": {
+    "legacy-compose": {
+      "status": "passed",
+      "module_sha256": "bbf9da3c59e394b4ee42095a0f3af764a2d5562b145342fe8777bd18a5a4d963"
+    },
+    "legacy-work": {
+      "status": "passed characterization",
+      "module_sha256": "bbf9da3c59e394b4ee42095a0f3af764a2d5562b145342fe8777bd18a5a4d963",
+      "module_exit": 0
+    },
+    "compose-final": {
+      "status": "passed",
+      "module_sha256": "56dc03b4b1d13c566caae18c870751470315b8fe10bf4681b9d0cc3cea85da3b"
+    },
+    "workload": {
+      "status": "passed grapheme editing",
+      "module_sha256": "56dc03b4b1d13c566caae18c870751470315b8fe10bf4681b9d0cc3cea85da3b",
+      "module_exit": 0
+    },
+    "paste": {
+      "status": "passed",
+      "module_sha256": "56dc03b4b1d13c566caae18c870751470315b8fe10bf4681b9d0cc3cea85da3b",
+      "checks": [
+        "contiguous multi-scalar cut-buffer paste preserves byte order",
+        "Delete and Backspace merge RI neighbors with boundary caret"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "final-assistive": {
+      "status": "passed",
+      "module_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+      "checks": [
+        "all code-point caret offsets unchanged",
+        "interior-cluster native movement and deletion",
+        "interior insertion follows enclosing cluster",
+        "boundary insertion preserves neighboring clusters",
+        "readonly native edit refusal",
+        "actual pointer carets remain on cluster boundaries",
+        "typed-False invalid/hidden refusals and remap recovery"
+      ],
+      "form_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "clean": true
+      }
+    },
+    "fixed": {
+      "status": "passed grapheme editing",
+      "module_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+      "module_exit": 0
+    },
+    "san": {
+      "status": "passed",
+      "module_sha256": "84fe924666c0aded357db7d333bd0bd20d699162dc549741baa3b1c519e134e2",
+      "module_exit": 0
+    },
+    "san-work": {
+      "status": "passed grapheme editing",
+      "module_sha256": "84fe924666c0aded357db7d333bd0bd20d699162dc549741baa3b1c519e134e2",
+      "module_exit": 0
+    },
+    "ime": {
+      "target_sha256": "56dc03b4b1d13c566caae18c870751470315b8fe10bf4681b9d0cc3cea85da3b",
+      "status": "failed",
+      "error": "HarnessError: deadline expired while waiting for hidden target",
+      "module_exit": {
+        "returncode": -9,
+        "forced_kill": true,
+        "observed_process": "Form",
+        "clean": false,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      },
+      "current_case": "hide discards pending Hangul",
+      "provider_log": "2211a07d8e7d72c1a8858c8e4a4a152f685931a4cd841a9ae60ec03041da8614",
+      "bus_log": "9182e4ce26368f9452a8b85eefafc94484ec3ce4980a62a8632e16b500678b17"
+    },
+    "private-ime": {
+      "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+      "status": "failed",
+      "error": "RuntimeError: committed values ['갘', ''] != ['z', '']",
+      "module_exit": {
+        "returncode": 0,
+        "forced_kill": false,
+        "observed_process": "Form",
+        "clean": true,
+        "target_exit": "directly observed",
+        "intentional_proxy_sigterm": false
+      },
+      "current_case": "provider loss discards pending Hangul",
+      "provider_log": "0fef6ec6766cc9f7b08498e414e32af6904133dd9bbefb50c360cdf5a802665d",
+      "bus_log": "7933d18d9c21a0cab923b4ac3f648a0dc69f1f4dddfa20fb9a164c5d17f65cb7"
+    }
+  },
+  "enabled_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "source_sha256": {
+    "tests/live_x/form_bidi_live.py": "475640d8b6076739efb86af6cc20777e75d704b840949d6b91fdf7956e5d4190",
+    "modules/FvwmForm/FvwmForm.c": "7c54ce3192731716af6655a8485c4d4d09260d76db03af552604775636e6acf6",
+    "modules/FvwmForm/ReadXServer.c": "12189d35d1371516799a9af2bf0f48b147b161f4cbc96f1dafc79fed49d71b70",
+    "modules/FvwmForm/form_shaping.c": "4501d89eba1b27a8540a3d68a04625a64d55ebfe7584e5bed32638d775349b4f",
+    "libs/shaped_run.c": "7c0f34602636a746b44ed0c37884b504b8be816f9ac73c4fbbd9bb0de378b976"
+  },
+  "scale": [
+    {
+      "quarters": 4,
+      "field": [
+        10,
+        10,
+        164,
+        34
+      ],
+      "inserted": "אxבג",
+      "restored": "אבג"
+    },
+    {
+      "quarters": 5,
+      "field": [
+        13,
+        12,
+        205,
+        43
+      ],
+      "inserted": "אxבג",
+      "restored": "אבג"
+    },
+    {
+      "quarters": 6,
+      "field": [
+        15,
+        16,
+        246,
+        53
+      ],
+      "inserted": "אxבג",
+      "restored": "אבג"
+    },
+    {
+      "quarters": 8,
+      "field": [
+        20,
+        20,
+        328,
+        68
+      ],
+      "inserted": "אxבג",
+      "restored": "אבג"
+    },
+    {
+      "quarters": 4,
+      "field": [
+        10,
+        10,
+        164,
+        34
+      ],
+      "inserted": "אxבג",
+      "restored": "אבג"
+    }
+  ]
+}

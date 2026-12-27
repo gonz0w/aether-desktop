@@ -251,6 +251,7 @@ def run(args):
         'target': str(target), 'mode': 'form' if args.module else 'reference',
         'instrumented': shim is not None or recorder is not None,
         'target_preload': shim is not None, 'keys': [], 'observations': []}
+    evidence['font'] = 'xft:DejaVu Sans:pixelsize=16' if args.shaping else 'fixed'
     if args.acceptance or args.withdraw_only:
         evidence.update({'qualification': ('instrumented withdrawal diagnostic'
             if args.withdraw_only and shim else 'passive withdrawal diagnostic'
@@ -435,7 +436,10 @@ def run(args):
                 os.write(producer, packet(1 << 19))
                 transport.receive(lambda: sum('Send_ConfigInfo' in c
                                               for c in transport.commands) >= 2)
-                config = ['Position 0', 'InputFont fixed', 'Line left',
+                # The private module pipe has no manager-supplied colorset.
+                config = ['Position 0', 'InputFont ' + evidence['font'],
+                    *(['ItemFore black', 'ItemBack white'] if args.shaping else []),
+                    'Line left',
                     'Input first 12 ""', 'Line left', 'Input second 12 ""',
                     'Line left', 'Button restart "Restart" F11',
                     'Command Nop ime-restarted', 'Button continue "Observe" F12',
@@ -843,10 +847,14 @@ if __name__ == '__main__':
     parser.add_argument('--acceptance', action='store_true',
         help='full Form sequence; adding --shim makes it diagnostic evidence')
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--shaping', action='store_true',
+        help='use the editable pilot Xft font with both build options enabled')
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--withdraw-only', action='store_true',
         help='after ASCII control, isolate pending Hangul hide/remap only')
     options = parser.parse_args()
+    if options.shaping and not options.module:
+        parser.error('--shaping requires --module')
     if not options.acceptance and not options.shim:
         parser.error('provide --shim for diagnosis or --acceptance for full checks')
     if (options.acceptance or options.withdraw_only) and options.reference:

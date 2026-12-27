@@ -26,6 +26,7 @@ def run(args):
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'module_sha256': hashlib.sha256(args.module.read_bytes()).hexdigest(),
                 'locale': args.locale, 'input_method': '@im=none', 'values': []}
+    evidence['font'] = 'xft:DejaVu Sans:pixelsize=16' if args.shaping else 'fixed'
     with HarnessRuntime(prefix='fvwm-form-compose-') as runtime:
         _, display = start_display_server(runtime, 'Xvfb',
             ['Xvfb', '-screen', '0', '800x600x24', '-noreset'],
@@ -33,6 +34,10 @@ def run(args):
         compose = runtime.root / 'Compose'
         compose.write_text('<Multi_key> <apostrophe> <e> : "é" U00E9\n',
                            encoding='utf-8')
+        if args.shaping:
+            with compose.open('a', encoding='utf-8') as rules:
+                rules.write('<Multi_key> <b> <i> : "אב"\n')
+                rules.write('<Multi_key> <a> <c> : "a\u0301"\n')
         environment = runtime.environment({'DISPLAY': display,
             'LC_ALL': args.locale, 'LANG': args.locale,
             'XMODIFIERS': '@im=none', 'XCOMPOSEFILE': str(compose)})
@@ -110,7 +115,10 @@ def run(args):
             os.write(producer, packet(1 << 18, (0, 0, 0), '*FvwmFormDefaultRead y'))
             os.write(producer, packet(1 << 19))
             receive(lambda: sum('Send_ConfigInfo' in line for line in commands) >= 2)
-            config = ['Position 0', 'InputFont fixed', 'Line left',
+            # The private module pipe has no manager-supplied colorset.
+            config = ['Position 0', 'InputFont ' + evidence['font'],
+                *(['ItemFore black', 'ItemBack white'] if args.shaping else []),
+                'Line left',
                 'Input first 12 ""', 'Line left', 'Input second 12 ""',
                 'Line left', 'Button restart "Restart" F11',
                 'Command Nop compose-restarted', 'Button continue "Observe" F12',
@@ -231,7 +239,43 @@ def run(args):
             key(ord('e'))
             observe(['e', ''], 'focus loss discards pending composition')
             restart()
+            if args.shaping:
+                observe(['', ''], 'empty active field before pending hide')
+                rr, parent, count = W(), W(), C.c_uint()
+                children = C.POINTER(W)()
+                assert x.XQueryTree(connection, shown, C.byref(rr), C.byref(parent),
+                                    C.byref(children), C.byref(count))
+                try:
+                    assert count.value == 5
+                    first = children[0]
+                finally:
+                    x.XFree(children)
+                x.XClearArea.argtypes = [P, W, C.c_int, C.c_int, C.c_uint,
+                                         C.c_uint, C.c_int]
+                x.XGetImage.argtypes = [P, W, C.c_int, C.c_int, C.c_uint,
+                                        C.c_uint, W, C.c_int]
+                x.XGetImage.restype = P
+                x.XGetPixel.argtypes = [P, C.c_int, C.c_int]
+                x.XGetPixel.restype = W
+                x.XDestroyImage.argtypes = [P]
+
+                def caret_visible():
+                    image = x.XGetImage(connection, first, 4, 4, 2, 1, W(-1).value, 2)
+                    assert image
+                    try:
+                        return x.XGetPixel(image, 0, 0) != x.XGetPixel(image, 1, 0)
+                    finally:
+                        x.XDestroyImage(image)
+
+                wait_for_predicate('empty field caret', caret_visible,
+                                   time.monotonic() + 3, process=process)
             pending()
+            if args.shaping:
+                # XSync only drains our X requests. Order the module pipe
+                # after both key events via a later child Expose response.
+                x.XClearArea(connection, first, 4, 4, 2, 1, 1)
+                wait_for_predicate('pending Compose repaint', caret_visible,
+                                   time.monotonic() + 3, process=process)
             os.write(producer, packet(1 << 18, (0, 0, 0), '*FormComposeUnMap'))
             wait_for_predicate('unmapped FormCompose', lambda:
                 x.XGetWindowAttributes(connection, shown, C.byref(attributes)) and
@@ -244,6 +288,20 @@ def run(args):
             x.XSync(connection, 0)
             key(ord('e'))
             observe(['e', ''], 'hide discards pending composition')
+            if args.shaping:
+                # A multi-scalar commit starts an RTL line. Move left from
+                # logical Home and insert one decomposed cluster inside it.
+                restart()
+                for symbol in (0xff20, ord('b'), ord('i')):
+                    key(symbol)
+                observe(['אב', ''], 'two-scalar RTL commit')
+                key(0xff50)
+                key(0xff51)
+                for symbol in (0xff20, ord('a'), ord('c')):
+                    key(symbol)
+                observe(['אa\u0301ב', ''], 'commit at visual caret preserves bytes')
+                key(0xff08)
+                observe(['אב', ''], 'Backspace removes committed cluster')
             evidence['status'] = 'passed'
         finally:
             if process is not None:
@@ -260,5 +318,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--module', type=Path, required=True)
     parser.add_argument('--artifacts-dir', type=Path, required=True)
+    parser.add_argument('--shaping', action='store_true',
+        help='use the editable pilot Xft font with both build options enabled')
     parser.add_argument('--locale', default='C.UTF-8')
     run(parser.parse_args())

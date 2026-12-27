@@ -247,6 +247,33 @@ The inventory SHA-256 was
 `7afd9e83c4d5327cd0f1b0eb3445ea2590f6f059d4faf29803773543d1d0885c`.
 No installed Aether or physical monitor coverage is inferred.
 
+## R02 KDE properties under #18
+
+The [legacy tray probe](VERIFICATION-2026-10-19-EWMH-TRAY.md) exercises
+the membership helpers directly. With #651 the live inventory mapped
+three clients with WINDOW, CARDINAL and WINDOW markers for
+`_KDE_NET_WM_SYSTEM_TRAY_WINDOW_FOR`. The root list contained only
+the first and third clients, in order. Destruction removed the first
+from the ordinary client list, but the five-second wait for only the
+third ID in `_KDE_NET_SYSTEM_TRAY_WINDOWS` expired.
+
+HandleUnmapNotify consumed the queued DestroyNotify and reported
+only an unmap to the tray. Forwarding that destruction to the existing
+tray cleanup leaves ordinary withdrawals and dispatch order intact.
+After incremental Linux arm64 compilation, the same Xvfb inventory
+saw membership counts 1, 1, 2, 1, 1, 0 with the expected identities
+and a typed empty final snapshot. It also compared all four CARDINAL
+edges in `_KDE_NET_WM_FRAME_STRUT` and `_NET_FRAME_EXTENTS` against
+translated geometry on three clients before and after restyling.
+
+Inventory SHA-256 for both runs
+`1864f393e5c77cedd7c66e310c115332d1f83d5027c0e94217a744cec5fe3695`.
+Manager SHA-256 before
+`0f8635c2795961873eb99d234ca9a4723665afa16d35c8ae01af083a72e57b9e`
+and after
+`f7fd4a30881df409ad9f36f7b57f8763b5b5494d9792b5c7473aa1bc68a79b4f`.
+The legacy list is separate from the #78 tray service.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

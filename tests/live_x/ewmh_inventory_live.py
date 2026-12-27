@@ -89,6 +89,54 @@ def check_window_types(client, atom, prop, core, evidence):
             ['MINIMIZE', 'MAXIMIZE_HORZ', 'MAXIMIZE_VERT']), row
 
 
+def check_legacy_tray(client, atom, prop, core, evidence):
+    marker = '_KDE_NET_WM_SYSTEM_TRAY_WINDOW_FOR'
+    tray = '_KDE_NET_SYSTEM_TRAY_WINDOWS'
+    assert {marker, tray, '_KDE_NET_WM_FRAME_STRUT'} <= set(
+        evidence['advertisement']['names'])
+    x, d = client.x, client.display
+    x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+        C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+    target = C.c_ulong(client.root)
+    windows, members = [], []
+    rows = evidence['legacy_tray'] = []
+
+    def snapshot(label):
+        wait_for_predicate(label, lambda:
+            prop(client.root, tray, 'WINDOW', 32, optional=True) == members,
+            time.monotonic()+5, process=core)
+        rows.append(dict(step=label, members=members.copy()))
+
+    try:
+        for kind in ('WINDOW', 'CARDINAL', 'WINDOW'):
+            window = x.XCreateSimpleWindow(d, client.root, 20, 20, 40, 40, 0, 0, 0)
+            windows.append(window)
+            x.XChangeProperty(d, window, atom(marker), atom(kind),
+                32, 0, C.byref(target), 1)
+            x.XMapWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('tray client adoption', lambda:
+                window in (prop(client.root, '_NET_CLIENT_LIST', 'WINDOW',
+                    32, optional=True) or []), time.monotonic()+5, process=core)
+            if kind == 'WINDOW':
+                members.append(window)
+            snapshot('map ' + kind)
+        while windows:
+            window = windows.pop(0)
+            x.XDestroyWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('tray client removal', lambda:
+                window not in (prop(client.root, '_NET_CLIENT_LIST', 'WINDOW',
+                    32, optional=True) or []), time.monotonic()+5, process=core)
+            if window in members:
+                members.remove(window)
+            snapshot('destroy ' + str(window))
+    finally:
+        for window in windows:
+            x.XDestroyWindow(d, window)
+        x.XSync(d, 0)
+
+
 def check_allowed_actions(window, connection, atom_name, prop, evidence):
     names = {'CHANGE_DESKTOP', 'CLOSE', 'FULLSCREEN', 'MAXIMIZE_HORZ',
         'MAXIMIZE_VERT', 'MINIMIZE', 'MOVE', 'RESIZE', 'SHADE', 'STICK'}
@@ -525,6 +573,7 @@ def run(options):
             evidence['required_clause_findings'] = findings
             assert not findings, evidence['desktop_publication']
             check_window_types(client, atom, property_value, core, evidence)
+            check_legacy_tray(client, atom, property_value, core, evidence)
             # Publish group modality and one visibility hint before mapping.
             def initial_taskbar(window):
                 x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
@@ -613,7 +662,9 @@ def run(options):
                 _, _, width, height = item.geometry(item.window)
                 _, _, fw, fh = item.geometry(frame)
                 measured = [left.value, fw-left.value-width, top.value, fh-top.value-height]
-                assert value == measured, (value, measured)
+                kde = property_value(item.window, '_KDE_NET_WM_FRAME_STRUT',
+                    'CARDINAL', 32)
+                assert kde == value == measured, (kde, value, measured)
                 return value
 
             extents = [edges(item) for item in clients]

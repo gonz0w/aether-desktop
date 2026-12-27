@@ -24,6 +24,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 KDE properties.** Desktop lead owns #16 and #18 from e94d697fc
+on `codex/18-property-coverage`. Compare the KDE frame alias with
+measured edges and legacy tray membership with real clients through
+adoption and destruction. Retain the existing tray helper evidence.
+Reuse remaining r02-skip resources for one inventory and a diagnosed
+correction only. Local gates and independent review required. Exclude
+new protocols, feature changes and installed qualification.
+
+[KDE lifecycle](verification/R1-PROTOCOLS-2026-12-27.md#r02-kde-properties-under-18)
+failed on first destruction. The unmap path consumed the destruction
+event before tray cleanup. Forwarding its type passed all six snapshots
+and both sets of frame measurements. Retain kde and kdefixed evidence.
+Keep #16 and #18 open for request and client property coverage, wider
+lifecycle checks at the next shared checkpoint and installed acceptance.
+
 **R02 window types.** Desktop lead owns #16 and #18 from 811276f67
 on `codex/18-window-types`. Check the seven advertised types, preference
 order and wrong property type in the remaining r02-skip lab budget.

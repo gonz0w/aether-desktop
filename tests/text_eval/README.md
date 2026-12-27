@@ -225,3 +225,33 @@ closure and provider-policy cases; those tests do not establish native costs.
 Build-root closures do not enumerate the complete compiler/SDK/upstream-source
 build or establish an incremental build cost without a baseline build profile.
 Use the source-bound platform report for executed profiles and outstanding gates.
+
+### Mixed labels
+
+Use a private directory with the four [pinned test fonts](../../dev-docs/verification/MIXED-LABELS-2026-12-27.json).
+Put DejaVuSans.ttf in primary and NotoSansDevanagari-Regular.ttf,
+NotoSansCJK-Regular.ttc and Symbola_hint.ttf in fallback. Use a fresh
+absolute path without XML metacharacters. The driver requires no
+system font changes. After building as above, run from the source root.
+
+```sh
+set -e
+lab=/tmp/text-fixture
+mkdir -p "$lab/cache"
+export PYTHONPATH=tests/live_x
+for mode in primary fallback
+do
+    extra=''
+    if [ "$mode" = fallback ]; then extra="<dir>$lab/fallback</dir>"; fi
+    export FONTCONFIG_FILE="$lab/$mode.conf"
+    echo "<fontconfig><dir>$lab/primary</dir>$extra<cachedir>$lab/cache</cachedir></fontconfig>" >"$FONTCONFIG_FILE"
+    python3 tests/live_x/shaped_run_live.py --mixed "$mode" \
+        --probe /tmp/shaped-run-build/shaped-run-x \
+        --execution-profile 'local Linux Xvfb' --artifacts-dir "$lab/$mode-out"
+done
+```
+
+The lower eight rows now show plain, decorated and suppressed-icon
+labels after the edit checks. The fallback profile also removes and
+restores secondary faces on the same Pango font map. The default
+driver retains its original before/after edit cells.

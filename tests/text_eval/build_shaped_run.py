@@ -34,6 +34,7 @@ def main():
         *(['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
           if args.sanitize else []),
         str(HERE / 'shaped_run.c'), str(HERE / 'shaped_run_x.c'),
+        str(HERE / 'shaped_label.c'), str(ROOT / 'libs/title_icon_policy.c'),
         '-o', str(out / 'shaped-run-x'), *flags]
     print(json.dumps({'type': 'build', 'command': command, 'cwd': str(ROOT),
         'packages': dict(zip(PACKAGES, versions)),

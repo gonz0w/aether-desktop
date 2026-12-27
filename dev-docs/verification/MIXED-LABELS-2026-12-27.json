@@ -1,0 +1,696 @@
+{
+  "issue": 54,
+  "base": "0de2c525a108e2b24cd3cf9560930f1efab27d88",
+  "image": "sha256:0d3851d3bbf36c480698d25c054621a85aabbf9dfb3a80c120804a79f71d6306",
+  "source": {
+    "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+    "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+    "tests/text_eval/shaped_run_x.c": "8fca4537a3a451e347ac6c037da0e3b3c5f1333af854b5a7d4c8243467931f8a",
+    "tests/text_eval/build_shaped_run.py": "8a9efb5434ffdcc1f2a9f26408733174831b56411d065233d6ec6873a1711294",
+    "tests/text_eval/shaped_label.c": "54d1c9bf23cb3b25c7ff339a1f57397a4f90ed3a760bb301eb5537193ee9e993",
+    "tests/text_eval/shaped_label.h": "1e1d6e217591255b94099790dde5f8cd0a851d156d1e038d326eb62cfde39579",
+    "libs/title_icon_policy.c": "ddd9cf712de8319e825ff41ccb97394d41dadfa616b8c8cdce83d4a0930760b3",
+    "libs/title_icon_policy.h": "fdda571134b5ff9547d8fdf041a348535be2eda59a40dc9e9901e94faf58c26b",
+    "tests/live_x/shaped_run_live.py": "0f5cb8270a72c01a4317cdd910dde8484b9f65af82e56e7fc8e7118fd2b393e6",
+    "tests/live_x/live_x_harness.py": "de1a790c7c460ec38112919bf3ea0c434f9dcb763abfcafe5379620346aa44d4",
+    "tests/text_eval/sample_shaped_run.py": "9447442b7158247dc4464bfad25d6e532dd984a31cabca67759cca658257f0e8"
+  },
+  "workload": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e",
+  "export": {
+    "build/config.h": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f",
+    "build/shaped-run-x": "bdea33bd5009c12ee3906a79271ffdf8a689f9d99d189b86c9d937f4bbb4bf60",
+    "full-before/classic-large.ppm": "f67480ecc1259a2a282d669b9f41c11acc901f34ffcae0e6725569af99de2ac3",
+    "full-before/dune-light.ppm": "02229ec067763c6f1c7a473843f1f635a6bf00e714dd35decee04f5c5e741dbc",
+    "full-before/evidence.json": "85407ac98b939e50c947152c3e185054dc50bf0e3ab51d0c186146ee6df7aa57",
+    "full-before/slate-dark.ppm": "f7f601b5a6723db75a25501a30ad25b9d2a0dc84ed03ad4aa492fd19f2e9a60e",
+    "layout/classic-large.ppm": "6e8f3bc10a8e36345bad4bce1642e3c15c1d0c71e616b46decb0f7b06614d278",
+    "layout/dune-light.ppm": "253a7ca821f19bbe6996bd5d0fe4d9d1b2045e606092a8775ad85964be018bb7",
+    "layout/evidence.json": "a60ee19f2348191a1e081aab9cb3081eaa8ca79fdf5f2c32ff6ab7f04db2e7b3",
+    "layout/slate-dark.ppm": "ab2fefd93cc3eb9d43fb54bf8c7e5c7926e6cdea211368763fe05845daa18a93",
+    "legacy/classic-large.ppm": "074ba84b1431d349a35a1e0c68a891231bf76fee7d4798892bdc24388d72ea17",
+    "legacy/dune-light.ppm": "3c20cb722fb6e828c9a85451f65205a8fb830f4b2c9bdf2f620a6dae9cf97719",
+    "legacy/evidence.json": "bd2c2f8036b89d21d872a5bb2ebd9197de6244eb609893f33932e203594af096",
+    "legacy/slate-dark.ppm": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+    "primary-only/classic-large.ppm": "3e232ed94c25e087ab8210ba733dd1a762e7654e6e68b2e60fec3695f5eaf0bb",
+    "primary-only/dune-light.ppm": "06fae8e833791b58f918d827038197bcce667d4a2eb0b9d44deff957ad335ec6",
+    "primary-only/evidence.json": "de7d165b2d4112e50db1966d1f4555370c069c5b39ee7bb26f3cc60ef86f03e7",
+    "primary-only/slate-dark.ppm": "84e95efaf0639790f10acc0174d01755e119d4d757124019e08cc5ddff6e8c05",
+    "san/evidence.json": "76f0d528362db2cd0a58f0b487a39a0d9a744dac729383b237168ad4bbe23f95",
+    "san/slate-dark.ppm": "ab2fefd93cc3eb9d43fb54bf8c7e5c7926e6cdea211368763fe05845daa18a93",
+    "sanitized/config.h": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f",
+    "sanitized/shaped-run-x": "d6d115458351f1b3f70c9cb7a2619c7eee331b3cd23f327b693fa2408da0617f",
+    "single.conf": "e57f54c4291b34daec7511515ab1a3ef01e4f84e0b736fdefee6d04cf50093e4",
+    "full.conf": "95468dd818a5f30ddd93a7d8c9205a0af22519c5561f4d593bf83fe2b1510c0c"
+  },
+  "fonts": {
+    "primary/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "fallback/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "fallback/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "fallback/Symbola_hint.ttf": "af8bd8cc9c808272034651cb5ebf6c38370ae536fe631eb89462f127f11e793f"
+  },
+  "packages": {
+    "fonts-dejavu-core": "2.37-8",
+    "fonts-noto-cjk": "1:20230817+repack1-3",
+    "fonts-noto-core": "20201225-2",
+    "fonts-symbola": "2.60-1.1"
+  },
+  "compiler": {
+    "type": "build",
+    "command": [
+      "cc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D_DARWIN_C_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-O2",
+      "-I/tmp/work/build",
+      "-I/tmp/work",
+      "/tmp/work/tests/text_eval/shaped_run.c",
+      "/tmp/work/tests/text_eval/shaped_run_x.c",
+      "/tmp/work/tests/text_eval/shaped_label.c",
+      "/tmp/work/libs/title_icon_policy.c",
+      "-o",
+      "/tmp/work/build/shaped-run-x",
+      "-I/usr/include/pango-1.0",
+      "-I/usr/include/glib-2.0",
+      "-I/usr/lib/x86_64-linux-gnu/glib-2.0/include",
+      "-I/usr/include/harfbuzz",
+      "-I/usr/include/freetype2",
+      "-I/usr/include/libpng16",
+      "-I/usr/include/libmount",
+      "-I/usr/include/blkid",
+      "-I/usr/include/fribidi",
+      "-I/usr/include/cairo",
+      "-I/usr/include/pixman-1",
+      "-pthread",
+      "-lpangoxft-1.0",
+      "-lXft",
+      "-lpangoft2-1.0",
+      "-lpango-1.0",
+      "-lgobject-2.0",
+      "-lglib-2.0",
+      "-lharfbuzz",
+      "-lX11",
+      "-lfontconfig",
+      "-lfreetype"
+    ],
+    "cwd": "/tmp/work",
+    "packages": {
+      "pangoxft": "1.52.1",
+      "pangoft2": "1.52.1",
+      "x11": "1.8.7",
+      "fontconfig": "2.15.0"
+    },
+    "sanitize": false
+  },
+  "results": {
+    "layout": [
+      {
+        "profile": "slate-dark",
+        "missing": 0,
+        "sha256": "ab2fefd93cc3eb9d43fb54bf8c7e5c7926e6cdea211368763fe05845daa18a93",
+        "font_changes": [
+          {
+            "type": "fonts",
+            "step": 0,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          },
+          {
+            "type": "fonts",
+            "step": 1,
+            "unknown": 2,
+            "advance": 0,
+            "width": 52
+          },
+          {
+            "type": "fonts",
+            "step": 2,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          }
+        ],
+        "mixed": [
+          [
+            "ascii",
+            102,
+            17,
+            0
+          ],
+          [
+            "combining",
+            43,
+            17,
+            1
+          ],
+          [
+            "arabic",
+            50,
+            17,
+            2
+          ],
+          [
+            "bidi",
+            113,
+            17,
+            3
+          ],
+          [
+            "indic-vowel",
+            35,
+            18,
+            0
+          ],
+          [
+            "hangul-jamo",
+            34,
+            19,
+            1
+          ],
+          [
+            "edit-insert",
+            71,
+            18,
+            2
+          ],
+          [
+            "fullwidth",
+            67,
+            19,
+            3
+          ]
+        ]
+      },
+      {
+        "profile": "dune-light",
+        "missing": 0,
+        "sha256": "253a7ca821f19bbe6996bd5d0fe4d9d1b2045e606092a8775ad85964be018bb7",
+        "font_changes": [
+          {
+            "type": "fonts",
+            "step": 0,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          },
+          {
+            "type": "fonts",
+            "step": 1,
+            "unknown": 2,
+            "advance": 0,
+            "width": 52
+          },
+          {
+            "type": "fonts",
+            "step": 2,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          }
+        ],
+        "mixed": [
+          [
+            "ascii",
+            102,
+            17,
+            0
+          ],
+          [
+            "combining",
+            43,
+            17,
+            1
+          ],
+          [
+            "arabic",
+            50,
+            17,
+            2
+          ],
+          [
+            "bidi",
+            113,
+            17,
+            3
+          ],
+          [
+            "indic-vowel",
+            35,
+            18,
+            0
+          ],
+          [
+            "hangul-jamo",
+            34,
+            19,
+            1
+          ],
+          [
+            "edit-insert",
+            71,
+            18,
+            2
+          ],
+          [
+            "fullwidth",
+            67,
+            19,
+            3
+          ]
+        ]
+      },
+      {
+        "profile": "classic-large",
+        "missing": 0,
+        "sha256": "6e8f3bc10a8e36345bad4bce1642e3c15c1d0c71e616b46decb0f7b06614d278",
+        "font_changes": [
+          {
+            "type": "fonts",
+            "step": 0,
+            "unknown": 0,
+            "advance": 43,
+            "width": 108
+          },
+          {
+            "type": "fonts",
+            "step": 1,
+            "unknown": 2,
+            "advance": 0,
+            "width": 88
+          },
+          {
+            "type": "fonts",
+            "step": 2,
+            "unknown": 0,
+            "advance": 43,
+            "width": 108
+          }
+        ],
+        "mixed": [
+          [
+            "ascii",
+            208,
+            36,
+            0
+          ],
+          [
+            "combining",
+            88,
+            36,
+            1
+          ],
+          [
+            "arabic",
+            102,
+            36,
+            2
+          ],
+          [
+            "bidi",
+            227,
+            36,
+            3
+          ],
+          [
+            "indic-vowel",
+            70,
+            37,
+            0
+          ],
+          [
+            "hangul-jamo",
+            68,
+            39,
+            1
+          ],
+          [
+            "edit-insert",
+            143,
+            37,
+            2
+          ],
+          [
+            "fullwidth",
+            135,
+            39,
+            3
+          ]
+        ]
+      }
+    ],
+    "primary-only": [
+      {
+        "profile": "slate-dark",
+        "missing": 20,
+        "sha256": "84e95efaf0639790f10acc0174d01755e119d4d757124019e08cc5ddff6e8c05",
+        "font_changes": [],
+        "mixed": [
+          [
+            "ascii",
+            102,
+            17,
+            0
+          ],
+          [
+            "combining",
+            43,
+            17,
+            1
+          ],
+          [
+            "arabic",
+            50,
+            17,
+            2
+          ],
+          [
+            "bidi",
+            113,
+            17,
+            3
+          ],
+          [
+            "indic-vowel",
+            53,
+            17,
+            0
+          ],
+          [
+            "hangul-jamo",
+            71,
+            17,
+            1
+          ],
+          [
+            "edit-insert",
+            89,
+            17,
+            2
+          ],
+          [
+            "fullwidth",
+            71,
+            17,
+            3
+          ]
+        ]
+      },
+      {
+        "profile": "dune-light",
+        "missing": 20,
+        "sha256": "06fae8e833791b58f918d827038197bcce667d4a2eb0b9d44deff957ad335ec6",
+        "font_changes": [],
+        "mixed": [
+          [
+            "ascii",
+            102,
+            17,
+            0
+          ],
+          [
+            "combining",
+            43,
+            17,
+            1
+          ],
+          [
+            "arabic",
+            50,
+            17,
+            2
+          ],
+          [
+            "bidi",
+            113,
+            17,
+            3
+          ],
+          [
+            "indic-vowel",
+            53,
+            17,
+            0
+          ],
+          [
+            "hangul-jamo",
+            71,
+            17,
+            1
+          ],
+          [
+            "edit-insert",
+            89,
+            17,
+            2
+          ],
+          [
+            "fullwidth",
+            71,
+            17,
+            3
+          ]
+        ]
+      },
+      {
+        "profile": "classic-large",
+        "missing": 20,
+        "sha256": "3e232ed94c25e087ab8210ba733dd1a762e7654e6e68b2e60fec3695f5eaf0bb",
+        "font_changes": [],
+        "mixed": [
+          [
+            "ascii",
+            208,
+            36,
+            0
+          ],
+          [
+            "combining",
+            88,
+            36,
+            1
+          ],
+          [
+            "arabic",
+            102,
+            36,
+            2
+          ],
+          [
+            "bidi",
+            227,
+            36,
+            3
+          ],
+          [
+            "indic-vowel",
+            92,
+            36,
+            0
+          ],
+          [
+            "hangul-jamo",
+            120,
+            36,
+            1
+          ],
+          [
+            "edit-insert",
+            158,
+            36,
+            2
+          ],
+          [
+            "fullwidth",
+            120,
+            36,
+            3
+          ]
+        ]
+      }
+    ],
+    "legacy": [
+      {
+        "profile": "slate-dark",
+        "missing": 20,
+        "sha256": "151fb145bcdb9830fec41e6dcc4d446f7db82f8085d23db303a22904b005b0e5",
+        "font_changes": [],
+        "mixed": []
+      },
+      {
+        "profile": "dune-light",
+        "missing": 20,
+        "sha256": "3c20cb722fb6e828c9a85451f65205a8fb830f4b2c9bdf2f620a6dae9cf97719",
+        "font_changes": [],
+        "mixed": []
+      },
+      {
+        "profile": "classic-large",
+        "missing": 20,
+        "sha256": "074ba84b1431d349a35a1e0c68a891231bf76fee7d4798892bdc24388d72ea17",
+        "font_changes": [],
+        "mixed": []
+      }
+    ],
+    "san": [
+      {
+        "profile": "slate-dark",
+        "missing": 0,
+        "sha256": "ab2fefd93cc3eb9d43fb54bf8c7e5c7926e6cdea211368763fe05845daa18a93",
+        "font_changes": [
+          {
+            "type": "fonts",
+            "step": 0,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          },
+          {
+            "type": "fonts",
+            "step": 1,
+            "unknown": 2,
+            "advance": 0,
+            "width": 52
+          },
+          {
+            "type": "fonts",
+            "step": 2,
+            "unknown": 0,
+            "advance": 21,
+            "width": 54
+          }
+        ],
+        "mixed": [
+          [
+            "ascii",
+            102,
+            17,
+            0
+          ],
+          [
+            "combining",
+            43,
+            17,
+            1
+          ],
+          [
+            "arabic",
+            50,
+            17,
+            2
+          ],
+          [
+            "bidi",
+            113,
+            17,
+            3
+          ],
+          [
+            "indic-vowel",
+            35,
+            18,
+            0
+          ],
+          [
+            "hangul-jamo",
+            34,
+            19,
+            1
+          ],
+          [
+            "edit-insert",
+            71,
+            18,
+            2
+          ],
+          [
+            "fullwidth",
+            67,
+            19,
+            3
+          ]
+        ]
+      }
+    ],
+    "full-before": [
+      {
+        "profile": "slate-dark",
+        "missing": 0,
+        "sha256": "f7f601b5a6723db75a25501a30ad25b9d2a0dc84ed03ad4aa492fd19f2e9a60e",
+        "font_changes": [],
+        "mixed": []
+      },
+      {
+        "profile": "dune-light",
+        "missing": 0,
+        "sha256": "02229ec067763c6f1c7a473843f1f635a6bf00e714dd35decee04f5c5e741dbc",
+        "font_changes": [],
+        "mixed": []
+      },
+      {
+        "profile": "classic-large",
+        "missing": 0,
+        "sha256": "f67480ecc1259a2a282d669b9f41c11acc901f34ffcae0e6725569af99de2ac3",
+        "font_changes": [],
+        "mixed": []
+      }
+    ]
+  },
+  "faces": {
+    "ascii": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "combining": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "emoji-zwj": [
+      "/tmp/work/fallback/Symbola_hint.ttf"
+    ],
+    "emoji-family": [
+      "/tmp/work/fallback/Symbola_hint.ttf"
+    ],
+    "emoji-flag": [
+      "/tmp/work/fallback/Symbola_hint.ttf"
+    ],
+    "emoji-modifier": [
+      "/tmp/work/fallback/Symbola_hint.ttf"
+    ],
+    "arabic": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "indic-vowel": [
+      "/tmp/work/fallback/NotoSansDevanagari-Regular.ttf"
+    ],
+    "hangul-jamo": [
+      "/tmp/work/fallback/NotoSansCJK-Regular.ttc"
+    ],
+    "bidi": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "edit-before": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "edit-insert": [
+      "/tmp/work/primary/DejaVuSans.ttf",
+      "/tmp/work/fallback/Symbola_hint.ttf"
+    ],
+    "edit-delete": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "crlf": [],
+    "casefold": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "fullwidth": [
+      "/tmp/work/fallback/NotoSansCJK-Regular.ttc"
+    ],
+    "long-combining": [
+      "/tmp/work/primary/DejaVuSans.ttf"
+    ],
+    "malformed": []
+  }
+}

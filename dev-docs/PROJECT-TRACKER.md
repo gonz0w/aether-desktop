@@ -80,6 +80,27 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — font fallback and mixed labels
+
+Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)
+on #619. Extend the retained PangoXft candidate with named icons,
+controlled script fallback, loss and recovery, literal editing,
+geometry and three inspected Linux scenes. Reuse #216 policy. Keep
+production adoption deferred. Exclude OS, package, shipped dependency,
+configuration, IME and #52 input changes. Require regression checks
+and separate review of the signed candidate.
+
+Lead owns builddir/mixed54 (128 MiB through review, 675 GiB free),
+mixed54-fetch for Ubuntu inputs and mixed54-build (offline AMD64,
+two CPUs, 3 GiB RAM, 5 GiB scratch, 60 minutes). Retire both after
+verified export. One checkpoint plus two diagnosed corrections per
+fixture. Stop on repeated unexplained failure.
+
+[Mixed labels](verification/MIXED-LABELS-2026-12-27.md) passed both
+font profiles at ordinary and enlarged sizes. Font loss and recovery
+preserved the label. Emoji sequences still draw separate symbols.
+Keep #54 open for production decisions, controls and installed input.
+
 ## TEXT-01 — Linux AMD64 shaping checks
 
 Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)
@@ -3038,7 +3059,7 @@ Partial work on several issues does not select concurrent batches.
 | Early evaluations | #182 and #46 complete | Keep Meson and librsvg/Cairo for R1. Defer LunaSVG. |
 | Session and clipboard | #225, #74, #71, #62, #77 | Reuse typed operations and session work. Retain the #22 transfer and #63 content results. Qualify real locker readiness, content, protection and retention before enabling capture. |
 | Desktop implementation | #50, #75, #216, #18, #19, #224 | Finish Lua, themes, icons and protocol work. Use qualified text for icons and drawing for effects. |
-| Finishing checks | #54, #222 | Reuse the [Linux AMD64 checks](verification/SHAPING-AMD64-2026-12-27.md). Qualify production text, fallback and input. Physical docking stays outstanding. |
+| Finishing checks | #54, #222 | Reuse the [Linux AMD64 checks](verification/SHAPING-AMD64-2026-12-27.md). Reuse [mixed labels](verification/MIXED-LABELS-2026-12-27.md). Qualify production text, fallback and input. Physical docking stays outstanding. |
 | Candidate qualification | #16, #11, #13, #226, #29, #52, #53, #235, #231, #3, #5 | Combine standards, dependency, cost, packaging, hardening and compatibility checks on the frozen candidate. |
 | Stable interfaces and release decision | #43, #80, #79 | Keep manuals and localization parked until stable. Carry physical hardware gaps into the final decision. |
 | R2 maintenance | #4, #6, #7, #8, #9, #15, #34, #42, #14, #25, #33, #37, #38, #39, #366, #41, #232, #233, #234, #236, #227, #40, #259 | Complete the ownership, migration, measurement, research and worker checks before R2 acceptance. |

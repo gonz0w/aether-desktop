@@ -24,6 +24,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#541 blocked after restore.** [Installed evidence](verification/SLATE-PERSONAL-2026-12-27.md)
+records three clean package installs. On Aether #582 at a7b6433, both
+stock terminals appeared and maximize and restore worked. The upper
+client did not gain visible focus after restore, even with both prompts
+painted. The last two runs exhausted the shared work budget before
+the personal override. Stop guest attempts and retain the failed pairs.
+The Linux comparison passed with and without a maximize cycle.
+Desktop lead owns tracing Aether button delivery and FVWM focus and
+stacking under #52. Require a diagnosed correction and new
+independent review before guest execution. Keep #541 and #52 open.
+The headless launch records match. No release or personal VM change.
+
 **Personal Slate configuration.** Cam authorized FVWM read-only access
 to a dedicated user configuration directory. Desktop lead owns #541
 under #52 and Aether #246 on `codex/541-personal-slate` from 9a0cacea3
@@ -39,6 +51,18 @@ Lead owns /private/tmp/config541 through review and evidence export,
 prior pair. Use one offline Linux lab (2 CPUs, 3 GiB RAM, 4 GiB
 scratch) for the focused control tests. Each native trial needs a
 separate reviewed proposal, bindings, stop and cleanup checks.
+
+**Personal Slate acceptance.** Desktop lead on
+`codex/541-personal-acceptance` from #642 at ca1a0a22b. Aether
+[#582](https://github.com/gonz0w/Aether/pull/582) remains in draft.
+The first run exposed a serial transport rejection. The regression
+passed after a7b6433. The next two separately reviewed proposals used
+fresh media under the same 512 MiB, 1500-second seed and 180-second
+session limits. Requiring both prompts after restore rejected the
+early capture but did not correct focus. The offline Linux comparison
+in `/private/tmp/config541/comparison` ran within 2 CPUs, 3 GiB RAM,
+4 GiB scratch and 10 minutes. Preserve the three attempts through
+diagnosis. No further attempts in this batch.
 
 **Installed Slate checkpoint.** [Two terminals on Aether](verification/SLATE-AETHER-2026-12-27.md)
 passed under #52 and #541. Keep the tested inputs frozen. The next

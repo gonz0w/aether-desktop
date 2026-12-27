@@ -2,22 +2,61 @@
 
 Desktop #16 tracks the [40 requirements](STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md).
 Keep its EWMH 1.5 and ICCCM 2.0 revisions, individual clauses, obligation
-levels and parent IDs. This index updates evidence by owner. Only the
-inventory below ran again. Previous checks apply to their recorded profiles.
+levels and parent IDs. This index updates evidence by owner. Each result applies
+to its recorded profile. The sections below retain earlier observations
+even where a later decision changed the behavior.
 
 ## Desktop #18
 
 | Rows | Observation and limit |
 | --- | --- |
-| R01, R02 | The independent client read 63 distinct ATOM/32 names after correction. Table equality checks publication. The behavior of all 63 names, including aliases, still needs review. |
-| R03, R04 | XQueryTree found the check window directly under the screen root. Its WINDOW/32 property pointed back to itself and its UTF8_STRING name was FVWM3. This checks the live hierarchy during one ownership epoch. |
+| R01, R02 | The independent client read 63 distinct ATOM/32 names with iconv and 58 without it. See the [family evidence](#advertised-families) for behavior and limits. |
+| R03, R04 | XQueryTree found the check window directly under the screen root. Its WINDOW/32 property pointed back to itself and its UTF8_STRING name was FVWM3. The [restart check](#restart-order-and-ownership) also replaced a foreign marker. |
 | R05, R06 | Three clients retained mapping order 1, 2, 3 after raising the first. Root frame order and the stacking list both became 2, 3, 1. Destruction removed the client from both lists. See the [restart checkpoint](#restart-order-and-ownership) for multiple layers and a transient. |
 | R07, R08, R09, R10, R12 | [Desktop publication](VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) covers growth, refused occupied shrink and large desktop counts. The inventory checked current range, positive geometry, a viewport pair and a positive work rectangle per desktop on startup. |
 | R11, W06, W07 | [Legacy work areas](VERIFICATION-2026-10-21-WORKAREA.md) and [partial struts](EWMH-PARTIAL-2026-12-27.md) cover edge reservations, precedence, invalid replacements and dummy output changes. Physical hotplug remains open. |
 | W01 | The inventory measured edges 7/7/26/7 then 2/2/2/2 against translated coordinates on three restyled clients. |
 | W02, W05, W09, W10 | Unselected. The inventory found no frame estimate request, user time or alternate window, ping or sync request. Absence gives no implementation credit. |
-| W03, W04, W11 | [Activation and state](EWMH-FULLSCREEN-2026-12-27.md) covers selected malformed requests, X focus and timestamped offers across four input models. Request time remains advisory. |
+| W03, W04, W11 | [Activation and state](EWMH-FULLSCREEN-2026-12-27.md) covers selected malformed requests, X focus and timestamped offers across four input models. The [later time check](#activation-time) distinguishes application and pager requests. |
 | W08, W12 | [Fullscreen and lifecycle](EWMH-FULLSCREEN-2026-12-27.md) covers monitor selection and loss on the tested layout, Normal/Iconic transitions, remapping and restart adoption. |
+
+## Advertised families
+
+This is the R1 disposition of the 24 root and window rows for Linux
+testing. The [register](STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md)
+owns the clauses and obligation levels. The four unselected rows in
+the table above remain unadvertised. The other 20 have scoped evidence.
+Do not close #18 or #16 on that basis. Installed x86_64 Aether under
+#52 and physical output checks under #222 remain open. The installed
+[Slate pair](SLATE-RESTORE-2026-12-27.md) predates these changes.
+
+| Family | Independent observation or retained limit |
+| --- | --- |
+| Root properties | [Owner and order](#restart-order-and-ownership), [desktop requests](#r02-desktop-requests-under-18), [listed desktops](#listed-desktops-under-18) and [panel reservations](EWMH-PARTIAL-2026-12-27.md). [Desktop name assembly](VERIFICATION-2026-10-19-EWMH-PUBLICATION.md) used controlled conversions. |
+| Window requests | [Close delivery](#r02-and-w03-close-delivery-under-18), [geometry and stacking](#geometry-and-stacking-under-18), [interactive cancellation](#interactive-move-and-resize-under-18), [activation](#activation-time) and [fullscreen monitors](EWMH-FULLSCREEN-2026-12-27.md). |
+| Window states | [Stacking aliases](#r02-stacking-aliases-under-18), [maximize axes](#r02-independent-maximize-axes-under-18), [pager and taskbar](#r02-independent-visibility-under-18), [dialogs and other states](#r02-dialogs-and-other-states-under-18). The application owns modal input blocking. |
+| Actions and types | [Ten actions](#r02-allowed-actions-under-18), [seven types](#r02-window-types-under-18) and [post-map reports](#client-properties-after-mapping). PID is a hint, with no process identity guarantee. |
+| Names and icons | [Profile selection](#client-title-profiles-and-shared-interaction-checkpoint), [icon name fallback](#icon-name-deletion), [icon geometry](#client-properties-after-mapping) and [icon records](VERIFICATION-2026-10-20-EWMH-ICON-RETENTION.md). |
+| KDE extensions | [Tray removal and frame edges](#r02-kde-properties-under-18) cover the three legacy names independently of the modern tray service. |
+
+## Activation time
+
+On #663 an older request from either an application or a pager moved
+focus to window 4194306. Cam selected refusal for applications only.
+The corrected Linux arm64 Xvfb test used X time 927713575 after a
+newer request at 927714578. Application source 1 left X input focus
+and the published active window at 4194305. The same old time from
+pager source 2 after 927714779 selected 4194306. A zero-time application
+request restored the sentinel. The four focus models, invalid format
+and source, dead target and restart checks passed.
+
+The comparison covers timed activation requests in this manager
+process, not arbitrary user input. Times ahead of the latest observed
+server event do not advance the reference. The half-wrap horizon
+and unavailable clock preserve compatibility. This does not implement
+the unselected user-time protocol. Run `meson test -C out property-policy
+ewmh-focus-linux` with live X enabled. Both passed. The manager and
+focus script SHA-256 prefixes are 7e9f96292785 and b7c49d913b3a.
 
 ## Desktop #22
 
@@ -334,7 +373,7 @@ then passed on Linux arm64 with the following observations.
 | 301, observational only | 0 | 301 with count 302 |
 
 Desktop 0 stayed current at adoption. The last row retains existing
-implicit growth on a live move. It has no R1 policy disposition yet.
+implicit growth on a live move. The [later decision](#listed-desktops-under-18) supersedes this observation.
 The ordinary FVWM commands, later monitor reassignment and capture
 are outside this test.
 

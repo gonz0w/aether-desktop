@@ -74,9 +74,30 @@ test_caps_and_arithmetic(void)
 	assert(!FPropertySizeIsSafe(1, 8, 0, limits, &bytes));
 }
 
+static void
+test_activation_time(void)
+{
+	struct fvwm_activation_time last = {0};
+
+	assert(fvwm_accept_activation(&last, 2, UINT32_MAX, 1, 1));
+	assert(fvwm_accept_activation(&last, 1, 1, 1, 2));
+	assert(!fvwm_accept_activation(&last, 1, UINT32_MAX, 2, 3));
+	assert(fvwm_accept_activation(&last, 2, UINT32_MAX, 2, 4));
+	assert(fvwm_accept_activation(&last, 0, UINT32_MAX, 2, 5));
+	assert(fvwm_accept_activation(&last, 1, 0, 2, 6));
+	assert(fvwm_accept_activation(&last, 1, 1, 2, 7));
+	assert(fvwm_accept_activation(&last, 1, 500, 2, 8));
+	assert(!fvwm_accept_activation(&last, 3, 2, 2, 9));
+	assert(last.timestamp == 1 && last.observed_ns == 2);
+	assert(fvwm_accept_activation(&last, 1, UINT32_MAX, 2,
+	    UINT64_C(0x80000000) * 1000000 + 2));
+	assert(last.timestamp == UINT32_MAX);
+}
+
 int
 main(void)
 {
+	test_activation_time();
 	assert(fvwm_openlook_attr_length_is_valid(3));
 	assert(fvwm_openlook_attr_length_is_valid(5));
 	assert(!fvwm_openlook_attr_length_is_valid(1));

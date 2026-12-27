@@ -4381,6 +4381,12 @@ which allows small windows to be moved in an opaque manner but large
 windows are moved as rubber-bands. If _percentage_ is omitted or
 invalid the default value is set. To resize windows in an opaque
 manner you can use the _ResizeOpaque_ style. See the *Style* command.
++
+Application drags requested through `_NET_WM_MOVERESIZE` use live
+movement and resizing to support cancellation, even when outlines are
+selected. A cancellation request applies to the matching client window.
+Normal commands and bindings continue to use the configured move and
+resize settings.
 
 *PlaceAgain* [Anim] [Icon]::
 	Causes the current window's position to be re-computed using the

@@ -24,6 +24,38 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Interactive requests.** Desktop lead owns #16 and #18 on
+`codex/18-interactive-requests` from dfd8b4ee0. Check a client
+starting and cancelling move and resize under Xvfb. A cancelled
+operation must release the pointer, retain the original geometry
+and allow later commands. Preserve command routing and ordinary
+input order. No new placement policy. Use one baseline and one
+diagnosed correction in r02-listed, local checks and separate review.
+Compare help with the tested cancellation path.
+
+The first fixture stopped before sending a message because position
+returns a button mask as well as coordinates. Retain grab and use
+all three outputs for the baseline.
+
+The corrected baseline moved a frame from 103,94 to 312,237.
+A client cancel left the grab active until fixture recovery. Handle
+matching cancellation only in an EWMH-started command. Outline mode
+grabs the server and prevents a later client message from arriving.
+Cam decides whether client-initiated operations can use live movement
+and resizing even when outline mode is configured. Leave direct FVWM
+commands and bindings unchanged.
+
+Cam selected live movement and resizing for app-initiated drags on
+December 27. Keep ordinary commands and bindings under their existing
+configuration. Check both cancellations with outlines configured,
+wrong-window isolation, geometry rollback and later command delivery.
+Keep the opaque baseline failure and use the same current lab.
+
+[Interactive checks](verification/R1-PROTOCOLS-2026-12-27.md#interactive-move-and-resize-under-18)
+passed both operations and follow-up commands. Queue ordinary binding
+and withdrawal coverage at the shared checkpoint. Continue #16 and
+#18 with client properties and profile-specific names.
+
 **R02 and W03 geometry requests.** Desktop lead owns #16 and
 #18 from 79c548f67 on `codex/18-geometry-requests`. Test client
 dimensions, gravity and sibling stacking through independent X

@@ -73,7 +73,7 @@ static void test_bounded_motion_and_release(void)
 static void test_cancellation_retains_lifecycle_order(void)
 {
 	fvwm_interaction interaction = { 42, DefaultRootWindow(dpy), True,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 	XEvent event = { 0 };
 
 	event.type = DestroyNotify;

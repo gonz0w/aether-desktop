@@ -56,6 +56,17 @@ Bool fvwm_interaction_target_event(
 	{
 		return False;
 	}
+	if (event->type == ClientMessage)
+	{
+		const XClientMessageEvent *msg = &event->xclient;
+
+		/* EWMH 4.3, direction 11 cancels the matching operation. */
+		return interaction->moveresize_atom != None &&
+			msg->window == interaction->client &&
+			msg->message_type == interaction->moveresize_atom &&
+			msg->format == 32 && msg->data.l[2] == 11 &&
+			msg->data.l[4] >= 0 && msg->data.l[4] <= 2;
+	}
 	if (event->type == DestroyNotify)
 	{
 		return event->xdestroywindow.window == interaction->client;

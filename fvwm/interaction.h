@@ -14,7 +14,8 @@ typedef enum
 	FVWM_INTERACTION_RUNNING,
 	FVWM_INTERACTION_TARGET_GONE,
 	FVWM_INTERACTION_TERMINATED,
-	FVWM_INTERACTION_IO_ERROR
+	FVWM_INTERACTION_IO_ERROR,
+	FVWM_INTERACTION_CLIENT_CANCEL
 } fvwm_interaction_result;
 
 /* IDs only: cancellation leaves lifecycle events queued until the command
@@ -27,6 +28,7 @@ typedef struct
 	fvwm_interaction_result result;
 	/* Optional bounded transport/command service; no X event dispatch. */
 	Bool (*service)(int timeout_ms);
+	Atom moveresize_atom; /* None for normal commands and bindings. */
 } fvwm_interaction;
 
 Bool fvwm_interaction_target_event(

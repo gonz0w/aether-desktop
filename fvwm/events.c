@@ -1542,7 +1542,7 @@ _handle_bpress_action(const exec_context_t *exc, char *action)
 	Bool	     do_force;
 	Bool	     rc = False;
 	fvwm_interaction interaction = { FW_W(exc->w.fw), Scr.Root, True,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 
 	if (!action || *action == 0) {
 		PressedW = None;
@@ -1621,7 +1621,7 @@ _handle_bpress_on_managed(const exec_context_t *exc)
 	hfrc_ret_t	  f;
 	FvwmWindow *const fw = exc->w.fw;
 	fvwm_interaction interaction = { FW_W(fw), Scr.Root, True,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 	XEvent		 *e;
 
 	e = exc->x.etrigger;

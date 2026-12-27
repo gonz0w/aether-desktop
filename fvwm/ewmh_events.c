@@ -396,12 +396,15 @@ int ewmh_MoveResize(
 	int y_warp = 0;
 	Bool move = False;
 	char cmd[256];
+	exec_context_changes_t changes = { .type = EXCT_EWMH_MOVERESIZE };
+	const exec_context_t *context;
 
-	if (ev == NULL)
+	if (ev == NULL || fw == NULL || !IS_MAPPED(fw) ||
+	    ev->xclient.window != FW_W(fw) ||
+	    ev->xclient.data.l[4] < 0 || ev->xclient.data.l[4] > 2)
 	{
 		return 0;
 	}
-
 	dir = ev->xclient.data.l[2];
 	switch(dir)
 	{
@@ -456,22 +459,20 @@ int ewmh_MoveResize(
 		}
 	}
 
+	if (!move && IS_SHADED(fw))
+		return 0;
+
+	/* Copy the initiating message before WarpToWindow changes events. */
+	changes.x.etrigger = ev;
+	context = exc_create_context(&changes, ECC_TYPE | ECC_ETRIGGER);
 	if (!move)
 	{
 		snprintf(cmd, sizeof(cmd), "WarpToWindow %i %i",x_warp,y_warp);
 		execute_function_override_window(NULL, NULL, cmd, NULL, 0, fw);
 	}
-
-	if (move)
-	{
-		execute_function_override_window(
-			NULL, NULL, "Move", NULL, 0, fw);
-	}
-	else
-	{
-		execute_function_override_window(
-			NULL, NULL, "Resize", NULL, 0, fw);
-	}
+	execute_function_override_window(
+		NULL, context, move ? "Move" : "Resize", NULL, 0, fw);
+	exc_destroy_context(context);
 
 	return 0;
 }

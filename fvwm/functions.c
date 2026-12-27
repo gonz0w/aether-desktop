@@ -129,7 +129,7 @@ static Bool DeferExecution(
 	FvwmWindow *fw;
 	int FinishEvent;
 	fvwm_interaction interaction = { None, Scr.Root, False,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 
 	fw = ret_ecc->w.fw;
 	if (fw != NULL)
@@ -1047,7 +1047,7 @@ static void execute_complex_function(
 	int button;
 	XEvent *te;
 	fvwm_interaction interaction = { None, Scr.Root, False,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 
 	if (PARSER_DEBUG)
 	{

@@ -1,0 +1,189 @@
+{
+  "base": "a3a30d61244d28bbf6441ed1b40f336300823ea1",
+  "profile": "Linux arm64 Xvfb minimal without iconv",
+  "actions": {
+    "files": {
+      "out/fvwm3": "90935370993c8799f56b340ef83dd90e609a66b871f0ad0ada997c0ff3bd3649",
+      "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+      "src/tests/live_x/ewmh_inventory_live.py": "d29816e15b250c0842ffbd3ce591b16217928c05051fcd663d5694cda2b92a84"
+    },
+    "observations": [
+      {
+        "style": null,
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Closable",
+        "missing": [],
+        "extra": [
+          "_NET_WM_ACTION_CLOSE"
+        ],
+        "count": 10
+      },
+      {
+        "style": "Closable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Iconifiable",
+        "missing": [],
+        "extra": [
+          "_NET_WM_ACTION_MINIMIZE"
+        ],
+        "count": 10
+      },
+      {
+        "style": "Iconifiable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Maximizable",
+        "missing": [],
+        "extra": [
+          "_NET_WM_ACTION_FULLSCREEN",
+          "_NET_WM_ACTION_MAXIMIZE_HORZ",
+          "_NET_WM_ACTION_MAXIMIZE_VERT"
+        ],
+        "count": 10
+      },
+      {
+        "style": "Maximizable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "FixedPosition",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "VariablePosition",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "FixedSize",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "!AllowMaximizeFixedSize",
+        "missing": [],
+        "extra": [
+          "_NET_WM_ACTION_MAXIMIZE_HORZ",
+          "_NET_WM_ACTION_MAXIMIZE_VERT"
+        ],
+        "count": 8
+      },
+      {
+        "style": "AllowMaximizeFixedSize",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "VariableSize",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      }
+    ]
+  },
+  "actionfixed": {
+    "files": {
+      "out/fvwm3": "0f8635c2795961873eb99d234ca9a4723665afa16d35c8ae01af083a72e57b9e",
+      "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+      "src/tests/live_x/ewmh_inventory_live.py": "d29816e15b250c0842ffbd3ce591b16217928c05051fcd663d5694cda2b92a84"
+    },
+    "observations": [
+      {
+        "style": null,
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Closable",
+        "missing": [],
+        "extra": [],
+        "count": 9
+      },
+      {
+        "style": "Closable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Iconifiable",
+        "missing": [],
+        "extra": [],
+        "count": 9
+      },
+      {
+        "style": "Iconifiable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "!Maximizable",
+        "missing": [],
+        "extra": [],
+        "count": 7
+      },
+      {
+        "style": "Maximizable",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "FixedPosition",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "VariablePosition",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      },
+      {
+        "style": "FixedSize",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "!AllowMaximizeFixedSize",
+        "missing": [],
+        "extra": [],
+        "count": 6
+      },
+      {
+        "style": "AllowMaximizeFixedSize",
+        "missing": [],
+        "extra": [],
+        "count": 8
+      },
+      {
+        "style": "VariableSize",
+        "missing": [],
+        "extra": [],
+        "count": 10
+      }
+    ]
+  }
+}

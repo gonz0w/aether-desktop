@@ -24,6 +24,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 allowed actions.** Desktop lead owns #16 and #18 on
+`codex/18-action-publication` from a3a30d612. Compare published
+actions with six reversible style policies and the ten advertised
+action names. Keep permission checks and syntax intact. Use the
+remaining r02-skip lab resources and #649 binary, one baseline and
+one focused correction on reproduction. Preserve failures, check
+module update routing, run repository gates and review separately.
+No change to application input ownership or installed package scope.
+
+[Allowed action publication](verification/R1-PROTOCOLS-2026-12-27.md#r02-allowed-actions-under-18)
+passed all 13 observations after four stale lists were corrected.
+Continue with the advertised window types. Keep #16 and #18 open.
+
 **R02 remaining window states.** Desktop lead owns #16 and #18 from
 1d11465b5 on `codex/18-state-coverage`. Use the #648 binaries and
 remaining r02-skip lab budget. Verify BELOW, STICKY, SHADED and

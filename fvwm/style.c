@@ -5471,8 +5471,12 @@ void check_window_style_change(
 		flags->do_update_icon_title = 1;
 	}
 
-	/*  is_fixed */
-	if (S_IS_FIXED(SCC(*ret_style)) ||
+	/* Refresh both action consumers even when no geometry changed. */
+	if (SCCS(*ret_style).is_unclosable ||
+	    SCCS(*ret_style).is_uniconifiable ||
+	    SCCS(*ret_style).is_unmaximizable ||
+	    SCCS(*ret_style).is_maximize_fixed_size_disallowed ||
+	    S_IS_FIXED(SCC(*ret_style)) ||
 	    S_IS_FIXED_PPOS(SCC(*ret_style)) ||
 	    S_IS_SIZE_FIXED(SCC(*ret_style)) ||
 	    S_IS_PSIZE_FIXED(SCC(*ret_style)) ||

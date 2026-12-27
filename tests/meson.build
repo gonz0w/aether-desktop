@@ -325,6 +325,7 @@ if linux_live_x
         args: [files('live_x/ewmh_inventory_live.py'),
                '--fvwm', fvwm3, '--mfl', fvwm_mfl,
                '--ewmh-source', meson.project_source_root() / 'fvwm/ewmh.c',
+               iconv.found() ? [] : ['--without-iconv'],
                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts/ewmh-inventory'],
         suite: 'live-x',
         is_parallel: false, timeout: 60,

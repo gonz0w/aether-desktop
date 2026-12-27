@@ -62,7 +62,7 @@ void EWMH_SetVisibleName(FvwmWindow *fw, Bool is_icon_name)
 		    !HAS_EWMH_WM_NAME(fw))
 		{
 			ewmh_DeleteProperty(
-				FW_W(fw), "_NET_WM_ICON_VISIBLE_NAME",
+				FW_W(fw), "_NET_WM_VISIBLE_ICON_NAME",
 				EWMH_ATOM_LIST_FVWM_WIN);
 			return;
 		}
@@ -106,7 +106,7 @@ void EWMH_SetVisibleName(FvwmWindow *fw, Bool is_icon_name)
 	if (is_icon_name)
 	{
 		ewmh_ChangeProperty(
-			FW_W(fw), "_NET_WM_ICON_VISIBLE_NAME",
+			FW_W(fw), "_NET_WM_VISIBLE_ICON_NAME",
 			EWMH_ATOM_LIST_FVWM_WIN, (unsigned char *)val,
 			strlen((char *)val));
 	}

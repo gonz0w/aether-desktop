@@ -111,7 +111,9 @@ ewmh_atom ewmh_atom_client_root[] =
 {
 	ENTRY("_NET_CURRENT_DESKTOP",    XA_CARDINAL, ewmh_CurrentDesktop),
 	ENTRY("_NET_DESKTOP_GEOMETRY",   XA_CARDINAL, ewmh_DesktopGeometry),
+#ifdef HAVE_ICONV
 	ENTRY("_NET_DESKTOP_NAMES",      None,        None),
+#endif
 	ENTRY("_NET_DESKTOP_VIEWPORT",   XA_CARDINAL, ewmh_DesktopViewPort),
 	ENTRY("_NET_NUMBER_OF_DESKTOPS", XA_CARDINAL, ewmh_NumberOfDesktops),
 	{NULL,0,0,0}
@@ -221,7 +223,10 @@ ewmh_atom ewmh_atom_property_notify[] =
 {
 	ENTRY("_NET_WM_ICON",          XA_CARDINAL, ewmh_WMIcon),
 	ENTRY("_NET_WM_ICON_GEOMETRY", XA_CARDINAL, ewmh_WMIconGeometry),
+#ifdef HAVE_ICONV
 	ENTRY("_NET_WM_ICON_NAME",     None,        EWMH_WMIconName),
+#endif
+	/* The supporting WM check window always publishes its name. */
 	ENTRY("_NET_WM_NAME",          None,        EWMH_WMName),
 	ENTRY("_NET_WM_STRUT",         XA_CARDINAL, ewmh_WMStrut),
 	ENTRY("_NET_WM_STRUT_PARTIAL", XA_CARDINAL, ewmh_WMStrut),
@@ -248,8 +253,10 @@ ewmh_atom ewmh_atom_fvwm_win[] =
 	ENTRY("_KDE_NET_WM_FRAME_STRUT",    XA_CARDINAL, None),
 	ENTRY("_NET_FRAME_EXTENTS",         XA_CARDINAL, None),
 	ENTRY("_NET_WM_ALLOWED_ACTIONS",    XA_ATOM,     None),
-	ENTRY("_NET_WM_ICON_VISIBLE_NAME",  None,        None),
+#ifdef HAVE_ICONV
+	ENTRY("_NET_WM_VISIBLE_ICON_NAME",  None,        None),
 	ENTRY("_NET_WM_VISIBLE_NAME",       None,        None),
+#endif
 	{NULL,0,0,0}
 };
 

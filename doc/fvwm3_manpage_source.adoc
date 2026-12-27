@@ -945,7 +945,9 @@ man page).
 
 Check `_NET_SUPPORTED` on the root window for advertised features. FVWM
 does not advertise virtual roots (`_NET_VIRTUAL_ROOTS`) or the legacy
-`_NET_WM_HANDLED_ICON` name.
+`_NET_WM_HANDLED_ICON` name. Without iconv support, it also omits
+`_NET_DESKTOP_NAMES`, `_NET_WM_ICON_NAME`, `_NET_WM_VISIBLE_NAME` and
+`_NET_WM_VISIBLE_ICON_NAME` from the advertised list.
 
 Client EWMH properties must have the declared type and format. Text properties
 are limited to 64 KiB, ordinary atom/cardinal lists to 16 KiB, and icon data to
@@ -5866,6 +5868,8 @@ bug but rather a facet of how the formatting parser works.
 +
 _IconTitleFormat_ describes what the visible icon name of a window
 should look like, with the options being the same as _TitleFormat_.
+With iconv support, FVWM publishes the visible icon name using the
+`_NET_WM_VISIBLE_ICON_NAME` property when applicable.
 
 *Title buttons*::
 	_Button_ and !_Button_ take a numeric argument which is the number

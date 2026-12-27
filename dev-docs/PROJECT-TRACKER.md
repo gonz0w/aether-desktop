@@ -80,6 +80,34 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## THEME-01 — Linux compositor and screen reader
+
+Desktop lead owns #75 on #608. Check that a launcher user can see
+the background through a tinted menu and recover opacity in high
+contrast. Check what a screen reader can present about focused native
+controls on a private bus. Use real Linux consumers, capture evidence
+and require independent signed-head review. Exclude real audio devices,
+hardware, installed Aether, package selection and OS changes.
+
+Lead owns disposable `desktop75-debs` for Ubuntu test package retrieval
+only (no source or mounts, 512 MiB scratch) and offline `desktop75-reader`
+for one hour (4 GiB scratch, two CPUs, 3 GiB RAM). Retire after export.
+Keep logs in `builddir/theme75/reader` within 96 MiB through review
+(675 GiB free). Use one feasibility probe and a shared focused checkpoint,
+up to four diagnosed corrections. Stop on repeated unexplained failures.
+
+The live Orca probe received Applications focus but rejected its
+inactive frame. Repair just this #75 acceptance failure by reflecting
+mapped command focus in the Buttons frame and checking loss on Escape.
+The first fixture call omitted the harness display option. Keep both
+observations with the checkpoint.
+
+[All 24 cases passed](verification/THEME-CONSUMERS-2026-12-27.md)
+with five Buttons controls and the accessibility unit test. Use
+the disabled module for the negative control and read buffered
+speech after shutdown. Keep #75 open for listening, hardware and
+installed acceptance. No new OS dependency surfaced.
+
 ## THEME-01 — Session explanations and disabled cues
 
 Desktop lead owns #75's two #607 follow-ups in one PR. Users need

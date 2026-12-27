@@ -139,6 +139,63 @@ def plan():
     }
 
 
+def slate_plan():
+    """Select stock Slate startup inputs from the complete Desktop plan."""
+    inventory = plan()
+    files = inventory['files']
+    manager, mfl, client = inventory['headless_probe']
+    directory = Path(mfl).parent
+    # SetRCDefaults starts MFL before config. SlatePanel starts the bar.
+    # Keep both Event instances in order while packaging their image once.
+    modules = [
+        ('FvwmMFL', []), ('FvwmBacker', []), ('FvwmDesktop', []),
+        ('FvwmButtons', ['SlateBar']), ('FvwmEvent', ['SlateTopology']),
+        ('FvwmEvent', ['SlateWorkspaces']),
+    ]
+    instances = [{'path': str(directory / name), 'args': args}
+                 for name, args in modules]
+    worker = str(directory / 'fvwm-desktop-worker')
+    selected = {manager: files[manager], worker: files[worker]}
+    for instance in instances:
+        path = instance['path']
+        selected[path] = files[path]
+
+    # The wider visible fixture may retain its own command probe. Stock
+    # startup neither invokes that client nor launches a session wrapper.
+    omitted = {
+        'FvwmCommand': 'separate command probe',
+        'FvwmPrompt': 'interactive command prompt',
+        'fvwm-clipboard': 'clipboard client',
+        'fvwm-file-browser': 'on-demand file browser',
+        'fvwm-menu-desktop': 'standalone menu generator',
+        'fvwm-menu-directory': 'standalone menu generator',
+        'fvwm-menu-xlock': 'standalone menu generator',
+        'fvwm-pinboard': 'optional pinboard',
+        'fvwm-session': 'external session entry point',
+        'fvwm-script-ComExample': 'script example',
+    }
+    excluded = {}
+    for path, entry in files.items():
+        if entry['kind'] == 'defaults':
+            relative = Path(path).relative_to(Path(OPTIONS['prefix']) / 'share/fvwm3')
+            selected[path] = dict(entry, source=str(relative),
+                                  **file_identity(source_file(ROOT, relative)))
+        elif entry['kind'] == 'go' and path not in selected:
+            name = Path(path).name
+            if name not in omitted:
+                raise ValueError(f'unclassified Slate Go output {path}')
+            excluded[path] = omitted.pop(name)
+    if omitted or client not in excluded:
+        raise ValueError('Slate Go exclusions differ from the inventory')
+    return {
+        'schema': 'aether-desktop-slate-plan-v1', 'qualified': False,
+        'version': inventory['version'], 'target': inventory['target'],
+        'manager': manager, 'module_instances': instances, 'worker': worker,
+        'files': selected, 'excluded_go': excluded,
+        'source_notices': inventory['source_notices'],
+    }
+
+
 def c_targets(receipt):
     # Meson also names the static library fvwm3. Only select executables.
     return sorted(Path(path).name + ':executable'
@@ -740,6 +797,7 @@ def render(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
+    commands.add_parser('slate-plan', help='select stock Slate startup inputs')
     commands.add_parser('plan', help='print the expected inventory without a build')
     commands.add_parser('c-targets', help='print Meson executable selectors for C programs')
     compare = commands.add_parser('compare-stage', help='compare a pinned Aether development stage')
@@ -786,6 +844,8 @@ def main():
                                           args.manifest_sha256, args.payload_sha256)
         elif args.action == 'verify-visible-argv':
             result = verify_visible_argv(args.record)
+        elif args.action == 'slate-plan':
+            result = slate_plan()
         elif args.action == 'plan':
             result = plan()
         else:

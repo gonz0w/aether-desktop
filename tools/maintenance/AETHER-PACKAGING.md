@@ -60,6 +60,43 @@ and supply target fonts, keymaps, X.Org and a graphical terminal separately.
 The notice hashes identify inputs for license review. They do not install
 the notices or establish complete dependency or license coverage.
 
+## Plan Slate startup
+
+From the Desktop source root, print the proposed stock Slate startup
+selection without building or staging files.
+
+```sh
+python3 -B tools/maintenance/aether_package.py slate-plan
+```
+
+The JSON identifies the manager, the stock `FvwmMFL`, `FvwmBacker`,
+`FvwmDesktop`, `FvwmButtons` as `SlateBar`, and two `FvwmEvent` instances
+for topology and workspace events. It includes the adjacent
+`fvwm-desktop-worker`, default configuration data and source notice
+identities. It also accounts for the other Go outputs in the full
+inventory. These identities describe source inputs and do not supply
+installed notices or establish license closure.
+
+The stock `default-config/config` reads `desktop.fvwm`, whose
+`StartFunction` launches the panel and its modules. `FvwmDesktop` reads
+`palettes.json` during initialization and requests application and status
+data from the worker. If the worker cannot start or return valid data, the
+application binding becomes unavailable and the panel reports status as
+unavailable. The startup selection alone does not provide every menu action.
+For example, search and command forms use `FvwmForm`, the workspace menu
+uses `FvwmPager`, and the file browser is a separate executable. The
+[display manager entry](../../contrib/xsession/fvwm3.desktop.in) invokes
+`fvwm-session` before FVWM. This plan assumes sys-init starts the manager
+directly. The stock `StartFunction` does not launch the session wrapper.
+
+The [pinned visible manager arguments](#verify-the-visible-manager-launch)
+use explicit `-c` commands.
+They do not select this stock configuration or launch its panel. Treat the
+plan as input to package and launch review, and keep the installed selection
+and Desktop source pin unchanged until their owners select a replacement.
+The plan does not test execution, qualify an installed session, or select
+the OS grants and external display, fonts and terminal needed to run it.
+
 ## Compare an Aether development stage
 
 For the installed desktop work in [Aether #246](https://github.com/gonz0w/Aether/issues/246),

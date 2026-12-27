@@ -40,6 +40,7 @@
 #include "libs/FEvent.h"
 #include "libs/Graphics.h"
 #include "FvwmButtons.h"
+#include "title_icon.h"
 #include "keyboard.h"
 #include "buttons_graphics_eval.h"
 #include "tray_container.h"
@@ -755,7 +756,7 @@ void DrawTitle(button_info *b,Window win,GC gc, XEvent *pev)
 	int ix,iy,iw,ih;
 	FlocaleFont *Ffont=buttonFont(b);
 	int justify=buttonJustify(b);
-	int l,i,xpos;
+	int l,i,xpos,advance;
 	char *s = NULL;
 	int just=justify&b_TitleHoriz; /* Left, center, right */
 	XGCValues gcv;
@@ -807,6 +808,10 @@ void DrawTitle(button_info *b,Window win,GC gc, XEvent *pev)
 
 	l = strlen(s);
 	i = FlocaleTextWidth(Ffont,s,l);
+	/* Leave the disabled marker its original margin. */
+	advance = title_icon_space(b, i,
+		b->flags.b_Disabled && iw > 0 ? iw - 30 : iw);
+	i += advance;
 
 	if(i>iw)
 	{
@@ -892,6 +897,11 @@ void DrawTitle(button_info *b,Window win,GC gc, XEvent *pev)
 			{
 				return;
 			}
+		}
+		if (advance)
+		{
+			title_icon_draw(b, &FwinString, clip);
+			FwinString.x += advance;
 		}
 		if (!flocale_draw_string_clipped(
 			Dpy, Ffont, &FwinString, 0, clip))

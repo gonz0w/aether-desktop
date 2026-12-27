@@ -170,6 +170,7 @@ struct button_info_struct
 
 	/* conditional fields */ /* applicable if these flags are set */
 	char *id;                /* b_Id */
+	struct title_icon *title_icon;
 	FlocaleFont *Ffont;      /* b_Font */
 	char *font_string;       /* b_Font */
 	char *back;              /* b_Back */

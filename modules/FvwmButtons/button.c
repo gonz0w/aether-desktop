@@ -32,6 +32,7 @@
 #include <stdio.h>
 #include <X11/Intrinsic.h>
 #include "FvwmButtons.h"
+#include "title_icon.h"
 #include "button.h"
 #include "keyboard.h"
 #include "buttons_graphics_eval.h"
@@ -157,6 +158,7 @@ static int buttons_content_width(button_info *b)
 		if (icons[i])
 			icon = max(icon, (int)min(32767U, icons[i]->width));
 	}
+	text += title_icon_space(b, text, 32767);
 	width = max(text, icon);
 	if ((buttonJustify(b) & b_Horizontal) && icon && text)
 		width = text + icon + buttonXPad(b);

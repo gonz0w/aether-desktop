@@ -67,6 +67,7 @@
 #include "libs/FEvent.h"
 
 #include "FvwmButtons.h"
+#include "title_icon.h"
 #include "misc.h" /* ConstrainSize() */
 #include "parse.h" /* ParseConfiguration(), parse_window_geometry() */
 #include "draw.h"
@@ -413,7 +414,10 @@ static void DeadPipeCleanup(void)
 	button = -1;
 	ub = UberButton;
 	while (NextButton(&ub, &b, &button, 1))
+	{
+		title_icon_release(b);
 		button_release_pictures(b);
+	}
 }
 
 /**
@@ -1831,6 +1835,8 @@ void RecursiveLoadData(button_info *b, int *maxx, int *maxy)
     }
   }
 
+  title_icon_prepare(b);
+
   /* Calculate subbutton sizes */
   if (b->flags.b_Container && b->c->num_buttons)
   {
@@ -1984,6 +1990,11 @@ void RecursiveLoadData(button_info *b, int *maxx, int *maxy)
     pty = ty;
   }
 
+  tx += title_icon_space(b, tx, 32767);
+  htx += title_icon_space(b, htx, 32767);
+  ptx += title_icon_space(b, ptx, 32767);
+  if (b->title_icon)
+    tx = max(tx, ptx);
   x += max(max(ix, tx), max(hix, htx));
   y += max(iy + ty, hiy + hty);
 

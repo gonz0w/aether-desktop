@@ -34,6 +34,7 @@
 #include "libs/Parse.h"
 #include "libs/Strings.h"
 #include "FvwmButtons.h"
+#include "title_icon.h"
 #include "button.h"
 #include "parse.h"
 #include "keyboard.h"
@@ -939,6 +940,7 @@ static void ParseButton(button_info **uberb, char *s)
 			"focuscolorset",
 			"disabledcolorset",
 			"tray",
+			"glyphicon",
 			NULL
 		};
 		s = trimleft(s);
@@ -1700,6 +1702,11 @@ static void ParseButton(button_info **uberb, char *s)
 				}
 				break;
 
+			case 33: /* GlyphIcon */
+				t = seekright(&s);
+				title_icon_configure(b, t);
+				free(t);
+				break;
 			case 32: /* Native Tray, separate from generic Swallow. */
 				if (buttons_tray_claim(b))
 					b->flags.b_Tray = 1;

@@ -1645,6 +1645,13 @@ static void transition_step(form_accessibility *a)
 					"(iiii)", bounds);
 			}
 			return;
+		case 11:
+			if ((old->states ^ next->states) & FORM_A11Y_STATE(1))
+			{
+				event(a, old->id, "StateChanged", "active",
+					!!(next->states & FORM_A11Y_STATE(1)));
+			}
+			/* fall through */
 		default:
 			cursor->position++;
 			cursor->step = 0;

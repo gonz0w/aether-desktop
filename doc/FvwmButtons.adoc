@@ -94,6 +94,8 @@ roles, availability, focus and actual screen-pixel bounds. The accessible name
 is the primary Title, including committed ChangeButton Title updates. Hover
 and press titles do not replace that name. Give supported controls nonempty
 valid UTF-8 Titles of at most 1024 bytes. Action text is never used as a name.
+The exported frame reports active while a mapped, exported named command has
+keyboard focus.
 Panel buttons, Tray slots, swallowed application controls and unnamed icon-only
 controls are outside this profile.
 

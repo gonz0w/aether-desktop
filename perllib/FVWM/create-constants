@@ -1,8 +1,0 @@
-#!/bin/sh
-# This program is free software; you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation; either version 2, or any later version.
-# Checked generation requires an explicit candidate directory; normal builds
-# use the committed, qualified metadata and need no generator.
-script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
-exec python3 "$script_dir/../../tools/maintenance/generate.py" metadata "$@"

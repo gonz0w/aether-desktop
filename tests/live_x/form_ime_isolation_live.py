@@ -313,6 +313,7 @@ def run(args):
     if args.font_lifecycle:
         size = 16 if args.preedit == 'normal' else 28
         evidence['font'] = f'xft:DejaVu Sans Mono:pixelsize={size}'
+    if args.managed or args.font_lifecycle:
         fixture = Path(__file__).with_name('form_ime_fixture.py')
         evidence['fixture_sha256'] = hashlib.sha256(fixture.read_bytes()).hexdigest()
     if args.acceptance or args.withdraw_only:
@@ -394,6 +395,7 @@ def run(args):
         if args.acceptance and recorder else 'passed acceptance'
         if args.acceptance else 'passed diagnostic')
     reference = form = provider = connection = server = None
+    manager = reader = None
     descriptors, streams = [], []
     with HarnessRuntime(prefix='fvwm-ime-isolation-') as runtime:
         try:
@@ -415,11 +417,23 @@ def run(args):
                 ['Xvfb', '-screen', '0', '800x600x24', '-noreset'],
                 'xserver.log', time.monotonic() + 3)
             evidence['display'] = display
+            if args.managed:
+                from form_ime_managed import (Reader, client_window, focus_sink, scene,
+                                              start_manager)
+                manager = start_manager(runtime, args.managed, display, evidence)
+                x, xt, connection = xlib(display)
+                sink = focus_sink(x, connection)
+                evidence['managed'] = dict(scenes={}, fields={}, values=[],
+                                           transitions={}, focus_sink=sink)
             environment = runtime.environment({'DISPLAY': display,
                 'LC_ALL': args.locale, 'LANG': args.locale})
             provider = external_hangul(runtime, environment, panel_font,
-                                      bool(args.font_lifecycle))
-            x, xt, connection = xlib(display)
+                                      bool(args.font_lifecycle or args.managed))
+            if args.managed:
+                reader = Reader(runtime, environment)
+                reader.start()
+            else:
+                x, xt, connection = xlib(display)
             atom = x.XInternAtom(connection, b'@server=fcitx', 0)
             selection = wait_for_predicate('XIM selection owner', lambda:
                 x.XGetSelectionOwner(connection, atom),
@@ -517,6 +531,13 @@ def run(args):
                     'Line left', 'Button restart "Restart" F11',
                     'Command Nop ime-restarted', 'Button continue "Observe" F12',
                     'Command Nop ime-values x$(first:Base64) x$(second:Base64)']
+                if args.managed:
+                    config[0] = ('Position 80 75' if args.preedit == 'normal'
+                                 else 'Position -28 -76')
+                    evidence['managed']['position'] = config[0]
+                    for label in ('First', 'Second'):
+                        item = f'Input {label.lower()} 12 ""'
+                        config.insert(config.index(item), f'Text "{label}"')
                 for line in config:
                     os.write(producer, packet(1 << 18, (0, 0, 0),
                                              '*FormImeIsolation' + line))
@@ -525,6 +546,7 @@ def run(args):
                                   in transport.commands)
                 title = 'FormImeIsolation'
             shown = wait_for_predicate(title, lambda:
+                client_window(x, connection) if args.managed else
                 find_frame(x, connection, title), time.monotonic() + 3)
             attributes = WindowAttributes()
             wait_for_predicate('mapped target', lambda:
@@ -570,6 +592,10 @@ def run(args):
                     found, time.monotonic() + 3)
                 evidence['observations'].append({'lookup_barrier': result})
 
+            def read_fields():
+                return wait_for_predicate('Form accessible fields', reader.fields,
+                                          time.monotonic() + 6, process=form)
+
             def snapshot(expected):
                 if reference:
                     previous = sum(r.get('event') == 'snapshot' for r in
@@ -596,6 +622,8 @@ def run(args):
                 evidence['observations'].append({'expected': expected,
                     'actual': values, 'actual_hex': [v.encode().hex()
                     for v in values], 'case': evidence.get('current_case')})
+                if reader:
+                    evidence['managed']['values'].append(read_fields())
                 if values != expected:
                     raise RuntimeError(f'committed values {values} != {expected}')
                 trace_records()
@@ -638,6 +666,11 @@ def run(args):
                 evidence.setdefault('preedit_frames', {})[name] = {
                     'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
                     'selection': x.XGetSelectionOwner(connection, atom)}
+
+                if reader and name != 'withdrawn':
+                    evidence['managed']['scenes'][name] = scene(
+                        x, connection, shown, sink)
+                    evidence['managed']['fields'][name] = read_fields()
 
             def pending():
                 key(ord('r'))
@@ -738,6 +771,8 @@ def run(args):
                 key(0xff09)
                 activate()
                 pending()
+                if reader:
+                    evidence['managed']['transitions']['keyboard'] = read_fields()
                 key(0xff0d)
                 snapshot(['', '가'])
 
@@ -749,6 +784,8 @@ def run(args):
                 click_input(controls[1])
                 activate()
                 pending()
+                if reader:
+                    evidence['managed']['transitions']['pointer'] = read_fields()
                 key(0xff0d)
                 snapshot(['', '가'])
 
@@ -795,6 +832,10 @@ def run(args):
                     x.XGetWindowAttributes(connection, shown,
                         C.byref(attributes)) and attributes.map_state == 0,
                     time.monotonic() + 3)
+                if manager:
+                    wait_for_predicate('managed withdrawal', lambda:
+                        client_window(x, connection) is None,
+                        time.monotonic() + 3, process=manager)
                 capture('withdrawn')
                 os.write(producer, packet(1 << 18, (0, 0, 0),
                     '*FormImeIsolationMap'))
@@ -802,6 +843,10 @@ def run(args):
                     x.XGetWindowAttributes(connection, shown,
                         C.byref(attributes)) and attributes.map_state == 2,
                     time.monotonic() + 3)
+                if manager:
+                    wait_for_predicate('managed remap', lambda:
+                        client_window(x, connection) == shown,
+                        time.monotonic() + 3, process=manager)
                 focus(shown)
                 deactivate()
                 key(ord('z'))
@@ -846,6 +891,11 @@ def run(args):
                 capture('fallback')
                 if args.preedit:
                     evidence['preedit_paint'] = 'captured for visual review'
+            if reader:
+                from form_ime_managed import verify_managed
+                verify_managed(evidence, out)
+                if manager.poll() is not None:
+                    raise RuntimeError('manager exited before the end of input')
             evidence['status'] = passed_status
         except BaseException as error:
             evidence['failure_monotonic'] = time.monotonic()
@@ -856,6 +906,8 @@ def run(args):
                 evidence['stall_processes']['reference'] = process_state(reference)
             raise
         finally:
+            if reader:
+                reader.close()
             record_monitor_active = False
             evidence['process_status_before_cleanup'] = {
                 p.name: p.poll() for p in runtime.processes}
@@ -976,7 +1028,11 @@ if __name__ == '__main__':
         help='capture root-style preedit on private Xvfb with Pillow XCB')
     parser.add_argument('--font-lifecycle', choices=('remove', 'fallback'),
         help='use private contrast theme and exercise font removal or fallback')
+    parser.add_argument('--managed', type=Path, metavar='BUILD',
+        help='require FVWM, managed panel bounds and AT-SPI field agreement')
     options = parser.parse_args()
+    if options.managed and (not options.preedit or options.font_lifecycle):
+        parser.error('--managed needs --preedit and excludes --font-lifecycle')
     if options.font_lifecycle and not options.preedit:
         parser.error('--font-lifecycle requires --preedit')
     if options.preedit and (not options.acceptance or not options.shaping or

@@ -80,6 +80,32 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — managed panel and assistive text
+
+Desktop lead owns #54 managed preedit and accessibility at f606f158. Use
+this repo's FVWM and the retained enabled Form with stock Ubuntu 26.04
+Fcitx 5.1.19 on private Xvfb. Following Form help, check keyboard
+composition, visible panel against frame and screen boundaries at two
+positions and sizes, commit, revision, cancellation, focus and teardown.
+Query actual accessible text, caret and focus with an independent AT-SPI
+client. Inspect frames and contrast. Preserve previous failures and
+distinguish provider accessibility from Form. No provider replacement,
+default changes, installed work, guest or #52 repin. Lead owns
+wm54-fetch/run (two CPUs each, 5 GiB scratch per container until export),
+builddir/wm54 (96 MiB through review and replacement). One bounded series,
+up to two diagnosed corrections per affected check, stop on unexplained
+recurrence. Require static checks, signed DCO, independent product
+inspection and final review via temper_product and temper_reviewer. No
+delegated execution.
+
+[Managed Form results](verification/FORM-MANAGED-2026-12-27.md)
+cover 20 matching command and AT-SPI values, 26 inspected captures
+and seven negative controls. The initial fixture counted the manager
+focus sink. The corrected lower-right case exposed outward Position
+offsets. Restoring inward placement passed both managed profiles.
+Keep #54 open for broader adoption, screen-reader presentation and
+[Aether input](https://github.com/gonz0w/Aether/issues/554).
+
 ## TEXT-01 — provider and font lifecycle
 
 Desktop lead owns #54 at 37d7b381. Diagnose the verified Ubuntu 5.1.7

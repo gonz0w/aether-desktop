@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Managed Form input](FORM-MANAGED-2026-12-27.md) covers negative offsets, panel placement and AT-SPI text.
 - [Form provider lifecycle](FORM-LIFECYCLE-2026-12-27.md) compares stock releases, contrast and font loss.
 - [Form preedit](FORM-PREEDIT-2026-12-27.md) covers root-style rendering and the stock remap failure.
 - [Form cost comparison](FORM-COST-2026-12-27.md) records five paired runs and dependency costs.

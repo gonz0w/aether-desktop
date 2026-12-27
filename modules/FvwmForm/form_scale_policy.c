@@ -10,7 +10,25 @@
 #include <ctype.h>
 #include <limits.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
+
+/* Position counts inward from -1 at the far edge. OpenWindows adds
+ * this signed offset to the origin of an edge-aligned window. Geometry
+ * uses X geometry syntax and already supplies signed coordinates. */
+int form_position_offset(const char *text, int *far_edge)
+{
+	long value = strtol(text, NULL, 10);
+
+	*far_edge = value < 0;
+	if (*far_edge)
+		value++;
+	if (value < INT16_MIN)
+		return INT16_MIN;
+	if (value > INT16_MAX)
+		return INT16_MAX;
+	return (int)value;
+}
 
 void form_workarea_sync(form_workarea_state *state,
 	const module_ui_scale_snapshot *snapshot)

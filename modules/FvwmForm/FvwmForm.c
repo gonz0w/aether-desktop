@@ -514,23 +514,10 @@ static void ct_WarpPointer(char *cp)
 static void ct_Position(char *cp)
 {
   CF.have_geom = 1;
-  CF.gx = atoi(cp);
-  CF.xneg = 0;
-  if (CF.gx < 0)
-  {
-    CF.gx = -1 - CF.gx;
-    CF.xneg = 1;
-  }
+  CF.gx = form_position_offset(cp, &CF.xneg);
   cp = (char *)form_next_argument(cp);
-  CF.gy = atoi(cp);
-  CF.yneg = 0;
-  if (CF.gy < 0)
-  {
-    CF.gy = -1 - CF.gy;
-    CF.yneg = 1;
-  }
-  myfprintf((stderr, "Position @ (%c%d%c%d)\n",
-	     (CF.xneg)?'-':'+',CF.gx, (CF.yneg)?'-':'+',CF.gy));
+  CF.gy = form_position_offset(cp, &CF.yneg);
+  myfprintf((stderr, "Position offsets (%d, %d)\n", CF.gx, CF.gy));
 }
 static void ct_Geometry(char *cp)
 {

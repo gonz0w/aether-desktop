@@ -98,6 +98,23 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 visible icon name
+
+Desktop lead owns #16 and #18 on `codex/18-visible-icon-name` from
+d7e6f58aa. Check R02 against EWMH 5.4 with an independent client.
+Use the standard visible icon name for publication and deletion.
+Keep configuration and module packets unchanged. Check availability
+with and without iconv. No wider name policy or other protocol changes.
+Require before and after Linux Xvfb observations, repository checks and
+separate review. Lead owns /private/tmp/desktop18-name (128 MiB) and
+one offline Linux lab (2 CPUs, 3 GiB RAM, 4 GiB scratch, 20 minutes)
+through evidence export. Keep failed evidence and allow one correction
+for an explained fixture failure. Installed qualification stays open.
+
+[Independent Xvfb observations](verification/R1-PROTOCOLS-2026-12-27.md#r02-follow-up-for-names-under-18)
+reproduced the spelling error. Both iconv profiles now pass. Keep
+the remaining R02 families, installed and physical checks open.
+
 ## R1 session fallback
 
 Desktop lead owns #77 and #225 on `codex/77-aether-session-fallback`

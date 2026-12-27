@@ -32,7 +32,8 @@ def run(options):
                     'xserver.log', time.monotonic()+10)
             config = runtime.root / 'config'
             config.write_text(f'ModulePath {options.mfl.parent}\n'
-                'Style * TileCascadePlacement\nAddToFunc StartFunction I Module FvwmMFL\n')
+                'Style * TileCascadePlacement, IconTitleFormat label-%i\n'
+                'AddToFunc StartFunction I Module FvwmMFL\n')
             core = runtime.start('core', [str(options.fvwm), '-d', display,
                 '-f', str(config)], 'core.log', runtime.environment({
                     'FVWMMFL_SOCKET_PATH': str(runtime.root)}))
@@ -57,7 +58,7 @@ def run(options):
             x.XGetWindowProperty.restype = C.c_int
             atom = lambda name: x.XInternAtom(d, name.encode(), 0)
 
-            def property_value(window, name, kind, fmt):
+            def property_value(window, name, kind, fmt, optional=False):
                 actual, count, after = C.c_ulong(), C.c_ulong(), C.c_ulong()
                 format_ = C.c_int()
                 data = C.c_void_p()
@@ -65,6 +66,8 @@ def run(options):
                     0, 0, C.byref(actual), C.byref(format_), C.byref(count),
                     C.byref(after), C.byref(data))
                 try:
+                    if optional and status == 0 and actual.value == 0:
+                        return None
                     assert status == 0 and actual.value == atom(kind), name
                     assert format_.value == fmt and after.value == 0, name
                     assert count.value <= (1024 if fmt == 32 else 4096), name
@@ -108,7 +111,14 @@ def run(options):
             assert len(tables) == 9, 'review inventory parser after table changes'
             declared = [name.decode('ascii') for table in tables
                 for name in re.findall(rb'ENTRY\(\s*"([^"]+)"', table)]
+            icon = '_NET_WM_VISIBLE_ICON_NAME'
+            if options.without_iconv:
+                for omitted in ('_NET_DESKTOP_NAMES', '_NET_WM_ICON_NAME',
+                                icon, '_NET_WM_VISIBLE_NAME'):
+                    declared.remove(omitted)
             assert sorted(names) == sorted(declared), (names, declared)
+            assert (icon in names) == (not options.without_iconv), names
+            assert '_NET_WM_ICON_VISIBLE_NAME' not in names, names
             candidates = ['_NET_WM_STRUT_PARTIAL', '_NET_WM_FULLSCREEN_MONITORS',
                 '_NET_WM_USER_TIME', '_NET_WM_USER_TIME_WINDOW',
                 '_NET_WM_PING', '_NET_WM_SYNC_REQUEST', '_NET_REQUEST_FRAME_EXTENTS',
@@ -173,6 +183,18 @@ def run(options):
                     lambda: clients[index].frame() is not None,
                     time.monotonic()+5, process=core)
             windows = [item.window for item in clients]
+            if not options.without_iconv:
+                x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+                    C.c_ulong, C.c_int, C.c_int, C.c_char_p, C.c_int]
+                for value in (b'first', b'second'):
+                    x.XChangeProperty(d, windows[0], atom('_NET_WM_ICON_NAME'),
+                        atom('UTF8_STRING'), 8, 0, value, len(value))
+                    wait_for_predicate('formatted visible icon name', lambda:
+                        property_value(windows[0], icon, 'UTF8_STRING', 8,
+                            optional=True) == b'label-' + value,
+                        time.monotonic()+5, process=core)
+                evidence['visible_icon_name'] = property_value(
+                    windows[0], icon, 'UTF8_STRING', 8).decode()
             wait_for_predicate('mapping order publication', lambda:
                 property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32) == windows,
                 time.monotonic()+5, process=core)
@@ -255,6 +277,7 @@ if __name__ == '__main__':
     for name in ('fvwm', 'mfl', 'ewmh-source', 'artifacts-dir'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--display')
+    parser.add_argument('--without-iconv', action='store_true')
     options = parser.parse_args()
     for name in ('fvwm', 'mfl', 'ewmh_source', 'artifacts_dir'):
         setattr(options, name, getattr(options, name).resolve())

@@ -46,6 +46,33 @@ participants, bounds and peer checks.
   [tray acceptance, #78](VERIFICATION-2026-10-30-TRAY-COMPLETION.md)
   cover the selected XEmbed and System Tray roles.
 
+## R02 follow-up for names under #18
+
+The earlier table comparison accepted a transposed property name. On
+Linux arm64 Xvfb the independent check against
+[EWMH 5.4](https://specifications.freedesktop.org/wm/latest/ar01s05.html)
+failed on the pre-change manager. It advertised `_NET_WM_ICON_VISIBLE_NAME`.
+No project consumer required that spelling. The manager now uses
+`_NET_WM_VISIBLE_ICON_NAME` for both setting and deleting the property.
+FVWM configuration and module messages are unchanged.
+
+With the same Linux features as below, set `-Dlive-x-tests=true` and
+run `meson test -C "$OUT" ewmh-inventory-xvfb` for each iconv selection.
+The original build omitted the opt-in test registration. Reconfiguring
+both directories enabled it. Both passed.
+
+| iconv | fvwm3 SHA-256 prefix | Result |
+| --- | --- | --- |
+| enabled | `b86252f4851d7913` | 63 names. Setting the client icon name to first and then second produced label-first and label-second as UTF8_STRING/8 with IconTitleFormat label-%i. |
+| disabled | `08006e36df61e275` | 59 names. The desktop names, icon name and two visible names are absent. The check window still publishes its own name. |
+
+The observations cover advertisement and replacement. Deletion was
+reviewed in source only. Keep other families and aliases open. The
+standalone source fragment lacked a manpage header. Rendering its
+parent fvwm3.adoc passed. The earlier report and counts below describe
+the earlier binaries. For the current direct invocation below append
+`--without-iconv` when iconv is disabled.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

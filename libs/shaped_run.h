@@ -1,5 +1,5 @@
-#ifndef FVWM_EVAL_SHAPED_RUN_H
-#define FVWM_EVAL_SHAPED_RUN_H
+#ifndef FVWM_SHAPED_RUN_H
+#define FVWM_SHAPED_RUN_H
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -22,6 +22,10 @@ struct shaped_position
 bool shaped_run_valid(const unsigned char *text, size_t bytes);
 struct shaped_run *shaped_run_new(PangoContext *context, const char *font,
 	int pixel_size, const unsigned char *text, size_t bytes);
+/* Borrow the matched description with absolute size in [8, 48] px. */
+struct shaped_run *shaped_run_new_description(PangoContext *context,
+	const PangoFontDescription *description, const unsigned char *text,
+	size_t bytes);
 void shaped_run_free(struct shaped_run *run);
 /* Failed replacements/edits preserve the old literal bytes and layout. */
 bool shaped_run_replace(struct shaped_run *run, const unsigned char *text,

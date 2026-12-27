@@ -1,7 +1,7 @@
 #ifndef FVWM_EVAL_SHAPED_LABEL_H
 #define FVWM_EVAL_SHAPED_LABEL_H
 
-#include "shaped_run.h"
+#include "libs/shaped_run.h"
 
 struct shaped_label;
 

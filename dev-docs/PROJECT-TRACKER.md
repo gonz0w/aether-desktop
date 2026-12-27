@@ -80,6 +80,41 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## TEXT-01 — optional Form rendering
+
+Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)
+on Cam's production integration request. Adopt the retained PangoXft layout
+in a disabled-by-default Form pilot. Readers should recognize a multilingual
+LabelViewport value and activate its Button or GlyphButton at ordinary and
+enlarged sizes. Preserve full accessible strings, command and icon semantics,
+editable input, existing geometry and legacy fallback. Follow the Form manual,
+inspect captures and compare enabled and disabled real controls on Linux.
+No general renderer switch, caret migration, guest, OS edits or #52 repin.
+Require affected builds, focused X checks, static checks, signature, DCO
+and separate review before merge. Lead owns isolated form54-build/fetch
+(5 GiB working set plus packages, two CPUs each) until evidence export,
+builddir/form54 (128 MiB until review and superseding evidence). One
+checkpoint with up to two diagnosed corrections per affected check. Stop
+on repeated unexplained failure. Keep installed input and general adoption open.
+
+Checkpoint before further control execution. Both builds and the manual
+rendered or compiled. Eleven focused tests and nine isolated Xvfb scenes
+passed. Corrected the accessibility order for the full viewport name.
+Three disabled profiles passed all five steps. Enabled Slate passed 1×,
+then failed the viewport ink check at 1.25×. Waiting for parent and
+children together timed out at the same transition. The planned fixture
+corrections are spent. Source inspection found a full label clear paired
+with an intersected partial Expose paint. Desktop lead retains off, on,
+stable, pilot and probe evidence in builddir/form54. Cam authorized the partial
+redraw repair and one corrected enabled matrix against retained disabled
+references. Damage a single ink pixel at each scale and require complete
+restoration. Stop on failure, retain the same execution and storage limits.
+
+[The corrected matrix](verification/FORM-SHAPING-2026-12-27.md)
+passed all 15 steps and six captures passed inspection. Retain the opt-in
+Form pilot. Keep #54 open for editable controls, input methods, complete
+costs and installed qualification with Aether #247.
+
 ## TEXT-01 — composed emoji and complete wrapped rows
 
 Desktop lead owns [#54](https://github.com/gonz0w/aether-desktop/issues/54)

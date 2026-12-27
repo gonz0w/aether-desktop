@@ -13,7 +13,7 @@ from live_x_harness import HarnessRuntime, start_display_server
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ('tests/text_eval/shaped_run.c', 'tests/text_eval/shaped_run.h',
+SOURCES = ('libs/shaped_run.c', 'libs/shaped_run.h',
            'tests/text_eval/shaped_run_x.c',
            'tests/text_eval/build_shaped_run.py', 'tests/text_eval/emoji.conf',
            'tests/text_eval/shaped_label.c', 'tests/text_eval/shaped_label.h',

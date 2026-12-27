@@ -1,6 +1,5 @@
 /* This program is free software; you can redistribute it and/or modify
- * it under the terms of the GNU General Public License, version 2 or later.
- * Evaluation only; no production text engine or font cache is changed. */
+ * it under the terms of the GNU General Public License, version 2 or later. */
 #include "config.h"
 #include "shaped_run.h"
 #include <limits.h>
@@ -56,16 +55,34 @@ struct shaped_run *shaped_run_new(PangoContext *context, const char *font,
 	struct shaped_run *run;
 	PangoFontDescription *description;
 	if (context == NULL || font == NULL || !*font || strlen(font) > 256 ||
-	    pixel_size < 8 || pixel_size > 48 || !shaped_run_valid(text, bytes))
+	    pixel_size < 8 || pixel_size > 48)
 		return NULL;
-	run = g_new0(struct shaped_run, 1);
-	run->layout = pango_layout_new(context);
 	description = pango_font_description_new();
 	pango_font_description_set_family(description, font);
 	pango_font_description_set_absolute_size(description,
 		pixel_size * PANGO_SCALE);
-	pango_layout_set_font_description(run->layout, description);
+	run = shaped_run_new_description(context, description, text, bytes);
 	pango_font_description_free(description);
+	return run;
+}
+
+struct shaped_run *shaped_run_new_description(PangoContext *context,
+	const PangoFontDescription *description, const unsigned char *text,
+	size_t bytes)
+{
+	struct shaped_run *run;
+	int size;
+
+	if (!context || !description ||
+	    !pango_font_description_get_size_is_absolute(description) ||
+	    !shaped_run_valid(text, bytes))
+		return NULL;
+	size = pango_font_description_get_size(description);
+	if (size < 8 * PANGO_SCALE || size > 48 * PANGO_SCALE)
+		return NULL;
+	run = g_new0(struct shaped_run, 1);
+	run->layout = pango_layout_new(context);
+	pango_layout_set_font_description(run->layout, description);
 	shaped_run_replace(run, text, bytes);
 	return run;
 }

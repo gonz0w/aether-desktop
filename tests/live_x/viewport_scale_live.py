@@ -519,6 +519,21 @@ def run(args, profile, destination):
                 size = 24 if profile == 'classic-large' else 16
                 lines = [f'Title "{alias}"', 'UIScale monitor',
                          f'ButtonFont "xft:DejaVu Sans:pixelsize={size}"']
+                if args.shaping:
+                    for name in ('libs/shaped_run.c', 'libs/shaped_run.h',
+                                 'modules/FvwmForm/form_shaping.c',
+                                 'modules/FvwmForm/form_shaping.h'):
+                        evidence['source_sha256'][name] = hashlib.sha256(
+                            (source/name).read_bytes()).hexdigest()
+                    pairs[-1] = ('سلام office', 'unknown:DejaVu Sans')
+                    value = 'office سلام 123 — ' + 'long text ' * 12
+                    lines += [f'Font "xft:DejaVu Sans:pixelsize={size}"',
+                              'Line left', f'Label title 20 "{value}"', 'LabelViewport title']
+                    if args.shaping != 'legacy':
+                        reference = json.loads(Path(args.shaping).read_text())
+                        assert reference['profile'] == profile
+                        assert reference['status'] == 'passed'
+                        assert reference['glyph_config'][:len(lines)] == lines
                 for i, (label, token) in enumerate(pairs):
                     shortcut = {0: ' F9', 1: ' F10'}.get(i, '')
                     lines += ['Line left', f'Button continue "{label}"',
@@ -559,14 +574,57 @@ def run(args, profile, destination):
                     state = ready(alias, window, q, monitor)
                     assert sorted(view.children(window)) == ids
                     names = [n.get_name() for n in assistive.wait(alias)[2]]
-                    assert names[:12] == [label for label,_ in pairs for _ in range(2)], names
+                    expected = [label for label,_ in pairs for _ in range(2)]
+                    if args.shaping:
+                        expected.insert(0, value)
+                    assert names[:len(expected)] == expected, names
                     buttons = sorted(ids, key=lambda c: (geometry(c)[1], geometry(c)[0]))[:12]
+                    # Child buttons may paint before the parent label, or
+                    # show the icon while the caption is still being drawn.
+                    previous_frame = None
+
                     def painted():
+                        nonlocal previous_frame
                         images = [raster(c) for c in buttons]
-                        return images if all(ink(r) for r in images) else None
-                    images = wait_for_predicate('painted buttons', painted,
+                        if not all(ink(r) for r in images):
+                            return None
+                        if not args.shaping:
+                            return images, None
+                        label = pixels(window, 0, 0, geometry(window)[2],
+                                       geometry(buttons[0])[1])
+                        if len(set(label)) <= 3:
+                            return None
+                        frame = images, label
+                        if frame == previous_frame:
+                            return frame
+                        previous_frame = frame
+                        return None
+
+                    images, label = wait_for_predicate('painted buttons', painted,
                         time.monotonic()+5, process=core)
                     sample = dict(boxes=[geometry(c) for c in buttons])
+                    if args.shaping:
+                        # Damage just one ink pixel. A partial Expose must
+                        # restore it without erasing the rest of the line.
+                        width = geometry(window)[2]
+                        height = sample['boxes'][0][1]
+                        background = Counter(label).most_common(1)[0][0]
+                        y, col = divmod(next(i for i, pixel in enumerate(label)
+                                             if pixel != background), width)
+                        x.XClearArea.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
+                            C.c_int, C.c_uint, C.c_uint, C.c_int]
+                        x.XClearArea(d, window, col, y, 1, 1, 1)
+                        x.XSync(d, 0)
+                        wait_for_predicate('whole label after partial expose',
+                            lambda: pixels(window, 0, 0, width, height) == label,
+                            time.monotonic()+5, process=core)
+                        sample['damage'] = [col, y]
+                        for key_name, data in [('viewport', label), ('caption', images[10])]:
+                            sample[key_name] = hashlib.sha256(repr(data).encode()).hexdigest()
+                            if args.shaping != 'legacy':
+                                old = reference['glyph_samples'][step]
+                                assert old['boxes'] == sample['boxes']
+                                assert old[key_name] != sample[key_name], (q, key_name)
                     if step in (0,3):
                         path = out / f'buttons-{q}.png'
                         w = geometry(window)[2]
@@ -1594,10 +1652,14 @@ def main():
     parser.add_argument('--artifacts-dir',type=Path,required=True)
     parser.add_argument('--xorg-config',type=Path,default=Path(__file__).with_name('xorg-dummy.conf'))
     parser.add_argument('--glyph-buttons', action='store_true')
+    parser.add_argument('--shaping', metavar='legacy|FILE',
+        help='glyph buttons with mixed text, optionally compare legacy evidence.json')
     parser.add_argument('--fault-form',type=Path)
     parser.add_argument('--profiles',nargs='+',choices=PROFILES,default=list(PROFILES))
     args=parser.parse_args(); args.artifacts_dir.mkdir(parents=True,exist_ok=True)
     destination=Path(tempfile.mkdtemp(prefix='viewport-scale-',dir=args.artifacts_dir.resolve()))
+    if args.shaping and not args.glyph_buttons:
+        parser.error('shaping requires --glyph-buttons')
     if args.glyph_buttons and (len(args.profiles)!=1 or args.fault_form):
         parser.error('glyph buttons require one private accessibility bus per profile and normal Form')
     for profile in args.profiles:

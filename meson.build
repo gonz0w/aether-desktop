@@ -356,6 +356,8 @@ if fribidi.found()
 endif
 
 # Segmentation belongs only to consumers extracting the private adapter.
+form_shaping = get_option('form-shaping')
+conf.set10('HAVE_FORM_SHAPING', form_shaping)
 text_graphemes = dependency(
     'libgrapheme',
     version: '=3.0.0',
@@ -874,6 +876,7 @@ summary(
 
 featurevals = {
     'BiDi': fribidi.found() ? fribidi : false,
+    'Form shaping': form_shaping,
     'Grapheme editing': text_graphemes.found() ? text_graphemes : false,
     'FreeType': freetype.found() ? freetype : false,
     'Go Modules': true,

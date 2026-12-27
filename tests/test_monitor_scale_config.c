@@ -386,8 +386,6 @@ test_finalize_owns_one_store_and_rejects_late_mutation(void)
 	struct monitor runtime = make_runtime_monitor(&screen, "active", 1, 0);
 	monitor_scale_result result_before;
 	uint64_t	     config_before;
-	char		     late_override[] = "active 2";
-	char		     late_fallback[] = "2";
 	size_t		     diagnostics_before;
 
 	RB_INIT(&runtime_monitors);
@@ -412,8 +410,8 @@ test_finalize_owns_one_store_and_rejects_late_mutation(void)
 	config_before	   = config_digest(config);
 	result_before	   = runtime.effective_scale;
 	diagnostics_before = fixture.diagnostic_count;
-	run_scale_command(CMD_MonitorScale, late_override);
-	run_scale_command(CMD_MonitorScaleFallback, late_fallback);
+	assert(!monitor_scale_config_declare_override(config, "active", "2"));
+	assert(!monitor_scale_config_declare_fallback(config, "2"));
 	assert(monitor_scale_config_get() == config);
 	assert(config_digest(config) == config_before);
 	assert(scale_results_equal(&result_before, &runtime.effective_scale));
@@ -764,6 +762,196 @@ test_command_callbacks_retain_alias_control_and_long_name_bytes(void)
 	assert(fixture.live_allocations == 0);
 }
 
+static void
+test_runtime_transactions_commit_metadata_marks_and_retained_overrides(void)
+{
+	monitor_scale_config_test_fixture fixture = {0};
+	monitor_scale_config *config = initialize_fixture(&fixture);
+	monitor_topology_monitor facts[] = {
+		make_monitor_fact("left", 1, 1920, 1080, 254, 143),
+		make_monitor_fact("right", 2, 1920, 1080, 0, 0),
+		make_monitor_fact("docked", 3, 1920, 1080, 0, 0),
+	};
+	monitor_topology_snapshot snapshot = {
+		.monitors = facts, .monitor_count = 2, .epoch = 5,
+	};
+	struct screen_info screens[3] = {0};
+	struct monitor runtime[3];
+	struct monitors runtime_monitors;
+	monitor_scale_override *retained;
+	bool changed = true;
+
+	RB_INIT(&runtime_monitors);
+	for (unsigned i = 0; i < 3; i++) {
+		runtime[i] = make_runtime_monitor(&screens[i], facts[i].name,
+		    facts[i].name_atom, i * 100);
+		if (i == 2) {
+			runtime[i].flags = MONITOR_DISABLED;
+		}
+		assert(RB_INSERT(monitors, &runtime_monitors, &runtime[i]) == NULL);
+	}
+	assert(monitor_scale_config_declare_override(config, "left", "1.5"));
+	assert(monitor_scale_config_declare_override(config, "docked", "3"));
+	assert(monitor_scale_config_declare_fallback(config, "1.25"));
+	assert(monitor_scale_config_finalize_initial_with(
+	    config, &snapshot, &runtime_monitors));
+	retained = find_override(config, "docked");
+	assert(monitor_scale_config_runtime_fallback_with(config, "2",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(changed && config->finalized && config->reload_generation == 1);
+	assert(config->fallback.quarters == 8);
+	assert(runtime[0].effective_scale.factor.quarters == 6);
+	assert(runtime[1].effective_scale.factor.quarters == 8);
+	assert(!runtime[0].scale_changed && runtime[1].scale_changed);
+	assert(runtime[2].effective_scale.factor.quarters == 4);
+	assert(!runtime[2].scale_changed);
+	assert(find_override(config, "docked") == retained);
+	/* No-op and metadata-only updates preserve pending owner marks. */
+	runtime[0].scale_changed = true;
+	assert(monitor_scale_config_runtime_fallback_with(config, "2",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(!changed && runtime[0].scale_changed && runtime[1].scale_changed);
+	assert(monitor_scale_config_runtime_override_with(config, "right", "2",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(!changed && runtime[1].scale_changed);
+	assert(runtime[1].effective_scale.source == MONITOR_SCALE_SOURCE_OVERRIDE);
+	runtime[0].scale_changed = runtime[1].scale_changed = false;
+	assert(monitor_scale_config_runtime_override_with(config, "left", "3",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(changed && runtime[0].scale_changed && !runtime[1].scale_changed);
+	assert(runtime[0].effective_scale.factor.quarters == 12);
+	assert(find_override(config, "docked") == retained);
+	assert(find_override(config, "right")->factor.quarters == 8);
+	assert(monitor_scale_config_runtime_override_with(config, "docked",
+	    "3.5", &snapshot, &runtime_monitors, &changed));
+	assert(!changed && !runtime[2].scale_changed);
+	assert(config->reload_generation == 2);
+	assert(find_override(config, "docked")->factor.quarters == 14);
+	/* Reconnection associates the retained policy without changing peers. */
+	RB_REMOVE(monitors, &runtime_monitors, &runtime[2]);
+	runtime[2].flags = 0;
+	assert(RB_INSERT(monitors, &runtime_monitors, &runtime[2]) == NULL);
+	snapshot.monitor_count = 3;
+	snapshot.epoch++;
+	assert(monitor_scale_config_runtime_override_with(config, "docked",
+	    "3.5", &snapshot, &runtime_monitors, &changed));
+	assert(changed && runtime[2].scale_changed && !runtime[1].scale_changed);
+	assert(config->reload_generation == 3);
+	snapshot.epoch = UINT64_MAX - 3;
+	assert(!monitor_scale_config_runtime_override_with(config, "left",
+	    "1", &snapshot, &runtime_monitors, &changed));
+	assert(!changed && config->reload_generation == 3);
+	assert(find_override(config, "left")->factor.quarters == 12);
+	assert(runtime[2].effective_scale.factor.quarters == 14);
+	assert(runtime[0].effective_scale.factor.quarters == 12);
+	monitor_scale_config_shutdown();
+	assert(fixture.live_allocations == 0);
+}
+
+static void
+test_runtime_failures_retain_policy_results_and_pending_marks(void)
+{
+	monitor_scale_config_test_fixture fixture = {0};
+	monitor_scale_config *config = initialize_fixture(&fixture);
+	monitor_topology_monitor facts[] = {
+		make_monitor_fact("left", 1, 1920, 1080, 0, 0),
+		make_monitor_fact("right", 2, 1920, 1080, 0, 0),
+	};
+	monitor_topology_snapshot snapshot = {
+		.monitors = facts, .monitor_count = 2, .epoch = 7,
+	};
+	struct screen_info screens[2] = {0};
+	struct monitor runtime[2];
+	struct monitors runtime_monitors;
+	monitor_scale_result before[2];
+	monitor_topology_monitor saved;
+	uint64_t digest;
+	size_t live;
+	bool changed = true;
+
+	RB_INIT(&runtime_monitors);
+	for (unsigned i = 0; i < 2; i++) {
+		runtime[i] = make_runtime_monitor(&screens[i], facts[i].name,
+		    facts[i].name_atom, i * 100);
+		assert(RB_INSERT(monitors, &runtime_monitors, &runtime[i]) == NULL);
+	}
+	assert(!monitor_scale_config_runtime_fallback_with(config, "2",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(!changed);
+	assert(monitor_scale_config_declare_override(config, "left", "1.25"));
+	assert(monitor_scale_config_declare_fallback(config, "1.5"));
+	assert(monitor_scale_config_finalize_initial_with(
+	    config, &snapshot, &runtime_monitors));
+	runtime[0].scale_changed = true;
+	before[0] = runtime[0].effective_scale;
+	before[1] = runtime[1].effective_scale;
+	digest = config_digest(config);
+	live = fixture.live_allocations;
+	/* Fail the entry, copied name and full staged-result allocation. */
+	for (size_t failure = 1; failure <= 3; failure++) {
+		fixture.allocation_count = 0;
+		fixture.fail_allocation = failure;
+		changed = true;
+		assert(!monitor_scale_config_runtime_override_with(config, "left",
+		    "2", &snapshot, &runtime_monitors, &changed));
+		assert(!changed && config_digest(config) == digest);
+		assert(fixture.live_allocations == live);
+		assert(scale_results_equal(&before[0], &runtime[0].effective_scale));
+		assert(scale_results_equal(&before[1], &runtime[1].effective_scale));
+		assert(runtime[0].scale_changed && !runtime[1].scale_changed);
+	}
+	fixture.allocation_count = 0;
+	fixture.fail_allocation = 1;
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, &runtime_monitors, &changed));
+	fixture.fail_allocation = 0;
+	assert(!changed && config_digest(config) == digest);
+	assert(!monitor_scale_config_runtime_override_with(config, "left",
+	    "2.50", &snapshot, &runtime_monitors, &changed));
+	assert(!monitor_scale_config_runtime_fallback_with(config, "invalid",
+	    &snapshot, &runtime_monitors, &changed));
+	/* The first target could change, but a missing second association
+	 * prevents the complete transaction from publishing any result. */
+	facts[1].name = "missing";
+	assert(!monitor_scale_config_runtime_override_with(config, "left", "2",
+	    &snapshot, &runtime_monitors, &changed));
+	facts[1].name = "right";
+	saved = facts[1];
+	facts[1] = facts[0];
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, &runtime_monitors, &changed));
+	facts[1] = saved;
+	snapshot.monitor_count = 1;
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, &runtime_monitors, &changed));
+	snapshot.monitor_count = 2;
+	RB_REMOVE(monitors, &runtime_monitors, &runtime[1]);
+	runtime[1].flags = MONITOR_DISABLED;
+	assert(RB_INSERT(monitors, &runtime_monitors, &runtime[1]) == NULL);
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, &runtime_monitors, &changed));
+	RB_REMOVE(monitors, &runtime_monitors, &runtime[1]);
+	runtime[1].flags = 0;
+	assert(RB_INSERT(monitors, &runtime_monitors, &runtime[1]) == NULL);
+	snapshot.epoch = 0;
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, &runtime_monitors, &changed));
+	snapshot.epoch = 7;
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    NULL, &runtime_monitors, &changed));
+	assert(!monitor_scale_config_runtime_fallback_with(config, "3",
+	    &snapshot, NULL, &changed));
+	assert(!monitor_scale_config_runtime_override_with(config, NULL, "2",
+	    &snapshot, &runtime_monitors, &changed));
+	assert(!changed && config_digest(config) == digest);
+	assert(fixture.live_allocations == live);
+	assert(scale_results_equal(&before[0], &runtime[0].effective_scale));
+	assert(scale_results_equal(&before[1], &runtime[1].effective_scale));
+	assert(runtime[0].scale_changed && !runtime[1].scale_changed);
+	monitor_scale_config_shutdown();
+	assert(fixture.live_allocations == 0);
+}
+
 int
 main(void)
 {
@@ -779,5 +967,7 @@ main(void)
 	test_recompute_is_allocation_free_total_and_idempotent();
 	test_finalize_owns_one_store_and_rejects_late_mutation();
 	test_print_info_emits_authoritative_reason_complete_escaped_output();
+	test_runtime_transactions_commit_metadata_marks_and_retained_overrides();
+	test_runtime_failures_retain_policy_results_and_pending_marks();
 	return 0;
 }

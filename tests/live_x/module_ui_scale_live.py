@@ -3,7 +3,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
-"""Verify finalized MonitorUI handoffs through an actual native RandR consumer.
+"""Verify MonitorUI handoffs and live scale configuration through an actual native RandR consumer.
 
 One owned Xorg-dummy display supplies authoritative monitor/output/root facts.
 The C probe uses the production parser and ownership policy, original config
@@ -74,7 +74,8 @@ def run(args):
     out = Path(tempfile.mkdtemp(prefix='module-ui-scale-', dir=args.artifacts_dir.resolve()))
     inputs = ['tests/module_ui_scale_probe.c', 'tests/live_x/module_ui_scale_live.py',
         'tests/live_x/native_bindings_live.py', 'libs/module_ui_scale.c',
-        'libs/module_ui_scale.h', 'fvwm/module_interface.c', 'fvwm/fvwm3.c']
+        'libs/module_ui_scale.h', 'fvwm/module_interface.c', 'fvwm/fvwm3.c',
+        'fvwm/monitor_scale_config.c', 'libs/monitor_scale.c']
     evidence = dict(status='running', failures=[], cleanup_failures=[], operations=[], cases=[],
         source_sha256={name: hashlib.sha256((source/name).read_bytes()).hexdigest() for name in inputs},
         binary_sha256={str(path): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -82,7 +83,7 @@ def run(args):
         limits={'snapshot_rows': 64, 'report_bytes': CAP, 'probe_lease_seconds': 120,
                 'sync_gate_seconds': 1, 'rendering_or_physical_hardware_qualified': False})
     with HarnessRuntime(prefix='fvwm-module-ui-scale-') as runtime:
-        core = control = client = errors = None
+        core = control = client = errors = stationary = None
         try:
             _, display = start_xorg_dummy(runtime, args.xorg_config.resolve(), time.monotonic()+10)
             wait_for_randr(runtime, display, time.monotonic()+10)
@@ -206,8 +207,8 @@ def run(args):
                 core = None
                 wait_for_predicate('retired MFL socket', lambda: not endpoint.exists(), time.monotonic()+5)
 
-            # All startup policies use one authoritative server and fresh core
-            # processes; there is deliberately no unsupported live scale reload.
+            # Startup policies share authoritative server facts, with a fresh
+            # core and native receiver for each initial configuration.
             for quarters in (4, 5, 6, 8):
                 factor = str(quarters/4).rstrip('0').rstrip('.')
                 report = start_case('override-'+str(quarters),
@@ -252,6 +253,14 @@ def run(args):
 
             # Change the actual output millimetres, then compare the consumer
             # with newly queried RandR facts and a strictly newer core epoch.
+            stationary = connect_client(display)
+            stationary.create()
+            wait_for_predicate('stationary client', stationary.frame, time.monotonic()+5, process=core)
+            command('WindowId %d Move 2400p 500p' % stationary.window)
+            def stationary_frame():
+                return stationary.geometry(stationary.frame())
+            original = stationary_frame()
+            assert original[:2] == (2400,500), original
             control_probe(report, 'omit-end')
             mutate(['--output', 'DUMMY1', '--set', 'WIDTH_MM', '169', '--set', 'HEIGHT_MM', '135'],
                 'second-monitor-192-dpi')
@@ -265,6 +274,14 @@ def run(args):
             current = request(report)
             assert_snapshot(current['snapshot'], physical, {'DUMMY0': 4, 'DUMMY1': 8})
             assert int(current['snapshot']['epoch'],16) > int(initial['snapshot']['epoch'],16)
+            def automatic_frame():
+                frame = stationary_frame()
+                evidence['stationary'] = dict(before=original, after=frame)
+                return frame[2] > original[2] and frame[3] > original[3]
+            wait_for_predicate('stationary DPI refresh', automatic_frame, time.monotonic()+4, process=core)
+            assert stationary.geometry(stationary.window)[2:] == (200,120)
+            stationary.close()
+            stationary = None
             command('WindowId %d Move 2100p 100p' % client.window)
             right = observe_at(2100,100)
             assert right['owner_atom'] == named_rows(current['snapshot'])['DUMMY1']['atom']
@@ -272,20 +289,66 @@ def run(args):
             evidence['automatic_physical_change_and_ownership'] = dict(before=initial, server=physical,
                 omitted=omitted, aborted=aborted, after=current, left=left, right=right)
 
-            # Read a later config through the real command parser. Startup
-            # scale settings stay fixed while RandR updates remain live.
-            reload_config = runtime.root / 'runtime-scale-reload.config'
-            reload_config.write_text('MonitorScale DUMMY1 1.25\n'
-                'MonitorScaleFallback 1.5\nEcho scale-reload-read-complete\n')
-            control.send(('Read ' + shlex.quote(str(reload_config)) + '\n').encode())
-            control.expect_echo('scale-reload-read-complete')
-            after_reload = request(report)
-            assert after_reload['snapshot'] == current['snapshot'], after_reload
-            diagnostics = (runtime.root / 'automatic-live-core.log').read_text()
-            for setting in ('MonitorScale', 'MonitorScaleFallback'):
-                assert setting + ': scale configuration is already finalized' in diagnostics
-            evidence['late_scale_config_read'] = dict(snapshot=after_reload,
-                diagnosed=['MonitorScale', 'MonitorScaleFallback'])
+            # A real Read applies new factors without changing RandR facts
+            # or arbitrary client pixels. MonitorUI has its own publication
+            # epoch, independent of the topology snapshot's epoch.
+            def read_scale(lines):
+                token = 'scale-read-'+os.urandom(8).hex()
+                reload_config = runtime.root / (token+'.config')
+                evidence.setdefault('runtime_scale_reads', []).append(dict(file=reload_config.name, lines=lines))
+                reload_config.write_text('\n'.join(lines + ['Echo '+token])+'\n')
+                control.send(('Read ' + shlex.quote(str(reload_config)) + '\n').encode())
+                control.expect_echo(token)
+                return request(report)
+
+            initial_frame = client.geometry(client.frame())
+            rows_before = named_rows(current['snapshot'])
+            after_reload = read_scale(['MonitorScale DUMMY1 1.25',
+                                      'MonitorScaleFallback 1.5'])
+            rows_after = assert_snapshot(after_reload['snapshot'], physical,
+                                         {'DUMMY0': 4, 'DUMMY1': 5})
+            assert int(after_reload['snapshot']['epoch'],16) > int(current['snapshot']['epoch'],16)
+            assert rows_after['DUMMY0'] == rows_before['DUMMY0']
+            assert {k:v for k,v in rows_after['DUMMY1'].items() if k != 'quarters'} == \
+                {k:v for k,v in rows_before['DUMMY1'].items() if k != 'quarters'}
+            reloaded_window = observe_at(2100,100)
+            assert reloaded_window['owner_atom'] == right['owner_atom']
+            assert reloaded_window['quarters'] == 5
+            geometry_fields = ('x', 'y', 'width', 'height')
+            # NW gravity anchors the frame. The inner origin follows the
+            # scaled title and borders, while client dimensions stay fixed.
+            scaled_frame = client.geometry(client.frame())
+            assert scaled_frame[:2] == initial_frame[:2]
+            assert scaled_frame[2] < initial_frame[2] and scaled_frame[3] < initial_frame[3]
+            assert all(reloaded_window[k] == right[k] for k in ('width', 'height'))
+            evidence['decoration_reload'] = [initial_frame, scaled_frame]
+            unchanged_facts = facts('unchanged facts after scale Read', lambda facts:
+                facts['monitors'] == physical['monitors'] and facts['root'] == physical['root'])
+
+            repeated = read_scale(['MonitorScale DUMMY1 1.25',
+                                   'MonitorScaleFallback 1.5'])
+            assert repeated['snapshot'] == after_reload['snapshot']
+            invalid = read_scale(['MonitorScale DUMMY1 4.25',
+                                  'MonitorScaleFallback nonsense'])
+            assert invalid['snapshot'] == after_reload['snapshot']
+            unchanged_window = observe_at(2100,100)
+            assert all(unchanged_window[k] == reloaded_window[k]
+                       for k in (*geometry_fields, 'owner_atom', 'quarters'))
+
+            diagnostic_log = runtime.root / 'automatic-live-core.log'
+            previous = diagnostic_log.read_text()
+            command('PrintInfo Scale')
+            def printed_scale():
+                text = diagnostic_log.read_text()[len(previous):]
+                expected = ('Scale monitor name="DUMMY0" factor=1 source=automatic',
+                            'Scale monitor name="DUMMY1" factor=1.25 source=override')
+                return text if all(line in text for line in expected) else None
+            printed = wait_for_predicate('PrintInfo Scale after Read', printed_scale,
+                time.monotonic()+5, process=core)
+            evidence['runtime_scale_config_read'] = dict(before=current,
+                after=after_reload, neighbor_unchanged=True, server=unchanged_facts,
+                before_window=right, after_window=reloaded_window, repeated=repeated,
+                invalid=invalid, unchanged_window=unchanged_window, print_info=printed)
 
             # Withhold this *real* synchronized string's unlock. A following
             # command from the same producer must not bypass it using spare
@@ -311,21 +374,42 @@ def run(args):
             removed = matching(report, lambda r: r.get('status') == 'published' and
                 len(r['snapshot']['rows']) == 1, 'coherent removed-monitor handoff')
             assert_snapshot(removed['snapshot'], remaining, {'DUMMY0': 4})
-            assert int(removed['snapshot']['epoch'],16) > int(current['snapshot']['epoch'],16)
+            assert int(removed['snapshot']['epoch'],16) > int(after_reload['snapshot']['epoch'],16)
             command('WindowId %d Move 100p 100p' % client.window)
             after_move = observe_at(100,100)
             assert after_move['owner_atom'] == named_rows(removed['snapshot'])['DUMMY0']['atom']
             assert after_move['quarters'] == 4
+            # The override is keyed by monitor name and survives an absent
+            # output. Reattachment uses the prior physical DPI but the new
+            # explicit factor. The module epoch continues monotonically.
+            mutate(['--output', 'DUMMY1', '--mode', '1280x1024', '--pos', '1920x0',
+                '--set', 'WIDTH_MM', '169', '--set', 'HEIGHT_MM', '135',
+                '--fb', '3200x1080', '--fbmm', '846x286'], 'reattach-second-monitor')
+            reattached_facts = facts('reattached authoritative facts', lambda facts:
+                set(facts['monitors']) == {'DUMMY0', 'DUMMY1'} and
+                facts['monitors']['DUMMY1']['mm_width'] == 169 and
+                facts['monitors']['DUMMY1']['mm_height'] == 135)
+            reattached = matching(report, lambda r: r.get('status') == 'published' and
+                int(r['snapshot']['epoch'],16) > int(removed['snapshot']['epoch'],16) and
+                len(r['snapshot']['rows']) == 2, 'retained override on reattachment')
+            assert_snapshot(reattached['snapshot'], reattached_facts, {'DUMMY0': 4, 'DUMMY1': 5})
+            command('WindowId %d Move 2100p 100p' % client.window)
+            retained_window = observe_at(2100,100)
+            assert retained_window['quarters'] == 5
+            assert retained_window['owner_atom'] == named_rows(reattached['snapshot'])['DUMMY1']['atom']
+            assert retained_window['width'] == right['width'] and retained_window['height'] == right['height']
+            evidence['reattachment_retains_override'] = dict(server=reattached_facts,
+                snapshot=reattached, ownership=retained_window)
             control_probe(report, 'quit')
             matching(report, lambda r: r['event'] == 'closed', 'old consumer closes')
             successor = runtime.root/'consumer-successor.jsonl'
             command('Module ModuleUIScaleProbe '+str(successor))
             fresh = matching(successor, lambda r: r['event'] == 'end-config' and
                 r['token'] == 'startup', 'fresh native receiver startup')
-            assert fresh['snapshot'] == removed['snapshot'] and fresh['pid'] != removed['pid']
+            assert fresh['snapshot'] == reattached['snapshot'] and fresh['pid'] != removed['pid']
             evidence['removal_and_consumer_restart'] = dict(server=remaining, removed=removed,
-                ownership=after_move, successor=fresh,
-                legacy=assert_legacy(successor, remaining['root']))
+                ownership=after_move, reattached=reattached, successor=fresh,
+                legacy=assert_legacy(successor, reattached_facts['root']))
             errors.close_display()
             errors = client = None
             stop_case(successor)
@@ -341,6 +425,7 @@ def run(args):
                 except BaseException as failure:
                     evidence['cleanup_failures'].append(dict(step=label,
                         type=type(failure).__name__, message=str(failure)))
+            if stationary: cleanup('close stationary client', stationary.close)
             if control: cleanup('close MFL observer', control.close)
             if errors: cleanup('close X observer', errors.close_display)
             elif client: cleanup('close X observer', client.close)

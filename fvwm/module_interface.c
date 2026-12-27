@@ -397,7 +397,13 @@ static module_ui_scale_bundle *prepare_monitor_ui_scale(void)
 	    !monitor_scale_config_is_finalized(monitor_scale_config_get()))
 		return NULL;
 	snapshot = fxcalloc(1, sizeof(*snapshot));
-	snapshot->epoch = topology->epoch;
+	/* A changed factor is a new module transaction even when RandR
+	 * facts did not change. Keep the geometry epoch independent. */
+	if (monitor_scale_config_get()->reload_generation >
+	    UINT64_MAX - topology->epoch)
+		goto invalid;
+	snapshot->epoch = topology->epoch +
+		monitor_scale_config_get()->reload_generation;
 	snapshot->count = topology->monitor_count;
 	snapshot->root_fallback = topology->root_fallback;
 	for (unsigned int i = 0; i < snapshot->count; i++)

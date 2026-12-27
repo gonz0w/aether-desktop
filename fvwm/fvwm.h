@@ -689,6 +689,7 @@ typedef struct FvwmWindow
 	Bool logical_client_valid;
 	Atom last_transition_name_atom;
 	unsigned int last_transition_quarters;
+	bool scale_update_pending;
 	int last_transition_kind;
 	size_rect last_wm_sent_client;
 } FvwmWindow;

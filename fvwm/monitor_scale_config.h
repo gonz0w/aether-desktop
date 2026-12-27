@@ -32,6 +32,7 @@ typedef struct
 	monitor_scale_factor		   fallback;
 	bool				   has_fallback;
 	bool				   finalized;
+	uint64_t			   reload_generation;
 	monitor_scale_config_allocator	   allocator;
 	monitor_scale_config_diagnostic_fn diagnostic;
 	void				  *diagnostic_context;
@@ -72,8 +73,21 @@ bool
 monitor_scale_config_finalize_initial(void);
 void
 monitor_scale_config_print_info(void);
+/* Called once after a runtime transaction commits changed effective
+ * quarters for all active monitors. */
+void
+monitor_scale_runtime_changed(void);
 
 #ifdef MONITOR_SCALE_CONFIG_TESTING
+bool
+monitor_scale_config_runtime_override_with(monitor_scale_config *config,
+    const char *name, const char *factor_text,
+    const monitor_topology_snapshot *snapshot,
+    struct monitors *runtime_monitors, bool *changed);
+bool
+monitor_scale_config_runtime_fallback_with(monitor_scale_config *config,
+    const char *factor_text, const monitor_topology_snapshot *snapshot,
+    struct monitors *runtime_monitors, bool *changed);
 bool
 monitor_scale_config_recompute_with(const monitor_scale_config *config,
     const monitor_topology_snapshot			       *snapshot,

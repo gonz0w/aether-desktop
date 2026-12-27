@@ -675,8 +675,13 @@ recompute_with(const monitor_scale_config *config,
 		if (monitor == NULL) {
 			return false;
 		}
+		unsigned previous = monitor->effective_scale.factor.quarters;
+
 		monitor_scale_config_associate_monitor(
 		    config, fact, snapshot, monitor);
+		if (config->finalized &&
+		    previous != monitor->effective_scale.factor.quarters)
+			monitor->scale_changed = true;
 	}
 	return true;
 }
@@ -705,6 +710,172 @@ results_valid_with(const monitor_topology_snapshot *snapshot,
 		}
 	}
 	return true;
+}
+
+typedef struct
+{
+	struct monitor *monitor;
+	monitor_scale_result result;
+} runtime_scale_result;
+
+static bool
+runtime_update_with(monitor_scale_config *config, const char *name,
+    const char *factor_text, const monitor_topology_snapshot *snapshot,
+    struct monitors *runtime_monitors, bool *changed)
+{
+	monitor_scale_config candidate;
+	monitor_scale_override *replacement = NULL;
+	monitor_scale_override *previous = NULL;
+	monitor_scale_override *old = NULL;
+	runtime_scale_result *results = NULL;
+	struct monitor *monitor;
+	size_t active_count = 0;
+	bool effective_changed = false;
+	bool success = false;
+
+	if (changed != NULL) {
+		*changed = false;
+	}
+	if (config == NULL || !config->finalized ||
+	    !allocator_is_valid(&config->allocator)) {
+		return false;
+	}
+	if (snapshot == NULL || snapshot->epoch == 0 ||
+	    snapshot->monitor_count < 0 || runtime_monitors == NULL ||
+	    (snapshot->monitor_count > 0 && snapshot->monitors == NULL) ||
+	    (size_t)snapshot->monitor_count > SIZE_MAX / sizeof(*results)) {
+		goto incomplete;
+	}
+	candidate = *config;
+	candidate.finalized = false;
+	if (name != NULL) {
+		if (strlen(name) >= MAX_TOKEN_LENGTH - 1) {
+			diagnose(config, "MonitorScale: monitor name is too long", name);
+			return false;
+		}
+		candidate.overrides = NULL;
+		if (!monitor_scale_config_declare_override(
+			&candidate, name, factor_text)) {
+			return false;
+		}
+		replacement = candidate.overrides;
+		replacement->next = config->overrides;
+		old = find_override(config, name, &previous);
+	} else if (!monitor_scale_config_declare_fallback(
+		&candidate, factor_text)) {
+		return false;
+	}
+	/* Resolve silently while the accepted store and every result remain
+	 * untouched. Only the final committed state reaches external owners. */
+	candidate.diagnostic = NULL;
+	RB_FOREACH(monitor, monitors, runtime_monitors)
+	{
+		if (!(monitor->flags & MONITOR_DISABLED)) {
+			active_count++;
+		}
+	}
+	if (active_count != (size_t)snapshot->monitor_count) {
+		goto incomplete;
+	}
+	if (active_count > 0) {
+		results = config->allocator.allocate(config->allocator.context,
+		    active_count * sizeof(*results));
+		if (results == NULL) {
+			diagnose(config,
+			    "MonitorScale: could not stage runtime scale results", name);
+			goto done;
+		}
+	}
+	for (int i = 0; i < snapshot->monitor_count; i++) {
+		const monitor_topology_monitor *fact = &snapshot->monitors[i];
+		struct monitor resolved = {0};
+		struct monitor *target = NULL;
+
+		RB_FOREACH(monitor, monitors, runtime_monitors)
+		{
+			if ((monitor->flags & MONITOR_DISABLED) ||
+			    !runtime_monitor_matches(monitor, fact)) {
+				continue;
+			}
+			if (target != NULL) {
+				goto incomplete;
+			}
+			target = monitor;
+		}
+		if (target == NULL) {
+			goto incomplete;
+		}
+		for (int j = 0; j < i; j++) {
+			if (results[j].monitor == target) {
+				goto incomplete;
+			}
+		}
+		monitor_scale_config_associate_monitor(
+		    &candidate, fact, snapshot, &resolved);
+		if (resolved.effective_scale.factor.quarters <
+			MONITOR_SCALE_QUARTERS_MIN ||
+		    resolved.effective_scale.factor.quarters >
+			MONITOR_SCALE_QUARTERS_MAX) {
+			goto incomplete;
+		}
+		results[i].monitor = target;
+		results[i].result = resolved.effective_scale;
+		if (target->effective_scale.factor.quarters !=
+		    resolved.effective_scale.factor.quarters)
+			effective_changed = true;
+	}
+	if (effective_changed) {
+		if (config->reload_generation >= UINT64_MAX - snapshot->epoch) {
+			diagnose(config, "MonitorScale: publication epoch exhausted", name);
+			goto done;
+		}
+		config->reload_generation++;
+	}
+	if (replacement != NULL) {
+		if (old != NULL) {
+			replacement->next = old->next;
+		}
+		if (previous != NULL) {
+			previous->next = replacement;
+		} else {
+			config->overrides = replacement;
+		}
+	} else {
+		config->fallback = candidate.fallback;
+		config->has_fallback = candidate.has_fallback;
+	}
+	for (int i = 0; i < snapshot->monitor_count; i++) {
+		monitor = results[i].monitor;
+		if (monitor->effective_scale.factor.quarters !=
+		    results[i].result.factor.quarters) {
+			monitor->scale_changed = true;
+		}
+		monitor->effective_scale = results[i].result;
+	}
+	if (old != NULL) {
+		config->allocator.deallocate(config->allocator.context, old->name);
+		config->allocator.deallocate(config->allocator.context, old);
+	}
+	replacement = NULL;
+	if (changed != NULL) {
+		*changed = effective_changed;
+	}
+	success = true;
+	goto done;
+
+incomplete:
+	diagnose(config, "MonitorScale: runtime scale association is incomplete",
+	    name);
+done:
+	if (results != NULL) {
+		config->allocator.deallocate(config->allocator.context, results);
+	}
+	if (replacement != NULL) {
+		config->allocator.deallocate(
+		    config->allocator.context, replacement->name);
+		config->allocator.deallocate(config->allocator.context, replacement);
+	}
+	return success;
 }
 
 static bool
@@ -765,6 +936,31 @@ monitor_scale_config_print_info(void)
 
 #ifdef MONITOR_SCALE_CONFIG_TESTING
 bool
+monitor_scale_config_runtime_override_with(monitor_scale_config *config,
+    const char *name, const char *factor_text,
+    const monitor_topology_snapshot *snapshot,
+    struct monitors *runtime_monitors, bool *changed)
+{
+	if (name == NULL) {
+		if (changed != NULL) {
+			*changed = false;
+		}
+		return false;
+	}
+	return runtime_update_with(config, name, factor_text, snapshot,
+	    runtime_monitors, changed);
+}
+
+bool
+monitor_scale_config_runtime_fallback_with(monitor_scale_config *config,
+    const char *factor_text, const monitor_topology_snapshot *snapshot,
+    struct monitors *runtime_monitors, bool *changed)
+{
+	return runtime_update_with(config, NULL, factor_text, snapshot,
+	    runtime_monitors, changed);
+}
+
+bool
 monitor_scale_config_recompute_with(const monitor_scale_config *config,
     const monitor_topology_snapshot			       *snapshot,
     struct monitors *runtime_monitors)
@@ -817,8 +1013,20 @@ CMD_MonitorScale(F_CMD_ARGS)
 		diagnose(
 		    config, "MonitorScale: monitor name is too long", name);
 	} else {
-		(void)monitor_scale_config_declare_override(
-		    config, name, factor);
+		if (config->finalized) {
+			bool changed;
+
+			if (runtime_update_with(config, name, factor,
+				FScreenGetTopologySnapshot(), &monitor_q, &changed) &&
+			    changed) {
+#ifndef MONITOR_SCALE_CONFIG_TESTING
+				monitor_scale_runtime_changed();
+#endif
+			}
+		} else {
+			(void)monitor_scale_config_declare_override(
+			    config, name, factor);
+		}
 	}
 	free(name);
 	free(factor);
@@ -839,7 +1047,19 @@ CMD_MonitorScaleFallback(F_CMD_ARGS)
 		diagnose(config,
 		    "MonitorScaleFallback: requires exactly one factor", NULL);
 	} else {
-		(void)monitor_scale_config_declare_fallback(config, factor);
+		if (config->finalized) {
+			bool changed;
+
+			if (runtime_update_with(config, NULL, factor,
+				FScreenGetTopologySnapshot(), &monitor_q, &changed) &&
+			    changed) {
+#ifndef MONITOR_SCALE_CONFIG_TESTING
+				monitor_scale_runtime_changed();
+#endif
+			}
+		} else {
+			(void)monitor_scale_config_declare_fallback(config, factor);
+		}
 	}
 	free(factor);
 	free(extra);

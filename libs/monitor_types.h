@@ -13,6 +13,7 @@ struct monitor
 	int		     dx, dy;
 	bool		     is_prev, was_primary;
 	monitor_scale_result effective_scale;
+	bool                 scale_changed;
 
 	/* info for some desktops; the first entries should be generic info
 	 * correct for any desktop not in the list

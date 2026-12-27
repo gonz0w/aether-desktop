@@ -1,0 +1,152 @@
+{
+  "profile": {
+    "cold": "60329c8abb5c097e365e177c0b8643331267288b9a215d8cfca2e219c1ea25e1",
+    "driver": "e8d73077b7a4d4b9ae14ea85960c864eb2fe8c5a842291b26c96298516f03680",
+    "focus": "c578eba9ef48fc24fd930002bf3a824e5fb112f6be95dac398afbe0c18948a01",
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "profile": {
+      "aether-decorations.fvwm": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+      "aether-slate-manager.argv": "77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd",
+      "slate-manifest.json": "04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98"
+    },
+    "roles": [
+      "seed",
+      "cold"
+    ],
+    "seed": "6daafa1f57eca6bb1c07d45fe7e7c30cdfbe7605931d52c2ae74216b2a861f76",
+    "transport": "12484f5718b648d1d48b49b0ae5f58b2b33e5fe871e53160110687f53ea6e65c"
+  },
+  "pair_sha256": "d32965b1d9869f3c2181050790f1cf7d5220863e86f41068281e07c6924f035c",
+  "seed": {
+    "result": {
+      "elapsed_monotonic_ns": 878896022625,
+      "elapsed_wall_ns": 878908413000,
+      "finished_unix_ns": 1798400962904598000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "f1b85e7c96da838e6a13811958c983f4f1c3e3f6c3d8a7a8f519e549a12dd730",
+      "sha256": "6daafa1f57eca6bb1c07d45fe7e7c30cdfbe7605931d52c2ae74216b2a861f76"
+    },
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "d32965b1d9869f3c2181050790f1cf7d5220863e86f41068281e07c6924f035c",
+      "result": "b0c5cf00bf8b9231db5132a17a8214a0e163c053a071122d4db8b9d6ccd7d77d",
+      "stopped": "fecf93acea2950e88f5ac1c76132831dc7fb5059cb5f8ad08ed081c3c8038656"
+    }
+  },
+  "cold": {
+    "result": {
+      "outcome": "pass",
+      "seconds": 153.1274597500451,
+      "serial": "0853f41a1071b45641dd8a6be631caf05622a4780adf2db8622be8b5f3d457e7",
+      "sha256": "60329c8abb5c097e365e177c0b8643331267288b9a215d8cfca2e219c1ea25e1"
+    },
+    "export": {
+      "before": "fecf93acea2950e88f5ac1c76132831dc7fb5059cb5f8ad08ed081c3c8038656",
+      "pair": "d32965b1d9869f3c2181050790f1cf7d5220863e86f41068281e07c6924f035c",
+      "result": "2fc5e901d43964aec7d8e28caf3a66bcea25bf3e16c9c87c5460d7d1164da583",
+      "stopped": "a521bf13e760d9fd5f858f4bfebb6be224dd0e000019712c459154c4ebbd07b2"
+    }
+  },
+  "captures": {
+    "SLATE-AETHER-START.png": {
+      "sha256": "09f48b358093a09816c62b2365002af3940fee85825645dd736b40715cc70555",
+      "state": {
+        "colors": [
+          [
+            "202a31",
+            "536570"
+          ],
+          [
+            "26343d",
+            "63b7bb"
+          ]
+        ],
+        "frames": [
+          [
+            0,
+            0,
+            268,
+            196
+          ],
+          [
+            20,
+            40,
+            288,
+            236
+          ]
+        ],
+        "titles": [
+          7,
+          5
+        ]
+      }
+    },
+    "SLATE-AETHER-BLUE.png": {
+      "sha256": "42969325d66beb72feded45744b25aa8807f54ea71bf19728f83b4a364b344ca",
+      "state": {
+        "colors": [
+          [
+            "202a31",
+            "536570"
+          ],
+          [
+            "26343d",
+            "63b7bb"
+          ]
+        ],
+        "frames": [
+          [
+            0,
+            0,
+            268,
+            196
+          ],
+          [
+            20,
+            40,
+            288,
+            236
+          ]
+        ],
+        "titles": [
+          7,
+          5
+        ]
+      }
+    },
+    "SLATE-AETHER-RED.png": {
+      "sha256": "72afd4623908918efb137166018e436eaa1a62b6940272c131a038237c94c3d9",
+      "state": {
+        "colors": [
+          [
+            "26343d",
+            "63b7bb"
+          ],
+          [
+            "202a31",
+            "536570"
+          ]
+        ],
+        "frames": [
+          [
+            0,
+            0,
+            268,
+            196
+          ],
+          [
+            20,
+            40,
+            288,
+            236
+          ]
+        ],
+        "titles": [
+          7,
+          null
+        ]
+      }
+    }
+  }
+}

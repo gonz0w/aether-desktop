@@ -3,17 +3,18 @@
 Aether Desktop brings FVWM3 to [Aether OS](https://github.com/gonz0w/Aether),
 preserving FVWM 3.x configurations and commands.
 
-**Status:** Targeting x86_64 Aether OS only.
-[Linux testing](INSTALL.md) continues pending equivalent Aether coverage.
+**Status:** Targeting x86_64 Aether OS only. [Linux testing](INSTALL.md) continues.
 Go required. [Offline R1 builds](dev-docs/verification/R1-OFFLINE-2026-12-27.md) verified.
 [Go](https://github.com/gonz0w/Aether/issues/411) and
 [X.Org](https://github.com/gonz0w/Aether/issues/247) ports continue.
-An [installed headless trial](https://github.com/gonz0w/Aether/issues/415) passed.
+[Headless](https://github.com/gonz0w/Aether/issues/415) and
+[two-terminal Slate](dev-docs/verification/SLATE-AETHER-2026-12-27.md)
+guest trials passed.
 [Graphical session](https://github.com/gonz0w/Aether/issues/244) and
 release qualification remain open.
 
-Our [roadmap](dev-docs/GITHUB-ROADMAP.md#integrated-workstation) brings Zsh,
-OpenZFS and native packages together. Work offline, delegate tasks and retain control.
+Our [roadmap](dev-docs/GITHUB-ROADMAP.md#integrated-workstation) combines Zsh,
+OpenZFS and native packages. Work offline, delegate tasks and retain control.
 
 - [Session controls](doc/FvwmDesktop.adoc),
   scaling, [scratchpads and overview](doc/FvwmDesktop.adoc#_named_scratchpads).

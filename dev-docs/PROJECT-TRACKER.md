@@ -24,6 +24,14 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed Slate checkpoint.** [Two terminals on Aether](verification/SLATE-AETHER-2026-12-27.md)
+passed under #52 and #541. Keep the tested inputs frozen. The next
+installed checks cover title buttons, trusted personal overrides and
+headless launch. Keep the wider helpers with Aether #411 and #246.
+Desktop #639 covers platform refusal for #77 and #225. Desktop #640
+corrects name advertisement for #16 and #18. Neither later PR is in
+the tested guest.
+
 **December 27 follow-up.** [The R1 cleanup checkpoint](#r1-offline-source-and-tool-retirement)
 resolves the archive blocker for #14 and #40 with #53. Continue #52
 with the candidate procedure above. [Local reuse checks](#r1-development-and-minimal-profile-reuse)
@@ -162,7 +170,17 @@ passed. On Linux arm64 Xvfb, with the decoration file absent, the first
 control observer timed out waiting for an unsubscribed Echo. The subscribed
 observer passed focus, maximize, restore, iconify and close. A later
 explicit colorset override passed separately. Keep guest and personal
-configuration acceptance open.
+configuration acceptance open at that checkpoint.
+
+**Guest result.** Desktop lead owns the evidence on
+`codex/541-installed-slate-evidence` from 88eb8781e. Require captured
+focus and independent shell input, two clean handbacks, export and
+separate review. [Aether #580](https://github.com/gonz0w/Aether/pull/580)
+at 22aa5d6 passed the reviewed 512 MiB offline pair. Seed took 878.90 s
+and cold boot with both launches took 153.13 s. The lower terminal
+returned blue on PTY 5. The upper returned red on PTY 7. Both quits
+restored serial PID 13 and shell state. Preserve this development
+profile separately from default images and personal VM pins.
 
 ## R1 protocol evidence and independent X checks
 

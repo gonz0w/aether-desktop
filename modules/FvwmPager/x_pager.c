@@ -1268,7 +1268,7 @@ int is_window_visible(PagerWindow *t)
 	int do_show_window = 0;
 	struct fpmonitor *fp = fpmonitor_this(t->m);
 
-	if (fp == NULL || (UseSkipList && DO_SKIP_WINDOW_LIST(t)))
+	if (fp == NULL || (UseSkipList && DO_SKIP_PAGER(t)))
 		return do_show_window;
 
 	if (CurrentDeskPerMonitor && monitor_to_track == NULL) {

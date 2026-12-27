@@ -1586,7 +1586,7 @@ void check_in_window(WinData *win)
 	     (!win->manager->shownoiconic || !win->iconified) &&
 	     (win->manager->showtransient || !IS_TRANSIENT(win)));
     in_viewport = win_in_viewport(win);
-    if (win->manager->usewinlist && DO_SKIP_WINDOW_LIST(win))
+    if (win->manager->usewinlist && DO_SKIP_TASKBAR(win))
       in_viewport = 0;
     if ((win->manager->showonlyfocused && win->state != FOCUS_CONTEXT) &&
 	(win->manager->showonlyfocused && win->state != FOCUS_SELECT_CONTEXT))

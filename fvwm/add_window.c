@@ -270,6 +270,12 @@ static void setup_window_structure(
 		(*pfw)->ewmh_hint_desktop = savewin->ewmh_hint_desktop;
 		/* restore ewmh state */
 		EWMH_SetWMState(savewin, True);
+		(*pfw)->flags.ewmh_skip_pager = savewin->flags.ewmh_skip_pager;
+		(*pfw)->flags.ewmh_skip_taskbar = savewin->flags.ewmh_skip_taskbar;
+		SET_HAS_EWMH_INIT_SKIP_PAGER_STATE(
+			*pfw, HAS_EWMH_INIT_SKIP_PAGER_STATE(savewin));
+		SET_HAS_EWMH_INIT_SKIP_TASKBAR_STATE(
+			*pfw, HAS_EWMH_INIT_SKIP_TASKBAR_STATE(savewin));
 		SET_HAS_EWMH_INIT_WM_DESKTOP(
 			*pfw, HAS_EWMH_INIT_WM_DESKTOP(savewin));
 		SET_HAS_EWMH_INIT_FULLSCREEN_STATE(

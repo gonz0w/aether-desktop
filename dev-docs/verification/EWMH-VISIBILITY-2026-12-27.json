@@ -1,0 +1,471 @@
+{
+  "base": "27325e76bd4b4eb2203b310176cc5f7d1e88d493",
+  "files": {
+    "out/fvwm3": "6885a9ac47607f6ac3564097c5aefb1cfa5fd8ce10a8653b5f74a720b6d9bff8",
+    "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+    "src/tests/live_x/ewmh_inventory_live.py": "42ce5dd8a9ae00883001d38bf1c094fecb4f5ddef0ff20d2da37cf630f23a2fe",
+    "out/modules/FvwmPager/FvwmPager": "a989c563aeaf62d95bbb71beff54dbd8ecd63df48a084391df325bf542d3e053",
+    "out/modules/FvwmIconMan/FvwmIconMan": "ac8c0355308d351d36acd5d721b3ede73a41f80fe525cd6a832d60fefee3caa3",
+    "src/tests/live_x/ewmh_visibility_live.py": "1fe4c791cc794d12d2c65c42f27ca9cfb1a99aa2fc2eb4ff757c5e0af40cd163"
+  },
+  "profile": "arm64 Linux Xvfb minimal without iconv",
+  "module_check": {
+    "binaries": {
+      "fvwm": "6885a9ac47607f6ac3564097c5aefb1cfa5fd8ce10a8653b5f74a720b6d9bff8",
+      "mfl": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+      "pager": "a989c563aeaf62d95bbb71beff54dbd8ecd63df48a084391df325bf542d3e053",
+      "iconman": "ac8c0355308d351d36acd5d721b3ede73a41f80fe525cd6a832d60fefee3caa3"
+    },
+    "observations": [
+      {
+        "request": [
+          null,
+          null,
+          null
+        ],
+        "expected": {
+          "pager": true,
+          "iconman": true
+        },
+        "pager": true,
+        "iconman": true,
+        "miniature": [
+          0,
+          0,
+          107,
+          71
+        ],
+        "iconman_green_samples": 2324
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_SKIP_PAGER",
+          null
+        ],
+        "expected": {
+          "pager": false,
+          "iconman": true
+        },
+        "pager": false,
+        "iconman": true,
+        "miniature": [
+          -32768,
+          -32768,
+          107,
+          71
+        ],
+        "iconman_green_samples": 2324
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_SKIP_PAGER",
+          null
+        ],
+        "expected": {
+          "pager": true,
+          "iconman": true
+        },
+        "pager": true,
+        "iconman": true,
+        "miniature": [
+          0,
+          0,
+          107,
+          71
+        ],
+        "iconman_green_samples": 2324
+      },
+      {
+        "request": [
+          1,
+          "_NET_WM_STATE_SKIP_TASKBAR",
+          null
+        ],
+        "expected": {
+          "pager": true,
+          "iconman": false
+        },
+        "pager": true,
+        "iconman": false,
+        "miniature": [
+          0,
+          0,
+          107,
+          71
+        ],
+        "iconman_green_samples": 0
+      },
+      {
+        "request": [
+          0,
+          "_NET_WM_STATE_SKIP_TASKBAR",
+          null
+        ],
+        "expected": {
+          "pager": true,
+          "iconman": true
+        },
+        "pager": true,
+        "iconman": true,
+        "miniature": [
+          0,
+          0,
+          107,
+          71
+        ],
+        "iconman_green_samples": 2324
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_SKIP_PAGER",
+          "_NET_WM_STATE_SKIP_TASKBAR"
+        ],
+        "expected": {
+          "pager": false,
+          "iconman": false
+        },
+        "pager": false,
+        "iconman": false,
+        "miniature": [
+          -32768,
+          -32768,
+          107,
+          71
+        ],
+        "iconman_green_samples": 0
+      },
+      {
+        "request": [
+          2,
+          "_NET_WM_STATE_SKIP_TASKBAR",
+          "_NET_WM_STATE_SKIP_PAGER"
+        ],
+        "expected": {
+          "pager": true,
+          "iconman": true
+        },
+        "pager": true,
+        "iconman": true,
+        "miniature": [
+          0,
+          0,
+          107,
+          71
+        ],
+        "iconman_green_samples": 2324
+      }
+    ],
+    "module_titles": [
+      "FvwmPager",
+      "VisibilityEmpty"
+    ],
+    "outcome": "pass"
+  },
+  "before_fullscreen_fix": {
+    "step": "fullscreen off",
+    "axes": "h",
+    "geometry": [
+      0,
+      0,
+      800,
+      124
+    ],
+    "visibility": []
+  },
+  "initial_taskbar_only": true,
+  "skip_visibility": [
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        2,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        2,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "expected": [],
+      "observed": []
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        1,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_TASKBAR",
+        null
+      ],
+      "expected": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ],
+      "observed": [
+        "_NET_WM_STATE_SKIP_PAGER"
+      ]
+    },
+    {
+      "request": [
+        0,
+        "_NET_WM_STATE_SKIP_PAGER",
+        "_NET_WM_STATE_SKIP_TASKBAR"
+      ],
+      "expected": [],
+      "observed": []
+    }
+  ],
+  "skip_style": "passed",
+  "maximize_controls": [
+    {
+      "step": "on 100 0",
+      "axes": "h",
+      "geometry": [
+        0,
+        0,
+        800,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "on 0 100",
+      "axes": "hv",
+      "geometry": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "off",
+      "axes": "",
+      "geometry": [
+        214,
+        0,
+        204,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "on 0 0",
+      "axes": "hv",
+      "geometry": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "off",
+      "axes": "",
+      "geometry": [
+        214,
+        0,
+        204,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "on 100 0",
+      "axes": "h",
+      "geometry": [
+        0,
+        0,
+        800,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "fullscreen on",
+      "axes": "",
+      "geometry": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "fullscreen off",
+      "axes": "h",
+      "geometry": [
+        0,
+        0,
+        800,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "restart",
+      "axes": "h",
+      "geometry": [
+        0,
+        0,
+        800,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    },
+    {
+      "step": "restore",
+      "axes": "",
+      "geometry": [
+        214,
+        0,
+        204,
+        124
+      ],
+      "visibility": [
+        "PAGER"
+      ]
+    }
+  ]
+}

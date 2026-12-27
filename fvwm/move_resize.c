@@ -5507,7 +5507,9 @@ static void unmaximize_fvwm_window(
 	 * window being restored from fullscreen to a non-maximized state.
 	 */
 	apply_decor_change(fw);
-	EWMH_SetWMState(fw, True);
+	/* Leaving fullscreen keeps the client managed. Publish its live
+	 * requests, not the initial hints used when relinquishing it. */
+	EWMH_SetWMState(fw, False);
 	return;
 }
 

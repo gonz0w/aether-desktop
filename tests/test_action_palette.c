@@ -188,7 +188,16 @@ static void test_snapshot_and_guard(void)
 	assert(!action_palette_target(&owners[0], &action, &row, id, &error));
 	assert(strcmp(error, "stale_target") == 0);
 	fw.palette_identity = 1;
+	fw.flags.ewmh_skip_pager = 1;
+	assert(DO_SKIP_PAGER(&fw) && !DO_SKIP_TASKBAR(&fw));
+	assert(!action_palette_target(&owners[0], &action, &row, id, &error));
+	fw.flags.ewmh_skip_pager = 0;
+	fw.flags.ewmh_skip_taskbar = 1;
+	assert(!DO_SKIP_PAGER(&fw) && DO_SKIP_TASKBAR(&fw));
+	assert(!action_palette_target(&owners[0], &action, &row, id, &error));
+	fw.flags.ewmh_skip_taskbar = 0;
 	SET_DO_SKIP_WINDOW_LIST(&fw, 1);
+	assert(DO_SKIP_PAGER(&fw) && DO_SKIP_TASKBAR(&fw));
 	assert(!action_palette_target(&owners[0], &action, &row, id, &error));
 	SET_DO_SKIP_WINDOW_LIST(&fw, 0);
 	SET_SCHEDULED_FOR_DESTROY(&fw, 1);

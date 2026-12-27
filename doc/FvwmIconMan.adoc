@@ -383,6 +383,9 @@ the sort type is set to _weighted_.
   If _true_, then honor the WinListSkip style flag. Otherwise, all
   windows are subject to possible management according to the show and
   dontshow lists.
+  When enabled, this also excludes windows requesting
+  `_NET_WM_STATE_SKIP_TASKBAR`. A request to skip only the pager does
+  not hide a window here.
 +
 The two following options control which windows get handled by which
 managers. A manager can get two lists, one of windows to show, and one

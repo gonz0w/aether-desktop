@@ -6988,6 +6988,12 @@ ignored with an option. Please refer to the man page of the module in
 question for further information. To disable this feature, use the
 default style _WindowListHit_.
 +
+Application requests to skip the pager and taskbar are independent.
+With their skip-list options enabled, *FvwmPager* honors
+`_NET_WM_STATE_SKIP_PAGER` and *FvwmIconMan* honors
+`_NET_WM_STATE_SKIP_TASKBAR`. Explicit _WindowListSkip_ applies to both.
+*WindowList* excludes windows requesting either hint by default.
++
 The styles _CirculateSkip_ and _CirculateHit_ control whether the
 window is considered by conditional commands, for example *Next*,
 _Prev_ or _All_. Windows with _CirculateSkip_, are never selected by

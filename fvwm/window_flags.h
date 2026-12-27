@@ -45,8 +45,14 @@
 	(fw)->flags.common.s.do_circulate_skip_shaded = !!(x)
 #define SETM_DO_SKIP_SHADED_CIRCULATE(fw,x) \
 	(fw)->flag_mask.common.s.do_circulate_skip_shaded = !!(x)
-#define DO_SKIP_WINDOW_LIST(fw) \
+#define HAS_WINDOW_LIST_SKIP_STYLE(fw) \
 	((fw)->flags.common.s.do_window_list_skip)
+#define DO_SKIP_PAGER(fw) \
+	(HAS_WINDOW_LIST_SKIP_STYLE(fw) || (fw)->flags.ewmh_skip_pager)
+#define DO_SKIP_TASKBAR(fw) \
+	(HAS_WINDOW_LIST_SKIP_STYLE(fw) || (fw)->flags.ewmh_skip_taskbar)
+#define DO_SKIP_WINDOW_LIST(fw) \
+	(DO_SKIP_PAGER(fw) || (fw)->flags.ewmh_skip_taskbar)
 #define SET_DO_SKIP_WINDOW_LIST(fw,x) \
 	(fw)->flags.common.s.do_window_list_skip = !!(x)
 #define SETM_DO_SKIP_WINDOW_LIST(fw,x) \

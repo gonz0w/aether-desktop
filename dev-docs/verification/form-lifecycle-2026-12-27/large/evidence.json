@@ -1,0 +1,275 @@
+{
+  "status": "passed acceptance",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "ffae9ed040d5093cfea051193fb0d5cc42ecd3aa707b2bb6c853f97766e93570",
+  "fixture_sha256": "28bca8c08304b7ff21b3049b20c12e8e95699f86081b936b605a670eccc6803b",
+  "font_lifecycle": {
+    "pid": 2483,
+    "mode": "fallback",
+    "mapped": "DejaVuSerif.ttf",
+    "sha256": "a52c2a69dfc93d0b511b98c1019a57eb3d6a62d328bdf1387f00851b02e3a315"
+  },
+  "provider_version": "5.1.19",
+  "provider_binary_sha256": "f55185cbcaa95dd9185837abe895e0f714e3992282d61f3f2ba9452ee028c38c",
+  "ownership": {
+    "launched_pid": 2467,
+    "executable": "/usr/bin/fcitx5",
+    "ready_pid": 2467,
+    "selection": 2097153,
+    "before_stop_pid": 2467,
+    "after_stop_pid": null,
+    "after_stop_selection": 0
+  },
+  "module_exit": {
+    "returncode": 0,
+    "forced_kill": false,
+    "observed_process": "Form",
+    "clean": true,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "form": 0
+  },
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "hide discards pending Hangul"
+    },
+    {
+      "expected": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual": [
+        "abcdefghijklmnopqrstuvwx가",
+        ""
+      ],
+      "actual_hex": [
+        "6162636465666768696a6b6c6d6e6f707172737475767778eab080",
+        ""
+      ],
+      "case": "long prefix and Hangul commit"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "provider loss discards pending Hangul"
+    }
+  ],
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "style": "root (UseOnTheSpot=False)",
+  "font": "xft:DejaVu Sans Mono:pixelsize=28",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "instrumented": false,
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 6291468,
+      "x": 10,
+      "y": 10,
+      "width": 210,
+      "height": 48,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 6291469,
+      "x": 10,
+      "y": 63,
+      "width": 210,
+      "height": 48,
+      "map_state": 2
+    }
+  ],
+  "panel_font": "Sans 22",
+  "preedit_paint": "captured for visual review",
+  "preedit_frames": {
+    "empty": {
+      "sha256": "2f9432dfdef2b1371028a8183aa44b164d12df181c94bb9370bc613ccca7e7fc",
+      "selection": 2097153
+    },
+    "pending": {
+      "sha256": "142c390493b555ebedc4464c967c0cc7f9143af75d64c5271597fdf1fcb1ac47",
+      "selection": 2097153
+    },
+    "committed": {
+      "sha256": "318fe8717906feb2b56704442074917c2394cc4a66769aa54c14f2212fe14501",
+      "selection": 2097153
+    },
+    "revised": {
+      "sha256": "186b4174e904664ce7acbf2516acf5bdb9d92bb3efdfa896397710911c7586a1",
+      "selection": 2097153
+    },
+    "before-restart": {
+      "sha256": "142c390493b555ebedc4464c967c0cc7f9143af75d64c5271597fdf1fcb1ac47",
+      "selection": 2097153
+    },
+    "restarted": {
+      "sha256": "8337bd9b02b7ff0606dc7d2db711b58c648372fc5099ddaa872e3bef88ff054f",
+      "selection": 2097153
+    },
+    "unfocused": {
+      "sha256": "8337bd9b02b7ff0606dc7d2db711b58c648372fc5099ddaa872e3bef88ff054f",
+      "selection": 2097153
+    },
+    "withdrawn": {
+      "sha256": "0e78e1e00e1b64efefcadff280b26c47573f6b85aa1a36b6d7773abfbc2088f9",
+      "selection": 2097153
+    },
+    "scrolled": {
+      "sha256": "4753dcaf65891db64bcf653c637673e4d16cd0bf01698bb503b0d90409b4b6af",
+      "selection": 2097153
+    },
+    "scrolled-commit": {
+      "sha256": "8da3f3d23eeba5b1ea3e0e4c111fc2024a2312494640fbfffd7a98ad2054d5bd",
+      "selection": 2097153
+    },
+    "before-stop": {
+      "sha256": "142c390493b555ebedc4464c967c0cc7f9143af75d64c5271597fdf1fcb1ac47",
+      "selection": 2097153
+    },
+    "stopped": {
+      "sha256": "8337bd9b02b7ff0606dc7d2db711b58c648372fc5099ddaa872e3bef88ff054f",
+      "selection": 0
+    },
+    "fallback": {
+      "sha256": "b3220b7ac03011bdf584ed95f069c5da00686213f29a92014a5a113bdd1db69b",
+      "selection": 0
+    }
+  },
+  "provider_teardown_returncode": 0,
+  "current_case": "provider loss discards pending Hangul"
+}

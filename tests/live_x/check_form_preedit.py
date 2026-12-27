@@ -24,7 +24,18 @@ def read(path):
     return data
 
 
-def check(directory):
+def check_contrast(image, panel):
+    # Exclude Classic UI's five-pixel text margin and the insertion caret.
+    left, top, right, bottom = panel
+    require(right - left > 11 and bottom - top > 10, 'empty panel interior')
+    interior = image.crop((left + 5, top + 5, right - 6, bottom - 5))
+    colors = interior.getcolors(800 * 600)
+    require(max(colors)[1] == (0, 0, 0) and
+            any(rgb == (255, 255, 255) for _, rgb in colors),
+            'missing black background or white glyph interior')
+
+
+def check(directory, lifecycle=False):
     record = json.loads(read(directory / 'evidence.json'))
     owner = record['ownership']
     require(record['status'] == 'passed acceptance' and
@@ -57,6 +68,17 @@ def check(directory):
     pending = frame('pending')
     panel = ImageChops.difference(pending, reset).getbbox()
     require(panel and panel[1] >= extent[3], 'pending text missing or inline')
+    if lifecycle:
+        font = record['font_lifecycle']
+        if directory.name == 'normal':
+            require(font['mode'] == 'remove' and
+                    font['mapped'] == 'DejaVuSansMono.ttf' and
+                    font['after_unlink'] == 'DejaVuSerif.ttf', 'live removal')
+        else:
+            require(font['mode'] == 'fallback' and
+                    font['mapped'] == 'DejaVuSerif.ttf', 'fresh fallback')
+        for image in (pending, frame('revised')):
+            check_contrast(image, panel)
     for name in ('unfocused', 'stopped'):
         require(not ImageChops.difference(reset, frame(name)).getbbox(), name)
     for name in ('before-restart', 'before-stop'):
@@ -88,8 +110,10 @@ def check(directory):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', type=Path)
+    parser.add_argument('--lifecycle', action='store_true',
+        help='require private font lifecycle and black/white preedit contrast')
     args = parser.parse_args()
-    normal = check(args.directory / 'normal')
-    large = check(args.directory / 'large')
+    normal = check(args.directory / 'normal', args.lifecycle)
+    large = check(args.directory / 'large', args.lifecycle)
     require(large[1] > normal[1], 'panel did not grow')
     print(f'Panel extents {normal} and {large}. Inspect glyphs separately.')

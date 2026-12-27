@@ -1,0 +1,300 @@
+{
+  "status": "failed",
+  "target_sha256": "57fbcd4931547ba01eba2a0386d01e300e66f9f8d0620f507fb55ede98122e38",
+  "driver_sha256": "5b53eaacd3bc3b2c6c70fc7018f38758b3f2ec2042d7ade23569572ec06841fe",
+  "provider_version": "5.1.7",
+  "provider_binary_sha256": "f996e3af8c6300acae678fc43de638cc60666f5bd0433281a40c22112dbdf1c2",
+  "ownership": {
+    "launched_pid": 772,
+    "executable": "/usr/bin/fcitx5",
+    "ready_pid": 772,
+    "selection": 2097153
+  },
+  "module_exit": {
+    "returncode": -9,
+    "forced_kill": true,
+    "observed_process": "Form",
+    "clean": false,
+    "target_exit": "directly observed",
+    "intentional_proxy_sigterm": false
+  },
+  "process_status_after_cleanup": {
+    "Xvfb": 0,
+    "ime-bus": 0,
+    "fcitx": 0,
+    "xrecord": 0,
+    "form": -9
+  },
+  "observations": [
+    {
+      "expected": [
+        "a",
+        ""
+      ],
+      "actual": [
+        "a",
+        ""
+      ],
+      "actual_hex": [
+        "61",
+        ""
+      ],
+      "case": "ASCII control"
+    },
+    {
+      "expected": [
+        "가",
+        ""
+      ],
+      "actual": [
+        "가",
+        ""
+      ],
+      "actual_hex": [
+        "eab080",
+        ""
+      ],
+      "case": "Hangul Return commit"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after Tab owner transition"
+    },
+    {
+      "expected": [
+        "",
+        "가"
+      ],
+      "actual": [
+        "",
+        "가"
+      ],
+      "actual_hex": [
+        "",
+        "eab080"
+      ],
+      "case": "Hangul after pointer owner transition"
+    },
+    {
+      "expected": [
+        "ㄱ",
+        ""
+      ],
+      "actual": [
+        "ㄱ",
+        ""
+      ],
+      "actual_hex": [
+        "e384b1",
+        ""
+      ],
+      "case": "Backspace edits pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "restart discards pending Hangul"
+    },
+    {
+      "expected": [
+        "z",
+        ""
+      ],
+      "actual": [
+        "z",
+        ""
+      ],
+      "actual_hex": [
+        "7a",
+        ""
+      ],
+      "case": "focus loss discards pending Hangul"
+    }
+  ],
+  "locale": "C.UTF-8",
+  "input_method": "@im=fcitx",
+  "style": "root (UseOnTheSpot=False)",
+  "font": "xft:DejaVu Sans:pixelsize=16",
+  "key_cadence_seconds": 0.15,
+  "observer_settle_seconds": 0.25,
+  "timing_assumption": "human cadence permits asynchronous IM delivery; settling is not a protocol completion barrier",
+  "instrumented": true,
+  "input_controls": [
+    {
+      "name": "first",
+      "window": 10485772,
+      "x": 10,
+      "y": 10,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    },
+    {
+      "name": "second",
+      "window": 10485773,
+      "x": 10,
+      "y": 49,
+      "width": 126,
+      "height": 34,
+      "map_state": 2
+    }
+  ],
+  "preedit_paint": "not verified",
+  "current_case": "hide discards pending Hangul",
+  "error": "HarnessError: deadline expired while waiting for hidden target",
+  "record_helper_sha256": "cbbfd93e175cb596042aa84507e2ae51fd70eefa4ddde31bca95a70b9fefc5ab",
+  "record_log": {
+    "present": true,
+    "bytes": 377958,
+    "limit_bytes": 16777216,
+    "observer_returncode": 0,
+    "complete_end_of_data": true
+  },
+  "failure_monotonic": 905117.260466378,
+  "trace_sha256": "5ac6ffb9eebf945d3d0cc48e4fa9f37ce9b95584c1021850e311a5ca23c962ca",
+  "trace_tail": [
+    {
+      "seq": 1286,
+      "event": "record",
+      "direction": "from_client",
+      "category": 1,
+      "id_base": 10485760,
+      "client_swapped": false,
+      "server_time": 905114257,
+      "client_seq": 1454,
+      "monotonic_ns": 905114258739293,
+      "bytes": 44,
+      "rawhex": "19000b00040020000000000021080000040020003e0100004000010001000100000000000000000000000000"
+    },
+    {
+      "seq": 1287,
+      "event": "record",
+      "direction": "from_server",
+      "category": 0,
+      "id_base": 2097152,
+      "client_swapped": false,
+      "server_time": 905114257,
+      "client_seq": 2912,
+      "monotonic_ns": 905114258778377,
+      "bytes": 32,
+      "rawhex": "a108600b040020003e0100004000010001000100000000000000000000000000"
+    },
+    {
+      "seq": 1288,
+      "event": "record",
+      "direction": "from_client",
+      "category": 1,
+      "id_base": 2097152,
+      "client_swapped": false,
+      "server_time": 905114257,
+      "client_seq": 2913,
+      "monotonic_ns": 905114259017793,
+      "bytes": 44,
+      "rawhex": "19000b000900a00000000000210800000900a0003e0100004100020001000100000000000000000000000000"
+    },
+    {
+      "seq": 1289,
+      "event": "record",
+      "direction": "from_server",
+      "category": 0,
+      "id_base": 10485760,
+      "client_swapped": false,
+      "server_time": 905114257,
+      "client_seq": 1454,
+      "monotonic_ns": 905114259023918,
+      "bytes": 32,
+      "rawhex": "a108ae050900a0003e0100004100020001000100000000000000000000000000"
+    },
+    {
+      "seq": 1290,
+      "event": "record",
+      "direction": "from_client",
+      "category": 1,
+      "id_base": 10485760,
+      "client_swapped": false,
+      "server_time": 905114258,
+      "client_seq": 1455,
+      "monotonic_ns": 905114259102752,
+      "bytes": 44,
+      "rawhex": "19000b00040020000000000021080000040020003e0100003800020001000100020004000000000000000000"
+    },
+    {
+      "seq": 1291,
+      "event": "record",
+      "direction": "from_server",
+      "category": 0,
+      "id_base": 2097152,
+      "client_swapped": false,
+      "server_time": 905114258,
+      "client_seq": 2914,
+      "monotonic_ns": 905114259109502,
+      "bytes": 32,
+      "rawhex": "a108620b040020003e0100003800020001000100020004000000000000000000"
+    },
+    {
+      "seq": 1292,
+      "event": "record",
+      "direction": "from_server",
+      "category": 0,
+      "id_base": 2097152,
+      "client_swapped": false,
+      "server_time": 905118277,
+      "client_seq": 2917,
+      "monotonic_ns": 905118278368712,
+      "bytes": 32,
+      "rawhex": "1100650b0900a0000900a0000000000000000000000000000000000000000000"
+    },
+    {
+      "seq": 1293,
+      "event": "record",
+      "direction": "from_client",
+      "category": 1,
+      "id_base": 2097152,
+      "client_swapped": false,
+      "server_time": 905118277,
+      "client_seq": 2918,
+      "monotonic_ns": 905118278478295,
+      "bytes": 44,
+      "rawhex": "19000b000900a00000000000210800000900a0003e0100003900040001000100080000000400040003000000"
+    },
+    {
+      "seq": 1294,
+      "event": "record",
+      "direction": "control",
+      "category": 5,
+      "id_base": 0,
+      "client_swapped": false,
+      "server_time": 905118277,
+      "client_seq": 0,
+      "monotonic_ns": 905118278675337,
+      "bytes": 0,
+      "rawhex": ""
+    },
+    {
+      "event": "complete",
+      "end_of_data": true,
+      "monotonic_ns": 905118278699462
+    }
+  ]
+}

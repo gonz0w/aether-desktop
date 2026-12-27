@@ -177,6 +177,58 @@ def send_request(client, window, name, atom, values, fmt=32):
     assert x.XSendEvent(d, client.root, 0, (1 << 19) | (1 << 20), C.byref(event))
 
 
+def check_desktops(client, witness, atom, prop, core, evidence):
+    root, target = client.root, client.window
+    frame = client.frame()
+    x0, y0, _, _ = client.geometry(frame)
+    _, _, width, height = client.geometry(root)
+    geometry = '_NET_DESKTOP_GEOMETRY'
+    viewport = '_NET_DESKTOP_VIEWPORT'
+    count = '_NET_NUMBER_OF_DESKTOPS'
+    current = '_NET_CURRENT_DESKTOP'
+    desk = '_NET_WM_DESKTOP'
+    rows = evidence['desktop_requests'] = []
+    skip = atom('_NET_WM_STATE_SKIP_TASKBAR')
+
+    def skipped():
+        return skip in (prop(witness, '_NET_WM_STATE', 'ATOM', 32,
+            optional=True) or [])
+
+    def request(name, values, expected, fmt=32):
+        window = target if name == desk else root
+        enabled = not skipped()
+        send_request(client, window, name, atom, values + [0]*(5-len(values)), fmt)
+        send_request(client, witness, '_NET_WM_STATE', atom,
+            [int(enabled), skip, 0, 1, 0])
+        client.x.XSync(client.display, 0)
+        wait_for_predicate('ordered desktop witness', lambda:
+            skipped() == enabled, time.monotonic()+5, process=core)
+        actual = [v & 0xffffffff for v in prop(window, name, 'CARDINAL', 32)]
+        row = dict(name=name, values=values, format=fmt, expected=expected,
+            actual=actual, position=client.geometry(frame)[:2])
+        rows.append(row)
+        assert actual == expected, row
+        return row['position']
+
+    initial = skipped()
+    request(geometry, [width*2, height], [width*2, height])
+    assert request(viewport, [width, 0], [width, 0]) == (x0-width, y0)
+    for fmt in (8, 16):
+        assert request(viewport, [0, 0], [width, 0], fmt) == (x0-width, y0)
+    assert request(viewport, [0, 0], [0, 0]) == (x0, y0)
+    request(geometry, [width, height], [width, height])
+    request(count, [2], [2])
+    request(current, [1], [1])
+    request(current, [0], [0])
+    request(desk, [1, 2], [1])
+    request(desk, [0, 2], [0])
+    for sticky in (-1, -2):
+        request(desk, [sticky, 2], [0xffffffff])
+        request(desk, [0, 2], [0])
+    request(count, [1], [1])
+    assert skipped() == initial
+
+
 def check_close(client, witness, atom, prop, connection, core, evidence):
     x, d = client.x, client.display
     x.XCheckTypedWindowEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
@@ -686,6 +738,7 @@ def run(options):
             assert atom('_NET_WM_STATE_MODAL') in initial
             evidence['initial_group_modal'] = True
             evidence['initial_taskbar_only'] = True
+            check_desktops(client, windows[1], atom, property_value, core, evidence)
             check_close(client, windows[1], atom, property_value, connection,
                 core, evidence)
             check_allowed_actions(windows[1], connection, atom_name,

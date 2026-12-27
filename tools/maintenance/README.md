@@ -130,9 +130,11 @@ the legacy entry point remains available and other migrations can proceed.
 macro grammar. Unknown constructs fail rather than producing partial public
 metadata. It checks exact named extended-mask coverage and preserves public
 exports and POD through the checked templates in `metadata/`. The committed
-Constants.pm and Commands.pm are the normal build/install inputs. The two old
-developer entry points now delegate to this generator and require `--output`;
-they do not overwrite runtime metadata. PERL-PROTO-01 owns native packet decoder
+Constants.pm and Commands.pm are the normal build/install inputs. Run
+`make test-metadata` after changing the command table, module constants or
+version. Compare both generated modules with the committed files at epoch
+zero. Review any differences before updating the committed files. Only the
+syntax check needs Perl. PERL-PROTO-01 owns native packet decoder
 qualification. JSON companions provide the same values for future Go/Lua users.
 Use an explicit reproducible epoch for command metadata. `parsers` requires an
 exact declared tool-version pair and records it with outputs. The legacy pair
@@ -205,7 +207,7 @@ Recorded adoption checks and limitations are in the
 | --- | --- | --- |
 | `build` | Adopted `build.py` with legacy options | Original wrapper profiles pass; the [Prompt checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) adds native offline AMD64 Go/Meson evidence using an isolated SDK. Release/toolchain coverage remains separate |
 | Manual section extractor | Adopted `docs.py` / `manuals.json`; retired the test-only shell predecessor | All three source sections matched before removal. Independent fixtures cover nested markers, boundaries and invalid input. Historical rendering evidence remains accepted. Public website migration stays with DOCS-01 |
-| `create-constants`, `create-commands` | `generate.py metadata` | Locally adopted with PERL-PROTO-01; native values/decoders/dispatch, exports/POD, deterministic inputs and installed consumers pass six targets. See the [current checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) |
+| Retired developer wrappers for constants and commands | `generate.py metadata` | Locally adopted with PERL-PROTO-01; native values/decoders/dispatch, exports/POD, deterministic inputs and installed consumers pass six targets. See the [current checkpoint](../../dev-docs/verification/VERIFICATION-2026-10-11-PROMPT-METADATA.md) |
 | `fvwmscript-syntax.sh` | Portable wrapper for `generate.py parsers` | GEN-01 locally qualified: eight standard compiler profiles, staged identities, four default BSD servers and scoped feature/sanitizer checks |
 | Retired `po/fvwmpo.sh` and unused GMO binaries | Adopted `translations.py`; Meson builds PO catalogs | Six standard whole-source profiles plus two Linux ARM64 feature profiles, exact installs,138-key parity, deterministic committed-fixture export and reference checks pass |
 | `dist-tarball.sh` | `source.py archive` | Clean reviewed snapshot, source-release layout/build/install and license checks; Meson dist adoption |

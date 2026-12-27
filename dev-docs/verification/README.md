@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Two Slate terminals on Aether](SLATE-AETHER-2026-12-27.md) shows the installed development session, focus change, independent input and serial return.
+
 - [R1 protocol evidence](R1-PROTOCOLS-2026-12-27.md) maps 40 requirements and checks live X11 publication.
 
 - [Visible Slate decorations](SLATE-DECORATIONS-2026-12-27.md) covers focus, overrides and terminal controls on Linux.

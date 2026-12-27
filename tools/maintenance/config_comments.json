@@ -81,7 +81,7 @@
     },
     {
       "path": "default-config/desktop.fvwm",
-      "sha256": "815ecc2b16b3371880bd472a13aa4fe0f694a24c4b4b134770e2e94336d98bac",
+      "sha256": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
       "comments": [
         {
           "id": "desktop.layout",
@@ -115,67 +115,67 @@
         },
         {
           "id": "panel.topology",
-          "line": 71,
+          "line": 72,
           "sha256": "f72bc9602834352b50d5ff2fa5fc979c646917352d4ef2bfa16a5fcd1afaa68b",
           "text": "Rebuild the bar on topology changes, without restarting application windows."
         },
         {
           "id": "panel.assignment",
-          "line": 72,
+          "line": 73,
           "sha256": "a7e04950bfdf720c2e046e917e2255f5abe77cc2c826cd160a03d1e38a635dd1",
           "text": "The explicit assignment follows its monitor while active, otherwise the"
         },
         {
           "id": "panel.primary",
-          "line": 73,
+          "line": 74,
           "sha256": "89c481ea91ca69e5e554fc31fff4c427e09f204ffff73ee926b432efc92c4bda",
           "text": "primary reserves the top edge."
         },
         {
           "id": "panel.translation",
-          "line": 97,
+          "line": 98,
           "sha256": "420a4b3e7ca1d0e6bd026d977c259941d9392ead32e25c772dee37dbc9c2e156",
           "text": "Four dollars defer label lookup through function and module expansion."
         },
         {
           "id": "forms.palette",
-          "line": 119,
+          "line": 120,
           "sha256": "120b1d8d94f13e0f977bf893173397462b2c9e60126ed782ac32458a4fd23210",
           "text": "Forms share the desktop palette. They never grab the X server."
         },
         {
           "id": "forms.translation",
-          "line": 120,
+          "line": 121,
           "sha256": "d2ff248947f8a99e298e9abcab589e3d3742c8832c7e03c2cf96f55b19dfaa05",
           "text": "Two dollars defer label lookup to module configuration storage."
         },
         {
           "id": "menu.bootstrap",
-          "line": 148,
+          "line": 149,
           "sha256": "4543e050f4ab42e484c85812230f34320d29cb3d10d55d7314a0364144222fe6",
           "text": "Bootstrap menus remain usable before background discovery finishes."
         },
         {
           "id": "bindings.launcher",
-          "line": 190,
+          "line": 191,
           "sha256": "3704ae6d112966eb585431ef7772b004e17fc29e3b23dbd0f4b32a4bd69241df",
           "text": "Super+Space: launcher; Super+Enter: terminal; Super+D: files; Super+P: run."
         },
         {
           "id": "bindings.workspaces",
-          "line": 191,
+          "line": 192,
           "sha256": "0979e3d1551742cc7b8097d365a010758b2bb76a181b7729830f18ab2548698b",
           "text": "Ctrl+F1..F4 and Super+1..4 switch workspaces; Alt+Tab selects a window."
         },
         {
           "id": "desktop.wallpaper",
-          "line": 230,
+          "line": 231,
           "sha256": "3983123dedc0780d8a899ddd72998afb1540a9a35a46afd9ad32b2c567cfe174",
           "text": "Export a retained wallpaper pixmap for compositor-free tinted transparency."
         },
         {
           "id": "desktop.monitor-events",
-          "line": 242,
+          "line": 243,
           "sha256": "5da44f3553fbcc923ba300747ec814c6f8c6d69733546332d1b2dd1117a51cde",
           "text": "Monitor events have no window ID; use separate event module instances."
         }

@@ -19,6 +19,11 @@ Track newer guest evidence separately from this pinned handoff.
 
 ## Execution order
 
+**December 27 follow-up.** [The R1 cleanup checkpoint](#r1-offline-source-and-tool-retirement)
+resolves the archive blocker for #14 and #40 with #53. Continue #52
+on its existing installed pins. Keep #11, #13 and #226 with their actual
+candidate qualification and carry shared repairs with affected callers.
+
 **December 27, 2026 — R1 cleanup and installed session.** Cam advanced
 [maintenance tooling and predecessor retirement](decisions/RELEASE-PLAN-2026-10-26.md#r1-development-and-test-cleanup)
 alongside #52. Start with [the local checks](#r1-local-checks-and-manual-extraction),
@@ -88,6 +93,51 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## R1 offline source and tool retirement
+
+Cam selected [#53](https://github.com/gonz0w/aether-desktop/issues/53)
+to unblock #14 and #40. Desktop lead on `codex/53-offline-source` from
+`c6d55c1f6`. Use the source candidate's exclusions in Meson as well.
+Keep repository guidance in Git and the verification archive. Retain
+licenses, build inputs, user files and the #52 installed pins.
+
+Require an actual Meson dist comparison, repeatable source archives,
+offline setup, build, focused test and private install for minimal,
+desktop and desktop plus Lucide icons, and a separate x86_64 Aether
+#52 process pair build. Compare generated inputs, modes and package
+plans. Verify host versus target, tool and license records, local gates
+and separate review. No guest, publication, OS edits or release acceptance.
+Lead owns /private/tmp/r1-53 (6 GiB, 675 GiB free) and one isolated
+offline Linux container at a time (2 CPUs, 3 GiB RAM, 8 GiB output,
+1.7 TiB free). Retain compact evidence and failures through handoff.
+Discard successful container scratch. Allow 20 minutes per profile,
+one explained correction per failure, stop on unexplained repetition.
+Preserve all other worktrees, caches and lab inputs.
+
+**Linux follow-up.** The desktop and Lucide configurations produced
+identical config.h and 24 differing C images. Compare just these two
+profiles once with the #182 build path map and unchanged inputs under
+the same limits. Capture package notice identities in that container.
+Retain the initial comparison. No extra matrix.
+
+**Maintenance checkpoint.** At the fourth related PR the retained
+host maintenance run found five unavailable Xlib/intl cases and one
+stale generator input. Run the affected Xlib and NLS suites in the
+same offline Linux image. #593 moved 11 approved comments by one line.
+Refresh only their locations and the source digest after byte checks.
+Repeat source and Meson archive comparison and verify the only content
+delta from the tested tree. Keep the compiled results for unchanged
+inputs. No new product settings or translations.
+
+**Complete on merge.** The [reproduction record](verification/R1-OFFLINE-2026-12-27.md)
+and [receipts](verification/R1-OFFLINE-2026-12-27.json) close the finite
+#53, #14 and #40 contracts. Two normalized archives matched and Meson
+matched all 3,276 files. Both Aether programs reproduced byte for byte.
+All three Linux profiles passed setup, build, focused tests and staging.
+Mapping build paths reconciled all 111 shared desktop files. The corrected
+Go catalog and comment manifest passed their regressions. Keep the
+original failed runs in the report. No installed image or release claim.
+
 ## R1 source archive comparison
 
 [PR #630](https://github.com/gonz0w/aether-desktop/pull/630) merged at
@@ -118,12 +168,10 @@ Modes, uid/gid and times were normalized. The extracted tree and checkout
 produced identical `aether_package.py plan` output (SHA-256
 `fcf353eadc8540be40ff56a5e23c673cd833ea8c484a58882ebff6e0af5a5bdf`).
 
-**Blocked on distribution parity.** Applying the current dist script's
+**Original blocker, resolved above.** Applying the former dist script's
 exclusion list to tracked files leaves six additional files, AGENTS.md
 and five .codex agent definitions. This is a source comparison only.
-Keep the existing script. Under #53 select the intended membership and
-qualify the actual offline configure, build, test, licenses and staged
-install before switching distribution defaults. No change to #52 pins.
+The replacement waited for #53 membership and offline build checks. No change to #52 pins.
 Continue installed work independently.
 
 ## R1 metadata tooling
@@ -165,7 +213,7 @@ affected component only.
 | --- | --- |
 | #14 adopted tools | Keep Meson and the Python build, manual, metadata, parser and catalog helpers. Preserve the [prior tool results](../tools/maintenance/README.md#migration-crosswalk) and accepted Go utility ports. Python tooling migration stays with #55 and installed Perl retirement with #42. |
 | #40 qualified removals | Manual splitter and both metadata wrappers only. Keep the website helper under #43 and the version and configuration helpers in service. No changes to historical files, licenses or user data. |
-| #14 and #40 remaining boundary | The Meson distribution script is live. Its file list differs from source.py, including AGENTS.md and .codex. Keep both until #53 proves the selected archive layout, licenses, offline builds and staged installs. No release default change here. |
+| #14 and #40 distribution boundary | [#53 resolved the six-file difference](#r1-offline-source-and-tool-retirement). |
 
 ## R1 local checks and manual extraction
 
@@ -216,8 +264,7 @@ bytes). Only tests called it. Meson uses the Python extractor for uninstalled
 intermediates. Four focused checks passed including malformed input.
 The [migration crosswalk](../tools/maintenance/README.md#migration-crosswalk)
 retains the earlier adoption results. The [next batch](#r1-metadata-tooling) checks metadata predecessors
-against the installed exports and distribution references. Retain the
-active dist script pending #53 archive parity. Neither parent is closed.
+against the installed exports and distribution references. The [subsequent distribution check](#r1-offline-source-and-tool-retirement) completes both parents.
 
 ## PORT-01 — Slate startup selection
 
@@ -4332,7 +4379,7 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | LIB-07 | P1 / in progress | Actual XPM/X11/font/server packages, binary paths and advisory candidates are recorded. Ubuntu XPM backport is confirmed; Debian fixed XPM is qualified in a private authenticated package profile; its older system package is unchanged. FreeBSD server/font upstream baselines are current for reviewed July fixes; XPM is absent in this profile. All signed OpenBSD snapshot updates are applied and rebooted; both full/default-X revalidation profiles pass. OpenBSD XPM libraries match signed release sets and their signed source contains the vendor fix. Ubuntu server and broader transitive qualification remain open. A retained OpenBSD AMD64 lab guest has two pre-client VESA/DDC startup faults; unchanged client/Script controls pass, cause unestablished. The four-story [startup diagnostic/comparison checkpoint](verification/VERIFICATION-2026-10-14-BSD-X-STARTUP.md) is locally qualified with retained/fresh authenticated controls and unchanged installed clients. Child [#93](https://github.com/gonz0w/aether-desktop/issues/93) is closed as not planned/superseded on 2026-10-25: its unreproduced cause/repair investigation concerns out-of-scope OpenBSD 7.9. Preserve original failures and unfulfilled root-cause criteria; no fix is claimed. Current 8.0 baseline and future supported releases retain their own qualification; separately owned patched-image results remain accepted. [Audit](DEPENDENCY-AUDIT-2026-10-05.md). |
 | LIB-01 | P1 / reviewed import and encoding locally qualified | Reviewed pinned cJSON 1.7.19 retains its MIT notice and public ABI. Ordinary output parity passes on six targets; downstream numeric fixes cover finite-max decimal overflow and NaN integer cache. User-approved per-byte U+FFFD conversion applies only to JSON keys/strings; valid UTF-8 and stored/native bytes remain unchanged. Checked expansion/offset arithmetic, allocation failure and strict real-MFL tests pass, plus Linux GCC/Clang/leak-enabled sanitizer and early BSD ARM64 policy checks. Exact 1282-file combined checkpoint passes 1056 standard entries/eight profiles, 120 staged identities, 40 default BSD X drivers, optional 137/117 and sixteen scoped sanitizers; all seven archives validate hashes/modes and EOF. Native release qualification remains open; no version-only security verdict or whole-checkout claim. [Report](verification/VERIFICATION-2026-10-07-JSON-BOUNDARY.md), [decision](decisions/JSON-UTF8-BOUNDARY-PROPOSAL.md). LIB-06 replacement evaluation remains separate. |
 | LIB-03 | Current dependency/compiler checkpoint locally qualified and merged | User-approved patched optional compiler policy is implemented, with six native Go 1.27.2 SDKs and a real Go 1.26.9 minimum check. Used pins/426 retained third-party payload files remain unchanged after unused Logrus removal; native package/symbol scans have only three unimported module-level observations. Offline builds, registered/installed/nested-X/default-BSD-X and Linux race checks pass in their recorded scope. Fixed SDK preparation replaces the retired OpenBSD Go package pin. Ongoing patch maintenance and release/native-CPU/physical qualification remain distinct. [Report](verification/VERIFICATION-2026-10-14-GO-BASELINE.md); unrelated VESA startup reliability is LIB-07 #93. |
-| MAINT-02 | P1 / [R1 validation](#r1-source-archive-comparison) | Compatible build wrapper, shared Meson/manual tooling and modern GEN-01 parser/runtime and I18N-01 translation maintenance adopted, with BSD ports gettext discovery fixed. The tooling report records actual profiles, installs, documentation comparisons, source/mode provenance and historical Go gaps and separate native CI/release limits; the Prompt checkpoint now qualifies isolated native AMD64 Go/Meson builds. Public website migration is deferred to DOCS-01 and is not a maintenance blocker. Checked metadata is locally adopted with PERL-PROTO-01; source inventory/archive candidate memory and provenance are locally qualified in child #84/#85 ([report](verification/VERIFICATION-2026-10-13-SOURCE-TOOLS.md)); build reuse and consolidated PR cadence are locally qualified in child #87 ([report](verification/VERIFICATION-2026-10-13-BUILD-EFFICIENCY.md)); published referenced developer docs/evidence and current file-link checks are locally qualified in child #89 ([report](verification/VERIFICATION-2026-10-13-DOCUMENTATION-EVIDENCE.md)); source archive workflow adoption retains its separate release gates; see the R1 disposition above for utility ports and predecessor removal. The [preparation/evidence checkpoint](verification/VERIFICATION-2026-10-21-BSD-PREPARATION.md) passes affected native qualification; broader scope remains open. |
+| MAINT-02 | P1 / complete on merge | #14 adopts the shared archive policy and retains verified build, manual, generator and Go migrations. [Evidence](verification/R1-OFFLINE-2026-12-27.md). |
 | DATA-01 | P1 / in progress | Typed, capped EWMH acquisition and complete fixed records implemented. Motif/Open Look records and ICCCM MULTIPLE pairs validated before indexing, with native and real-X coverage. Legacy names/class/command/session strings, protocols and colormap lists are now capped; startup WM_STATE and root restart markers are validated. Standard text encodings, empty command arguments and Corel protocol types remain supported. Module selection/text readers now validate complete bounded properties; timed private selection requests isolate late replies, and root cut-buffer/title/pixmap replies have explicit ownership. The tree-query ownership follow-up now fixes stale failure output and parent-mismatch child-list leaks, with focused Linux/BSD ARM64/leak-enabled sanitizer coverage and the accepted 2026-10-07 combined Linux/BSD/default-X/optional/sanitizer checkpoint. [Report](verification/VERIFICATION-2026-10-06-TREE-QUERY.md). Active ancestor/pointer/frame bounds are qualified in PR131; the [visual-startup checkpoint](verification/VERIFICATION-2026-10-20-VISUAL-STARTUP.md) qualifies inherited ID admission, visual reply ownership and initial-color refusal. Swallow-proxy registration, pending-peer retention and property replies are qualified in the session-ownership checkpoint. Remaining: broader tree-walk inventory, icon acquisition/decoder stress and module interpreter value handling. Shared string copies are qualified in [PR #138](https://github.com/gonz0w/aether-desktop/pull/138); [report](verification/VERIFICATION-2026-10-21-STRING-COPIES.md). Broader owner scope stays open. |
 | IMAGE-01 | P1 / asynchronous core activation locally qualified; wider audit open | Regular bounded primary inputs, finite compressed-XPM transport and isolated SVG rendering retain approved limits. Normal startup now enables asynchronous completion and acknowledged immutable owners for colorsets/effects, decor, menus, icons, cursors and XOR tiles. Eight compiler profiles pass 908 entries, 120 staged identities and 52 default-BSD-X driver invocations; optional/scoped sanitizer coverage and all 1261 source identities are recorded. Wider decoder CPU/storage/permissions isolation and mixed-monitor/physical/release-CI checks remain open. [Activation report](verification/VERIFICATION-2026-10-06-IMAGE-ACTIVATION.md). |
 | FD-01 | P1 / partially implemented | Core module pipes get close-on-exec before fork; child keeps only protocol endpoints; failed exec uses _exit. Read/PipeRead streams fail closed on flag setup. MFL locks reject unsafe files, retain one inode across restart, and direct signals exit libevent. Native lifecycle and default-X restart tests pass. ICE listeners, accepted connections, authentication streams and core session connections now get checked close-on-exec before use. Literal iceauth argv removes shell interpretation of save-directory paths. Disconnect callbacks no longer leave freed watch/pending nodes; authenticated registration, early disconnect, shutdown and cleanup pass real-X tests. Six injected pipe/flag/stat failures now verify closed descriptors, reset outputs and preserved errors; the module selection helper also passes above the select descriptor ceiling. Native startup now validates decimal endpoints, applies checked close-on-exec and preserves borrowed ownership on failure; five legacy native modules adopt the shared parser. Listen-only incoming -1 remains supported. Four injected parser flag failures, high descriptors where permitted, fork/exec and actual Script subprocess checks pass. Module fork refusal cleanup, finite single-query descriptor width and ICE/session range admission plus watched-record cleanup are locally qualified in schema/descriptor checkpoints. Auto poll readiness is locally qualified in consumer1361. Ident poll/payload admission and Pager poll/configuration progression are locally qualified in popup1363; IconMan/Buttons/Script readiness and Script placeholder ownership are locally qualified in readiness1366; Form poll/timer/draw ownership is locally qualified in module-ui1370. Core Exec and session authentication/publication constructor failures are now locally qualified in the process-startup checkpoint. Swallow-proxy registration/refusal and pending-close ownership are qualified in the session-ownership checkpoint. Remaining: other actual helper/session/subprocess constructor failures, forced high live admission, wider readiness owners, Perl and broader descriptor ownership. Shared module logging descriptor remains intentional. [Follow-up](verification/VERIFICATION-2026-10-04-SCRIPT-BOUNDS.md). Stream construction/continuation and diagnostic adoption/failure contracts are locally qualified in PR141; remaining broad audit and descriptor-provenance review stay with #7/#15/#34. Original finite #36 is complete; see [M5 reconciliation](verification/VERIFICATION-2026-10-25-M5-WAIT-OWNERSHIP.md). [Stream report](verification/VERIFICATION-2026-10-21-STREAM-OWNERSHIP.md). |
@@ -4370,9 +4417,9 @@ COMPAT-01, not evidence supplied by the local QEMU checkpoint.
 | PORT-01 | P2 / In progress | [#52 package inventory](#port-01--first-aether-package-inventory) freezes the offline x86_64 Aether package manifest, checks installed files, dependencies, licenses and upgrade behavior and supplies [OS #246](https://github.com/gonz0w/Aether/issues/246). |
 | I18N-01 | P2 / maintenance locally adopted; broader UI coverage remains | Shared LINGUAS discovery, complete candidate publication, four approved Language-header corrections and honest NLS dependency/catalog selection pass the whole-source2663 checkpoint:1743 entries/six standard plus two feature profiles,120 staged code identities,77 catalogs,30 native NLS fixtures,30 retained translation units and138-key extraction parity per target. Twelve final source/install/metadata archives validate; deterministic clean-fixture export and reference checks pass. Ten unused GMO binaries and the old shell helper are retired with exact backup. New UI coverage/font/input and language polish retain their owners; native release CI/public release remain separate. [Adoption report](verification/VERIFICATION-2026-10-11-I18N-ADOPTION.md), [original maintenance](verification/VERIFICATION-2026-10-08-I18N-MAINTENANCE.md), [AMD64 focused evidence](verification/VERIFICATION-2026-10-11-I18N-AMD64.md). |
 | I18N-02 | P2 / late polish scope requested; implementation queued | After the existing program, complete reviewed UI, man/derived HTML and shipped config-comment coverage for ar/da/de/es/fr/ka/ru/sv_SE/uk/zh_CN/zh_TW. Preserve command/config syntax and user files; qualify RTL/font/input, layout, locale lookup/fallback and six-target/offline installs. Evaluate Git-owned PO, Weblate/AI drafts with language review and AsciiDoc extraction; dependencies/services remain proposed. Coordinate I18N-01/DOCS-01/TEXT-01/TOOLING-GO-01; no new existing release prerequisite. See [scope](decisions/LOCALIZATION-POLISH-2026-10-08.md). |
-| REPRO-01 | P2 / queued | Pin refreshable development/container/Nix and generator environments while retaining platform-native package and offline builds. See cleanup roadmap. |
+| REPRO-01 | P2 / complete on merge | #53 records source, tool and package identities, offline profiles and the Aether process pair. [Evidence](verification/R1-OFFLINE-2026-12-27.md). |
 | DOCS-01 | P2 / man quality queued; website design deferred | Prioritize accurate OS-installed man pages, command/module coverage, examples, references, roff rendering/lint and staged package inclusion. Keep one reviewed AsciiDoc source and lightweight optional static HTML; no JavaScript/site framework or mandatory HTML install. Preserve runtime/configuration contracts; ASD-STE100 claims require explicit rule/dictionary review. Developer-doc migration is complete and does not claim a manual rewrite or fresh man render. Website visual design and public-helper compatibility adoption remain separate. See [policy](DOCUMENTATION.md) and [brief](decisions/WEBSITE-MANUALS-BRIEF.md). |
-| ARCHIVE-01 | P2 / [R1 validation](#r1-source-archive-comparison) | Retired planning/upstream notes and dated reports are now relocated with hashes and repaired links; graph auto-update is disabled. Remaining: remove predecessor tooling only after reference, parity, packaging and distribution checks. Preserve history/evidence and user data; do not delete ignored build trees or VM disks. See cleanup roadmap. |
+| ARCHIVE-01 | P2 / complete on merge | #40 retires the splitter, two metadata wrappers and legacy distribution filter. Preserve user data and historical evidence. [Evidence](verification/R1-OFFLINE-2026-12-27.md). |
 | BUTTON-01 | P2 / merged PR149; locally qualified | Native FvwmButtons keyboard focus, navigation and disabled state. Add module-local Tab/arrow navigation, visible focus, Enter/Space activation and disabled-action refusal. Preserve existing bindings and activation behavior through an opt-in compatibility path. See the configuration/module backlog below. |
 | BUTTON-02 | P2 / merged PR150; locally qualified atomic groups | Complete bounded dynamic button updates, including enabled/selected/focus and hover/pressed colorset assignments. Validate a whole per-module update before applying it and repaint once; reject invalid updates without partial mutation. See the configuration/module backlog below. |
 | CFG-01 | Done / #60 closed by merged PR321 | Typed desktop settings registry and a configuration-center consumer using existing modules/runtime. Define defaults, ranges, choices, descriptions, capabilities and reset behavior; keep persisted preferences data-only, private and atomic. See the configuration/module backlog below. |
@@ -4435,7 +4482,7 @@ GitHub mirrors these rows; creating issues does not advance runtime work.
 | WORKSPACE-04 | P2 / Backlog; F3 Workspace tools | [#223](https://github.com/gonz0w/aether-desktop/issues/223). Create a bounded searchable overview using native labels/icons first, with optional thumbnails separately qualified. |
 | EFFECTS-01 | P2 / [tested slides rejected](decisions/WORKSPACE-EFFECTS-2026-12-27.md), hardware open | [#224](https://github.com/gonz0w/aether-desktop/issues/224). Evaluate a cooperative external X11 compositor path for coherent workspace transitions, shadows/translucency and optional effects. |
 | LOCK-01 | P2 / In progress | #225 requires the Aether seat and authentication handoff for manual, idle and pre-suspend locking and safe return. Preserve [Linux development work](https://github.com/gonz0w/aether-desktop/pull/499) and [prior observations](verification/VERIFICATION-2026-12-14-IDLE-AND-BSD-LOCKERS.md) separately. |
-| BUILD-PROFILES-01 | P2 / Backlog; M7 Owned tooling | [#226](https://github.com/gonz0w/aether-desktop/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
+| BUILD-PROFILES-01 | P2 / [Linux staging evidence](verification/R1-OFFLINE-2026-12-27.md#profile-results-and-refresh), installed Aether costs pending | [#226](https://github.com/gonz0w/aether-desktop/issues/226). Make minimal, desktop, graphics and development builds reproducible and understandable using the authoritative backend and target-owned dependencies. |
 | FUZZ-01 | P2 / Backlog; Qualification | [#227](https://github.com/gonz0w/aether-desktop/issues/227). Extend existing local verification with focused optional fuzz targets for project-owned external-data boundaries. |
 
 ## Standards acceptance and build handoff

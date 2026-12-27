@@ -2,6 +2,7 @@
 """Portable checks for the native manager build boundaries."""
 import ast
 from configparser import ConfigParser
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -82,6 +83,9 @@ class NativeManagerTests(unittest.TestCase):
         flags = ast.literal_eval(cross['built-in options']['c_args'])
         self.assertEqual(cross['properties']['aether_process'], 'true')
         self.assertIn('-DAETHER_DESKTOP_IPC', flags)
+        self.assertIn(f'-ffile-prefix-map={wm.ROOT}=.', flags)
+        relative = os.path.relpath(wm.ROOT, work)
+        self.assertIn(f'-ffile-prefix-map={relative}=.', flags)
         self.assertNotIn('-DAETHER_STARTUP_DIAGNOSTICS', flags)
         self.assertIn('-I' + str(support / 'process' / wm.process.SERVICE), flags)
         self.assertIn(wm.process.SERVICE / 'aether_desktop_socket.h', wm.process.SOURCES)

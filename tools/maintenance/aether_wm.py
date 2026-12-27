@@ -67,6 +67,9 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_dia
           '-nostdinc', '-I', str(stage / 'usr/include')]
     flags = ['-D_GNU_SOURCE', '-Oz', '-fno-builtin', '-ffunction-sections',
              '-fdata-sections', f'-ffile-prefix-map={ROOT}=.', '-fstack-protector-strong']
+    # Ninja passes project sources relative to its build directory. Map
+    # those __FILE__ strings as well as absolute standalone inputs.
+    flags.append(f'-ffile-prefix-map={os.path.relpath(ROOT, work)}=.')
     if extra:
         flags += ['-DAETHER_DESKTOP_IPC',
                   '-I' + str(support / 'process' / process.SERVICE)]

@@ -70,7 +70,7 @@ for already installed tools. Muon 0.6.0 differs from the failed Linux
 
 Start with the verified archive of
 `5627c153ac976252bc098a4b907a15030cc94cf3`. Exclude the top-level
-names in the [distribution filter](../../meson-scripts/dist-tarball.sh).
+names in the [distribution filter](https://github.com/gonz0w/aether-desktop/blob/c6d55c1f62e31dd854d9b4bff3dcf398e2068bc3/meson-scripts/dist-tarball.sh).
 OpenBSD received the filtered tarball. Its 2,742 regular
 files match the original by relative path and SHA-256, including
 all 27 Meson definition and option files. The boot helpers, SDK

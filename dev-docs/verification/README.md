@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Offline R1 source](R1-OFFLINE-2026-12-27.md) compares Meson archives, three Linux test profiles and two x86_64 Aether builds.
+
 - [Managed Form input](FORM-MANAGED-2026-12-27.md) covers negative offsets, panel placement and AT-SPI text.
 - [Form provider lifecycle](FORM-LIFECYCLE-2026-12-27.md) compares stock releases, contrast and font loss.
 - [Form preedit](FORM-PREEDIT-2026-12-27.md) covers root-style rendering and the stock remap failure.

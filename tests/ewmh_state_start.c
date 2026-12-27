@@ -702,7 +702,9 @@ static void name_properties(void)
 	Window window = XCreateSimpleWindow(dpy, Scr.Root, 0, 0, 1, 1,
 		0, 0, 0);
 	unsigned long value = 1234;
+#ifdef HAVE_ICONV
 	const char text[] = "probe";
+#endif
 	int size = -1;
 	void *bytes;
 
@@ -716,12 +718,18 @@ static void name_properties(void)
 	bytes = ewmh_AtomGetByName(window, "_NET_WM_PID",
 		EWMH_ATOM_LIST_FIXED_PROPERTY, &size);
 	assert(bytes == NULL && size == 0);
+#ifdef HAVE_ICONV
 	ewmh_ChangeProperty(window, "_NET_WM_NAME",
 		EWMH_ATOM_LIST_PROPERTY_NOTIFY, (unsigned char *)text, 5);
 	bytes = ewmh_AtomGetByName(window, "_NET_WM_NAME",
 		EWMH_ATOM_LIST_ALL, &size);
 	assert(bytes && size == 5 && memcmp(bytes, text, 5) == 0);
 	free(bytes);
+#else
+	bytes = ewmh_AtomGetByName(window, "_NET_WM_NAME",
+		EWMH_ATOM_LIST_ALL, &size);
+	assert(bytes == NULL && size == 0);
+#endif
 	bytes = ewmh_AtomGetByName(window, "_NET_WM_NAME",
 		EWMH_ATOM_LIST_END, &size);
 	assert(bytes == NULL && size == 0);

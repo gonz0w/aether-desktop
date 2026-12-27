@@ -17,6 +17,7 @@ import time
 
 from geometry_transition_live import Client, Pointer
 from mfl_stream_live import Connection
+from log_echo import echo_messages
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 
 
@@ -101,7 +102,7 @@ def run_case(options, operation, cancellation, wireframe, title=False):
         pointer.button(True)
         pressed = True
         wait_for_predicate("interaction entered",
-                           lambda: "CMD_Echo: cancel-entered" in log.read_text(),
+                           lambda: "cancel-entered" in echo_messages(log.read_text()),
                            time.monotonic() + 5, process=process)
         if wireframe:
             # A wireframe owns the server grab: another X client cannot query
@@ -114,7 +115,7 @@ def run_case(options, operation, cancellation, wireframe, title=False):
             connection.send(b"Echo cancel-wireframe-module\n")
             wait_for_predicate(
                 "wireframe timer and independent module",
-                lambda: all(f"CMD_Echo: {message}" in log.read_text()
+                lambda: all(message in echo_messages(log.read_text())
                             for message in ("cancel-timer", "cancel-wireframe-module")),
                 time.monotonic() + 5, process=process)
             evidence["wireframe_timer_and_module_servicing"] = True
@@ -122,12 +123,12 @@ def run_case(options, operation, cancellation, wireframe, title=False):
             wait_for_predicate("pointer grab", pointer.grabbed,
                                time.monotonic() + 5, process=process)
             pointer.motion(280, 235)
-        assert "CMD_Echo: cancel-continuation" not in log.read_text()
+        assert "cancel-continuation" not in echo_messages(log.read_text())
         if other is not None:
             other.destroy()
             time.sleep(0.1)
             assert pointer.grabbed(), "unrelated destruction cancelled the drag"
-            assert "CMD_Echo: cancel-continuation" not in log.read_text()
+            assert "cancel-continuation" not in echo_messages(log.read_text())
         started = time.monotonic()
         if cancellation == "sigterm":
             process.process.send_signal(signal.SIGTERM)
@@ -143,7 +144,7 @@ def run_case(options, operation, cancellation, wireframe, title=False):
                 client.x.XUnmapWindow(client.display, client.window)
                 client.x.XSync(client.display, 0)
             wait_for_predicate("continuation after cancellation",
-                               lambda: "CMD_Echo: cancel-continuation" in log.read_text(),
+                               lambda: "cancel-continuation" in echo_messages(log.read_text()),
                                time.monotonic() + 2, process=process)
             wait_for_predicate("cancelled grab released", lambda: not pointer.grabbed(),
                                time.monotonic() + 2, process=process)

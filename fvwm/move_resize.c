@@ -1738,7 +1738,8 @@ static void InteractiveMove(
 			 (float) monitor_get_all_heights());
 		/* round up */
 		areapct += 0.1;
-		if (Scr.OpaqueSize < 0 ||
+		/* Outline mode locks out the client's cancellation message. */
+		if (exc->type == EXCT_EWMH_MOVERESIZE || Scr.OpaqueSize < 0 ||
 		    (float)areapct <= (float)Scr.OpaqueSize)
 		{
 			do_move_opaque = True;
@@ -2895,7 +2896,8 @@ Bool move_loop(
 	unsigned int last_quarters = MONITOR_SCALE_QUARTERS_MIN;
 	fvwm_interaction interaction = { FW_W(fw), Scr.Root,
 		IS_MAPPED(fw) || IS_ICONIFIED(fw), FVWM_INTERACTION_RUNNING,
-		events_interaction_poll };
+		events_interaction_poll, exc->type == EXCT_EWMH_MOVERESIZE ?
+			exc->x.etrigger->xclient.message_type : None };
 	position logical_offset;
 
 	if (fw->m == NULL)
@@ -4319,7 +4321,8 @@ static Bool _resize_window(F_CMD_ARGS)
 	XEvent ev;
 	fvwm_interaction interaction = { FW_W(fw), Scr.Root,
 		IS_MAPPED(fw) || IS_ICONIFIED(fw), FVWM_INTERACTION_RUNNING,
-		events_interaction_poll };
+		events_interaction_poll, exc->type == EXCT_EWMH_MOVERESIZE ?
+			exc->x.etrigger->xclient.message_type : None };
 	direction_t dir;
 	/* if Alt is initially pressed don't enable "Alt" mode until the key is
 	 * released once. */
@@ -4357,7 +4360,8 @@ static Bool _resize_window(F_CMD_ARGS)
 	}
 	else
 	{
-		do_resize_opaque = DO_RESIZE_OPAQUE(fw);
+		do_resize_opaque = exc->type == EXCT_EWMH_MOVERESIZE ||
+			DO_RESIZE_OPAQUE(fw);
 		evmask = XEVMASK_RESIZE_OPAQUE;
 	}
 

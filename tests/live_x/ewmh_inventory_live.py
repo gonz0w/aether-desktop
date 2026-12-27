@@ -14,7 +14,7 @@ import shutil
 import time
 
 from colorset_live import WindowAttributes
-from geometry_transition_live import Client
+from geometry_transition_live import Client, Pointer
 from legacy_property_live import Event
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
@@ -175,6 +175,51 @@ def send_request(client, window, name, atom, values, fmt=32):
     msg.message_type, msg.format = atom(name), fmt
     msg.data[:] = values
     assert x.XSendEvent(d, client.root, 0, (1 << 19) | (1 << 20), C.byref(event))
+
+
+def check_interactive(client, witness, atom, core, connection, evidence):
+    x, d, target = client.x, client.display, client.window
+    pointer = Pointer(client)
+    name = '_NET_WM_MOVERESIZE'
+    assert name in evidence['advertisement']['names']
+    rows = evidence['interactive'] = []
+    x.XKeysymToKeycode.argtypes = [C.c_void_p, C.c_ulong]
+    x.XKeysymToKeycode.restype = C.c_uint
+    pointer.x.XTestFakeKeyEvent.argtypes = [C.c_void_p, C.c_uint,
+        C.c_int, C.c_ulong]
+    escape = x.XKeysymToKeycode(d, 0xff1b)
+    connection.send(b'OpaqueMoveSize 0\nStyle * ResizeOutline\nUpdateStyles\n')
+    connection.echo('outline-settings')
+    frame = client.frame()
+    for direction in (10, 9):
+        before = client.geometry(frame)
+        pointer.motion(before[0]+40, before[1]+40)
+        px, py, _ = pointer.position()
+        send_request(client, target, name, atom, [px, py, direction, 0, 1])
+        x.XSync(d, 0)
+        wait_for_predicate('interactive grab', pointer.grabbed,
+            time.monotonic()+3, process=core)
+        row = dict(direction=direction, before=before)
+        rows.append(row)
+        try:
+            send_request(client, witness, name, atom, [0, 0, 11, 0, 1])
+            pointer.motion(before[0]+before[2]+35, before[1]+before[3]+30)
+            wait_for_predicate('interactive motion', lambda:
+                client.geometry(frame) != before, time.monotonic()+3, process=core)
+            row['during'] = client.geometry(frame)
+            assert pointer.grabbed()
+            send_request(client, target, name, atom, [0, 0, 11, 0, 1])
+            x.XSync(d, 0)
+            wait_for_predicate('client cancellation', lambda: not pointer.grabbed(),
+                time.monotonic()+3, process=core)
+        finally:
+            if pointer.grabbed():
+                for down in (1, 0):
+                    assert pointer.x.XTestFakeKeyEvent(d, escape, down, 0)
+                x.XSync(d, 0)
+        connection.echo('after-cancel-' + str(direction))
+        row['after'] = client.geometry(frame)
+        assert row['after'] == before, row
 
 
 def check_geometry_requests(client, windows, atom, prop, core, evidence,
@@ -944,6 +989,7 @@ def run(options):
 
             check_geometry_requests(client, windows, atom, property_value,
                 core, evidence, query_tree, frame_clients)
+            check_interactive(client, windows[1], atom, core, connection, evidence)
             extents = [edges(item) for item in clients]
             assert extents[0][2] > extents[0][3]
             restyle = 'Style "FVWM transition probe" !Title, BorderWidth 2, HandleWidth 2\n'

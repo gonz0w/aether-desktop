@@ -36,7 +36,10 @@ Bool fvwm_interaction_cancelled(fvwm_interaction *interaction)
 	else if (FCheckPeekIfEvent(
 		dpy, &event, target_event, (XPointer)interaction))
 	{
-		interaction->result = FVWM_INTERACTION_TARGET_GONE;
+		/* A queued cancel has no action in the outer dispatcher. */
+		interaction->result = event.type == ClientMessage ?
+			FVWM_INTERACTION_CLIENT_CANCEL :
+			FVWM_INTERACTION_TARGET_GONE;
 	}
 
 	return interaction->result != FVWM_INTERACTION_RUNNING;

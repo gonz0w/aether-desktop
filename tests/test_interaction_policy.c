@@ -57,7 +57,7 @@ static void test_button_release_deadlines(void)
 static void test_target_destruction(void)
 {
 	fvwm_interaction interaction = { 42, 1, True,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 	XEvent event = { 0 };
 
 	event.type = DestroyNotify;
@@ -73,7 +73,7 @@ static void test_target_destruction(void)
 static void test_withdrawal_copies_and_synthetic_events(void)
 {
 	fvwm_interaction interaction = { 42, 1, True,
-		FVWM_INTERACTION_RUNNING, NULL };
+		FVWM_INTERACTION_RUNNING, NULL, None };
 	XEvent event = { 0 };
 
 	event.type = UnmapNotify;
@@ -99,8 +99,35 @@ static void test_withdrawal_copies_and_synthetic_events(void)
 	assert(!fvwm_interaction_target_event(&interaction, &event));
 }
 
+static void test_client_cancel(void)
+{
+	fvwm_interaction interaction = { .client = 42 };
+	XEvent event = { .xclient = { .type = ClientMessage, .window = 42,
+		.format = 32, .message_type = 73 } };
+
+	event.xclient.data.l[2] = 11;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+	interaction.moveresize_atom = 73;
+	assert(fvwm_interaction_target_event(&interaction, &event));
+	event.xclient.window = 43;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+	event.xclient.window = 42;
+	event.xclient.data.l[4] = 3;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+	event.xclient.data.l[4] = 1;
+	event.xclient.format = 8;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+	event.xclient.format = 32;
+	event.xclient.data.l[2] = 10;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+	event.xclient.data.l[2] = 11;
+	event.xclient.message_type = 74;
+	assert(!fvwm_interaction_target_event(&interaction, &event));
+}
+
 int main(void)
 {
+	test_client_cancel();
 	test_target_destruction();
 	test_withdrawal_copies_and_synthetic_events();
 	test_button_masks();

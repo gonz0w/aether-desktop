@@ -146,7 +146,7 @@ static void _drag_viewport(const exec_context_t *exc, int scroll_speed)
 	Bool is_finished = False;
 	struct monitor	*m = monitor_get_current();
 	fvwm_interaction interaction = { None, Scr.Root, False,
-		FVWM_INTERACTION_RUNNING, events_interaction_poll };
+		FVWM_INTERACTION_RUNNING, events_interaction_poll, None };
 
 	if (!GrabEm(CRS_MOVE, GRAB_NORMAL))
 	{

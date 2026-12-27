@@ -408,6 +408,33 @@ Only one layer and one screen were exercised.
 | geom, failed | 61c53db14948 | f9f5319b3655 |
 | geomfixed, passed | eb39206a9cec | e42864331070 |
 
+## Interactive move and resize under #18
+
+Cam selected live movement and resizing for application drags so the
+server can receive [EWMH 1.5 section 4.3](https://specifications.freedesktop.org/wm/1.5/ar01s04.html)
+cancellation while the pointer is grabbed. Commands and bindings retain
+their settings. The shared command context copies the initiating message
+before the resize warp. The interaction checks for a matching window,
+atom, format, direction and source without recursively dispatching
+events. Cancellation uses the existing abort cleanup. A shaded window
+cannot start a live application resize.
+
+After correcting the fixture's pointer tuple, the #658 manager moved
+the frame but held the pointer past the three-second cancellation
+deadline even with opaque settings. Under OpaqueMoveSize 0 and
+ResizeOutline, the corrected manager moved the frame from 103,94 to
+312,237 and resized it from 214 by 153 to 250 by 184 in separate
+operations. A cancellation targeting the other window left each grab
+active. The matching request released it, restored the original frame
+and allowed the next command. The inventory exercised keyboard start
+directions 10 and 9 with XTest pointer motion on Linux arm64 Xvfb.
+Interaction policy tests and manual rendering passed.
+
+| Run | Manager SHA-256 prefix | Inventory SHA-256 prefix |
+| --- | --- | --- |
+| grabbase, failed | eb39206a9cec | 587e2b7b5ab6 |
+| grabfixed, passed | 2b75f599c77b | 43d4a878a106 |
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

@@ -3885,7 +3885,7 @@ static void _mloop_init(
 	memset(med, 0, sizeof(*med));
 	msi->t0 = fev_get_evtime();
 	msi->interaction = (fvwm_interaction) { None, Scr.Root, False,
-		FVWM_INTERACTION_RUNNING, events_interaction_poll };
+		FVWM_INTERACTION_RUNNING, events_interaction_poll, None };
 	pmret->rc = MENU_NOP;
 	memset(pops, 0, sizeof(*pops));
 	/* remember where the pointer was so we can tell if it has moved */

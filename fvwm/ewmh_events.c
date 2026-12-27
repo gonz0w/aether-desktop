@@ -1528,85 +1528,85 @@ void EWMH_GetIconGeometry(FvwmWindow *fw, rectangle *icon_rect)
 int ewmh_WMStrut(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
+	struct monitor *m = fw->m ? fw->m : monitor_get_current();
+	struct monitor *root = monitor_get_global();
+	unsigned char *data = NULL;
 	int size = 0;
-	CARD32 *val;
-	struct monitor	*m;
+	Bool partial = True, was_partial = fw->partial_strut;
 	Bool update_static = False, update_dynamic = False;
+	ewmh_strut next = {0};
+	FPropertyResult result;
 
-	m = (fw && fw->m) ? fw->m : monitor_get_current();
-
-	if (ev == NULL)
+	if (!ev)
 	{
-		fw->dyn_strut.left = fw->strut.left = 0;
-		fw->dyn_strut.right = fw->strut.right = 0;
-		fw->dyn_strut.top = fw->strut.top = 0;
-		fw->dyn_strut.bottom = fw->strut.bottom = 0;
+		fw->dyn_strut = fw->strut = next;
+		fw->partial_strut = was_partial = False;
 	}
-
+	if (!m || !root || !root->si)
+		return 0;
+	/* Read current properties, not the state of a possibly superseded
+	 * event. Only absence permits falling back to the legacy record. */
+	result = ewmh_read_property(FW_W(fw), "_NET_WM_STRUT_PARTIAL",
+		EWMH_ATOM_LIST_PROPERTY_NOTIFY, &data, &size);
+	if (result == FPROPERTY_MISSING)
 	{
-		FPropertyResult result;
-		unsigned char *data = NULL;
-		struct monitor *global = monitor_get_global();
-
+		partial = False;
 		result = ewmh_read_property(FW_W(fw), "_NET_WM_STRUT",
 			EWMH_ATOM_LIST_PROPERTY_NOTIFY, &data, &size);
-		val = (CARD32 *)data;
-		if (result == FPROPERTY_MISSING)
-		{
-			/* Revocation differs from malformed replacement. A queued
-			 * delete may already have a new value: use the typed read's
-			 * current result, not the event's obsolete state. */
-			memset(&fw->strut, 0, sizeof(fw->strut));
-			memset(&fw->dyn_strut, 0, sizeof(fw->dyn_strut));
-			EWMH_UpdateWorkArea(m);
-			ewmh_SetWorkArea(m);
-			return 0;
-		}
-		if (result != FPROPERTY_OK)
-			return 0;
-		if (global == NULL || global->si == NULL ||
-		    !fvwm_ewmh_strut_valid(val, global->si->w, global->si->h))
-		{
-			fvwm_debug(__func__, "Ignoring out-of-root strut on %#lx",
-				FW_W(fw));
-			free(val);
-			return 0;
-		}
 	}
+	if (result == FPROPERTY_OK)
+	{
+		const uint32_t *v = (const uint32_t *)data;
+		int w = root->si->w, h = root->si->h;
 
-	if ((val[0] > 0 || val[1] > 0 || val[2] > 0 || val[3] > 0)
-	    &&
-	    (val[0] !=  fw->strut.left || val[1] != fw->strut.right ||
-	     val[2] != fw->strut.top   || val[3] !=  fw->strut.bottom))
-	{
-		fw->strut.left   = val[0];
-		fw->strut.right  = val[1];
-		fw->strut.top    = val[2];
-		fw->strut.bottom = val[3];
-		update_static = True;
+		if (!(partial ? fvwm_ewmh_partial_valid(v, w, h) :
+		    fvwm_ewmh_strut_valid(v, w, h)))
+		{
+			fvwm_debug(__func__, "Invalid strut on %#lx", FW_W(fw));
+			free(data);
+			return 0;
+		}
+		next = (ewmh_strut){v[0], v[1], v[2], v[3]};
+		/* A hidden panel publishes zero dynamic depth. Preserve its
+		 * last nonzero static reservation, including the original spans. */
+		if (v[0] || v[1] || v[2] || v[3])
+		{
+			update_static = was_partial != partial ||
+				memcmp(&fw->strut, &next, sizeof(next)) ||
+				(partial && memcmp(fw->strut_spans, v + 4,
+					sizeof(fw->strut_spans)));
+			fw->strut = next;
+			fw->partial_strut = partial;
+			if (partial)
+				memcpy(fw->strut_spans, v + 4,
+					sizeof(fw->strut_spans));
+		}
+		free(data);
 	}
-	if (val[0] !=  fw->dyn_strut.left ||
-	    val[1] != fw->dyn_strut.right ||
-	    val[2] != fw->dyn_strut.top ||
-	    val[3] !=  fw->dyn_strut.bottom)
+	else if (result == FPROPERTY_MISSING)
 	{
-		fw->dyn_strut.left   = val[0];
-		fw->dyn_strut.right  = val[1];
-		fw->dyn_strut.top    = val[2];
-		fw->dyn_strut.bottom = val[3];
+		fw->strut = next;
+		fw->partial_strut = False;
+		update_static = update_dynamic = True;
+	}
+	else
+		return 0;
+
+	if (memcmp(&fw->dyn_strut, &next, sizeof(next)) ||
+	    ((was_partial || partial) && update_static))
 		update_dynamic = True;
-	}
-	/* Both records are current before the synchronous refresh. No callback or
-	 * property publication separates the old two walks. */
-	if (update_static && update_dynamic)
+	fw->dyn_strut = next;
+	if (!update_static && !update_dynamic)
+		return 0;
+	if (was_partial || fw->partial_strut)
+		EWMH_UpdateAllWorkAreas();
+	else if (update_static && update_dynamic)
 		EWMH_UpdateWorkArea(m);
 	else if (update_static)
 		ewmh_ComputeAndSetWorkArea(m);
-	else if (update_dynamic)
+	else
 		ewmh_HandleDynamicWorkArea(m);
-	if (update_static || update_dynamic)
-		ewmh_SetWorkArea(m);
-	free(val);
+	ewmh_SetWorkArea(m);
 
 	return 0;
 }

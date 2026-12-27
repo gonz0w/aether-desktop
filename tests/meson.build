@@ -4633,7 +4633,7 @@ ewmh_workarea_policy_test = executable(
 test('ewmh-workarea-policy', ewmh_workarea_policy_test)
 
 if linux_live_x
-    foreach workarea_case : ['publication', 'revocation', 'bounds']
+    foreach workarea_case : ['publication', 'revocation', 'bounds', 'partial']
         test('workarea-' + workarea_case + '-xvfb', py,
             args: [files('live_x/workarea_live.py'),
                 '--fvwm', fvwm3, '--mfl', fvwm_mfl,

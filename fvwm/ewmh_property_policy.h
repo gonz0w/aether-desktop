@@ -22,6 +22,11 @@ fvwm_ewmh_property_limits(const char *name, int format)
 		limits.min_bytes = 8;
 		limits.max_bytes = FVWM_EWMH_ICON_MAX_BYTES;
 	}
+	else if (strcmp(name, "_NET_WM_STRUT_PARTIAL") == 0)
+	{
+		limits.min_bytes = limits.max_bytes = 48;
+		limits.format = 32;
+	}
 	else if (strcmp(name, "_NET_WM_STRUT") == 0 ||
 	    strcmp(name, "_NET_WM_ICON_GEOMETRY") == 0)
 	{

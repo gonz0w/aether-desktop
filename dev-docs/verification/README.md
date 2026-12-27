@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Partial reservations](EWMH-PARTIAL-2026-12-27.md) checks dock hints, per-monitor work areas, unplug and reattach.
+
 - [Form glyphs](ICON-FORM-2026-12-27.md) follows named icons across two outputs and checks Buttons against the earlier captures.
 
 - [Named button glyphs](ICON-BUTTONS-2026-12-27.md) checks mixed titles, missing fonts, keyboard focus and scaled font generations.

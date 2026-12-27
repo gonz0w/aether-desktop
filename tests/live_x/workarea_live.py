@@ -13,16 +13,33 @@ import time
 from geometry_transition_live import Client
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
+from mfl_request_live import frame, reply
+from live_x_harness import start_xorg_dummy, wait_for_randr, run_required_xrandr
 
 
 def run(args):
     args.artifacts_dir.mkdir(parents=True, exist_ok=True)
     evidence = {'case': args.case, 'status': 'running'}
     with HarnessRuntime(prefix='fvwm-workarea-') as runtime:
-        connection = None
+        connection = rpc = None
         client = None
         try:
             display = args.display
+            if args.case == 'outputs':
+                assert display is None, 'only the private dummy server can be changed'
+                _, display = start_xorg_dummy(runtime,
+                    Path(__file__).resolve().with_name('xorg-dummy.conf'), time.monotonic()+10)
+                wait_for_randr(runtime, display, time.monotonic()+10)
+
+                def mutate(argv, label):
+                    run_required_xrandr(runtime, display, argv, label,
+                        evidence.setdefault('operations', []))
+
+                dual = ['--output', 'DUMMY0', '--mode', '1920x1080',
+                        '--pos', '0x0', '--primary', '--output', 'DUMMY1',
+                        '--mode', '1280x1024', '--pos', '1920x0', '--fb', '3200x1080']
+                mutate(['--addmode', 'DUMMY1', '1280x1024'], 'second-mode')
+                mutate(dual, 'two-outputs')
             if display is None:
                 _, display = start_display_server(runtime, 'Xvfb',
                     ['Xvfb', '-screen', '0', '800x600x24', '-noreset'],
@@ -51,7 +68,7 @@ def run(args):
                 C.POINTER(C.c_void_p)]
             atom = lambda name: x.XInternAtom(d, name.encode(), 0)
 
-            def prop(name, window=None):
+            def prop(name, window=None, kind='CARDINAL'):
                 actual, count, after = C.c_ulong(), C.c_ulong(), C.c_ulong()
                 format_, data = C.c_int(), C.c_void_p()
                 status = x.XGetWindowProperty(d, window or client.root,
@@ -59,7 +76,7 @@ def run(args):
                     C.byref(format_), C.byref(count), C.byref(after),
                     C.byref(data))
                 try:
-                    assert status == 0 and actual.value == atom('CARDINAL'), name
+                    assert status == 0 and actual.value == atom(kind), name
                     assert format_.value == 32 and after.value == 0, name
                     assert count.value <= 16384, name
                     values = C.cast(data, C.POINTER(C.c_ulong))
@@ -85,12 +102,12 @@ def run(args):
                 time.monotonic() + 5, process=core)
             _, _, width, height = client.geometry(client.root)
 
-            def reserve(values=None, kind='CARDINAL', format_=32):
+            def reserve(values=None, kind='CARDINAL', format_=32, name='_NET_WM_STRUT'):
                 if values is None:
-                    x.XDeleteProperty(d, client.window, atom('_NET_WM_STRUT'))
+                    x.XDeleteProperty(d, client.window, atom(name))
                 else:
                     words = (C.c_ulong * len(values))(*values)
-                    x.XChangeProperty(d, client.window, atom('_NET_WM_STRUT'),
+                    x.XChangeProperty(d, client.window, atom(name),
                         atom(kind), format_, 0, words, len(values))
                 x.XSync(d, 0)
 
@@ -102,7 +119,129 @@ def run(args):
                 expect('_NET_WORKAREA', expected)
                 evidence.setdefault('areas', []).append(expected)
 
-            if args.case == 'publication':
+            partial = '_NET_WM_STRUT_PARTIAL'
+            if args.case in ('partial', 'outputs'):
+                assert prop('_NET_SUPPORTED', kind='ATOM').count(atom(partial)) == 1
+
+            if args.case == 'partial':
+                good = [0, 0, 31, 0, 0, 0, 0, 0, 1, width-1, 0, 0]
+                reserve([17, 0, 0, 0])
+                area([17, 0, 0, 0])
+                reserve(good, name=partial)
+                area(good[:4])
+                reserve([0, 21, 0, 0])
+                command(f'WindowId {client.window} StickAcrossPages off')
+                area()
+                command(f'WindowId {client.window} StickAcrossPages on')
+                area(good[:4])
+                command(f'WindowId {client.window} MoveToDesk 0 2')
+                area(good[:4], 2)
+                command(f'WindowId {client.window} MoveToDesk 0 0')
+                area(good[:4])
+                for values, kind, fmt in [
+                        (good[:11], 'CARDINAL', 32), (good+[0], 'CARDINAL', 32),
+                        (good, 'INTEGER', 32), (good, 'CARDINAL', 8),
+                        ([0, 0, 99, 0, 0, 0, 0, 0, 3, 2, 0, 0], 'CARDINAL', 32),
+                        ([0, 0, 99, 0, 0, 0, 0, 0, 0, width, 0, 0], 'CARDINAL', 32),
+                        ([0xffffffff]+good[1:], 'CARDINAL', 32)]:
+                    reserve(values, kind, fmt, partial)
+                    time.sleep(0.08)
+                    command('Nop')
+                    area(good[:4])
+                reserve([0]*12, name=partial)
+                area()
+                reserve(name=partial)
+                area([0, 21, 0, 0])
+                reserve(good, name=partial)
+                area(good[:4])
+                reserve()
+                command('Nop')
+                area(good[:4])
+                reserve(name=partial)
+                area()
+                reserve(good, name=partial)
+                area(good[:4])
+                client.destroy()
+                area()
+                # Both hints predate the map. The partial value must win
+                # during admission, without a later PropertyNotify.
+                client.window = x.XCreateSimpleWindow(d, client.root, 0, 0,
+                    200, 31, 0, 0, 0)
+                assert client.window
+                reserve([0, 0, 0, 41])
+                reserve(good, name=partial)
+                x.XMapWindow(d, client.window)
+                x.XSync(d, 0)
+                wait_for_predicate('preconfigured client', client.frame,
+                    time.monotonic() + 5, process=core)
+                area(good[:4])
+                client.destroy()
+                area()
+            elif args.case == 'outputs':
+                assert (width, height) == (3200, 1080)
+                rpc = Connection(endpoint)
+                rpc.socket.settimeout(3)
+                rpc.record()
+                serial = 0
+
+                def monitors(left, right, static=None):
+                    def read():
+                        nonlocal serial
+                        serial += 1
+                        token = 'areas-' + str(serial)
+                        rpc.send(frame(token, resource='workspaces'))
+                        rows = reply(rpc, token)['monitors']
+                        observed = {r['name']: [r['work_area'], r['dynamic_work_area']]
+                                    for r in rows}
+                        evidence['last'] = observed
+                        for i, top in enumerate([left, right]):
+                            if top is None:
+                                continue
+                            x0, w, h = [(0,1920,1080), (1920,1280,1024)][i]
+                            depths = [static[i] if static else top, top]
+                            expected = [dict(x=x0,y=t,width=w,height=h-t) for t in depths]
+                            if observed.get('DUMMY'+str(i)) != expected:
+                                return None
+                        return observed
+                    sample = wait_for_predicate('monitor reservations', read,
+                        time.monotonic()+6, process=core)
+                    evidence.setdefault('monitors', []).append(sample)
+
+                def panel(start, end):
+                    reserve([0,0,33,0, 0,0,0,0, start,end,0,0], name=partial)
+                    area([0,0,33,0])
+
+                panel(0,1919)
+                monitors(33,0)
+                panel(1920,3199)
+                monitors(0,33)
+                command('Style "FVWM transition probe" EWMHIgnoreStrutHints')
+                command('UpdateStyles')
+                area()
+                monitors(0,0)
+                command('Style "FVWM transition probe" EWMHUseStrutHints')
+                command('UpdateStyles')
+                area([0,0,33,0])
+                monitors(0,33)
+                panel(1919,1920)
+                monitors(33,33)
+                reserve([0]*12, name=partial)
+                area()
+                monitors(0,0, static=[33,33])
+                panel(1920,3199)
+                monitors(0,33)
+                mutate(['--output','DUMMY1','--off','--fb','1920x1080'], 'unplug')
+                width = 1920
+                area()
+                monitors(0,None)
+                mutate(dual, 'reattach')
+                width = 3200
+                area([0,0,33,0])
+                monitors(0,33)
+                client.destroy()
+                area()
+                monitors(0,0)
+            elif args.case == 'publication':
                 reserve([17, 13, 23, 19])
                 area([17, 13, 23, 19])
                 command(f'WindowId {client.window} StickAcrossPages off')
@@ -169,6 +308,8 @@ def run(args):
             assert core.wait_until_exit(time.monotonic() + 5) == 0
             evidence['status'] = 'passed'
         finally:
+            if rpc is not None:
+                rpc.close()
             if connection is not None:
                 connection.close()
             if client is not None:
@@ -189,7 +330,7 @@ if __name__ == '__main__':
     for name in ['fvwm', 'mfl', 'artifacts-dir']:
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--display')
-    parser.add_argument('--case', choices=['publication', 'revocation', 'bounds'],
+    parser.add_argument('--case', choices=['publication', 'revocation', 'bounds', 'partial', 'outputs'],
         required=True)
     args = parser.parse_args()
     args.fvwm, args.mfl = args.fvwm.resolve(), args.mfl.resolve()

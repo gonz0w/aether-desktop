@@ -1209,14 +1209,18 @@ work-area snapshot. `ewmh_desktop_policy.h` owns pure count/index admission and
 server-request arithmetic; `ewmh_events.c` validates pager formats before owner
 adoption. Populated/current-desktop shrink requests are refused, not relocated.
 The 1024-record publication budget does not restrict configured FVWM desktops.
-Legacy root work areas now merge accepted dynamic struts in one window walk,
+Root work areas merge accepted dynamic struts in one window walk,
 with common all-desktop reservations and bounded per-desktop edge storage in
 the existing publication buffer. `ewmh_workarea_policy.h` owns unsigned range
 admission and contained geometry. Typed property results distinguish malformed
 replacement from revocation; an all-zero value retains the static auto-hide
 reservation. Mutation, deletion, base/style/desk updates and destruction publish
-through the existing single-threaded paths. Partial struts, nonsticky-page
-panels and multi-monitor root authority remain separately owned.
+through the existing single-threaded paths. Partial hints take precedence,
+with inclusive root spans retained alongside the last nonzero depths.
+The monitor walk projects those edges locally and RandR refreshes the
+caches before monitor publication. [Linux observations](verification/EWMH-PARTIAL-2026-12-27.md)
+cover both outputs. Nonsticky-page panels and multi-monitor root
+authority remain separately owned.
 
 The browser's [provider transport](../bin/FvwmPrompt/cmd/fvwmfilebrowser/provider.go)
 registers the owner, reconciles current native selection, publishes acknowledged

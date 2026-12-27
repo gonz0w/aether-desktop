@@ -1744,6 +1744,10 @@ monitor_update_ewmh(void)
 			EWMH_Init(m);
 	}
 
+	EWMH_UpdateAllWorkAreas();
+	m = monitor_get_current();
+	if (m && m->Desktops)
+		EWMH_SetDesktopViewPort(m);
 	BroadcastMonitorList(NULL);
 
 	for (t = Scr.FvwmRoot.next; t; t = t->next) {

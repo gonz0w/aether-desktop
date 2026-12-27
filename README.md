@@ -5,8 +5,7 @@ preserving FVWM 3.x configurations and commands.
 
 **Status:** Targeting x86_64 Aether OS only.
 [Linux testing](INSTALL.md) continues pending equivalent Aether coverage.
-Go required. [R1 tooling cleanup](dev-docs/PROJECT-TRACKER.md#r1-local-checks-and-manual-extraction)
-is underway.
+Go required. [Offline R1 builds](dev-docs/verification/R1-OFFLINE-2026-12-27.md) verified.
 [Go](https://github.com/gonz0w/Aether/issues/411) and
 [X.Org](https://github.com/gonz0w/Aether/issues/247) ports continue.
 An [installed headless trial](https://github.com/gonz0w/Aether/issues/415) passed.

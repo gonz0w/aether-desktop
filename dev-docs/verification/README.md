@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Installed Slate normal Quit](SLATE-QUIT-2026-12-27.md) records the offline candidate, two terminal prompts and serial handback.
+
 - [Slate focus after restore](SLATE-RESTORE-2026-12-27.md) covers #541, the installed personal override and clean restart.
 
 - [Two Slate terminals on Aether](SLATE-AETHER-2026-12-27.md) shows the installed development session, focus change, independent input and serial return.

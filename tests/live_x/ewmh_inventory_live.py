@@ -556,8 +556,23 @@ def check_close(client, witness, atom, prop, connection, core, evidence):
             time.monotonic()+5, process=core)
 
 
+def check_lists(client, expected, prop, query_tree, evidence, step):
+    root = client.root
+    mapping = prop(root, '_NET_CLIENT_LIST', 'WINDOW', 32)
+    stack = prop(root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32)
+    frames = {client.parent(client.parent(w)): w for w in expected}
+    children = query_tree(root)[2]
+    actual = [frames[w] for w in children if w in frames]
+    row = dict(step=step, mapping=mapping, stack=stack, actual=actual)
+    evidence.setdefault('list_lifecycle', []).append(row)
+    assert sorted(mapping) == sorted(stack) == sorted(expected), row
+    assert stack == actual, row
+    assert mapping == expected, row
+    return row
+
+
 def check_state_requests(client, windows, atom, property_value, core, evidence,
-                         connection):
+                         connection, query_tree):
     """Use a second window as an ordered witness for each state request."""
     x, display = client.x, client.display
     x.XSendEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int, C.c_long,
@@ -712,6 +727,14 @@ def check_state_requests(client, windows, atom, property_value, core, evidence,
         wait_for_predicate('transient adoption', lambda:
             child in property_value(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32),
             time.monotonic()+5, process=core)
+        for layer in (6, 2, 4):
+            connection.send(f'WindowId {witness} Layer 0 {layer}\n'.encode())
+            connection.echo(f'layer-{layer}')
+            row = check_lists(client, [target, witness, child], property_value,
+                query_tree, evidence, f'layer-{layer}')
+            assert row['stack'].index(target) < row['stack'].index(child), row
+            if layer != 4:
+                assert row['stack'][-1 if layer == 6 else 0] == witness, row
         rows = evidence['modal'] = []
         rows.append(dict(action='initial', present=atom(modal) in states(child)))
         x.XGetInputFocus.argtypes = [C.c_void_p, C.POINTER(C.c_ulong),
@@ -753,7 +776,7 @@ def check_state_requests(client, windows, atom, property_value, core, evidence,
 
 
 def check_maximize_controls(client, connection, endpoint, atom, prop, core,
-                            evidence):
+                            evidence, query_tree, windows):
     normal = client.geometry(client.frame())
     screen = client.geometry(client.root)
     horizontal = (screen[0], normal[1], screen[2], normal[3])
@@ -782,6 +805,35 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
         connection.echo(f'maximize-{index}')
         observe(args, goal, axes)
 
+    x, d = client.x, client.display
+    witness = windows[1]
+    x.XWithdrawWindow.argtypes = [C.c_void_p, C.c_ulong, C.c_int]
+    assert x.XWithdrawWindow(d, witness, 0)
+    x.XSync(d, 0)
+    wait_for_predicate('withdrawal from both lists', lambda: all(
+        prop(client.root, key, 'WINDOW', 32) == windows[:1]
+        for key in ('_NET_CLIENT_LIST', '_NET_CLIENT_LIST_STACKING')),
+        time.monotonic()+5, process=core)
+    check_lists(client, windows[:1], prop, query_tree, evidence, 'withdraw')
+    x.XMapWindow(d, witness)
+    x.XSync(d, 0)
+    wait_for_predicate('remap', lambda: witness in prop(client.root,
+        '_NET_CLIENT_LIST', 'WINDOW', 32), time.monotonic()+5, process=core)
+    connection.send(f'WindowId {client.window} Raise\n'.encode())
+    connection.echo('order-before-restart')
+    before = check_lists(client, windows, prop, query_tree, evidence, 'remap')
+    assert before['stack'] == windows[::-1], before
+    marker = '_NET_SUPPORTING_WM_CHECK'
+    foreign = x.XCreateSimpleWindow(d, client.root, 0, 0, 1, 1, 0, 0, 0)
+    value = C.c_ulong(foreign)
+    x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+        C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+    for window in (foreign, client.root):
+        x.XChangeProperty(d, window, atom(marker), atom('WINDOW'), 32,
+            0, C.byref(value), 1)
+    # The property observer uses a different Display.
+    x.XSync(d, 0)
+    assert prop(client.root, marker, 'WINDOW', 32) == [foreign]
     connection.send(b'Restart\n')
     connection.expect_closed()
     connection.close()
@@ -798,6 +850,15 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
         replacement.record()
         replacement.send(b'set echo\n')
         replacement.echo('maximize-restarted')
+        owner, = prop(client.root, marker, 'WINDOW', 32)
+        children = query_tree(client.root)[2]
+        assert foreign in children and owner in children and owner != foreign
+        assert prop(owner, marker, 'WINDOW', 32) == [owner]
+        assert prop(owner, '_NET_WM_NAME', 'UTF8_STRING', 8) == b'FVWM3'
+        evidence['replacement_owner'] = dict(foreign=foreign, owner=owner)
+        x.XDestroyWindow(d, foreign)
+        after = check_lists(client, windows, prop, query_tree, evidence, 'restart')
+        assert after['stack'] == before['stack'], after
         observe('restart', horizontal, 'h')
         replacement.send(f'WindowId {client.window} Maximize off\n'.encode())
         replacement.echo('maximize-restored')
@@ -1143,14 +1204,14 @@ def run(options):
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == windows[1:],
                 time.monotonic()+5, process=core)
             check_state_requests(clients[1], windows[1:], atom, property_value,
-                core, evidence, connection)
+                core, evidence, connection, query_tree)
             connection.echo('inventory-recovered')
             evidence['client_death_and_continued_commands'] = 'passed'
             # Restart must use the same decorations for frame comparisons.
             with config.open('a') as output:
                 output.write(restyle)
             check_maximize_controls(clients[1], connection, endpoint, atom,
-                property_value, core, evidence)
+                property_value, core, evidence, query_tree, windows[1:])
         finally:
             if connection:
                 connection.close()

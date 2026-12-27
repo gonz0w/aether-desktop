@@ -7,6 +7,16 @@ retired CI inputs remain in [verification](../verification/README.md) and
 [history](../history/README.md). Hosted CI and retired BSD profiles are not
 required for current qualification.
 
+## Focused host checks
+
+From the repository root with Python 3.11 or newer, run `make test-aether`
+for package, stage, client and launch checks or `make test-build` for
+incremental build reuse. Both use the [retained runner](../../tools/temper/RETENTION.md)
+with separate logs. Inspect the test count and skips. Install Meson with Ninja and a C
+compiler on the test host for the build integration cases. A skipped case
+leaves that coverage open. Neither target boots a guest. Full discovery
+still runs under `make test` and `make verify`.
+
 ## Linux test preparation
 
 From the source root, use the approved Go SDK and patched PNG requirements in

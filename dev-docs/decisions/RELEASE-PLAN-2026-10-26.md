@@ -31,6 +31,28 @@ and support qualification to #29/#226 and #5/#79. These merges do not
 claim a whole-M5 audit. No release publication, tag, credential or upstream notification is
 selected by this roadmap.
 
+## R1 development and test cleanup
+
+On December 27, 2026 Cam moved #14 (maintenance tools) and #40
+(qualified predecessor removal) from R2 to R1. Repeated build, test and
+review costs justify doing this work alongside the installed session.
+This amends the October prerequisite-only rule and release assignments.
+Keep the original JSON, issue counts and completed evidence as history.
+The [tracker](../PROJECT-TRACKER.md#r1-local-checks-and-manual-extraction)
+records the open backlog and implementation order.
+
+1. Reuse the Aether platform selection and incremental Meson path.
+   Give common edits focused, retained checks while keeping full verification.
+2. Adopt selected tools under #14. Compare output, errors, modes, offline
+   behavior, installation and distribution before removing a predecessor
+   under #40. Record consumers, hashes and evidence for each decision.
+3. Consolidate repeated helpers and enforce coding standards where R1
+   changes already touch the code. Preserve configuration compatibility.
+   Avoid tree-wide reformatting, speculative rewrites and new dependencies.
+4. Continue desktop work on actual prerequisites. Compare identical checks
+   before claiming a speedup. Keep the shared runtime cadence, installed
+   Aether qualification and release gates.
+
 ## Owner-approved prototype cutoff — 2026-11-07
 
 The [accepted cutoff](REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md) completes
@@ -42,6 +64,9 @@ Original release counts below describe the October 26 contract snapshot;
 the tracker and GitHub milestones include this later scoped follow-up.
 
 ## Release targets and work classification
+
+The table records the original October 26 snapshot. See the
+[December amendment](#r1-development-and-test-cleanup) for placement changes.
 
 Milestones identify releases; Stage labels/Project field identify technical
 ownership. Work size is independent of priority and elapsed time. Major means a
@@ -64,8 +89,9 @@ are scope targets, not measured delivery estimates.
 
 ## R1 scope and implementation order
 
-1. **Foundation/profile decisions:** accept this finite roadmap and PR256;
-   freeze concrete missing prerequisites and reference profiles/budgets. Reuse
+1. **Foundation/profile decisions:** Include the R1 development and test
+   cleanup above. Retain the accepted roadmap and PR256.
+   Freeze concrete missing prerequisites and reference profiles/budgets. Reuse
    accepted components. Run existing library/backend evaluations early enough
    to qualify any adopted integration before affected feature/profile freeze.
 2. **Shared contracts:** text/input, structured actions/state/bindings, native
@@ -110,8 +136,8 @@ finite owner; budgets cannot be silently relaxed to obtain a pass.
 ## What waits for R2 and R3
 
 R2 owns the remaining snapshot-bounded source/input/descriptor/process/image and
-interaction reviews, dirty-state/cache/style/state/X-query experiments, existing
-tool adoption, predecessor and Perl runtime/framework retirement, optional fuzz/
+interaction reviews, dirty-state/cache/style/state/X-query experiments,
+Perl runtime/framework retirement, optional fuzz/
 allocator qualification and OS-specific image-worker containment. Each issue
 freezes a finite source/workload/consumer manifest and publishes its results;
 it does not grow whenever unrelated code is discovered.
@@ -142,7 +168,8 @@ completed planning handoff.
 
 ## Completion and verification rules
 
-Every issue below has one target release, Major/Minor class, concrete outcome,
+The December 27 amendment controls release placement. Each issue retains
+its Major/Minor class, concrete outcome,
 acceptance checks, preserved accepted work and explicit exclusions in the JSON
 contract and GitHub body. Coordination references do not automatically become
 blocked-by relationships. Later-release parents/children do not block an earlier
@@ -167,6 +194,8 @@ folded in GitHub; the original near-limit CLEAN issue is preserved in
 
 | Issue | Work | End result |
 | --- | --- | --- |
+| [#14](https://github.com/gonz0w/aether-desktop/issues/14) | Major | Complete the finite R1 maintenance-tool adoption manifest without expanding into the R3 full developer-tool rewrite. |
+| [#40](https://github.com/gonz0w/aether-desktop/issues/40) | Minor | Retire the finite R1 predecessor list whose replacements are already qualified. |
 | [#3](https://github.com/gonz0w/aether-desktop/issues/3) | Major | Qualify the R1 release candidate against a frozen representative FVWM 3.x configuration corpus. |
 | [#5](https://github.com/gonz0w/aether-desktop/issues/5) | Major | Complete the finite R1 local native and release verification register for the exact release candidate. |
 | [#11](https://github.com/gonz0w/aether-desktop/issues/11) | Major | Qualify the exact image/transitive dependency closure shipped by R1. |
@@ -242,7 +271,6 @@ folded in GitHub; the original near-limit CLEAN issue is preserved in
 | [#7](https://github.com/gonz0w/aether-desktop/issues/7) | Major | Finish a snapshot-bounded descriptor ownership and admission pass for remaining constructors. |
 | [#8](https://github.com/gonz0w/aether-desktop/issues/8) | Major | Disposition the remaining asynchronous image boundary risks in one frozen image-worker review. |
 | [#9](https://github.com/gonz0w/aether-desktop/issues/9) | Major | Close one finite interaction lifetime and mutation review for existing interaction modes. |
-| [#14](https://github.com/gonz0w/aether-desktop/issues/14) | Major | Complete the finite R2 maintenance-tool adoption manifest without expanding into the R3 full developer-tool rewrite. |
 | [#15](https://github.com/gonz0w/aether-desktop/issues/15) | Major | Complete a one-pass process construction and cleanup audit for an enumerated helper set. |
 | [#25](https://github.com/gonz0w/aether-desktop/issues/25) | Major | Complete one measured dirty-state optimization experiment for a frozen redraw workload set. |
 | [#33](https://github.com/gonz0w/aether-desktop/issues/33) | Minor | Finish one bounded cache-cost experiment with an adopt/defer/no-change result. |
@@ -250,7 +278,6 @@ folded in GitHub; the original near-limit CLEAN issue is preserved in
 | [#37](https://github.com/gonz0w/aether-desktop/issues/37) | Major | Resolve one measured state-burst processing hypothesis against a frozen observer contract. |
 | [#38](https://github.com/gonz0w/aether-desktop/issues/38) | Major | Resolve one remaining style-application cost hypothesis with preserved configuration precedence. |
 | [#39](https://github.com/gonz0w/aether-desktop/issues/39) | Major | Finish one measured X-query/barrier reduction decision without changing Xlib event ownership. |
-| [#40](https://github.com/gonz0w/aether-desktop/issues/40) | Minor | Retire the finite R2 predecessor list whose replacements are already qualified. |
 | [#41](https://github.com/gonz0w/aether-desktop/issues/41) | Major | Accept a finite per-mode worker capability policy and platform feasibility decision. |
 | [#42](https://github.com/gonz0w/aether-desktop/issues/42) | Major | Complete the approved finite Perl framework retirement and migration floor. |
 | [#227](https://github.com/gonz0w/aether-desktop/issues/227) | Minor | Deliver a finite optional local fuzz target/corpus set for selected owned boundaries. |

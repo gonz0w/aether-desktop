@@ -2,7 +2,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
 # Developer entry points; production builds remain Meson / ./build.
-.PHONY: check lint test verify hooks
+.PHONY: check lint test verify hooks test-aether test-build
 
 check:
 	python3 tools/maintenance/check_repo.py
@@ -12,6 +12,13 @@ lint:
 	git diff --cached --check
 	python3 -m py_compile tools/maintenance/check_repo.py
 	sh -n .githooks/pre-commit
+
+# Focused edit checks. Full discovery below remains the shared checkpoint.
+test-aether:
+	python3 -B tools/temper/run_retained.py maintenance_aether -- python3 -m unittest discover -s tools/maintenance/tests -p 'test_aether_*.py' -v
+
+test-build:
+	python3 -B tools/temper/run_retained.py maintenance_build -- python3 -m unittest discover -s tools/maintenance/tests -p 'test_build_*.py' -v
 
 test:
 	python3 -B tools/temper/run_retained.py maintenance -- python3 -m unittest discover -s tools/maintenance/tests -v

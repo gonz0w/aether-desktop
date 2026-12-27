@@ -19,10 +19,17 @@ Track newer guest evidence separately from this pinned handoff.
 
 ## Execution order
 
+**December 27, 2026 — R1 cleanup and installed session.** Cam advanced
+[maintenance tooling and predecessor retirement](decisions/RELEASE-PLAN-2026-10-26.md#r1-development-and-test-cleanup)
+alongside #52. Start with [the local checks](#r1-local-checks-and-manual-extraction),
+then remove duplicated build and test work at the next affected owner.
+Keep #52 first for installed integration. Preserve the existing guest and
+package pins. No cleanup item grants a new guest run.
+
 **Desktop pickup.** [Aether #464](https://github.com/gonz0w/Aether/issues/464)
 closed after the [graphical shell run](https://github.com/gonz0w/Aether/issues/464#issuecomment-8099969333).
 [Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52#issuecomment-8125231796)
-now needs the Slate startup selection. Keep the original installed
+has the Slate startup selection in PR #628. Keep the original installed
 inputs pinned. Clipboard capture remains disabled.
 
 **2026-12-25 update.** Resume #52 after completing [#537](https://github.com/gonz0w/aether-desktop/issues/537)
@@ -50,13 +57,14 @@ and supersedes the old M1-M8/O1-before-features schedule.
 
 | Order | Outcome |
 | --- | --- |
+| R1 developer tools | #14 focused checks and tool adoption, then #40 verified removals. Apply the shared cleanup criteria below at affected R1 callers. |
 | R1 foundation | #208, #209 and #210 accepted. [Keep Meson](decisions/R1-BUILD-BACKEND-2026-12-13.md). Completed #182 and [#46](decisions/R1-SVG-RENDERER-2026-12-13.md). #70 and #72 complete. Final profile and cost checks stay under #29/#226 with #5/#79. |
 | R1 shared contracts | Reuse accepted CFG/IPC/browser work; complete native text/graphics/layout/theme/icon/binding, data/action/content, protocol/monitor and Lua contracts needed by consumers. |
 | R1 desktop and workspace | Batch related settings/browser/jobs/clipboard/session/service and workspace consumers on actual prerequisites. Optional capabilities retain optional startup/cost. |
 | R1 candidate qualification | Freeze the shipped code and interfaces. Share theme, accessibility, package, dependency, compatibility and native checks across the candidate, and enforce the frozen performance budgets. Track #79 against its existing release contract. |
 | R1 manuals and localization | After implementation, finish installed manuals and examples (#43) and stage-09 language review and release checks (#80) against the stable code and interfaces. |
 | R2 intake review | After #79, review [DESKTOP-02](#human-and-agent-collaboration) with Cam. #456 is the first proposed trial. Preserve the existing release gates. |
-| R2 | Finish its finite source/runtime/tool-adoption/Perl retirement, measured optimization and worker-hardening manifests, then its release gate. |
+| R2 | Finish its finite source/runtime/Perl retirement, measured optimization and worker-hardening manifests, then its release gate. |
 | R3 | Finish #55 developer-tool language retirement and eligible explicitly parked checkpoints, then its release gate. |
 
 All currently defined feature/evaluation contracts target R1; future requests
@@ -79,6 +87,58 @@ without automatically running every OS; preserve full milestone/release coverage
 Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
+
+## R1 local checks and manual extraction
+
+The Desktop lead owns [#14](https://github.com/gonz0w/aether-desktop/issues/14)
+and [#40](https://github.com/gonz0w/aether-desktop/issues/40) on
+`codex/r1-cleanup` from `d48c1cfe3`. The December 27 review covered all
+66 open Desktop issues and the original 91 contracts. The following groups
+give the new order for the open issues. Earlier scheduling notes are historical.
+
+| Order | Open issues and decision |
+| --- | --- |
+| R1 tooling alongside #52 | #14, #40. Reuse #537 platform limits and incremental build checks. Keep #11, #13, #53 dependency and offline checks with package work. |
+| R1 integration and shared contracts | #52, #541, #77, #225, #16, #18, #19, #54, #50, #216. #16 covers protocol conformance. Enforce coding conventions on touched files in review and lint. |
+| R1 consumers | #62, #71, #74, #75, #222, #224. Preserve their dependencies and decisions. |
+| R1 qualification | #3, #5, #29, #226, #231, #235, #43, #80, #79. Keep installed acceptance and release checks. |
+| R2 ownership and retirement | #4, #6, #7, #8, #9, #15, #34, #42. Bring shared input, descriptor, process or lifetime fixes into an affected R1 issue when two callers repeat the work or a reproduced defect blocks it. Keep audit remainders and framework migration here. |
+| R2 experiments and isolation | #25, #33, #37, #38, #39, #41, #227, #234, #366. These target product performance, research or hardening. |
+| R2 intake and acceptance | #455–462, #470–475 and #259. Keep the intake decision after #79. |
+| R3 | #55, #257, #258, #260. Preserve parked boundaries. |
+
+**First delivery.** Give package and incremental build work independent
+retained test commands. Keep the full test list and its failure behavior.
+Compare the two full manual rendering fixtures once before and after
+sharing a lightweight renderer. Preserve real subprocess and failure checks.
+Retire the test-only manual splitter after exact real-section comparison,
+independent fixture coverage and source archive inspection. Keep distribution,
+website, installed Perl and runtime inputs unchanged. Check local repository
+and whitespace gates, focused suite selection and retention, then separate
+review. Stop on unexplained failure. No VM or production install.
+The lead owns `/private/tmp/desktop-r1-cleanup` and private test home
+`/private/tmp/desktop-r1-checks` through integration (1 GiB total, 675 GiB
+free at selection). Apply retention.toml within that budget. Preserve failures
+and review temporary files after handoff. Codex CLI 0.180.0-alpha.5.1 is
+installed. Routed roles follow [local policy](policy/routing.md).
+
+**Local results.** GitHub milestones and current contracts for #14 and #40
+now match R1 (30 open R1, 32 R2 and 4 R3 at the review). The full
+`make -n test` command list matched the base byte for byte. On the arm64
+host `make test-aether` passed 88 tests. `make test-build` initially skipped
+two Meson cases, then passed all 12 with Meson 1.9.1 and Ninja 1.13.
+Both suite ledgers recorded successful exits. The two renderer tests passed
+in 3.922 s before and 1.134 s after the fixture change (one local pair).
+The README length check passed after trimming the status line.
+
+The old splitter (Git blob `1d65210a6ea3b63b1031ee5144243cff47b384ad`)
+matched docs.py on commands, menus and styles (279025, 50091 and 103000
+bytes). Only tests called it. Meson uses the Python extractor for uninstalled
+intermediates. Four focused checks passed including malformed input.
+The [migration crosswalk](../tools/maintenance/README.md#migration-crosswalk)
+retains the earlier adoption results. Next check the metadata predecessors
+against the installed exports and distribution references. Retain the
+active dist script pending #53 archive parity. Neither parent is closed.
 
 ## PORT-01 — Slate startup selection
 

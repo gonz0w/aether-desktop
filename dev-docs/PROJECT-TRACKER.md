@@ -109,6 +109,21 @@ Discard successful container scratch. Allow 20 minutes per profile,
 one explained correction per failure, stop on unexplained repetition.
 Preserve all other worktrees, caches and lab inputs.
 
+**Linux follow-up.** The desktop and Lucide configurations produced
+identical config.h and 24 differing C images. Compare just these two
+profiles once with the #182 build path map and unchanged inputs under
+the same limits. Capture package notice identities in that container.
+Retain the initial comparison. No extra matrix.
+
+**Maintenance checkpoint.** At the fourth related PR the retained
+host maintenance run found five unavailable Xlib/intl cases and one
+stale generator input. Run the affected Xlib and NLS suites in the
+same offline Linux image. #593 moved 11 approved comments by one line.
+Refresh only their locations and the source digest after byte checks.
+Repeat source and Meson archive comparison and verify the only content
+delta from the tested tree. Keep the compiled results for unchanged
+inputs. No new product settings or translations.
+
 ## R1 source archive comparison
 
 [PR #630](https://github.com/gonz0w/aether-desktop/pull/630) merged at

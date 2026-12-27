@@ -25,6 +25,11 @@ extern Atom __real_XInternAtom(Display *, const char *, Bool);
 
 static int batch_calls, owned_single_calls;
 static int batch_sizes[3];
+static int startup_batches;
+static const char *const startup_names[] = {
+	"_NET_STARTUP_INFO_BEGIN", "_NET_STARTUP_INFO",
+	"_NET_STARTUP_ID", "UTF8_STRING"
+};
 static const struct { const char *name; Atom *value; } core_atoms[] = {
 	{ "_MIT_PRIORITY_COLORS", &_XA_MIT_PRIORITY_COLORS },
 	{ "WM_CHANGE_STATE", &_XA_WM_CHANGE_STATE },
@@ -89,7 +94,7 @@ static Bool owned_name(const char *name)
 
 Atom __wrap_XInternAtom(Display *display, const char *name, Bool only_if_exists)
 {
-	if (owned_name(name))
+	if (owned_name(name) || strcmp(name, startup_names[0]) == 0)
 	{
 		owned_single_calls++;
 	}
@@ -99,8 +104,26 @@ Atom __wrap_XInternAtom(Display *display, const char *name, Bool only_if_exists)
 Status __wrap_XInternAtoms(Display *display, char **names, int count,
 	Bool only_if_exists, Atom *atoms)
 {
-	assert(batch_calls < 3 && count > 0 && !only_if_exists);
-	batch_sizes[batch_calls++] = count;
+	assert(count > 0 && !only_if_exists);
+	if (strcmp(names[0], startup_names[0]) == 0)
+	{
+		assert(startup_batches == 0 && count == 4);
+		startup_batches++;
+		for (int i = 0; i < count; i++)
+		{
+			assert(strcmp(names[i], startup_names[i]) == 0);
+		}
+	}
+	else
+	{
+		assert(batch_calls < 3);
+		if (batch_calls == 1)
+		{
+			assert(count == 9 && strcmp(names[8],
+				"_FVWM_MANAGER_CONVERSION_ACK") == 0);
+		}
+		batch_sizes[batch_calls++] = count;
+	}
 	Status status = __real_XInternAtoms(display, names, count, only_if_exists,
 		atoms);
 	assert(status);
@@ -124,8 +147,9 @@ void __wrap_CaptureAllWindows(const exec_context_t *exc)
 {
 	Bool partial = getenv("FVWM_ATOM_PARTIAL") != NULL;
 	/* Colorset initialization retains its independent _XROOTPMAP_ID call. */
-	assert(batch_calls == 3 && owned_single_calls == (partial ? 4 : 1));
-	assert(batch_sizes[0] == 28 && batch_sizes[1] == 8);
+	assert(batch_calls == 3 && startup_batches == 1);
+	assert(owned_single_calls == (partial ? 5 : 1));
+	assert(batch_sizes[0] == 28 && batch_sizes[1] == 9);
 	for (size_t i = 0; i < sizeof(core_atoms) / sizeof(*core_atoms); i++)
 	{
 		assert_atom_name(*core_atoms[i].value, core_atoms[i].name);
@@ -163,7 +187,7 @@ void __wrap_CaptureAllWindows(const exec_context_t *exc)
 	assert(index == count && batch_sizes[2] == count + 1);
 	XFree(bytes);
 	printf("atom-mapping-selection-supported: passed\n");
-	printf("atom-batches: %d/%d/%d; partial-fallback: %d\n",
+	printf("atom-batches: %d/%d/%d + startup 4; partial-fallback: %d\n",
 		batch_sizes[0], batch_sizes[1], batch_sizes[2], owned_single_calls - 1);
 	fflush(stdout);
 	_exit(0);

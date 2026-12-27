@@ -80,5 +80,6 @@ int EWMH_WMIconName(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any);
 void EWMH_SetDesktopNames(struct monitor *);
 void EWMH_fullscreen(FvwmWindow *fw);
+void EWMH_RefreshFullscreen(FvwmWindow *fw);
 
 #endif /* FVWM_EWMH_H */

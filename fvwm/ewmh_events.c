@@ -153,10 +153,10 @@ int ewmh_NumberOfDesktops(
 int ewmh_ActiveWindow(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any)
 {
-	if (ev == NULL)
-	{
+	if (!ev || !fw || ev->xclient.window != FW_W(fw) ||
+	    ev->xclient.format != 32 || ev->xclient.data.l[0] < 0 ||
+	    ev->xclient.data.l[0] > 2)
 		return 0;
-	}
 	execute_function_override_window(
 		NULL, NULL, "EWMHActivateWindowFunc", NULL, 0, fw);
 
@@ -467,6 +467,11 @@ int ewmh_WMState(
 	{
 		ewmh_atom *a1,*a2;
 
+		if (ev->xclient.window != FW_W(fw) || ev->xclient.format != 32 ||
+		    ev->xclient.data.l[0] < 0 || ev->xclient.data.l[0] > 2 ||
+		    ev->xclient.data.l[3] < 0 || ev->xclient.data.l[3] > 2)
+			return 0;
+
 		a1 = ewmh_GetEwmhAtomByAtom(
 			ev->xclient.data.l[1], EWMH_ATOM_LIST_WM_STATE);
 		a2 = ewmh_GetEwmhAtomByAtom(
@@ -476,7 +481,7 @@ int ewmh_WMState(
 		{
 			maximize |= a1->action(fw, ev, NULL, 0);
 		}
-		if (a2 != NULL)
+		if (a2 != NULL && a2 != a1)
 		{
 			maximize |= a2->action(fw, ev, NULL, 0);
 		}
@@ -600,6 +605,9 @@ int ewmh_WMStateFullScreen(
 		int is_full_screen;
 
 		is_full_screen = IS_EWMH_FULLSCREEN(fw);
+		if ((is_full_screen && bool_arg == NET_WM_STATE_ADD) ||
+		    (!is_full_screen && bool_arg == NET_WM_STATE_REMOVE))
+			return 0;
 		if ((bool_arg == NET_WM_STATE_TOGGLE && !is_full_screen) ||
 		    bool_arg == NET_WM_STATE_ADD)
 		{

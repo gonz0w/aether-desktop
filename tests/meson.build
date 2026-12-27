@@ -307,6 +307,14 @@ test('go-sdk-recipe-contract', py,
     timeout: 60,
 )
 if linux_live_x
+    foreach protocol_case : ['focus', 'fullscreen']
+        test('ewmh-' + protocol_case + '-linux', py,
+            args: [files('live_x/ewmh_' + protocol_case + '_live.py'),
+                '--fvwm', fvwm3, '--mfl', fvwm_mfl,
+                '--artifacts-dir', meson.current_build_dir() / 'live-x-artifacts' / protocol_case],
+            suite: 'live-x', is_parallel: false, timeout: 90,
+        )
+    endforeach
     test('ewmh-inventory-xvfb', py,
         args: [files('live_x/ewmh_inventory_live.py'),
                '--fvwm', fvwm3, '--mfl', fvwm_mfl,
@@ -4624,6 +4632,14 @@ if linux_live_x
     endforeach
 endif
 
+
+ewmh_fullscreen_policy_test = executable(
+    'test-ewmh-fullscreen-policy', 'test_ewmh_fullscreen_policy.c',
+    include_directories: includedirs,
+    dependencies: all_found_deps,
+    c_args: ['-UNDEBUG'],
+)
+test('ewmh-fullscreen-policy', ewmh_fullscreen_policy_test)
 
 ewmh_workarea_policy_test = executable(
     'test-ewmh-workarea-policy', 'test_ewmh_workarea_policy.c',

@@ -31,6 +31,8 @@ typedef struct
 	Bool	  primary;
 	RROutput *outputs;
 	int	  output_count;
+	/* Active RandR order, before the canonical name sort. */
+	int	  server_index;
 } monitor_topology_monitor;
 
 typedef struct

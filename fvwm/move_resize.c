@@ -5401,10 +5401,15 @@ static void unmaximize_fvwm_window(
 	 */
 	if (fw->fullscreen.was_maximized) {
 		fw->fullscreen.was_maximized = 0;
+		fw->g.max = fw->fullscreen.g.max;
+		fw->g.max_defect = fw->fullscreen.g.max_defect;
+		fw->g.max_offset = fw->fullscreen.g.max_offset;
 		apply_decor_change(fw);
 	}
 
-	if (fw->logical_client_valid && fw->m != NULL)
+	/* Logical client dimensions describe the normal window, not the
+	 * maximized rectangle saved before fullscreen. */
+	if (!IS_MAXIMIZED(fw) && fw->logical_client_valid && fw->m != NULL)
 	{
 		get_window_borders(fw, &src_borders);
 		src_client.width = fw->g.frame.width -

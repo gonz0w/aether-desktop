@@ -863,7 +863,13 @@ out:
 			hints.base_height = fw->hints.base_height;
 			hints.win_gravity = fw->hints.win_gravity;
 
-			if ((kind == GEOMETRY_TRANSITION_MAXIMIZED ||
+			/* A span can change the owning monitor while the resize
+			 * is in progress. Preserve the accepted root rectangle. */
+			if (kind == GEOMETRY_TRANSITION_FULLSCREEN && snapshot &&
+			    fw->fullscreen.target_epoch &&
+			    fw->fullscreen.target_epoch == snapshot->epoch)
+				dest_frame = fw->fullscreen.target;
+			else if ((kind == GEOMETRY_TRANSITION_MAXIMIZED ||
 			     kind == GEOMETRY_TRANSITION_FULLSCREEN) &&
 			    fw->m->si != NULL)
 			{

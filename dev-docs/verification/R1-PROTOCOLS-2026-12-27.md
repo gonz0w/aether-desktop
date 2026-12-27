@@ -128,6 +128,31 @@ restart and restore observations. The manual rendered without warnings.
 Installed Aether, different decorations across restart and physical
 multi-monitor qualification remain open.
 
+## R02 visibility requests under #18
+
+Six of the [13 observations](EWMH-SKIP-2026-12-27.json) failed on
+8496ed969. Reuse the #646 binaries. To reproduce, insert the recorded
+lines before the specified line in a test copy of the inventory,
+preserving a newline after each line. Run the command below with
+`--without-iconv`. Each action waits for a later SKIP_TASKBAR update on
+a second window. The failure concerns the target's published state.
+
+| Request | Expected | Observed |
+| --- | --- | --- |
+| Add only SKIP_PAGER or SKIP_TASKBAR | Requested state only | Both |
+| Toggle both from clear, either order | Both | Neither |
+| Remove one after adding both | Other state only | Neither |
+
+Both handlers read and write the same WindowListSkip flag. The second
+toggle undoes the first. This also affects the default WindowList,
+palette eligibility and workspace placement. FvwmPager and FvwmIconMan
+consume the flag when configured to honor the skip list. These consumer
+effects follow from source inspection. The test measured X properties
+only. Keep explicit WindowListSkip rules and module options usable.
+Separate the two protocol states and verify initial hints, live changes,
+paired toggles, style changes, module delivery and restart before
+claiming support. Keep this row open.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

@@ -53,6 +53,11 @@ records the open backlog and implementation order.
    before claiming a speedup. Keep the shared runtime cadence, installed
    Aether qualification and release gates.
 
+[PR #632](https://github.com/gonz0w/aether-desktop/pull/632) completed
+#53, #14 and #40. Use the [incremental build evidence](../verification/R1-REUSE-2026-12-27.md)
+for local development. Continue #52 on the selected installed inputs.
+Finish #226 against the installed candidate with #29 at release testing.
+
 ## Owner-approved prototype cutoff — 2026-11-07
 
 The [accepted cutoff](REJECTED-PROTOTYPE-R1-CUTOFF-2026-11-07.md) completes

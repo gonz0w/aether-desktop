@@ -1752,6 +1752,7 @@ monitor_update_ewmh(void)
 
 	for (t = Scr.FvwmRoot.next; t; t = t->next) {
 		update_fvwm_monitor(t);
+		EWMH_RefreshFullscreen(t);
 	}
 }
 

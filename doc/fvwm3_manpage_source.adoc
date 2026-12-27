@@ -984,6 +984,17 @@ AddToFunc EWMHActivateWindowFunc I Iconify Off
 
 additionally warps the pointer to the center of the window.
 
+A managed client can send a format-32 `_NET_WM_FULLSCREEN_MONITORS`
+message with top, bottom, left and right monitor indexes and a source
+value from 0 through 2. Indexes are zero-based in active RandR server
+order. On acceptance, FVWM publishes the four indexes as CARDINAL/32 on
+the client. A fullscreen client is retargeted immediately. Otherwise FVWM
+remembers the request until the client enters fullscreen. The request does
+not toggle fullscreen or create a separate fullscreen state authority.
+The resulting geometry uses actual monitor pixels rather than work areas.
+When the monitor topology changes, the selection is invalidated and
+fullscreen falls back to a single monitor.
+
 The EWMH specification introduces the notion of Working Area. Without
 ewmh support the Working Area is the full visible screen (or all your
 screens if you have a multi head setup with RandR). However, compliant

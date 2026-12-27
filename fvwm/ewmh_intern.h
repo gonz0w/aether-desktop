@@ -133,6 +133,8 @@ int ewmh_WMDesktop(
 int ewmh_MoveResize(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any);
 
+int ewmh_fullscreen_monitors(
+	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any);
 int ewmh_WMState(
 	FvwmWindow *fw, XEvent *ev, window_style *style, unsigned long any);
 int ewmh_WMStateFullScreen(

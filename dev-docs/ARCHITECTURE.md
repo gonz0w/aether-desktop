@@ -1222,6 +1222,13 @@ caches before monitor publication. [Linux observations](verification/EWMH-PARTIA
 cover both outputs. Nonsticky-page panels and multi-monitor root
 authority remain separately owned.
 
+Fullscreen requests use the server index captured before RandR monitor
+sorting. `ewmh_fullscreen_policy.h` resolves the four edges in one
+committed snapshot. The window retains the rectangle and epoch alongside
+its saved geometry. The existing maximize path applies it, and monitor
+updates revoke stale choices after a topology change. See the
+[fullscreen checks](verification/EWMH-FULLSCREEN-2026-12-27.md).
+
 The browser's [provider transport](../bin/FvwmPrompt/cmd/fvwmfilebrowser/provider.go)
 registers the owner, reconciles current native selection, publishes acknowledged
 results and chunks replies. [Read-only query policy](../bin/FvwmPrompt/cmd/fvwmfilebrowser/provider_query.go)

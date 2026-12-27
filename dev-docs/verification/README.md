@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Fullscreen and client protocols](EWMH-FULLSCREEN-2026-12-27.md) covers monitor selection, focus, extents and lifecycle.
 - [Partial reservations](EWMH-PARTIAL-2026-12-27.md) checks dock hints, per-monitor work areas, unplug and reattach.
 
 - [Form glyphs](ICON-FORM-2026-12-27.md) follows named icons across two outputs and checks Buttons against the earlier captures.

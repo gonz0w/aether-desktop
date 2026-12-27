@@ -98,6 +98,7 @@ def run(options):
             candidates = ['_NET_WM_STRUT_PARTIAL', '_NET_WM_FULLSCREEN_MONITORS',
                 '_NET_WM_USER_TIME', '_NET_WM_USER_TIME_WINDOW',
                 '_NET_WM_PING', '_NET_WM_SYNC_REQUEST', '_NET_REQUEST_FRAME_EXTENTS']
+            assert [name for name in candidates if name in names] == candidates[:2]
             evidence['advertisement'] = {'names': names,
                 'source_sha256': hashlib.sha256(source).hexdigest(),
                 'candidate_presence': {name: name in names for name in candidates}}
@@ -137,17 +138,32 @@ def run(options):
             wait_for_predicate('stacking publication', lambda:
                 property_value(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32) == expected,
                 time.monotonic()+5, process=core)
-            extents = []
-            for item in clients:
+            x.XTranslateCoordinates.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+                C.c_int, C.c_int, C.POINTER(C.c_int), C.POINTER(C.c_int),
+                C.POINTER(C.c_ulong)]
+
+            def edges(item):
+                frame = item.frame()
                 value = property_value(item.window, '_NET_FRAME_EXTENTS', 'CARDINAL', 32)
-                assert len(value) == 4
+                left, top, child = C.c_int(), C.c_int(), C.c_ulong()
+                assert x.XTranslateCoordinates(d, item.window, frame, 0, 0,
+                    C.byref(left), C.byref(top), C.byref(child))
                 _, _, width, height = item.geometry(item.window)
-                _, _, frame_width, frame_height = item.geometry(item.frame())
-                assert frame_width == width+value[0]+value[1], value
-                assert frame_height == height+value[2]+value[3], value
-                extents.append(value)
+                _, _, fw, fh = item.geometry(frame)
+                measured = [left.value, fw-left.value-width, top.value, fh-top.value-height]
+                assert value == measured, (value, measured)
+                return value
+
+            extents = [edges(item) for item in clients]
+            assert extents[0][2] > extents[0][3]
+            connection.send(b'Style "FVWM transition probe" !Title, BorderWidth 2, HandleWidth 2\n')
+            connection.send(b'UpdateStyles\n')
+            connection.echo('inventory-restyle')
+            changed = [edges(item) for item in clients]
+            assert all(v == [2,2,2,2] for v in changed), changed
             evidence['clients_and_extents'] = {'mapping_order': windows,
-                'stacking_after_raise': expected, 'actual_pixel_extents': extents}
+                'stacking_after_raise': expected, 'actual_pixel_extents': extents,
+                'after_restyle': changed}
             # Client destruction must remove stale IDs from both publications.
             client.x.XDestroyWindow(d, windows[0])
             client.window = None

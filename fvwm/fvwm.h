@@ -671,6 +671,8 @@ typedef struct FvwmWindow
 		int is_iconified;
 		int is_shaded;
 		int was_maximized;
+		rectangle target;
+		uint64_t target_epoch;
 	} fullscreen;
 
 	/* multi purpose scratch structure */

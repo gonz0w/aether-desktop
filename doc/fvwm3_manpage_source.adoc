@@ -6871,6 +6871,11 @@ _EWMHIgnoreStateHints_ causes fvwm to ignore initial EWMH state hints
 when a new window is mapped. The default _EWMHUseStateHints_ causes
 fvwm to accept such hints.
 +
+An ordinary initial `_NET_WM_DESKTOP` hint for an advertised desktop
+places the window there without switching the current desktop. Explicit
+_StartsOnDesk_ and group or transient placement take priority.
+_EWMHIgnoreStateHints_ ignores the initial hint.
++
 FVWM tracks and publishes `_NET_WM_STATE_MODAL` changes for parent and
 group dialogs. The application handles input blocking. A live modal state
 change leaves focus alone. Initial transient focus behavior is unchanged.

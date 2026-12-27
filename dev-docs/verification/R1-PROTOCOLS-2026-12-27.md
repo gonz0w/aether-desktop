@@ -309,6 +309,41 @@ one screen and representable desktop IDs only.
 
 Inventory SHA-256 `0ed4c9774fbbe7594efa3f0ba91c344ff39d6c4676f76cb0f528bfefe09f3431`.
 
+## W03 application desktop limits under #18
+
+With 301 desktops on one Xvfb screen, all six ordinary clients on
+#654 started on 0. Moves to 1, 255, 256 and 300 then succeeded.
+A move to 1024 published that ID on the window while the root still
+reported only 301 desktops. The first correction prevented that move,
+but initial hints were still lost. The policy test and manual render
+passed. Both failed inventories remain recorded below.
+
+The second style lookup clears the temporary style. The final monitor
+assignment also moves the client to the current desk. Resolving the
+cached hint at that assignment preserves placement precedence and uses
+the selected monitor's published count. A live move checks publication
+capacity before it can clear stickiness. The same eight-case inventory
+then passed on Linux arm64 with the following observations.
+
+| Requested ID | Initial desk | After live request |
+| --- | --- | --- |
+| 1, 255, 256, 300 | Each requested desk | Each requested desk |
+| 1024 | 0 | 0 |
+| 1 with StartsOnDesk 2 and SkipMapping | 2 | 1 |
+| 1 with EWMHIgnoreStateHints | 0 | 1 |
+| 301, observational only | 0 | 301 with count 302 |
+
+Desktop 0 stayed current at adoption. The last row retains existing
+implicit growth on a live move. It has no R1 policy disposition yet.
+The ordinary FVWM commands, later monitor reassignment and capture
+are outside this test.
+
+| Run | Manager SHA-256 prefix | Inventory SHA-256 prefix | Outcome |
+| --- | --- | --- | --- |
+| bounds | e876c45f370b | 927948dc0bd1 | Initial and oversized requests failed |
+| boundsfixed | a82496c4f6ed | 455ab554acb6 | Initial requests failed |
+| finalmonitor | 11c4fb2bf5d9 | 455ab554acb6 | Listed IDs and capacity controls passed |
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

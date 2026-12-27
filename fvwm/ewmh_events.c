@@ -283,6 +283,18 @@ int ewmh_WMDesktop(
 		}
 		else if (d <= INT_MAX)
 		{
+			struct monitor *m = fw->m;
+			unsigned count;
+
+			/* Validate before clearing stickiness or moving the client. */
+			if (!fvwm_ewmh_desktop_count(m->ewmhc.NumberOfDesktops,
+				m->virtual_scr.CurrentDesk, (int)d,
+				m->ewmhc.MaxDesktops, XMaxRequestSize(dpy), &count)
+			    || d >= count)
+			{
+				fvwm_debug(__func__, "unpublishable desktop %lu", d);
+				return 0;
+			}
 			if (IS_STICKY_ACROSS_PAGES(fw) ||
 			    IS_STICKY_ACROSS_DESKS(fw))
 			{
@@ -352,14 +364,7 @@ int ewmh_WMDesktop(
 			S_SET_IS_STICKY_ACROSS_DESKS(SCM(*style), 1);
 			S_SET_IS_STICKY_ACROSS_DESKS(SCC(*style), 1);
 		}
-		else if (val[0] < 256)
-		{
-			/* prevent crazy hints ?? */
-			style->flags.use_start_on_desk = 1;
-			style->flag_mask.use_start_on_desk = 1;
-			style->change_mask.use_start_on_desk = 1;
-			SSET_START_DESK(*style, val[0]);
-		}
+		/* Placement resolves ordinary IDs on the selected monitor. */
 		SET_HAS_EWMH_INIT_WM_DESKTOP(fw, EWMH_STATE_HAS_HINT);
 		fw->ewmh_hint_desktop = val[0];
 		free(val);

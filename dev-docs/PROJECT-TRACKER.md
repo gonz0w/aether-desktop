@@ -24,6 +24,48 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**W03 application desktop limits.** Desktop lead owns #16 and #18
+on `codex/18-desktop-bounds` from 56256067f. Compare initial and
+live desktop hints against root publication at normal IDs, the old
+256 cutoff and the publication bound. Preserve sticky values,
+configured commands and explicit styles. One inventory, one focused
+correction on diagnosis. Reuse remaining r02-requests resources.
+Require local checks and separate review. Record any needed decision
+on implicit growth before changing that behavior.
+
+Baseline bounds showed all six clients starting on 0. A later move
+to 301 grew the list from 301 to 302. A move to 1024 published 1024
+on the client while the root still listed 301 desktops. Pending Cam
+decision for both initial hints and live moves: allow bounded dynamic
+growth or require an already advertised desktop. Explicit FVWM desktop
+numbers and sticky sentinels are separate.
+
+**W03 bounds checkpoint.** Stop the two-run campaign. Retain bounds
+and boundsfixed in r02-requests. The incremental manager and desktop
+policy test compiled, the unit test passed and the manual rendered.
+The live fix refused ID 1024. StartsOnDesk and EWMHIgnoreStateHints
+worked, but initial 1, 255, 256 and 300 still opened on 0. No merge
+or acceptance. The second lookup clears the temporary style, yet
+using the cached hint in placement alone was insufficient. Desktop
+lead to trace hint persistence and placement without another run.
+Resume out-of-list policy work only with the owner decision.
+
+**Final monitor assignment.** Desktop lead and independent analyst
+identified the later unconditional move to the chosen monitor's
+current desk, after placement. Explicit StartsOnDesk bypasses that
+path, explaining the passing control. Separate the already published
+IDs and impossible ID 1024 from the pending growth choice. Keep
+ID 301 observational and preserve existing behavior there. Test
+one changed final monitor assignment with the eight-case boundsfixed
+fixture and incremental manager in the remaining r02-requests budget.
+Stop on any mismatch. No new executor, growth decision or retries.
+
+[Final monitor results](verification/R1-PROTOCOLS-2026-12-27.md#w03-application-desktop-limits-under-18)
+passed the listed and impossible IDs, explicit style and ignored hints.
+Keep #16 and #18 open for Cam's implicit growth decision, separate
+multi-monitor ownership, request coverage and installed acceptance.
+Carry lifecycle and placement checks into the next shared checkpoint.
+
 **R02 desktop requests.** Desktop lead owns #16 and #18 on
 `codex/18-desktop-requests` from 73282152d. Check the root table
 against actual page motion, geometry, count and current desktop.

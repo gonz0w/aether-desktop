@@ -229,6 +229,77 @@ def check_desktops(client, witness, atom, prop, core, evidence):
     assert skipped() == initial
 
 
+def check_desktop_limits(client, witness, atom, prop, core, evidence):
+    x, d, root = client.x, client.display, client.root
+    count, desk = '_NET_NUMBER_OF_DESKTOPS', '_NET_WM_DESKTOP'
+    rows = evidence['desktop_limits'] = []
+    skip = atom('_NET_WM_STATE_SKIP_TASKBAR')
+    x.XChangeProperty.argtypes = [C.c_void_p, C.c_ulong, C.c_ulong,
+        C.c_ulong, C.c_int, C.c_int, C.c_void_p, C.c_int]
+
+    def skipped():
+        return skip in (prop(witness, '_NET_WM_STATE', 'ATOM', 32,
+            optional=True) or [])
+
+    def ordered():
+        enabled = not skipped()
+        send_request(client, witness, '_NET_WM_STATE', atom,
+            [int(enabled), skip, 0, 1, 0])
+        x.XSync(d, 0)
+        wait_for_predicate('desktop limit witness', lambda:
+            skipped() == enabled, time.monotonic()+5, process=core)
+
+    def cardinal(window, name):
+        value, = prop(window, name, 'CARDINAL', 32)
+        return value & 0xffffffff
+
+    initial = skipped()
+    send_request(client, root, count, atom, [301, 0, 0, 0, 0])
+    ordered()
+    assert cardinal(root, count) == 301
+    for requested, title in [(1, b'ordinary'), (255, b'ordinary'),
+            (256, b'ordinary'), (300, b'ordinary'), (301, b'ordinary'),
+            (1024, b'ordinary'), (1, b'explicit desk'), (1, b'ignore desk')]:
+        window = x.XCreateSimpleWindow(d, root, 20, 20, 90, 60, 0, 0, 0)
+        try:
+            x.XStoreName(d, window, title)
+            value = C.c_ulong(requested)
+            x.XChangeProperty(d, window, atom(desk), atom('CARDINAL'),
+                32, 0, C.byref(value), 1)
+            x.XMapWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('desktop hint adoption', lambda:
+                window in prop(root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+                time.monotonic()+5, process=core)
+            row = dict(requested=requested, title=title.decode(),
+                start=cardinal(window, desk),
+                start_count=cardinal(root, count))
+            rows.append(row)
+            assert cardinal(root, '_NET_CURRENT_DESKTOP') == 0, row
+            send_request(client, window, desk, atom, [requested, 1, 0, 0, 0])
+            ordered()
+            row.update(moved=cardinal(window, desk), count=cardinal(root, count))
+        finally:
+            x.XDestroyWindow(d, window)
+            x.XSync(d, 0)
+            wait_for_predicate('desktop hint removal', lambda:
+                window not in prop(root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+                time.monotonic()+5, process=core)
+    send_request(client, root, count, atom, [1, 0, 0, 0, 0])
+    ordered()
+    assert skipped() == initial and cardinal(root, count) == 1
+    for row in rows:
+        assert row['start'] < row['start_count'] and row['moved'] < row['count'], row
+        if row['title'] == 'explicit desk':
+            assert (row['start'], row['moved']) == (2, 1), row
+        elif row['title'] == 'ignore desk':
+            assert (row['start'], row['moved']) == (0, 1), row
+        elif row['requested'] < 301:
+            assert row['start'] == row['moved'] == row['requested'], row
+        elif row['requested'] == 1024:
+            assert row['start'] == row['moved'] == 0, row
+
+
 def check_close(client, witness, atom, prop, connection, core, evidence):
     x, d = client.x, client.display
     x.XCheckTypedWindowEvent.argtypes = [C.c_void_p, C.c_ulong, C.c_int,
@@ -548,6 +619,8 @@ def run(options):
             config = runtime.root / 'config'
             config.write_text(f'ModulePath {options.mfl.parent}\n'
                 'Style * TileCascadePlacement, EWMHUseStackingOrderHints, IconTitleFormat label-%i\n'
+                'Style "explicit desk" StartsOnDesk 2, SkipMapping\n'
+                'Style "ignore desk" EWMHIgnoreStateHints\n'
                 'AddToFunc StartFunction I Module FvwmMFL\n')
             core = runtime.start('core', [str(options.fvwm), '-d', display,
                 '-f', str(config)], 'core.log', runtime.environment({
@@ -739,6 +812,8 @@ def run(options):
             evidence['initial_group_modal'] = True
             evidence['initial_taskbar_only'] = True
             check_desktops(client, windows[1], atom, property_value, core, evidence)
+            check_desktop_limits(client, windows[1], atom, property_value,
+                core, evidence)
             check_close(client, windows[1], atom, property_value, connection,
                 core, evidence)
             check_allowed_actions(windows[1], connection, atom_name,

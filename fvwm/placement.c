@@ -42,6 +42,7 @@
 #include "virtual.h"
 #include "stack.h"
 #include "ewmh.h"
+#include "ewmh_desktop_policy.h"
 #include "icons.h"
 #include "add_window.h"
 #include "expand.h"
@@ -119,7 +120,7 @@ typedef enum
 	PR_DESK_WINDOW_GROUP_LEADER,
 	PR_DESK_WINDOW_GROUP_MEMBER,
 	PR_DESK_TRANSIENT,
-	PR_DESK_XPROP_XA_WM_DESKTOP
+	PR_DESK_EWMH
 } preason_desk_t;
 
 typedef struct
@@ -1933,33 +1934,6 @@ static int _place_window(
 				}
 			}
 		}
-
-#if 0
-		{
-			/* migo - I am not sure this block is ever needed */
-
-			Atom atype;
-			int aformat;
-			unsigned long nitems, bytes_remain;
-			unsigned char *prop;
-
-			if (
-				XGetWindowProperty(
-					dpy, FW_W(fw), _XA_WM_DESKTOP, 0L, 1L,
-					True, _XA_WM_DESKTOP, &atype, &aformat,
-					&nitems, &bytes_remain, &prop) ==
-				Success)
-			{
-				if (prop != NULL)
-				{
-					fw->Desk = *(unsigned long *)prop;
-					XFree(prop);
-					reason->desk.reason =
-						PR_DESK_XPROP_XA_WM_DESKTOP;
-				}
-			}
-		}
-#endif
 	}
 	reason->desk.desk = fw->Desk;
 	/* I think it would be good to switch to the selected desk
@@ -2026,8 +2000,22 @@ static int _place_window(
 		((!Restarting && Scr.flags.are_windows_captured)) &&
 		mode != PLACE_AGAIN) {
 		struct monitor *mnew = FindScreenOfXY(attr_g->x, attr_g->y);
+		int desk = mnew->virtual_scr.CurrentDesk;
+
+		/* Resolve the cached hint against the final monitor, without
+		 * switching the user's desktop or overriding placement rules. */
+		if (mode == PLACE_INITIAL &&
+		    reason->desk.reason == PR_DESK_CURRENT &&
+		    HAS_EWMH_INIT_WM_DESKTOP(fw) == EWMH_STATE_HAS_HINT &&
+		    fvwm_ewmh_desktop_index(fw->ewmh_hint_desktop,
+			mnew->ewmhc.CurrentNumberOfDesktops))
+		{
+			desk = (int)fw->ewmh_hint_desktop;
+			reason->desk.reason = PR_DESK_EWMH;
+			reason->desk.desk = desk;
+		}
 		fw->m = mnew;
-		do_move_window_to_desk(fw, mnew->virtual_scr.CurrentDesk);
+		do_move_window_to_desk(fw, desk);
 		pstyle->flags.initial_placement_done = 1;
 	}
 
@@ -2183,8 +2171,8 @@ static void _explain_placement(FvwmWindow *fw, pl_reason_t *reason)
 	case PR_DESK_TRANSIENT:
 		r = "transient window placed on same desk as parent";
 		break;
-	case PR_DESK_XPROP_XA_WM_DESKTOP:
-		r = "specified by _XA_WM_DESKTOP property";
+	case PR_DESK_EWMH:
+		r = "specified by _NET_WM_DESKTOP property";
 		break;
 	default:
 		r = "bug";

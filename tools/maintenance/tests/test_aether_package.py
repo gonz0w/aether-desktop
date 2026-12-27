@@ -20,7 +20,11 @@ class InventoryTests(unittest.TestCase):
         self.assertFalse(slate['qualified'])
         self.assertEqual(slate['source_notices'], plan['source_notices'])
         files = slate['files']
-        self.assertEqual(len(files), 19)
+        self.assertEqual(len(files), 20)
+        defaults = files['/usr/local/share/fvwm3/ConfigFvwmDefaults']
+        source = 'fvwm/ConfigFvwmDefaults'
+        self.assertEqual(defaults, dict(kind='config', mode='0644', source=source,
+                                        **package.file_identity(package.ROOT / source)))
         self.assertEqual(slate['manager'], plan['headless_probe'][0])
         self.assertEqual(files[slate['worker']]['go_package'], './cmd/fvwmdesktopworker')
         go = {p for p, entry in plan['files'].items() if entry['kind'] == 'go'}

@@ -175,9 +175,15 @@ def slate_plan():
         'fvwm-script-ComExample': 'script example',
     }
     excluded = {}
+    data = Path(OPTIONS['prefix']) / 'share/fvwm3'
+    # SetRCDefaults reads this even before choosing a user or stock config.
+    defaults = str(data / 'ConfigFvwmDefaults')
+    source = 'fvwm/ConfigFvwmDefaults'
+    selected[defaults] = dict(files[defaults], source=source,
+                              **file_identity(source_file(ROOT, source)))
     for path, entry in files.items():
         if entry['kind'] == 'defaults':
-            relative = Path(path).relative_to(Path(OPTIONS['prefix']) / 'share/fvwm3')
+            relative = Path(path).relative_to(data)
             selected[path] = dict(entry, source=str(relative),
                                   **file_identity(source_file(ROOT, relative)))
         elif entry['kind'] == 'go' and path not in selected:

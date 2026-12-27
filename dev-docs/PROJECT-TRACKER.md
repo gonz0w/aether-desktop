@@ -92,7 +92,8 @@ No installed pin, launch, package, guest or OS change.
 
 The first CLI invocation used a removed multi-argument Python path
 operation. Joining the base path first fixed it. All 25 package tests
-passed. The plan selects seven programs and twelve data files, with
+passed. Review found the core also reads `ConfigFvwmDefaults` before Slate.
+Including it brings the plan to seven programs and thirteen data files, with
 two Go outputs selected and ten excluded. [Aether #411](https://github.com/gonz0w/Aether/issues/411)
 owns native module pipes and worker execution. Direct startup still
 requires a new launch decision. Keep installed qualification open.

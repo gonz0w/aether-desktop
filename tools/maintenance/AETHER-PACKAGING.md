@@ -77,6 +77,7 @@ identities. It also accounts for the other Go outputs in the full
 inventory. These identities describe source inputs and do not supply
 installed notices or establish license closure.
 
+FVWM reads `ConfigFvwmDefaults` during core initialization.
 The stock `default-config/config` reads `desktop.fvwm`, whose
 `StartFunction` launches the panel and its modules. `FvwmDesktop` reads
 `palettes.json` during initialization and requests application and status

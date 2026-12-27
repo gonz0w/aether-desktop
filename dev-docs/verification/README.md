@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Visible Slate decorations](SLATE-DECORATIONS-2026-12-27.md) covers focus, overrides and terminal controls on Linux.
+
 - [Incremental R1 builds](R1-REUSE-2026-12-27.md) measures wrapper reuse and staged dependencies.
 - [Offline R1 source](R1-OFFLINE-2026-12-27.md) compares Meson archives, three Linux test profiles and two x86_64 Aether builds.
 

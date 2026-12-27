@@ -40,6 +40,7 @@ C_REQUIREMENTS = [
 ]
 INSTALLED_ABI = 'aether-installed-af-unix-v1'
 VISIBLE_ARGV_SHA256 = '9e2e8466b558568a0f395e4d14405dd39a2040bcd3f61f0a446ceb9d86dc872a'
+VISIBLE_DECORATIONS_SHA256 = '428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3'
 GO_MODULE = 'github.com/fvwmorg/FvwmPrompt'
 
 
@@ -668,6 +669,87 @@ def visible_manager_argv():
     return argv
 
 
+def visible_decorations():
+    """Propose a stock decoration fragment without changing installed inputs."""
+    sources, lines = {}, {}
+    for name in ('config', 'desktop.fvwm'):
+        relative = 'default-config/' + name
+        path = source_file(ROOT, relative)
+        with path.open('rb') as stream:
+            data = stream.read(65537)
+        if len(data) > 65536 or not data.endswith(b'\n') or b'\r' in data:
+            raise ValueError('expected bounded LF Slate source ' + relative)
+        sources[relative] = dict(bytes=len(data),
+                                 sha256=hashlib.sha256(data).hexdigest())
+        lines[name] = data.decode('ascii').splitlines()
+
+    def one(name, prefix):
+        matches = [line for line in lines[name] if line.startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError('expected one Slate declaration ' + prefix)
+        return matches[0]
+
+    def section(first, after):
+        start = lines['desktop.fvwm'].index(one('desktop.fvwm', first))
+        end = lines['desktop.fvwm'].index(one('desktop.fvwm', after))
+        if end <= start:
+            raise ValueError('Slate declaration order differs')
+        return lines['desktop.fvwm'][start:end]
+
+    selected = [one('config', f'Colorset {n} ') for n in range(1, 5)]
+    selected += [one('desktop.fvwm', 'Style * BorderWidth '),
+                 one('desktop.fvwm', 'Style * BorderColorset ')
+                 .removesuffix(', !Icon')]
+    selected += section('TitleStyle ', '# Native FVWM menus ')
+    selected += section('DestroyFunc SlateMove', 'DestroyFunc SlateSendDesk')
+    selected += [line for line in section('DestroyMenu SlateWindow', '# Super+Space:')
+                 if 'SlateSendDesk' not in line and not line.endswith(' Stick')]
+    selected += [one('desktop.fvwm', f'Mouse 1 {context} A ')
+                 for context in ('1', '2', '4', '6', 'T', 'FS')]
+    selected += [one('desktop.fvwm', 'Mouse 3 T A '),
+                 one('desktop.fvwm', 'Silent Key F4 A M ')]
+    config = '\n'.join(line for line in selected if line) + '\n'
+    content = config.encode('ascii')
+    digest = hashlib.sha256(content).hexdigest()
+    # Reviewing the digest is necessary when a selected stock command changes.
+    # It also rejects newly added executable commands inside a selected block.
+    if digest != VISIBLE_DECORATIONS_SHA256:
+        raise ValueError('Slate decoration subset differs from the approved input')
+    path = OPTIONS['prefix'] + '/share/fvwm3/aether-decorations.fvwm'
+    argv = visible_manager_argv() + ['-c', 'Read ' + path]
+    packed, used = pack_visible_launch(argv)
+    argv_data = ('\n'.join(argv) + '\n').encode('ascii')
+    return dict(schema='aether-desktop-visible-decorations-v1', qualified=False,
+                path=path, mode='0644', config=config, bytes=len(content),
+                sha256=digest, sources=sources, argv=argv,
+                argv_sha256=hashlib.sha256(argv_data).hexdigest(),
+                record_sha256=hashlib.sha256(packed).hexdigest(),
+                launch_limits=dict(record_bytes=512, argv_capacity=20,
+                                   environment_capacity=10, string_capacity=384,
+                                   argument_count=len(argv), string_bytes=used))
+
+
+def pack_visible_launch(argv):
+    """Follow Aether native_launch.queryArguments, including reserved bytes."""
+    env = ['DISPLAY=:0', 'FVWM_USERDIR=/tmp/f', 'FVWMMFL_SOCKET_PATH=/tmp/f']
+    if not argv or not argv[0] or len(argv) > 20 or len(env) > 10:
+        raise ValueError('visible launch exceeds the packed vector limits')
+    # Offsets in both tables are relative to the shared string area at 128.
+    expected = bytearray(512)
+    used = 0
+    # Bytes 76 through 127 must remain zero.
+    for base, strings, maximum in ((16, argv, 160), (56, env, 32)):
+        for index, string in enumerate(strings):
+            field = string.encode('ascii') + b'\0'
+            if '\0' in string or len(field) > maximum or used + len(field) > 384:
+                raise ValueError('invalid packed visible launch string')
+            struct.pack_into('<H', expected, base + 2 * index, used)
+            expected[128 + used:128 + used + len(field)] = field
+            used += len(field)
+    struct.pack_into('<4H', expected, 0, len(argv), len(env), used, 1)
+    return bytes(expected), used
+
+
 def verify_visible_argv(record):
     """Match the complete launch.queryArguments v1 record, including padding."""
     info = record.lstat()
@@ -676,17 +758,7 @@ def verify_visible_argv(record):
     with record.open('rb') as stream:
         data = stream.read(513)
     argv = visible_manager_argv()
-    env = ['DISPLAY=:0', 'FVWM_USERDIR=/tmp/f', 'FVWMMFL_SOCKET_PATH=/tmp/f']
-    # Offsets in both tables are relative to the shared string area at 128.
-    expected = bytearray(512)
-    used = 0
-    for base, strings in ((16, argv), (56, env)):
-        for index, string in enumerate(strings):
-            field = string.encode('ascii') + b'\0'
-            struct.pack_into('<H', expected, base + 2 * index, used)
-            expected[128 + used:128 + used + len(field)] = field
-            used += len(field)
-    struct.pack_into('<4H', expected, 0, len(argv), len(env), used, 1)
+    expected, _ = pack_visible_launch(argv)
     if data != expected:
         raise ValueError('packed launch differs from the visible manager contract')
     return dict(schema='aether-desktop-visible-argv-v1', qualified=False,
@@ -804,6 +876,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('slate-plan', help='select stock Slate startup inputs')
+    commands.add_parser('visible-decorations', help='propose stock visible window decorations')
     commands.add_parser('plan', help='print the expected inventory without a build')
     commands.add_parser('c-targets', help='print Meson executable selectors for C programs')
     compare = commands.add_parser('compare-stage', help='compare a pinned Aether development stage')
@@ -852,6 +925,8 @@ def main():
             result = verify_visible_argv(args.record)
         elif args.action == 'slate-plan':
             result = slate_plan()
+        elif args.action == 'visible-decorations':
+            result = visible_decorations()
         elif args.action == 'plan':
             result = plan()
         else:

@@ -98,6 +98,38 @@ Retain unrelated failed evidence with its owner rather than repeatedly rerunning
 it. Use frozen-test wait time for independent work without modifying tested
 inputs. [Detailed cadence](WORKFLOW.md#implementation-batches-and-test-cadence).
 
+## Visible Slate decoration handoff
+
+Desktop lead owns #52 and #541 on `codex/541-visible-decorations`
+from `6cfa3dfb5`. Aether #411 owns Go pipe and worker execution.
+The visible launch bypasses stock configuration. Give the OS packager a
+separate offline decoration candidate for two terminals. Preserve v1,
+headless startup and installed inputs until Origins and Aether select
+the candidate. Reuse stock Slate rules, preserve automatic placement
+and test focus colors, window buttons and later trusted overrides.
+No panel, wallpaper, guest, OS edits or new default package selection.
+
+Use focused host tests and a Linux Xvfb comparison for the changed
+launch contract. Lead owns /private/tmp/desktop541 through review,
+up to 256 MiB host, one offline Linux container, 2 CPUs, 3 GiB RAM,
+4 GiB scratch and 20 minutes. One correction per explained failure,
+then retain diagnostics and checkpoint. Require local checks and
+separate review. Installed screenshots and native controls stay open.
+
+**Fixture checkpoint.** The auxiliary v1 xterm baseline kept the first
+focus on a second client click, even with separated clicks. Stop that
+fixture and retain both results. It did not load the new fragment.
+Use the existing #530 Linux Aether Terminal and Zsh adapter for the
+candidate and override checks. It has its own passing v1 capture,
+click locations derived from overlapping frames, PTY output and
+stacking assertions. Keep the same container and limits.
+
+**Desktop handoff.** The [offline proposal and Linux captures](verification/SLATE-DECORATIONS-2026-12-27.md)
+cover both terminals, focus colors, an explicit override, maximize,
+restore, minimize and close. The packed record passed the Aether parser.
+The proposed fragment is 1,372 bytes. Origins and Aether #246 own the
+installed selection, launch and boot evidence. Keep #52 and #541 open.
+
 ## Backlog — use Slate window decorations by default
 
 The Desktop lead owns [#541](https://github.com/gonz0w/aether-desktop/issues/541)

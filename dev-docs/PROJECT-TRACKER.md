@@ -24,6 +24,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Offline Quit passed.** Desktop lead owns #52 and Aether #246 on
+`codex/52-offline-quit` from `f0e1a16c8`. Cam authorized one fresh
+offline install and one session on the candidate below. Require
+independent review of sealed inputs, two graphical prompts, normal
+Quit, the same live serial shell and clean export. Retain the existing
+4 GiB budget through evidence review. No guest retry or network work.
+Check repository, links, hashes and separate review before integration.
+
+[Guest evidence](verification/SLATE-QUIT-2026-12-27.md) confirms
+installation, both terminals, menu Quit and return to PID 13 with
+status zero and the original shell variable. The graphical supervisor
+used 46,240 bytes in this offline build. The larger interactive fit
+below was a separate host check. This consumes the authorized run.
+
 **Offline personal Slate candidate for guest review.** Cam assigned
 Desktop lead the #52 and Aether #246 handoff on
 `codex/52-slate-candidate`. [Aether PR #595](https://github.com/gonz0w/Aether/pull/595)
@@ -61,8 +75,11 @@ client inputs (libX11 1.8.14, libXrandr 1.5.5 and libXft 2.3.9).
 This leaves font availability, server extensions, full image dependency
 and license closure, upgrade and recovery open.
 
-Aether owns the next reviewed guest run. Check serial return and
-personal rules alongside the installed #16 and #18 protocol cases.
+Keep #52 open for stock startup and the complete installed package.
+The previous personal override result remains bound to #541.
+The six executables here include a command client for FvwmMFL.
+They do not provide the independent X11 observations needed by
+#16 and #18. Aether owns further guest execution.
 Keep the concurrent network recovery trial, #411 panel and worker,
 #247 platform work and physical checks separate. #77 and #225 still
 depend on Aether #468 and #465.

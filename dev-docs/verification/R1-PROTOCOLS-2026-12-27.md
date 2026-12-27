@@ -210,6 +210,23 @@ it. HIDDEN followed Iconify on and off with ICCCM WM_STATE 3 and 1.
 This verifies the tested publications and geometry. Other layers,
 scrolling, installed Aether and physical qualification remain open.
 
+## R02 allowed actions under #18
+
+[Four stale lists](EWMH-ACTIONS-2026-12-27.json) on a3a30d612 still
+included Close, Minimize, both maximize axes or Fullscreen after the
+corresponding permissions changed. FixedSize and FixedPosition alone
+already refreshed the list. The same inventory now checks all ten
+advertised action names and ATOM/32 values on initial mapping and
+after twelve style transitions. Each UpdateStyles precedes an MFL
+echo before the property read. All 13 observations passed after
+rebuilding the manager with the additional style change checks.
+
+The existing update path also broadcasts the configuration packet
+with freshly computed action flags. This was verified by source
+inspection. The observation checks client publication on the minimal
+Linux Xvfb profile. It does not qualify individual module controls,
+all permission combinations or installed Aether.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

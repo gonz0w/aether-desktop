@@ -19,6 +19,34 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 
 
+def check_allowed_actions(window, connection, atom_name, prop, evidence):
+    names = {'CHANGE_DESKTOP', 'CLOSE', 'FULLSCREEN', 'MAXIMIZE_HORZ',
+        'MAXIMIZE_VERT', 'MINIMIZE', 'MOVE', 'RESIZE', 'SHADE', 'STICK'}
+    prefix = '_NET_WM_ACTION_'
+    assert {prefix + item for item in names} == {
+        key for key in evidence['advertisement']['names'] if key.startswith(prefix)}
+    maximize = {'MAXIMIZE_HORZ', 'MAXIMIZE_VERT'}
+    rows = evidence['allowed_actions'] = []
+    for style, excluded in [
+            (None, set()), ('!Closable', {'CLOSE'}), ('Closable', set()),
+            ('!Iconifiable', {'MINIMIZE'}), ('Iconifiable', set()),
+            ('!Maximizable', maximize | {'FULLSCREEN'}), ('Maximizable', set()),
+            ('FixedPosition', {'MOVE', 'FULLSCREEN'}), ('VariablePosition', set()),
+            ('FixedSize', {'RESIZE', 'FULLSCREEN'}),
+            ('!AllowMaximizeFixedSize', maximize | {'RESIZE', 'FULLSCREEN'}),
+            ('AllowMaximizeFixedSize', {'RESIZE', 'FULLSCREEN'}),
+            ('VariableSize', set())]:
+        if style:
+            connection.send(f'Style "FVWM transition probe" {style}\nUpdateStyles\n'.encode())
+            connection.echo('allowed-actions-' + str(len(rows)))
+        actual = prop(window, '_NET_WM_ALLOWED_ACTIONS', 'ATOM', 32)
+        observed = sorted(atom_name(value) for value in actual)
+        expected = sorted(prefix + name for name in names - excluded)
+        rows.append(dict(style=style, expected=expected, observed=observed))
+    for row in rows:
+        assert row['expected'] == row['observed'], row
+
+
 def check_state_requests(client, windows, atom, property_value, core, evidence,
                          connection):
     """Use a second window as an ordered witness for each state request."""
@@ -472,6 +500,8 @@ def run(options):
             assert atom('_NET_WM_STATE_MODAL') in initial
             evidence['initial_group_modal'] = True
             evidence['initial_taskbar_only'] = True
+            check_allowed_actions(windows[1], connection, atom_name,
+                property_value, evidence)
             connection.send(f'WindowId {windows[0]} Raise\n'.encode())
             connection.echo('inventory-raise')
             expected = windows[1:]+windows[:1]

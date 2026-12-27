@@ -6329,6 +6329,9 @@ been disabled either using the style _!Maximizable_ or through WM
 hints. This is on by default. The opposite, _!AllowMaximizeFixedSize_,
 inhibits all windows that are not resizable from being maximized.
 +
+When these styles change, FVWM republishes the window's allowed actions
+through EWMH and updates modules with the changed state.
++
 _ResizeHintOverride_ instructs fvwm to ignore the program supplied
 minimum and maximum size as well as the resize step size (the
 character size in many applications). This can be handy for broken

@@ -14,9 +14,9 @@
 #include <time.h>
 
 #define ATLAS_WIDTH 1024
-#define ATLAS_HEIGHT 2048
+#define ATLAS_HEIGHT 2560
 #define ROW_HEIGHT 76
-#define CONTENT_HEIGHT (ROW_HEIGHT - 12)
+#define CELL_WIDTH 304
 #define CASE_LIMIT 18
 
 _Static_assert(ATLAS_WIDTH * ATLAS_HEIGHT * 3 + 17 <= 8 * 1024 * 1024,
@@ -41,6 +41,7 @@ struct scene
 	PangoContext *context;
 	const char *font, *theme, *fg, *bg;
 	int screen, size, width;
+	int row_y[CASE_LIMIT + 8 + 1];
 	int export_depth;
 	unsigned long export_masks[3];
 	char font_map_type[64];
@@ -204,10 +205,76 @@ static int on_x_error(Display *display, XErrorEvent *error)
 
 static void draw(struct scene *scene, struct shaped_run *run, int col, int row)
 {
-	XRectangle clip = {(short)(16 + col * 336), (short)(row * ROW_HEIGHT),
-		304, ROW_HEIGHT - 8};
-	XftDrawSetClipRectangles(scene->draw, 0, 0, &clip, 1);
-	shaped_run_draw(run, scene->draw, &scene->foreground, clip.x, clip.y + 4);
+	PangoRectangle ink, box;
+	int top = scene->row_y[row];
+	int height;
+	XRectangle clip;
+
+	pango_layout_get_pixel_extents(shaped_run_layout(run), &ink, &box);
+	/* Reserve the deepest cell before advancing. Edit cells also serve
+	 * as fixed slots for the mixed-label controls. */
+	height = MAX(box.height, ink.y + ink.height);
+	require(height >= 0 && height <= ATLAS_HEIGHT - top - 12 &&
+		(row < CASE_LIMIT || height <= ROW_HEIGHT - 12),
+		"cell height exceeds atlas budget");
+	require(box.width <= CELL_WIDTH && ink.x + ink.width <= CELL_WIDTH &&
+		ink.x >= -4 && ink.y >= -4, "cell exceeds ink bounds");
+	scene->row_y[row + 1] = MAX(scene->row_y[row + 1], top + height + 12);
+	clip = (XRectangle){(short)(12 + col * 336), (short)top,
+		CELL_WIDTH + 4, (unsigned short)(height + 8)};
+	require(XftDrawSetClipRectangles(scene->draw, 0, 0, &clip, 1),
+		"cell clip");
+	shaped_run_draw(run, scene->draw, &scene->foreground,
+		clip.x + 4, top + 4);
+}
+
+/* Coverage alone cannot distinguish a composed emoji from separate
+ * components. Keep the byte cluster, glyph ID and advance together. */
+static void glyphs_json(PangoLayout *layout)
+{
+	PangoLayoutIter *iter = pango_layout_get_iter(layout);
+	bool comma = false;
+
+	printf(",\"glyphs\":[");
+	do
+	{
+		PangoLayoutRun *run = pango_layout_iter_get_run_readonly(iter);
+
+		if (!run)
+			continue;
+		for (int i = 0; i < run->glyphs->num_glyphs; i++)
+		{
+			PangoGlyphInfo *g = &run->glyphs->glyphs[i];
+
+			if (g->glyph == PANGO_GLYPH_EMPTY)
+				continue;
+			printf("%s[%d,%u,%d]", comma ? "," : "",
+				run->item->offset + run->glyphs->log_clusters[i],
+				g->glyph, g->geometry.width);
+			comma = true;
+		}
+	} while (pango_layout_iter_next_run(iter));
+	pango_layout_iter_free(iter);
+	printf("]");
+}
+
+static void line_boxes(PangoLayout *layout, const char *key)
+{
+	PangoLayoutIter *iter = pango_layout_get_iter(layout);
+	bool comma = false;
+
+	printf(",\"%s\":[", key);
+	do
+	{
+		PangoRectangle box;
+
+		pango_layout_iter_get_line_extents(iter, NULL, &box);
+		printf("%s[%d,%d]", comma ? "," : "",
+			PANGO_PIXELS(box.y), PANGO_PIXELS(box.height));
+		comma = true;
+	} while (pango_layout_iter_next_line(iter));
+	pango_layout_iter_free(iter);
+	printf("]");
 }
 
 /* Change only this probe's font map. Keep the same label, icon request
@@ -290,7 +357,7 @@ static void mixed_labels(struct scene *s, struct input_case *cases)
 
 	/* The edit oracles have finished. In mixed mode replace their
 	 * before/after cells with plain, decorated and fallback labels. */
-	XFillRectangle(s->display, s->atlas, s->gc, 0, 18 * ROW_HEIGHT,
+	XFillRectangle(s->display, s->atlas, s->gc, 0, s->row_y[CASE_LIMIT],
 		ATLAS_WIDTH, 8 * ROW_HEIGHT);
 	for (int i = 0; i < 8; i++)
 	{
@@ -299,7 +366,7 @@ static void mixed_labels(struct scene *s, struct input_case *cases)
 		struct shaped_position plain, hit;
 		struct shaped_run *run;
 		struct shaped_label *label;
-		XRectangle clip = {352, (short)((18 + i) * ROW_HEIGHT),
+		XRectangle clip = {352, (short)s->row_y[CASE_LIMIT + i],
 			304, ROW_HEIGHT - 8};
 		int advance, width, height;
 		size_t end;
@@ -438,6 +505,8 @@ static void case_json(struct scene *scene, struct input_case *item, int row)
 	printf("],\"carets\":%zu,\"unknown_glyphs\":%d,\"font_files\":",
 		carets, pango_layout_get_unknown_glyphs_count(shaped_run_layout(run)));
 	fonts_json(run);
+	if (!strncmp(item->id, "emoji-", 6) || !strcmp(item->id, "edit-insert"))
+		glyphs_json(retained);
 	hit_start = seconds();
 	require(shaped_run_position(run, strcmp(item->id, "ascii") ? 0 : 1,
 		&position), "initial cursor");
@@ -510,10 +579,16 @@ static void case_json(struct scene *scene, struct input_case *item, int row)
 		printf(",\"bidi_visual_decrease_oracle\":true");
 	}
 	draw_start = seconds();
+	/* Measure at natural width first. Reflow only oversized labels. */
+	if (width > CELL_WIDTH)
+		require(shaped_run_mode(run, SHAPED_WRAP, CELL_WIDTH),
+			"wide label reflow");
+	line_boxes(retained, "display_lines");
 	draw(scene, run, 0, row);
 	require(shaped_run_mode(run, SHAPED_WRAP, scene->width), "wrap mode");
 	pango_layout_get_pixel_size(shaped_run_layout(run), NULL, &wrap_height);
 	lines = pango_layout_get_line_count(shaped_run_layout(run));
+	line_boxes(retained, "wrap_boxes");
 	draw(scene, run, 1, row);
 	require(shaped_run_mode(run, SHAPED_ELLIPSIS, scene->width), "ellipsis");
 	pango_layout_get_pixel_size(shaped_run_layout(run), NULL, &ellipsis_height);
@@ -523,14 +598,12 @@ static void case_json(struct scene *scene, struct input_case *item, int row)
 	require(retained == shaped_run_layout(run), "views replaced retained layout");
 	printf(",\"natural_width\":%d,\"natural_height\":%d,\"wrap_lines\":%d,"
 		"\"wrap_height\":%d,\"ellipsis_height\":%d,\"ellipsized\":%s,"
-		"\"clipped\":[%s,%s,%s],\"prepare_seconds\":%.9f,"
+		"\"reflowed\":%s,\"prepare_seconds\":%.9f,"
 		"\"same_layout\":true,\"hit_seconds\":%.9f,"
 		"\"draw_sync_seconds\":%.9f}\n", width,
 		height, lines, wrap_height, ellipsis_height,
 		pango_layout_is_ellipsized(shaped_run_layout(run)) ? "true" : "false",
-		width > 304 || height > CONTENT_HEIGHT ? "true" : "false",
-		wrap_height > CONTENT_HEIGHT ? "true" : "false",
-		ellipsis_height > CONTENT_HEIGHT ? "true" : "false", prepared - start,
+		width > CELL_WIDTH ? "true" : "false", prepared - start,
 		hit_done - hit_start, draw_done - draw_start);
 	if (!strcmp(item->id, "long-combining"))
 		require(lines > 1 && pango_layout_is_ellipsized(
@@ -609,6 +682,8 @@ static void edits(struct scene *scene)
 		printf(",\"expected_hex\":"); hex((const unsigned char *)expected[i],
 			strlen(expected[i]));
 		printf(",\"position\":"); position_json(position);
+		if (i == 3 || i == 7)
+			glyphs_json(retained);
 		printf(",\"after_byte\":%zu,\"same_layout\":true,"
 			"\"edit_seconds\":%.9f,"
 			"\"draw_sync_seconds\":%.9f,\"passed\":true}\n",
@@ -756,7 +831,14 @@ int main(int argc, char **argv)
 		DefaultColormap(scene.display, scene.screen));
 	require(scene.draw != NULL, "Xft draw allocation");
 	invalid_inputs(&scene);
-	for (int i = 0; i < CASE_LIMIT; i++) case_json(&scene, &cases[i], i);
+	for (int i = 0; i < CASE_LIMIT + 8; i++)
+	{
+		require(scene.row_y[i] <= ATLAS_HEIGHT - ROW_HEIGHT,
+			"row exceeds atlas budget");
+		scene.row_y[i + 1] = scene.row_y[i] + ROW_HEIGHT;
+		if (i < CASE_LIMIT)
+			case_json(&scene, &cases[i], i);
+	}
 	edits(&scene);
 	if (mixed) mixed_labels(&scene, cases);
 	ink = atlas(&scene, output);
@@ -776,8 +858,12 @@ int main(int argc, char **argv)
 	printf(",\"export_visual\":\"DefaultVisual TrueColor\",\"export_depth\":%d,"
 		"\"export_masks\":[%lu,%lu,%lu]", scene.export_depth,
 		scene.export_masks[0], scene.export_masks[1], scene.export_masks[2]);
-	printf(",\"row_height\":76,\"atlas_width\":1024,"
-		"\"atlas_height\":2048,\"atlas_bytes\":6291473,\"clean_teardown\":true,"
-		"\"passed\":%s}\n", !shaped_x_errors && ink ? "true" : "false");
+	printf(",\"row_y\":[");
+	for (int i = 0; i <= CASE_LIMIT + 8; i++)
+		printf("%s%d", i ? "," : "", scene.row_y[i]);
+	printf("],\"atlas_width\":%d,\"atlas_height\":%d,"
+		"\"atlas_bytes\":%d,\"clean_teardown\":true,\"passed\":%s}\n",
+		ATLAS_WIDTH, ATLAS_HEIGHT, ATLAS_WIDTH * ATLAS_HEIGHT * 3 + 17,
+		!shaped_x_errors && ink ? "true" : "false");
 	return shaped_x_errors || !ink ? 1 : 0;
 }

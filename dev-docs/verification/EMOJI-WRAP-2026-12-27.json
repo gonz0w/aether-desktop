@@ -1,0 +1,958 @@
+{
+  "issue": 54,
+  "base": "faf8f2c38242e902619b5476da390955f2fd2d63",
+  "image": "sha256:0d3851d3bbf36c480698d25c054621a85aabbf9dfb3a80c120804a79f71d6306",
+  "sources": {
+    "tests/text_eval/shaped_run.c": "1c3e12907b6e63c4cf9407c12f43a77ea7cbd6886448abe834f5ef5839107b18",
+    "tests/text_eval/shaped_run.h": "651fc57b41f0b92e15be8f965a34e61f640187c78476aef9ae41a4eeef5889b3",
+    "tests/text_eval/shaped_run_x.c": "126e5b9763a448216bf26bdda2646e522e2a16d4d61784063c1ca0e8f1d9b4c0",
+    "tests/text_eval/build_shaped_run.py": "8a9efb5434ffdcc1f2a9f26408733174831b56411d065233d6ec6873a1711294",
+    "tests/text_eval/emoji.conf": "409ceb6867e49e468b268698aaa029c9dc7c0ed23b75bbbeaf50f665b12ea52a",
+    "tests/text_eval/shaped_label.c": "54d1c9bf23cb3b25c7ff339a1f57397a4f90ed3a760bb301eb5537193ee9e993",
+    "tests/text_eval/shaped_label.h": "1e1d6e217591255b94099790dde5f8cd0a851d156d1e038d326eb62cfde39579",
+    "libs/title_icon_policy.c": "ddd9cf712de8319e825ff41ccb97394d41dadfa616b8c8cdce83d4a0930760b3",
+    "libs/title_icon_policy.h": "fdda571134b5ff9547d8fdf041a348535be2eda59a40dc9e9901e94faf58c26b",
+    "tests/live_x/shaped_run_live.py": "a7670d0727db49b6519028b6fc29cf6ee1e41a1b7961b869eb94470a447029c3",
+    "tests/live_x/live_x_harness.py": "de1a790c7c460ec38112919bf3ea0c434f9dcb763abfcafe5379620346aa44d4",
+    "tests/text_eval/measure.c": "d8d0ff555779fef8b22f358396475dad2ca595b0d0c2bc63466e5f531dac90e7",
+    "tests/text_eval/sample_shaped_run.py": "9447442b7158247dc4464bfad25d6e532dd984a31cabca67759cca658257f0e8",
+    "tests/text_eval/workload.tsv": "19522fe06663dcf2608587a62d72037c12f190106993f8f2e2d4aa4130546f2e"
+  },
+  "exports": {
+    "build/config.h": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f",
+    "build/measure": "dcdd650568c55c8db16c6e53f5c62258a7b91b5b409d455248b90b0b06060b55",
+    "build/shaped-run-x": "f654e44c8395d782897c36ee2c1e6f6f9a83f6f003b17fd30cb1b4add4d5681d",
+    "color.conf": "430d7beff9a0ab714f1e29d1fdb4b2f21b5df5f38ea4e24fbcd796d26f9c3066",
+    "color1/classic-large.ppm": "e37beeb74f790440a9f6f614af586448804dcca754135383771288fbe1185b36",
+    "color1/dune-light.ppm": "e30dcacedee3cff4eddb219a48c8a6f9893a0cefe7ed809023f26eca5264241e",
+    "color1/evidence.json": "f8f96cedaa7b87e828c9f9c466e87d861645c9d816f202f1916636f6c58ef916",
+    "color1/slate-dark.ppm": "c2110bd5ae5bf90705f0ea5d373d6d23df22ce5ea7d35bf93c6fa37e0a6de4ef",
+    "full.conf": "95468dd818a5f30ddd93a7d8c9205a0af22519c5561f4d593bf83fe2b1510c0c",
+    "legacy/classic-large.ppm": "315f4a9dc51b558e7f0efc027a5613cbabc4921118f3e62ba48b4bf248d4343b",
+    "legacy/dune-light.ppm": "df26aba6ebd806e77a2fe6f38457d81cc762ca19b643b644c6e05c8c8288507a",
+    "legacy/evidence.json": "0153432d97a5ca92411f18456934f00c785c9334352d5ca82e257ed6b6690c9e",
+    "legacy/slate-dark.ppm": "0dbc122c2732854c52256f3d84b08e66817db997b240cce3b513c5aa98b81847",
+    "oversized.log": "88a5d7d1d6edcf7fff23d1410ffe796c6299f5157ce65bf2bedc8a4dc3e00b76",
+    "primary-out/classic-large.ppm": "94f3b48f62d6be870300b4be27ce4328b2fd49966d84d5661b186dd333413f52",
+    "primary-out/dune-light.ppm": "c2a7873e9bd6f672e3e4850c1c46037d83a5e6f56753a5b8e68afba0c8cbd958",
+    "primary-out/evidence.json": "0f83f427da67725837ce5498966d99726a9bdb782dc771ef6273d8f1660d8db3",
+    "primary-out/slate-dark.ppm": "09188952caad0690f501876dabce42f8fac9d40c6d49d91c6904330b7ebf6b85",
+    "samples/evidence.json": "9676ba423188f7dc91be613d301cdd266eaf553768abf5401758a48575e57c38",
+    "samples/sample-0.jsonl": "68d528b6b3808fb5b077fc5388f0044ca9ffe739cc4760ebc4faaa3836bfd723",
+    "samples/sample-0.metrics.json": "328b1050019883a3e0283d3d7872abcd15c86125f5e81f78e7f933cce1fe9ac6",
+    "samples/sample-0.ppm": "fab2c16a77c1a7b57a32799898881b8f88da4023f9b9de12a7bf6e24c78bd7c6",
+    "samples/sample-1.jsonl": "117ecf5f12b8b39815515a7a7495e49c3efe9aada50b655c70f34d70275068ca",
+    "samples/sample-1.metrics.json": "e76f3297e8e774f81ad52ec920af7bf4029d1fccb1010a13c86ef3a25afdf6e4",
+    "samples/sample-1.ppm": "fab2c16a77c1a7b57a32799898881b8f88da4023f9b9de12a7bf6e24c78bd7c6",
+    "samples/sample-2.jsonl": "da1465276bc0c551ee8f89bf9a1a2cdcd8a63b67d89ce2ade30b90d72224e1e4",
+    "samples/sample-2.metrics.json": "2387b4f0907087f5597b311da92c741c62661eea3229f2c7e03c27a862464e74",
+    "samples/sample-2.ppm": "fab2c16a77c1a7b57a32799898881b8f88da4023f9b9de12a7bf6e24c78bd7c6",
+    "samples/sample-3.jsonl": "19635c55d066c4d9821fe51d7322256d50bcad6d33681801d5a9f0340e734ded",
+    "samples/sample-3.metrics.json": "5571158f3d27e44e46138e5d07f974c3754dfeb79350ef3a10097c8ad6150c5a",
+    "samples/sample-3.ppm": "fab2c16a77c1a7b57a32799898881b8f88da4023f9b9de12a7bf6e24c78bd7c6",
+    "samples/sample-4.jsonl": "ec2b278ef25a54d17bf51e2e4f44c7c52c43b4b6eaf6aaf058a4953d70c13c2f",
+    "samples/sample-4.metrics.json": "f65ca6f3ee6852fb19e3c913805aca32f8eecfa184e85e890c2ea5e71ef72447",
+    "samples/sample-4.ppm": "fab2c16a77c1a7b57a32799898881b8f88da4023f9b9de12a7bf6e24c78bd7c6",
+    "samples/true-control.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "samples/true-control.metrics.json": "6b9fcd6b5ae8d8ba7d091ffa010bffb271004c138e29e37a1461637b248e552e",
+    "san/classic-large.ppm": "e37beeb74f790440a9f6f614af586448804dcca754135383771288fbe1185b36",
+    "san/evidence.json": "98b530b5ed5d11525bc9b1dc70bb7fd68972d8f75d1cb8e119b59f8f7e62fc19",
+    "sanitized/config.h": "11f84c3a8ece46126bdb516893be346f93158f450c2cf9f5f7c84dcc7e1e865f",
+    "sanitized/shaped-run-x": "c4b3cb114bd0c2e627bff505c5f0330f96d619c05a6f8e32e377afafe0f76516",
+    "single.conf": "e57f54c4291b34daec7511515ab1a3ef01e4f84e0b736fdefee6d04cf50093e4",
+    "symbols/classic-large.ppm": "e6f0b6e707127a8050b56bbbb62d004c533e43f10c1bcee26922aeb2e252d809",
+    "symbols/dune-light.ppm": "8ee32677a44b1163ec094a28f0345d9c03fa8302795e9b287dce179d69e62fdf",
+    "symbols/evidence.json": "6b910c9dca124603f8ce90623c20660da6e1ca7d352a452dacf222f484c29419",
+    "symbols/slate-dark.ppm": "16436cdbcbf047bed36b97dab1b6457b892705940b67797e01fc68334852e8ce"
+  },
+  "fonts": {
+    "primary/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "fallback/NotoSansCJK-Regular.ttc": "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "fallback/NotoSansDevanagari-Regular.ttf": "79a470365ccb210fa3c7d8d8ff2e005ef9d983cfd067f735a0caf7e15070ca9f",
+    "fallback/Symbola_hint.ttf": "af8bd8cc9c808272034651cb5ebf6c38370ae536fe631eb89462f127f11e793f",
+    "emoji/NotoColorEmoji.ttf": "93cdc4ee9aa40e2afceecc63da0ca05ec7aab4bec991ece51a6b52389f48a477"
+  },
+  "packages": {
+    "fonts-dejavu-core": "2.37-8",
+    "fonts-noto-cjk": "1:20230817+repack1-3",
+    "fonts-noto-core": "20201225-2",
+    "fonts-symbola": "2.60-1.1",
+    "fonts-noto-color-emoji": "2.047-0ubuntu0.24.04.1"
+  },
+  "bitmap_rule_sha256": "df8e99abb6f82384c61978906a45a95794940545da95790d87f01d9391e0894b",
+  "build": {
+    "type": "build",
+    "command": [
+      "cc",
+      "-std=c11",
+      "-D_POSIX_C_SOURCE=200809L",
+      "-D_DARWIN_C_SOURCE",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-g",
+      "-O2",
+      "-I/tmp/work/build",
+      "-I/tmp/work",
+      "/tmp/work/tests/text_eval/shaped_run.c",
+      "/tmp/work/tests/text_eval/shaped_run_x.c",
+      "/tmp/work/tests/text_eval/shaped_label.c",
+      "/tmp/work/libs/title_icon_policy.c",
+      "-o",
+      "/tmp/work/build/shaped-run-x",
+      "-I/usr/include/pango-1.0",
+      "-I/usr/include/glib-2.0",
+      "-I/usr/lib/x86_64-linux-gnu/glib-2.0/include",
+      "-I/usr/include/harfbuzz",
+      "-I/usr/include/freetype2",
+      "-I/usr/include/libpng16",
+      "-I/usr/include/libmount",
+      "-I/usr/include/blkid",
+      "-I/usr/include/fribidi",
+      "-I/usr/include/cairo",
+      "-I/usr/include/pixman-1",
+      "-pthread",
+      "-lpangoxft-1.0",
+      "-lXft",
+      "-lpangoft2-1.0",
+      "-lpango-1.0",
+      "-lgobject-2.0",
+      "-lglib-2.0",
+      "-lharfbuzz",
+      "-lX11",
+      "-lfontconfig",
+      "-lfreetype"
+    ],
+    "cwd": "/tmp/work",
+    "packages": {
+      "pangoxft": "1.52.1",
+      "pangoft2": "1.52.1",
+      "x11": "1.8.7",
+      "fontconfig": "2.15.0"
+    },
+    "sanitize": false
+  },
+  "scenes": {
+    "color1": [
+      {
+        "profile": "slate-dark",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 2366, 20480]
+          ],
+          "emoji-family": [
+            [0, 2113, 20480]
+          ],
+          "emoji-flag": [
+            [0, 1765, 20480]
+          ],
+          "emoji-modifier": [
+            [0, 2059, 20480]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 2366, 20480],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 2366, 20480],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 1765, 20480]
+          ]
+        },
+        "unknown": 0
+      },
+      {
+        "profile": "dune-light",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 2366, 20480]
+          ],
+          "emoji-family": [
+            [0, 2113, 20480]
+          ],
+          "emoji-flag": [
+            [0, 1765, 20480]
+          ],
+          "emoji-modifier": [
+            [0, 2059, 20480]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 2366, 20480],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 2366, 20480],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 1765, 20480]
+          ]
+        },
+        "unknown": 0
+      },
+      {
+        "profile": "classic-large",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1075, 1151, 1227, 1543, 1619, 1695, 1771, 1847, 1923, 1999, 2075, 2151, 2227],
+        "paragraph": {
+          "natural_width": 1920,
+          "display_lines": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38]
+          ],
+          "wrap_boxes": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38],
+            [266, 38]
+          ],
+          "wrap_height": 304,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 2366, 40960]
+          ],
+          "emoji-family": [
+            [0, 2113, 40960]
+          ],
+          "emoji-flag": [
+            [0, 1765, 40960]
+          ],
+          "emoji-modifier": [
+            [0, 2059, 40960]
+          ],
+          "edit-insert": [
+            [0, 163, 20480],
+            [3, 2366, 40960],
+            [14, 69, 20480]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 20480],
+            [3, 2366, 40960],
+            [14, 69, 20480]
+          ],
+          "context-merge-backspace": [
+            [0, 1765, 40960]
+          ]
+        },
+        "unknown": 0
+      }
+    ],
+    "primary-out": [
+      {
+        "profile": "slate-dark",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 26624],
+            [7, 268563643, 26624]
+          ],
+          "emoji-family": [
+            [0, 268563560, 26624],
+            [7, 268563561, 26624],
+            [14, 268563559, 26624],
+            [21, 268563558, 26624]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 26624],
+            [4, 268563453, 26624]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ]
+        },
+        "unknown": 20
+      },
+      {
+        "profile": "dune-light",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 26624],
+            [7, 268563643, 26624]
+          ],
+          "emoji-family": [
+            [0, 268563560, 26624],
+            [7, 268563561, 26624],
+            [14, 268563559, 26624],
+            [21, 268563558, 26624]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 26624],
+            [4, 268563453, 26624]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ]
+        },
+        "unknown": 20
+      },
+      {
+        "profile": "classic-large",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1075, 1151, 1227, 1543, 1619, 1695, 1771, 1847, 1923, 1999, 2075, 2151, 2227],
+        "paragraph": {
+          "natural_width": 1920,
+          "display_lines": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38]
+          ],
+          "wrap_boxes": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38],
+            [266, 38]
+          ],
+          "wrap_height": 304,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 41984],
+            [7, 268563643, 41984]
+          ],
+          "emoji-family": [
+            [0, 268563560, 41984],
+            [7, 268563561, 41984],
+            [14, 268563559, 41984],
+            [21, 268563558, 41984]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 41984],
+            [4, 268562936, 41984]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 41984],
+            [4, 268563453, 41984]
+          ],
+          "edit-insert": [
+            [0, 163, 20480],
+            [3, 268563561, 41984],
+            [10, 268563643, 41984],
+            [14, 69, 20480]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 20480],
+            [3, 268563561, 41984],
+            [10, 268563643, 41984],
+            [14, 69, 20480]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 41984],
+            [4, 268562936, 41984]
+          ]
+        },
+        "unknown": 20
+      }
+    ],
+    "symbols": [
+      {
+        "profile": "slate-dark",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 8367, 16384],
+            [7, 8449, 17408]
+          ],
+          "emoji-family": [
+            [0, 8366, 16384],
+            [7, 8367, 16384],
+            [14, 8365, 16384],
+            [21, 8364, 16384]
+          ],
+          "emoji-flag": [
+            [0, 7936, 16384],
+            [4, 7934, 16384]
+          ],
+          "emoji-modifier": [
+            [0, 8339, 11264],
+            [4, 8259, 16384]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 8367, 16384],
+            [10, 8449, 17408],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 8367, 16384],
+            [10, 8449, 17408],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 7936, 16384],
+            [4, 7934, 16384]
+          ]
+        },
+        "unknown": 0
+      },
+      {
+        "profile": "dune-light",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 8367, 16384],
+            [7, 8449, 17408]
+          ],
+          "emoji-family": [
+            [0, 8366, 16384],
+            [7, 8367, 16384],
+            [14, 8365, 16384],
+            [21, 8364, 16384]
+          ],
+          "emoji-flag": [
+            [0, 7936, 16384],
+            [4, 7934, 16384]
+          ],
+          "emoji-modifier": [
+            [0, 8339, 11264],
+            [4, 8259, 16384]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 8367, 16384],
+            [10, 8449, 17408],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 8367, 16384],
+            [10, 8449, 17408],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 7936, 16384],
+            [4, 7934, 16384]
+          ]
+        },
+        "unknown": 0
+      },
+      {
+        "profile": "classic-large",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1075, 1151, 1227, 1543, 1619, 1695, 1771, 1847, 1923, 1999, 2075, 2151, 2227],
+        "paragraph": {
+          "natural_width": 1920,
+          "display_lines": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38]
+          ],
+          "wrap_boxes": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38],
+            [266, 38]
+          ],
+          "wrap_height": 304,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 8367, 32768],
+            [7, 8449, 34816]
+          ],
+          "emoji-family": [
+            [0, 8366, 32768],
+            [7, 8367, 32768],
+            [14, 8365, 32768],
+            [21, 8364, 32768]
+          ],
+          "emoji-flag": [
+            [0, 7936, 32768],
+            [4, 7934, 32768]
+          ],
+          "emoji-modifier": [
+            [0, 8339, 22528],
+            [4, 8259, 32768]
+          ],
+          "edit-insert": [
+            [0, 163, 20480],
+            [3, 8367, 32768],
+            [10, 8449, 34816],
+            [14, 69, 20480]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 20480],
+            [3, 8367, 32768],
+            [10, 8449, 34816],
+            [14, 69, 20480]
+          ],
+          "context-merge-backspace": [
+            [0, 7936, 32768],
+            [4, 7934, 32768]
+          ]
+        },
+        "unknown": 0
+      }
+    ],
+    "legacy": [
+      {
+        "profile": "slate-dark",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 26624],
+            [7, 268563643, 26624]
+          ],
+          "emoji-family": [
+            [0, 268563560, 26624],
+            [7, 268563561, 26624],
+            [14, 268563559, 26624],
+            [21, 268563558, 26624]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 26624],
+            [4, 268563453, 26624]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ]
+        },
+        "unknown": 20
+      },
+      {
+        "profile": "dune-light",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1064, 1140, 1216, 1304, 1380, 1456, 1532, 1608, 1684, 1760, 1836, 1912, 1988],
+        "paragraph": {
+          "natural_width": 960,
+          "display_lines": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_boxes": [
+            [0, 19],
+            [19, 19],
+            [38, 19],
+            [57, 19]
+          ],
+          "wrap_height": 76,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 26624],
+            [7, 268563643, 26624]
+          ],
+          "emoji-family": [
+            [0, 268563560, 26624],
+            [7, 268563561, 26624],
+            [14, 268563559, 26624],
+            [21, 268563558, 26624]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 26624],
+            [4, 268563453, 26624]
+          ],
+          "edit-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 10240],
+            [3, 268563561, 26624],
+            [10, 268563643, 26624],
+            [14, 69, 10240]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 26624],
+            [4, 268562936, 26624]
+          ]
+        },
+        "unknown": 20
+      },
+      {
+        "profile": "classic-large",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1075, 1151, 1227, 1543, 1619, 1695, 1771, 1847, 1923, 1999, 2075, 2151, 2227],
+        "paragraph": {
+          "natural_width": 1920,
+          "display_lines": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38]
+          ],
+          "wrap_boxes": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38],
+            [266, 38]
+          ],
+          "wrap_height": 304,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 268563561, 41984],
+            [7, 268563643, 41984]
+          ],
+          "emoji-family": [
+            [0, 268563560, 41984],
+            [7, 268563561, 41984],
+            [14, 268563559, 41984],
+            [21, 268563558, 41984]
+          ],
+          "emoji-flag": [
+            [0, 268562938, 41984],
+            [4, 268562936, 41984]
+          ],
+          "emoji-modifier": [
+            [0, 268563533, 41984],
+            [4, 268563453, 41984]
+          ],
+          "edit-insert": [
+            [0, 163, 20480],
+            [3, 268563561, 41984],
+            [10, 268563643, 41984],
+            [14, 69, 20480]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 20480],
+            [3, 268563561, 41984],
+            [10, 268563643, 41984],
+            [14, 69, 20480]
+          ],
+          "context-merge-backspace": [
+            [0, 268562938, 41984],
+            [4, 268562936, 41984]
+          ]
+        },
+        "unknown": 20
+      }
+    ],
+    "san": [
+      {
+        "profile": "classic-large",
+        "row_y": [0, 76, 152, 228, 304, 380, 456, 532, 608, 684, 760, 836, 912, 988, 1075, 1151, 1227, 1543, 1619, 1695, 1771, 1847, 1923, 1999, 2075, 2151, 2227],
+        "paragraph": {
+          "natural_width": 1920,
+          "display_lines": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38]
+          ],
+          "wrap_boxes": [
+            [0, 38],
+            [38, 38],
+            [76, 38],
+            [114, 38],
+            [152, 38],
+            [190, 38],
+            [228, 38],
+            [266, 38]
+          ],
+          "wrap_height": 304,
+          "ellipsized": true
+        },
+        "glyphs": {
+          "emoji-zwj": [
+            [0, 2366, 40960]
+          ],
+          "emoji-family": [
+            [0, 2113, 40960]
+          ],
+          "emoji-flag": [
+            [0, 1765, 40960]
+          ],
+          "emoji-modifier": [
+            [0, 2059, 40960]
+          ],
+          "edit-insert": [
+            [0, 163, 20480],
+            [3, 2366, 40960],
+            [14, 69, 20480]
+          ]
+        },
+        "edits": {
+          "literal-insert": [
+            [0, 163, 20480],
+            [3, 2366, 40960],
+            [14, 69, 20480]
+          ],
+          "context-merge-backspace": [
+            [0, 1765, 40960]
+          ]
+        },
+        "unknown": 0
+      }
+    ]
+  },
+  "samples": [
+    {
+      "wall_s": 0.159810542,
+      "user_s": 0.132109,
+      "system_s": 0.023194,
+      "peak_rss_bytes": 46903296
+    },
+    {
+      "wall_s": 0.152214167,
+      "user_s": 0.137488,
+      "system_s": 0.021229,
+      "peak_rss_bytes": 46936064
+    },
+    {
+      "wall_s": 0.152044625,
+      "user_s": 0.141183,
+      "system_s": 0.017771,
+      "peak_rss_bytes": 47132672
+    },
+    {
+      "wall_s": 0.152351542,
+      "user_s": 0.137781,
+      "system_s": 0.019824,
+      "peak_rss_bytes": 46936064
+    },
+    {
+      "wall_s": 0.151047125,
+      "user_s": 0.138585,
+      "system_s": 0.01994,
+      "peak_rss_bytes": 46936064
+    }
+  ]
+}

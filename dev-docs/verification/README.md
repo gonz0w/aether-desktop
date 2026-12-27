@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Composed emoji and reflow](EMOJI-WRAP-2026-12-27.md) covers sequence shaping and complete wrapped rows.
+
 - [Mixed labels](MIXED-LABELS-2026-12-27.md) checks fallback, font loss, icon spacing and editable text.
 
 - [Text layouts on Linux AMD64](SHAPING-AMD64-2026-12-27.md) covers shaping, cursor movement, eight edits and dependency costs.

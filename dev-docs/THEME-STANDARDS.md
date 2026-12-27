@@ -115,8 +115,14 @@ refresh, selection/properties and list/grid checks. See the
 and [public screenshots/config examples](../doc/development-preview.md).
 Earlier isolated fixtures retain their original scope. The
 [Linux theme matrix](verification/THEME-LINUX-2026-12-26.md) covers
-the bar, palette, overview, inspector and Session controls. Picom,
-screen reader use and physical qualification remain open.
+the bar, palette, overview, inspector and Session controls. The
+[Picom and Orca check](verification/THEME-CONSUMERS-2026-12-27.md)
+covers launcher presentation and bar focus speech generation on Linux.
+The [playback checkpoint](verification/THEME-PLAYBACK-2026-12-27.md)
+verified Orca and eSpeak NG output on a private virtual audio sink.
+Its scope includes the bar, palette, overview, inspector, settings and
+Session. Physical hardware, real listening and broader screen reader
+and platform qualification remain open.
 
 ## Review matrix and handoff
 

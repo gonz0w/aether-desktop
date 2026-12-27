@@ -1,0 +1,363 @@
+{
+  "profiles": {
+    "slate-dark-compact-opaque": {
+      "settings": {
+        "palette": "slate",
+        "appearance": "dark",
+        "launcher_density": "compact",
+        "transparency": false,
+        "motion": false,
+        "contrast": "normal",
+        "opacity_percent": 100
+      },
+      "silent_bytes": 17160,
+      "playback": [
+        {
+          "title": "SlateBar",
+          "peak": 32739,
+          "voiced": 25475,
+          "start": 111850,
+          "end": 225894,
+          "control": "Applications",
+          "phrase": "Applications push button.",
+          "synth_bytes": 78938
+        },
+        {
+          "title": "SlateBar",
+          "peak": 32670,
+          "voiced": 15660,
+          "start": 225894,
+          "end": 313182,
+          "control": "1",
+          "phrase": "1 push button.",
+          "synth_bytes": 53372
+        },
+        {
+          "title": "SlateBar",
+          "peak": 32739,
+          "voiced": 14162,
+          "start": 313182,
+          "end": 401100,
+          "control": "2",
+          "phrase": "2 push button.",
+          "synth_bytes": 54646
+        },
+        {
+          "title": "Action palette",
+          "peak": 32767,
+          "voiced": 269963,
+          "start": 470098,
+          "end": 1398334,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 50418
+        },
+        {
+          "title": "Action palette",
+          "peak": 32732,
+          "voiced": 121950,
+          "start": 1398334,
+          "end": 1846868,
+          "control": "Matches",
+          "phrase": "Matches.",
+          "synth_bytes": 36646
+        },
+        {
+          "title": "Action palette",
+          "peak": 32600,
+          "voiced": 12640,
+          "start": 1846868,
+          "end": 1928960,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 50400
+        },
+        {
+          "title": "Window and workspace overview",
+          "peak": 32766,
+          "voiced": 351942,
+          "start": 1997316,
+          "end": 3145456,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 52116
+        },
+        {
+          "title": "Window and workspace overview",
+          "peak": 32766,
+          "voiced": 230647,
+          "start": 3145456,
+          "end": 3842208,
+          "control": "Matches",
+          "phrase": "Matches.",
+          "synth_bytes": 36608
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32766,
+          "voiced": 705868,
+          "start": 3913002,
+          "end": 6068256,
+          "control": "All",
+          "phrase": "All.",
+          "synth_bytes": 26814
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32760,
+          "voiced": 36430,
+          "start": 6068256,
+          "end": 6222998,
+          "control": "Settings",
+          "phrase": "Settings.",
+          "synth_bytes": 38798
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32713,
+          "voiced": 34060,
+          "start": 6222998,
+          "end": 6371480,
+          "control": "Theme",
+          "phrase": "Theme.",
+          "synth_bytes": 31980
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32767,
+          "voiced": 683342,
+          "start": 6442596,
+          "end": 8450028,
+          "control": "Slate",
+          "phrase": "Slate.",
+          "synth_bytes": 31610
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32670,
+          "voiced": 33246,
+          "start": 8450028,
+          "end": 8600740,
+          "control": "Dune",
+          "phrase": "Dune.",
+          "synth_bytes": 32238
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32744,
+          "voiced": 33818,
+          "start": 8600740,
+          "end": 8748488,
+          "control": "Grove",
+          "phrase": "Grove.",
+          "synth_bytes": 30798
+        },
+        {
+          "title": "Session and services",
+          "peak": 32766,
+          "voiced": 884380,
+          "start": 8816510,
+          "end": 11381470,
+          "control": null,
+          "phrase": "Session request unavailable. Apps still run.",
+          "synth_bytes": 1270932
+        }
+      ],
+      "logs": {
+        "speech.log": "d036b63bdd4b2a35c135bb3fa10deb767618e6f74264bc256055ce885f7a5fd2",
+        "speech-dispatcher.log": "4c51c751bb601c837ff78132a3d1775101bf90b44031d7400801399ba12c430c",
+        "evidence.json": "2492f2751931fcdf7e5f81e4e22df7e00383a664e7c0ed3fe866d74aa1bc4e45"
+      }
+    },
+    "dune-light-comfortable-high": {
+      "settings": {
+        "palette": "dune",
+        "appearance": "light",
+        "launcher_density": "comfortable",
+        "transparency": true,
+        "motion": false,
+        "contrast": "high",
+        "opacity_percent": 100
+      },
+      "silent_bytes": 18480,
+      "playback": [
+        {
+          "title": "SlateBar",
+          "peak": 32739,
+          "voiced": 25657,
+          "start": 112656,
+          "end": 225940,
+          "control": "Applications",
+          "phrase": "Applications push button.",
+          "synth_bytes": 78938
+        },
+        {
+          "title": "SlateBar",
+          "peak": 32670,
+          "voiced": 15672,
+          "start": 225940,
+          "end": 313764,
+          "control": "1",
+          "phrase": "1 push button.",
+          "synth_bytes": 53372
+        },
+        {
+          "title": "SlateBar",
+          "peak": 32739,
+          "voiced": 14162,
+          "start": 313764,
+          "end": 399956,
+          "control": "2",
+          "phrase": "2 push button.",
+          "synth_bytes": 54646
+        },
+        {
+          "title": "Action palette",
+          "peak": 32767,
+          "voiced": 269933,
+          "start": 467206,
+          "end": 1394932,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 50418
+        },
+        {
+          "title": "Action palette",
+          "peak": 32732,
+          "voiced": 121949,
+          "start": 1394932,
+          "end": 1844748,
+          "control": "Matches",
+          "phrase": "Matches.",
+          "synth_bytes": 36646
+        },
+        {
+          "title": "Action palette",
+          "peak": 32600,
+          "voiced": 12640,
+          "start": 1844748,
+          "end": 1928106,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 50400
+        },
+        {
+          "title": "Window and workspace overview",
+          "peak": 32766,
+          "voiced": 351932,
+          "start": 1996210,
+          "end": 3144536,
+          "control": "Query",
+          "phrase": "Query text.",
+          "synth_bytes": 52116
+        },
+        {
+          "title": "Window and workspace overview",
+          "peak": 32766,
+          "voiced": 230594,
+          "start": 3144536,
+          "end": 3842242,
+          "control": "Matches",
+          "phrase": "Matches.",
+          "synth_bytes": 36608
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32766,
+          "voiced": 705109,
+          "start": 3912160,
+          "end": 6063736,
+          "control": "All",
+          "phrase": "All.",
+          "synth_bytes": 26814
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32752,
+          "voiced": 36410,
+          "start": 6063844,
+          "end": 6219452,
+          "control": "Settings",
+          "phrase": "Settings.",
+          "synth_bytes": 38758
+        },
+        {
+          "title": "Configuration inspector",
+          "peak": 32735,
+          "voiced": 33804,
+          "start": 6219452,
+          "end": 6368616,
+          "control": "Theme",
+          "phrase": "Theme.",
+          "synth_bytes": 31972
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32767,
+          "voiced": 680286,
+          "start": 6437020,
+          "end": 8437970,
+          "control": "Slate",
+          "phrase": "Slate.",
+          "synth_bytes": 31574
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32671,
+          "voiced": 33206,
+          "start": 8438078,
+          "end": 8586106,
+          "control": "Dune",
+          "phrase": "Dune.",
+          "synth_bytes": 32244
+        },
+        {
+          "title": "Desktop settings",
+          "peak": 32765,
+          "voiced": 33923,
+          "start": 8586106,
+          "end": 8734484,
+          "control": "Grove",
+          "phrase": "Grove.",
+          "synth_bytes": 30792
+        },
+        {
+          "title": "Session and services",
+          "peak": 32767,
+          "voiced": 884798,
+          "start": 8802832,
+          "end": 11370774,
+          "control": null,
+          "phrase": "Session request unavailable. Apps still run.",
+          "synth_bytes": 1270976
+        }
+      ],
+      "logs": {
+        "speech.log": "22484799fd31103f41a3bdf80471bd42edcf0c02dc738c9764c2c25923afc989",
+        "speech-dispatcher.log": "69fcf765046edf83ae6e59b1c59df8bb8a74f40ae8a2628804a4f8fa180e274f",
+        "evidence.json": "cf70d8196f9f1bc37324f2745271fae7cf154957d353aecdb1da6ef554f2b7c6"
+      }
+    }
+  },
+  "inputs": {
+    "tests/live_x/native_control_continuity_live.py": "46f7761af1c28a3253f8f0e047fd82615f9d4e20d9064047a99827dd7297defa",
+    "default-config/config": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558",
+    "default-config/desktop.fvwm": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3",
+    "tests/live_x/theme_playback_live.py": "5393b53819a9c47bcc2e1ccd44ec32cf695e05e73cdab9ea4ce148166da5ba2e",
+    "tests/live_x/theme_matrix_live.py": "3c39015244ea6ffa0be00c5553691eddbb29ef55ba9a1baca9cff04458877913",
+    "default-config/palettes.json": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270",
+    "out75/fvwm3": "f08aa2ea9305eca8b31589b86a49a1e90301d92db57d9ae5a6e871700efb26cd",
+    "out75/bin/FvwmPrompt/FvwmDesktop": "1d820c910bb5662eee3ccc9e8e264ac089640a9183d75830f4f146fd77055efd",
+    "out75/bin/FvwmPrompt/fvwm-desktop-worker": "5e628b14d6b3041722cb7069bafded2da855c118e34a963269854ba3171cdd9b",
+    "out75/modules/FvwmForm/FvwmForm": "8f95556149067e45bf23f8184a179de272f4a1aec5c663ec562591152b930f22",
+    "out75/modules/FvwmMFL/FvwmMFL": "79056690eeb2f8a61d8965442d9c9f279e4d182f7d4e730160b0f8f4b7b25ca9",
+    "out75/modules/FvwmButtons/FvwmButtons": "0bb6ef68cbd5ef10eff4fe460d35fa5a3253397d764128e92ef8b02c14c77df4",
+    "/usr/lib/speech-dispatcher-modules/sd_espeak-ng": "e18f0100a97b57cbfa748038b670133410aa48fd2121dd6f2d9f5b00cb00258f",
+    "/etc/speech-dispatcher/speechd.conf": "7d415442b86da957823cbd96e328f724b3b122bb2265a8fbac40039ecdefba69",
+    "/etc/speech-dispatcher/modules/espeak-ng.conf": "23ec6e4eb5f54c5f3b7d3d713f60f2d241b57d98f973492e32a6f13bb5a24cf2",
+    "/usr/bin/orca": "1c828aa000ed377ecd17efe255cfb7eb08fe6f483977b4dbc90ad39ead72532f",
+    "/usr/bin/pulseaudio": "c08fc5b6e751bb83af5fc65c052a317d88ed8d506c2ca53a813bfc0a22703c78",
+    "/usr/bin/parec": "ca8620c4c9f5b97e9fd609e1835091fae16b86be0e80e780741219ff4f8c85a9",
+    "/usr/bin/speech-dispatcher": "5256e7b0c1be7b0f042ec34e88e44ce744f7491ad72843ab6a2896326d9d44cb"
+  }
+}

@@ -285,6 +285,19 @@ def check_desktop_limits(client, witness, atom, prop, core, evidence):
             wait_for_predicate('desktop hint removal', lambda:
                 window not in prop(root, '_NET_CLIENT_LIST', 'WINDOW', 32),
                 time.monotonic()+5, process=core)
+    # A refused move must keep the current desk, even for a sticky client.
+    changes = evidence['listed_desktops'] = []
+    for name, value, expected, total in [
+            (desk, 1, 1, 301), (desk, 301, 1, 301),
+            (desk, -1, 0xffffffff, 301), (desk, 301, 0xffffffff, 301),
+            (count, 302, 0xffffffff, 302), (desk, 301, 301, 302),
+            (desk, 0, 0, 302), (count, 301, 0, 301)]:
+        window = root if name == count else client.window
+        send_request(client, window, name, atom, [value, 0, 0, 0, 0])
+        ordered()
+        observed = cardinal(client.window, desk), cardinal(root, count)
+        changes.append(dict(name=name, value=value, observed=observed))
+        assert observed == (expected, total), changes[-1]
     send_request(client, root, count, atom, [1, 0, 0, 0, 0])
     ordered()
     assert skipped() == initial and cardinal(root, count) == 1
@@ -296,8 +309,9 @@ def check_desktop_limits(client, witness, atom, prop, core, evidence):
             assert (row['start'], row['moved']) == (0, 1), row
         elif row['requested'] < 301:
             assert row['start'] == row['moved'] == row['requested'], row
-        elif row['requested'] == 1024:
+        else:
             assert row['start'] == row['moved'] == 0, row
+            assert row['start_count'] == row['count'] == 301, row
 
 
 def check_close(client, witness, atom, prop, connection, core, evidence):

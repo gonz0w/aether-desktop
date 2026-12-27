@@ -6868,6 +6868,11 @@ _EWMHIgnoreStateHints_ causes fvwm to ignore initial EWMH state hints
 when a new window is mapped. The default _EWMHUseStateHints_ causes
 fvwm to accept such hints.
 +
+FVWM tracks and publishes `_NET_WM_STATE_MODAL` changes for parent and
+group dialogs. The application handles input blocking. A live modal state
+change leaves focus alone. Initial transient focus behavior is unchanged.
+This is separate from the Motif _ModalityIsEvil_ setting.
++
 _EWMHIgnoreWindowType_ causes fvwm to ignore EWMH window type
 specification. The default _!EWMHIgnoreWindowType_ causes fvwm to
 style windows of specified types as such.

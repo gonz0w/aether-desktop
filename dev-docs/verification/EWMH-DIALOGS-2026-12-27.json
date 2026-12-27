@@ -1,0 +1,334 @@
+{
+  "base": "1d11465b535ef81ab5dea59b6b6a8e6a2e10cf96",
+  "profile": "Linux arm64 Xvfb minimal without iconv",
+  "states": {
+    "files": {
+      "out/fvwm3": "6885a9ac47607f6ac3564097c5aefb1cfa5fd8ce10a8653b5f74a720b6d9bff8",
+      "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+      "src/tests/live_x/ewmh_inventory_live.py": "1ebd8821b654eab50e3645848f38a36abd95696c14bb5c50dda27d66a69304b0"
+    },
+    "modal": [
+      {
+        "action": "initial",
+        "present": true
+      },
+      {
+        "action": 0,
+        "present": true
+      },
+      {
+        "action": 1,
+        "present": true
+      },
+      {
+        "action": 2,
+        "present": true
+      },
+      {
+        "action": "group add",
+        "present": false
+      }
+    ],
+    "result": "AssertionError: [{'action': 'initial', 'present': True}, {'action': 0, 'present': True}, {'action': 1, 'present': True}, {'action': 2, 'present': True}, {'action': 'group add', 'present': False}]"
+  },
+  "modal": {
+    "files": {
+      "out/fvwm3": "90935370993c8799f56b340ef83dd90e609a66b871f0ad0ada997c0ff3bd3649",
+      "out/modules/FvwmMFL/FvwmMFL": "92d6dbfe178195908b4467737f61c2a61ee49fd89b4d9832d4a60b6d18a5ffd9",
+      "src/tests/live_x/ewmh_inventory_live.py": "bfa240f1daa2f8fbcb58992a6a3b5bae9ce960af88c0b8e308a2102f6fad43bd"
+    },
+    "modal": [
+      {
+        "action": "initial",
+        "present": true
+      },
+      {
+        "action": 0,
+        "present": false
+      },
+      {
+        "action": 0,
+        "present": false
+      },
+      {
+        "action": 1,
+        "present": true
+      },
+      {
+        "action": 1,
+        "present": true
+      },
+      {
+        "action": 2,
+        "present": false
+      },
+      {
+        "action": "group add",
+        "present": true
+      }
+    ],
+    "result": "Independent EWMH advertisement, identity, clients and extents passed",
+    "modal_focus_preserved": true,
+    "initial_group_modal": true,
+    "additional_states": [
+      {
+        "state": "BELOW",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          6291457,
+          8388609
+        ]
+      },
+      {
+        "state": "BELOW",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          6291457,
+          8388609
+        ]
+      },
+      {
+        "state": "BELOW",
+        "action": 2,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          8388609,
+          6291457
+        ]
+      },
+      {
+        "state": "BELOW",
+        "action": 2,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          6291457,
+          8388609
+        ]
+      },
+      {
+        "state": "BELOW",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          8388609,
+          6291457
+        ]
+      },
+      {
+        "state": "BELOW",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "bottom_to_top": [
+          8388609,
+          6291457
+        ]
+      },
+      {
+        "state": "STICKY",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 4294967295
+      },
+      {
+        "state": "STICKY",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 4294967295
+      },
+      {
+        "state": "STICKY",
+        "action": 2,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 0
+      },
+      {
+        "state": "STICKY",
+        "action": 2,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 4294967295
+      },
+      {
+        "state": "STICKY",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 0
+      },
+      {
+        "state": "STICKY",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ],
+        "desktop": 0
+      },
+      {
+        "state": "SHADED",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          23
+        ]
+      },
+      {
+        "state": "SHADED",
+        "action": 1,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          23
+        ]
+      },
+      {
+        "state": "SHADED",
+        "action": 2,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ]
+      },
+      {
+        "state": "SHADED",
+        "action": 2,
+        "expected": true,
+        "observed": true,
+        "geometry": [
+          214,
+          0,
+          204,
+          23
+        ]
+      },
+      {
+        "state": "SHADED",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ]
+      },
+      {
+        "state": "SHADED",
+        "action": 0,
+        "expected": false,
+        "observed": false,
+        "geometry": [
+          214,
+          0,
+          204,
+          143
+        ]
+      },
+      {
+        "state": "HIDDEN",
+        "iconic": true,
+        "observed": true,
+        "wm_state": 3
+      },
+      {
+        "state": "HIDDEN",
+        "iconic": false,
+        "observed": false,
+        "wm_state": 1
+      }
+    ]
+  }
+}

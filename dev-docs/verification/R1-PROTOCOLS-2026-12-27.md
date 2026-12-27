@@ -186,6 +186,30 @@ All four affected manuals rendered. WindowList and placement use
 the same union predicate verified for palette eligibility. Their
 individual user flows and installed Aether still need qualification.
 
+## R02 dialogs and other states under #18
+
+[The initial transient](EWMH-DIALOGS-2026-12-27.json) on 1d11465b5
+still reported MODAL after remove and toggle requests. A live add
+on a window without a transient parent had no effect. The client
+message branches did nothing. See [EWMH 1.5 section 5.4](https://specifications.freedesktop.org/wm/1.5/ar01s05.html)
+for parent and window group scope. Cam chose application-owned input
+blocking. The manager tracks the state, preserves the original hint
+for withdrawal and keeps existing initial transient focus policy.
+
+The corrected inventory passed on the minimal Linux arm64 profile.
+It checked both initial forms, repeated removes and adds, a toggle,
+a group add and input focus on a separate witness after each live
+change. The group state survived fullscreen, restart and restore.
+No application input enforcement or Motif behavior was tested.
+
+The same client exercised 20 additional observations. A lowered
+window stayed below the witness after Raise while BELOW was set.
+STICKY followed the all-desktops value and reverted to desktop zero.
+Shading reduced the outer height from 143 to 23 pixels and restored
+it. HIDDEN followed Iconify on and off with ICCCM WM_STATE 3 and 1.
+This verifies the tested publications and geometry. Other layers,
+scrolling, installed Aether and physical qualification remain open.
+
 ## Reproduction and evidence
 
 The [before and after observations](R1-PROTOCOLS-2026-12-27.json) bind

@@ -24,6 +24,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**R02 remaining window states.** Desktop lead owns #16 and #18 from
+1d11465b5 on `codex/18-state-coverage`. Use the #648 binaries and
+remaining r02-skip lab budget. Verify BELOW, STICKY, SHADED and
+derived HIDDEN state with a second client as witness. Compare live
+modal requests with initial transient behavior. One inventory and
+one focused correction on a diagnosed mismatch. Preserve failures.
+Keep existing commands and Motif decisions. No new input blocking,
+focus redirection or release claim. Require checks and separate review.
+
+All 20 BELOW, STICKY, SHADED and HIDDEN observations passed. The
+transient retained MODAL after removal and toggle. A group request
+did not set it. Cam selected application-owned input blocking. Track
+and publish modal changes without redirecting input or altering Motif
+or initial transient focus policy. Check both initial forms, an
+independent focus witness, fullscreen and restart with the correction.
+Keep the first failure in r02-skip. Render the updated help.
+
+[Dialog and state controls](verification/R1-PROTOCOLS-2026-12-27.md#r02-dialogs-and-other-states-under-18)
+passed after implementing modal tracking. Keep #16 and #18 open for
+allowed actions, window types and remaining platform checks.
+
 **R02 visibility decision and implementation.** On December 27 Cam
 selected continued exclusion from WindowList, the action palette and
 workspace placement if either application hint is set. Desktop lead

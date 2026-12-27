@@ -1473,6 +1473,9 @@ MatchWinToSM(
 			matches[i].used = 1;
 
 			SET_ICONIFIED(ewin, 0);
+			SET_EWMH_MODAL(ewin, IS_EWMH_MODAL(&matches[i]));
+			SET_HAS_EWMH_INIT_MODAL_STATE(ewin,
+			    HAS_EWMH_INIT_MODAL_STATE(&matches[i]));
 			ewin->flags.ewmh_skip_pager =
 			    matches[i].flags.ewmh_skip_pager;
 			ewin->flags.ewmh_skip_taskbar =

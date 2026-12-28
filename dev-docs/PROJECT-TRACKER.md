@@ -51,6 +51,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart defaults tracing.** Cam approved narrowing the offline FVWM
+markers to module launch and defaults. Codex leads Desktop #18 and #52 with
+Aether #246 on codex/18-restart-defaults-trace to main from Desktop f70df1d0
+and Aether f24c049e. Verify the twenty-marker bound, pinned pair and host
+controls, independent source and fresh media review before one offline
+installation and cold session. F9 once, restored frames, two shell
+readbacks, normal Quit, original serial and export. No retry. Keep 1500
+ticks, one CPU, 512 MiB, no NIC and 1500/180 seconds, stock, network trial
+and parallel map-order work unchanged. Lead owns trial8 under
+/private/tmp/r1loans18 within 4 GiB through review. Retain prior media,
+failures and compact evidence.
+
 **FVWM Restart progress.** Cam approved diagnostic-only FVWM progress
 markers for startup, two-window recapture, global restore and confirmation.
 Codex leads Desktop #18 and #52 with Aether #246 on

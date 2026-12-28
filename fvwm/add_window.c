@@ -91,9 +91,6 @@
 #include "placement.h"
 #include "geometry.h"
 #include "session.h"
-#ifdef AETHER_PINNED_RESTART
-#include "aether_restart.h"
-#endif
 #include "move_resize.h"
 #include "borders.h"
 #include "frame.h"
@@ -3827,18 +3824,12 @@ void CaptureAllWindows(const exec_context_t *exc)
 	Window root, parent, *children;
 	initial_window_options_t win_opts;
 
-#ifdef AETHER_PINNED_RESTART
-	int mapped = 0;
-#endif
 	MyXGrabServer(dpy);
 	if (!XQueryTree(dpy, Scr.Root, &root, &parent, &children, &nchildren))
 	{
 		MyXUngrabServer(dpy);
 		return;
 	}
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_TREE_READ);
-#endif
 	memset(&win_opts, 0, sizeof(win_opts));
 	win_opts.flags.do_override_ppos = 1;
 	assert(!(Scr.flags.are_windows_captured));
@@ -3875,9 +3866,6 @@ void CaptureAllWindows(const exec_context_t *exc)
 			}
 		}
 		/* map all of the non-override, non-icon windows */
-#ifdef AETHER_PINNED_RESTART
-		fvwm_aether_restart_progress(AETHER_MAP_BEGIN);
-#endif
 		e.type = MapRequest;
 		ecc.x.etrigger = &e;
 		for (i = 0; i < nchildren; i++)
@@ -3886,12 +3874,6 @@ void CaptureAllWindows(const exec_context_t *exc)
 			if (children[i] &&
 			    MappedNotOverride(children[i], &win_opts))
 			{
-#ifdef AETHER_PINNED_RESTART
-				if (mapped < 2)
-					fvwm_aether_restart_progress(
-						mapped == 0 ? AETHER_FIRST_BEGIN :
-						AETHER_SECOND_BEGIN);
-#endif
 				XUnmapWindow(dpy, children[i]);
 				e.xmaprequest.window = children[i];
 				e.xmaprequest.parent = Scr.Root;
@@ -3904,19 +3886,9 @@ void CaptureAllWindows(const exec_context_t *exc)
 				HandleMapRequestKeepRaised(
 					&ea, None, NULL, &win_opts);
 				exc_destroy_context(ea.exc);
-#ifdef AETHER_PINNED_RESTART
-				if (mapped < 2)
-					fvwm_aether_restart_progress(
-						mapped == 0 ? AETHER_FIRST_END :
-						AETHER_SECOND_END);
-				mapped++;
-#endif
 			}
 		}
 	}
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_MAP_END);
-#endif
 	if (restore_restart_client_order())
 	{
 		EWMH_SetClientList(monitor_get_current());

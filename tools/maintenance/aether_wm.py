@@ -64,7 +64,7 @@ def core_defaults():
     return data
 
 
-def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False):
+def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False, pinned_restart=False):
     support = work / 'support'
     stage = sdk / 'stage'
     # SDK first even on a case-insensitive host where the source directory
@@ -95,6 +95,8 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_dia
             flags.append('-DAETHER_STARTUP_DIAGNOSTICS')
     if personal:
         flags.append('-DAETHER_PERSONAL_CONFIG')
+    if pinned_restart:
+        flags.append('-DAETHER_PINNED_RESTART')
     (support / 'config.h').write_text('/* Standalone TLS word only. */\n')
 
     def compile_one(source):
@@ -154,7 +156,9 @@ debug = false
 
 
 def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
-          startup_diagnostics=False, slate=False, personal=False):
+          startup_diagnostics=False, slate=False, personal=False, pinned_restart=False):
+    if pinned_restart and not (slate and process_sources):
+        raise ValueError('--pinned-restart requires --slate and --process-sources')
     if personal and not slate:
         raise ValueError('--personal-config requires --slate')
     if slate and not process_sources:
@@ -184,10 +188,12 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                               stdout=subprocess.PIPE if capture else None,
                               text=True).stdout
 
-    extra = (process.compile_client(process_sources, support, sdk, tools, run)
-             if process_sources else [])
+    process_options = {'pinned_restart': True} if pinned_restart else {}
+    extra = (process.compile_client(process_sources, support, sdk, tools, run,
+                                    **process_options) if process_sources else [])
     cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra,
-                       startup_diagnostics=startup_diagnostics, slate=slate, personal=personal)
+                       startup_diagnostics=startup_diagnostics, slate=slate, personal=personal,
+                       pinned_restart=pinned_restart)
     options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
                'freetype', 'xrender', 'xfixes', 'xcursor']
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
@@ -209,6 +215,10 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                            '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
                            '__wrap_read', '__wrap_write', '__wrap_close'})
             if target == 'fvwm3':
+                if pinned_restart:
+                    needed.update({'aether_restart_reserve', 'aether_restart_write',
+                                   'aether_restart_read', 'aether_restart_ready',
+                                   'aether_restart_replace', 'fmemopen', 'ftell'})
                 if slate:
                     if personal:
                         needed.add('fvwm_aether_config')
@@ -243,11 +253,13 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
         dest.chmod(int(mode, 8))
         files[path] = dict(mode=mode, **file_identity(dest))
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
-            **({'process_client': process.CLIENT} if process_sources else {}),
+            **({'process_client': process.RESTART_CLIENT, 'restart_transport': process.RESTART}
+               if pinned_restart else {'process_client': process.CLIENT} if process_sources else {}),
             **({'personal_config': '/home/fvwm/config'} if personal else {}),
             **({'slate_sha256': visible_decorations()['sha256'],
                 'defaults_sha256': hashlib.sha256(core_defaults()).hexdigest()} if slate else {}),
             **({'startup_diagnostics': True} if startup_diagnostics else {}),
+            **({'pinned_restart': True, 'restart_capacity': 4096} if pinned_restart else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),
             'meson': run(['meson', '--version'], True).strip(),
@@ -265,7 +277,11 @@ def main():
     parser.add_argument('--slate', action='store_true', help='embed reviewed visible decorations')
     parser.add_argument('--startup-diagnostics', action='store_true',
                         help='distinguish process manager startup failures by exit status')
+    parser.add_argument('--pinned-restart', action='store_true',
+                        help='build the separate one-shot same-PID Restart diagnostic')
     args = parser.parse_args()
+    if args.pinned_restart and not (args.slate and args.process_sources):
+        parser.error('--pinned-restart requires --slate and --process-sources')
     if args.personal_config and not args.slate:
         parser.error('--personal-config requires --slate')
     if args.slate and not args.process_sources:
@@ -284,6 +300,8 @@ def main():
             if args.personal_config:
                 selected['personal'] = True
             selected['startup_diagnostics'] = args.startup_diagnostics
+            if args.pinned_restart:
+                selected['pinned_restart'] = True
         if any(args.output.resolve().is_relative_to(p) for p in protected):
             raise ValueError('keep output outside the SDK, clients and runtime')
         with fresh_output(args.output, ROOT) as out:

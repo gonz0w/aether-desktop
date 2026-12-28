@@ -17,6 +17,9 @@
 
 #include "config.h"
 #include "query_json.h"
+#ifdef AETHER_PINNED_RESTART
+#include "aether_restart.h"
+#endif
 
 #include <errno.h>
 #include <fcntl.h>
@@ -2342,7 +2345,16 @@ CMD_Close(F_CMD_ARGS)
 void
 CMD_Restart(F_CMD_ARGS)
 {
+#ifdef AETHER_PINNED_RESTART
+	if (!fvwm_aether_restart_reserve(action))
+	{
+		fvwm_debug(__func__, "Pinned Restart reservation refused");
+		return;
+	}
+	Done(1, "");
+#else
 	Done(1, action);
+#endif
 
 	return;
 }

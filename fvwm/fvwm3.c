@@ -70,6 +70,9 @@
 #include "stack.h"
 #include "virtual.h"
 #include "session.h"
+#ifdef AETHER_PINNED_RESTART
+#include "aether_restart.h"
+#endif
 #include "read.h"
 #include "focus.h"
 #include "update.h"
@@ -533,6 +536,11 @@ void Done(int restart, char *command)
 	const char *exit_func_name;
 	struct monitor	*m = monitor_get_current();
 
+#ifdef AETHER_PINNED_RESTART
+	/* Only the command engine may reserve this diagnostic transition. */
+	if (restart && !fvwm_aether_restart_reserved())
+		return;
+#endif
 	if (!restart)
 	{
 		MoveViewport(m, 0,0,False);
@@ -615,6 +623,10 @@ void Done(int restart, char *command)
 		XCloseDisplay(dpy);
 		dpy = NULL;
 
+#ifdef AETHER_PINNED_RESTART
+		module_kill_all();
+		aether_restart_replace();
+#endif
 		/* really need to destroy all windows, explicitly, not sleep,
 		 * but this is adequate for now */
 		sleep(1);
@@ -1448,6 +1460,13 @@ void StartupStuff(void)
 	ecc.w.wcontext = C_ROOT;
 	exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
 	CaptureAllWindows(exc);
+#ifdef AETHER_PINNED_RESTART
+	if (!fvwm_aether_restart_captured())
+	{
+		fprintf(stderr, "Pinned Restart client capture failed\n");
+		exit(109);
+	}
+#endif
 	/* Turn off the SM stuff after the initial capture so that new windows
 	 * will not be matched by accident. */
 	if (Restarting)
@@ -1515,7 +1534,15 @@ void StartupStuff(void)
 	*/
 	if (Restarting)
 	{
+#ifdef AETHER_PINNED_RESTART
+		if (!fvwm_aether_restart_ready())
+		{
+			fprintf(stderr, "Pinned Restart readiness failed\n");
+			exit(110);
+		}
+#else
 		unlink(state_filename);
+#endif
 	}
 	exc_destroy_context(exc);
 
@@ -2299,6 +2326,13 @@ int main(int argc, char **argv)
 		}
 	}
 
+#ifdef AETHER_PINNED_RESTART
+	if (!fvwm_aether_restart_load(Restarting != False))
+	{
+		fprintf(stderr, "Pinned Restart record or marker failed\n");
+		return fvwm_startup_failure_status(111);
+	}
+#endif
 	xasprintf(&restart_state_filename, "%s/.fs-restart-%s", fvwm_userdir,
 	    getenv("HOSTDISPLAY"));
 	if (!state_filename && Restarting)
@@ -2430,6 +2464,9 @@ int main(int argc, char **argv)
 		for (nl = 0; nl < upper; nl++)
 			free(cfg_loc[nl]);
 	}
+#ifdef AETHER_PINNED_RESTART
+	execute_function(NULL, exc, "Key F9 A N Restart", NULL, 0);
+#endif
 	exc_destroy_context(exc);
 	if (monitor_scale_config_finalize_initial())
 		broadcast_monitor_ui_scale();

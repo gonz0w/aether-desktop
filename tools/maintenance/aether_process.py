@@ -28,7 +28,12 @@ WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
          'stat', 'lstat', 'chmod', 'unlink')
 
 
-def stage_client(root, dest):
+# Public Aether 254a86ff includes the terminal and X server adapters.
+# Keep the accepted process client for every non-diagnostic build.
+RESTART_CLIENT = '751b7daa43cdfb72f66e2cfdb595c5f7ef17332bf38f672fbf1b395fb177514d'
+
+
+def stage_client(root, dest, *, pinned_restart=False):
     # Compile only these inputs, including headers. Never search another tree
     # for quoted includes or run a build script from the supplied checkout.
     seal = hashlib.sha256()
@@ -45,13 +50,29 @@ def stage_client(root, dest):
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('xb') as output:
             output.write(data)
-    if seal.hexdigest() != CLIENT:
+    if seal.hexdigest() != (RESTART_CLIENT if pinned_restart else CLIENT):
         raise ValueError(f'unexpected native process client: {seal.hexdigest()}')
 
 
-def compile_client(root, support, sdk, tools, run):
+RESTART = 'e975db657c4105fac2258a6a24596eff1354c0d740be072ce64640c5f16cc7cd'
+
+
+def stage_restart(root, work):
+    path = SERVICE / 'fd-restart.c'
+    source = root / path
+    if source.is_symlink() or not source.is_file():
+        raise ValueError('missing diagnostic restart transport')
+    with source.open('rb') as stream:
+        data = stream.read(256 * 1024 + 1)
+    if hashlib.sha256(data).hexdigest() != RESTART:
+        raise ValueError('unexpected diagnostic restart transport')
+    with (work / path).open('xb') as output:
+        output.write(data)
+
+
+def compile_client(root, support, sdk, tools, run, *, pinned_restart=False):
     work = support / 'process'
-    stage_client(root, work)
+    stage_client(root, work, pinned_restart=pinned_restart)
     musl = deps.unpack(sdk, 'musl-1.2.6.tar.gz', work,
                        {'musl-1.2.6.tar.gz': (1082499, MUSL)})
     # As in Aether's r1-zsh-source.py, keep musl's child TID/list repair
@@ -77,7 +98,10 @@ def compile_client(root, support, sdk, tools, run):
     flags = [*inc, '-Wextra', '-Werror', '-DAEFD_FORK_BINDINGS',
              '-DAEFD_EXEC_BINDINGS', '-DAEFD_DESKTOP']
     objects = []
-    for unit in [work / SERVICE / f'fd-{name}.c' for name in UNITS] + [work / REBIND, fork]:
+    if pinned_restart:
+        stage_restart(root, work)
+    units = UNITS + (('restart',) if pinned_restart else ())
+    for unit in [work / SERVICE / f'fd-{name}.c' for name in units] + [work / REBIND, fork]:
         obj = work / (unit.stem + '.o')
         args = internal if unit in (work / REBIND, fork) else flags
         run([*cc, *args, '-c', unit, '-o', obj])

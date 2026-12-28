@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Full Restart files and Aether limits](RESTART-SIZE-2026-12-28.md) records the two-client host measurement.
+
 - [Host Restart model](RESTART-MODEL-2026-12-28.md) covers one replacement and the remaining resource checks.
 
 - [Installed activation observations with embedded defaults](XCB-DEFAULTS-2026-12-28.md) records the corrected offline guest check.

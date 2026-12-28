@@ -51,6 +51,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart handoff reporting.** Cam authorized bounded diagnostic-only Restart
+handoff phase, timing and status. Codex leads Desktop #18 and #52 with Aether
+#246 on `codex/18-restart-handoff-report` from Desktop `d5f9762f` and Aether
+`2c6d7fab` to main. Keep existing limits, stock, package, network trial and
+separate map-order work unchanged. Check report fields and bounds, ordinary
+profile isolation, target fit, host controls and independent source and media
+review before one fresh offline install and cold session. Verify F9 once,
+restored frames, both shell values, Quit, original serial return and export.
+One CPU, 512 MiB, no NIC, 1500/180 seconds, no retries. Lead owns trial6
+under /private/tmp/r1loans18 within 4 GiB through review. Preserve prior
+media, failures and compact evidence.
+
+The [handoff trace](verification/RESTART-HANDOFF-2026-12-28.md)
+records a park timeout at tick 4914 after all 1,500 ticks. The module
+process was ready. The supervisor had served the complete record and
+was waiting for manager confirmation. The attempt is consumed. Locate
+the manager startup or capture step still pending before changing any
+limit. Keep #18, #52 and Aether #246 open for restoration, both live
+readbacks, stacking, published order, Quit, serial return and export.
+
 **Restart console metadata.** Cam authorized only console metadata for
 standard fds 0–2 of the pinned replacement manager in the separate Restart
 diagnostic. Codex leads Desktop #18 and #52 with Aether #246 on

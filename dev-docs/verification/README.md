@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Embedded Read trace](RESTART-READ-2026-12-28.md) records the last observed key binding group and the remaining handoff time.
 - [Restart defaults trace](RESTART-DEFAULTS-2026-12-28.md) follows module registration through the last observed defaults command before timeout.
 - [FVWM Restart progress markers](RESTART-MARKERS-2026-12-28.md) compares the guest trace through defaults entry with all 20 Linux milestones.
 

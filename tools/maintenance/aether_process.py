@@ -54,7 +54,7 @@ def stage_client(root, dest, *, pinned_restart=False):
         raise ValueError(f'unexpected native process client: {seal.hexdigest()}')
 
 
-RESTART = 'e975db657c4105fac2258a6a24596eff1354c0d740be072ce64640c5f16cc7cd'
+RESTART = 'c8499efceee5c395e0787d364226c01486080c34c09ad6d64612dd57b9345821'
 
 
 def stage_restart(root, work):

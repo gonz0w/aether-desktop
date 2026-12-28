@@ -57,6 +57,15 @@ int aether_restart_read(void *data, size_t capacity)
 	receipt("loaded");
 	return (int)count;
 }
+void aether_restart_progress(unsigned step)
+{
+	char stage[32];
+
+	assert(step >= 1 && step <= 20);
+	snprintf(stage, sizeof(stage), "step-%u", step);
+	receipt(stage);
+}
+
 int aether_restart_ready(void)
 {
 	receipt("ready");

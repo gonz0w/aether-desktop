@@ -24,6 +24,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed desktop and frame geometry.** Desktop lead owns #16 and
+#18 under #52 and Aether #246 on `codex/16-xcb-geometry` from
+`967146d4` and public Aether `d6225a6`. Cam authorized one fresh
+offline install and cold session with a separate diagnostic. Keep
+the stock package and earlier observer reproducible. Compare desktop
+range, virtual geometry, viewports, work areas and frame extents with
+X server replies on both terminals. Retain the six earlier checks,
+normal Quit, original shell and export. No network, guest retry,
+new grants or physical qualification. Require host controls, package
+and launch checks, fit, independent source and media review, then
+evidence, repository, link and diff review. Retain 512 MiB, one CPU
+and 1,500/180-second limits. Lead owns /private/tmp/geom16 within
+4 GiB through review, preserving failures and evidence.
+
+[Geometry results](verification/XCB-GEOMETRY-2026-12-28.md) passed on
+[Aether #599](https://github.com/gonz0w/Aether/pull/599). Both terminals
+passed all ten comparisons. Normal Quit returned status 0 to the same
+live shell (PID 13). All 11 reclaims and export passed. The default
+and earlier diagnostic terminals rebuilt byte for byte. This completes
+the authorized run. Keep #16 and #18 open for installed request handling,
+mapping order across restart and the remaining acceptance checks.
+
 **Installed XCB observations.** Cam authorized one fresh offline
 install and session for #16 and #18 under #52 and Aether #246.
 Desktop lead owns `codex/16-xcb-diagnostic` from `5a9960636` and

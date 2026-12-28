@@ -15,12 +15,21 @@ on the frozen offline package with a separate diagnostic terminal.
 The existing XCB connections supplied independent server replies
 before and after a click changed focus and stacking.
 
+The [geometry extension](XCB-GEOMETRY-2026-12-28.md) repeated those
+six checks and added four comparisons on each focused terminal.
+The markers record pass or fail for each comparison. They do not
+preserve raw property values.
+
 | Rows | Installed evidence and remaining scope |
 | --- | --- |
 | R01, R02 | Five selected atoms appeared in an ATOM/32 list. The full inventory and each advertised behavior still need their own checks. |
 | R03, R04 | The WINDOW/32 check identified a direct child of the root. The child pointed to itself and published the UTF8_STRING name FVWM3. Stale ownership and restart remain separate. |
 | R05 | Each snapshot found exactly the two named terminals including the querying client. This establishes membership only. Mapping order needs a separate observation of initial maps. |
 | R06 | In both snapshots the stacking list contained the two clients in the order of their frames in the root tree. Layers, transients and withdrawal remain separate. |
+| R07, R12 | Desktop count was within the observer's 1–16 range and the current index was below it. No count change or occupied shrink (R08) was attempted. |
+| R09 | Virtual dimensions were positive multiples of the X root dimensions. Exactly one viewport pair per desktop kept the whole screen inside the virtual desktop. |
+| R10, R11 | Every desktop had one work rectangle at (0, 0) matching the root dimensions. Reservations and strut changes remain untested here. |
+| W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The active window and server input focus matched the observing client on slot 5, then slot 7. A click does not exercise timestamped activation requests. |
 
 ### Earlier independent checks

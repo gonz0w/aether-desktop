@@ -1,5 +1,7 @@
 # Verification reports
 
+- [FVWM Restart progress markers](RESTART-MARKERS-2026-12-28.md) compares the guest trace through defaults entry with all 20 Linux milestones.
+
 - [Restart handoff reporting](RESTART-HANDOFF-2026-12-28.md) records deadline expiry before manager confirmation.
 
 - [Restart console metadata](RESTART-CONSOLE-2026-12-28.md) records the generation 2 module image load and failed handoff.

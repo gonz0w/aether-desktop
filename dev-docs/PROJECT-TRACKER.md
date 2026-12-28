@@ -51,6 +51,29 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Pinned image reads during Restart.** Cam authorized only the manager
+and module image reads for the offline diagnostic with both graphical
+shells live. Codex leads #18 and #52 with Aether #246 on
+`codex/18-pinned-image-reads` to main from Desktop `eb41e913` and
+Aether `58c1b173`. Verify the two reads, other denials, normal profile
+and target fit. Require independent source and media review before
+one fresh offline install and cold session on pair
+`ba8a5a4994b2f2e1803a0543aeed6bcde42832a677092a6e89610ee15252c6fb`.
+Check one F9, manager reload, module renewal, visible stacking, both
+shell values, normal Quit, serial return and export. Retain one CPU,
+512 MiB, no NIC, 1,500/180-second limits and no retry. No stock,
+personal profile, network trial or map-order changes. Lead owns
+/private/tmp/r1loans18 within 4 GiB through review. Keep failures and
+compact receipts. Require repository, link, diff and evidence checks.
+
+The [single run](verification/RESTART-READS-2026-12-28.md) passed
+installation. After F9 the original module exited cleanly and the
+manager reloaded in slot 1, generation 1. It exited 77 before module
+renewal. Aether rejects console stat after image replacement. Resolve
+that #246 startup dependency before another guest. Shell continuity,
+stacking after Restart, published order, Quit, serial return and cold
+export remain open. Keep #18 and #52 active. No retry.
+
 **Corrected Restart observer.** Cam authorized one new offline install
 and cold session for #18 and #52 with Aether #246. Codex leads
 `codex/18-restart-observer` to main from `248f8311`. Reuse the diagnostic

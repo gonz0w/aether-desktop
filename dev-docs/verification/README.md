@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Pinned image reads during Restart](RESTART-READS-2026-12-28.md) records manager reload and exit 77 before module renewal.
+
 - [Corrected Restart observer](RESTART-OBSERVER-2026-12-28.md) records the timeout after F9 and the host reproduction of refused image reads.
 
 - [Installed Restart attempt](INSTALLED-RESTART-2026-12-28.md) records the passing install and the observer failure before F9.

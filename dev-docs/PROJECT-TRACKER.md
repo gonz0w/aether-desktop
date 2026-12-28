@@ -51,6 +51,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart measurements.** Cam approved host measurements only for #18 and #52 with Aether
+#246. Desktop lead owns codex/18-restart-measurements from a0da9039.
+Measure complete empty and two-client serialized records in the
+existing Linux Xvfb inventory and check Aether 254a86ff PID, X,
+module, channel and budget constraints. Require focused evidence,
+repository and link checks and independent review. No runtime
+changes, permissions, stock, network or guest. Lead retains
+/private/tmp/restart18 within 128 MiB through review, preserving
+failures. One disposable offline Linux container, 2 CPUs, 3 GiB
+memory, 4 GiB scratch, 15 minutes. Stop on unexpected fixture
+results.
+
+[Host measurements](verification/RESTART-SIZE-2026-12-28.md) passed
+the inventory with 301 empty and 1,075 two-client bytes. Both orders
+survived. Slot 1 replacement, selective socket renewal and continuous
+dispatch need owner decisions. Installed size and peak costs remain open.
+
 **Host-only Restart model.** Cam approved the next step of
 [#670](decisions/AETHER-RESTART-2026-12-28.md) for #18, #52 and
 Aether #246. Desktop lead owns `codex/18-restart-model` from

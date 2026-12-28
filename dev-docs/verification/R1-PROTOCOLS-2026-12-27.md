@@ -8,6 +8,23 @@ even where a later decision changed the behavior.
 
 ## Desktop #18
 
+### Installed Aether observations
+
+The [XCB diagnostic](XCB-16-2026-12-27.md) checked both terminals
+on the frozen offline package with a separate diagnostic terminal.
+The existing XCB connections supplied independent server replies
+before and after a click changed focus and stacking.
+
+| Rows | Installed evidence and remaining scope |
+| --- | --- |
+| R01, R02 | Five selected atoms appeared in an ATOM/32 list. The full inventory and each advertised behavior still need their own checks. |
+| R03, R04 | The WINDOW/32 check identified a direct child of the root. The child pointed to itself and published the UTF8_STRING name FVWM3. Stale ownership and restart remain separate. |
+| R05 | Each snapshot found exactly the two named terminals including the querying client. This establishes membership only. Mapping order needs a separate observation of initial maps. |
+| R06 | In both snapshots the stacking list contained the two clients in the order of their frames in the root tree. Layers, transients and withdrawal remain separate. |
+| W04 | The active window and server input focus matched the observing client on slot 5, then slot 7. A click does not exercise timestamped activation requests. |
+
+### Earlier independent checks
+
 | Rows | Observation and limit |
 | --- | --- |
 | R01, R02 | The independent client read 63 distinct ATOM/32 names with iconv and 58 without it. See the [family evidence](#advertised-families) for behavior and limits. |
@@ -26,9 +43,10 @@ This is the R1 disposition of the 24 root and window rows for Linux
 testing. The [register](STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md)
 owns the clauses and obligation levels. The four unselected rows in
 the table above remain unadvertised. The other 20 have scoped evidence.
-Do not close #18 or #16 on that basis. Installed x86_64 Aether under
-#52 and physical output checks under #222 remain open. The installed
-[Slate pair](SLATE-RESTORE-2026-12-27.md) predates these changes.
+Do not close #18 or #16 on that basis. The [installed observations](#installed-aether-observations)
+cover a subset on x86_64 Aether under #52. Physical output checks
+under #222 remain open. The earlier [Slate pair](SLATE-RESTORE-2026-12-27.md)
+predates these changes.
 
 | Family | Independent observation or retained limit |
 | --- | --- |

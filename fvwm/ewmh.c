@@ -971,9 +971,9 @@ static void set_client_list(Bool stacking)
 	ewmh_client_list_init(&list);
 	/* Walk the ring bottom-to-top directly, preserving the old reversed
 	 * stack_next output. Both traversals borrow records synchronously. */
-	for (fw = stacking ? Scr.FvwmRoot.stack_prev : Scr.FvwmRoot.next;
+	for (fw = stacking ? Scr.FvwmRoot.stack_prev : Scr.FvwmRoot.map_next;
 	     stacking ? fw != &Scr.FvwmRoot : fw != NULL;
-	     fw = stacking ? fw->stack_prev : fw->next)
+	     fw = stacking ? fw->stack_prev : fw->map_next)
 	{
 		if (!ewmh_client_list_append(&list, FW_W(fw)))
 		{

@@ -443,6 +443,10 @@ typedef struct FvwmWindow
 	struct FvwmWindow *next;
 	/* prev fvwm window */
 	struct FvwmWindow *prev;
+	/* Initial management order, independent of focus and stacking.
+	 * The root holds the head and tail. */
+	struct FvwmWindow *map_next;
+	struct FvwmWindow *map_prev;
 	/* next (lower) fvwm window in stacking order*/
 	struct FvwmWindow *stack_next;
 	/* prev (higher) fvwm window in stacking order */

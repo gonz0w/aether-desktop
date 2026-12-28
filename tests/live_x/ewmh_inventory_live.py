@@ -834,10 +834,29 @@ def check_maximize_controls(client, connection, endpoint, atom, prop, core,
         for key in ('_NET_CLIENT_LIST', '_NET_CLIENT_LIST_STACKING')),
         time.monotonic()+5, process=core)
     check_lists(client, windows[:1], prop, query_tree, evidence, 'withdraw')
+    # A newly admitted click-focus client can move to the head of the
+    # focus list before FVWM publishes the client list.
+    connection.send(b'Style * ClickToFocus, FPGrabFocus\nUpdateStyles\n')
+    connection.echo('focus-on-remap')
     x.XMapWindow(d, witness)
     x.XSync(d, 0)
     wait_for_predicate('remap', lambda: witness in prop(client.root,
         '_NET_CLIENT_LIST', 'WINDOW', 32), time.monotonic()+5, process=core)
+    def record_focus(step, target):
+        def active():
+            return prop(client.root, '_NET_ACTIVE_WINDOW', 'WINDOW', 32)
+        wait_for_predicate(step, lambda: active() == [target],
+            time.monotonic()+5, process=core)
+        row = dict(step=step, expected=windows, active=active(),
+            mapping=prop(client.root, '_NET_CLIENT_LIST', 'WINDOW', 32),
+            stack=prop(client.root, '_NET_CLIENT_LIST_STACKING', 'WINDOW', 32))
+        evidence.setdefault('focus_order', []).append(row)
+        assert row['mapping'] == windows, row
+
+    record_focus('remapped', witness)
+    connection.send(f'WindowId {client.window} Focus\n'.encode())
+    connection.echo('refocus-first')
+    record_focus('refocused', client.window)
     connection.send(f'WindowId {client.window} Raise\n'.encode())
     connection.echo('order-before-restart')
     before = check_lists(client, windows, prop, query_tree, evidence, 'remap')

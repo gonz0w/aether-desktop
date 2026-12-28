@@ -63,6 +63,16 @@ and parallel map-order work unchanged. Lead owns trial8 under
 /private/tmp/r1loans18 within 4 GiB through review. Retain prior media,
 failures and compact evidence.
 
+The [defaults trace](verification/RESTART-DEFAULTS-2026-12-28.md)
+records one successful installation and one failed handoff. FVWM
+registered FvwmMFL at tick 4082 and reached the embedded defaults
+command at tick 4350. The supervisor timed out at 4842 before any
+observed return from defaults. The single attempt is consumed. Keep
+#18, #52 and Aether #246 open for restoration, order and stacking,
+both shell readbacks, normal Quit, serial return and export. The next
+decision is whether to narrow the diagnostic to the embedded Read
+and its command groups with the same limits and one fresh guest.
+
 **FVWM Restart progress.** Cam approved diagnostic-only FVWM progress
 markers for startup, two-window recapture, global restore and confirmation.
 Codex leads Desktop #18 and #52 with Aether #246 on

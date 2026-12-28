@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Restart defaults trace](RESTART-DEFAULTS-2026-12-28.md) follows module registration through the last observed defaults command before timeout.
 - [FVWM Restart progress markers](RESTART-MARKERS-2026-12-28.md) compares the guest trace through defaults entry with all 20 Linux milestones.
 
 - [Restart handoff reporting](RESTART-HANDOFF-2026-12-28.md) records deadline expiry before manager confirmation.

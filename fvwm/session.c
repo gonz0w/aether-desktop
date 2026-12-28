@@ -45,6 +45,9 @@
 #include "misc.h"
 #include "screen.h"
 #include "session.h"
+#ifdef AETHER_PINNED_RESTART
+#include "aether_restart.h"
+#endif
 #include "module_list.h"
 #include "module_interface.h"
 #include "stack.h"
@@ -116,6 +119,96 @@ static int num_match = 0;
 static Match *matches = NULL;
 static Bool does_file_version_match = False;
 static Bool do_preserve_state = True;
+
+#ifdef AETHER_PINNED_RESTART
+static unsigned char aether_restart_state[AETHER_RESTART_CAPACITY + 1];
+static size_t aether_restart_length;
+static unsigned long aether_restart_windows[2];
+static int aether_restart_reserved;
+static int aether_restart_captured;
+static int aether_globals_loaded;
+
+int fvwm_aether_restart_reserve(const char *action)
+{
+	FvwmWindow *first = Scr.FvwmRoot.next;
+
+	if (!first || !first->next || first->next->next ||
+	    !FW_W(first) || !FW_W(first->next) ||
+	    FW_W(first) == FW_W(first->next))
+		return 0;
+	if (aether_restart_reserved || aether_restart_length)
+		return 0;
+	while (action && isspace((unsigned char)*action))
+		action++;
+	if ((action && *action) || aether_restart_reserve() != 0)
+		return 0;
+	aether_restart_reserved = 1;
+	return 1;
+}
+
+int fvwm_aether_restart_reserved(void)
+{
+	return aether_restart_reserved;
+}
+
+int fvwm_aether_restart_load(int marker)
+{
+	int length = aether_restart_read(
+		aether_restart_state, AETHER_RESTART_CAPACITY);
+
+	if (length < 0 || (!length && marker) || (length && !marker))
+		return 0;
+	if (!length)
+		return 1;
+	if (!aether_restart_record_valid(aether_restart_state, length,
+		VERSION, aether_restart_windows))
+		return 0;
+	aether_restart_length = length;
+	return 1;
+}
+
+int fvwm_aether_restart_captured(void)
+{
+	FvwmWindow *fw = Scr.FvwmRoot.next;
+
+	if (!aether_restart_length)
+		return 1;
+	if (!does_file_version_match || !restart_mapping_order || num_match != 2)
+		return 0;
+	for (int i = 0; i < 2; i++)
+	{
+		if (!matches[i].used || !fw ||
+		    FW_W(fw) != aether_restart_windows[i])
+			return 0;
+		fw = fw->next;
+	}
+	if (fw)
+		return 0;
+	aether_restart_captured = 1;
+	return 1;
+}
+
+int fvwm_aether_restart_ready(void)
+{
+	if (!aether_restart_length)
+		return 1;
+	if (!aether_restart_captured || !aether_globals_loaded ||
+	    aether_restart_ready() != 0)
+		return 0;
+	memset(aether_restart_state, 0, sizeof(aether_restart_state));
+	aether_restart_length = 0;
+	return 1;
+}
+#endif
+
+static FILE *open_state_read(char *filename)
+{
+#ifdef AETHER_PINNED_RESTART
+	if (aether_restart_length)
+		return fmemopen(aether_restart_state, aether_restart_length, "r");
+#endif
+	return fopen(filename, "r");
+}
 
 /* ---------------------------- exported variables (globals) --------------- */
 
@@ -298,7 +391,7 @@ static Bool VerifyVersionInfo(char *filename)
 	{
 		return False;
 	}
-	if ((f = fopen(filename, "r")) == NULL)
+	if ((f = open_state_read(filename)) == NULL)
 	{
 		return False;
 	}
@@ -675,7 +768,13 @@ static int save_state_file(char *filename, Bool native_restart)
 	{
 		return 0;
 	}
-	if ((f = fopen(filename, "w")) == NULL)
+#ifdef AETHER_PINNED_RESTART
+	if (aether_restart_reserved)
+		f = fmemopen(aether_restart_state, sizeof(aether_restart_state), "w");
+	else
+#endif
+		f = fopen(filename, "w");
+	if (f == NULL)
 	{
 		return 0;
 	}
@@ -696,6 +795,23 @@ static int save_state_file(char *filename, Bool native_restart)
 		    SaveGlobalState(f)
 		: 1;
 	do_preserve_state = True;
+#ifdef AETHER_PINNED_RESTART
+	if (aether_restart_reserved)
+	{
+		long length;
+		int failed = fflush(f) != 0 || ferror(f);
+
+		length = ftell(f);
+		if (fclose(f) != 0)
+			failed = 1;
+		if (!success || failed || length <= 0 ||
+		    length > AETHER_RESTART_CAPACITY ||
+		    !aether_restart_record_valid(aether_restart_state, length,
+			VERSION, aether_restart_windows))
+			return 0;
+		return aether_restart_write(aether_restart_state, length) == 0;
+	}
+#endif
 	if (fclose(f) != 0)
 		return 0;
 
@@ -1099,7 +1215,7 @@ LoadGlobalState(char *filename)
 	{
 		return;
 	}
-	if ((f = fopen(filename, "r")) == NULL)
+	if ((f = open_state_read(filename)) == NULL)
 	{
 		return;
 	}
@@ -1225,6 +1341,15 @@ LoadGlobalState(char *filename)
 		}
 #endif
 	}
+#ifdef AETHER_PINNED_RESTART
+	if (aether_restart_length)
+	{
+		int complete = feof(f) && !ferror(f);
+
+		aether_globals_loaded = fclose(f) == 0 && complete;
+		return;
+	}
+#endif
 	fclose(f);
 
 	return;
@@ -1295,7 +1420,7 @@ LoadWindowStates(char *filename)
 		return;
 	}
 	set_real_state_filename(filename);
-	if ((f = fopen(filename, "r")) == NULL)
+	if ((f = open_state_read(filename)) == NULL)
 	{
 		return;
 	}
@@ -1674,6 +1799,18 @@ void
 RestartInSession (char *filename, Bool is_native, Bool _do_preserve_state)
 {
 	do_preserve_state = _do_preserve_state;
+#ifdef AETHER_PINNED_RESTART
+	if (aether_restart_reserved)
+	{
+		if (!is_native || !do_preserve_state ||
+		    !save_state_file(filename, True))
+		{
+			fprintf(stderr, "Pinned Restart state transfer failed\n");
+			exit(108);
+		}
+		return;
+	}
+#endif
 
 	if (SessionSupport && ssm_conn && is_native)
 	{

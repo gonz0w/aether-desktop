@@ -51,6 +51,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Pinned Restart diagnostic.**
+Cam authorized a separate one-shot pinned same-PID manager Restart
+diagnostic for Desktop #18 #52 and Aether #246. Lead Codex owns
+codex/18-pinned-restart to main on Desktop
+f1b361cdaaa81c929c85625161cd2fd5fbce259b and public Aether
+254a86ffa5d660a9ba7db9bd166caaf709d40f46. Preserve live X, both terminals,
+original opening order, renew FvwmMFL once, reject unpinned requests and
+recover on failed handoff. No stock, network trial, generic exec or guest in
+this batch. Require affected host controls, build and size checks, separate
+review and reviewed PRs before any guest. Lead retains /private/tmp/pinned18
+(4 GiB, including isolated tool caches) through review and preserves
+failures. Keep earlier evidence untouched.
+
+The [separate diagnostic](verification/PINNED-RESTART-2026-12-28.md)
+passed 116 Desktop host checks and the two-window Xvfb control with a
+Linux transport double. Both client IDs survived under the same manager
+PID. The module changed, opening order and the reversed stack survived,
+a repeat request failed and Quit returned zero. The Aether cross-build,
+package, launch and owner fit checks passed. Keep #18 and #52 open for
+a separately reviewed installed run under Aether #246. No guest consumed.
+
 **Restart measurements.** Cam approved host measurements only for #18 and #52 with Aether
 #246. Desktop lead owns codex/18-restart-measurements from a0da9039.
 Measure complete empty and two-client serialized records in the

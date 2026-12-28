@@ -32,6 +32,36 @@ class NativeManagerTests(unittest.TestCase):
         self.assertIn('aether_defaults[] = {' + ','.join(map(str, expected)) + '};', header)
         self.assertIn(b'AddToFunc EWMHActivateWindowFunc', expected)
 
+    def test_restart_diagnostic_requires_separate_process_and_slate_build(self):
+        args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',
+                '--clients', 'clients', '--compiler-rt', 'rt.tar.xz',
+                '--output', str(self.root / 'out'), '--pinned-restart']
+        for extra in ([], ['--slate'], ['--process-sources', str(self.root / 'os')]):
+            with patch.object(sys, 'argv', args + extra), patch.object(sys, 'stderr'), \
+                    patch.object(wm, 'build') as build:
+                with self.assertRaises(SystemExit):
+                    wm.main()
+                build.assert_not_called()
+        extra = ['--slate', '--process-sources', str(self.root / 'os')]
+        with patch.object(sys, 'argv', args + extra), patch.object(sys, 'stderr'), \
+                patch.object(wm, 'build', return_value={}) as build:
+            wm.main()
+            self.assertIs(build.call_args.kwargs['pinned_restart'], True)
+
+    def test_restart_diagnostic_is_opt_in_in_cross_file(self):
+        work = self.root / 'build'
+        (work / 'support/process').mkdir(parents=True)
+        tools = {k: self.root / k for k in ['clang', 'ar', 'lld']}
+        for selected in (False, True):
+            with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+                path = wm.cross_file(work, tools, self.root, self.root / 'rt.a',
+                                     self.root, Mock(), ['process.o'], slate=True,
+                                     pinned_restart=selected)
+            cross = ConfigParser(interpolation=None)
+            cross.read(path)
+            flags = ast.literal_eval(cross['built-in options']['c_args'])
+            self.assertEqual('-DAETHER_PINNED_RESTART' in flags, selected)
+
     def test_bad_core_defaults_are_refused(self):
         path = self.root / 'fvwm/ConfigFvwmDefaults'
         path.parent.mkdir()

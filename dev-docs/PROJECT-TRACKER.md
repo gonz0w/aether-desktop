@@ -51,6 +51,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed Restart diagnostic.** Cam authorized one offline install
+and one cold session for Desktop #18 and #52 with Aether #246. Codex
+leads `codex/18-installed-restart` to main from Desktop `629be2b7`
+with Aether `8b52775b`. Independent review cleared the fresh pair
+`e6b8d2431307b2d5365a1cc325c962e6e503f403a57bec592f14faa93c24a9b3`.
+Check one F9, manager reload, module renewal, visible stacking, both
+shell values, normal Quit, the original serial shell and disk export.
+Use one CPU, 512 MiB, no NIC and 1,500/180-second limits. No retry,
+stock or personal profile change, network trial or physical qualification.
+Lead owns /private/tmp/r1restart18 within 4 GiB through evidence review.
+Preserve failures and compact receipts. Require repository, link, diff
+and independent evidence review before integration.
+
+The [installed attempt](verification/INSTALLED-RESTART-2026-12-28.md)
+passed installation. Both terminals accepted input, but the pointer
+covered the final glyph of the upper assignment. The desktop exhausted
+its request budget and faulted before F9. The run is consumed. A host
+replay cleared the text by moving the click to (200, 38). Keep #18
+and #52 open for a separately authorized and reviewed fresh pair.
+Restart, normal Quit, serial return and cold export remain unverified
+for this candidate.
+
 **Pinned Restart diagnostic.**
 Cam authorized a separate one-shot pinned same-PID manager Restart
 diagnostic for Desktop #18 #52 and Aether #246. Lead Codex owns

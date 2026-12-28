@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Installed Restart attempt](INSTALLED-RESTART-2026-12-28.md) records the passing install and the observer failure before F9.
+
 - [Pinned restart host verification](PINNED-RESTART-2026-12-28.md) records the separate diagnostic build and Linux fixture.
 
 - [Full Restart files and Aether limits](RESTART-SIZE-2026-12-28.md) records the two-client host measurement.

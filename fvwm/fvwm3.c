@@ -1366,11 +1366,6 @@ static void SetRCDefaults(void)
 			menu_bindings_startup_complete();
 			continue;
 		}
-#ifdef AETHER_PINNED_RESTART
-		if (strcmp(defaults[i][0],
-		    "Read "FVWM_DATADIR"/ConfigFvwmDefaults") == 0)
-			fvwm_aether_restart_progress(AETHER_READ_COMMAND);
-#endif
 		ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 		ecc.w.wcontext = C_ROOT;
 		exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
@@ -1466,6 +1461,9 @@ void StartupStuff(void)
 	ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 	ecc.w.wcontext = C_ROOT;
 	exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_CAPTURE_BEGIN);
+#endif
 	CaptureAllWindows(exc);
 #ifdef AETHER_PINNED_RESTART
 	if (!fvwm_aether_restart_captured())
@@ -1473,6 +1471,7 @@ void StartupStuff(void)
 		fprintf(stderr, "Pinned Restart client capture failed\n");
 		exit(109);
 	}
+	fvwm_aether_restart_progress(AETHER_CAPTURE_VERIFIED);
 #endif
 	/* Turn off the SM stuff after the initial capture so that new windows
 	 * will not be matched by accident. */
@@ -1509,6 +1508,9 @@ void StartupStuff(void)
 	XUngrabPointer(dpy, CurrentTime);
 #endif
 
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_START_FUNCTIONS);
+#endif
 	/* migo (04-Sep-1999): execute StartFunction */
 	if (functions_is_complex_function(start_func_name))
 	{
@@ -1533,7 +1535,13 @@ void StartupStuff(void)
 
 	/* This should be done after the initialization is finished, since
 	 * it directly changes the global state. */
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_GLOBALS_BEGIN);
+#endif
 	LoadGlobalState(state_filename);
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_GLOBALS_END);
+#endif
 
 	/*
 	** migo (20-Jun-1999): Remove state file after usage.
@@ -2389,9 +2397,6 @@ int main(int argc, char **argv)
 		m->flags &= ~MONITOR_NEW;
 	}
 
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_DEFAULTS_BEGIN);
-#endif
 	SetRCDefaults();
 #ifdef AETHER_PINNED_RESTART
 	fvwm_aether_restart_progress(AETHER_DEFAULTS_END);
@@ -2411,16 +2416,27 @@ int main(int argc, char **argv)
 	ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 	ecc.w.wcontext = C_ROOT;
 	exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_CONFIG_BEGIN);
+#endif
 	if (num_config_commands > 0)
 	{
 		int j;
 		for (j = 0; j < num_config_commands; j++)
 		{
+#ifdef AETHER_PINNED_RESTART
+			/* Slate ends its argv with the decorations Read. */
+			if (j == num_config_commands - 1)
+				fvwm_aether_restart_progress(AETHER_CONFIG_LAST);
+#endif
 			DoingCommandLine = True;
 			execute_function(
 				NULL, exc, config_commands[j], NULL, 0);
 			free(config_commands[j]);
 		}
+#ifdef AETHER_PINNED_RESTART
+		fvwm_aether_restart_progress(AETHER_CONFIG_ARGS_END);
+#endif
 		DoingCommandLine = False;
 #ifdef AETHER_PERSONAL_CONFIG
 		if (!run_command_file("/home/fvwm/config", exc, NULL))
@@ -2481,6 +2497,7 @@ int main(int argc, char **argv)
 			free(cfg_loc[nl]);
 	}
 #ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_CONFIG_END);
 	execute_function(NULL, exc, "Key F9 A N Restart", NULL, 0);
 #endif
 	exc_destroy_context(exc);
@@ -2514,6 +2531,9 @@ int main(int argc, char **argv)
 	CoerceEnterNotifyOnCurrentWindow();
 	SessionInit();
 
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_EVENT_LOOP);
+#endif
 	HandleEvents();
 	switch (fvwmRunState)
 	{

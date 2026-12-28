@@ -70,6 +70,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restore tracing.** Cam approved moving the original pinned diagnostic
+markers to configuration, two-window recapture and global restore. Codex
+leads Desktop #18 and #52 with Aether #246 on codex/18-restart-restore-trace
+to main from Desktop d4f0d8d4 and Aether c61f2d15. Check host controls,
+package and fit, independent source and frozen media review before one
+offline install and cold session. F9 once, restored frames, both shell
+readbacks, normal Quit, original serial and export. No retry. Preserve 20
+IDs, 1500 ticks, 18000 session ticks, one CPU, 512 MiB, no NIC, 1500/180
+seconds, stock, network and separate menu-order work. Serialize guest use.
+Lead owns trial11 in /private/tmp/r1loans18, estimated 440 MiB within 4 GiB
+through review. Retain prior media, failures and compact evidence.
+
 **Literal menu keys.** Cam approved testing fewer pointer queries for
 literal menu keys in the pinned replacement diagnostic only. Codex leads
 Desktop #18 and #52 with Aether #246 on codex/18-literal-menu-queries to

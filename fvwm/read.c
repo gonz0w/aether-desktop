@@ -122,38 +122,6 @@ const char *get_current_read_dir(void)
 }
 
 
-#ifdef AETHER_PINNED_RESTART
-/* Physical starts in the pinned ConfigFvwmDefaults. Never emit input text. */
-static void trace_defaults_group(size_t first)
-{
-	static const struct
-	{
-		size_t line;
-		enum aether_restart_step step;
-	} groups[] = {
-		{ 11, AETHER_READ_PATH },
-		{ 23, AETHER_READ_FUNCTIONS },
-		{ 51, AETHER_READ_STYLES },
-		{ 65, AETHER_READ_BINDINGS },
-		{ 90, AETHER_READ_MENU },
-		{ 111, AETHER_READ_NAVIGATION },
-		{ 130, AETHER_READ_CURSOR },
-		{ 151, AETHER_READ_NEXT },
-		{ 171, AETHER_READ_TAB },
-		{ 211, AETHER_READ_MOUSE }
-	};
-
-	for (size_t i = 0; i < sizeof(groups) / sizeof(groups[0]); i++)
-	{
-		if (first == groups[i].line)
-		{
-			fvwm_aether_restart_progress(groups[i].step);
-			break;
-		}
-	}
-}
-#endif
-
 /*
  * Read and execute each line from stream.
  */
@@ -170,12 +138,9 @@ static void run_command_stream_origin(
 	int status = 0;
 	int count;
 #ifdef AETHER_PINNED_RESTART
-	const bool trace_defaults = curr_read_depth == 1 && path &&
+	const bool core_defaults = curr_read_depth == 1 && path &&
 		strcmp(path, FVWM_DATADIR "/ConfigFvwmDefaults") == 0;
 	uint64_t menu_epoch = 0;
-
-	if (trace_defaults)
-		fvwm_aether_restart_progress(AETHER_READ_STREAM);
 #endif
 
 	/* Do not execute commands that could leak an unprotected read stream. */
@@ -192,10 +157,6 @@ static void run_command_stream_origin(
 	/* Update window decorations in case we were called from a menu that
 	 * has now popped down. */
 	handle_all_expose();
-#ifdef AETHER_PINNED_RESTART
-	if (trace_defaults)
-		fvwm_aether_restart_progress(AETHER_READ_EXPOSED);
-#endif
 
 	for (count = 0; count < MAX_READ_ITEMS; count++)
 	{
@@ -205,10 +166,6 @@ static void run_command_stream_origin(
 			&next_line, &first, &last);
 		if (status <= 0)
 			break;
-#ifdef AETHER_PINNED_RESTART
-		if (trace_defaults)
-			trace_defaults_group(first);
-#endif
 		tline=line;
 		while (isspace((unsigned char)*tline))
 		{
@@ -221,7 +178,7 @@ static void run_command_stream_origin(
 		line_exc = exc_clone_context(exc, &ecc, ECC_SOURCE);
 		fvwm_config_origin_release(ecc.source);
 #ifdef AETHER_PINNED_RESTART
-		if (trace_defaults && first >= 90 && first < 211 &&
+		if (core_defaults && first >= 90 && first < 211 &&
 		    fvwm_aether_restart_pending())
 		{
 			const monitor_topology_snapshot *topology =
@@ -261,10 +218,6 @@ static void run_command_stream_origin(
 			cond_rc->rc = COND_RC_ERROR;
 	}
 	free(line);
-#ifdef AETHER_PINNED_RESTART
-	if (trace_defaults)
-		fvwm_aether_restart_progress(AETHER_READ_RETURN);
-#endif
 
 	return;
 }

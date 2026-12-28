@@ -218,6 +218,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                 if pinned_restart:
                     needed.update({'aether_restart_reserve', 'aether_restart_write',
                                    'aether_restart_read', 'aether_restart_ready',
+                                   'aether_restart_progress',
                                    'aether_restart_replace', 'fmemopen', 'ftell'})
                 if slate:
                     if personal:

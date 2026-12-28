@@ -51,6 +51,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**FVWM Restart progress.** Cam approved diagnostic-only FVWM progress
+markers for startup, two-window recapture, global restore and confirmation.
+Codex leads Desktop #18 and #52 with Aether #246 on
+`codex/18-fvwm-restart-markers` to main from Desktop `5890942f` and Aether
+`8d03bf34`. Verify marker bounds, isolation, pinned manager package and fit,
+host controls and independent source and frozen media review before one
+fresh offline install and cold session. One F9, restored frames, two live
+readbacks, normal Quit, original serial and export. No retry. Preserve 1500
+ticks, one CPU, 512 MiB, no NIC, 1500/180 seconds, stock, network trial and
+separate map-order work. Lead owns trial7 under /private/tmp/r1loans18
+within 4 GiB through review. Retain prior media, failures and compact
+evidence.
+
+The [marker report](verification/RESTART-MARKERS-2026-12-28.md)
+records all 20 steps on Linux. The installed session recorded steps
+1–3, then the supervisor timed out at tick 5669. No return from
+`SetRCDefaults` was observed. The single attempt is consumed. Locate
+progress through the defaults commands within the existing budget.
+Keep #18, #52 and Aether #246 open for restoration, client order,
+stacking, both shell readbacks, Quit, serial return and export.
+
 **Restart handoff reporting.** Cam authorized bounded diagnostic-only Restart
 handoff phase, timing and status. Codex leads Desktop #18 and #52 with Aether
 #246 on `codex/18-restart-handoff-report` from Desktop `d5f9762f` and Aether

@@ -31,13 +31,14 @@ def run(options):
         replacement = restart(connection, endpoint, core)
         trace = options.artifacts_dir / 'transport.log'
         wait_for_predicate('successor ready', lambda:
-            trace.read_text().count('ready') == 1,
+            'step-20 ' in trace.read_text(),
             time.monotonic() + 5, process=core)
         new = children.read_text().split()
         assert len(new) == 1 and old != new, (old, new)
         receipts = trace.read_text().splitlines()
         assert [row.split()[0] for row in receipts] == [
-            'reserved', 'saved', 'replace', 'loaded', 'ready'], receipts
+            'reserved', 'saved', 'replace', 'loaded',
+            *(f'step-{step}' for step in range(1, 20)), 'ready', 'step-20'], receipts
         assert {int(row.split()[1]) for row in receipts} == {core.process.pid}
         observations.append(dict(manager_pid=core.process.pid, modules=[old, new], receipts=receipts))
         close = replacement.close

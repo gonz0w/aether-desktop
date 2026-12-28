@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Installed EWMH geometry observations](XCB-GEOMETRY-2026-12-28.md) records desktop and frame checks on Aether.
+
 - [Installed EWMH observations](XCB-16-2026-12-27.md) records six two-client checks on Aether.
 
 - [Installed Slate normal Quit](SLATE-QUIT-2026-12-27.md) records the offline candidate, two terminal prompts and serial handback.

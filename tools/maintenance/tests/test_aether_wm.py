@@ -19,6 +19,28 @@ class NativeManagerTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_slate_embeds_shipped_core_defaults(self):
+        work = self.root / 'build'
+        support = work / 'support'
+        (support / 'process').mkdir(parents=True)
+        tools = {k: self.root / k for k in ['clang', 'ar', 'lld']}
+        with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+            wm.cross_file(work, tools, self.root, self.root / 'rt.a', self.root,
+                          Mock(), ['process.o'], slate=True)
+        header = (support / 'process/aether_slate.h').read_text()
+        expected = (wm.ROOT / 'fvwm/ConfigFvwmDefaults').read_bytes()
+        self.assertIn('aether_defaults[] = {' + ','.join(map(str, expected)) + '};', header)
+        self.assertIn(b'AddToFunc EWMHActivateWindowFunc', expected)
+
+    def test_bad_core_defaults_are_refused(self):
+        path = self.root / 'fvwm/ConfigFvwmDefaults'
+        path.parent.mkdir()
+        with patch.object(wm, 'ROOT', self.root):
+            for data in (b'', b'Key x\0Quit', b'x' * 8193):
+                path.write_bytes(data)
+                with self.assertRaisesRegex(ValueError, 'ConfigFvwmDefaults'):
+                    wm.core_defaults()
+
     def test_client_inventory_rejects_redirected_root(self):
         directory = self.root / 'real'
         directory.mkdir()

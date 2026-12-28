@@ -2,6 +2,33 @@
 
 ## Current checkpoint status
 
+### Installed core defaults · #52 and gonz0w/Aether#246
+
+Cam selected the missing ConfigFvwmDefaults read on main 8af734666.
+Codex led the bounded Slate fix and paired handoff. Desktop
+`6833452c9877c2e02c78d75a099a2215f39d7ce5` and Aether
+`34bb1a994a52f72ae58c0909e034393e638b5d85` passed one reviewed
+offline install and cold session in 695.90/1500 and 132.22/180 seconds.
+The earlier manager lacked the shipped file. The new one embeds it,
+checks for the core activation function before overrides and retains all
+nine arguments. Both boot images used one CPU, 512 MiB and no NIC.
+All 72 caffeinate observations passed.
+
+The 131-file receipt is
+`a9e282a498a861e4f1dbc6bec32087bc530b883049f7d088d9ec8c4952047827`.
+The reviewed kit is
+`215ccfd2365884f5757d3b0ded90701a05b9ceff443581827eac4a387736997d`.
+With the pointer over the other client, red stayed in the lower terminal
+(slot 7). Clicking the upper terminal (slot 5) routed blue there, then
+mint stayed there after moving back without a click. The personal
+`#883366` active color, working-directory prompts, graphical C build and
+run, Ctrl+] to the same serial Zsh (PID 13) and clean disk export passed.
+Repository checks, 104 Desktop tests, seven engine tests, 74 program
+checks, stage, argument and fit checks passed. The separate
+[activation diagnostic](verification/XCB-ACTIVATION-2026-12-28.md)
+still needs its own resolution. No stock panel, additional grants,
+network selection change or release acceptance.
+
 Desktop targets x86_64 Aether. Use Linux only for tests until Aether
 covers the same checks. See [platform support](SUPPORT.md) and the
 [verification guide](ci/README.md).

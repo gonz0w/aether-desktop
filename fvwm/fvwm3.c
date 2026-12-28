@@ -2346,6 +2346,15 @@ int main(int argc, char **argv)
 	}
 
 	SetRCDefaults();
+#ifdef AETHER_SLATE
+	/* Require the core activation action before any launch or user
+	 * override can supply it. A failed Read otherwise goes unnoticed. */
+	if (find_complex_function("EWMHActivateWindowFunc") == NULL)
+	{
+		fprintf(stderr, "Missing activation function in ConfigFvwmDefaults\n");
+		return fvwm_startup_failure_status(107);
+	}
+#endif
 	flush_window_updates();
 	simplify_style_list();
 

@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Installed EWMH observations](XCB-16-2026-12-27.md) records six two-client checks on Aether.
+
 - [Installed Slate normal Quit](SLATE-QUIT-2026-12-27.md) records the offline candidate, two terminal prompts and serial handback.
 
 - [Slate focus after restore](SLATE-RESTORE-2026-12-27.md) covers #541, the installed personal override and clean restart.

@@ -24,6 +24,34 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed XCB observations.** Cam authorized one fresh offline
+install and session for #16 and #18 under #52 and Aether #246.
+Desktop lead owns `codex/16-xcb-diagnostic` from `5a9960636` and
+the matching Aether branch from `85b7222`. Reuse #595's frozen pair.
+Only the separately selected terminal may change. Compare the ordinary
+terminal build byte for byte and check the 131-file inventory, launch
+record, scripted replies, frame reader and target limits. Require
+independent source and sealed-media review before launch. Keep the
+existing one-CPU, 512 MiB, 1,500-second install and 180-second cold
+limits. The lead retains /private/tmp/xcb16 within 4 GiB through
+review, preserving evidence and failures. No retry or network work.
+
+Read the WM identity and selected atoms on each terminal's own XCB
+connection. Compare client membership, frame stacking and active focus
+before and after raising the upper terminal. Require normal Quit,
+the original live serial shell and clean export. Keep mapping order,
+activation requests, restart, other protocols and physical checks
+separate. Require repository, link, diff and independent evidence review.
+
+[Installed results](verification/XCB-16-2026-12-27.md) passed on
+[Aether #598](https://github.com/gonz0w/Aether/pull/598). Only the
+terminal differed among 131 files. The default rebuild matched stock.
+Both slots passed all six checks. The lower terminal held focus first,
+then the upper terminal after a click. Normal Quit returned to PID 13
+with status 0 and the original state. All 11 reclaims and export passed.
+The one approved guest check is complete. Retain the stock package.
+Keep #16 and #18 open for the remaining installed and physical checks.
+
 **Offline Quit passed.** Desktop lead owns #52 and Aether #246 on
 `codex/52-offline-quit` from `f0e1a16c8`. Cam authorized one fresh
 offline install and one session on the candidate below. Require
@@ -77,9 +105,9 @@ and license closure, upgrade and recovery open.
 
 Keep #52 open for stock startup and the complete installed package.
 The previous personal override result remains bound to #541.
-The six executables here include a command client for FvwmMFL.
-They do not provide the independent X11 observations needed by
-#16 and #18. Aether owns further guest execution.
+The stock six executables include a command client for FvwmMFL.
+The separate diagnostic above supplies the first two-terminal
+property observations. Aether owns further guest execution.
 Keep the concurrent network recovery trial, #411 panel and worker,
 #247 platform work and physical checks separate. #77 and #225 still
 depend on Aether #468 and #465.

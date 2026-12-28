@@ -24,6 +24,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Pinned manager Restart proposal.** Cam selected design and review
+only for #18 and #52 with Aether #246. Desktop lead owns
+`codex/18-pinned-restart-design` from `5b1f1b15`. The
+[proposal](decisions/AETHER-RESTART-2026-12-28.md) traces the current
+module-only launch contract and the missing state and lifetime support.
+It defines the handoff, refusal, recovery and evidence needed to keep
+both terminals alive in opening order. Require source and link checks,
+repository checks and independent design review. No implementation,
+new permissions, package change or guest. Keep this dependency open
+pending a separate decision on the host model. The failed activation
+check below remains a separate blocker.
+
 **Installed activation requests.** Desktop lead owns #16 and #18
 under #52 and Aether #246 on `codex/18-xcb-activation` from Desktop
 `8af73466` and public Aether `fd2bd520`. Cam authorized one offline

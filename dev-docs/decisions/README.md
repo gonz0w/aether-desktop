@@ -1,5 +1,7 @@
 # Proposals and decisions
 
+- [Pinned manager Restart on Aether](AETHER-RESTART-2026-12-28.md) proposes one replacement with both terminal clients preserved.
+
 - [Workspace effects](WORKSPACE-EFFECTS-2026-12-27.md) records the R1 rejection of two Picom slide profiles.
 
 - [R1 file-manager candidates](FILE-CANDIDATES-2026-12-26.md) records all eight deferrals and the archive comparison.

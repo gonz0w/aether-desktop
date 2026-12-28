@@ -909,7 +909,8 @@ def run(options):
                 'Style "geometry probe" NoIcon\n'
                 'Style "explicit desk" StartsOnDesk 2, SkipMapping\n'
                 'Style "ignore desk" EWMHIgnoreStateHints\n'
-                'AddToFunc StartFunction I Module FvwmMFL\n')
+                + ('' if getattr(options, 'default_mfl', False) else
+                   'AddToFunc StartFunction I Module FvwmMFL\n'))
             core = runtime.start('core', [str(options.fvwm), '-d', display,
                 '-f', str(config)], 'core.log', runtime.environment({
                     'FVWMMFL_SOCKET_PATH': str(runtime.root)}))

@@ -97,6 +97,33 @@ static inline int aether_restart_record_valid(
 		globals == 1 && field == 6;
 }
 
+/* Ordered diagnostic IDs shared with the offline kernel. */
+enum aether_restart_step
+{
+	AETHER_RECORD_VALID = 1,
+	AETHER_WINDOWS_LOADED,
+	AETHER_DEFAULTS_BEGIN,
+	AETHER_READ_COMMAND,
+	AETHER_READ_STREAM,
+	AETHER_READ_EXPOSED,
+	AETHER_READ_PATH,
+	AETHER_READ_FUNCTIONS,
+	AETHER_READ_STYLES,
+	AETHER_READ_BINDINGS,
+	AETHER_READ_MENU,
+	AETHER_READ_NAVIGATION,
+	AETHER_READ_CURSOR,
+	AETHER_READ_NEXT,
+	AETHER_READ_TAB,
+	AETHER_READ_MOUSE,
+	AETHER_READ_RETURN,
+	AETHER_DEFAULTS_END,
+	AETHER_CONFIRM_BEGIN,
+	AETHER_CONFIRM_END
+};
+
+void aether_restart_progress(unsigned step);
+void fvwm_aether_restart_progress(enum aether_restart_step step);
 int aether_restart_reserve(void);
 int aether_restart_write(const void *, size_t);
 int aether_restart_read(void *, size_t);

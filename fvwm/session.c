@@ -164,7 +164,20 @@ int fvwm_aether_restart_load(int marker)
 		VERSION, aether_restart_windows))
 		return 0;
 	aether_restart_length = length;
+	fvwm_aether_restart_progress(AETHER_RECORD_VALID);
 	return 1;
+}
+
+void fvwm_aether_restart_progress(enum aether_restart_step step)
+{
+	/* A later Read must not replay the startup markers. */
+	static enum aether_restart_step last;
+
+	if (aether_restart_length && step > last)
+	{
+		last = step;
+		aether_restart_progress(step);
+	}
 }
 
 int fvwm_aether_restart_captured(void)
@@ -192,9 +205,12 @@ int fvwm_aether_restart_ready(void)
 {
 	if (!aether_restart_length)
 		return 1;
-	if (!aether_restart_captured || !aether_globals_loaded ||
-	    aether_restart_ready() != 0)
+	if (!aether_restart_captured || !aether_globals_loaded)
 		return 0;
+	fvwm_aether_restart_progress(AETHER_CONFIRM_BEGIN);
+	if (aether_restart_ready() != 0)
+		return 0;
+	fvwm_aether_restart_progress(AETHER_CONFIRM_END);
 	memset(aether_restart_state, 0, sizeof(aether_restart_state));
 	aether_restart_length = 0;
 	return 1;

@@ -1,0 +1,174 @@
+{
+  "aether": "fdc372a3047e6f47b3ae40a074d9c9b592b99f0c",
+  "boot_data_sha256": "8880585adc01d929f0a723e744e57b8b08835557b4577a1bc9b89e4dfc27ca67",
+  "captures": {
+    "set-elm": [
+      7,
+      null
+    ],
+    "set-oak": [
+      7,
+      5
+    ],
+    "windows1": [
+      7,
+      5
+    ]
+  },
+  "cold": {
+    "command": "450833615ed322d10b16016cba5e70e7ad771694db183584a5b7934b3653a24e",
+    "driver_log_sha256": "7941ea3c4483a950fab51ec297a0dd9fedd967827306264e93c4b17a4d58c56d",
+    "driver_waits_and_actions": [
+      "PASS desktop VM observations, QEMU stopped and reaped",
+      "seed PASS 96b9e93e240670c82fbaba18f7603b188ea92c784e6db85defeb36b8283f40aa",
+      "0.024 serial Zsh",
+      "16.765 b'proof=harbor; print BEGIN $$'",
+      "18.045 Go exchange",
+      "41.211 graphical admissions",
+      "56.574 upper Zsh and FVWM stacking",
+      "64.66 both Zsh prompts at once",
+      "windows1 64.673 bffd95cf89268dfaee0fe60869298d98fce77c430dca53c57d703035daed2b13",
+      "click 64.843 90 210",
+      "65.151 Slate title, border, stacking and ready cursor",
+      "65.282 first key echoed on the focused Slate terminal",
+      "65.924 shell x=oak",
+      "set-oak 66.96 8d869db38aa7ef59ac627b5168efa13f17672c96f160067e5ecb6f32941d2b35",
+      "click 67.259 200 38",
+      "67.567 Slate title, border, stacking and ready cursor",
+      "71.489 first key echoed on the focused Slate terminal",
+      "72.134 shell x=elm",
+      "set-elm 72.777 5107d4d9d03d0687d7fcd0b9446190eae1c038ce4fdc46b987efb06915b522e0",
+      "72.904 renewed module and restored frames"
+    ],
+    "failure": "ValueError: failed handoff [(4, 1, 1, 0), (2, 1, 1, 0), (5, 1, 3, 143)]",
+    "last_frame_rgb_sha256": "98141b81cfd1164f60d8cdacf16ac621c34f8c2490e2847f47fe1fa529ff2f65",
+    "matching_sample_prefix_seconds": [
+      "97.558",
+      "98.32",
+      "99.079",
+      "99.832",
+      "100.601",
+      "101.352",
+      "102.119",
+      "102.878",
+      "103.645",
+      "104.415"
+    ],
+    "outcome": "park timeout before manager confirmation",
+    "serial": "3d4981bfaf9ff5fe8c1d858f6d60708d0d344c69cdfac44bb3fe1e53d8cf4180",
+    "stopped_disk_no_export": "7d140275f6d1132f49db7756860e36189b1ed5b8800b374aa4ac7d4d8dbfa969"
+  },
+  "cold_kernel_sha256": "a7ea13b36316dd1908b1d63c4e1afd8f5407daa40735b58d064ba7dd59320eaa",
+  "desktop": "629be2b79d41b65361d85f47961d1c75a149e9f0",
+  "engine_sha256": "35205888f391e2af3d3f459d092b8a7a8ceec8a25e0ac4a8fe0fde0bc9db2096",
+  "frames": {
+    "last-frame": "3c28ab7d989fb3902447b1e6c4bae37f6c24e03259e4fd3ac0e15e5ac4a7866c",
+    "set-elm": "030c92af0c74ef848ff7a89294413e7915c9b5263a1f6308f9b3a8e23c587edb",
+    "set-oak": "063a5a530d95c7df230224c8f2e3e0320d3ad5e0d454fdbb129bb87594142fe5",
+    "windows1": "09f48b358093a09816c62b2365002af3940fee85825645dd736b40715cc70555"
+  },
+  "graphical_owner": "e7242e2b8d14e6e80a7e8dcb2a6513f36d5da23311b20862bb25d48781301a9c",
+  "inputs": {
+    "cold": "35824868fc9eb59bf8541526734bfbc563be238e77b1932d91c96223f3aedb2b",
+    "driver": "07a8296696e56defb222b2d3613397a8d0fc086c7810a7d27686ca98cdcc71a5",
+    "focus": "8cf93329337907ba0f920ba9f08eb2cf37b4b757caaeabeda40495f62260fd68",
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "profile": {
+      "aether-decorations.fvwm": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+      "aether-slate-manager.argv": "77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd",
+      "slate-manifest.json": "04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98"
+    },
+    "roles": [
+      "seed",
+      "cold"
+    ],
+    "seed": "4a9189e7cb1c65b08de50ad921ab80c4c356e7d081453fba89cfe329f62c6133",
+    "transport": "12484f5718b648d1d48b49b0ae5f58b2b33e5fe871e53160110687f53ea6e65c"
+  },
+  "installed": {
+    "display": {
+      "bytes": 5824,
+      "sha256": "e1f8c6dfaeaa0cb00c3d930635219e9edfcb97224563c8634bba2bd7ee485e87"
+    },
+    "goclient": {
+      "bytes": 45555,
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150"
+    },
+    "manager": {
+      "bytes": 3773104,
+      "sha256": "e6ff8db557d6c30ff12d953f9c040adda5f66d77251aa8ae5a4bcd4c26ed4877"
+    },
+    "module": {
+      "bytes": 328672,
+      "sha256": "cfd9450c2b4bb4655b404251ac8074f95efe4834844ede14141afb3b4c020746"
+    },
+    "terminal": {
+      "bytes": 162096,
+      "sha256": "b18e54a90923203ab7463fd9eab720082d6f2b533cd44daea6c4ea462c329602"
+    },
+    "xserver": {
+      "bytes": 1361552,
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+    }
+  },
+  "observations": [
+    "NATIVE MEMORY admitted slot=0 generation=1 used=1342 remaining=15042",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=323 remaining=317",
+    "BEGIN 13",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=1003 remaining=37104",
+    "NATIVE MEMORY admitted slot=8 generation=1 used=18 remaining=37086",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=383 remaining=36703",
+    "NATIVE desktop budget epoch=1 remaining=999882 ticks=21 fragments=114",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=94 remaining=36257",
+    "NATIVE MEMORY admitted slot=4 generation=1 used=58 remaining=36196",
+    "NATIVE MEMORY admitted slot=5 generation=1 used=65 remaining=36130",
+    "NATIVE MEMORY admitted slot=7 generation=1 used=65 remaining=36065",
+    "NATIVE terminal slot=4 generation=1 kind=1 detail=0",
+    "NATIVE desktop budget epoch=1 remaining=899983 ticks=959 fragments=151261",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=323 remaining=317",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=323 remaining=317",
+    "NATIVE PTY startup slot=7 bytes=0",
+    "NATIVE desktop budget epoch=1 remaining=799999 ticks=1838 fragments=299075",
+    "NATIVE PTY startup slot=5 bytes=0",
+    "NATIVE PTY startup slot=7 bytes=7",
+    "NATIVE desktop budget epoch=1 remaining=699997 ticks=2421 fragments=449707",
+    "NATIVE PTY startup slot=7 bytes=12",
+    "NATIVE PTY startup slot=5 bytes=7",
+    "NATIVE PTY startup slot=5 bytes=12",
+    "NATIVE PTY first accepted slot=5 tick=2646",
+    "NATIVE desktop budget epoch=1 remaining=599999 ticks=3124 fragments=603081",
+    "NATIVE PTY first accepted slot=7 tick=3264",
+    "NATIVE terminal slot=2 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=2 generation=1 phase=7 selected=6 pages=38107 reclaimed=1",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=1003 remaining=36091",
+    "NATIVE desktop budget epoch=1 remaining=499993 ticks=3836 fragments=742069",
+    "NATIVE MEMORY admitted slot=2 generation=2 used=94 remaining=35954",
+    "NATIVE desktop budget epoch=1 remaining=399993 ticks=4656 fragments=872939",
+    "NATIVE restart phase=5 module=7 slot=0 reason=2 start=3414 deadline=4914 tick=4914 status=-110",
+    "NATIVE CLEANUP v=1 slot=4 generation=1 phase=7 selected=6 pages=38107 reclaimed=2",
+    "NATIVE terminal slot=5 generation=1 kind=3 detail=143"
+  ],
+  "pair": "6a347fc1283b07370f88902275477e10b67beb64d31432f1c08cffd030238c14",
+  "receipt_sha256": "659064a62c83d550174e18d5c42367f66bcb6b64501c7db9c117f1ee17ed1392",
+  "seed": {
+    "command": "256bfb17fbc649dc10d116de1cd87afe3143fc89e784e71898186375bd4635b9",
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "6a347fc1283b07370f88902275477e10b67beb64d31432f1c08cffd030238c14",
+      "result": "f1c0cbd448dc916ffc214d31db4e1674bd3d20601b647db7ed2b28c5c9be9121",
+      "stopped": "96b9e93e240670c82fbaba18f7603b188ea92c784e6db85defeb36b8283f40aa"
+    },
+    "result": {
+      "elapsed_monotonic_ns": 1064384326292,
+      "elapsed_wall_ns": 1064397035000,
+      "finished_unix_ns": 1798485787728630000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "ab4b29e66b7a503ec648b37bdfb0519023cca78c20432cfe47748c0ba29db515",
+      "sha256": "4a9189e7cb1c65b08de50ad921ab80c4c356e7d081453fba89cfe329f62c6133"
+    },
+    "serial": "ab4b29e66b7a503ec648b37bdfb0519023cca78c20432cfe47748c0ba29db515"
+  },
+  "serial_owner": "bf05c9d62b481c7ecfb181ff176f19187cc44cb5117761560b04c6ef5abbbd21",
+  "snapshot_sha256": "e77ded9b777ad7d991815d1bef6db21fe9d47a1981268a1d812cbc89c4e3627c"
+}

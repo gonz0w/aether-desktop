@@ -1366,6 +1366,11 @@ static void SetRCDefaults(void)
 			menu_bindings_startup_complete();
 			continue;
 		}
+#ifdef AETHER_PINNED_RESTART
+		if (strcmp(defaults[i][0],
+		    "Read "FVWM_DATADIR"/ConfigFvwmDefaults") == 0)
+			fvwm_aether_restart_progress(AETHER_READ_COMMAND);
+#endif
 		ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 		ecc.w.wcontext = C_ROOT;
 		exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
@@ -2369,6 +2374,9 @@ int main(int argc, char **argv)
 	 * before the first call to AddWindow. */
 	fvwm_debug(__func__, "Loading window states via %s", state_filename);
 	LoadWindowStates(state_filename);
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_WINDOWS_LOADED);
+#endif
 
 	is_tracking_shared = false;
 	RB_FOREACH(m, monitors, &monitor_q) {
@@ -2381,7 +2389,13 @@ int main(int argc, char **argv)
 		m->flags &= ~MONITOR_NEW;
 	}
 
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_DEFAULTS_BEGIN);
+#endif
 	SetRCDefaults();
+#ifdef AETHER_PINNED_RESTART
+	fvwm_aether_restart_progress(AETHER_DEFAULTS_END);
+#endif
 #ifdef AETHER_SLATE
 	/* Require the core activation action before any launch or user
 	 * override can supply it. A failed Read otherwise goes unnoticed. */

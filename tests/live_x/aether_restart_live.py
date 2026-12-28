@@ -31,13 +31,17 @@ def run(options):
         replacement = restart(connection, endpoint, core)
         trace = options.artifacts_dir / 'transport.log'
         wait_for_predicate('successor ready', lambda:
-            trace.read_text().count('ready') == 1,
+            'step-20 ' in trace.read_text(),
             time.monotonic() + 5, process=core)
         new = children.read_text().split()
         assert len(new) == 1 and old != new, (old, new)
         receipts = trace.read_text().splitlines()
+        # The uninstalled control has no defaults file to open.
+        steps = range(1, 20) if options.installed_defaults else (
+            *range(1, 5), 18, 19)
         assert [row.split()[0] for row in receipts] == [
-            'reserved', 'saved', 'replace', 'loaded', 'ready'], receipts
+            'reserved', 'saved', 'replace', 'loaded',
+            *(f'step-{step}' for step in steps), 'ready', 'step-20'], receipts
         assert {int(row.split()[1]) for row in receipts} == {core.process.pid}
         observations.append(dict(manager_pid=core.process.pid, modules=[old, new], receipts=receipts))
         close = replacement.close
@@ -75,5 +79,9 @@ if __name__ == '__main__':
     for name in ('fvwm', 'mfl', 'ewmh-source', 'artifacts-dir'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--display')
+    parser.add_argument('--installed-defaults', action='store_true',
+                        help='expect the shipped defaults in the compiled data path')
+    parser.add_argument('--default-mfl', action='store_true',
+                        help='use FvwmMFL installed in the compiled module path')
     parser.add_argument('--without-iconv', action='store_true')
     run(parser.parse_args())

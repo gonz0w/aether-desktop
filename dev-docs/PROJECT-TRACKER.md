@@ -13,8 +13,12 @@ The gated nested-X test now preserves that order while the active XID
 moves from 0x800001 to 0x600001. The raised frame and stacking property
 both report 0x800001 then 0x600001 before and after replacement.
 Repository checks and 116 Aether maintenance tests passed.
-Aether owns the independent installed check, module renewal, live
-shells, Quit and export. This does not qualify arbitrary clients or
+The offline F9 run paired Desktop 511be31c6 with Aether 8f8bccd61.
+The replacement preserved both client lists, renewed the listener and
+served both shells through Quit and export. The host checker rejected
+the extra same-generation manager load after shutdown. Strict replay
+of the retained run passed with that load required. Integration with
+831f19153 adds startup tracing and has separate host coverage. This does not qualify arbitrary clients or
 enable Restart in the personal release profiles.
 
 ### Installed core defaults · #52 and gonz0w/Aether#246
@@ -65,6 +69,156 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 · [Verification reports](verification/README.md)
 
 ## Execution order
+
+**Embedded Read tracing.** Cam approved tracing the embedded Read and
+command groups only. Codex leads Desktop #18 and #52 with Aether #246 on
+codex/18-embedded-read to main from Desktop 6475a715 and Aether bf8e165a.
+Verify 20 bounded IDs, host controls and fit, independent source and frozen
+media review before one offline install and cold session. F9 once, two
+restored frames and shell readbacks, normal Quit, original serial and
+export. No retry. Preserve 1500 ticks, one CPU, 512 MiB, no NIC, 1500/180
+seconds, stock, network trial and parallel map-order work. Lead owns trial9
+under /private/tmp/r1loans18 within 4 GiB through review. Retain prior
+media, failures and compact evidence.
+
+The [embedded Read trace](verification/RESTART-READ-2026-12-28.md)
+records a successful install and a timeout at tick 4925. FVWM reached
+line 171 with 56 ticks left. The preceding four groups took four ticks
+per key binding on average. The next group contains 29 bindings.
+The record suggests accumulated cost and does not establish a hang.
+Keep #18, #52 and Aether #246 open for restoration, order, stacking,
+both shell readbacks, normal Quit, serial return and export. The one
+attempt is consumed. Investigate command costs before another guest
+or any change to the deadline.
+
+**Restart defaults tracing.** Cam approved narrowing the offline FVWM
+markers to module launch and defaults. Codex leads Desktop #18 and #52 with
+Aether #246 on codex/18-restart-defaults-trace to main from Desktop f70df1d0
+and Aether f24c049e. Verify the twenty-marker bound, pinned pair and host
+controls, independent source and fresh media review before one offline
+installation and cold session. F9 once, restored frames, two shell
+readbacks, normal Quit, original serial and export. No retry. Keep 1500
+ticks, one CPU, 512 MiB, no NIC and 1500/180 seconds, stock, network trial
+and parallel map-order work unchanged. Lead owns trial8 under
+/private/tmp/r1loans18 within 4 GiB through review. Retain prior media,
+failures and compact evidence.
+
+The [defaults trace](verification/RESTART-DEFAULTS-2026-12-28.md)
+records one successful installation and one failed handoff. FVWM
+registered FvwmMFL at tick 4082 and reached the embedded defaults
+command at tick 4350. The supervisor timed out at 4842 before any
+observed return from defaults. The single attempt is consumed. Keep
+#18, #52 and Aether #246 open for restoration, order and stacking,
+both shell readbacks, normal Quit, serial return and export. The next
+decision is whether to narrow the diagnostic to the embedded Read
+and its command groups with the same limits and one fresh guest.
+
+**FVWM Restart progress.** Cam approved diagnostic-only FVWM progress
+markers for startup, two-window recapture, global restore and confirmation.
+Codex leads Desktop #18 and #52 with Aether #246 on
+`codex/18-fvwm-restart-markers` to main from Desktop `5890942f` and Aether
+`8d03bf34`. Verify marker bounds, isolation, pinned manager package and fit,
+host controls and independent source and frozen media review before one
+fresh offline install and cold session. One F9, restored frames, two live
+readbacks, normal Quit, original serial and export. No retry. Preserve 1500
+ticks, one CPU, 512 MiB, no NIC, 1500/180 seconds, stock, network trial and
+separate map-order work. Lead owns trial7 under /private/tmp/r1loans18
+within 4 GiB through review. Retain prior media, failures and compact
+evidence.
+
+The [marker report](verification/RESTART-MARKERS-2026-12-28.md)
+records all 20 steps on Linux. The installed session recorded steps
+1–3, then the supervisor timed out at tick 5669. No return from
+`SetRCDefaults` was observed. The single attempt is consumed. Locate
+progress through the defaults commands within the existing budget.
+Keep #18, #52 and Aether #246 open for restoration, client order,
+stacking, both shell readbacks, Quit, serial return and export.
+
+**Restart handoff reporting.** Cam authorized bounded diagnostic-only Restart
+handoff phase, timing and status. Codex leads Desktop #18 and #52 with Aether
+#246 on `codex/18-restart-handoff-report` from Desktop `d5f9762f` and Aether
+`2c6d7fab` to main. Keep existing limits, stock, package, network trial and
+separate map-order work unchanged. Check report fields and bounds, ordinary
+profile isolation, target fit, host controls and independent source and media
+review before one fresh offline install and cold session. Verify F9 once,
+restored frames, both shell values, Quit, original serial return and export.
+One CPU, 512 MiB, no NIC, 1500/180 seconds, no retries. Lead owns trial6
+under /private/tmp/r1loans18 within 4 GiB through review. Preserve prior
+media, failures and compact evidence.
+
+The [handoff trace](verification/RESTART-HANDOFF-2026-12-28.md)
+records a park timeout at tick 4914 after all 1,500 ticks. The module
+process was ready. The supervisor had served the complete record and
+was waiting for manager confirmation. The attempt is consumed. Locate
+the manager startup or capture step still pending before changing any
+limit. Keep #18, #52 and Aether #246 open for restoration, both live
+readbacks, stacking, published order, Quit, serial return and export.
+
+**Restart console metadata.** Cam authorized only console metadata for
+standard fds 0–2 of the pinned replacement manager in the separate Restart
+diagnostic. Codex leads Desktop #18 and #52 with Aether #246 on
+`codex/18-restart-console-stat` to main from Desktop `aa6bb10c` and Aether
+`6da94ff0`. Require ordinary and diagnostic host controls, fit, independent
+source and frozen input review before one fresh offline install and cold
+session. Verify F9 once, module renewal, stacking, live shell values,
+Quit, original serial return and export. One CPU, 512 MiB, no NIC,
+1500/180 seconds, no retry. No stock, personal profile, map-order or
+network changes. Lead owns /private/tmp/r1loans18 trial5 and related
+output within 4 GiB through review. Preserve failures, previous media and
+compact evidence.
+
+The [offline run](verification/RESTART-CONSOLE-2026-12-28.md) passed
+installation and reached generation 2 module image load after manager
+replacement. The supervisor began cleanup before restored frames. The
+attempt is consumed. Keep #18, #52 and Aether #246 open. Identify the
+handoff phase, status and timing before changing any limit. Both shell
+readbacks, stacking, published order, Quit, serial return and cold
+export remain open.
+
+**Pinned image reads during Restart.** Cam authorized only the manager
+and module image reads for the offline diagnostic with both graphical
+shells live. Codex leads #18 and #52 with Aether #246 on
+`codex/18-pinned-image-reads` to main from Desktop `eb41e913` and
+Aether `58c1b173`. Verify the two reads, other denials, normal profile
+and target fit. Require independent source and media review before
+one fresh offline install and cold session on pair
+`ba8a5a4994b2f2e1803a0543aeed6bcde42832a677092a6e89610ee15252c6fb`.
+Check one F9, manager reload, module renewal, visible stacking, both
+shell values, normal Quit, serial return and export. Retain one CPU,
+512 MiB, no NIC, 1,500/180-second limits and no retry. No stock,
+personal profile, network trial or map-order changes. Lead owns
+/private/tmp/r1loans18 within 4 GiB through review. Keep failures and
+compact receipts. Require repository, link, diff and evidence checks.
+
+The [single run](verification/RESTART-READS-2026-12-28.md) passed
+installation. After F9 the original module exited cleanly and the
+manager reloaded in slot 1, generation 1. It exited 77 before module
+renewal. Aether rejects console stat after image replacement. Resolve
+that #246 startup dependency before another guest. Shell continuity,
+stacking after Restart, published order, Quit, serial return and cold
+export remain open. Keep #18 and #52 active. No retry.
+
+**Corrected Restart observer.** Cam authorized one new offline install
+and cold session for #18 and #52 with Aether #246. Codex leads
+`codex/18-restart-observer` to main from `248f8311`. Reuse the diagnostic
+images from #676 on fresh media. Move the upper click to (200, 38).
+Separate review cleared pair
+`bf47ec73b9817f14d343558f603de8fd0ab2fdcd4121ef2814035374a8bb0927`.
+Check F9 once, manager reload, module renewal, visible stacking, both
+shell values, normal Quit, serial identity and export. Retain one CPU,
+512 MiB, no NIC and 1,500/180-second limits. No retry, stock or personal
+profile changes, network trial or physical qualification. The lead owns
+/private/tmp/r1observer18 within 4 GiB through review. Retain compact
+receipts and failures. Require repository, links, whitespace and separate
+evidence review. Published client order remains a separate check.
+
+The [corrected run](verification/RESTART-OBSERVER-2026-12-28.md)
+passed installation and both assignments. F9 was sent once. No
+manager reload or new module admission appeared before the 180-second
+limit. The run is consumed. Quit, shell continuity, serial return and
+cold export remain open. The host fixture reproduced a refusal of both
+pinned image reads while the graphical shell views exist. Resolve that
+Aether #246 dependency before another guest. Keep #18 and #52 open.
 
 **Installed Restart diagnostic.** Cam authorized one offline install
 and one cold session for Desktop #18 and #52 with Aether #246. Codex

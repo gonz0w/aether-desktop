@@ -1,5 +1,17 @@
 # Verification reports
 
+- [Embedded Read trace](RESTART-READ-2026-12-28.md) records the last observed key binding group and the remaining handoff time.
+- [Restart defaults trace](RESTART-DEFAULTS-2026-12-28.md) follows module registration through the last observed defaults command before timeout.
+- [FVWM Restart progress markers](RESTART-MARKERS-2026-12-28.md) compares the guest trace through defaults entry with all 20 Linux milestones.
+
+- [Restart handoff reporting](RESTART-HANDOFF-2026-12-28.md) records deadline expiry before manager confirmation.
+
+- [Restart console metadata](RESTART-CONSOLE-2026-12-28.md) records the generation 2 module image load and failed handoff.
+
+- [Pinned image reads during Restart](RESTART-READS-2026-12-28.md) records manager reload and exit 77 before module renewal.
+
+- [Corrected Restart observer](RESTART-OBSERVER-2026-12-28.md) records the timeout after F9 and the host reproduction of refused image reads.
+
 - [Installed Restart attempt](INSTALLED-RESTART-2026-12-28.md) records the passing install and the observer failure before F9.
 
 - [Pinned restart host verification](PINNED-RESTART-2026-12-28.md) records the separate diagnostic build and Linux fixture.

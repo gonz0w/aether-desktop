@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Restart handoff reporting](RESTART-HANDOFF-2026-12-28.md) records deadline expiry before manager confirmation.
+
 - [Restart console metadata](RESTART-CONSOLE-2026-12-28.md) records the generation 2 module image load and failed handoff.
 
 - [Pinned image reads during Restart](RESTART-READS-2026-12-28.md) records manager reload and exit 77 before module renewal.

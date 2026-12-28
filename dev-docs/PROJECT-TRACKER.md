@@ -51,6 +51,17 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Embedded Read tracing.** Cam approved tracing the embedded Read and
+command groups only. Codex leads Desktop #18 and #52 with Aether #246 on
+codex/18-embedded-read to main from Desktop 6475a715 and Aether bf8e165a.
+Verify 20 bounded IDs, host controls and fit, independent source and frozen
+media review before one offline install and cold session. F9 once, two
+restored frames and shell readbacks, normal Quit, original serial and
+export. No retry. Preserve 1500 ticks, one CPU, 512 MiB, no NIC, 1500/180
+seconds, stock, network trial and parallel map-order work. Lead owns trial9
+under /private/tmp/r1loans18 within 4 GiB through review. Retain prior
+media, failures and compact evidence.
+
 **Restart defaults tracing.** Cam approved narrowing the offline FVWM
 markers to module launch and defaults. Codex leads Desktop #18 and #52 with
 Aether #246 on codex/18-restart-defaults-trace to main from Desktop f70df1d0

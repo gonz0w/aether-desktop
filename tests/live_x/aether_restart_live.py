@@ -36,10 +36,9 @@ def run(options):
         new = children.read_text().split()
         assert len(new) == 1 and old != new, (old, new)
         receipts = trace.read_text().splitlines()
-        # The uninstalled fixture resolves MFL only in StartFunction.
-        # Its late launch must not replay the earlier default markers.
-        steps = range(1, 20) if options.default_mfl else (
-            *range(1, 6), *range(11, 20))
+        # The uninstalled control has no defaults file to open.
+        steps = range(1, 20) if options.installed_defaults else (
+            *range(1, 5), 18, 19)
         assert [row.split()[0] for row in receipts] == [
             'reserved', 'saved', 'replace', 'loaded',
             *(f'step-{step}' for step in steps), 'ready', 'step-20'], receipts
@@ -80,6 +79,8 @@ if __name__ == '__main__':
     for name in ('fvwm', 'mfl', 'ewmh-source', 'artifacts-dir'):
         parser.add_argument('--' + name, type=Path, required=True)
     parser.add_argument('--display')
+    parser.add_argument('--installed-defaults', action='store_true',
+                        help='expect the shipped defaults in the compiled data path')
     parser.add_argument('--default-mfl', action='store_true',
                         help='use FvwmMFL installed in the compiled module path')
     parser.add_argument('--without-iconv', action='store_true')

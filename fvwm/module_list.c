@@ -14,9 +14,6 @@
  */
 
 #include "config.h"
-#ifdef AETHER_PINNED_RESTART
-#include "aether_restart.h"
-#endif
 #include "fvwm/module_records.h"
 #include "libs/fd_safety.h"
 #ifdef AETHER_DESKTOP_IPC
@@ -163,9 +160,6 @@ static fmodule *do_execute_module(
 	Window win;
 	FvwmWindow * const fw = exc->w.fw;
 	fmodule *module;
-#ifdef AETHER_PINNED_RESTART
-	int trace_mfl;
-#endif
 
 	fvwm_to_app[0] = -1;
 	fvwm_to_app[1] = -1;
@@ -189,11 +183,6 @@ static fmodule *do_execute_module(
 	{
 		goto err_exit;
 	}
-#ifdef AETHER_PINNED_RESTART
-	trace_mfl = strcmp(cptr, "FvwmMFL") == 0;
-	if (trace_mfl)
-		fvwm_aether_restart_progress(AETHER_MODULE_TOKEN);
-#endif
 #ifdef AETHER_DESKTOP_IPC
 	if (aether_ipc_module_selected(ModulePath, cptr))
 	{
@@ -305,17 +294,9 @@ static fmodule *do_execute_module(
 	 * core logging closes/reopens before a delayed or repeated request. */
 	module->xloggingFd = log_get_fd();
 	/* Child failure must not run the core's inherited stdio/exit handlers. */
-#ifdef AETHER_PINNED_RESTART
-	if (trace_mfl)
-		fvwm_aether_restart_progress(AETHER_MODULE_FORK);
-#endif
 	val = fork();
 	if (val > 0)
 	{
-#ifdef AETHER_PINNED_RESTART
-		if (trace_mfl)
-			fvwm_aether_restart_progress(AETHER_MODULE_PARENT);
-#endif
 		/* This fork remains running fvwm */
 		/* close appropriate descriptors from each pipe so
 		 * that fvwm will be able to tell when the app dies */
@@ -323,10 +304,6 @@ static fmodule *do_execute_module(
 		/* dont't care that this may be -1 */
 		close(fvwm_to_app[0]);
 
-#ifdef AETHER_PINNED_RESTART
-		if (trace_mfl)
-			fvwm_aether_restart_progress(AETHER_MODULE_CLOSED);
-#endif
 		/* add these pipes to fvwm's active pipe list */
 		MOD_WRITEFD(module) = fvwm_to_app[1];
 		MOD_READFD(module) = app_to_fvwm[0];
@@ -340,10 +317,6 @@ static fmodule *do_execute_module(
 			MOD_SET_CMDLINE(module, 1);
 		}
 
-#ifdef AETHER_PINNED_RESTART
-		if (trace_mfl)
-			fvwm_aether_restart_progress(AETHER_MODULE_NONBLOCK);
-#endif
 		/* Incremental framing requires both directions to be nonblocking. */
 		if (!set_nonblocking(MOD_WRITEFD(module)) ||
 		    !set_nonblocking(MOD_READFD(module)))
@@ -356,10 +329,6 @@ static fmodule *do_execute_module(
 		if (module != NULL)
 		{
 			module_register(module);
-#ifdef AETHER_PINNED_RESTART
-			if (trace_mfl)
-				fvwm_aether_restart_progress(AETHER_MODULE_REGISTERED);
-#endif
 		}
 
 	}

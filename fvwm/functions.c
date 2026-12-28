@@ -477,6 +477,10 @@ static void _execute_command_line(
 	{
 		cmdparser_hooks->debug(&pc, "!!!A");
 	}
+#ifdef AETHER_PINNED_RESTART
+	/* Owned by this invocation only, never inherited by a nested command. */
+	pc.literal_menu_key = !!(exec_flags & FUNC_LITERAL_MENU_KEY);
+#endif
 	rc = cmdparser_hooks->handle_line_start(&pc);
 	if (rc != 0)
 	{

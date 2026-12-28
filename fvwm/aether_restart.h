@@ -122,6 +122,17 @@ enum aether_restart_step
 	AETHER_CONFIRM_END
 };
 
+/* The first menu Key takes the normal path to establish monitor history. */
+static inline int aether_restart_literal_key(
+	const char *line, size_t first, size_t last, uint64_t initial_epoch,
+	uint64_t epoch, int monitors)
+{
+	return initial_epoch && initial_epoch == epoch && monitors == 1 &&
+		first > 90 && first < 211 && first == last &&
+		strncmp(line, "Silent Key ", 11) == 0 && !strchr(line, '$');
+}
+
+int fvwm_aether_restart_pending(void);
 void aether_restart_progress(unsigned step);
 void fvwm_aether_restart_progress(enum aether_restart_step step);
 int aether_restart_reserve(void);

@@ -70,6 +70,30 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Literal menu keys.** Cam approved testing fewer pointer queries for
+literal menu keys in the pinned replacement diagnostic only. Codex leads
+Desktop #18 and #52 with Aether #246 on codex/18-literal-menu-queries to
+main from Desktop 831f1915 and Aether f52dffac. Compare request counts,
+monitor state, bindings and controls, verify fit, review source and frozen
+media independently before one offline install and cold session. F9 once,
+two restored frames and shell readbacks, normal Quit, original serial and
+export. No retry. Preserve 1500 ticks, one CPU, 512 MiB, no NIC, 1500/180
+seconds, stock, network trial and parallel #684/#621 work. Lead owns trial10
+under /private/tmp/r1loans18 within 4 GiB through review. Keep prior media,
+failures and compact evidence.
+
+The [pointer-query report](verification/RESTART-POINTER-2026-12-28.md)
+records 158 requests reduced to two in the Linux comparison. The
+offline install passed. FVWM reached line 171 from line 90 in five
+ticks and returned from defaults at 4620. No confirmation marker
+preceded expiry at 4824. The single attempt is consumed. Keep the
+original 1,500-tick profile separate from the successful order trial
+above. Desktop #684 and Aether #621 merged after the freeze. Integrated
+host checks do not qualify an integrated guest. Keep #18, #52 and
+Aether #246 open. The next decision for this diagnostic concerns
+tracing configuration, recapture and restoration between defaults
+return and confirmation without extending the deadline.
+
 **Embedded Read tracing.** Cam approved tracing the embedded Read and
 command groups only. Codex leads Desktop #18 and #52 with Aether #246 on
 codex/18-embedded-read to main from Desktop 6475a715 and Aether bf8e165a.

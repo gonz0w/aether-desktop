@@ -1370,6 +1370,10 @@ char *expand_vars(
 	const char *string = NULL;
 	Bool is_string = False;
 	FvwmWindow *fw = exc->w.fw;
+#ifdef AETHER_PINNED_RESTART
+	if (!fw && pc && pc->literal_menu_key && !strchr(input, '$'))
+		return fxstrdup(input);
+#endif
 #ifdef AETHER_DESKTOP_IPC
 	/* The pre-display module check only submits literal commands.
 	 * Even command names pass through this function. Leave the X

@@ -122,9 +122,6 @@ const char *get_current_read_dir(void)
 }
 
 
-/*
- * Read and execute each line from stream.
- */
 #ifdef AETHER_PINNED_RESTART
 /* Physical starts in the pinned ConfigFvwmDefaults. Never emit input text. */
 static void trace_defaults_group(size_t first)
@@ -157,6 +154,9 @@ static void trace_defaults_group(size_t first)
 }
 #endif
 
+/*
+ * Read and execute each line from stream.
+ */
 static void run_command_stream_origin(
 	cond_rc_t *cond_rc, FILE *f, const exec_context_t *exc,
 	cmdparser_context_t *pc, const char *path, bool memory_stream)
@@ -172,6 +172,7 @@ static void run_command_stream_origin(
 #ifdef AETHER_PINNED_RESTART
 	const bool trace_defaults = curr_read_depth == 1 && path &&
 		strcmp(path, FVWM_DATADIR "/ConfigFvwmDefaults") == 0;
+	uint64_t menu_epoch = 0;
 
 	if (trace_defaults)
 		fvwm_aether_restart_progress(AETHER_READ_STREAM);
@@ -198,6 +199,8 @@ static void run_command_stream_origin(
 
 	for (count = 0; count < MAX_READ_ITEMS; count++)
 	{
+		func_flags_t flags = 0;
+
 		status = fvwm_config_line_span(f, &line, &capacity,
 			&next_line, &first, &last);
 		if (status <= 0)
@@ -217,7 +220,27 @@ static void run_command_stream_origin(
 				"PipeRead generated command; invocation site");
 		line_exc = exc_clone_context(exc, &ecc, ECC_SOURCE);
 		fvwm_config_origin_release(ecc.source);
-		execute_function(cond_rc, line_exc, tline, pc, 0);
+#ifdef AETHER_PINNED_RESTART
+		if (trace_defaults && first >= 90 && first < 211 &&
+		    fvwm_aether_restart_pending())
+		{
+			const monitor_topology_snapshot *topology =
+				FScreenGetTopologySnapshot();
+
+			/* Two normal expansions on the first literal settle
+			 * both monitor slots on the sole output. */
+			if (topology && first == 90 && last == first &&
+			    strcmp(tline,
+				"Silent Key Delete\tM A MenuClose") == 0 &&
+			    !line_exc->w.fw && topology->monitor_count == 1)
+				menu_epoch = topology->epoch;
+			if (topology && aether_restart_literal_key(
+				tline, first, last, menu_epoch, topology->epoch,
+				topology->monitor_count))
+				flags = FUNC_LITERAL_MENU_KEY;
+		}
+#endif
+		execute_function(cond_rc, line_exc, tline, pc, flags);
 		exc_destroy_context(line_exc);
 	}
 	if (count == MAX_READ_ITEMS)

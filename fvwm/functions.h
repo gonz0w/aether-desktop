@@ -28,6 +28,9 @@ typedef enum
 	/* Direct builtins audited for use while Move/Resize owns resources.
 	 * Message-producing commands also require an asynchronous receiver. */
 	FUNC_INTERACTION_SAFE    = 0x200,
+#ifdef AETHER_PINNED_RESTART
+	FUNC_LITERAL_MENU_KEY    = 0x400,
+#endif
 
 	/* The values are not used internally but by external scripts parsing
 	 * functable.  Hence all the values below are 0

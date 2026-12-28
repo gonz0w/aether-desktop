@@ -1,0 +1,34 @@
+[
+  {
+    "empty_restart_skipped": true
+  },
+  {
+    "manager_pid": 1196,
+    "modules": [
+      [
+        "1197"
+      ],
+      [
+        "1202"
+      ]
+    ],
+    "receipts": [
+      "reserved 1196",
+      "saved 1196",
+      "replace 1196",
+      "loaded 1196",
+      "step-1 1196",
+      "step-2 1196",
+      "step-3 1196",
+      "step-4 1196",
+      "step-18 1196",
+      "step-19 1196",
+      "ready 1196",
+      "step-20 1196"
+    ]
+  },
+  {
+    "ordinary_quit": 0,
+    "second_restart_refused": true
+  }
+]

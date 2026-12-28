@@ -22,6 +22,16 @@ int main(int argc, char **argv)
     unsigned long windows[2];
     FILE *source, *stream;
     size_t length;
+    const char *key = "Silent Key Tab M A MenuClose";
+    assert(aether_restart_literal_key(key, 171, 171, 1, 1, 1));
+    assert(!aether_restart_literal_key(key, 90, 90, 1, 1, 1));
+    assert(!aether_restart_literal_key(key, 211, 211, 1, 1, 1));
+    assert(!aether_restart_literal_key(key, 171, 172, 1, 1, 1));
+    assert(!aether_restart_literal_key(key, 171, 171, 0, 0, 1));
+    assert(!aether_restart_literal_key(key, 171, 171, 1, 2, 1));
+    assert(!aether_restart_literal_key(key, 171, 171, 1, 1, 2));
+    assert(!aether_restart_literal_key("Silent Key $0", 171, 171, 1, 1, 1));
+    assert(!aether_restart_literal_key("Mouse 1", 171, 171, 1, 1, 1));
     assert(argc == 3);
     source = fopen(argv[1], "rb");
     assert(source);

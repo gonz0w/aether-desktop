@@ -168,6 +168,11 @@ int fvwm_aether_restart_load(int marker)
 	return 1;
 }
 
+int fvwm_aether_restart_pending(void)
+{
+	return aether_restart_length != 0 && !aether_restart_captured;
+}
+
 void fvwm_aether_restart_progress(enum aether_restart_step step)
 {
 	/* A later Read must not replay the startup markers. */

@@ -51,6 +51,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Literal menu keys.** Cam approved testing fewer pointer queries for
+literal menu keys in the pinned replacement diagnostic only. Codex leads
+Desktop #18 and #52 with Aether #246 on codex/18-literal-menu-queries to
+main from Desktop 831f1915 and Aether f52dffac. Compare request counts,
+monitor state, bindings and controls, verify fit, review source and frozen
+media independently before one offline install and cold session. F9 once,
+two restored frames and shell readbacks, normal Quit, original serial and
+export. No retry. Preserve 1500 ticks, one CPU, 512 MiB, no NIC, 1500/180
+seconds, stock, network trial and parallel #684/#621 work. Lead owns trial10
+under /private/tmp/r1loans18 within 4 GiB through review. Keep prior media,
+failures and compact evidence.
+
 **Embedded Read tracing.** Cam approved tracing the embedded Read and
 command groups only. Codex leads Desktop #18 and #52 with Aether #246 on
 codex/18-embedded-read to main from Desktop 6475a715 and Aether bf8e165a.

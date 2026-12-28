@@ -40,6 +40,9 @@ typedef struct cmdparser_context
 	/* !!!note: need to define which bits in here may be accessed by the
 	 * user and which are internal */
 	unsigned char is_created : 1;
+#ifdef AETHER_PINNED_RESTART
+	unsigned char literal_menu_key : 1;
+#endif
 	/* the original command line */
 	char *line;
 	/* the current command line */

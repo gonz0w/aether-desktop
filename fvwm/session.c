@@ -130,11 +130,11 @@ static int aether_globals_loaded;
 
 int fvwm_aether_restart_reserve(const char *action)
 {
-	FvwmWindow *first = Scr.FvwmRoot.next;
+	FvwmWindow *first = Scr.FvwmRoot.map_next;
 
-	if (!first || !first->next || first->next->next ||
-	    !FW_W(first) || !FW_W(first->next) ||
-	    FW_W(first) == FW_W(first->next))
+	if (!first || !first->map_next || first->map_next->map_next ||
+	    !FW_W(first) || !FW_W(first->map_next) ||
+	    FW_W(first) == FW_W(first->map_next))
 		return 0;
 	if (aether_restart_reserved || aether_restart_length)
 		return 0;
@@ -169,7 +169,7 @@ int fvwm_aether_restart_load(int marker)
 
 int fvwm_aether_restart_captured(void)
 {
-	FvwmWindow *fw = Scr.FvwmRoot.next;
+	FvwmWindow *fw = Scr.FvwmRoot.map_next;
 
 	if (!aether_restart_length)
 		return 1;
@@ -180,7 +180,7 @@ int fvwm_aether_restart_captured(void)
 		if (!matches[i].used || !fw ||
 		    FW_W(fw) != aether_restart_windows[i])
 			return 0;
-		fw = fw->next;
+		fw = fw->map_next;
 	}
 	if (fw)
 		return 0;
@@ -451,10 +451,10 @@ SaveWindowStates(FILE *f, Bool native_restart)
 	{
 		fprintf(f, "[MAPPING_ORDER]\n");
 	}
-	for (ewin = native_restart ? Scr.FvwmRoot.next :
+	for (ewin = native_restart ? Scr.FvwmRoot.map_next :
 		     get_next_window_in_stack_ring(&Scr.FvwmRoot);
 	     ewin != NULL && ewin != &Scr.FvwmRoot;
-	     ewin = native_restart ? ewin->next :
+	     ewin = native_restart ? ewin->map_next :
 		     get_next_window_in_stack_ring(ewin))
 	{
 		Bool is_icon_sticky_across_pages;
@@ -1365,7 +1365,7 @@ Bool restore_restart_client_order(void)
 	}
 	/* Capture follows server stacking order. Prepend surviving matches
 	 * in reverse file order, leaving new clients in capture order. Only
-	 * the linear client list changes, never the stack ring. */
+	 * mapping order changes, never focus order or the stack ring. */
 	for (int i = num_match; i-- > 0; )
 	{
 		FvwmWindow *fw;
@@ -1375,19 +1375,12 @@ Bool restore_restart_client_order(void)
 			continue;
 		}
 		fw = find_managed_client(matches[i].win);
-		if (!fw || fw == root->next)
+		if (!fw || fw == root->map_next)
 		{
 			continue;
 		}
-		fw->prev->next = fw->next;
-		if (fw->next)
-		{
-			fw->next->prev = fw->prev;
-		}
-		fw->prev = root;
-		fw->next = root->next;
-		root->next->prev = fw;
-		root->next = fw;
+		remove_from_mapping_order(fw);
+		insert_in_mapping_order_after(root, fw);
 	}
 	return True;
 }

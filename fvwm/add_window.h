@@ -75,6 +75,8 @@ void GetWindowSizeHintsWithCheck(
 	int do_reject_invalid_size_constrains_on_existing_window);
 void free_window_names(
 	FvwmWindow *tmp, Bool nukename, Bool nukeicon);
+void remove_from_mapping_order(FvwmWindow *fw);
+void insert_in_mapping_order_after(FvwmWindow *prev, FvwmWindow *fw);
 void destroy_window(
 	FvwmWindow *);
 void RestoreWithdrawnLocation(

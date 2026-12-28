@@ -2,6 +2,21 @@
 
 ## Current checkpoint status
 
+### EWMH client order · #52 and gonz0w/Aether#246
+
+Cam selected one offline F9 qualification. Codex owns the manager fix
+and paired Aether handoff. The click-focus remap regression admitted
+0x600001 then 0x800001. Grabbing focus on open moved the latter to
+the head of the focus list before publication, reversing the property.
+Track management order separately through withdrawal and native Restart.
+The gated nested-X test now preserves that order while the active XID
+moves from 0x800001 to 0x600001. The raised frame and stacking property
+both report 0x800001 then 0x600001 before and after replacement.
+Repository checks and 116 Aether maintenance tests passed.
+Aether owns the independent installed check, module renewal, live
+shells, Quit and export. This does not qualify arbitrary clients or
+enable Restart in the personal release profiles.
+
 ### Installed core defaults · #52 and gonz0w/Aether#246
 
 Cam selected the missing ConfigFvwmDefaults read on main 8af734666.

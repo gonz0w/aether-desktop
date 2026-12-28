@@ -25,8 +25,8 @@ mint stayed there after moving back without a click. The personal
 run, Ctrl+] to the same serial Zsh (PID 13) and clean disk export passed.
 Repository checks, 104 Desktop tests, seven engine tests, 74 program
 checks, stage, argument and fit checks passed. The separate
-[activation diagnostic](verification/XCB-ACTIVATION-2026-12-28.md)
-still needs its own resolution. No stock panel, additional grants,
+[activation diagnostic](verification/XCB-DEFAULTS-2026-12-28.md)
+later passed on its own inputs. No stock panel, additional grants,
 network selection change or release acceptance.
 
 Desktop targets x86_64 Aether. Use Linux only for tests until Aether
@@ -51,6 +51,32 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed activation with core defaults.** Desktop lead resumes
+#16 and #18 under #52 and Aether #246 on `codex/18-xcb-activation`.
+Cam selected one fresh offline install and cold session. Use the
+[#671 defaults](https://github.com/gonz0w/aether-desktop/pull/671)
+in a separate pair from Desktop `f1e6b5b1`, tree
+`9aff2feb5238e4ced3f10c8c2f36b3e923e532cd`. Continue Aether #601
+from `e2169a6` on public base `fd2bd520`. Preserve stock and the
+failed trial. Distinguish request stages and save completed export
+evidence independently of diagnostic success. Check both terminals,
+all five requests, earlier snapshots, normal Quit, the original live
+serial shell and complete cleanup. Require host controls, package,
+notices, arguments, fit, independent source, media and result review
+and repository checks. Lead retains /private/tmp/activate18 within
+4 GiB through review and preserves failures. Keep one CPU, 512 MiB,
+1,500/180 seconds, no network or retry. No restart implementation.
+
+[Corrected trial](verification/XCB-DEFAULTS-2026-12-28.md) passed.
+The final Aether head `1f3be34b` incorporates public base `86cf2c41`
+without selecting its interactive profile. Both terminals passed all
+15 checks with status zero and no recovery click. Normal Quit returned
+status 0 to the original live PID 13. All 11 reclaims and both exports
+passed. Only the manager, FvwmMFL and terminal differed from stock.
+Independent review covered source, sealed media and results. The
+authorized run is complete. Keep #16 and #18 open for other protocols,
+installed restart and physical checks.
+
 **Pinned manager Restart proposal.** Cam selected design and review
 only for #18 and #52 with Aether #246. Desktop lead owns
 `codex/18-pinned-restart-design` from `5b1f1b15`. The
@@ -60,8 +86,7 @@ It defines the handoff, refusal, recovery and evidence needed to keep
 both terminals alive in opening order. Require source and link checks,
 repository checks and independent design review. No implementation,
 new permissions, package change or guest. Keep this dependency open
-pending a separate decision on the host model. The failed activation
-check below remains a separate blocker.
+pending the host model. The activation check passed separately above.
 
 **Installed activation requests.** Desktop lead owns #16 and #18
 under #52 and Aether #246 on `codex/18-xcb-activation` from Desktop
@@ -84,8 +109,8 @@ The installer passed. Both clients passed the ten earlier observations
 but neither confirmed the first activation. Later requests did not run.
 Quit, live PID 13, all 11 reclaims and the guest block pass were visible.
 The driver withheld cold success and export receipts. The one run is
-consumed. Hold [Aether #601](https://github.com/gonz0w/Aether/pull/601)
-at `e2169a6`. Keep #16, #18 and #52 open. The visible package lacks
+consumed. [Aether #601](https://github.com/gonz0w/Aether/pull/601)
+was held at `e2169a6` until the correction above. That package lacked
 the activation function from ConfigFvwmDefaults. Separate request
 delivery from focus and publication in a controlled follow-up before
 attributing the failure. Preserve the frozen stock package.

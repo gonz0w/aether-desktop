@@ -51,6 +51,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Corrected Restart observer.** Cam authorized one new offline install
+and cold session for #18 and #52 with Aether #246. Codex leads
+`codex/18-restart-observer` to main from `248f8311`. Reuse the diagnostic
+images from #676 on fresh media. Move the upper click to (200, 38).
+Separate review cleared pair
+`bf47ec73b9817f14d343558f603de8fd0ab2fdcd4121ef2814035374a8bb0927`.
+Check F9 once, manager reload, module renewal, visible stacking, both
+shell values, normal Quit, serial identity and export. Retain one CPU,
+512 MiB, no NIC and 1,500/180-second limits. No retry, stock or personal
+profile changes, network trial or physical qualification. The lead owns
+/private/tmp/r1observer18 within 4 GiB through review. Retain compact
+receipts and failures. Require repository, links, whitespace and separate
+evidence review. Published client order remains a separate check.
+
+The [corrected run](verification/RESTART-OBSERVER-2026-12-28.md)
+passed installation and both assignments. F9 was sent once. No
+manager reload or new module admission appeared before the 180-second
+limit. The run is consumed. Quit, shell continuity, serial return and
+cold export remain open. The host fixture reproduced a refusal of both
+pinned image reads while the graphical shell views exist. Resolve that
+Aether #246 dependency before another guest. Keep #18 and #52 open.
+
 **Installed Restart diagnostic.** Cam authorized one offline install
 and one cold session for Desktop #18 and #52 with Aether #246. Codex
 leads `codex/18-installed-restart` to main from Desktop `629be2b7`

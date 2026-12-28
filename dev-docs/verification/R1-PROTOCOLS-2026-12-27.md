@@ -30,7 +30,18 @@ preserve raw property values.
 | R09 | Virtual dimensions were positive multiples of the X root dimensions. Exactly one viewport pair per desktop kept the whole screen inside the virtual desktop. |
 | R10, R11 | Every desktop had one work rectangle at (0, 0) matching the root dimensions. Reservations and strut changes remain untested here. |
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
-| W04 | The active window and server input focus matched the observing client on slot 5, then slot 7. A click does not exercise timestamped activation requests. |
+| W04 | Click focus agreed with active publication on slots 5 and 7. The [activation trial](XCB-ACTIVATION-2026-12-28.md) did not confirm a timed activation on either terminal. The older application, pager and zero-time cases remain untested on Aether. |
+
+The frozen manager dispatches accepted requests through
+[`EWMHActivateWindowFunc`](../../fvwm/ewmh_events.c).
+[ConfigFvwmDefaults](../../fvwm/ConfigFvwmDefaults) defines it.
+[Startup](../../fvwm/fvwm3.c) tries to read that file, but the 131-file
+visible package omits it. [The Slate reader](../../fvwm/read.c) supplies
+an in-memory stream for the decoration file, which has no activation
+function. The [Linux fixture](../../tests/live_x/ewmh_focus_live.py)
+defines the function explicitly. This difference could explain the
+failure. The activation marker alone cannot establish request delivery
+or manager dispatch.
 
 ### Earlier independent checks
 

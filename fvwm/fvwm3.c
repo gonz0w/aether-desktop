@@ -1294,6 +1294,36 @@ static void setVersionInfo(void)
 	return;
 }
 
+#ifdef AETHER_PINNED_RESTART
+/* Match the first fragment before expansion, independent of translations. */
+static void trace_default_command(const char *command)
+{
+	static const struct
+	{
+		const char *fragment;
+		enum aether_restart_step step;
+	} markers[] = {
+		{ "Module FvwmMFL", AETHER_MODULE_COMMAND },
+		{ "DefaultFont", AETHER_FONT_COMMAND },
+		{ DEFAULT_MENU_STYLE, AETHER_MENU_STYLE_COMMAND },
+		{ "TitleStyle Centered -- Raised", AETHER_TITLE_COMMAND },
+		{ "AddToFunc LoadDefaultConfig", AETHER_FUNCTION_COMMAND },
+		{ "AddToMenu MenuFvwmRoot \"", AETHER_ROOT_MENU_COMMAND },
+		{ "Mouse 1 R A Menu MenuFvwmRoot", AETHER_BINDINGS_COMMAND },
+		{ "Read "FVWM_DATADIR"/ConfigFvwmDefaults", AETHER_READ_COMMAND }
+	};
+
+	for (size_t i = 0; i < sizeof(markers) / sizeof(markers[0]); i++)
+	{
+		if (strcmp(command, markers[i].fragment) == 0)
+		{
+			fvwm_aether_restart_progress(markers[i].step);
+			break;
+		}
+	}
+}
+#endif
+
 /* Sets some initial style values & such */
 static void SetRCDefaults(void)
 {
@@ -1364,6 +1394,9 @@ static void SetRCDefaults(void)
 			menu_bindings_startup_complete();
 			continue;
 		}
+#ifdef AETHER_PINNED_RESTART
+		trace_default_command(defaults[i][0]);
+#endif
 		ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 		ecc.w.wcontext = C_ROOT;
 		exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
@@ -1459,18 +1492,13 @@ void StartupStuff(void)
 	ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 	ecc.w.wcontext = C_ROOT;
 	exc = exc_create_context(&ecc, ECC_TYPE | ECC_WCONTEXT);
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_CAPTURE_BEGIN);
-#endif
 	CaptureAllWindows(exc);
 #ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_CAPTURE_END);
 	if (!fvwm_aether_restart_captured())
 	{
 		fprintf(stderr, "Pinned Restart client capture failed\n");
 		exit(109);
 	}
-	fvwm_aether_restart_progress(AETHER_CAPTURE_VERIFIED);
 #endif
 	/* Turn off the SM stuff after the initial capture so that new windows
 	 * will not be matched by accident. */
@@ -1531,13 +1559,7 @@ void StartupStuff(void)
 
 	/* This should be done after the initialization is finished, since
 	 * it directly changes the global state. */
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_GLOBALS_BEGIN);
-#endif
 	LoadGlobalState(state_filename);
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_GLOBALS_END);
-#endif
 
 	/*
 	** migo (20-Jun-1999): Remove state file after usage.
@@ -2485,7 +2507,6 @@ int main(int argc, char **argv)
 			free(cfg_loc[nl]);
 	}
 #ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_CONFIGURED);
 	execute_function(NULL, exc, "Key F9 A N Restart", NULL, 0);
 #endif
 	exc_destroy_context(exc);
@@ -2519,9 +2540,6 @@ int main(int argc, char **argv)
 	CoerceEnterNotifyOnCurrentWindow();
 	SessionInit();
 
-#ifdef AETHER_PINNED_RESTART
-	fvwm_aether_restart_progress(AETHER_EVENT_LOOP);
-#endif
 	HandleEvents();
 	switch (fvwmRunState)
 	{

@@ -37,6 +37,45 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Pinned manager Restart proposal.** Cam selected design and review
+only for #18 and #52 with Aether #246. Desktop lead owns
+`codex/18-pinned-restart-design` from `5b1f1b15`. The
+[proposal](decisions/AETHER-RESTART-2026-12-28.md) traces the current
+module-only launch contract and the missing state and lifetime support.
+It defines the handoff, refusal, recovery and evidence needed to keep
+both terminals alive in opening order. Require source and link checks,
+repository checks and independent design review. No implementation,
+new permissions, package change or guest. Keep this dependency open
+pending a separate decision on the host model. The failed activation
+check below remains a separate blocker.
+
+**Installed activation requests.** Desktop lead owns #16 and #18
+under #52 and Aether #246 on `codex/18-xcb-activation` from Desktop
+`8af73466` and public Aether `fd2bd520`. Cam authorized one offline
+install and cold session with a separate diagnostic on the frozen
+#595 pair. On each focused terminal, activate the peer with a timed
+application request, check that an older application request leaves
+focus there, then verify an older pager request and zero-time
+application requests in both directions. Require X focus and active
+publication to agree. Retain the ten snapshot checks, normal Quit,
+original serial shell and clean export. Check unchanged stock and
+prior terminals, host controls, package, launch, fit, independent
+source and sealed media review, then results, links and repository
+checks. Keep the same one CPU, 512 MiB and 1,500/180-second limits.
+Lead retains /private/tmp/act18 within 4 GiB through review. Preserve
+failures and evidence. No network, retry or physical qualification.
+
+[Activation result](verification/XCB-ACTIVATION-2026-12-28.md) failed.
+The installer passed. Both clients passed the ten earlier observations
+but neither confirmed the first activation. Later requests did not run.
+Quit, live PID 13, all 11 reclaims and the guest block pass were visible.
+The driver withheld cold success and export receipts. The one run is
+consumed. Hold [Aether #601](https://github.com/gonz0w/Aether/pull/601)
+at `e2169a6`. Keep #16, #18 and #52 open. The visible package lacks
+the activation function from ConfigFvwmDefaults. Separate request
+delivery from focus and publication in a controlled follow-up before
+attributing the failure. Preserve the frozen stock package.
+
 **Installed desktop and frame geometry.** Desktop lead owns #16 and
 #18 under #52 and Aether #246 on `codex/16-xcb-geometry` from
 `967146d4` and public Aether `d6225a6`. Cam authorized one fresh

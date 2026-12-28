@@ -1,0 +1,184 @@
+{
+  "aether": "e2169a663eb68449200fd56b3b17df0d4a667111",
+  "argv_sha256": "02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5",
+  "cold": {
+    "export_receipt": null,
+    "outcome": "diagnostic mismatch",
+    "result_receipt": null,
+    "serial_sha256": "552264903ae4601e3cfa124094a3153a362b86cd6d78b8c35b859eefb7a2dea6",
+    "stopped_disk_sha256": "ff9bb680175191f28fd80aff7e5b68fa2a2229f192054d4d95c9c4d6425a582f"
+  },
+  "desktop": "d6843ed9c6efc616ec6254c58730b811e4f555b0",
+  "engine_sha256": "55dd4c43b18e585b7b1d816f9589403d4f47c883751f948e208b6a686d7a3d60",
+  "frames": {
+    "lower": {
+      "png_sha256": "f895692581e7f427d5ffd4200befe53d50fe6d80534feff1508bc1029df4cd58",
+      "rgb_sha256": "dd9eaf296462874dae236f6b5801fe9c64ce8bba29ef2f1bd0deca27768751c3"
+    },
+    "menu1": {
+      "png_sha256": "f849411d711050281ee2bc1537e5a82321b5e41bfe9cfc7e1872ceec8753a0ad",
+      "rgb_sha256": "0bc64beab97aecc5a4ed2cf3d8bee8aa128a39e674c4aa02e97d1089adf54221"
+    },
+    "upper": {
+      "png_sha256": "3a0cf4586b27d0d551f51eb30699fce902d72b1b7fda9705eac1f478914e035a",
+      "rgb_sha256": "90d866790f8d39140eb2f3ded0b2b4825eb19bdcd5cb621306641716e54787f9"
+    },
+    "windows1": {
+      "png_sha256": "09f48b358093a09816c62b2365002af3940fee85825645dd736b40715cc70555",
+      "rgb_sha256": "bffd95cf89268dfaee0fe60869298d98fce77c430dca53c57d703035daed2b13"
+    }
+  },
+  "graphical_owner": "cd7c7d9d60a43a6717e8e56d1352f244b393fef655b3d33fe925371a37006f1f",
+  "inputs": {
+    "cold": "83082289761f29f81f8058698322aa384780d0fefb98d996696061186e97ab5f",
+    "driver": "f95ca40ebaee2c231bb1c4bb688011fd8cc0ecf909a3316a63068223fd734585",
+    "focus": "c578eba9ef48fc24fd930002bf3a824e5fb112f6be95dac398afbe0c18948a01",
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "profile": {
+      "aether-decorations.fvwm": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+      "aether-slate-manager.argv": "77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd",
+      "slate-manifest.json": "04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98"
+    },
+    "roles": [
+      "seed",
+      "cold"
+    ],
+    "seed": "ffab4b7c5174cebd52a41ea64f2e3c48c5a57585b46fb73ea35eabee98a63f5f",
+    "transport": "12484f5718b648d1d48b49b0ae5f58b2b33e5fe871e53160110687f53ea6e65c"
+  },
+  "installed": {
+    "display": {
+      "bytes": 5824,
+      "sha256": "e1f8c6dfaeaa0cb00c3d930635219e9edfcb97224563c8634bba2bd7ee485e87"
+    },
+    "goclient": {
+      "bytes": 45555,
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150"
+    },
+    "manager": {
+      "bytes": 3764608,
+      "sha256": "9609f73838084e5797cdc3c1ab68ddf9a981a9333458a039467e039cbb140d40"
+    },
+    "module": {
+      "bytes": 328672,
+      "sha256": "c3e85b004cc9f6df2a499aa130210f964fe4592c61d606ea92eb4de21fdb826d"
+    },
+    "terminal": {
+      "bytes": 161744,
+      "sha256": "317bfb32947f63dc856c33c2c291a66edce3482f87fbe304969fd92dfdc01e07"
+    },
+    "xserver": {
+      "bytes": 1361552,
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+    }
+  },
+  "observations": [
+    "NATIVE MEMORY admitted slot=0 generation=1 used=1342 remaining=15042",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=323 remaining=317",
+    "BEGIN 13",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=1000 remaining=37112",
+    "NATIVE MEMORY admitted slot=8 generation=1 used=18 remaining=37094",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=383 remaining=36711",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=94 remaining=36266",
+    "NATIVE MEMORY admitted slot=4 generation=1 used=58 remaining=36205",
+    "NATIVE MEMORY admitted slot=5 generation=1 used=65 remaining=36140",
+    "NATIVE MEMORY admitted slot=7 generation=1 used=65 remaining=36074",
+    "NATIVE terminal slot=4 generation=1 kind=1 detail=0",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=323 remaining=317",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=323 remaining=317",
+    "NATIVE PTY startup slot=7 bytes=0",
+    "NATIVE PTY startup slot=7 bytes=7",
+    "NATIVE PTY startup slot=7 bytes=12",
+    "NATIVE PTY startup slot=5 bytes=7",
+    "NATIVE PTY startup slot=5 bytes=12",
+    "NATIVE terminal slot=1 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=4 generation=1 phase=7 selected=6 pages=38112 reclaimed=1",
+    "NATIVE terminal slot=5 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=5 generation=1 phase=7 selected=6 pages=38112 reclaimed=2",
+    "NATIVE terminal slot=7 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=7 generation=1 phase=7 selected=6 pages=38112 reclaimed=3",
+    "NATIVE CLEANUP v=1 slot=1 generation=1 phase=7 selected=6 pages=38112 reclaimed=4",
+    "NATIVE terminal slot=2 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=2 generation=1 phase=7 selected=6 pages=38112 reclaimed=5",
+    "NATIVE terminal slot=8 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=8 generation=1 phase=7 selected=6 pages=38112 reclaimed=6",
+    "NATIVE terminal slot=3 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=3 generation=1 phase=7 selected=6 pages=38112 reclaimed=7",
+    "NATIVE terminal slot=2 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=2 generation=1 phase=7 selected=10 pages=640 reclaimed=1",
+    "NATIVE terminal slot=3 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=3 generation=1 phase=7 selected=10 pages=640 reclaimed=2",
+    "BACK 0 13 harbor",
+    "LIVE harbor 13",
+    "NATIVE terminal slot=1 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=1 generation=1 phase=7 selected=10 pages=640 reclaimed=3",
+    "NATIVE terminal slot=0 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=0 generation=1 phase=7 selected=10 pages=16384 reclaimed=4",
+    "AETHER DEVELOPMENT OWNER v=1 requests=1432 descendants=2 root_status=0 pipe_cleanup=0 mode_cleanup=0",
+    "NATIVE init halted ticks=8271 idle=343 reclaimed=4",
+    "AETHER NATIVE BLOCK PASS"
+  ],
+  "pair_sha256": "a56265cf8a8f20c0d10df6a4e8e2ad4c65f0461e42dad1a9019a4d7bbfb6ab16",
+  "receipt_sha256": "9d2a164aebab47496bd6313e7e25cb29eb0bb3d3fb490e7a52ebdcbeeffb927c",
+  "seed": {
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "a56265cf8a8f20c0d10df6a4e8e2ad4c65f0461e42dad1a9019a4d7bbfb6ab16",
+      "result": "378bce7d41e26fb96e3e61e0425b7260e727155791b49480ba2020434730d531",
+      "stopped": "1db020e98cbf8316d941bd48ca16e247ee4b04af3c9a377f4baa6201627f12e1"
+    },
+    "result": {
+      "elapsed_monotonic_ns": 990012905209,
+      "elapsed_wall_ns": 990028213000,
+      "finished_unix_ns": 1798467908966933000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "f481032043102430217d2dd7ad1d0920998ea97c1c045a9fa74171410b63b7e6",
+      "sha256": "ffab4b7c5174cebd52a41ea64f2e3c48c5a57585b46fb73ea35eabee98a63f5f"
+    }
+  },
+  "serial_owner": "6a097bde891838794fa5f07bce7b96daf84c2aaba6ee937be1dfcf44e562eb5c",
+  "snapshot_sha256": "ab684b5d959d01d81f09ec5106131cfd8e144f95c6764425316dd156c1957620",
+  "snapshots": {
+    "lower": {
+      "slot": 5,
+      "swatches_green": {
+        "active_focus": true,
+        "check_window": true,
+        "desktop_range": true,
+        "frame_extents": true,
+        "frame_stack": true,
+        "geometry_viewports": true,
+        "older_pager_self": false,
+        "selected_atoms": true,
+        "stale_app_refused": false,
+        "timed_app_peer": false,
+        "two_clients": true,
+        "utf8_name": true,
+        "work_area": true,
+        "zero_app_peer": false,
+        "zero_app_self": false
+      }
+    },
+    "upper": {
+      "slot": 7,
+      "swatches_green": {
+        "active_focus": true,
+        "check_window": true,
+        "desktop_range": true,
+        "frame_extents": true,
+        "frame_stack": true,
+        "geometry_viewports": true,
+        "older_pager_self": false,
+        "selected_atoms": true,
+        "stale_app_refused": false,
+        "timed_app_peer": false,
+        "two_clients": true,
+        "utf8_name": true,
+        "work_area": true,
+        "zero_app_peer": false,
+        "zero_app_self": false
+      }
+    }
+  }
+}

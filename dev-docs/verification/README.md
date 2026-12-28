@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Host Restart model](RESTART-MODEL-2026-12-28.md) covers one replacement and the remaining resource checks.
+
 - [Installed activation observations with embedded defaults](XCB-DEFAULTS-2026-12-28.md) records the corrected offline guest check.
 
 - [Installed activation diagnostic](XCB-ACTIVATION-2026-12-28.md) records the failed Aether guest check and its limits.

@@ -51,6 +51,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Host-only Restart model.** Cam approved the next step of
+[#670](decisions/AETHER-RESTART-2026-12-28.md) for #18, #52 and
+Aether #246. Desktop lead owns `codex/18-restart-model` from
+`63b12002`. Bind the model to the corrected activation pair below.
+Exercise preflight refusals, one replacement, state transfer, client
+continuity, opening order independent of stacking, fresh FvwmMFL,
+ambiguous results and serial recovery. Check resource assumptions
+against retained measurements. Require focused host tests, repository
+and link checks and independent review. No runtime or permission
+changes, additional guest, network, stock or release work.
+
+The [model](verification/RESTART-MODEL-2026-12-28.md) passed nine
+focused tests within 113 host tests. Both mapping orders survived both
+stack orders. The real serializer size, owner and kernel capacity and
+continuous service remain unverified. Keep installed Restart open for
+resource measurements and Desktop and Aether owner review.
+
 **Installed activation with core defaults.** Desktop lead resumes
 #16 and #18 under #52 and Aether #246 on `codex/18-xcb-activation`.
 Cam selected one fresh offline install and cold session. Use the
@@ -86,7 +103,7 @@ It defines the handoff, refusal, recovery and evidence needed to keep
 both terminals alive in opening order. Require source and link checks,
 repository checks and independent design review. No implementation,
 new permissions, package change or guest. Keep this dependency open
-pending the host model. The activation check passed separately above.
+pending measured resource limits. The activation check passed separately above.
 
 **Installed activation requests.** Desktop lead owns #16 and #18
 under #52 and Aether #246 on `codex/18-xcb-activation` from Desktop

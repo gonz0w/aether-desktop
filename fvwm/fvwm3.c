@@ -1097,6 +1097,8 @@ static void InitVariables(void)
 
 	FW_W(&Scr.FvwmRoot) = Scr.Root;
 	Scr.FvwmRoot.next = 0;
+	Scr.FvwmRoot.map_next = NULL;
+	Scr.FvwmRoot.map_prev = &Scr.FvwmRoot;
 	init_stack_and_layers();
 	Scr.root_pushes = 0;
 	Scr.fvwm_pushes = 0;

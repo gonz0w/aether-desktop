@@ -2556,6 +2556,7 @@ FvwmWindow *AddWindow(
 	/* fw->prev points to the last window in the list, fw->next is
 	 * NULL. Now fix the last window to point to fw */
 	fw->prev->next = fw;
+	insert_in_mapping_order_after(Scr.FvwmRoot.map_prev, fw);
 	/*
 	 * RBW - 11/13/1998 - add it into the stacking order chain also.
 	 * This chain is anchored at both ends on Scr.FvwmRoot, there are
@@ -3463,6 +3464,29 @@ void free_window_names(FvwmWindow *fw, Bool nukename, Bool nukeicon)
 	return;
 }
 
+void remove_from_mapping_order(FvwmWindow *fw)
+{
+	if (!fw->map_prev)
+		return;
+	fw->map_prev->map_next = fw->map_next;
+	if (fw->map_next)
+		fw->map_next->map_prev = fw->map_prev;
+	else
+		Scr.FvwmRoot.map_prev = fw->map_prev;
+	fw->map_prev = fw->map_next = NULL;
+}
+
+void insert_in_mapping_order_after(FvwmWindow *prev, FvwmWindow *fw)
+{
+	fw->map_next = prev->map_next;
+	fw->map_prev = prev;
+	if (fw->map_next)
+		fw->map_next->map_prev = fw;
+	else
+		Scr.FvwmRoot.map_prev = fw;
+	prev->map_next = fw;
+}
+
 
 
 /*
@@ -3499,6 +3523,7 @@ void destroy_window(FvwmWindow *fw)
 	 * removed from list */
 	if (!IS_SCHEDULED_FOR_DESTROY(fw))
 	{
+		remove_from_mapping_order(fw);
 		/* first, remove the window from the list of all windows! */
 		if (fw->prev != NULL)
 		{

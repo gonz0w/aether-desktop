@@ -51,6 +51,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart console metadata.** Cam authorized only console metadata for
+standard fds 0–2 of the pinned replacement manager in the separate Restart
+diagnostic. Codex leads Desktop #18 and #52 with Aether #246 on
+`codex/18-restart-console-stat` to main from Desktop `aa6bb10c` and Aether
+`6da94ff0`. Require ordinary and diagnostic host controls, fit, independent
+source and frozen input review before one fresh offline install and cold
+session. Verify F9 once, module renewal, stacking, live shell values,
+Quit, original serial return and export. One CPU, 512 MiB, no NIC,
+1500/180 seconds, no retry. No stock, personal profile, map-order or
+network changes. Lead owns /private/tmp/r1loans18 trial5 and related
+output within 4 GiB through review. Preserve failures, previous media and
+compact evidence.
+
+The [offline run](verification/RESTART-CONSOLE-2026-12-28.md) passed
+installation and reached generation 2 module image load after manager
+replacement. The supervisor began cleanup before restored frames. The
+attempt is consumed. Keep #18, #52 and Aether #246 open. Identify the
+handoff phase, status and timing before changing any limit. Both shell
+readbacks, stacking, published order, Quit, serial return and cold
+export remain open.
+
 **Pinned image reads during Restart.** Cam authorized only the manager
 and module image reads for the offline diagnostic with both graphical
 shells live. Codex leads #18 and #52 with Aether #246 on

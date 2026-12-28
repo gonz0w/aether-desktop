@@ -18,7 +18,7 @@ import aether_c_deps as deps
 import aether_process as process
 from aether_clients import verify_overlay
 from aether_package import OPTIONS, plan, visible_decorations
-from common import ROOT, fresh_output
+from common import ROOT, fresh_output, source_file
 from source import file_identity
 
 # Aether's desktop mapping adapter works before pthread initialization and
@@ -55,6 +55,15 @@ def extract_runtime(archive, support, notice):
         raise ValueError('missing compiler-rt inputs')
 
 
+def core_defaults():
+    """Keep the installed core Read bounded and independent of host files."""
+    with source_file(ROOT, 'fvwm/ConfigFvwmDefaults').open('rb') as stream:
+        data = stream.read(8193)
+    if not data or len(data) > 8192 or b'\0' in data:
+        raise ValueError('invalid ConfigFvwmDefaults')
+    return data
+
+
 def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False):
     support = work / 'support'
     stage = sdk / 'stage'
@@ -77,7 +86,9 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_dia
             fragment = visible_decorations()
             header = support / 'process/aether_slate.h'
             data = ','.join(map(str, fragment['config'].encode('ascii')))
+            defaults = ','.join(map(str, core_defaults()))
             header.write_text(f'#define AETHER_SLATE_PATH "{fragment["path"]}"\n'
+                              f'static const unsigned char aether_defaults[] = {{{defaults}}};\n'
                               f'static const unsigned char aether_slate[] = {{{data}}};\n')
             flags += ['-DAETHER_SLATE', '-I' + str(header.parent)]
         if startup_diagnostics:
@@ -202,7 +213,10 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                     if personal:
                         needed.add('fvwm_aether_config')
                     needed.add('fmemopen')
-                    if visible_decorations()['config'].encode('ascii') not in binary.read_bytes():
+                    manager = binary.read_bytes()
+                    if core_defaults() not in manager:
+                        raise ValueError('missing embedded ConfigFvwmDefaults')
+                    if visible_decorations()['config'].encode('ascii') not in manager:
                         raise ValueError('missing embedded Slate rules')
                 needed.update({'__wrap_stat', '__wrap_socketpair', 'CMD_SetEnv',
                                'CMD_Send_Reply', '__wrap_connect', 'waitpid',
@@ -231,7 +245,8 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.CLIENT} if process_sources else {}),
             **({'personal_config': '/home/fvwm/config'} if personal else {}),
-            **({'slate_sha256': visible_decorations()['sha256']} if slate else {}),
+            **({'slate_sha256': visible_decorations()['sha256'],
+                'defaults_sha256': hashlib.sha256(core_defaults()).hexdigest()} if slate else {}),
             **({'startup_diagnostics': True} if startup_diagnostics else {}),
             'clients': CLIENTS, 'compiler_rt': COMPILER_RT, 'builtins': BUILTINS,
             'notice': file_identity(notice), 'cjson': file_identity(cjson), 'config': file_identity(work / 'config.h'),

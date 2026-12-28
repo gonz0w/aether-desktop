@@ -701,6 +701,24 @@ Stage verification checks the manager bytes, installed fragment and
 argument data. Record verification compares all 512 bytes exported by
 sys-init. Neither command executes the guest.
 
+### Core defaults on installed Slate
+
+The Slate manager embeds the shipped `fvwm/ConfigFvwmDefaults` as a
+second immutable input alongside the decoration fragment. The builder
+requires 1 to 8192 bytes without NULs, verifies the bytes in the linked
+manager and records `defaults_sha256`. The existing core Read uses its
+exact compiled data path. Each memory stream closes independently. No
+directory, general absolute-path access or extra launch argument is needed.
+
+Before command-line configuration the manager requires the activation
+function defined by that file. The later explicit ClickToFocus style
+overrides MouseFocus. Decorations follow and the personal snapshot runs
+last. When qualifying a new pair, move the pointer to the other client
+without pressing a button and check that input stays with the clicked
+terminal. Then click the other window, check its active color and repeat
+in reverse. Rebuild and pin both programs together when the defaults change.
+The full stock panel remains a separate selection.
+
 ### Personal configuration on Aether
 
 For the personal profile add `--personal-config` to the manager build

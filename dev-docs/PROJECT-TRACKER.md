@@ -2,6 +2,19 @@
 
 ## Current checkpoint status
 
+### Installed core defaults · #52 and gonz0w/Aether#246
+
+Cam selected the missing ConfigFvwmDefaults startup read on Desktop main
+8af734666. Codex owns the bounded Slate reader and installed-pair handoff.
+Use the shipped defaults before click focus, decorations and personal rules.
+Keep the nine launch arguments, existing grants, stock panel exclusions and
+all resource bounds. Check the exact immutable input, refusal cases and
+the manager pair, then independently review one offline installation and
+one cold boot under caffeinate (1500 and 180 seconds). Require the default
+activation function before overrides, click focus in both terminals, the
+personal color, serial recovery and clean export. No retry or release.
+
+
 Desktop targets x86_64 Aether. Use Linux only for tests until Aether
 covers the same checks. See [platform support](SUPPORT.md) and the
 [verification guide](ci/README.md).

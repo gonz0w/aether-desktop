@@ -299,12 +299,24 @@ int run_command_file(
 	if (full_filename[0] == '/')
 	{
 #ifdef AETHER_SLATE
-		/* The process client cannot open absolute paths. Only this
-		 * immutable package input has a descriptor-free stream. */
-		if (strcmp(full_filename, AETHER_SLATE_PATH) == 0)
+		/* Only the two immutable package inputs bypass path lookup.
+		 * Each Read has its own stream position, including nested reads. */
+		const unsigned char *data = NULL;
+		size_t length = 0;
+
+		if (strcmp(full_filename, FVWM_DATADIR "/ConfigFvwmDefaults") == 0)
 		{
-			f = fmemopen((void *)aether_slate, sizeof aether_slate,
-				"r");
+			data = aether_defaults;
+			length = sizeof aether_defaults;
+		}
+		else if (strcmp(full_filename, AETHER_SLATE_PATH) == 0)
+		{
+			data = aether_slate;
+			length = sizeof aether_slate;
+		}
+		if (data != NULL)
+		{
+			f = fmemopen((void *)data, length, "r");
 			if (f == NULL)
 			{
 				free(full_filename);

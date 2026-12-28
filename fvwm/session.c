@@ -170,7 +170,7 @@ int fvwm_aether_restart_load(int marker)
 
 void fvwm_aether_restart_progress(enum aether_restart_step step)
 {
-	/* A later configured module must not replay the default launch. */
+	/* A later Read must not replay the startup markers. */
 	static enum aether_restart_step last;
 
 	if (aether_restart_length && step > last)

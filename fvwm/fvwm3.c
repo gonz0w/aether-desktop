@@ -1294,36 +1294,6 @@ static void setVersionInfo(void)
 	return;
 }
 
-#ifdef AETHER_PINNED_RESTART
-/* Match the first fragment before expansion, independent of translations. */
-static void trace_default_command(const char *command)
-{
-	static const struct
-	{
-		const char *fragment;
-		enum aether_restart_step step;
-	} markers[] = {
-		{ "Module FvwmMFL", AETHER_MODULE_COMMAND },
-		{ "DefaultFont", AETHER_FONT_COMMAND },
-		{ DEFAULT_MENU_STYLE, AETHER_MENU_STYLE_COMMAND },
-		{ "TitleStyle Centered -- Raised", AETHER_TITLE_COMMAND },
-		{ "AddToFunc LoadDefaultConfig", AETHER_FUNCTION_COMMAND },
-		{ "AddToMenu MenuFvwmRoot \"", AETHER_ROOT_MENU_COMMAND },
-		{ "Mouse 1 R A Menu MenuFvwmRoot", AETHER_BINDINGS_COMMAND },
-		{ "Read "FVWM_DATADIR"/ConfigFvwmDefaults", AETHER_READ_COMMAND }
-	};
-
-	for (size_t i = 0; i < sizeof(markers) / sizeof(markers[0]); i++)
-	{
-		if (strcmp(command, markers[i].fragment) == 0)
-		{
-			fvwm_aether_restart_progress(markers[i].step);
-			break;
-		}
-	}
-}
-#endif
-
 /* Sets some initial style values & such */
 static void SetRCDefaults(void)
 {
@@ -1395,7 +1365,9 @@ static void SetRCDefaults(void)
 			continue;
 		}
 #ifdef AETHER_PINNED_RESTART
-		trace_default_command(defaults[i][0]);
+		if (strcmp(defaults[i][0],
+		    "Read "FVWM_DATADIR"/ConfigFvwmDefaults") == 0)
+			fvwm_aether_restart_progress(AETHER_READ_COMMAND);
 #endif
 		ecc.type = Restarting ? EXCT_RESTART : EXCT_INIT;
 		ecc.w.wcontext = C_ROOT;

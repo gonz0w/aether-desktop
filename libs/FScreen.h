@@ -146,7 +146,24 @@ checkPanFrames(struct monitor *);
 extern int	   randr_event;
 extern const char *prev_focused_monitor;
 
+#if defined(AETHER_PINNED_RESTART) || defined(FSCREEN_TESTING)
+static inline bool
+fscreen_single_root(const monitor_topology_snapshot *snapshot, int w, int h)
+{
+	const monitor_topology_monitor *m;
+
+	if (!snapshot || snapshot->monitor_count != 1 || w <= 0 || h <= 0)
+		return false;
+	m = snapshot->monitors;
+	return m && m->x == 0 && m->y == 0 && m->width == w && m->height == h;
+}
+#endif
+
 /* Control */
+#ifdef AETHER_PINNED_RESTART
+void
+FScreenSetRestartCapture(bool active);
+#endif
 void
 FScreenInit(Display *dpy);
 void

@@ -1,0 +1,47 @@
+[
+  {
+    "empty_restart_skipped": true
+  },
+  {
+    "manager_pid": 1195,
+    "modules": [
+      [
+        "1196"
+      ],
+      [
+        "1201"
+      ]
+    ],
+    "receipts": [
+      "reserved 1195",
+      "saved 1195",
+      "replace 1195",
+      "loaded 1195",
+      "step-1 1195",
+      "step-2 1195",
+      "step-3 1195",
+      "step-4 1195",
+      "step-5 1195",
+      "step-6 1195",
+      "step-7 1195",
+      "step-8 1195",
+      "step-9 1195",
+      "step-10 1195",
+      "step-11 1195",
+      "step-12 1195",
+      "step-13 1195",
+      "step-14 1195",
+      "step-15 1195",
+      "step-16 1195",
+      "step-17 1195",
+      "step-18 1195",
+      "step-19 1195",
+      "ready 1195",
+      "step-20 1195"
+    ]
+  },
+  {
+    "ordinary_quit": 0,
+    "second_restart_refused": true
+  }
+]

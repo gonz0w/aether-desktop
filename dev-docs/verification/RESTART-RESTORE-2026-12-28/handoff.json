@@ -1,0 +1,47 @@
+[
+  {
+    "empty_restart_skipped": true
+  },
+  {
+    "manager_pid": 1213,
+    "modules": [
+      [
+        "1214"
+      ],
+      [
+        "1219"
+      ]
+    ],
+    "receipts": [
+      "reserved 1213",
+      "saved 1213",
+      "replace 1213",
+      "loaded 1213",
+      "step-1 1213",
+      "step-2 1213",
+      "step-3 1213",
+      "step-4 1213",
+      "step-5 1213",
+      "step-6 1213",
+      "step-7 1213",
+      "step-8 1213",
+      "step-9 1213",
+      "step-10 1213",
+      "step-11 1213",
+      "step-12 1213",
+      "step-13 1213",
+      "step-14 1213",
+      "step-15 1213",
+      "step-16 1213",
+      "step-17 1213",
+      "step-18 1213",
+      "step-19 1213",
+      "ready 1213",
+      "step-20 1213"
+    ]
+  },
+  {
+    "ordinary_quit": 0,
+    "second_restart_refused": true
+  }
+]

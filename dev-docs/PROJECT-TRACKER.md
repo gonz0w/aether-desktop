@@ -23,6 +23,11 @@ with the shortcut. The cumulative difference was 148 after defaults,
 the same client list and reverse stack. These counts describe the
 Linux fixture only. Aether owns installed timing and recovery.
 
+The [offline pair](verification/RESTART-BUDGET-2026-12-28.md) confirmed
+R05 and R06 before and after F9 for these two clients. The replacement
+finished in 1,271 of 1,500 ticks. Both shells, Quit, serial recovery
+and both exports passed. Keep wider protocol and profile coverage open.
+
 ### EWMH client order · #52 and gonz0w/Aether#246
 
 Cam selected one offline F9 qualification. Codex owns the manager fix
@@ -91,6 +96,48 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart reconciliation.** Cam selected Desktop #18 and #52 with
+Aether #246 for evidence review.
+Codex leads codex/18-reconcile-restore from 993c5c87 to Desktop main.
+Compare retained attempt times, host samples, marker versions, menu-order
+failure and the separate reviewed candidate. Require reproducible receipt
+checks, documentation checks and independent review. No guest, runtime or
+limit changes, no stock or network work, no changes to parallel branches
+or jobs.
+
+The [reconciled receipts](verification/RESTART-RECONCILIATION-2026-12-28.md)
+show both installations overlapped. Menu order reached defaults end and
+returned to the serial shell with status 1. The shared-slot comparison
+overlapped ARM guests tied to the NewLang compiler build. The scheduling
+handoff records the conflict. Keep #18 and #52 open. Aether #246 owns
+the separate reviewed monitor optimization and its guest decision.
+Coordinate a quiet window including that compiler workload, then review
+the paired evidence before further Desktop guest work. No duplicate run.
+
+**Exclusive restore comparison.** Cam authorized one fresh, exclusive
+offline comparison of the original restore trace for Desktop #18 and #52
+with Aether #246. Codex leads evidence on codex/18-exclusive-restore to
+Desktop main 4018a6bc. Reuse the exact Desktop 1ae8cda4 and Aether 977e298c
+binaries, both candidate manifests and existing checks. Require fresh
+pristine disk, independent media and launch review, cleared host drain,
+atomic exclusive Mac slot through verified teardown, AC and caffeinate. Keep
+1500 ticks, 18000 session ticks, 1500/180 seconds, one CPU, 512 MiB and no
+NIC. Check one F9, recapture, global restore, two live readbacks, normal
+Quit, same serial and export. No retry. Preserve stock, network trial,
+previous failure and parallel work. Lead owns trial12 in
+/private/tmp/r1loans18, estimated 119 MiB under 4 GiB through review, retain
+compact evidence and recovery assets.
+
+The [shared-slot comparison](verification/RESTART-EXCLUSIVE-2026-12-28.md)
+passed installation and reached the last command-line Read at tick 4749.
+The handoff expired at 4951 without an observed return. The controller
+held the slot through teardown, but unrelated QEMU processes appeared in
+all eight cold samples. Host isolation remains unverified. No retry.
+Keep #18 and #52 open with Aether #246. Reconcile host contention and
+the separate menu-order work before selecting another guest attempt.
+Recapture, global restore, published order, both readbacks, normal Quit,
+serial return and cold export remain open on this path.
+
 **Restore tracing.** Cam approved moving the original pinned diagnostic
 markers to configuration, two-window recapture and global restore. Codex
 leads Desktop #18 and #52 with Aether #246 on codex/18-restart-restore-trace
@@ -106,8 +153,8 @@ through review. Retain prior media, failures and compact evidence.
 The [restore trace](verification/RESTART-RESTORE-2026-12-28.md)
 records all 20 steps on Linux. Installation passed. The guest logged
 record validation and window state load, then timed out at 5185 with
-no observed defaults return. The separate menu-order guest started
-during this cold session. Timing was not isolated. No causal conclusion
+no observed defaults return. The menu-order installation overlapped
+both phases and the cold sessions also overlapped. Timing was not isolated. No causal conclusion
 or new configuration, recapture or global restore acceptance follows.
 The single attempt is consumed and teardown is verified. Keep #18, #52
 and Aether #246 open. Any new guest needs a separate decision, original

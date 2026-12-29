@@ -32,6 +32,13 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+For R05 and R06, the [earlier comparison](RESTART-RECONCILIATION-2026-12-28.md)
+retains the extended deadline and failed current-limit attempts. The
+[optimized offline pair](RESTART-BUDGET-2026-12-28.md) confirmed initial
+mapping order, reverse stacking and both properties after F9 within
+1,500 ticks, followed by normal Quit. This covers two personal Slate
+terminals on one root. Other topologies and layers remain separate.
+
 The frozen manager dispatches accepted requests through
 [`EWMHActivateWindowFunc`](../../fvwm/ewmh_events.c).
 [ConfigFvwmDefaults](../../fvwm/ConfigFvwmDefaults) defines it.

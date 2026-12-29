@@ -96,6 +96,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed fullscreen selection.**
+Cam selected W08 and W03 for Desktop #16, #18, #52 and Aether #246.
+Codex leads codex/18-fullscreen from both public main branches. Check
+valid fullscreen monitor selection, invalid index handling with an
+ordering witness, fullscreen geometry and exit restoration on the
+separate XCB terminal. Require host controls, live X, package and fit
+checks and independent source and frozen media review before one
+offline install and cold session in the exclusive slot with NewLang
+parked. Verify both terminals, normal Quit, live serial and exports.
+No retry. Keep one CPU, 512 MiB, no NIC, 1500/180 seconds, supervisor
+limits, stock and network trial unchanged. Lead owns /private/tmp/full18
+up to 4 GiB through review. Retain compact evidence and prior trials.
+
 **Installed work areas.**
 Cam selected R11, W06 and W07 for Desktop #16, #18, #52 and Aether #246.
 Codex leads codex/18-workareas from both public main branches. Use a

@@ -97,7 +97,8 @@ fixed checksum-verified SDKs; configure/build never performs that fetch.
 `-Dtext-graphemes=enabled` enables whole-grapheme editing in native Form's
 UTF-8 locale profile. The default is `disabled`; other encodings retain their
 existing input path. This profile requires libgrapheme **3.0.0**, pinned to
-Unicode 17.0.0. It adds no GUI toolkit. Only Form links this dependency; the
+Unicode 17.0.0. It adds no GUI toolkit. Form links this dependency. Script also
+links it when the optional Script text shaping feature below is enabled. The
 core, Buttons and other modules retain their existing linkage.
 
 Install the exact target development library and expose its `libgrapheme.pc`
@@ -122,6 +123,15 @@ runtime libraries. To use the shaped layout in eligible Input fields, also set
 `-Dtext-graphemes=enabled` and install its exact libgrapheme dependency as
 described above. See `FvwmForm(1)` for the font and locale requirements,
 keyboard behavior, fallback and current scope.
+
+### Optional Script text shaping
+
+`-Dscript-shaping=true` enables the optional PangoXft text path for eligible
+FvwmScript TextField widgets. The option is disabled by default and is
+independent of Form shaping. It requires `-Dtext-graphemes=enabled`, the
+exact libgrapheme version described above, and the Pango development and
+runtime libraries exposing `pangoxft` and `pangoft2` to pkg-config. See
+`FvwmScript(1)` for the eligible fields, keyboard behavior and fallback.
 
 ### Optional session bus services and accessibility
 

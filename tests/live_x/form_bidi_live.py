@@ -35,7 +35,8 @@ def run(args):
         source_sha256={name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
             for name in ('tests/live_x/form_bidi_live.py',
                 'modules/FvwmForm/FvwmForm.c', 'modules/FvwmForm/ReadXServer.c',
-                'modules/FvwmForm/form_shaping.c', 'libs/shaped_run.c')},
+                'modules/FvwmForm/form_shaping.c', 'libs/shaped_run.c',
+                'libs/shaped_xft.c', 'libs/shaped_xft.h')},
         operations=[], samples=[], captures=[],
         limits=dict(keys=512, width=1200, height=900,
                     installed_or_physical_qualified=False))

@@ -3447,6 +3447,29 @@ script_widget_math_test = executable(
 test('script-widget-math', script_widget_math_test)
 
 if linux_live_x
+    script_text_profiles = {'legacy': []}
+    if script_shaping
+        script_text_profiles = {
+            'shaped': ['--shaping'],
+            'fallback': ['--font', 'fixed'],
+        }
+    endif
+    foreach profile, options : script_text_profiles
+        test(
+            'script-text-' + profile + '-xvfb', py,
+            args: [
+                files('live_x/script_shaping_live.py'),
+                '--fvwm', fvwm3.full_path(),
+                '--mfl', fvwm_mfl.full_path(),
+                '--script', fvwm_script.full_path(),
+                '--artifacts-dir', meson.current_build_dir() /
+                    'live-x-artifacts' / ('script-text-' + profile),
+            ] + options,
+            depends: [fvwm3, fvwm_mfl, fvwm_script],
+            suite: 'live-x',
+            timeout: 90, is_parallel: false,
+        )
+    endforeach
     test(
         'script-text-list-xvfb', py,
         args: [

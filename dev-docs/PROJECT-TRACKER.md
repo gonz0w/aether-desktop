@@ -96,6 +96,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed work areas.**
+Cam selected R11, W06 and W07 for Desktop #16, #18, #52 and Aether #246.
+Codex leads codex/18-workareas from both public main branches. Use a
+separate XCB terminal diagnostic for temporary stickiness, legacy and
+partial edge reservations, precedence, fallback and full restoration.
+Require focused host controls, package and fit checks and independent
+source and frozen media review before one quiet shared-slot offline
+install and cold session. Verify both terminals, normal Quit, original
+live serial shell and both exports. No retry. Preserve one CPU, 512 MiB,
+no NIC, 1500/180 seconds, supervisor limits, stock and the network trial.
+Lead owns /private/tmp/areas18 up to 4 GiB through review. Retain compact
+evidence and preserve prior trials.
+
 **Installed desktop requests.**
 Cam selected one separate R07/R08/R12 diagnostic for Desktop #16, #18, #52
 and Aether #246. Codex leads codex/18-desktop-requests on both public main

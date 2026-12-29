@@ -1,0 +1,202 @@
+{
+  "aether": "23584e02ad05a626bbbcb126726306b4aae9c250",
+  "argv_sha256": "02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5",
+  "cold": {
+    "export": {
+      "before": "305d8d7f94f5b14f240fe3506a65e78e464d24b22b88f66a0a092d7e4a5aa553",
+      "pair": "0bba473c308342088216ba275305b2b50ebc90ca7b3d58e88d2a03a14b590baa",
+      "result": "981959be90606ee8f57e6090ef8379e8ef1df93054e1c0768d5e5e726b921557",
+      "stopped": "6261e397a3bbf2451ce1f20a15d2d0116d8367b07e111e45b71d802f7db58691"
+    },
+    "result": {
+      "final": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        4
+      ],
+      "initial": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        4
+      ],
+      "outcome": "pass",
+      "progress": 255,
+      "raised_for_readback": true,
+      "reason": "none",
+      "restored": true,
+      "seconds": 82.790869959048,
+      "serial": "d7a698e748d8ee12dbbb4d72f8af30d5f42215eccf96922e09372abc7dcfba4c",
+      "sha256": "0a449d9818088279ccf792c6c7c56473c7f0055bf7b147f1d4f769505aa00041",
+      "slots": [
+        5,
+        7
+      ],
+      "stage": "complete"
+    }
+  },
+  "desktop": "0884c8771a6a01c0e9e41a1f684b6b9628dceed5",
+  "engine_sha256": "419173fdff275d5557b7937bd7b0d6332439a162156d176a8bef88d21f2dfba8",
+  "frames": {
+    "baseline": {
+      "png_sha256": "67c9506c5e9cf173822b985e19df2b5f55907494d334828473f747cdc25a4539",
+      "rgb_sha256": "94f354d2c59416a116894e51e63c418de4d04c8b8c5996d3d475ba94917ce3ca"
+    },
+    "desktops": {
+      "png_sha256": "47f5774ea84041d7a0c9f7b7ada2cc96615ecfdaec2ce51c754846ec06c72f8f",
+      "rgb_sha256": "11e35439d5ba7bb0718e289d6a79f7876aeb823d0d4f7df8cb2c8e8008b35b4b"
+    },
+    "menu1": {
+      "png_sha256": "a1e576987329cba0bbf84fcb73c7c879bdf732f45877f8993afa1e3ce052ef69",
+      "rgb_sha256": "a870ac8dc8dbc9f83626d2f5b1b3cd269eccd41a05b99c54ff3c0c87460c2f95"
+    },
+    "returned": {
+      "png_sha256": "ebe10c9c7855c852d60967ff08008c96a4ecc9c8ee927645da72d8f2598aa939",
+      "rgb_sha256": "8100df352a0a6262843a209cb63fd64a4fb698e3b880fad3666802c628931486"
+    },
+    "windows1": {
+      "png_sha256": "09f48b358093a09816c62b2365002af3940fee85825645dd736b40715cc70555",
+      "rgb_sha256": "bffd95cf89268dfaee0fe60869298d98fce77c430dca53c57d703035daed2b13"
+    }
+  },
+  "graphical_owner": "9a0564fb95cb258fe9bd13efed15c9efd52d3a70d81c2744364c7d5b39fade21",
+  "host": {
+    "ac": 62,
+    "controller_sha256": "1f1c4c24e565e4466b6953ade50e9de6cd6d2302abfb069e5799e99dddff28a2",
+    "events": {
+      "acquired": "2026-12-29T13:13:14+00:00",
+      "finished": "2026-12-29T13:26:00+00:00",
+      "launched": "2026-12-29T13:13:29+00:00",
+      "released": "2026-12-29T13:26:01+00:00",
+      "teardown": "2026-12-29T13:26:01+00:00"
+    },
+    "held": 62,
+    "log_sha256": "1e8e75814692f39d1fa3faf23857bed785cbf9102c64fac7627e890798b5aab0",
+    "other_guests": 0,
+    "other_hot": 0,
+    "parked_counts": [
+      3
+    ],
+    "preflight": 3,
+    "sample_errors": 0,
+    "samples": 62,
+    "sleep_assertions": 62,
+    "workers": 0
+  },
+  "inputs": {
+    "cold": "0a449d9818088279ccf792c6c7c56473c7f0055bf7b147f1d4f769505aa00041",
+    "driver": "6e7caf6b7dca796b0eb216f2e8eb52e0cd52fbc954f92716ea5ac9ab10513dcc",
+    "focus": "c578eba9ef48fc24fd930002bf3a824e5fb112f6be95dac398afbe0c18948a01",
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "profile": {
+      "aether-decorations.fvwm": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+      "aether-slate-manager.argv": "77b3385079ceec9a9e2b2e9562597bbc62fcaf11f3694f258d5578f26fde1bfd",
+      "slate-manifest.json": "04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98"
+    },
+    "roles": [
+      "seed",
+      "cold"
+    ],
+    "seed": "535bd9ce4340f2df430efd4ed237db17ed246ad6acbb2ecad83af03d3e242d9b",
+    "transport": "12484f5718b648d1d48b49b0ae5f58b2b33e5fe871e53160110687f53ea6e65c"
+  },
+  "installed": {
+    "display": {
+      "bytes": 5824,
+      "sha256": "e1f8c6dfaeaa0cb00c3d930635219e9edfcb97224563c8634bba2bd7ee485e87"
+    },
+    "goclient": {
+      "bytes": 45555,
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150"
+    },
+    "manager": {
+      "bytes": 3771832,
+      "sha256": "6fab7ba189956e51d501228fdb8641e699e593ccfe412a0b6dd0bd74f9f644a2"
+    },
+    "module": {
+      "bytes": 328672,
+      "sha256": "5f05d23dcea1dbdffb47e49490feb58a6126e0c0026f9ebd42131a50d04889ef"
+    },
+    "terminal": {
+      "bytes": 161936,
+      "sha256": "17cbac83b7250c3fa259cf5cb4ebc86ee325ae244af5574af68fc6d6a96e3954"
+    },
+    "xserver": {
+      "bytes": 1361552,
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+    }
+  },
+  "observations": [
+    "NATIVE MEMORY admitted slot=0 generation=1 used=1342 remaining=15042",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=323 remaining=317",
+    "BEGIN 13",
+    "NATIVE MEMORY admitted slot=1 generation=1 used=1001 remaining=37111",
+    "NATIVE MEMORY admitted slot=8 generation=1 used=18 remaining=37093",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=383 remaining=36710",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=94 remaining=36264",
+    "NATIVE MEMORY admitted slot=4 generation=1 used=58 remaining=36203",
+    "NATIVE MEMORY admitted slot=5 generation=1 used=65 remaining=36138",
+    "NATIVE MEMORY admitted slot=7 generation=1 used=65 remaining=36072",
+    "NATIVE terminal slot=4 generation=1 kind=1 detail=0",
+    "NATIVE MEMORY admitted slot=2 generation=1 used=323 remaining=317",
+    "NATIVE MEMORY admitted slot=3 generation=1 used=323 remaining=317",
+    "NATIVE PTY startup slot=7 bytes=0",
+    "NATIVE PTY startup slot=5 bytes=0",
+    "NATIVE PTY startup slot=7 bytes=7",
+    "NATIVE PTY startup slot=7 bytes=12",
+    "NATIVE PTY startup slot=5 bytes=7",
+    "NATIVE PTY startup slot=5 bytes=12",
+    "NATIVE terminal slot=1 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=4 generation=1 phase=7 selected=6 pages=38112 reclaimed=1",
+    "NATIVE terminal slot=5 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=5 generation=1 phase=7 selected=6 pages=38112 reclaimed=2",
+    "NATIVE terminal slot=7 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=7 generation=1 phase=7 selected=6 pages=38112 reclaimed=3",
+    "NATIVE CLEANUP v=1 slot=1 generation=1 phase=7 selected=6 pages=38112 reclaimed=4",
+    "NATIVE terminal slot=2 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=2 generation=1 phase=7 selected=6 pages=38112 reclaimed=5",
+    "NATIVE terminal slot=8 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=8 generation=1 phase=7 selected=6 pages=38112 reclaimed=6",
+    "NATIVE terminal slot=3 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=3 generation=1 phase=7 selected=6 pages=38112 reclaimed=7",
+    "NATIVE terminal slot=2 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=2 generation=1 phase=7 selected=10 pages=640 reclaimed=1",
+    "NATIVE terminal slot=3 generation=1 kind=3 detail=143",
+    "NATIVE CLEANUP v=1 slot=3 generation=1 phase=7 selected=10 pages=640 reclaimed=2",
+    "BACK 0 13 harbor",
+    "LIVE harbor 13",
+    "NATIVE terminal slot=1 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=1 generation=1 phase=7 selected=10 pages=640 reclaimed=3",
+    "NATIVE terminal slot=0 generation=1 kind=1 detail=0",
+    "NATIVE CLEANUP v=1 slot=0 generation=1 phase=7 selected=10 pages=16384 reclaimed=4",
+    "AETHER DEVELOPMENT OWNER v=1 requests=1433 descendants=2 root_status=0 pipe_cleanup=0 mode_cleanup=0",
+    "NATIVE init halted ticks=7820 idle=361 reclaimed=4",
+    "AETHER NATIVE BLOCK PASS"
+  ],
+  "pair_sha256": "0bba473c308342088216ba275305b2b50ebc90ca7b3d58e88d2a03a14b590baa",
+  "receipt_sha256": "6d6034378d3feb23ca08e9afdef87df67d59573d8de30939bbcb088957f0777e",
+  "seed": {
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "0bba473c308342088216ba275305b2b50ebc90ca7b3d58e88d2a03a14b590baa",
+      "result": "2b69eb0e7be5e6538299bd823b16af089ded23ee87209ab6526fc1a9d2c4c917",
+      "stopped": "305d8d7f94f5b14f240fe3506a65e78e464d24b22b88f66a0a092d7e4a5aa553"
+    },
+    "result": {
+      "elapsed_monotonic_ns": 663055798875,
+      "elapsed_wall_ns": 663063312000,
+      "finished_unix_ns": 1798550675078913000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "27f12404759fab384c107425c9be905808419c9f72e6eafa0d00a38fa39c7939",
+      "sha256": "535bd9ce4340f2df430efd4ed237db17ed246ad6acbb2ecad83af03d3e242d9b"
+    }
+  },
+  "serial_owner": "b6cec1081b0a8c7f528a07fa6695700ca725b94d3b71a0e6a5216875ceaec449",
+  "snapshot_sha256": "6a49e4b4cb63f1d3b1daee80a8ce921280b9963c1d84ed617ef575be897dad79"
+}

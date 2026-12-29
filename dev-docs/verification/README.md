@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Desktop requests](XCB-DESKTOPS-2026-12-28.md) covers count growth, current and occupied shrink refusals and restoration.
 - [Restart under the original deadline](RESTART-BUDGET-2026-12-28.md) records the paired offline pass, both window orders and normal Quit.
 - [Restart reconciliation](RESTART-RECONCILIATION-2026-12-28.md) distinguishes overlapping installations, marker versions and serial failure recovery.
 - [Restart shared-slot comparison](RESTART-EXCLUSIVE-2026-12-28.md) records the same binaries reaching the final Read, the deadline and concurrent VMs.

@@ -32,6 +32,18 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+#### Installed desktop requests
+
+The [December 29 two-terminal run](XCB-DESKTOPS-2026-12-28.md)
+extended R07, R08 and R12. The count grew from one to two and the
+current desktop changed from zero to one. The count stayed at two
+after requests to remove the current desktop and, separately, a
+desktop occupied by the peer. Each check used a later state change
+to confirm request ordering. Once empty and inactive, desktop one
+could be removed. Both clients and the current desktop ended on zero.
+Array lengths returned to two viewport and four work-area elements.
+This fixture leaves reserved edges and broader topologies open.
+
 #### Installed Restart ownership and order
 
 The table above describes the earlier snapshots. The retained `f0157806` pair

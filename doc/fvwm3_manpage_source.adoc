@@ -942,10 +942,10 @@ AddToFunc UrgencyDoneFunc
 
 == EXTENDED WINDOW MANAGER HINTS
 
-Fvwm attempts to respect the extended window manager hints (ewmh or EWMH
-for short) specification:
-https://specifications.freedesktop.org/wm-spec/wm-spec-1.3.html and
-some extensions of this specification.
+FVWM implements selected features of the Extended Window Manager Hints
+(https://specifications.freedesktop.org/wm/1.5/[EWMH 1.5]) specification.
+It also follows selected client conventions from the
+https://xorg.freedesktop.org/archive/current/doc/xorg-docs/icccm/icccm.html[ICCCM 2.0].
 
 This support is configurable with styles and commands. These styles and
 commands have EWMH as the prefix (so you can find them easily in this
@@ -961,6 +961,9 @@ profiles. With iconv support, when a client deletes `_NET_WM_NAME`, FVWM
 uses its `WM_NAME` as the window title. When a client deletes
 `_NET_WM_ICON_NAME`, FVWM uses the current `WM_ICON_NAME` as the icon name
 if present. Otherwise, the icon name follows the window title.
+
+FVWM does not advertise `_NET_REQUEST_FRAME_EXTENTS`, `_NET_WM_USER_TIME`,
+`_NET_WM_USER_TIME_WINDOW`, `_NET_WM_PING`, or `_NET_WM_SYNC_REQUEST`.
 
 Client EWMH properties must have the declared type and format. Text properties
 are limited to 64 KiB, ordinary atom/cardinal lists to 16 KiB, and icon data to
@@ -981,6 +984,14 @@ retain empty arguments and ignore one trailing property terminator. Session
 identifiers and roles require nonempty STRING values; client leaders require
 exactly one WINDOW value. Legacy one- and three-field WM_STATE records remain
 accepted alongside standard two-field records when their type and format match.
+For managed clients, FVWM publishes `WM_STATE` as `NormalState` or
+`IconicState`. When a client withdraws, FVWM sets `WithdrawnState` as it
+releases the client.
+
+Clients can advertise `WM_TAKE_FOCUS` in `WM_PROTOCOLS`. When the focus
+policy permits a program focus offer, FVWM sends a `WM_TAKE_FOCUS` message
+with the current X event time. A client that takes focus itself can use
+that timestamp in its focus request.
 
 
 There is a new Context 'D' for the *Key*, *PointerKey*, *Mouse*

@@ -6,9 +6,87 @@ levels and parent IDs. This index updates evidence by owner. Each result applies
 to its recorded profile. The sections below retain earlier observations
 even where a later decision changed the behavior.
 
+## December 29 component disposition
+
+The [release contracts](../decisions/RELEASE-CONTRACTS-2026-10-26.json)
+define completion. This reconciliation includes Desktop through #694
+(`3cca82a5f`). It supersedes the interim keep-open recommendations.
+The [platform decision](../decisions/AETHER-DESKTOP-2026-12-18.md)
+selects x86_64 Aether for production. Linux X servers exercise additional
+cases. Each linked report identifies its own build and fixture.
+
+### Acceptance by issue
+
+For **#16**, criteria 1 and 2 retain the original clause, obligation and
+parent of every ID. #18 owns R and W, #22 owns S. The [related R1
+contracts](#related-r1-contracts) assign RandR, startup, notifications
+and embedding to their existing owners. For criteria 3 and 4 the table
+below and its linked observations complete the register. Twenty root
+and window rows and fifteen selection rows have scoped evidence. Four
+optional window rows and one conditional selection row are excluded
+with reasons. No whole-standard claim follows.
+
+For **#18**, the five criteria resolve as follows.
+
+1. The 24 frozen rows include partial struts and fullscreen monitor
+   selection. The four excluded rows remain outside R1.
+2. The [family map](#advertised-families) and row evidence retain fixes
+   including initial empty publication, independent visibility bits and
+   Restart order. No unresolved implementation failure emerged from
+   this reconciliation.
+3. Independent clients read typed properties, compare server state and
+   observe request effects, invalid inputs and client loss. Counts alone
+   cannot establish behavior.
+4. Installed Aether diagnostics cover selected cases across all twenty
+   adopted rows. Translated geometry uses X pixels. Later state changes
+   establish processing order for the desktop and fullscreen cases.
+   The additional Linux cases and pending release checks stay distinct.
+5. The table records the disposition of each row. The
+   [fvwm3 manual](../../doc/fvwm3_manpage_source.adoc) now identifies
+   both adopted revisions, unadvertised hints, focus offers and WM_STATE.
+   The combined man page rendered with Asciidoctor 2.0.23 and mandoc.
+   Installed help remains with #43.
+
+### Final row register
+
+| IDs | Independent result or reason for exclusion |
+| --- | --- |
+| R01, R02 | [Inventory](#earlier-independent-checks) and [family observations](#advertised-families) cover the two Linux profiles. [Installed XCB](XCB-16-2026-12-27.md) sampled five atoms. Exact shipped inventory remains a release check. |
+| R03, R04 | [Installed Restart](#installed-restart-ownership-and-order) checked the child, self-reference, name and destruction of the old check window. [Foreign ownership](#restart-order-and-ownership) was exercised separately. |
+| R05, R06 | [Restart](#installed-restart-ownership-and-order) retained initial map order while the frame tree showed reverse stacking. [Additional clients](#earlier-independent-checks) cover removal and transients. |
+| R07, R08, R12 | [Desktop requests](XCB-DESKTOPS-2026-12-28.md) grew the count, switched desktops, refused current and occupied removal and accepted empty removal. [Application requests](#listed-desktops-under-18) require a listed desktop. |
+| R09, R10 | [Publication repair](VERIFICATION-2026-10-21-DESKTOP-PUBLICATION.md) and [installed geometry](XCB-GEOMETRY-2026-12-28.md) cover startup and per-desktop viewport and work rectangles. |
+| R11, W06, W07 | [Installed reservations](XCB-WORKAREAS-2026-12-29.md) showed partial precedence, updates, fallback and removal. [Partial struts](EWMH-PARTIAL-2026-12-27.md) adds malformed input and output changes. |
+| W01 | [Translated client and frame coordinates](XCB-GEOMETRY-2026-12-28.md) agreed with all four extents. |
+| W02, W05, W09, W10 | Unselected and absent from the [tested inventory](#earlier-independent-checks). Frame estimates, user time including the alternate window, ping and sync requests receive no implementation credit. |
+| W03, W08 | [Request validation](#shared-request-checkpoint-through-655) and [multiple outputs](EWMH-FULLSCREEN-2026-12-27.md) cover invalid and stale targets, spans and loss. [Installed fullscreen](XCB-FULLSCREEN-2026-12-29.md) restored geometry. Unchanged indices alone cannot distinguish refusal from normalization. |
+| W04 | [Configured activation](XCB-DEFAULTS-2026-12-28.md) rejected an older application request and accepted the pager and legacy zero-time requests. |
+| W11, W12 | [Installed lifecycle](XCB-LIFECYCLE-2026-12-29.md) verified the timestamp comparison and iconify/remap transitions. [Other input models and withdrawal](EWMH-FULLSCREEN-2026-12-27.md) have separate Linux evidence. |
+| S01, S02, S03, S04, S05, S06 | [Manager peers](#desktop-22) observed ownership, replacement and ordered conversion replies including failed pairs. |
+| S07, S08, S09, S10, S11 | [Script peers](#desktop-22) checked PRIMARY and bounded transfers. |
+| S12, S13, S14 | [Form peers](#desktop-22) exercised direct and incremental receipt, cancellation and silence. |
+| S15 | Conditional clipboard persistence handoff excluded because R1 adopts no such manager role. History and protection remain with #62 and #74. |
+| S16 | [File helper](#desktop-22) covered XDND endpoints 3 and 5 for the opt-in role. |
+
+### Shared release checkpoint
+
+At the integrated installed candidate, #52 and #79 with #5 must pin the
+actual manager, X.Org, configuration and installed consumers. Compare
+the complete ATOM/32 supported set against that build's selected
+features. Reconcile each difference with the family map. Exercise
+affected request, focus, withdrawal, destruction and selection paths
+together on the shipped profile. Keep installed topology with #19 and
+physical output changes with #222. Record failures against the affected
+owner before release. No diagnostic result qualifies stock, timing or
+physical hardware. These gates remain pending. There is no separate
+R01 guest in this reconciliation.
+
 ## Desktop #18
 
 ### Installed Aether observations
+
+The first table records the initial fixtures. The dated extensions below
+add cases to those results.
 
 The [XCB diagnostic](XCB-16-2026-12-27.md) checked both terminals
 on the frozen offline package with a separate diagnostic terminal.
@@ -148,7 +226,7 @@ This is the R1 disposition of the 24 root and window rows for Linux
 testing. The [register](STANDARDS-2026-10-21-PROTOCOL-REQUIREMENTS.md)
 owns the clauses and obligation levels. The four unselected rows in
 the table above remain unadvertised. The other 20 have scoped evidence.
-Do not close #18 or #16 on that basis. The [installed observations](#installed-aether-observations)
+See the [final register](#final-row-register) for the combined disposition. The [installed observations](#installed-aether-observations)
 cover a subset on x86_64 Aether under #52. Physical output checks
 under #222 remain open. The earlier [Slate pair](SLATE-RESTORE-2026-12-27.md)
 predates these changes.

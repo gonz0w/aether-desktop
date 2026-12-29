@@ -468,17 +468,39 @@ The size is made to be at least 30x30
 +
 *MinValue*: position of the end of the selection.
 +
-*MaxValue*: first visible character of the title
+*MaxValue*: in the existing text path, the first visible character of the title.
+In a shaped field, changing MaxValue requests a starting character.
+The field then scrolls in pixels to keep the caret visible. GetMaxValue
+still returns a character index.
 +
 The height property is ignored, the width is made to be at least 40
 pixels wider than the initial contents.
 +
 Text positions count characters from zero. Positions outside the text are
-adjusted to the nearest endpoint, and the first visible character cannot
-follow the insert point. An incomplete final multibyte character stays
+adjusted to the nearest endpoint, and MaxValue cannot follow the insert point.
+An incomplete final multibyte character stays
 within the available bytes. If an edit cannot be allocated or its result
 cannot be represented by the widget's integer indices, the text stays
 unchanged.
++
+An optional build with `-Dscript-shaping=true` and
+`-Dtext-graphemes=enabled` uses PangoXft for eligible TextField widgets.
+Both build options are disabled by default. The shaped path requires a UTF-8
+locale, an unrotated, unshadowed Xft font with a scaled size of 8 to 48
+pixels, and an opaque foreground. Fields must be at least 11 pixels wide
+and 8 pixels high, with neither dimension above 4096 pixels.
+Text must be valid UTF-8, no more than
+8192 bytes and no wider than 32767 pixels. Other cases retain the existing
+text path.
++
+In a shaped field, Left and Right move the caret visually through
+mixed-direction text. Click the displayed text to position the caret. The
+field scrolls horizontally to keep the caret visible. Backspace and Delete
+remove whole grapheme clusters. Delete works forward with KeyboardFocus
+and backward otherwise. Mouse selection retains the selected text's
+original byte order. With KeyboardFocus enabled, Home and End move to the
+beginning and end of the stored text. The optional path does not change input
+method or preedit handling.
 +
 Selecting text publishes an immutable PRIMARY snapshot after the X server
 confirms ownership. Later edits and root cut-buffer updates do not change that

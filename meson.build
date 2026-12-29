@@ -362,6 +362,11 @@ text_graphemes = dependency(
     required: get_option('text-graphemes'),
 )
 conf.set10('HAVE_TEXT_GRAPHEMES', text_graphemes.found())
+script_shaping = get_option('script-shaping')
+if script_shaping and not get_option('text-graphemes').enabled()
+    error('Script shaping requires -Dtext-graphemes=enabled.')
+endif
+conf.set10('HAVE_SCRIPT_SHAPING', script_shaping)
 
 iconv_warning = false
 
@@ -875,6 +880,7 @@ summary(
 featurevals = {
     'BiDi': fribidi.found() ? fribidi : false,
     'Form shaping': form_shaping,
+    'Script shaping': script_shaping,
     'Grapheme editing': text_graphemes.found() ? text_graphemes : false,
     'FreeType': freetype.found() ? freetype : false,
     'Go Modules': true,

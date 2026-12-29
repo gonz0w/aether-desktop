@@ -96,6 +96,44 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#54 · Optional Script TextField.** Cam approved extending the Form
+pilot to FvwmScript. Codex leads codex/54-script-text from b88691786.
+Users of eligible UTF-8 Xft fields should be able to see and click the
+same caret, move through mixed direction text, select logical bytes
+and delete complete graphemes in a scrolled field. Use the shared layout
+behind a separate disabled script-shaping option with libgrapheme.
+Preserve default behavior, legacy fallback, script indices, selection
+ownership and callbacks. No new provider, stock, network or OS changes.
+Review enabled and disabled builds, focused interaction and fallback
+cases together, follow rendered help and require independent final
+review. Batch live X and visual acceptance at the shared text checkpoint
+if unavailable here. Keep installed input and accessibility with Aether
+#554 and #568. Lead owns builddir/script54 and /private/tmp/script54
+up to 2 GiB through review and evidence export. Retain failures and
+stop after two diagnosed corrections per check or unexplained recurrence.
+
+**Script source checkpoint.** The new [TextField path](../modules/FvwmScript/Widgets/script_shaping.c)
+and Form share [Xft setup and caret movement](../libs/shaped_xft.c).
+Both renderer options default off. The Script text unit test passed on
+the Mac. Clang cross-compiled affected x86_64 Linux objects with Debian
+12 headers, retained libgrapheme 3.0.0 headers and the slate-linux
+configuration with explicit feature flags. Removing an extra include
+directory fixed a harness collision between Strings.h and strings.h.
+With both options off, the TextField and form_shaping objects matched
+b88691786 byte for byte at -O1. Meson 1.9.1 checked the module build
+graphs with stand-in dependency metadata for off, Form, Script and
+both, plus refusal without segmentation. This checks link arguments
+only. The Script manual rendered with Asciidoctor and mandoc.
+
+At the next shared #54 Linux checkpoint link both profiles with real
+dependencies. Run [the Script fixture](../tests/live_x/script_shaping_live.py)
+through script-text-legacy-xvfb, script-text-shaped-xvfb and
+script-text-fallback-xvfb with the existing Script text/list and Form
+bidi and viewport cases. Inspect the captures against the manual at
+ordinary and enlarged sizes. Full linking, X interaction, visual review
+and installed acceptance remain pending. No VM launched while another
+project owned the exclusive slot.
+
 **December 29 · Protocol reconciliation through #694.**
 Cam requested issue closure against the frozen criteria and batched
 remaining checks. Codex leads #16 and #18 on codex/r1-protocol-closure.

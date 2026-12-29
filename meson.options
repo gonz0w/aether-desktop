@@ -5,6 +5,12 @@ option(
     description: 'Shape Form viewport labels and button captions with PangoXft',
 )
 option(
+    'script-shaping',
+    type: 'boolean',
+    value: false,
+    description: 'Shape FvwmScript TextField controls with PangoXft and libgrapheme',
+)
+option(
     'text-graphemes',
     type: 'feature',
     value: 'disabled',

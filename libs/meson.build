@@ -145,6 +145,14 @@ if layout_eval_enabled
     )
 endif
 
+# Only opted-in module targets compile and link the shared Xft adapter.
+if form_shaping or script_shaping
+    shaped_xft_dep = declare_dependency(
+        sources: files('shaped_run.c', 'shaped_xft.c'),
+        dependencies: [dependency('pangoxft'), dependency('pangoft2')],
+    )
+endif
+
 # Keep optional segmentation out of libfvwm3 and unrelated module linkage.
 text_grapheme_library = static_library(
     'text-grapheme', 'text_grapheme.c',

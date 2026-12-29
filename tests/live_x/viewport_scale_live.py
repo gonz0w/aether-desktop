@@ -565,6 +565,7 @@ def run(args, profile, destination):
                          f'ButtonFont "xft:DejaVu Sans:pixelsize={size}"']
                 if args.shaping:
                     for name in ('libs/shaped_run.c', 'libs/shaped_run.h',
+                                 'libs/shaped_xft.c', 'libs/shaped_xft.h',
                                  'modules/FvwmForm/form_shaping.c',
                                  'modules/FvwmForm/form_shaping.h'):
                         evidence['source_sha256'][name] = hashlib.sha256(

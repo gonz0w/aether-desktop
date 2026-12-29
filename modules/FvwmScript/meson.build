@@ -23,11 +23,17 @@ libwidget_sources = [
     'Widgets/Widget.c',
 ]
 
+script_widget_deps = all_compile_deps
+if script_shaping
+    libwidget_sources += ['Widgets/script_shaping.c']
+    script_widget_deps += [shaped_xft_dep, text_grapheme_dep]
+endif
+
 # Todo: could/should this be a shared library?
 libWidgets = static_library(
     'Widgets',
     sources: libwidget_sources,
-    dependencies: all_compile_deps,
+    dependencies: script_widget_deps,
     include_directories: includedirs,
     install_dir: get_option('libdir'),
     link_with: libfvwm3,

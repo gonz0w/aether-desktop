@@ -210,6 +210,16 @@ struct XObj
   int value;                    /* Current value */
   int value2;                   /* Min value */
   int value3;                   /* Max value */
+#if HAVE_SCRIPT_SHAPING
+  /* Layouts are dispatch-local. Retain only validated viewport and affinity. */
+  struct {
+    int scroll, index, trailing, scalar, width, maximum;
+    unsigned int generation, scale;
+    unsigned long hash;
+    uint64_t revision;
+    bool painted, affinity;
+  } text_shaping;
+#endif
   int flags[5];
   void (*InitObj) (struct XObj *xobj);  /* Object Initializer */
   void (*DestroyObj) (struct XObj *xobj);       /* Object Destructor */

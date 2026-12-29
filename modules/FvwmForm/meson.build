@@ -34,8 +34,7 @@ form_dependencies = all_compile_deps + localized_text_runtime_deps + [
     module_accessibility_dep, text_grapheme_dep, summary_depvals['libevent'],
 ]
 if form_shaping
-    form_dependencies += [dependency('pangoxft'), dependency('pangoft2')]
-    fvwmform_sources += ['../../libs/shaped_run.c']
+    form_dependencies += [shaped_xft_dep]
 endif
 
 fvwm_form = executable(

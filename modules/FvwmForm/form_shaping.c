@@ -6,66 +6,22 @@
 
 #if HAVE_FORM_SHAPING
 #include <limits.h>
-#include <pango/pangofc-fontmap.h>
 
-#include "libs/FlocaleCharset.h"
 #include "libs/PictureBase.h"
 #include "libs/flocale_font_types.h"
-/* Pango sets the same Xft compatibility guard with an empty value. */
-#undef _XFT_NO_COMPAT_
-#include "libs/shaped_run.h"
+#include "libs/shaped_xft.h"
 #include "libs/title_icon_run.h"
-#include "libs/text_grapheme.h"
 #include "FvwmForm.h"
 #include "form_input.h"
 
 static struct shaped_run *form_shaping_new(Display *display,
 	FlocaleFont *font, FlocaleWinString *text)
 {
-	PangoFontMap *map;
-	PangoContext *context;
-	PangoFontDescription *description;
-	struct shaped_run *run;
-	FcMatrix *matrix;
-	double pixel_size;
-
-	if (!display || !font || !text || !text->str || text->len < 0 ||
-	    text->len > SHAPED_RUN_LIMIT || !font->fftf.fftfont[0] ||
-	    font->shadow_size || text->flags.text_rotation ||
-	    !FLC_ENCODING_TYPE_IS_UTF_8(FlocaleCharsetGetLocaleCharset()) ||
-	    (font->str_fc && !FLC_ENCODING_TYPE_IS_UTF_8(font->str_fc)) ||
+	if (!text || text->len < 0 || text->flags.text_rotation ||
 	    (text->flags.has_colorset && (!text->colorset ||
-		text->colorset->fg_alpha_percent != 100)) ||
-	    !shaped_run_valid((const unsigned char *)text->str, text->len))
+		text->colorset->fg_alpha_percent != 100)))
 		return NULL;
-	if (FcPatternGetMatrix(font->fftf.fftfont[0]->pattern, FC_MATRIX, 0,
-		&matrix) == FcResultMatch &&
-	    (matrix->xx != 1 || matrix->xy != 0 ||
-		matrix->yx != 0 || matrix->yy != 1))
-		return NULL;
-	if (FcPatternGetDouble(font->fftf.fftfont[0]->pattern, FC_PIXEL_SIZE, 0,
-		&pixel_size) != FcResultMatch ||
-	    !(pixel_size >= 8 && pixel_size <= 48))
-		return NULL;
-	description = pango_fc_font_description_from_pattern(
-		font->fftf.fftfont[0]->pattern, TRUE);
-	map = pango_xft_get_font_map(display, DefaultScreen(display));
-	if (!description || !map)
-	{
-		if (description)
-			pango_font_description_free(description);
-		return NULL;
-	}
-	/* The resolved pixel size already contains Form's monitor scale. */
-	pango_font_description_set_absolute_size(description,
-		pixel_size * PANGO_SCALE);
-	context = pango_font_map_create_context(map);
-	run = context ? shaped_run_new_description(context, description,
-		(const unsigned char *)text->str, text->len) : NULL;
-	if (context)
-		g_object_unref(context);
-	pango_font_description_free(description);
-	return run;
+	return shaped_run_new_xft(display, font, text->str, text->len);
 }
 
 static Bool form_shaping_color(Display *display, FlocaleWinString *text,
@@ -187,51 +143,12 @@ static unsigned long form_shaping_input_hash(Item *item)
 	return hash;
 }
 
-static Bool form_shaping_input_boundary(Item *item, struct shaped_run *run,
-	size_t byte, int *scalar)
+static int form_shaping_index(Item *item, int scalar)
 {
-	text_grapheme_positions positions;
-
-	*scalar = 0;
-	if (!shaped_run_boundary(run, byte))
-		return False;
-	*scalar = (int)g_utf8_pointer_to_offset(item->input.value,
-		item->input.value + byte);
-	return text_grapheme_locate(item->input.value, item->input.size,
-		*scalar, &positions) == TEXT_GRAPHEME_OK &&
-		positions.floor.byte == byte && positions.ceiling.byte == byte;
-}
-
-static Bool form_shaping_input_position(Item *item, struct shaped_run *run,
-	int scalar, struct shaped_position *position)
-{
-	text_grapheme_positions positions;
-	size_t byte;
-
-	if (scalar < 0 || scalar > item->input.n ||
-	    text_grapheme_locate(item->input.value, item->input.size,
-		scalar, &positions) != TEXT_GRAPHEME_OK)
-		return False;
-	/* Assistive clients may place an interior scalar caret. Paint its strong
-	 * leading edge without changing the public scalar until a native action. */
-	byte = positions.floor.byte;
-	if (!shaped_run_position(run, byte, position))
-		return False;
-	if (positions.floor.scalar == (size_t)scalar &&
-	    item->input.shaping_affinity && item->input.shaping_scalar == scalar &&
-	    item->input.shaping_hash == form_shaping_input_hash(item))
-	{
-		struct shaped_position retained = *position;
-		PangoRectangle strong, weak;
-		int line, line_x;
-
-		retained.byte_index = item->input.shaping_index;
-		retained.trailing_chars = item->input.shaping_trailing;
-		if (shaped_run_cursor(run, retained, &strong, &weak, &line,
-			&line_x))
-			*position = retained;
-	}
-	return True;
+	return item->input.shaping_affinity &&
+		item->input.shaping_scalar == scalar &&
+		item->input.shaping_hash == form_shaping_input_hash(item) ?
+		item->input.shaping_index : -1;
 }
 
 static void form_shaping_input_remember(Item *item,
@@ -265,7 +182,8 @@ Bool form_shaping_input_draw(Item *item, XRectangle clip, Bool caret)
 	if (!clip.width || !clip.height ||
 	    !form_caret_geometry(0, item->header.size_x, item->header.size_y,
 		BOX_SPC, CF.ui_metrics.stroke, &rectangle) ||
-	    !form_shaping_input_position(item, run, scalar, &position) ||
+	    !shaped_xft_position(run, scalar, form_shaping_index(item, scalar),
+		item->input.shaping_trailing, &position) ||
 	    !shaped_run_cursor(run, position, &strong, &weak, &line, &line_x) ||
 	    !form_shaping_color(dpy, &text, &foreground))
 		goto done;
@@ -340,7 +258,7 @@ Bool form_shaping_input_click(Item *item, int x)
 		x = width;
 	pango_layout_get_pixel_size(shaped_run_layout(run), NULL, &height);
 	if (!shaped_run_hit(run, x, height / 2, &position) ||
-	    !form_shaping_input_boundary(item, run, position.byte_offset, &scalar))
+	    !shaped_xft_boundary(run, position.byte_offset, &scalar))
 		goto done;
 	form_shaping_input_remember(item, position, scalar);
 	CF.rel_cursor = CF.abs_cursor = scalar;
@@ -355,8 +273,7 @@ Bool form_shaping_input_move(Item *item, int direction)
 {
 	FlocaleWinString text;
 	struct shaped_run *run;
-	struct shaped_position position, next;
-	text_grapheme_positions boundaries;
+	struct shaped_position next;
 	int width, scalar;
 	Bool result = False;
 
@@ -368,40 +285,14 @@ Bool form_shaping_input_move(Item *item, int direction)
 	run = form_shaping_input_new(item, &text, &width);
 	if (!run)
 		return False;
-	if (CF.rel_cursor < 0 ||
-	    text_grapheme_locate(item->input.value, item->input.size,
-		CF.rel_cursor, &boundaries) != TEXT_GRAPHEME_OK)
+	scalar = CF.rel_cursor;
+	if (!shaped_xft_move(run, direction, form_shaping_index(item, scalar),
+	    item->input.shaping_trailing, &scalar, &next))
 		goto done;
-	/* Keep the existing first move out of an assistive interior caret. */
-	if (boundaries.floor.scalar != boundaries.ceiling.scalar)
+	if (next.edge)
 	{
-		scalar = direction < 0 ? boundaries.floor.scalar :
-			boundaries.ceiling.scalar;
-		if (!form_shaping_input_position(item, run, scalar, &next))
-			goto done;
-	}
-	else
-	{
-		if (!form_shaping_input_position(item, run, CF.rel_cursor, &position))
-			goto done;
-		/* Pango and libgrapheme have independent Unicode versions. Skip
-		 * Pango stops that would split an admitted grapheme. */
-		for (int i = 0; i <= item->input.n; i++)
-		{
-			if (!shaped_run_move(run, position, direction, &next))
-				goto done;
-			if (next.edge)
-			{
-				result = True;
-				goto done;
-			}
-			if (form_shaping_input_boundary(item, run, next.byte_offset,
-				&scalar))
-				break;
-			position = next;
-			if (i == item->input.n)
-				goto done;
-		}
+		result = True;
+		goto done;
 	}
 	CF.rel_cursor = CF.abs_cursor = scalar;
 	item->input.left = 0;

@@ -24,6 +24,7 @@
 #include "libs/log.h"
 #include "Tools.h"
 #include "../script_storage.h"
+#include "script_shaping.h"
 
 static Bool text_field_edit(struct XObj *xobj, const char *text,
 	size_t length, Bool replace_selection);
@@ -146,6 +147,8 @@ void DrawTextField(struct XObj *xobj, XEvent *evp)
 	int x, selected_width;
 
 	text_field_normalize(xobj);
+	if (script_shaping_draw(xobj))
+		return;
 	if (width < 4 || height < 4)
 		return;
 	length = strlen(xobj->title);
@@ -230,6 +233,10 @@ void DrawTextField(struct XObj *xobj, XEvent *evp)
 
 static int text_field_pointer(struct XObj *xobj, int pointer_x)
 {
+	int scalar;
+
+	if (script_shaping_pointer(xobj, pointer_x, &scalar))
+		return scalar;
 	int left = getByteOffsetBoundsCheck(xobj->Ffont, xobj->title,
 		xobj->value3);
 	int length = strlen(xobj->title);
@@ -349,6 +356,7 @@ void EvtMouseTextField(struct XObj *xobj, XButtonEvent *EvtButton)
 static Bool delete_keyboard_selection(struct XObj *xobj)
 {
 	int first, last, first_byte, last_byte;
+	Bool shaped;
 
 	if (xobj->value == xobj->value2)
 		return False;
@@ -356,7 +364,11 @@ static Bool delete_keyboard_selection(struct XObj *xobj)
 	last = xobj->value > xobj->value2 ? xobj->value : xobj->value2;
 	first_byte = getByteOffsetBoundsCheck(xobj->Ffont, xobj->title, first);
 	last_byte = getByteOffsetBoundsCheck(xobj->Ffont, xobj->title, last);
+	shaped = script_shaping_edit_range(xobj, &first_byte, &last_byte);
 	script_text_delete(xobj->title, first_byte, last_byte);
+	if (shaped)
+		first = getCharOffsetBoundsCheck(xobj->Ffont, xobj->title,
+			script_shaping_after_edit(xobj, first_byte));
 	xobj->value = xobj->value2 = first;
 	if (xobj->value3 > first)
 		xobj->value3 = first;
@@ -368,6 +380,7 @@ static Bool text_field_edit(struct XObj *xobj, const char *text,
 {
 	int first = getByteOffsetBoundsCheck(xobj->Ffont, xobj->title,
 		xobj->value);
+	Bool shaped;
 	int last = replace_selection ? getByteOffsetBoundsCheck(xobj->Ffont,
 		xobj->title, xobj->value2) : first;
 
@@ -377,6 +390,7 @@ static Bool text_field_edit(struct XObj *xobj, const char *text,
 		first = last;
 		last = swap;
 	}
+	shaped = script_shaping_edit_range(xobj, &first, &last);
 	if (!script_text_edit(&xobj->title, first, last, text, length,
 	    script_storage_runtime()->value_limit))
 	{
@@ -387,6 +401,7 @@ static Bool text_field_edit(struct XObj *xobj, const char *text,
 		return False;
 	}
 	xobj->value = getCharOffsetBoundsCheck(xobj->Ffont, xobj->title,
+		shaped ? script_shaping_after_edit(xobj, first + (int)length) :
 		first + (int)length);
 	xobj->value2 = xobj->value;
 	return True;
@@ -401,6 +416,7 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 	KeySym ks;
 	int NewPos;
 	int new_value;
+	Bool repaint = False;
 
 	text_field_normalize(xobj);
 	/* Find character */
@@ -466,6 +482,22 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 		}
 		if (ks == XK_Delete)
 		{
+			int first, last;
+
+			if (script_shaping_delete(xobj, False, &first, &last))
+			{
+				if (last > first)
+				{
+					script_text_delete(xobj->title, first, last);
+					first = script_shaping_after_edit(xobj, first);
+					xobj->value = xobj->value2 =
+						getCharOffsetBoundsCheck(xobj->Ffont,
+							xobj->title, first);
+					DrawTextField(xobj, NULL);
+					SendMsg(xobj, SingleClic);
+				}
+				return;
+			}
 			int offset = getByteOffsetBoundsCheck(xobj->Ffont,
 				xobj->title, xobj->value);
 			if (offset < strlen(xobj->title))
@@ -492,8 +524,13 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 		carks=fxstrdup(carks2);
 		if (strcmp(carks,"Right")==0)
 		{
+			int scalar;
+
+			if (script_shaping_move(xobj, 1, &scalar))
+				NewPos = getByteOffsetBoundsCheck(xobj->Ffont,
+					xobj->title, scalar);
 			/* if we are at the end, don't go further */
-			if (NewPos >= strlen(xobj->title))
+			else if (NewPos >= strlen(xobj->title))
 				NewPos = strlen(xobj->title);
 			/* otherwise step forward as many bytes as the
 			   next charcter at the insertion point is wide */
@@ -503,8 +540,13 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 		}
 		else if (strcmp(carks,"Left")==0)
 		{
+			int scalar;
+
+			if (script_shaping_move(xobj, -1, &scalar))
+				NewPos = getByteOffsetBoundsCheck(xobj->Ffont,
+					xobj->title, scalar);
 			/* if we are at the beginning, don't go further */
-			if (NewPos <= 0)
+			else if (NewPos <= 0)
 				NewPos=0;
 			/* otherwise step back as many bytes as the chacter
 			   behind the insertion point */
@@ -522,7 +564,20 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 		else if ((strcmp(carks,"Delete")==0)||
 			 (strcmp(carks,"BackSpace")==0))
 		{
-			if (NewPos>0)
+			int first, last;
+
+			if (script_shaping_delete(xobj, True, &first, &last))
+			{
+				if (last > first)
+				{
+					script_text_delete(xobj->title, first, last);
+					first = script_shaping_after_edit(xobj, first);
+					NewPos = first;
+					repaint = True;
+					SendMsg(xobj, SingleClic);
+				}
+			}
+			else if (NewPos>0)
 			{
 				/* need to delete the "right" amount of
 				   bytes from the string, we might be using
@@ -547,6 +602,11 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 			}
 			NewPos = getByteOffsetBoundsCheck(xobj->Ffont,
 				xobj->title, xobj->value);
+			/* An insertion at an interior scalar may leave the
+			 * public index unchanged after snapping. */
+#if HAVE_SCRIPT_SHAPING
+			repaint = xobj->text_shaping.painted;
+#endif
 			/* Legacy callbacks see the old indices and edited title. */
 			xobj->value = old_value;
 			xobj->value2 = old_selection;
@@ -556,7 +616,7 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 	}
 
 	new_value = getCharOffsetBoundsCheck(xobj->Ffont, xobj->title, NewPos);
-	if ((xobj->value != new_value) || (xobj->value2 != new_value))
+	if (repaint || xobj->value != new_value || xobj->value2 != new_value)
 	{
 
 		/* convert back to char offsets */
@@ -567,7 +627,10 @@ void EvtKeyTextField(struct XObj *xobj,XKeyEvent *EvtKey)
 		xobj->value2 = new_value; /*FlocaleStringByteToCharOffset(xobj->Ffont,
 							  xobj->title,
 							  NewPos);*/
-		DrawPointTxt(xobj,xobj->TabColor[fore]);
+#if HAVE_SCRIPT_SHAPING
+		if (!xobj->text_shaping.painted)
+#endif
+			DrawPointTxt(xobj,xobj->TabColor[fore]);
 		DrawTextField(xobj,NULL);
 	}
 	free(carks);

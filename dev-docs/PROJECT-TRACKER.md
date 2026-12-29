@@ -96,6 +96,30 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 · Register the offline client-order candidate.** Cam approved
+only the [#699 package](verification/SLATE-OFFLINE-684-2026-12-29.md)
+for separate offline selection. Codex leads codex/52-registered-offline
+from #699 with [Aether #632](https://github.com/gonz0w/Aether/pull/632)
+for Aether #246. Require independent review and the existing host
+checks. No guest, media creation, additional grants or limit changes.
+
+[Aether d3b2ebd](https://github.com/gonz0w/Aether/commit/d3b2ebd5b333fd1e2799ab9ac14d697c7960c6d0)
+registers `OFFLINE_SLATE_ORDER` with both frozen hashes, Origins
+`9004a7cd` and payload `9504a4d3`. Neither #603 selection changed.
+Eleven engine and two selector tests passed, including rejection
+of network mode, partial and mixed pins before snapshot capture.
+The engine recovered snapshot `268c91d8` and all six program identities.
+The unmodified host program and fit checkers now use the registered
+pair directly. All 74 program tests passed. The nine-argument launch
+record and fit output match #699 byte for byte.
+
+Keep #52 and Aether #246 open. The next installed checkpoint needs
+graphical Zsh, two windows, packaged tool use, a saved preference
+and home file across reboot, and serial recovery on the same disk.
+Batch those observations with applicable #19 and #3 checks when the
+integrated package is selected. This personal stage excludes the
+stock panel and image worker. It cannot qualify them or close #5.
+
 **#52 · Separate offline candidate with #684.** Cam approved host
 preparation and independent review only for Desktop and Aether #246.
 Codex leads codex/52-offline-684 from #698. The lead owns

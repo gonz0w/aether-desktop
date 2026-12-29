@@ -96,6 +96,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed Restart ownership and order.**
+Desktop #16 and #18 under #52 and Aether #246. Codex leads
+codex/18-restart-ownership from 15819aae7 to main. Map the retained
+optimized pair f0157806 to installed R01 through R06. Require independent
+decoding of both saved observation strips, exact observer source review,
+links, documentation checks and independent final review. No new guest,
+build, implementation, limits, stock or network change. Retain compact
+receipt with the report.
+
+The [installed observations](verification/R1-PROTOCOLS-2026-12-27.md#installed-restart-ownership-and-order)
+confirm the two identity snapshots, one matching destruction event and
+the two ordered client lists in #689. The original-limit pair passed.
+Keep wider #16 and #18 acceptance open. The next installed geometry
+gap is desktop count and current desktop changes, including refusal of
+occupied shrink (R07, R08 and R12). Use the existing Linux policy and
+independent-client evidence. Another installed run needs its own scope.
+
 **Restart reconciliation.** Cam selected Desktop #18 and #52 with
 Aether #246 for evidence review.
 Codex leads codex/18-reconcile-restore from 993c5c87 to Desktop main.

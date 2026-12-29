@@ -32,6 +32,36 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+#### Installed Restart ownership and order
+
+The table above describes the earlier snapshots. The retained `f0157806` pair
+adds an F8 observation before and after Restart for R01–R06. Its
+[result record](RESTART-OWNERSHIP-2026-12-28/result.json) and captures
+show the [first](RESTART-OWNERSHIP-2026-12-28/before.png) and
+[second](RESTART-OWNERSHIP-2026-12-28/after.png) samples. Each sample
+checked the selected supported atoms and a manager check window directly
+under the root, with a self-reference and UTF8_STRING name `FVWM3`.
+The observer subscribed to the original check window and counted exactly
+one matching DestroyNotify by the second sample. It also compared the
+observed initial maps with the client list and reverse stacking against
+the root frame tree before and after Restart. The
+[snapshot checks](https://github.com/gonz0w/Aether/blob/b312ad3cd8ca4c1766a048ff7912ef2ce35966e7/userland/experiments/x11/terminal-ewmh.h#L101-L127)
+and [two-phase observer](https://github.com/gonz0w/Aether/blob/b312ad3cd8ca4c1766a048ff7912ef2ce35966e7/userland/experiments/x11/terminal-restart.h#L114-L195)
+define these checks. The frames do not encode the supporting window ID
+or prove who created it. Foreign marker recovery and full advertised
+behavior remain separate checks.
+
+To read the saved 800×600 RGB frames, start at pixel (96, 384).
+The 18 squares are 16 pixels wide at 20-pixel intervals. Between the
+two end markers the first eight bits record the baseline. The second
+eight become active after Restart. Bit 4 of each byte checks manager
+identity. Bit 7 of the first byte includes successful subscription.
+Bit 6 of the second byte requires exactly one matching destruction.
+Bits are numbered from zero. The [XID decoder](https://github.com/gonz0w/Aether/blob/b312ad3cd8ca4c1766a048ff7912ef2ce35966e7/tests/desktop_vm/restart.py#L64-L86)
+reads the two rows beginning at (96, 408) and (96, 424). The second
+frame retains the first row. Both rows agree on the two client IDs,
+their published order and their reversed stack.
+
 For R05 and R06, the [earlier comparison](RESTART-RECONCILIATION-2026-12-28.md)
 retains the extended deadline and failed current-limit attempts. The
 [optimized offline pair](RESTART-BUDGET-2026-12-28.md) confirmed initial

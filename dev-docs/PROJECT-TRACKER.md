@@ -96,6 +96,42 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Offline install and reboot.** Cam approved one
+combined run on one fresh disk. Codex leads codex/52-installed-order
+from #700. Use the registered [personal stage](verification/SLATE-OFFLINE-684-2026-12-29.md)
+and [Aether #632](https://github.com/gonz0w/Aether/pull/632), preserving
+both #603 selections. The lead owns `/private/tmp/installed52` up to
+6 GiB through review and verified teardown. Retain compact receipts,
+frames, logs and failure evidence.
+
+The stage matches snapshot 268c91d8 with 159 entries. Among 131
+payloads only the manager differs from the audited offline package.
+The peer matches #699. The installer payload occupies 8,111,670 of
+8,388,608 bytes. Each image has 5,246 source entries and five verified
+artifacts. The unchanged [#29 driver](https://github.com/gonz0w/Aether/pull/629)
+passed two retained session controls and rejected eight altered records.
+Separate review found a discarded host observation. The corrected
+wrapper retains any failed observation through teardown and rejects
+qualification. Both simulated outcomes passed. Independent review
+cleared these frozen inputs subject to the launch conditions below.
+
+| Frozen item | SHA-256 |
+| --- | --- |
+| Kit | `eaf9db499a17d3d5a8f79df372dc2fa6152c03add85c41ccbccf245e1de2490c` |
+| Installer ISO | `862cc5ecd928a604c732ff914759adf9b692ea71b41c6a84b374e58fbad0e248` |
+| Cold ISO | `9114c58d7bdc627f07bc73f3d914ec12e685e67680128c2b5429d9ce16a51937` |
+| Slot controller | `0a25572b3cb09429de8e175a88882201ffac8e56efcb04e343fd46c3f5e6923e` |
+| Preflight verifier | `db177dceaf6cdb86ee54d99cd432b89036be5e8607ad48286298ab416e0f0e31` |
+
+**Unclaimed at freeze.** Require stable AC, sleep assertions, named
+exclusive handoff, a fresh NewLang pause receipt and quiet preflight.
+One CPU, 512 MiB, no NIC, 1,500 seconds to install and 180 seconds
+per cold boot. No retry. Verify both graphical shells, C build and
+execution, package use and removal, persistence through reboot, Ctrl+]
+return to the same serial shell per boot and clean exports. Verify
+teardown and release NewLang immediately. Keep installed acceptance
+open until the observations are recorded.
+
 **#52 · Register the offline client-order candidate.** Cam approved
 only the [#699 package](verification/SLATE-OFFLINE-684-2026-12-29.md)
 for separate offline selection. Codex leads codex/52-registered-offline

@@ -70,6 +70,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Restart reconciliation.** Cam selected Desktop #18 and #52 with
+Aether #246 for evidence review.
+Codex leads codex/18-reconcile-restore from 993c5c87 to Desktop main.
+Compare retained attempt times, host samples, marker versions, menu-order
+failure and the separate reviewed candidate. Require reproducible receipt
+checks, documentation checks and independent review. No guest, runtime or
+limit changes, no stock or network work, no changes to parallel branches
+or jobs.
+
+The [reconciled receipts](verification/RESTART-RECONCILIATION-2026-12-28.md)
+show both installations overlapped. Menu order reached defaults end and
+returned to the serial shell with status 1. The shared-slot comparison
+overlapped ARM guests tied to the NewLang compiler build. The scheduling
+handoff records the conflict. Keep #18 and #52 open. Aether #246 owns
+the separate reviewed monitor optimization and its guest decision.
+Coordinate a quiet window including that compiler workload, then review
+the paired evidence before further Desktop guest work. No duplicate run.
+
 **Exclusive restore comparison.** Cam authorized one fresh, exclusive
 offline comparison of the original restore trace for Desktop #18 and #52
 with Aether #246. Codex leads evidence on codex/18-exclusive-restore to
@@ -109,8 +127,8 @@ through review. Retain prior media, failures and compact evidence.
 The [restore trace](verification/RESTART-RESTORE-2026-12-28.md)
 records all 20 steps on Linux. Installation passed. The guest logged
 record validation and window state load, then timed out at 5185 with
-no observed defaults return. The separate menu-order guest started
-during this cold session. Timing was not isolated. No causal conclusion
+no observed defaults return. The menu-order installation overlapped
+both phases and the cold sessions also overlapped. Timing was not isolated. No causal conclusion
 or new configuration, recapture or global restore acceptance follows.
 The single attempt is consumed and teardown is verified. Keep #18, #52
 and Aether #246 open. Any new guest needs a separate decision, original

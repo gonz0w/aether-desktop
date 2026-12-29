@@ -1,0 +1,78 @@
+{
+  "menu_order": {
+    "cold_serial": "c524e9ded21ebbb01392f76eed204dac689ee026781a382d462be5ef09d9e779",
+    "cold_start": "2026-12-29T00:17:11.441+00:00",
+    "failure_sha256": "32d880dfe031cedfe8c784da2f160f8a8bbceceaf69f8420b478dd116da89799",
+    "observations": [
+      "BEGIN 13",
+      "NATIVE handoff reserved tick=3414 deadline=4902 phase=1 slot=1 code=0",
+      "NATIVE handoff published tick=3506 deadline=4902 phase=4 slot=0 code=0",
+      "NATIVE handoff loaded tick=3681 deadline=4902 phase=5 slot=1 code=0",
+      "NATIVE FVWM step=1 tick=3681",
+      "NATIVE FVWM step=2 tick=3737",
+      "NATIVE FVWM step=3 tick=3852",
+      "NATIVE handoff module-exec tick=3910 deadline=4902 phase=5 slot=2 code=0",
+      "NATIVE handoff greeting tick=3910 deadline=4902 phase=5 slot=2 code=0",
+      "NATIVE handoff module-ready tick=3911 deadline=4902 phase=5 slot=2 code=0",
+      "NATIVE handoff listener tick=3912 deadline=4902 phase=5 slot=2 code=0",
+      "NATIVE FVWM step=4 tick=4222",
+      "NATIVE FVWM step=5 tick=4226",
+      "NATIVE FVWM step=6 tick=4226",
+      "NATIVE FVWM step=7 tick=4226",
+      "NATIVE FVWM step=8 tick=4265",
+      "NATIVE FVWM step=9 tick=4345",
+      "NATIVE FVWM step=10 tick=4431",
+      "NATIVE FVWM step=11 tick=4467",
+      "NATIVE FVWM step=12 tick=4471",
+      "NATIVE FVWM step=13 tick=4472",
+      "NATIVE FVWM step=14 tick=4473",
+      "NATIVE FVWM step=15 tick=4473",
+      "NATIVE FVWM step=16 tick=4474",
+      "NATIVE FVWM step=17 tick=4494",
+      "NATIVE FVWM step=18 tick=4494",
+      "NATIVE handoff failed tick=4902 deadline=4902 phase=5 slot=0 code=-110",
+      "BACK 1 13 harbor",
+      "LIVE harbor 13",
+      "AETHER NATIVE BLOCK PASS"
+    ],
+    "pair": "35e68d695d4fa290c7801224cada2418801211b48a3746eead61de55736d8de8",
+    "seed_end": "2026-12-29T00:17:08.386+00:00",
+    "seed_result": "5145534380aac57a85ba0ba1fc0a16eca27831341602f667c0ee6f18fc4d7584",
+    "seed_start": "2026-12-29T00:01:36.531+00:00"
+  },
+  "original": {
+    "cold_serial": "2937862dd3c4b54f4137a9449688a0c02e535f06af23a8180433c88aefb06322",
+    "cold_start": "2026-12-29T00:15:59.218+00:00",
+    "pair": "341c1bed54cd9055a63ab1a95690918a85fd8e872dd3d20ce7f84389f650bae7",
+    "seed_end": "2026-12-29T00:15:56.540+00:00",
+    "seed_result": "46126b57ef2ccf55aac48d68db1601f2285b7e3bb1bd9085e0de021d45dd4c7e",
+    "seed_start": "2026-12-29T00:00:20.437+00:00"
+  },
+  "separate_reviewed_pair": "f01578063dee4db03864d480a7b63a24ee0400c49a45ad8eb1a7648eb9577983",
+  "shared_slot": {
+    "cold": {
+      "first_overlap": "2026-12-29T01:42:57+00:00",
+      "last_overlap": "2026-12-29T01:44:21+00:00",
+      "other_qemu_count_histogram": {
+        "2": 6,
+        "3": 2
+      },
+      "samples": 8
+    },
+    "last_sample_pids_matching_next_arm_preflight": 2,
+    "log_sha256": "9fc4e9eafd6154ab802f6f13a3c850143fe2a4a627308c84bbd3f39e4725b589",
+    "preflight_arm_count": 3,
+    "preflight_utc": "2026-12-29T01:45:08Z",
+    "seed": {
+      "first_overlap": "2026-12-29T01:34:42+00:00",
+      "last_overlap": "2026-12-29T01:42:45+00:00",
+      "other_qemu_count_histogram": {
+        "0": 24,
+        "1": 1,
+        "2": 4,
+        "3": 29
+      },
+      "samples": 58
+    }
+  }
+}

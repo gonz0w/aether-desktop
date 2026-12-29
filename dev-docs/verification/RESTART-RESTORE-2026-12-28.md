@@ -27,8 +27,9 @@ and 1,500-tick handoff limits. Installation passed in 936.1 seconds and
 produced an export receipt. AC power was present at launch and caffeinate
 was active. Teardown was verified and there was no retry.
 
-The cold attempt started at 00:15:59 UTC on December 29. A separate
-menu-order VM started at 00:17:11 UTC. The cold QEMU log last changed
+The cold attempt started at 00:15:59 UTC on December 29. The separate
+[menu-order installation](RESTART-RECONCILIATION-2026-12-28.md) began
+at 00:01:36 UTC and its cold session began at 00:17:11 UTC. The cold QEMU log last changed
 at 00:17:53 UTC when the observer stopped the guest.
 Host timing was therefore not isolated, and the record cannot attribute
 the failure to a cause. This result applies to the frozen pair and stays

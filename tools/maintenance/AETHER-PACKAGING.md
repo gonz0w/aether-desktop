@@ -118,8 +118,16 @@ file hashes and modes. Its report lists matched and missing planned paths,
 additional staged paths and counts by kind. A match means the target path and
 mode agree with the plan. It does not establish ABI compatibility, equivalent
 builds or source identity, runtime behavior or package qualification. The
-comparison does not execute staged files. The development `go-command-client`
-has its own path and does not satisfy the planned `FvwmCommand` path.
+comparison does not execute staged files. The older visible profile places
+`go-command-client` at `/usr/libexec/aether/go-command-client`. Personal
+Slate instead installs that package's `FvwmCommand` at
+`/usr/local/bin/FvwmCommand`.
+
+`compare-stage` requires the hash of the full Desktop `plan` output in the
+manifest. Aether #603's [personal Slate plan](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/pkg-mgr/fixtures/desktop-development/personal-slate-plan.json)
+has a different schema and digest, so the planned personal selection does
+not satisfy this comparison. For that selection, use the `--slate` visible
+stage and launch checks below together with the [Aether host audit](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/docs/DESKTOP-AUDIT.md).
 
 ## Inspect the C runtime before target Go is available
 
@@ -722,10 +730,21 @@ The full stock panel remains a separate selection.
 ### Personal configuration on Aether
 
 For the personal profile add `--personal-config` to the manager build
-with `--slate --process-sources`. Use Aether's
-`installed-visible-personal.json` receipt. The Origins manifest and
-nine arguments stay the same. Run both Slate checks above with the new
-payload digest. Older managers and the headless profile stay separate.
+with `--slate --process-sources`. The original fixed-defaults bundle used
+Origins `04eb0766e3571c305037f34e0640c757b7f8dbf1a6def104c265ec6080072f98`
+and the [defaults receipt](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/pkg-mgr/fixtures/desktop-development/installed-visible-personal-r1-defaults.json)
+`a9e282a498a861e4f1dbc6bec32087bc530b883049f7d088d9ec8c4952047827`.
+The earlier `installed-visible-personal.json` receipt belongs to a prior
+manager selection.
+
+For Aether #603's planned offline stage, the [stager](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/scripts/stage_desktop_network.py)
+starts from that fixed-defaults bundle and binds the personal plan. The
+[offline selection](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/scripts/desktop_selection.py)
+uses Origins `7df74bde303863772dde119e5cc30d898bfd4cad7225afcda7bbef71e2f02aab`
+and payload `8a5bf3e37fc7cfd5dea3e34c0168584ce8d6aab73b90690194c58d35a65a4145`.
+Use these derived pins for that stage and run both Slate checks above.
+The manager's nine arguments stay the same. Older managers and the headless
+profile stay separate.
 
 From serial Zsh, before starting the next desktop session, a user with
 no existing config can try the following command. Redirection replaces

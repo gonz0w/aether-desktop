@@ -96,6 +96,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 · Personal package guide.** Codex leads codex/52-personal-package-guide
+from #697. Reconcile the [Aether audit](https://github.com/gonz0w/Aether/issues/246#issuecomment-8153098656)
+with the subsequent [Aether #603](https://github.com/gonz0w/Aether/pull/603) personal plan. Correct the installed command
+path and receipt selection, distinguish the full comparison from
+the personal checks, and link the existing OS audit. Verify pinned
+metadata, CLI guidance, links and repository checks with separate
+review. No plan, grant, binary, guest or network trial changes.
+Candidate checks under #5 and #79 still require a frozen selection.
+
+The retained Origins manifest (04eb0766) and defaults payload
+(a9e282a4) resolve to 131 paths. The eight installed program and
+configuration records match the owners, modes and hashes in Aether’s
+[personal plan](https://github.com/gonz0w/Aether/blob/af7f83715db704e99c2d652a64dedcd9372f1ae9/pkg-mgr/fixtures/desktop-development/personal-slate-plan.json)
+(32722936). All nine arguments match Desktop. The manager source pin
+f1e6b5b1b predates the [client-order fix](https://github.com/gonz0w/aether-desktop/pull/684).
+Keep the paired offline and network receipts intact. A separate
+offline candidate carrying that fix would need a new reviewed package
+selection before installed qualification. No release freeze here.
+
 **#3 · Freeze representative FVWM 3.x configurations.** Codex leads
 codex/3-compat-corpus from 8eb4a00f4. #54 has reached its source
 checkpoint. #50 awaits Aether #481, #216 installed and physical checks,

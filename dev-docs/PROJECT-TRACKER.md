@@ -96,6 +96,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Installed result, qualification blocked.**
+Codex recorded the [single offline run](verification/SLATE-REBOOT-2026-12-29.md)
+on codex/52-installed-result from #701. The guest passed the install
+and two cold boots on one disk. Both graphical shells, C compilation
+and execution, package removal, saved state and Ctrl+] serial recovery
+worked within the original limits. The controller rejected qualification.
+Processes exceeded the quiet-host CPU limit in 15 of 93 runtime samples.
+Teardown and NewLang recovery were verified. Neither existing selection
+changed. The attempt is spent. Keep both issues open and retain evidence.
+
+Before another installed check, coordinate the competing test workloads
+and establish process ownership for the Python samples. Keep the gate
+intact. Batch any further run with the next approved installed checkpoint
+after independent review. The personal stage omits the stock panel and
+image worker and does not select an integrated release package.
+
 **#52 and Aether #246 · Offline install and reboot.** Cam approved one
 combined run on one fresh disk. Codex leads codex/52-installed-order
 from #700. Use the registered [personal stage](verification/SLATE-OFFLINE-684-2026-12-29.md)

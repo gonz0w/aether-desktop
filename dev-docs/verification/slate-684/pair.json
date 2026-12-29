@@ -1,0 +1,42 @@
+{
+  "builtins": [
+    "udivti3",
+    "udivmodti4",
+    "ashlti3"
+  ],
+  "cjson": {
+    "bytes": 1121,
+    "sha256": "3384d75264549cd04a5c00538a15871785f3f6ba60a779781df747d591655892"
+  },
+  "clients": "491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411",
+  "compiler_rt": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+  "config": {
+    "bytes": 4279,
+    "sha256": "33c63699440fd1d199311dde778d6d2bc732923287f7cf538e5b0c458aa6fad6"
+  },
+  "defaults_sha256": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce",
+  "files": {
+    "/usr/local/bin/fvwm3": {
+      "bytes": 3771816,
+      "mode": "0755",
+      "sha256": "141d033e36dce8c7028551136bc42877e175be80fe631f9f745b56bd8739bf01"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": {
+      "bytes": 328656,
+      "mode": "0755",
+      "sha256": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c"
+    }
+  },
+  "meson": "1.9.1",
+  "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+  "notice": {
+    "bytes": 16708,
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+  },
+  "personal_config": "/home/fvwm/config",
+  "process_client": "970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70",
+  "runtime": "bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286",
+  "sdk": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+  "slate_sha256": "428410f40b3e999109386ee14a99e93e8f273718fa4a1206d7adfbd81b5dfac3",
+  "target": "x86_64-aether"
+}

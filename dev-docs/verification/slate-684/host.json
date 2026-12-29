@@ -1,0 +1,51 @@
+{
+  "aether": "af7f83715db704e99c2d652a64dedcd9372f1ae9",
+  "desktop": "08e239042b8877de7c508edef0785f48858a0e5c",
+  "fit": {
+    "code_budget": 65536,
+    "code_bytes": 47504,
+    "entry": "joint",
+    "native_executed": false,
+    "raw_sha256": "0ed5d9986ec8f44210f90207b6b952c22df9d52f5bf98f6797afcbf88d970a83",
+    "runtime_bytes": 2408,
+    "stack": {
+      "entry_stack_bytes": 19360,
+      "scope": "compiled matched ELF/raw; overestimates alternative prologues; not formal peak/interrupt proof",
+      "status": "pass",
+      "usable_stack_bytes": 65528
+    }
+  },
+  "passed_by_group": [
+    2,
+    6,
+    10,
+    6,
+    3,
+    31,
+    5,
+    11
+  ],
+  "payload_files": 131,
+  "process": "8e58516fdcd9838de9cbf69e17e6cc6e1fc81ced",
+  "sha256": {
+    "argv.bin": "02251d9d6d192fb26e8d6c2e958aa108ad5b6f3b33cdc94ac597d10e47cf6fa5",
+    "argv.json": "2c504daa03a23cb177e1f14882db82ccf3c0a82a4be23af5038974d7f9b3df13",
+    "assemble.sh": "000201df5b4b5c7610b0a1c94470d112c435050382cecef3f9429be7dcfb1cbb",
+    "audit.py": "ec590b0dfc02afa76d47797bc24b836526786b98b597713f6b13dc2962f2dc09",
+    "display.sh": "764df6a04dddf149dc9a990b99a304111434f5c4bd9954d02571d6abf4c9879c",
+    "env.sh": "f49c4d563b072961114bbd1f6d867b08268003da8299fd3038bc5beaef2eb7b2",
+    "fit.log": "984df201c0de9bd52516542e93f817fd12d96fc4144cc194d3c5789f76ec7b9b",
+    "host.sh": "e31db0b8891a3e0300d6f0e2dec47ffe60b651ae488c2ab18438a6202109e3f1",
+    "origins.json": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+    "pair.json": "f052c8d7c3656597c2d1ad628bc916ff2489eec468920bc9e3f2b4cb302e8195",
+    "payloads.json": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3",
+    "personal-slate-plan.json": "9d4cc15282a9a12fa932cd069bd0cf9c023db14f850b68f3e5424c6da92ab60d",
+    "pin.py": "ad61690ee78e1e936ffb624366c4cf1cca4a73b4b6907552d95820262929a1d0",
+    "program.log": "db071a3ca5c5041f02eddeac93801993726f4df5840b3071bdc75b029184cfb4",
+    "stage-current.sh": "8418216bf6ecfdf176b34512f03ad7aecc5e4261d00f9010470aed88612e0e2e",
+    "verified.json": "f2a70385fd8bc0ee26e21a3489c251d5ab2a5569b514457682147c567ea3737b"
+  },
+  "snapshot_entries": 159,
+  "snapshot_sha256": "268c91d8b950a8d7699a20276a4887dd22386f6e063fa21bfde22d5d154fd114",
+  "tree": "0273f01d2813f20340051cbcd1452545e01c41fc"
+}

@@ -32,6 +32,18 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+#### Installed fullscreen selection
+
+The [December 29 fullscreen check](XCB-FULLSCREEN-2026-12-29.md)
+covered W08 and one W03 invalid index on a single monitor. The client
+selected index zero for all four edges, sent an out-of-range top index
+and then entered fullscreen. The later state change established request
+ordering. All four indices remained zero. This observes the published
+result without distinguishing rejection from normalization. The client
+filled the root with zero frame extents. Exit restored geometry, extents
+and focus while retaining the valid monitor selection. Multiple outputs
+and monitor loss remain separate.
+
 #### Installed panel reservations
 
 The [December 29 work-area check](XCB-WORKAREAS-2026-12-29.md)

@@ -32,6 +32,18 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+#### Installed panel reservations
+
+The [December 29 work-area check](XCB-WORKAREAS-2026-12-29.md)
+covered R11, W06 and W07 on one root and one desktop. A temporarily
+sticky terminal reserved 12 pixels at the top. A partial reservation
+took precedence at 24 pixels and then 20. Removing it exposed the
+updated 16-pixel legacy reservation. Removing that property restored
+the full rectangle. Both terminals returned to their starting desktop
+and the observer cleared its temporary sticky state. This measures the
+published work area. Internal placement, physical output changes and
+multi-monitor spans remain separate.
+
 #### Installed desktop requests
 
 The [December 29 two-terminal run](XCB-DESKTOPS-2026-12-28.md)

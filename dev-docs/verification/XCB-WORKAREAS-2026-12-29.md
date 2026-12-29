@@ -1,11 +1,12 @@
-# Work-area diagnostic preflight
+# Work-area diagnostic
 
 This preflight supports Desktop [#16](https://github.com/gonz0w/aether-desktop/issues/16),
 [#18](https://github.com/gonz0w/aether-desktop/issues/18) and
 [#52](https://github.com/gonz0w/aether-desktop/issues/52), with
 [Aether #246](https://github.com/gonz0w/Aether/issues/246). The separate
 terminal in [Aether #627](https://github.com/gonz0w/Aether/pull/627)
-probes R11, W06 and W07. No installed guest result is recorded here.
+probes R11, W06 and W07. Independent source and frozen media review
+cleared the candidate before the installed run below.
 
 The candidate uses Desktop `c4f97a86295b3d730cc8cff8e0bb80decb39e040`
 and Aether `7da21831f15b992798cb896f394186cff4b21ea8`. The manager
@@ -42,3 +43,39 @@ independent review and the run needs a quiet shared Mac slot. Preserve one
 CPU, 512 MiB, no NIC, 1500/180-second limits, stock and the network trial.
 A failed or incomplete observation remains a failure. Wider work-area
 behavior and native-CPU qualification remain open.
+
+## Installed offline result
+
+The one offline install and cold session passed the functional check. All
+eight bits and restoration were set, with stage complete and no failure.
+Initial and final rows both read `[1, 0, 0, 0, 0, 0]`. The observer raised
+the terminal for readback. Both original prompts returned, normal Quit
+returned to the live serial shell, and both exports verified. The
+[result record](XCB-WORKAREAS-2026-12-29/result.json) binds the inputs,
+phase results, hashes and host observations. Captures show the
+[initial terminals](XCB-WORKAREAS-2026-12-29/windows1.png),
+[baseline](XCB-WORKAREAS-2026-12-29/baseline.png),
+[diagnostic](XCB-WORKAREAS-2026-12-29/workareas.png),
+[restored terminals](XCB-WORKAREAS-2026-12-29/returned.png) and
+[Quit menu](XCB-WORKAREAS-2026-12-29/menu1.png).
+
+The Linux Xvfb control passed with two windows, bits `100ff`, stage and
+failure zero and restoration set. The initial Docker invocation exited
+before setup because its default entry point rejected the arguments to
+`sleep`. The corrected entry point
+ran the control. Its header differed from the committed version only in
+the top comment, and the signed version rebuilt byte-identically.
+
+An initial slot preflight from 14:08:32 to 14:08:49 UTC stopped on Codex
+renderer CPU before the candidate was claimed. The slot was released and
+NewLang resumed. After the next acquisition at 14:11:32, NewLang
+confirmed a fresh pause at 14:11:33. Three quiet preflight samples
+preceded the single launch at 14:11:49. All 62 runtime
+samples recorded AC power, the slot held, sleep assertions and three
+parked guests, with no other active guest or listed worker. In 27 of 55
+install samples and all seven cold samples, at least one non-QEMU
+process exceeded 80% CPU. These included macOS software update
+and short-lived unidentified processes. The host was therefore not
+continuously quiet, and this functional result makes no native timing
+claim. Teardown and slot release were verified at 14:24:20 UTC, and
+NewLang resumed.

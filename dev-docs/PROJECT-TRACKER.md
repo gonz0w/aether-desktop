@@ -82,6 +82,16 @@ seconds, stock, network and separate menu-order work. Serialize guest use.
 Lead owns trial11 in /private/tmp/r1loans18, estimated 440 MiB within 4 GiB
 through review. Retain prior media, failures and compact evidence.
 
+The [restore trace](verification/RESTART-RESTORE-2026-12-28.md)
+records all 20 steps on Linux. Installation passed. The guest logged
+record validation and window state load, then timed out at 5185 with
+no observed defaults return. The separate menu-order guest started
+during this cold session. Timing was not isolated. No causal conclusion
+or new configuration, recapture or global restore acceptance follows.
+The single attempt is consumed and teardown is verified. Keep #18, #52
+and Aether #246 open. Any new guest needs a separate decision, original
+limits, reviewed media and exclusive host scheduling.
+
 **Literal menu keys.** Cam approved testing fewer pointer queries for
 literal menu keys in the pinned replacement diagnostic only. Codex leads
 Desktop #18 and #52 with Aether #246 on codex/18-literal-menu-queries to

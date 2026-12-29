@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Restart shared-slot comparison](RESTART-EXCLUSIVE-2026-12-28.md) records the same binaries reaching the final Read, the deadline and concurrent VMs.
 - [Restart restore trace](RESTART-RESTORE-2026-12-28.md) records the configuration and recapture probes, the guest timeout and host overlap.
 - [Pointer-query diagnostic](RESTART-POINTER-2026-12-28.md) compares menu bindings and monitor history and records the timeout after defaults returned.
 - [Embedded Read trace](RESTART-READ-2026-12-28.md) records the last observed key binding group and the remaining handoff time.

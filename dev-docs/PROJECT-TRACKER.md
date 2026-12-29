@@ -70,6 +70,30 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Exclusive restore comparison.** Cam authorized one fresh, exclusive
+offline comparison of the original restore trace for Desktop #18 and #52
+with Aether #246. Codex leads evidence on codex/18-exclusive-restore to
+Desktop main 4018a6bc. Reuse the exact Desktop 1ae8cda4 and Aether 977e298c
+binaries, both candidate manifests and existing checks. Require fresh
+pristine disk, independent media and launch review, cleared host drain,
+atomic exclusive Mac slot through verified teardown, AC and caffeinate. Keep
+1500 ticks, 18000 session ticks, 1500/180 seconds, one CPU, 512 MiB and no
+NIC. Check one F9, recapture, global restore, two live readbacks, normal
+Quit, same serial and export. No retry. Preserve stock, network trial,
+previous failure and parallel work. Lead owns trial12 in
+/private/tmp/r1loans18, estimated 119 MiB under 4 GiB through review, retain
+compact evidence and recovery assets.
+
+The [shared-slot comparison](verification/RESTART-EXCLUSIVE-2026-12-28.md)
+passed installation and reached the last command-line Read at tick 4749.
+The handoff expired at 4951 without an observed return. The controller
+held the slot through teardown, but unrelated QEMU processes appeared in
+all eight cold samples. Host isolation remains unverified. No retry.
+Keep #18 and #52 open with Aether #246. Reconcile host contention and
+the separate menu-order work before selecting another guest attempt.
+Recapture, global restore, published order, both readbacks, normal Quit,
+serial return and cold export remain open on this path.
+
 **Restore tracing.** Cam approved moving the original pinned diagnostic
 markers to configuration, two-window recapture and global restore. Codex
 leads Desktop #18 and #52 with Aether #246 on codex/18-restart-restore-trace

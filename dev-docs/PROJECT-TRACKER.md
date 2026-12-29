@@ -109,6 +109,17 @@ No retry. Keep one CPU, 512 MiB, no NIC, 1500/180 seconds, supervisor
 limits, stock and network trial unchanged. Lead owns /private/tmp/full18
 up to 4 GiB through review. Retain compact evidence and prior trials.
 
+The [installed fullscreen check](verification/XCB-FULLSCREEN-2026-12-29.md)
+passed all eight checks. The valid selection persisted after an invalid
+index request and fullscreen exit. Geometry and focus returned, both
+prompts survived, normal Quit returned to the original serial shell and
+both exports verified. All 65 samples showed exclusive ownership and
+three parked guests. Background CPU activity and incomplete AC evidence
+preclude timing qualification. NewLang resumed healthy after release.
+Keep #16, #18 and #52 open. Next proposed for #18 are W11 timestamped
+focus offers and W12 iconic state and remapping on the installed pair.
+A further diagnostic, pause and guest run require separate approval.
+
 **Installed work areas.**
 Cam selected R11, W06 and W07 for Desktop #16, #18, #52 and Aether #246.
 Codex leads codex/18-workareas from both public main branches. Use a

@@ -96,6 +96,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed desktop requests.**
+Cam selected one separate R07/R08/R12 diagnostic for Desktop #16, #18, #52
+and Aether #246. Codex leads codex/18-desktop-requests on both public main
+branches. Use existing XCB terminals for bounded count growth, current
+change, occupied and current shrink refusal, restoration and empty shrink.
+Verify host policy/observer, package and fit and independent source/media
+review before one quiet shared-slot offline install and cold session.
+Require both clients, normal Quit, original serial and export. No retries.
+Keep one CPU, 512 MiB, no NIC, 1500/180 seconds, session and supervisor
+limits, stock, network and concurrent work unchanged. Lead owns
+/private/tmp/desks18 up to 4 GiB through review, retain compact evidence
+and preserve prior trials.
+
 **Installed Restart ownership and order.**
 Desktop #16 and #18 under #52 and Aether #246. Codex leads
 codex/18-restart-ownership from 15819aae7 to main. Map the retained

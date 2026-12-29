@@ -32,6 +32,18 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+#### Installed focus offer and lifecycle
+
+The [December 29 lifecycle check](XCB-LIFECYCLE-2026-12-29.md) adds
+W11 and W12 observations for the two XCB terminals. After peer activation,
+the observer received a nonzero WM_TAKE_FOCUS offer no earlier than F8,
+with X input focus and active-window publication in agreement. It
+observed IconicState and an unmapped client, then NormalState and a
+viewable client after remapping. Both original client IDs remained in
+order and the observer regained focus. This covers one input model.
+Other models, withdrawal, icon window identity and destruction remain
+separate. The strip records only the timestamp comparison.
+
 #### Installed fullscreen selection
 
 The [December 29 fullscreen check](XCB-FULLSCREEN-2026-12-29.md)

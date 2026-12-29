@@ -96,6 +96,33 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed focus offers and lifecycle.**
+Cam selected W11 and W12 only for Desktop #16, #18, #52 and Aether #246.
+Codex leads codex/18-lifecycle from public main in both repositories.
+Use a separate XCB terminal to observe a timestamped WM_TAKE_FOCUS
+offer, IconicState and remapping to NormalState. Check both clients,
+focus, restoration, normal Quit, original live serial shell and exports.
+Require focused host controls, live X, package and fit checks and
+independent source and frozen media review before one offline install
+and cold session in the exclusive slot with fresh NewLang parking.
+No retry. Keep one CPU, 512 MiB, no NIC, 1500/180 seconds, supervisor
+limits, stock and the network trial unchanged. Lead owns /private/tmp/life18
+up to 4 GiB through review. Retain compact evidence and prior trials.
+
+The [installed lifecycle check](verification/XCB-LIFECYCLE-2026-12-29.md)
+passed all eight checks. Both original prompts, normal Quit, the live
+serial shell and exports verified. One preflight stopped before launch.
+A fresh pause and three quiet samples preceded the single run. All 63
+samples showed exclusive ownership and three parked guests. Worker and
+CPU activity preclude timing qualification. NewLang resumed healthy.
+
+This gives each of the 20 selected R01–R12 and W01–W12 rows a bounded
+installed observation. Keep #16, #18 and #52 open. The next proposed
+#18 diagnostic is the full R01 inventory on the installed manager.
+The five selected atoms leave the exact advertised set unchecked.
+Separate R02 behavior, other focus models, withdrawal and physical
+outputs remain open. No further pause or run is authorized here.
+
 **Installed fullscreen selection.**
 Cam selected W08 and W03 for Desktop #16, #18, #52 and Aether #246.
 Codex leads codex/18-fullscreen from both public main branches. Check

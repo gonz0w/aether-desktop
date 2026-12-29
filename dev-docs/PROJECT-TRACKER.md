@@ -96,6 +96,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed focus offers and lifecycle.**
+Cam selected W11 and W12 only for Desktop #16, #18, #52 and Aether #246.
+Codex leads codex/18-lifecycle from public main in both repositories.
+Use a separate XCB terminal to observe a timestamped WM_TAKE_FOCUS
+offer, IconicState and remapping to NormalState. Check both clients,
+focus, restoration, normal Quit, original live serial shell and exports.
+Require focused host controls, live X, package and fit checks and
+independent source and frozen media review before one offline install
+and cold session in the exclusive slot with fresh NewLang parking.
+No retry. Keep one CPU, 512 MiB, no NIC, 1500/180 seconds, supervisor
+limits, stock and the network trial unchanged. Lead owns /private/tmp/life18
+up to 4 GiB through review. Retain compact evidence and prior trials.
+
 **Installed fullscreen selection.**
 Cam selected W08 and W03 for Desktop #16, #18, #52 and Aether #246.
 Codex leads codex/18-fullscreen from both public main branches. Check

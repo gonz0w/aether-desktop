@@ -688,9 +688,33 @@ test_root_fallback_resizes_and_yields_to_real_monitors(void)
 	destroy_committed(&committed, &fixture);
 }
 
+static void test_restart_monitor_selection(void)
+{
+	monitor_topology_monitor m = {.width = 800, .height = 600};
+	monitor_topology_snapshot s = {.monitors = &m, .monitor_count = 1};
+
+	assert(fscreen_single_root(&s, 800, 600));
+	s.root_fallback = true;
+	assert(fscreen_single_root(&s, 800, 600));
+	assert(!fscreen_single_root(NULL, 800, 600));
+	assert(!fscreen_single_root(&s, 1024, 600));
+	assert(!fscreen_single_root(&s, 800, 768));
+	m.x = -1;
+	assert(!fscreen_single_root(&s, 800, 600));
+	m.x = 0;
+	m.y = 1;
+	assert(!fscreen_single_root(&s, 800, 600));
+	m.y = 0;
+	s.monitor_count = 2;
+	assert(!fscreen_single_root(&s, 800, 600));
+	s.monitor_count = 0;
+	assert(!fscreen_single_root(&s, 800, 600));
+}
+
 int
 main(void)
 {
+	test_restart_monitor_selection();
 	test_root_fallback_resizes_and_yields_to_real_monitors();
 	test_failed_empty_unresolved_and_invalid_queries_retain_state();
 	test_equal_and_changed_candidates_have_exact_generation_results();

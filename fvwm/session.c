@@ -47,6 +47,7 @@
 #include "session.h"
 #ifdef AETHER_PINNED_RESTART
 #include "aether_restart.h"
+#include "libs/FScreen.h"
 #endif
 #include "module_list.h"
 #include "module_interface.h"
@@ -164,6 +165,7 @@ int fvwm_aether_restart_load(int marker)
 		VERSION, aether_restart_windows))
 		return 0;
 	aether_restart_length = length;
+	FScreenSetRestartCapture(true);
 	fvwm_aether_restart_progress(AETHER_RECORD_VALID);
 	return 1;
 }
@@ -212,6 +214,7 @@ int fvwm_aether_restart_ready(void)
 		return 1;
 	if (!aether_restart_captured || !aether_globals_loaded)
 		return 0;
+	FScreenSetRestartCapture(false);
 	fvwm_aether_restart_progress(AETHER_CONFIRM_BEGIN);
 	if (aether_restart_ready() != 0)
 		return 0;

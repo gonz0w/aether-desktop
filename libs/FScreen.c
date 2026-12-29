@@ -253,6 +253,16 @@ monitor_get_prev(void)
 	return (mret);
 }
 
+#ifdef AETHER_PINNED_RESTART
+static bool restart_capture;
+
+void
+FScreenSetRestartCapture(bool active)
+{
+	restart_capture = active;
+}
+#endif
+
 struct monitor *
 monitor_get_current(void)
 {
@@ -264,8 +274,20 @@ monitor_get_current(void)
 
 	prev_focused_monitor = cur_mon;
 
-	FQueryPointer(disp, DefaultRootWindow(disp), &JunkRoot, &JunkChild,
-	    &JunkX, &JunkY, &x, &y, &JunkMask);
+#ifdef AETHER_PINNED_RESTART
+	/* Only monitor identity is consumed here. All root coordinates
+	 * resolve identically, including the origin. Keep both history
+	 * updates and resolve against the current topology on each call. */
+	if (restart_capture && fscreen_single_root(committed_topology,
+	    DisplayWidth(disp, DefaultScreen(disp)),
+	    DisplayHeight(disp, DefaultScreen(disp)))) {
+		x = y = 0;
+	} else
+#endif
+	{
+		FQueryPointer(disp, DefaultRootWindow(disp), &JunkRoot,
+		    &JunkChild, &JunkX, &JunkY, &x, &y, &JunkMask);
+	}
 
 	mon = FindScreenOfXY(x, y);
 

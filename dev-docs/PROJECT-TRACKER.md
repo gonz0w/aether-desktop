@@ -2,6 +2,27 @@
 
 ## Current checkpoint status
 
+### Pinned replacement monitor selection · #18, #52 and gonz0w/Aether#246
+
+Cam selected one offline F9 check under the original 1,500-tick limit.
+Codex owns the two-client diagnostic and paired Aether handoff.
+Trace startup, both captures and global state restoration using #686.
+Remove redundant synchronous pointer requests only when the committed
+monitor covers the entire root during validated replacement. Preserve
+monitor history, coordinate queries, ordering and normal startup.
+Require focused X controls, target fit and independent review before
+one isolated install and cold boot. Keep stock and network profiles out.
+
+The topology control and both installed and fallback nested-X fixtures
+passed with 20 ordered progress markers, two captures, normal Quit
+and second Restart refused. An isolated comparison measured Xlib
+request serials at each monitor lookup. The same 169 current/previous
+name pairs needed 169 pointer requests in the reference and zero
+with the shortcut. The cumulative difference was 148 after defaults,
+164 at event loop entry and 169 after capture. Both runs retained
+the same client list and reverse stack. These counts describe the
+Linux fixture only. Aether owns installed timing and recovery.
+
 ### EWMH client order · #52 and gonz0w/Aether#246
 
 Cam selected one offline F9 qualification. Codex owns the manager fix

@@ -96,6 +96,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 · Separate offline candidate with #684.** Cam approved host
+preparation and independent review only for Desktop and Aether #246.
+Codex leads codex/52-offline-684 from #698. The lead owns
+`/private/tmp/desktop52-684` up to 3 GiB. Retain frozen inputs,
+evidence and failures until superseded or released by the owner.
+Keep intermediates through review.
+
+The [host record](verification/SLATE-OFFLINE-684-2026-12-29.md)
+freezes Desktop 08e239042 with the paired manager and FvwmMFL,
+standard terminal and existing defaults. Only the manager changed
+among 131 payloads. The staged inventory, nine arguments, 74 host
+checks and unchanged fit limits passed. Independent review covers
+the frozen package and host-only selection adapter. Neither #603
+selection changed. No runtime grant, guest, network or stock change.
+Keep #52 and #246 open for installed qualification. This does not
+select a release package for #5 or activate the #79 release work.
+
 **#52 · Personal package guide.** Codex leads codex/52-personal-package-guide
 from #697. Reconcile the [Aether audit](https://github.com/gonz0w/Aether/issues/246#issuecomment-8153098656)
 with the subsequent [Aether #603](https://github.com/gonz0w/Aether/pull/603) personal plan. Correct the installed command

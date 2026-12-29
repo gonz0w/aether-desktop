@@ -109,6 +109,14 @@ limits, stock, network and concurrent work unchanged. Lead owns
 /private/tmp/desks18 up to 4 GiB through review, retain compact evidence
 and preserve prior trials.
 
+The [single offline run](verification/XCB-DESKTOPS-2026-12-28.md)
+passed on December 29. All eight checks passed as the count went
+from one to two and back. Both original prompts returned, normal Quit
+returned to the live serial shell and both exports verified. The host
+slot was released after teardown. Keep #16, #18 and #52 open. Next
+installed gap for #18 is reserved work areas under R11, W06 and W07.
+The completed run grants no further guest attempt.
+
 **Installed Restart ownership and order.**
 Desktop #16 and #18 under #52 and Aether #246. Codex leads
 codex/18-restart-ownership from 15819aae7 to main. Map the retained

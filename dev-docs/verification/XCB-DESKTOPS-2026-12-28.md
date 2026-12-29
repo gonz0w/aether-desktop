@@ -1,12 +1,13 @@
-# Desktop request diagnostic preflight
+# Desktop request diagnostic
 
 This preflight supports Desktop [#16](https://github.com/gonz0w/aether-desktop/issues/16),
 [#18](https://github.com/gonz0w/aether-desktop/issues/18) and
 [#52](https://github.com/gonz0w/aether-desktop/issues/52), with
 [Aether #246](https://github.com/gonz0w/Aether/issues/246). Source and
 frozen media for [Aether #625](https://github.com/gonz0w/Aether/pull/625)
-passed independent review subject to a quiet-host preflight. No guest
-result is recorded here.
+passed independent review before the offline run recorded below.
+
+## Preflight
 
 The frozen pair uses Desktop `0884c8771a6a01c0e9e41a1f684b6b9628dceed5`
 and Aether `23584e02ad05a626bbbcb126726306b4aae9c250`. The package
@@ -46,3 +47,34 @@ also requires normal Quit, the original live serial shell and clean
 export. A failure or incomplete observation must remain a failure. The
 selected two-client fixture does not establish general desktop protocol
 conformance. Stock and the network trial remain separate.
+
+## Offline installed result
+
+On December 29 the frozen pair passed one offline install and cold
+session. The installed diagnostic completed all eight checks with
+restoration set and no reported failure. Its initial and final snapshots
+both contained desktop count 1, current desktop 0, each terminal on
+desktop 0, two viewport elements and four workarea elements. This covers
+the selected R07, R08 and R12 request sequence and its restoration for
+this fixture. The shrink observations have the FIFO-witness limitation
+described above.
+
+Both original terminal prompts appeared after restoration. The observer
+raised the diagnostic terminal for readback before recording the result.
+The rendered Quit item returned control to the original serial shell,
+which answered the live-shell check with the same PID. The install and
+cold exports completed. The [result record](XCB-DESKTOPS-2026-12-28/result.json)
+retains hashes, observations and the phase results. Captures show the
+[initial terminals](XCB-DESKTOPS-2026-12-28/windows1.png),
+[diagnostic readback](XCB-DESKTOPS-2026-12-28/desktops.png),
+[restored terminals](XCB-DESKTOPS-2026-12-28/returned.png) and
+[Quit menu](XCB-DESKTOPS-2026-12-28/menu1.png).
+
+The shared slot was acquired at 13:13:14 UTC and released after verified
+teardown at 13:26:01 UTC. Three quiet preflight samples passed. All 62
+runtime samples recorded AC power, the slot held, sleep assertions and
+three parked NewLang guests, with no other active guest or listed worker.
+No sample errors were recorded. This was an emulated offline check using
+one CPU, 512 MiB and no NIC. It does not establish general protocol or
+native-CPU qualification. The stock package and network trial remained
+outside this run.

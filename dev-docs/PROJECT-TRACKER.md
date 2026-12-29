@@ -96,6 +96,29 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**Installed work areas.**
+Cam selected R11, W06 and W07 for Desktop #16, #18, #52 and Aether #246.
+Codex leads codex/18-workareas from both public main branches. Use a
+separate XCB terminal diagnostic for temporary stickiness, legacy and
+partial edge reservations, precedence, fallback and full restoration.
+Require focused host controls, package and fit checks and independent
+source and frozen media review before one quiet shared-slot offline
+install and cold session. Verify both terminals, normal Quit, original
+live serial shell and both exports. No retry. Preserve one CPU, 512 MiB,
+no NIC, 1500/180 seconds, supervisor limits, stock and the network trial.
+Lead owns /private/tmp/areas18 up to 4 GiB through review. Retain compact
+evidence and preserve prior trials.
+
+The [installed work-area check](verification/XCB-WORKAREAS-2026-12-29.md)
+passed all eight functional checks. The two prompts, normal Quit, original
+live serial shell and exports verified. The first preflight stopped before
+launch. A fresh pause and three quiet checks preceded the single run.
+The slot remained exclusive through teardown. Background CPU activity in
+34 of 62 samples rules out a continuously quiet timing claim. Keep #16,
+#18 and #52 open. Next installed check proposed for #18 is W08 fullscreen
+monitor selection with W03 invalid-index handling and geometry restoration.
+No further guest run is authorized by this result.
+
 **Installed desktop requests.**
 Cam selected one separate R07/R08/R12 diagnostic for Desktop #16, #18, #52
 and Aether #246. Codex leads codex/18-desktop-requests on both public main

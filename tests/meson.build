@@ -349,6 +349,8 @@ test('protocol-metadata', py,
            protocol_metadata_probe, '--perl', perl.full_path(),
            '--module-library', meson.project_build_root() / 'perllib/Module.pm'],
 )
+test('compatibility-corpus', py,
+    args: [files('test_compatibility_corpus.py')], timeout: 30)
 test('utility-contracts', py, args: [files('test_utility_contracts.py')])
 
 if linux_live_x

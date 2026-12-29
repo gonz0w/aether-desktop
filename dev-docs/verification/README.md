@@ -1,5 +1,7 @@
 # Verification reports
 
+- [R1 configuration corpus](CONFIG-CORPUS-2026-12-29.md) freezes the #3 inputs and expected observations.
+
 - [Desktop requests](XCB-DESKTOPS-2026-12-28.md) covers count growth, current and occupied shrink refusals and restoration.
 - [Restart under the original deadline](RESTART-BUDGET-2026-12-28.md) records the paired offline pass, both window orders and normal Quit.
 - [Restart reconciliation](RESTART-RECONCILIATION-2026-12-28.md) distinguishes overlapping installations, marker versions and serial failure recovery.

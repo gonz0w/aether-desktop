@@ -8,6 +8,7 @@
 
 import argparse
 import ctypes as C
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -18,16 +19,80 @@ from mfl_stream_live import Connection
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 
 
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures" / "compat"
+FROZEN = {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c",
+}
+ORDER = ["compat-read-begin", "compat-nested-begin", "compat-nested-end",
+         "compat-pipe-begin", "compat-pipe-end", "compat-read-end",
+         "compat-read-return"]
+
+
+def digest(path):
+    result = hashlib.sha256()
+    with path.open("rb") as stream:
+        for data in iter(lambda: stream.read(65536), b""):
+            result.update(data)
+    return result.hexdigest()
+
+
+def stage(fixtures, root):
+    if {path.name for path in fixtures.iterdir()} != set(FROZEN):
+        raise ValueError("configuration corpus membership changed")
+    for name, expected in FROZEN.items():
+        source = fixtures / name
+        if source.is_symlink() or not source.is_file():
+            raise ValueError(f"expected regular configuration {name}")
+        target = root / name
+        shutil.copyfile(source, target)
+        if digest(target) != expected:
+            raise ValueError(f"configuration changed: {name}")
+
+
+def inputs(options):
+    return {name: digest(path) for name, path in (
+        ("manager", options.fvwm), ("FvwmMFL", options.mfl),
+        ("module-fd-probe", options.module_probe), ("driver", Path(__file__)))}
+
+
 def run(options):
-    runtime = HarnessRuntime(prefix="fvwm-compat-")
-    client = connection = None
-    evidence = {}
     artifact = options.artifacts_dir.resolve()
     artifact.mkdir(parents=True, exist_ok=True)
+    receipt = artifact / "evidence.json"
+    evidence = {"status": "incomplete", "installed_qualified": False,
+                "display_source": "provided" if options.display else "Xvfb"}
+    # Supersede an old success even if setup or teardown is interrupted.
+    receipt.write_text(json.dumps(evidence) + "\n")
     try:
-        fixtures = Path(__file__).resolve().parent.parent / "fixtures" / "compat"
-        for fixture in fixtures.iterdir():
-            shutil.copy2(fixture, runtime.root / fixture.name)
+        if not __debug__:
+            raise RuntimeError("the live X oracles require Python assertions")
+        evidence["input_sha256"] = inputs(options)
+        with HarnessRuntime(prefix="fvwm-compat-") as runtime:
+            stage(FIXTURES, runtime.root)
+            evidence["configuration_sha256"] = FROZEN
+            # Resolve both configured names in a private module directory.
+            # A different probe in the MFL directory must never shadow ours.
+            for name, binary in (("FvwmMFL", options.mfl),
+                                 ("module-fd-probe", options.module_probe)):
+                (runtime.root / name).symlink_to(binary.resolve(strict=True))
+            exercise(options, runtime, evidence, artifact)
+        evidence["final_input_sha256"] = inputs(options)
+        if evidence["final_input_sha256"] != evidence["input_sha256"]:
+            raise ValueError("compatibility inputs changed during the run")
+        evidence["status"] = "passed"
+    except BaseException as error:
+        evidence["error"] = repr(error)
+        raise
+    finally:
+        receipt.write_text(json.dumps(evidence, indent=2) + "\n")
+    print(json.dumps(evidence))
+
+
+def exercise(options, runtime, evidence, artifact):
+    client = connection = None
+    try:
         display = options.display
         if display is None:
             _, display = start_display_server(
@@ -35,8 +100,8 @@ def run(options):
                 "xserver.log", time.monotonic() + 10)
         log = runtime.root / "core.log"
         process = runtime.start(
-            "fvwm", [str(options.fvwm), "-d", display, "-v", "-o", str(log),
-                     "-c", f"ModulePath {options.mfl.parent}:{options.module_probe.parent}",
+            "fvwm", [str(options.fvwm.resolve(strict=True)), "-d", display, "-v", "-o", str(log),
+                     "-c", f"ModulePath {runtime.root}",
                      "-c", "AddToFunc StartFunction I Module FvwmMFL"],
             "fvwm.log", runtime.environment({
                 "FVWMMFL_SOCKET_PATH": str(runtime.root),
@@ -49,59 +114,72 @@ def run(options):
         connection.send(b"set echo\n")
         connection.echo("compat-ready")
 
-        def load_theme():
+        def load_theme(key):
             for name in ("read-fds.txt", "pipe-fds.txt"):
                 (runtime.root / name).unlink(missing_ok=True)
             connection.send(f'Read "{runtime.root}/theme.fvwm"\n'.encode())
             connection.send(b"Echo compat-read-return\n")
             observed = []
-            while True:
+            reports = {}
+            evidence.setdefault("descriptor_reports", {})[key] = reports
+            evidence[key] = observed
+            for _ in range(256):
                 message = connection.record().get("echo", {}).get("message")
                 if message is not None:
                     observed.append(message)
                 if message == "compat-read-return":
                     break
-            expected = ["compat-read-begin", "compat-nested-begin",
-                        "compat-nested-end", "compat-pipe-begin",
-                        "compat-pipe-end", "compat-read-end", "compat-read-return"]
-            assert observed == expected, observed
+            assert observed == ORDER, observed
             for name in ("read-fds.txt", "pipe-fds.txt"):
                 report = runtime.root / name
                 wait_for_predicate("config module descriptor report",
                                    lambda: report.exists() and report.stat().st_size > 0,
                                    time.monotonic() + 5, process=process)
-                assert report.read_text().strip() == "0", report.read_text()
-            return observed
+                value = report.read_text().strip()
+                reports[name] = value
+                assert value == "0", value
 
-        evidence["read_piperead_order"] = load_theme()
+        load_theme("read_piperead_order")
         client = Client(display)
         client.create()
         wait_for_predicate("themed frame", lambda: client.frame() is not None,
                            time.monotonic() + 5, process=process)
         frame = client.frame()
-        wait_for_predicate("theme extents",
-                           lambda: client.geometry(frame)[2:] == (206, 150),
+
+        def initial_size():
+            size = client.geometry(frame)[2:]
+            evidence["initial_frame_size"] = list(size)
+            return size == (206, 150)
+
+        wait_for_predicate("theme extents", initial_size,
                            time.monotonic() + 5, process=process)
         connection.send(f"WindowId {client.window} CompatResize\n".encode())
         connection.expect_echo("compat-function-begin")
         connection.expect_echo("compat-function-end")
-        wait_for_predicate("complex function geometry",
-                           lambda: client.geometry(client.window)[2:] == (280, 160)
-                           and client.geometry(frame) == (120, 90, 286, 190),
+
+        def resized():
+            size = client.geometry(client.window)[2:]
+            geometry = client.geometry(frame)
+            evidence["resized_client"] = list(size)
+            evidence["theme_and_function_geometry"] = list(geometry)
+            return size == (280, 160) and geometry == (120, 90, 286, 190)
+
+        wait_for_predicate("complex function geometry", resized,
                            time.monotonic() + 5, process=process)
-        before = client.geometry(frame)
-        evidence["theme_reload_order"] = load_theme()
+        before = tuple(evidence["theme_and_function_geometry"])
+        load_theme("theme_reload_order")
         connection.echo("compat-reload-applied")
         wait_for_predicate("theme reload geometry",
                            lambda: client.geometry(frame) == before,
                            time.monotonic() + 5, process=process)
-        evidence["theme_and_function_geometry"] = list(before)
+        evidence["reload_preserved_geometry"] = True
 
         pointer = Pointer(client)
         pointer.motion(10, 10)
         pointer.button(True)
         pointer.button(False)
         connection.expect_echo("compat-binding")
+        evidence["mouse_binding"] = "compat-binding"
         client.x.XStringToKeysym.argtypes = [C.c_char_p]
         client.x.XStringToKeysym.restype = C.c_ulong
         client.x.XKeysymToKeycode.argtypes = [C.c_void_p, C.c_ulong]
@@ -119,6 +197,7 @@ def run(options):
 
         key(b"F8")
         connection.expect_echo("compat-binding")
+        evidence["key_binding"] = "compat-binding"
         connection.send(b"Popup CompatMenu\n")
         wait_for_predicate("menu pointer grab", pointer.grabbed,
                            time.monotonic() + 5, process=process)
@@ -136,9 +215,6 @@ def run(options):
             client.close()
         for log in runtime.root.glob("*.log"):
             shutil.copy2(log, artifact / log.name)
-        runtime.close()
-        (artifact / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
-    print(json.dumps(evidence))
 
 
 def main():

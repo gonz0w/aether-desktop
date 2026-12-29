@@ -64,7 +64,8 @@ For **#18**, the five criteria resolve as follows.
 | W11, W12 | [Installed lifecycle](XCB-LIFECYCLE-2026-12-29.md) verified the timestamp comparison and iconify/remap transitions. [Other input models and withdrawal](EWMH-FULLSCREEN-2026-12-27.md) have separate Linux evidence. |
 | S01, S02, S03, S04, S05, S06 | [Manager peers](#desktop-22) observed ownership, replacement and ordered conversion replies including failed pairs. |
 | S07, S08, S09, S10, S11 | [Script peers](#desktop-22) checked PRIMARY and bounded transfers. |
-| S12, S13, S14 | [Form peers](#desktop-22) exercised direct and incremental receipt, cancellation and silence. |
+| S12 | [Form paste](#desktop-22) checked cut-buffer input and recovery from invalid properties. |
+| S13, S14 | [Script requestors and shared transport](#desktop-22) exercised direct and incremental receipt, cancellation and peer loss. |
 | S15 | Conditional clipboard persistence handoff excluded because R1 adopts no such manager role. History and protection remain with #62 and #74. |
 | S16 | [File helper](#desktop-22) covered XDND endpoints 3 and 5 for the opt-in role. |
 
@@ -270,7 +271,8 @@ participants, bounds and peer checks.
 | S01, S02, S03 | Per-screen manager ownership, MANAGER announcement and bounded replacement on two screens. |
 | S04, S05, S06 | Manager TARGETS, TIMESTAMP, VERSION and ordered MULTIPLE with failed pairs marked. |
 | S07, S08, S09, S10, S11 | Script PRIMARY ownership, correlated text replies and bounded private peer transfers. |
-| S12, S13, S14 | Form STRING/8 cut buffer and bounded direct and incremental receipt, including cancellation and silent peers. |
+| S12 | Form reads a bounded STRING/8 cut buffer. |
+| S13, S14 | Script requestors use bounded direct and incremental receipt, including cancellation and silent peers. |
 | S15 | No clipboard manager persistence handoff adopted. Keep history and protection under #62 and #74. |
 | S16 | Opt-in file helper XDND versions 3–5 with endpoint tests at 3 and 5. Client toolkit roles stay separate. |
 

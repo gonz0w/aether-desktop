@@ -32,6 +32,12 @@ preserve raw property values.
 | W01 | Each client's four CARDINAL/32 frame extents matched the server geometry of the client and its enclosing frame. Translations to frame and root agreed. |
 | W04 | The [first trial](XCB-ACTIVATION-2026-12-28.md) did not confirm timed activation. With [embedded defaults](XCB-DEFAULTS-2026-12-28.md), both terminals confirmed a timed application activation, refusal of an older application request, acceptance of a pager request with that same older timestamp and zero-time requests in both directions. |
 
+For R05 and R06, the separate [Restart order evidence](RESTART-RECONCILIATION-2026-12-28.md)
+covers initial mapping order and reverse stacking for two terminals.
+The earlier retained replay used a 3,000-tick allowance. The later
+1,500-tick menu-order attempt returned to serial on failure. Keep
+post-Restart order and normal shutdown open under the current limit.
+
 The frozen manager dispatches accepted requests through
 [`EWMHActivateWindowFunc`](../../fvwm/ewmh_events.c).
 [ConfigFvwmDefaults](../../fvwm/ConfigFvwmDefaults) defines it.

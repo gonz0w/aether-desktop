@@ -147,10 +147,10 @@ endif
 
 # Only opted-in module targets compile and link the shared Xft adapter.
 if form_shaping or script_shaping
-    shaped_xft_dep = declare_dependency(
-        sources: files('shaped_run.c', 'shaped_xft.c'),
-        dependencies: [dependency('pangoxft'), dependency('pangoft2')],
-    )
+    # Form's refusal probe reuses the module objects and link dependencies.
+    # Keeping sources separate prevents it from compiling them twice.
+    shaped_xft_sources = files('shaped_run.c', 'shaped_xft.c')
+    shaped_xft_deps = [dependency('pangoxft'), dependency('pangoft2')]
 endif
 
 # Keep optional segmentation out of libfvwm3 and unrelated module linkage.

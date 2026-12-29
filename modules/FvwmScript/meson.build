@@ -25,8 +25,8 @@ libwidget_sources = [
 
 script_widget_deps = all_compile_deps
 if script_shaping
-    libwidget_sources += ['Widgets/script_shaping.c']
-    script_widget_deps += [shaped_xft_dep, text_grapheme_dep]
+    libwidget_sources += ['Widgets/script_shaping.c'] + shaped_xft_sources
+    script_widget_deps += shaped_xft_deps + [text_grapheme_dep]
 endif
 
 # Todo: could/should this be a shared library?

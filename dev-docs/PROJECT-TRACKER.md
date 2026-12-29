@@ -123,7 +123,10 @@ With both options off, the TextField and form_shaping objects matched
 b88691786 byte for byte at -O1. Meson 1.9.1 checked the module build
 graphs with stand-in dependency metadata for off, Form, Script and
 both, plus refusal without segmentation. This checks link arguments
-only. The Script manual rendered with Asciidoctor and mandoc.
+only. The Form refusal probe initially included each shared object
+twice. Separating sources from link dependencies restored one copy of
+each in the generated plan. The Script manual rendered with Asciidoctor
+and mandoc.
 
 At the next shared #54 Linux checkpoint link both profiles with real
 dependencies. Run [the Script fixture](../tests/live_x/script_shaping_live.py)

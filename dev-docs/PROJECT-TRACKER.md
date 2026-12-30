@@ -96,6 +96,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Consolidated host preparation.** Codex leads
+codex/52-native-inputs from #708. Cam selected host checks and separate
+review only for Aether #411, #415, #247 and #249. Preserve both #603
+selections, the #632 offline stage, stock, grants and limits.
+
+[Aether #639](https://github.com/gonz0w/Aether/pull/639) records the
+[checkpoint inputs and remaining checks](https://github.com/gonz0w/Aether/blob/main/tests/desktop-checkpoint.md).
+The ABI 9 volatile file group used 22, 66 and 22 pages. The separate
+ABI 17 drawing pair used 627 and 91. The diskless #448 recipe reproduced
+all three drawing hashes. Both loaders rejected crossed profiles and
+damaged headers. The installed manifest, both ISOs and provider snapshot
+matched. Four Python controls and twelve Rust seat tests passed.
+The retained host receipt has SHA-256
+`cf7dbe64842acf6ae1791fc210426ba0240a5ec71468312d8e5ed5f58198b1e2`.
+
+No guest ran. The rejected host results and spent attempts stand.
+Keep #52 and Aether #246 open. A future shared checkpoint needs separate
+authority and reviewed live stream and seat fault coverage. Keep the
+two-generation file and known-pixel drawing results separate from
+installed recovery. Do not repeat the standalone install.
+
 **#52 and Aether #246 · Session streams.** Cam selected a separate
 host diagnostic for [Aether #415](https://github.com/gonz0w/Aether/issues/415)
 and [#247](https://github.com/gonz0w/Aether/issues/247). Codex leads

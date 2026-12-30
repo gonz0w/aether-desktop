@@ -96,6 +96,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Separate native candidate.** Cam selected
+host integration and independent review for #411, #415, #247 and #249
+in Aether. Codex leads codex/52-native-candidate from #710.
+
+[Aether #641](https://github.com/gonz0w/Aether/pull/641) packages
+[two offline images](https://github.com/gonz0w/Aether/blob/main/tests/desktop-checkpoint.md#separate-native-candidate)
+under receipt SHA-256
+`94b941cc472da60363052037aa97d18cbc46accc9561da340b481823ec15ac20`.
+The ABI 9 file group is unchanged. The ABI 17 client links dispatcher
+and seat fault checks, then requires stream pressure and recovery,
+X11 event delivery and reconnect before the drawing result. The client
+fits 96 of 128 pages. Four host controls passed. Both images matched
+their kernels and modules on read-back.
+
+No guest ran. Keep native results separate for each profile. The fault
+checks use supplied identities and buffers. Live installed admission,
+grant revocation, physical input and serial recovery still need their
+own evidence. Preserve both #603 selections, the #632 order candidate,
+stock, limits, isolation gate and spent attempts. Keep #52 and Aether
+#246 open. No standalone installed rerun.
+
 **#52 and Aether #246 · Stream and display fault diagnostics.** Cam
 selected separate host checks and independent review for Aether #415,
 #247 and #249. Codex leads codex/52-live-faults from #709.

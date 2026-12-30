@@ -64,6 +64,11 @@ The scheduler asked owners to defer sustained heavy review, race and fuzz
 work during strict acceptance and coordinate compatible heavy turns.
 Horvium #150 has requested a later scheduled turn and recorded that it
 will wait for classification or a compatible window before heavy work.
+The Horvium owner confirmed the hold for strict Desktop windows. Their
+Python suite ran from 23:47:56 to 23:49:11 UTC, covering five busy
+Python samples. Their receipt identifies the supervisor group only.
+It cannot identify the sampled child or explain the sixth Python
+sample at 23:51:21.
 
 The host-only [process evidence helper](../../tools/maintenance/aether_host.py)
 captures PID, parent PID, process group, user ID, start time, CPU use and

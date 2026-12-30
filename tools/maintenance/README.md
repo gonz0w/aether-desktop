@@ -19,6 +19,36 @@ not a privileged service or hostile-input sandbox.
 
 For the Aether package inventory, see the [packaging guide](AETHER-PACKAGING.md).
 
+### Offline installed checkpoint on the shared Mac
+
+For the next approved #52 controller, pin [aether_host.py](aether_host.py)
+with the new wrapper. Keep the original VM identity check as `matches_vm(pid)`
+and append each complete sample to the private JSONL receipt. For example,
+the controller's sample callback can delegate to the helper as follows.
+
+```python
+def sample(phase):
+    def append(state):
+        with (j / 'samples.jsonl').open('a') as stream:
+            print(json.dumps(state), file=stream)
+
+    return aether_host.sample(
+        phase, parked_pids=pids, matches_vm=matches_vm,
+        check_power=check_power, held=own,
+        draining=lambda: (shared / 'DRAINING').exists(), log=append)
+```
+
+Keep every preflight check, the cumulative failure latch and teardown.
+Errors must block acceptance. A busy controller or descendant still fails.
+Only a running guest with both a matching VM and a verified controller
+ancestor can use the existing guest exception. Each `owners` chain starts
+at the sampled PID. Missing, cyclic and truncated ancestry stays unknown.
+An outside chain reaches launchd without this controller. It cannot identify
+a project by itself. Keep numeric identities and process names local.
+See the [previous result](../../dev-docs/verification/SLATE-REBOOT-2026-12-29.md).
+
+### Local checks
+
 From the repository root, use `make test-source` for source inventory,
 archive safety and reproducibility checks. The Git fixtures commit only
 in private temporary directories. Check for skipped Git cases. These

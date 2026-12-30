@@ -53,3 +53,32 @@ and failure evidence in `/private/tmp/installed52` under the tracker
 retention limit. The existing offline and network selections were preserved.
 The emulated observation does not establish native hardware qualification
 or resolve the pending installed acceptance.
+
+## Host-only follow-up, December 30, 2026
+
+The shared scheduler recorded that a Horvium #657 race and fuzz campaign
+overlapped this run from 23:47:54 to 23:50:50 UTC. That establishes a
+campaign overlap. The original samples do not identify the owners of the
+Python PIDs or prove which workload caused an individual busy sample.
+The scheduler asked owners to defer sustained heavy review, race and fuzz
+work during strict acceptance and coordinate compatible heavy turns.
+Horvium #150 has requested a later scheduled turn and recorded that it
+will wait for classification or a compatible window before heavy work.
+
+The host-only [process evidence helper](../../tools/maintenance/aether_host.py)
+captures PID, parent PID, process group, user ID, start time, CPU use and
+command name in one snapshot. For relevant processes it records the live
+parent chain and whether it reaches the controller, reaches PID 1 or is
+incomplete. It does not collect arguments or environment values. An
+incomplete chain remains unknown, and a later snapshot cannot establish
+the ownership of a prior PID sample. The helper retains the existing
+busy-process threshold and host gates. It does not reclassify the original
+run or qualify it retrospectively.
+
+Before any separately approved installed checkpoint, obtain a named
+exclusive handoff and fresh power, quiet-host and candidate checks. Arrange
+NewLang's owner-managed pause for that window and require its fresh pause
+confirmation before launch. Batch applicable #19 topology, #3
+configuration-corpus and #5 package checks with the next approved
+integrated installed checkpoint. This follow-up authorizes no guest run or
+retry and preserves the original evidence and spent attempt.

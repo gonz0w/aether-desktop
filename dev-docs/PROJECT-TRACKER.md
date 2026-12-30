@@ -96,6 +96,31 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Shared native checkpoint.** Cam accepted the
+existing volatile file service for [Aether #411](https://github.com/gonz0w/Aether/issues/411).
+Track persistent Go access separately in [#636](https://github.com/gonz0w/Aether/issues/636).
+Codex leads codex/52-volatile-batch from #706. Keep both #603 selections,
+the offline order candidate, stock and all existing limits unchanged.
+
+[Aether #637](https://github.com/gonz0w/Aether/pull/637) prepares an
+uninstalled Go parent for the existing ABI 9 broker and read-only child.
+Ten Go host tests and three Python controls passed. The pinned compiler
+produced a 27,655-byte image admitted at 22 pages. Its SHA-256 is
+`65a032be0deac2153cc3a8cb9c32819c97367ca92f2bdeab3470d46fd458d939`.
+The first build stopped before compilation on a Python name error.
+The corrected build passed. Full Aether inventory validation still
+requires the private standards manifest.
+
+Queue this separate fixture for the next approved shared native batch.
+Require two generations of shared reads, EOF, bounded writes, denial,
+one-time collection, final record verification and six reclaims.
+No standalone run or guest credit. Keep the host isolation gate.
+For [#249](https://github.com/gonz0w/Aether/issues/249), coordinate live
+stream failure and reconnect checks with [#415](https://github.com/gonz0w/Aether/issues/415)
+and [#247](https://github.com/gonz0w/Aether/issues/247) before seat
+qualification. The scripted command peer cannot establish live X11
+backpressure or endpoint isolation. Keep #52 and Aether #246 open.
+
 **#52 and Aether #246 · Go and seat dependencies.** Cam stopped
 standalone reruns. Codex leads codex/52-provider-handoff from #705.
 Check the registered offline stage and the two Aether interfaces on

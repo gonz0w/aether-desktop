@@ -96,6 +96,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Session streams.** Cam selected a separate
+host diagnostic for [Aether #415](https://github.com/gonz0w/Aether/issues/415)
+and [#247](https://github.com/gonz0w/Aether/issues/247). Codex leads
+codex/52-stream-handoff from #707. Check the actual C adapter and Rust
+socket together under the visible profile. Require independent review.
+Preserve both #603 selections, the order stage, stock, grants and limits.
+
+[Aether #638](https://github.com/gonz0w/Aether/pull/638) maps both
+consumers and checks queue pressure, interrupted polling and peer loss.
+The command channel progressed while the 32-byte X11 queue was full.
+Freeing three bytes allowed exactly three bytes of the next four-byte
+write. Both services reconnected without reviving old handles. Retiring
+the server left accepted and pending clients disconnected. Restart
+failed with live endpoints and passed after all roles retired.
+
+The fixture supplied the clock, process roles and peer requests.
+Keep native authorization, live failure and recovery, XKB and RandR
+1.5+ replies and full cleanup with the next eligible shared checkpoint.
+Include the separate Go file fixture below. No standalone guest, new
+installed selection or change to the host isolation gate. Keep #52,
+Aether #246 and the dependent #249 seat checks open.
+
 **#52 and Aether #246 · Shared native checkpoint.** Cam accepted the
 existing volatile file service for [Aether #411](https://github.com/gonz0w/Aether/issues/411).
 Track persistent Go access separately in [#636](https://github.com/gonz0w/Aether/issues/636).

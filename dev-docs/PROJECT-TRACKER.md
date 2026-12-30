@@ -96,6 +96,35 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Combined offline checkpoint.** Cam approved one
+new sequence on the [registered candidate](verification/SLATE-CHECKPOINT-2026-12-30.md).
+Codex leads codex/52-combined-checkpoint from #704. Keep the old claim,
+both #603 selections and stock intact. The lead owns the new iso704
+evidence and vm704 disk under the existing 6 GiB installed52 cap.
+Keep logs, receipts, frames and failures through review and teardown.
+Require independent controller review, exclusive handoff, AC, fresh
+NewLang pause and quiet preflight. One CPU, 512 MiB, no NIC. Allow
+1,500 seconds to install and 180 per cold session on the same disk.
+Check both terminals, C build and execution, package lifecycle, saved
+state, Ctrl+] recovery and exports. No retry. Verify teardown and resume.
+
+**[Combined result](verification/SLATE-COMBINED-2026-12-30.md) ·
+Guest checks passed, host qualification rejected.** Two preflights
+stopped before launch. After the named handoff and fresh pause, one
+install and two cold sessions passed on the same disk. The controller
+retained three CPU observations above 80% in 87 runtime samples. All
+three processes had launchd as parent. The guest and controller had
+separate process identities. Teardown and NewLang recovery passed.
+
+The attempt is spent. Keep the threshold and both failures on record.
+Stop standalone reruns. Before another installed campaign the host owner
+needs to establish an isolated execution environment that can meet the
+same gate. Keep #52 open for package qualification. Aether #246 still
+links [#411](https://github.com/gonz0w/Aether/issues/411) for Go helpers
+and [#249](https://github.com/gonz0w/Aether/issues/249) for display and
+input. The personal result does not cover full #11/#13 closure, #19
+topology, #3 real-X fixtures, #5 release profiles or stock.
+
 **#52 and Aether #246 · Registered Slate host checkpoint.** Cam selected
 OFFLINE_SLATE_ORDER with #684 for preparation only. Codex leads
 codex/52-slate-host-checkpoint from #703. Revalidate the package,

@@ -96,6 +96,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Host ownership for the next installed batch.**
+Codex leads codex/52-host-ownership from #702. Cam selected coordination
+and host process evidence only. Record the scheduler's overlap finding,
+capture busy process ownership in the same snapshot as CPU use and
+preserve the original rejection rules. Check the controller integration
+with host fixtures, a metadata-only sample and independent review.
+Keep the previous kit, both selections, limits and spent attempt intact.
+No guest, slot claim, service pause or release selection in this change.
+
+The [host follow-up](verification/SLATE-REBOOT-2026-12-29.md#host-only-follow-up-december-30-2026)
+records a confirmed overlap and the scheduling hold. The original Python
+ownership remains unknown. Six focused tests and a read-only Mac snapshot
+checked the [observer](../tools/maintenance/aether_host.py). The documented
+adapter passed clean and busy simulations in the #701 controller with
+stub processes. A busy child followed by a quiet sample still failed.
+
+Keep #52 and Aether #246 together for the next approved integrated
+installed checkpoint. Pin and review the observer with that controller,
+confirm heavy workloads have drained and require fresh NewLang clearance.
+Include applicable #11/#13 package evidence, #19 topology, #3 fixtures
+and #5 installed checks on that selection. No standalone repeat.
+
 **#52 and Aether #246 · Installed result, qualification blocked.**
 Codex recorded the [single offline run](verification/SLATE-REBOOT-2026-12-29.md)
 on codex/52-installed-result from #701. The guest passed the install

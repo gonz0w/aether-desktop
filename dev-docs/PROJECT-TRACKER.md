@@ -96,6 +96,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Registered Slate host checkpoint.** Cam selected
+OFFLINE_SLATE_ORDER with #684 for preparation only. Codex leads
+codex/52-slate-host-checkpoint from #703. Revalidate the package,
+offline kit, limits and observer together. Map #11/#13, #19, #3 and #5
+to evidence this selection can actually supply. Require host controls,
+repository checks and independent review. Keep both #603 profiles, stock,
+the original evidence and the spent attempt unchanged. No guest, slot,
+service pause, runtime grant, release selection or installed acceptance.
+Use the existing retained inputs read-only. Keep the compact record here
+and discard transient host fixtures at test exit.
+
+The [host checkpoint](verification/SLATE-CHECKPOINT-2026-12-30.md)
+matched all 131 payloads, six executable identities, embedded keymap and
+terminal glyphs, the offline kit and peer mapping. Nine simulated
+controller sequences passed. All six observer and seven corpus controls
+passed. The previous 800 × 600 frames cannot establish #19 topology.
+The #3 descriptor probe is absent. Keep C1–C6 with shared real X.
+Hold #52/#246 for the next approved installed batch with fresh evidence
+and reviewed controller inputs. Personal Slate does not qualify #5 or
+the final #11/#13 dependency closure. No new installed result.
+
 **#52 and Aether #246 · Host ownership for the next installed batch.**
 Codex leads codex/52-host-ownership from #702. Cam selected coordination
 and host process evidence only. Record the scheduler's overlap finding,

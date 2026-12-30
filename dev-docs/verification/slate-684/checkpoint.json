@@ -1,0 +1,52 @@
+{
+  "adapter": "1f73e2f42ad662f123f3b3b3170519e6bbb67a16adeec87426fc76d68c3f1793",
+  "aether": "d3b2ebd5b333fd1e2799ab9ac14d697c7960c6d0",
+  "controller_base": "0a25572b3cb09429de8e175a88882201ffac8e56efcb04e343fd46c3f5e6923e",
+  "corpus": {
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c",
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33"
+  },
+  "desktop": "08e239042b8877de7c508edef0785f48858a0e5c",
+  "embedded": {
+    "keymap": "65353dcf03f394ad501c45dfada4ecd4d8c343816a6039a283c5fabf20ecc768",
+    "terminal_font": "6b855874bcd1f4f562f89d651929487f33538f5dde3858497a5005b74bfb111c"
+  },
+  "installer_bytes": 8111670,
+  "kit": "eaf9db499a17d3d5a8f79df372dc2fa6152c03add85c41ccbccf245e1de2490c",
+  "launch": [
+    "/usr/local/bin/fvwm3",
+    "-d",
+    ":0",
+    "-c",
+    "ModulePath /usr/local/libexec/fvwm3/1.1.6",
+    "-c",
+    "Style * TileCascadePlacement, ClickToFocus",
+    "-c",
+    "Read /usr/local/share/fvwm3/aether-decorations.fvwm"
+  ],
+  "manifest": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "media": {
+    "userland/build/iso29/serial-kit/cold/install/aether.iso": "9114c58d7bdc627f07bc73f3d914ec12e685e67680128c2b5429d9ce16a51937",
+    "userland/build/iso29/serial-kit/seed/install/aether.iso": "862cc5ecd928a604c732ff914759adf9b692ea71b41c6a84b374e58fbad0e248",
+    "zig-out/iso29/awake.py": "5970761fccbca753cbe9d54468513bdc6aef5d4b2e208150adf700a106c94a5d",
+    "zig-out/iso29/check29.py": "93e1be166acd5e91fc2bd24db2a4848e499d058ec68a02e4edbb724a52368c4d",
+    "zig-out/iso29/slate_focus.py": "c578eba9ef48fc24fd930002bf3a824e5fb112f6be95dac398afbe0c18948a01"
+  },
+  "module_probe_present": false,
+  "observer": "37a8318de6f9fac25832e77a6911fd8b2eb243c458fb884302ad29a38e351b08",
+  "payload_count": 131,
+  "payloads": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3",
+  "previous_attempt": "spent",
+  "programs": {
+    "usr/libexec/aether/Xvfb": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd",
+    "usr/libexec/aether/aether-display": "fb5431c57c0ccc13917151b9096ebea09ee994bcdf21808e689995235e7e0e7d",
+    "usr/local/bin/FvwmCommand": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150",
+    "usr/local/bin/aether-terminal": "3dc6fe3762cac7a9268d82edfd254557884a79d8ed9c123b09ee50e4acc20f19",
+    "usr/local/bin/fvwm3": "141d033e36dce8c7028551136bc42877e175be80fe631f9f745b56bd8739bf01",
+    "usr/local/libexec/fvwm3/1.1.6/FvwmMFL": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c"
+  },
+  "qualified": false,
+  "scope": "host-only",
+  "snapshot": "268c91d8b950a8d7699a20276a4887dd22386f6e063fa21bfde22d5d154fd114"
+}

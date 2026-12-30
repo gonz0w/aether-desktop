@@ -96,6 +96,29 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Go and seat dependencies.** Cam stopped
+standalone reruns. Codex leads codex/52-provider-handoff from #705.
+Check the registered offline stage and the two Aether interfaces on
+the host. Require independent review and keep both #603 selections,
+stock, runtime grants, limits and the rejected host results unchanged.
+
+[Aether #635](https://github.com/gonz0w/Aether/pull/635) checked all
+131 payloads. Only the manager differs from the fixed #602 receipt.
+The personal Go command and display service remain 45,555 and 6,544
+bytes respectively. The command's `files` query reads module metadata.
+Six Go tests exercised an uninstalled client for the existing shared
+64-byte volatile record. Thirteen package audit tests passed. A host
+test ran the kernel seat binding, denial, retirement and cleanup paths
+with hardware substitutes, including either peer exiting first.
+
+Keep [Aether #411](https://github.com/gonz0w/Aether/issues/411) open
+for native Go file I/O. The personal helper evidence excludes the
+stock panel and worker. [Aether #249](https://github.com/gonz0w/Aether/issues/249)
+still needs live negative geometry, mapping, stale buffer, overflow
+and disconnect checks with the X server owner. Batch native work with
+the next eligible installed checkpoint after host isolation is resolved.
+No new boot or release qualification. Keep #52 and Aether #246 open.
+
 **#52 and Aether #246 · Combined offline checkpoint.** Cam approved one
 new sequence on the [registered candidate](verification/SLATE-CHECKPOINT-2026-12-30.md).
 Codex leads codex/52-combined-checkpoint from #704. Keep the old claim,

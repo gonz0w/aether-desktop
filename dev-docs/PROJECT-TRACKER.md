@@ -96,6 +96,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and Aether #246 · Stream and display fault diagnostics.** Cam
+selected separate host checks and independent review for Aether #415,
+#247 and #249. Codex leads codex/52-live-faults from #709.
+
+[Aether #640](https://github.com/gonz0w/Aether/pull/640) passed four
+[host checks](https://github.com/gonz0w/Aether/blob/main/tests/desktop-checkpoint.md#host-fault-diagnostics).
+Four processes exercised both C adapter pairs through queue pressure,
+interrupted waits, partial writes, disconnect and reconnect. The visible
+dispatcher separately rejected stale generations. The C producer and
+Rust seat checked repaint, malformed frames and input replacement.
+The mapping check used modeled teardown. Both C helpers and the
+freestanding dispatcher compiled for x86_64.
+
+The host supplied process identities and mapped buffers. Keep native
+admission, XKB and RandR replies, live server loss, grant revocation and
+serial recovery open. Integrate the diagnostics separately before the
+next authorized shared checkpoint with #411. No guest ran. Both #603
+selections, the order stage, stock, frozen hashes, grants, limits and
+spent attempts remain unchanged.
+
 **#52 and Aether #246 · Consolidated host preparation.** Codex leads
 codex/52-native-inputs from #708. Cam selected host checks and separate
 review only for Aether #411, #415, #247 and #249. Preserve both #603

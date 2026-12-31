@@ -321,6 +321,20 @@ X11 client archives, headers, Xlib locale data and notices. Retain the
 base SDK for libc and startup objects. Use the staged metadata for static
 links, keeping host search paths empty.
 
+Before publishing the SDK receipt, the builder checks the generated libX11
+1.8.14 locale tables. It requires both plain and colon-suffixed lookup
+spellings to contain the same ordered entries. It checks referenced locale
+databases and Compose files, and validates Compose include paths and cycles.
+An empty Compose placeholder is accepted. Malformed or inconsistent tables,
+missing referenced files, empty indexed locale databases and invalid or cyclic
+includes fail the build.
+
+These checks cover data in the client SDK. The retained personal #684 stage
+lists none of its 191 Xlib data files and has no `/etc/fonts/fonts.conf` entry.
+That comparison does not establish what other Aether packages provide. See
+the [Xlib data evidence](../../dev-docs/verification/XLIB-DATA-2026-12-31.md)
+for the exact inputs and remaining installed checks.
+
 ```sh
 PKG_CONFIG_LIBDIR="$stage/sysroot/usr/lib/pkgconfig" \
 PKG_CONFIG_SYSROOT_DIR="$stage/sysroot" PKG_CONFIG_PATH= \

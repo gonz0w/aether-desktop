@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#13 and #52 · Xlib client data.** Codex leads
+`codex/13-xlib-data` from #725. Check the generated libX11 1.8.14
+lookup tables, locale database paths and installed Compose include
+paths in the client SDK before publishing its receipt. Preserve both
+lookup formats, legacy bytes and empty Compose placeholders. Compare
+the pinned sysroot with the #684 package manifest and report which
+files are present. Require focused regressions, an independent path
+check, repository checks and separate review. No new package files,
+SDK pin changes, target execution, input method or server claims.
+The lead owns private test fixtures below 8 MiB each until test exit.
+Stop on a pin mismatch or unexplained recurrence.
+
+The [Xlib comparison](verification/XLIB-DATA-2026-12-31.md)
+matched 191 generated files and all 14 client tests passed. The
+builder rejects broken paths, wrong case and Compose include cycles.
+The #684 six-package manifest lists none of these SDK files. Verify
+other installed providers and actual locale behavior with Aether.
+
 **#52, #11 and #13 · Personal Slate notice sources.** Codex leads
 `codex/52-notice-sources` from #724. Compare every notice in the
 retained #684 stage with its pinned payload and source bytes. Keep

@@ -87,7 +87,7 @@ class ClientTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'libevent'):
             clients.client_metadata(self.root)
 
-    def test_locale_data_keeps_legacy_bytes_and_both_lookup_formats(self):
+    def locale_source(self):
         src = self.root / 'src'
         (src / 'xcms').mkdir(parents=True)
         (src / 'XErrorDB').touch()
@@ -98,12 +98,74 @@ class ClientTests(unittest.TestCase):
         (nls / 'C/Compose.pre').write_bytes(b'XCOMM test\nXHASH \xff\n')
         (nls / 'locale.dir.pre').write_bytes(b'C/XLC_LOCALE:\tC\n')
 
+        (nls / 'C/XLC_LOCALE.pre').write_bytes(b'locale data\n')
+        (nls / 'compose.dir.pre').write_bytes(b'C/Compose:\tC\n')
+        (nls / 'locale.alias.pre').write_bytes(b'POSIX:\tC\nlegacy\xff:\tC\n')
+        return nls
+
+    def stage_locale(self):
         def fake_cpp(args):
             self.assertIn('-nostdinc', args)
             args[-1].write_bytes(args[-3].read_bytes())
 
         stage_xlib_data(self.root, self.root / 'usr', 'clang', fake_cpp)
+
+    def test_locale_data_keeps_legacy_bytes_and_both_lookup_formats(self):
+        self.locale_source()
+        self.stage_locale()
         data = self.root / 'usr/share/X11/locale'
         self.assertEqual((data / 'C/Compose').read_bytes(), b'# test\n# \xff\n')
         self.assertEqual((data / 'locale.dir').read_bytes(),
                          b'C/XLC_LOCALE\tC\nC/XLC_LOCALE:\tC\n')
+        self.assertIn(b'legacy\xff:\tC\n', (data / 'locale.alias').read_bytes())
+
+    def test_missing_locale_database(self):
+        (self.locale_source() / 'C/XLC_LOCALE.pre').unlink()
+        with self.assertRaisesRegex(ValueError, 'XLC_LOCALE'):
+            self.stage_locale()
+
+    def test_compose_include_uses_staged_path(self):
+        nls = self.locale_source()
+        (nls / 'C/Compose.pre').write_bytes(b'include "X11_LOCALEDATADIR/utf8/Compose"\n')
+        with self.assertRaisesRegex(ValueError, 'utf8/Compose'):
+            self.stage_locale()
+
+    def test_compose_empty_placeholder_and_include(self):
+        nls = self.locale_source()
+        (nls / 'C/Compose.pre').write_bytes(b'include "X11_LOCALEDATADIR/utf8/Compose"\n')
+        (nls / 'utf8').mkdir()
+        (nls / 'utf8/XI18N_OBJS').touch()
+        (nls / 'utf8/Compose.pre').touch()
+        self.stage_locale()
+
+    def test_unresolved_compose_include(self):
+        (self.locale_source() / 'C/Compose.pre').write_bytes(b'include "/tmp/other/Compose"\n')
+        with self.assertRaisesRegex(ValueError, 'include'):
+            self.stage_locale()
+
+    def test_invalid_lookup_path(self):
+        (self.locale_source() / 'compose.dir.pre').write_bytes(b'../Compose:\tC\n')
+        with self.assertRaisesRegex(ValueError, 'Compose'):
+            self.stage_locale()
+
+    def test_missing_alias_separator(self):
+        (self.locale_source() / 'locale.alias.pre').write_bytes(b'POSIX\tC\n')
+        with self.assertRaisesRegex(ValueError, 'locale.alias'):
+            self.stage_locale()
+
+    def test_compose_include_cycle(self):
+        nls = self.locale_source()
+        (nls / 'C/Compose.pre').write_bytes(b'include "X11_LOCALEDATADIR/C/Compose"\n')
+        with self.assertRaisesRegex(ValueError, 'cycle'):
+            self.stage_locale()
+
+    def test_empty_indexed_locale_database(self):
+        (self.locale_source() / 'C/XLC_LOCALE.pre').write_bytes(b'')
+        with self.assertRaisesRegex(ValueError, 'empty locale database'):
+            self.stage_locale()
+
+    def test_locale_name_case_must_match_target(self):
+        nls = self.locale_source()
+        (nls / 'locale.dir.pre').write_bytes(b'c/XLC_LOCALE:\tC\n')
+        with self.assertRaisesRegex(ValueError, 'XLC_LOCALE'):
+            self.stage_locale()

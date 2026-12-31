@@ -705,9 +705,13 @@ python3 -B tools/maintenance/aether_package.py verify-visible-argv --slate \
     --record "$RECORD"
 ```
 
-Stage verification checks the manager bytes, installed fragment and
-argument data. Record verification compares all 512 bytes exported by
-sys-init. Neither command executes the guest.
+Stage verification requires the exact bytes of both the decoration
+fragment and `fvwm/ConfigFvwmDefaults` in the manager. Use the Desktop
+source revision selected for the build. A matching package digest alone
+cannot establish that the manager contains both inputs. The verifier
+also checks the installed fragment and argument data. Record verification
+compares all 512 bytes exported by sys-init. Neither command executes
+the guest or establishes that the manager applied the defaults.
 
 ### Core defaults on installed Slate
 

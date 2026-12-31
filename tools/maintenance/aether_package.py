@@ -669,6 +669,23 @@ def visible_manager_argv():
     return argv
 
 
+def core_defaults():
+    """Keep the installed core Read bounded and independent of host files."""
+    with source_file(ROOT, 'fvwm/ConfigFvwmDefaults').open('rb') as stream:
+        data = stream.read(8193)
+    if not data or len(data) > 8192 or b'\0' in data:
+        raise ValueError('invalid ConfigFvwmDefaults')
+    return data
+
+
+def check_slate_manager(image, profile):
+    manager = image.read_bytes()
+    if core_defaults() not in manager:
+        raise ValueError('missing embedded ConfigFvwmDefaults')
+    if profile['config'].encode('ascii') not in manager:
+        raise ValueError('missing embedded Slate rules')
+
+
 def visible_decorations():
     """Propose a stock decoration fragment without changing installed inputs."""
     sources, lines = {}, {}
@@ -788,8 +805,7 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         del expected['installed/go-command-client']
         expected['installed/FvwmCommand'] = ('go-command-client', '/usr/local/bin/FvwmCommand')
         image = candidate / 'stage/usr/local/bin/fvwm3'
-        if profile['config'].encode('ascii') not in image.read_bytes():
-            raise ValueError('candidate lacks embedded Slate rules')
+        check_slate_manager(image, profile)
     for source, row in verified.items():
         if row['mode'] == '0755':
             expected[source] = (row['package'], row['path'])

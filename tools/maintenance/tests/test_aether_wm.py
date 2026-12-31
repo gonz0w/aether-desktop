@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import aether_package as package
 import aether_wm as wm
 
 
@@ -65,11 +66,11 @@ class NativeManagerTests(unittest.TestCase):
     def test_bad_core_defaults_are_refused(self):
         path = self.root / 'fvwm/ConfigFvwmDefaults'
         path.parent.mkdir()
-        with patch.object(wm, 'ROOT', self.root):
+        with patch.object(package, 'ROOT', self.root):
             for data in (b'', b'Key x\0Quit', b'x' * 8193):
                 path.write_bytes(data)
                 with self.assertRaisesRegex(ValueError, 'ConfigFvwmDefaults'):
-                    wm.core_defaults()
+                    package.core_defaults()
 
     def test_client_inventory_rejects_redirected_root(self):
         directory = self.root / 'real'

@@ -435,12 +435,15 @@ func (p *preview) acceptReply(fields []string) error {
 			p.desktop.changed(newID(16))
 			_ = p.desktop.settingsMenu("all")
 			p.finishOperation("confirmed", "kept", false)
-			p.finish("Runtime opacity kept; preference was not saved. Reload settings before retrying.", false, false)
+			p.finish("Launcher opacity is active but unsaved.\n"+
+				"Reload settings before trying again.", false, false)
 		} else {
 			p.desktop.changed(generation)
 			_ = p.desktop.settingsMenu("all")
 			p.finishOperation("confirmed", "kept", true)
-			p.finish("Launcher opacity saved. Runtime confirmation completed; rendering is unobserved.", false, true)
+			p.finish("Launcher opacity saved.\n"+
+				"The window manager confirmed the change.\n"+
+				"Rendering has not been verified.", false, true)
 		}
 		return nil
 	}

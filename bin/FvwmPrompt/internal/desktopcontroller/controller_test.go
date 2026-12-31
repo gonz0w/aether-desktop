@@ -186,6 +186,23 @@ func activePreview(t *testing.T, d *Controller, saved bool) {
 		t.Fatal("preview not active")
 	}
 }
+func checkOpacityNotice(t *testing.T, commands []string, want ...string) {
+	t.Helper()
+	var rows []string
+	for _, command := range commands {
+		if data, ok := strings.CutPrefix(command, "*SlateNoticeForm: TextHex x"); ok {
+			row, err := hex.DecodeString(data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			rows = append(rows, string(row))
+		}
+	}
+	if !reflect.DeepEqual(rows, want) {
+		t.Fatalf("opacity notice rows %q, want %q", rows, want)
+	}
+}
+
 func TestPreviewKeepSaveAndDraftOwnership(t *testing.T) {
 	d, commands := fixture(t)
 	activePreview(t, d, true)
@@ -199,6 +216,9 @@ func TestPreviewKeepSaveAndDraftOwnership(t *testing.T) {
 	if d.saved["launcher_opacity"] != 63 || d.generation == before || d.preview.control != nil {
 		t.Fatal("saved preview commit")
 	}
+	checkOpacityNotice(t, *commands, "Launcher opacity saved.",
+		"The window manager confirmed the change.",
+		"Rendering has not been verified.")
 	for _, command := range *commands {
 		if strings.HasPrefix(command, "Colorset ") || strings.HasPrefix(command, "CopyMenuStyle ") {
 			t.Fatal("full theme replayed after core confirmation")

@@ -702,6 +702,33 @@ def run(options):
                 time.monotonic() + 5, process=process)
             assert launcher_opacity() == 71 and state.read_bytes() == before_saved
             capture('settings-opacity-confirm.png')
+
+            def capture_opacity_notice(outcome, filename):
+                def mapped_notice():
+                    notice = named_windows().get('Aether Desktop')
+                    attrs = WindowAttributes()
+                    if notice and observe_window(notice, lambda:
+                            client.x.XGetWindowAttributes(client.display, notice,
+                                                          C.byref(attrs))) and attrs.map_state == 2:
+                        return notice
+                notice = wait_for_predicate(outcome + ' opacity notice', mapped_notice,
+                    time.monotonic() + 5, process=process)
+                # The window manager reparents Forms. Check root coordinates.
+                x, y, child = C.c_int(), C.c_int(), C.c_ulong()
+                assert client.x.XTranslateCoordinates(client.display, notice, client.root,
+                    0, 0, C.byref(x), C.byref(y), C.byref(child))
+                _, _, width, height = client.geometry(notice)
+                _, _, screen_width, screen_height = client.geometry(client.root)
+                assert 0 <= x.value and x.value + width <= screen_width
+                assert 0 <= y.value and y.value + height <= screen_height
+                capture(filename)
+                form_key(notice, b'Escape')
+                wait_for_predicate(outcome + ' notice dismissed',
+                    lambda: 'Aether Desktop' not in named_windows(),
+                    time.monotonic() + 5, process=process)
+                evidence.setdefault('opacity_notice_bounds', {})[outcome] = [
+                    x.value, y.value, width, height]
+
             form_key(preview_window, b'F2')
             wait_for_predicate('confirmed opacity saved',
                 lambda: json.loads(state.read_text())['launcher_opacity'] == 71,
@@ -710,7 +737,7 @@ def run(options):
             assert json.loads(state.read_text())['schema_version'] == 12
             window = wait_for_predicate('captured draft resumed', editor_window,
                 time.monotonic() + 5, process=process)
-            capture('settings-opacity-resumed.png')
+            capture_opacity_notice('saved', 'settings-opacity-resumed.png')
             form_key(window, b'F3')
             wait_for_predicate('remaining draft applied',
                 lambda: json.loads(state.read_text())['motion'] != old_motion,
@@ -747,12 +774,7 @@ def run(options):
                     lambda: 'Preview menu opacity' not in named_windows(),
                     time.monotonic() + 5, process=process)
                 assert launcher_opacity() == 85 and state.read_bytes() == saved
-                notice_window = wait_for_predicate('partial outcome notice mapped',
-                    lambda: named_windows().get('Aether Desktop'),
-                    time.monotonic() + 5, process=process)
-                nx, ny, nw, nh = client.geometry(notice_window)
-                assert 0 <= nx and 0 <= ny and nx + nw <= 1440 and ny + nh <= 900
-                capture('settings-opacity-write-refused.png')
+                capture_opacity_notice('unsaved', 'settings-opacity-write-refused.png')
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
                 os.close(lock)

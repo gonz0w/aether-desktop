@@ -102,6 +102,33 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Settings feedback · #75
+
+Codex leads `codex/75-opacity-feedback` from #734. The
+[Linux review](verification/LINUX-SESSION-2026-12-31.md) found breaks
+inside words in the opacity confirmation and write-refusal notices.
+For the #75 error and recovery checks, a user saving launcher opacity
+must see whether it was saved, what remains active and how to recover
+when saving fails. Keep the rendering caveat, keyboard dismissal and
+existing timeout. Change only those messages and affected checks.
+Keep storage, preview policy, general diagnostic formatting, other
+surfaces and native qualification out of scope.
+
+Require Go regressions for both controller outcomes, the Linux desktop
+fixture, inspection of both notices, local checks and separate review.
+The lead owns desktop75-feedback offline with two CPUs, 3 GiB RAM and
+4 GiB scratch for 30 minutes, plus /private/tmp/desktop75-feedback up
+to 32 MiB until review. Retain a compact verification record and retire
+the disposable lab and scratch. Allow two evidence-led corrections,
+stop on repeated unexplained failure and preserve distinct diagnostics.
+
+Both [opacity outcomes](verification/LINUX-SESSION-2026-12-31.md#opacity-notices-for-75)
+reproduced the split words on #734 and passed with the revised lines.
+The live desktop check confirmed persistence and locked-write behavior.
+Escape dismissed each notice. Visual inspection found complete text and
+unobscured buttons. Keep #75 open for physical, assistive and installed
+qualification.
+
 ### Linux session checkpoint · #52 and #5
 
 Codex leads the shared Linux check of #500 through #733. Verify the staged

@@ -22,10 +22,11 @@ def digest(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def executable():
+def executable(elf_type=2):
     header = bytearray(64)
     header[:6] = b'\x7fELF\x02\x01'
-    header[16:20] = b'\x02\x00\x3e\x00'
+    header[16:18] = elf_type.to_bytes(2, 'little')
+    header[18:20] = b'\x3e\x00'
     return bytes(header)
 
 
@@ -162,6 +163,19 @@ class StageComparison(unittest.TestCase):
         self.manifest['packages'][1]['depends'] = ['desktop']
         self.seal()
         self.reject()
+
+    def test_development_program_types(self):
+        path = self.root / 'stage/desktop/usr/local/bin/fvwm3'
+        for elf_type in (3, 1, 4):
+            with self.subTest(elf_type=elf_type):
+                path.write_bytes(executable(elf_type))
+                self.payload['files']['command/fvwm3'] = digest(path.read_bytes())
+                self.seal()
+                if elf_type == 3:
+                    self.assertFalse(self.compare()['qualified'])
+                else:
+                    with self.assertRaisesRegex(ValueError, 'ELF type'):
+                        self.compare()
 
     def test_hash_mode_and_elf_drift(self):
         path = self.root / 'stage/desktop/usr/local/bin/fvwm3'
@@ -327,6 +341,16 @@ class PairVerification(InstalledFixture):
         extra = path.parent / 'extra'
         extra.write_bytes(executable())
         self.reject()
+
+    def test_installed_pair_requires_exec(self):
+        path = self.candidate / 'stage/usr/local/bin/fvwm3'
+        for elf_type in (1, 3, 4):
+            with self.subTest(elf_type=elf_type):
+                path.write_bytes(executable(elf_type))
+                self.payload['files']['installed/fvwm3'] = digest(path.read_bytes())
+                self.seal()
+                with self.assertRaisesRegex(ValueError, 'ELF type'):
+                    self.verify()
 
     def test_elf_and_notice_drift(self):
         path = self.candidate / 'stage/usr/local/bin/fvwm3'
@@ -641,6 +665,17 @@ class VisibleStageVerification(InstalledFixture):
                 path.write_bytes(data + b'drift')
                 self.reject()
                 path.write_bytes(data)
+
+    def test_visible_program_requires_exec(self):
+        source = 'installed/aether-terminal'
+        for elf_type in (1, 3, 4):
+            with self.subTest(elf_type=elf_type):
+                data = executable(elf_type)
+                self.paths[source].write_bytes(data)
+                self.payload['files'][source] = digest(data)
+                self.seal()
+                with self.assertRaisesRegex(ValueError, 'ELF type'):
+                    self.verify()
 
     def test_non_elf_program_even_with_matching_digest_is_rejected(self):
         source = 'installed/aether-terminal'

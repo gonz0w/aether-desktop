@@ -627,6 +627,17 @@ session launches the terminal twice. A successful report has
 `qualified: false`. This inspection does not qualify a guest, endpoint
 behavior or Zsh.
 
+To inspect static linkage as well, add `--static-linkage` to the command.
+The option works with the v2 selection and with `--slate` for v3. Keep the
+private stage stationary during verification and put a trusted host `readelf`
+on `PATH`. LLVM 21.1.8 `llvm-readelf` was checked under the name `readelf`.
+The check requires at least one `LOAD` segment in each of the six programs.
+It rejects `INTERP`, `DYNAMIC`, `NEEDED`, `RPATH` and `RUNPATH` entries.
+Each `programs` entry gains a `linkage` object with `interpreter`, `needed`
+and `load_segments`. Failure produces no report. Without the option the
+existing report and checks are unchanged. This host inspection does not
+execute the programs or establish their behavior on Aether.
+
 Both the v2 and Slate v3 reports include `staged_bytes`. Read `total`
 for the sum of file lengths. Use `by_package` for the owning packages
 or `by_kind` for programs, configuration and notices. Each breakdown

@@ -1,0 +1,86 @@
+{
+  "file_count": 131,
+  "manifest_sha256": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "payload_sha256": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3",
+  "programs": {
+    "installed/FvwmCommand": {
+      "bytes": 45555,
+      "input": "installed/FvwmCommand",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 3,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "go-command-client",
+      "path": "/usr/local/bin/FvwmCommand",
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150"
+    },
+    "installed/FvwmMFL": {
+      "bytes": 328656,
+      "input": "installed/FvwmMFL",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 4,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "fvwm-mfl",
+      "path": "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL",
+      "sha256": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c"
+    },
+    "installed/Xvfb": {
+      "bytes": 1361552,
+      "input": "installed/Xvfb",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 4,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "xvfb-aether",
+      "path": "/usr/libexec/aether/Xvfb",
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+    },
+    "installed/aether-display": {
+      "bytes": 6544,
+      "input": "installed/aether-display",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 2,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "aether-display",
+      "path": "/usr/libexec/aether/aether-display",
+      "sha256": "fb5431c57c0ccc13917151b9096ebea09ee994bcdf21808e689995235e7e0e7d"
+    },
+    "installed/aether-terminal": {
+      "bytes": 156176,
+      "input": "installed/aether-terminal",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 4,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "aether-terminal",
+      "path": "/usr/local/bin/aether-terminal",
+      "sha256": "3dc6fe3762cac7a9268d82edfd254557884a79d8ed9c123b09ee50e4acc20f19"
+    },
+    "installed/fvwm3": {
+      "bytes": 3771816,
+      "input": "installed/fvwm3",
+      "linkage": {
+        "interpreter": null,
+        "load_segments": 4,
+        "needed": []
+      },
+      "mode": "0755",
+      "package": "aether-desktop",
+      "path": "/usr/local/bin/fvwm3",
+      "sha256": "141d033e36dce8c7028551136bc42877e175be80fe631f9f745b56bd8739bf01"
+    }
+  },
+  "qualified": false
+}

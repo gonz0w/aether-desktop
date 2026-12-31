@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52, #11 and #13 · Visible program linkage.** Codex leads
+`codex/52-stage-linkage` from #721. Add an opt-in host check of all
+six pinned programs in both visible layouts using the existing ELF
+reader. Require loadable segments and no interpreter, dynamic segment
+or shared dependencies. Leave default reports, selections and loader
+policy unchanged. Cover positive and negative CLI cases, check the
+retained #684 stage and compare independently. Require repository
+checks and separate review. No staged execution, guest or rebuild.
+The lead owns a temporary host reader alias below 1 MiB until check
+exit and up to 16 KiB of compact evidence under verification/slate-684
+through release review. Stop on mismatched inputs.
+
+The [linkage check](verification/SLATE-LINKAGE-2026-12-31.md)
+passed on all six retained programs. A separate program header read
+matched the segment counts. The default report remained unchanged.
+The 36 stage and 25 package tests passed after adding the option.
+Keep loader and installed behavior with the native checkpoint.
+
 **#11, #13 and #52 · Personal Slate static inputs.** Codex leads
 `codex/11-13-static-inputs` from #720. Recheck the retained Desktop
 source archives against the #715 inventory and the client sysroot

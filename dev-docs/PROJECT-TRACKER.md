@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 · Program file types.** Codex leads `codex/52-program-types`
+from #716. Check that a matching digest and machine cannot admit a
+relocatable object as a program. Match the current installed profile's
+EXEC requirement and preserve development support for DYN. Cover the
+pair, visible and development paths with host tests and check the
+retained stage under the #716 temporary limits. Require repository
+checks and independent review. No loader, build, selection or guest
+change. Keep native execution and linkage acceptance separate.
+
+Eight host cases accepted the wrong ELF type with matching digests.
+The corrected checks reject REL and CORE on all three paths and DYN
+on both installed paths. The development DYN control passed. All 33
+stage and 25 package tests passed. The retained #684 stage still
+passed with six EXEC files and unchanged totals. As in #716 the pair
+inputs came from that stage. No installed launch was attempted.
+
 **#52 and #226 · Visible package sizes.** Codex leads
 `codex/52-226-stage-costs` from #715. Count the verified file bytes
 by package and kind in both visible stage reports. Count each target

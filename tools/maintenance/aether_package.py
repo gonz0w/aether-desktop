@@ -33,6 +33,8 @@ OPTIONS = {
 }
 # Meson CPU family, ELF e_machine and Go GOARCH use different vocabularies.
 CPUS = {'x86_64': (62, 'amd64'), 'aarch64': (183, 'arm64')}
+ET_EXEC = 2
+ET_DYN = 3
 C_REQUIREMENTS = [
     'fontconfig', 'ice', 'libevent >=2.0', 'x11 with XKB', 'xft', 'xrandr >=1.5',
     'xt', 'xtrans', 'xext', 'libpng >=1.6.59', 'freetype2', 'xcursor', 'xrender',
@@ -255,6 +257,16 @@ def check_machine(path, cpu):
     if (len(header) != 64 or not header.startswith(b'\x7fELF\x02\x01')
             or int.from_bytes(header[18:20], 'little') != CPUS[cpu][0]):
         raise ValueError(f'{path}: expected little-endian ELF64 for {cpu}')
+    return int.from_bytes(header[16:18], 'little')
+
+
+def check_stage_program(path, *, installed):
+    # Development can include PIE. The installed process profile uses ET_EXEC.
+    elf_type = check_machine(path, 'x86_64')
+    allowed = (ET_EXEC,) if installed else (ET_EXEC, ET_DYN)
+    if elf_type not in allowed:
+        expected = 'EXEC' if installed else 'EXEC or DYN'
+        raise ValueError(f'{path}: expected ELF type {expected}')
 
 
 def libraries(files, system, cpu, sysroot, libdirs):
@@ -538,7 +550,7 @@ def stage_members(packages, hashes):
     return members
 
 
-def checked_stage_members(stage_root, members, hashes):
+def checked_stage_members(stage_root, members, hashes, *, installed=False):
     found = staged_paths(stage_root / 'stage', members)
     for key, path in sorted(found.items()):
         row = members[key]
@@ -549,7 +561,7 @@ def checked_stage_members(stage_root, members, hashes):
         if identity['sha256'] != hashes[row['input']]:
             raise ValueError(f'{target}: staged digest mismatch')
         if row['mode'] == '0755':
-            check_machine(path, 'x86_64')
+            check_stage_program(path, installed=installed)
         yield dict(row, **identity)
 
 
@@ -642,7 +654,7 @@ def installed_inputs(candidate, manifest_path, manifest_sha256, payload_path, pa
         if identity['sha256'] != hashes[source]:
             raise ValueError(f'{source}: candidate digest mismatch')
         if mode == '0755':
-            check_machine(path, 'x86_64')
+            check_stage_program(path, installed=True)
         verified[source] = dict(selected, **identity)
     return verified, members, hashes
 
@@ -817,7 +829,7 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
     programs = {}
     by_package = {}
     by_kind = dict(programs=0, configuration=0, notices=0)
-    for entry in checked_stage_members(stage_root, members, hashes):
+    for entry in checked_stage_members(stage_root, members, hashes, installed=True):
         # Count target paths, including distinct copies of one notice input.
         owner = entry['package']
         size = entry['bytes']

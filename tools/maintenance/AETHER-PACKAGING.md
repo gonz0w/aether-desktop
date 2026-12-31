@@ -591,6 +591,12 @@ and the cJSON and compiler runtime notices. It does not execute those files
 or verify the build receipt. Other packages, license approval, guest behavior
 and release qualification need their own checks.
 
+Both `verify-pair` and `verify-visible-stage` require little-endian
+x86_64 ELF64 programs with type `EXEC` for the current installed profile.
+The development `compare-stage` check also accepts `DYN` to allow
+position-independent executables. The header type alone cannot establish
+static linkage or confirm that the loader can start a program.
+
 If the command fails, read its diagnostic and check the selected manifest,
 independent pins and candidate paths. Restore the intended inputs or rebuild
 in a fresh output directory before retrying. A failure produces no report.

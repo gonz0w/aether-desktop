@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 · Verify embedded Slate inputs.** Codex leads
+`codex/52-slate-defaults-check` from #713. Check whether a fully
+pinned stage can pass with the decoration fragment alone. Require
+both shipped inputs in the manager at build and stage verification.
+Preserve the non-Slate path, launch arguments, package selections and
+report format. Use focused host regressions, repository and whitespace
+checks and independent review. No guest, rebuild or profile change.
+
+The verifier accepted synthetic managers with missing defaults and
+with one changed byte after both fixture digests were refreshed.
+Sharing the builder's check rejected both. All 52 stage, manager and
+decoration tests passed. A read-only comparison against the
+[offline pins](verification/SLATE-OFFLINE-684-2026-12-29.md) checked
+131 retained stage members and both embedded inputs in manager
+`141d033e`. This checked the staged bytes only. The separate build
+pair and guest behavior were not requalified. Keep #52 open.
+
 **#3 and #52 · Compatibility receipt integrity.** Codex leads
 `codex/3-installed-corpus-map` from #712. Check whether changes to the
 three staged files can escape detection during the exercise. Require

@@ -17,8 +17,8 @@ import tempfile
 import aether_c_deps as deps
 import aether_process as process
 from aether_clients import verify_overlay
-from aether_package import OPTIONS, plan, visible_decorations
-from common import ROOT, fresh_output, source_file
+from aether_package import OPTIONS, check_slate_manager, core_defaults, plan, visible_decorations
+from common import ROOT, fresh_output
 from source import file_identity
 
 # Aether's desktop mapping adapter works before pthread initialization and
@@ -53,15 +53,6 @@ def extract_runtime(archive, support, notice):
                 wanted.pop(member.name).write_bytes(source.extractfile(member).read())
     if wanted:
         raise ValueError('missing compiler-rt inputs')
-
-
-def core_defaults():
-    """Keep the installed core Read bounded and independent of host files."""
-    with source_file(ROOT, 'fvwm/ConfigFvwmDefaults').open('rb') as stream:
-        data = stream.read(8193)
-    if not data or len(data) > 8192 or b'\0' in data:
-        raise ValueError('invalid ConfigFvwmDefaults')
-    return data
 
 
 def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False, pinned_restart=False):
@@ -224,11 +215,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                     if personal:
                         needed.add('fvwm_aether_config')
                     needed.add('fmemopen')
-                    manager = binary.read_bytes()
-                    if core_defaults() not in manager:
-                        raise ValueError('missing embedded ConfigFvwmDefaults')
-                    if visible_decorations()['config'].encode('ascii') not in manager:
-                        raise ValueError('missing embedded Slate rules')
+                    check_slate_manager(binary, visible_decorations())
                 needed.update({'__wrap_stat', '__wrap_socketpair', 'CMD_SetEnv',
                                'CMD_Send_Reply', '__wrap_connect', 'waitpid',
                                '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',

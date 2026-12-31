@@ -456,16 +456,31 @@ class VisibleStageVerification(InstalledFixture):
         self.seal()
         with self.assertRaisesRegex(ValueError, 'embedded'):
             check()
-        for path in (self.candidate / 'stage/usr/local/bin/fvwm3', self.paths['installed/fvwm3']):
-            path.write_bytes(executable() + fragment)
-        self.payload['files']['installed/fvwm3'] = digest(executable() + fragment)
-        self.seal()
+
+        def set_manager(data):
+            for path in (self.candidate / 'stage/usr/local/bin/fvwm3',
+                         self.paths['installed/fvwm3']):
+                path.write_bytes(data)
+            self.payload['files']['installed/fvwm3'] = digest(data)
+            self.seal()
+
+        defaults = (package.ROOT / 'fvwm/ConfigFvwmDefaults').read_bytes()
+        set_manager(executable() + defaults)
+        with self.assertRaisesRegex(ValueError, 'embedded Slate rules'):
+            check()
+        set_manager(executable() + fragment + defaults)
         with self.assertRaisesRegex(ValueError, 'missing Slate'):
             check()
         name = 'installed/aether-decorations.fvwm'
         self.add_staged('aether-desktop', name, profile['path'][1:], fragment, '0644')
         self.seal()
         self.assertEqual(check()['decorations']['sha256'], profile['sha256'])
+        for data in (b'', defaults[:-1] + b'!'):
+            with self.subTest(defaults_bytes=len(data)):
+                set_manager(executable() + fragment + data)
+                with self.assertRaisesRegex(ValueError, 'ConfigFvwmDefaults'):
+                    check()
+        set_manager(executable() + fragment + defaults)
         with self.assertRaises(ValueError):
             self.verify()
         self.paths[name].write_bytes(fragment + b'Quit\n')

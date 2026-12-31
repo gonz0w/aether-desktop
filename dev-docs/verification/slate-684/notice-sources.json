@@ -1,0 +1,868 @@
+{
+  "desktop": "08e239042b8877de7c508edef0785f48858a0e5c",
+  "manifest_sha256": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "notices": {
+    "notices/aether/COPYRIGHT.musl": {
+      "bytes": 6196,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/aether/COPYRIGHT.musl",
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "source": "SDK:COPYRIGHT.musl"
+    },
+    "notices/aether/LICENSE": {
+      "bytes": 1286,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/aether/LICENSE",
+      "sha256": "904f4df177e4f135c1c39893a81db4c5199909a3bd9a2f5ad7c449fab7e92c1c",
+      "source": "Aether:LICENSE"
+    },
+    "notices/aether/cJSON-LICENSE.txt": {
+      "bytes": 1121,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/aether-desktop/cJSON-LICENSE.txt",
+      "sha256": "3384d75264549cd04a5c00538a15871785f3f6ba60a779781df747d591655892",
+      "source": "Desktop:libs/cJSON.c (header)"
+    },
+    "notices/aether/compiler-rt-LICENSE.TXT": {
+      "bytes": 16708,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/aether/compiler-rt-LICENSE.TXT",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "source": "compiler-rt-21.1.8.src.tar.xz:compiler-rt-21.1.8.src/LICENSE.TXT"
+    },
+    "notices/fvwm/aether-desktop/COPYING": {
+      "bytes": 18127,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/aether-desktop/COPYING",
+      "sha256": "4568329b7439a9bd860862c1668fbf7f0d690c031e56ee8336ed92f4d383ab02",
+      "source": "Desktop:COPYING"
+    },
+    "notices/fvwm/aether-desktop/COPYRIGHT.musl": {
+      "bytes": 6196,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/aether-desktop/COPYRIGHT.musl",
+      "sha256": "b870108ec5e7790e9f9919064f1b9421d62d5f9b0e6c230c6adf7ea2da62e97b",
+      "source": "SDK:COPYRIGHT.musl"
+    },
+    "notices/fvwm/aether-desktop/THIRD_PARTY_NOTICES.md": {
+      "bytes": 1304,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/aether-desktop/THIRD_PARTY_NOTICES.md",
+      "sha256": "15bcd5786241a33f5ceaf285c20cb9fc4b99fe928304f40ead7ea1b24f34b69b",
+      "source": "Desktop:THIRD_PARTY_NOTICES.md"
+    },
+    "notices/fvwm/aether-desktop/queue.h": {
+      "bytes": 29414,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/aether-desktop/queue.h",
+      "sha256": "ee9edfffec50c98487de40fecf9d28973a8ef0704f18eeeef0eb85da256122b9",
+      "source": "Desktop:libs/queue.h"
+    },
+    "notices/fvwm/expat-2.11.0/COPYING": {
+      "bytes": 1144,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/expat-2.11.0/COPYING",
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "source": "expat-2.11.0.tar.xz:expat-2.11.0/COPYING"
+    },
+    "notices/fvwm/fontconfig-2.18.4/COPYING": {
+      "bytes": 8616,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/fontconfig-2.18.4/COPYING",
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+      "source": "fontconfig-2.18.4.tar.gz:fontconfig-2.18.4/COPYING"
+    },
+    "notices/fvwm/fontconfig-2.18.4/fc-case/CaseFolding.txt": {
+      "bytes": 87539,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/fontconfig-2.18.4/fc-case/CaseFolding.txt",
+      "sha256": "ff8d8fefbf123574205085d6714c36149eb946d717a0c585c27f0f4ef58c4183",
+      "source": "fontconfig-2.18.4.tar.gz:fontconfig-2.18.4/fc-case/CaseFolding.txt"
+    },
+    "notices/fvwm/freetype-2.14.3/LICENSE.TXT": {
+      "bytes": 2149,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/freetype-2.14.3/LICENSE.TXT",
+      "sha256": "bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b",
+      "source": "freetype-2.14.3.tar.xz:freetype-2.14.3/LICENSE.TXT"
+    },
+    "notices/fvwm/freetype-2.14.3/docs/FTL.TXT": {
+      "bytes": 6743,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/freetype-2.14.3/docs/FTL.TXT",
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "source": "freetype-2.14.3.tar.xz:freetype-2.14.3/docs/FTL.TXT"
+    },
+    "notices/fvwm/freetype-2.14.3/docs/GPLv2.TXT": {
+      "bytes": 17994,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/freetype-2.14.3/docs/GPLv2.TXT",
+      "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+      "source": "freetype-2.14.3.tar.xz:freetype-2.14.3/docs/GPLv2.TXT"
+    },
+    "notices/fvwm/freetype-2.14.3/src/bdf/README": {
+      "bytes": 5972,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/freetype-2.14.3/src/bdf/README",
+      "sha256": "7984455e7e5a9faba3797c8bf095fbe10cc846316b7320aff8c58402e22b82fe",
+      "source": "freetype-2.14.3.tar.xz:freetype-2.14.3/src/bdf/README"
+    },
+    "notices/fvwm/freetype-2.14.3/src/pcf/README": {
+      "bytes": 3311,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/freetype-2.14.3/src/pcf/README",
+      "sha256": "18d9782898d9eac04476e2f744678137b2a889689ed3e923e052fc396a86f86b",
+      "source": "freetype-2.14.3.tar.xz:freetype-2.14.3/src/pcf/README"
+    },
+    "notices/fvwm/libICE-1.1.2/COPYING": {
+      "bytes": 1169,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libICE-1.1.2/COPYING",
+      "sha256": "60105b7ea93cb07a67fee8443b092b727e3db7f0dff4fbe05bc6cd7747fb53c8",
+      "source": "libICE-1.1.2.tar.xz:libICE-1.1.2/COPYING"
+    },
+    "notices/fvwm/libSM-1.2.6/COPYING": {
+      "bytes": 2244,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libSM-1.2.6/COPYING",
+      "sha256": "136fb258a67a2810302c6cd99525b068e6f875b8f1031a93b34edad3ffc740a5",
+      "source": "libSM-1.2.6.tar.xz:libSM-1.2.6/COPYING"
+    },
+    "notices/fvwm/libX11-1.8.14/COPYING": {
+      "bytes": 45013,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libX11-1.8.14/COPYING",
+      "sha256": "eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395",
+      "source": "libX11-1.8.14.tar.gz:libX11-1.8.14/COPYING"
+    },
+    "notices/fvwm/libXau-1.0.12/COPYING": {
+      "bytes": 1148,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXau-1.0.12/COPYING",
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+      "source": "libXau-1.0.12.tar.xz:libXau-1.0.12/COPYING"
+    },
+    "notices/fvwm/libXcursor-1.2.3/COPYING": {
+      "bytes": 1098,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXcursor-1.2.3/COPYING",
+      "sha256": "ad2e9d279088c5d612fb0e506ea8bb7d9f01b411e7f4b97b64589c3cd48a68f1",
+      "source": "libXcursor-1.2.3.tar.xz:libXcursor-1.2.3/COPYING"
+    },
+    "notices/fvwm/libXext-1.3.7/COPYING": {
+      "bytes": 11101,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXext-1.3.7/COPYING",
+      "sha256": "fd62910be4b13829d94e76c1447cf840953f0e225c4dc6c79349c84dd0557f22",
+      "source": "libXext-1.3.7.tar.gz:libXext-1.3.7/COPYING"
+    },
+    "notices/fvwm/libXfixes-6.0.2/COPYING": {
+      "bytes": 2211,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXfixes-6.0.2/COPYING",
+      "sha256": "a07d8a5a6972638a745a03983207a1052881c24eea29021fdca7794bea8d7774",
+      "source": "libXfixes-6.0.2.tar.xz:libXfixes-6.0.2/COPYING"
+    },
+    "notices/fvwm/libXft-2.3.9/COPYING": {
+      "bytes": 1105,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXft-2.3.9/COPYING",
+      "sha256": "7cda22286b1379b9b73df695f72cbad36595e65b039a5fbc5c89b69ecc44438c",
+      "source": "libXft-2.3.9.tar.xz:libXft-2.3.9/COPYING"
+    },
+    "notices/fvwm/libXrandr-1.5.5/COPYING": {
+      "bytes": 3645,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXrandr-1.5.5/COPYING",
+      "sha256": "73777e5be1cef2827d843e4b186803f050c66db472cf8076d88e2b5f71696e67",
+      "source": "libXrandr-1.5.5.tar.xz:libXrandr-1.5.5/COPYING"
+    },
+    "notices/fvwm/libXrender-0.9.13/COPYING": {
+      "bytes": 2164,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXrender-0.9.13/COPYING",
+      "sha256": "bbe1db89c48816c48248796adac91defd8fbde1141b145f01511781ab87f29a1",
+      "source": "libXrender-0.9.13.tar.gz:libXrender-0.9.13/COPYING"
+    },
+    "notices/fvwm/libXt-1.3.1/COPYING": {
+      "bytes": 6727,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libXt-1.3.1/COPYING",
+      "sha256": "75c5574ca04731d739b1420f55f2b7b47f30df895817f1b03d0d7f5c1fbee534",
+      "source": "libXt-1.3.1.tar.xz:libXt-1.3.1/COPYING"
+    },
+    "notices/fvwm/libevent-2.1.13-stable/LICENSE": {
+      "bytes": 4528,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libevent-2.1.13-stable/LICENSE",
+      "sha256": "ff02effc9b331edcdac387d198691bfa3e575e7d244ad10cb826aa51ef085670",
+      "source": "libevent-2.1.13-stable.tar.gz:libevent-2.1.13-stable/LICENSE"
+    },
+    "notices/fvwm/libpng-1.6.59/LICENSE": {
+      "bytes": 5345,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libpng-1.6.59/LICENSE",
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "source": "libpng-1.6.59.tar.xz:libpng-1.6.59/LICENSE"
+    },
+    "notices/fvwm/libxcb-1.17.0/COPYING": {
+      "bytes": 1337,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/libxcb-1.17.0/COPYING",
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "source": "libxcb-1.17.0.tar.xz:libxcb-1.17.0/COPYING"
+    },
+    "notices/fvwm/xcb-proto-1.17.0/COPYING": {
+      "bytes": 1337,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xcb-proto-1.17.0/COPYING",
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "source": "xcb-proto-1.17.0.tar.xz:xcb-proto-1.17.0/COPYING"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-applewmproto": {
+      "bytes": 1275,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-applewmproto",
+      "sha256": "aacd931f191b610902aee1e526090c2858aabc07969441fa2537ffd3e7049555",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-applewmproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-bigreqsproto": {
+      "bytes": 1136,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-bigreqsproto",
+      "sha256": "dabc025f93129a0eb2d17f37c719dbe5ecbcb5bc8f7bc7f4ce89fe04576cc0c2",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-bigreqsproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-compositeproto": {
+      "bytes": 2206,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-compositeproto",
+      "sha256": "3e980a770506b448897638632974bbcbdf2da3b99191dd0a03d3770097a46738",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-compositeproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-damageproto": {
+      "bytes": 1134,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-damageproto",
+      "sha256": "f67a18cb46c4c203c5122b4a901cfcc3178b2a62f83f31ca5fef5bdca3966094",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-damageproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-dmxproto": {
+      "bytes": 1138,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-dmxproto",
+      "sha256": "819e8dcd3dd2a44850c350331aa492230f86bccb0983dd739dec5ba36d7d2b8e",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dmxproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-dri2proto": {
+      "bytes": 1519,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-dri2proto",
+      "sha256": "0c306691492c4d7a8cda1ec3847668b797887dddcd7e986b4c166ae27619af7d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dri2proto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-dri3proto": {
+      "bytes": 1128,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-dri3proto",
+      "sha256": "64a579d1a0b3347301d87c94698a58ea7933d0ae6ca7e8fdd702fde2ea376301",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dri3proto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-evieproto": {
+      "bytes": 1106,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-evieproto",
+      "sha256": "9936421f7516f7a17ae560b6989636b493e55c01128b543c7e72441568c3cba4",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-evieproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-fixesproto": {
+      "bytes": 2240,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-fixesproto",
+      "sha256": "fb361c7c4322e4919ae193c5a20055d5190c23aa50480fd0a41f4d439cae2bc6",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fixesproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-fontcacheproto": {
+      "bytes": 1386,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-fontcacheproto",
+      "sha256": "1ab381e978bff63d68be2e4f235d51935f3f16f3ba3bebf83afa99a70c0484a2",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fontcacheproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-fontsproto": {
+      "bytes": 4305,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-fontsproto",
+      "sha256": "f4af05774b02ae149357cc26f7bf5ef1116c2e09373c2492081a3a1892c58417",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fontsproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-glproto": {
+      "bytes": 1483,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-glproto",
+      "sha256": "823deb4673d3f26aa8c90e704888299648f00be3262f9363eaeecedcd65b936d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-glproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-inputproto": {
+      "bytes": 3230,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-inputproto",
+      "sha256": "5e083a2ace0215a6084c877c023a6079952ba803d692488203ba4269196debe3",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-inputproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-kbproto": {
+      "bytes": 1164,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-kbproto",
+      "sha256": "883f26ebeffb29f955c1e2becdee284bce16c7139b1410f6f7331d3bd59bfc78",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-kbproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-lg3dproto": {
+      "bytes": 1149,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-lg3dproto",
+      "sha256": "2467132d97b75edba05d908604124be2f46ee113954f848c99bcd938055e8e4b",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-lg3dproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-pmproto": {
+      "bytes": 1136,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-pmproto",
+      "sha256": "8442b5f22f2fb13017a4302a906e7dedc899267b41f613558970941120170128",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-pmproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-presentproto": {
+      "bytes": 1128,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-presentproto",
+      "sha256": "64a579d1a0b3347301d87c94698a58ea7933d0ae6ca7e8fdd702fde2ea376301",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-presentproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-printproto": {
+      "bytes": 1550,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-printproto",
+      "sha256": "46f599055002bbf3e6ce244bde8d9ebe5ec24ae7906836db186773a9791d0b75",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-printproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-randrproto": {
+      "bytes": 1252,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-randrproto",
+      "sha256": "41c13dcd09147ed2440286f2fb8151df8ebee06deee4ed78ddf094601c216d3d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-randrproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-recordproto": {
+      "bytes": 986,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-recordproto",
+      "sha256": "e37891ac36e827611d6e7ae51ddb14a9cc9ba56f6cc87c55b6ce3b6d76cd2bf4",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-recordproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-renderproto": {
+      "bytes": 1095,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-renderproto",
+      "sha256": "e0ca4f1d27a95ef7552ccdfce7e95ddf1e8b10ac713a05b49e8bd82713d7914b",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-renderproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-resourceproto": {
+      "bytes": 1280,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-resourceproto",
+      "sha256": "403e7be948674530ad40669b1e3a31adeddb656502f3b0ef810d5d3cc35d0b52",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-resourceproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-scrnsaverproto": {
+      "bytes": 1315,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-scrnsaverproto",
+      "sha256": "fcbd3c628bf4d28ee3e6032054bf44bbe58f3b1a944dad856a8d3eb6b37ea412",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-scrnsaverproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-trapproto": {
+      "bytes": 974,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-trapproto",
+      "sha256": "2c1807ecb78dddba1a9cd612a11bfdbc013b77144880ec3c268241495cb022dd",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-trapproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-videoproto": {
+      "bytes": 3430,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-videoproto",
+      "sha256": "f8f49bbad61967ebc890fb79fff5bfb7cfc1c341aa8f8dee13eb3fb534040b47",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-videoproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-windowswmproto": {
+      "bytes": 1125,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-windowswmproto",
+      "sha256": "eb183a00c61bb47992f096b6993ed7ec17518bea9c285fe87efff7f622cc6c12",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-windowswmproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-x11proto": {
+      "bytes": 5256,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-x11proto",
+      "sha256": "da835951edc6e3b8d168d6afe7447c65d0b9a99937293cf3f288bba8244a9f86",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-x11proto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xcmiscproto": {
+      "bytes": 1142,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xcmiscproto",
+      "sha256": "5531d18cfcc944dab39991f63f182cbbce3fe493ba0c7cf08a25c0d01ee84482",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xcmiscproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xextproto": {
+      "bytes": 9020,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xextproto",
+      "sha256": "9ce418e7d81cb230d8a53b07a7d9d705fc830dd095c104ba5d9405dc98be8357",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xextproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86bigfontproto": {
+      "bytes": 1247,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86bigfontproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86bigfontproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86dgaproto": {
+      "bytes": 1247,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86dgaproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86dgaproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86driproto": {
+      "bytes": 1187,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86driproto",
+      "sha256": "4a05d06752388d9db71ee1006f371d4fb2c316a821fc2fc272db90b3ef978334",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86driproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86miscproto": {
+      "bytes": 1247,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86miscproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86miscproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86rushproto": {
+      "bytes": 1247,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86rushproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86rushproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xf86vidmodeproto": {
+      "bytes": 1275,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xf86vidmodeproto",
+      "sha256": "942bb46a3503a708948491699171b00b9e0dfb47818d9268b160bccc5f51a4b9",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86vidmodeproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xineramaproto": {
+      "bytes": 2455,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xineramaproto",
+      "sha256": "b2d8cda803e900915ce10f0ba735ff2c033b39c7cc5a8a436667ca583d4066fa",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xineramaproto"
+    },
+    "notices/fvwm/xorgproto-2026.1/COPYING-xwaylandproto": {
+      "bytes": 1125,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xorgproto-2026.1/COPYING-xwaylandproto",
+      "sha256": "309bd89bc2b30c6e3d3eb78f5377fa576475499e0ba936a9c3cba50ba5d6375c",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xwaylandproto"
+    },
+    "notices/fvwm/xtrans-1.6.0/COPYING": {
+      "bytes": 6211,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/xtrans-1.6.0/COPYING",
+      "sha256": "3fe68a84ab89e82947e560316ab70cf2d02a8b978ae5cf4fbdfd53fc5b917308",
+      "source": "xtrans-1.6.0.tar.xz:xtrans-1.6.0/COPYING"
+    },
+    "notices/fvwm/zlib-1.3.2/LICENSE": {
+      "bytes": 1002,
+      "package": "aether-desktop",
+      "path": "/usr/share/licenses/fvwm/zlib-1.3.2/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "source": "zlib-1.3.2.tar.gz:zlib-1.3.2/LICENSE"
+    },
+    "notices/go-command-client/COPYING.desktop": {
+      "bytes": 18127,
+      "package": "go-command-client",
+      "path": "/usr/share/licenses/go-command-client/COPYING.desktop",
+      "sha256": "4568329b7439a9bd860862c1668fbf7f0d690c031e56ee8336ed92f4d383ab02",
+      "source": "Desktop:COPYING"
+    },
+    "notices/go-command-client/LICENSE.go": {
+      "bytes": 1453,
+      "package": "go-command-client",
+      "path": "/usr/share/licenses/go-command-client/LICENSE.go",
+      "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+      "source": "go1.27.2.darwin-arm64.tar.gz:go/LICENSE"
+    },
+    "notices/xvfb/libX11-1.8.12/COPYING": {
+      "bytes": 46458,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libX11-1.8.12/COPYING",
+      "sha256": "2e7012a140f000735a7172674a2d314398d79622444fba65d108b029b29ab283",
+      "source": "libX11-1.8.12.tar.xz:libX11-1.8.12/COPYING"
+    },
+    "notices/xvfb/libXau-1.0.12/COPYING": {
+      "bytes": 1148,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libXau-1.0.12/COPYING",
+      "sha256": "56abe29bb1d9806a9e04fa9f80fed2c0f18027594df3f098148d814aef6bddfa",
+      "source": "libXau-1.0.12.tar.xz:libXau-1.0.12/COPYING"
+    },
+    "notices/xvfb/libXfont2-2.0.10/COPYING": {
+      "bytes": 13834,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libXfont2-2.0.10/COPYING",
+      "sha256": "f9f1eee9a051133b1b0f1c71085ef5df09dd52e0d9c5dea6054ade99459d764d",
+      "source": "libXfont2-2.0.10.tar.xz:libXfont2-2.0.10/COPYING"
+    },
+    "notices/xvfb/libfontenc-1.1.10/COPYING": {
+      "bytes": 1071,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libfontenc-1.1.10/COPYING",
+      "sha256": "a4dda7a643b517794bfa23dc9605da030055df38ac8a5b9e1905e690975a59c4",
+      "source": "libfontenc-1.1.10.tar.xz:libfontenc-1.1.10/COPYING"
+    },
+    "notices/xvfb/libmd-1.1.0/COPYING": {
+      "bytes": 8018,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libmd-1.1.0/COPYING",
+      "sha256": "4365ef6255ad553fce69dd4bc0e093472c5d0e41b8ea493a545cc926ce171aa6",
+      "source": "libmd-1.1.0.tar.xz:libmd-1.1.0/COPYING"
+    },
+    "notices/xvfb/libxcb-1.17.0/COPYING": {
+      "bytes": 1337,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libxcb-1.17.0/COPYING",
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "source": "libxcb-1.17.0.tar.xz:libxcb-1.17.0/COPYING"
+    },
+    "notices/xvfb/libxkbfile-1.2.0/COPYING": {
+      "bytes": 3316,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/libxkbfile-1.2.0/COPYING",
+      "sha256": "e1b3fdad8037ab3f986ef9caaa7c8da47d8d55875e680c7d6011f6c07363ea7c",
+      "source": "libxkbfile-1.2.0.tar.xz:libxkbfile-1.2.0/COPYING"
+    },
+    "notices/xvfb/pixman-0.46.4/COPYING": {
+      "bytes": 2087,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/pixman-0.46.4/COPYING",
+      "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+      "source": "pixman-0.46.4.tar.xz:pixman-0.46.4/COPYING"
+    },
+    "notices/xvfb/xcb-proto-1.17.0/COPYING": {
+      "bytes": 1337,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xcb-proto-1.17.0/COPYING",
+      "sha256": "c5ffbfeaa501071ceeb97b7de2c0d703fdaa35de01c0fb6cbac1c28453a3e9fd",
+      "source": "xcb-proto-1.17.0.tar.xz:xcb-proto-1.17.0/COPYING"
+    },
+    "notices/xvfb/xkbcomp-1.4.7/COPYING": {
+      "bytes": 4394,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xkbcomp-1.4.7/COPYING",
+      "sha256": "6b833fdc05906ce57f016dc791db86830d49ee4da2861ce45806c50b3f4dda9e",
+      "source": "xkbcomp-1.4.7.tar.xz:xkbcomp-1.4.7/COPYING"
+    },
+    "notices/xvfb/xkeyboard-config-2.44/COPYING": {
+      "bytes": 9235,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xkeyboard-config-2.44/COPYING",
+      "sha256": "cdba4e9f8b6e034db53274030ee439d0d1eff252290e545f2c5de87197ab6b0a",
+      "source": "xkeyboard-config-2.44.tar.xz:xkeyboard-config-2.44/COPYING"
+    },
+    "notices/xvfb/xorg-server-21.1.26/COPYING": {
+      "bytes": 95075,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorg-server-21.1.26/COPYING",
+      "sha256": "c9f90a6669109aad6c9a7c3b46cc2c574221a73b792afa419336816b49da5c11",
+      "source": "xorg-server-21.1.26.tar.xz:xorg-server-21.1.26/COPYING"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-applewmproto": {
+      "bytes": 1275,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-applewmproto",
+      "sha256": "aacd931f191b610902aee1e526090c2858aabc07969441fa2537ffd3e7049555",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-applewmproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-bigreqsproto": {
+      "bytes": 1136,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-bigreqsproto",
+      "sha256": "dabc025f93129a0eb2d17f37c719dbe5ecbcb5bc8f7bc7f4ce89fe04576cc0c2",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-bigreqsproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-compositeproto": {
+      "bytes": 2206,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-compositeproto",
+      "sha256": "3e980a770506b448897638632974bbcbdf2da3b99191dd0a03d3770097a46738",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-compositeproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-damageproto": {
+      "bytes": 1134,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-damageproto",
+      "sha256": "f67a18cb46c4c203c5122b4a901cfcc3178b2a62f83f31ca5fef5bdca3966094",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-damageproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-dmxproto": {
+      "bytes": 1138,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-dmxproto",
+      "sha256": "819e8dcd3dd2a44850c350331aa492230f86bccb0983dd739dec5ba36d7d2b8e",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dmxproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-dri2proto": {
+      "bytes": 1519,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-dri2proto",
+      "sha256": "0c306691492c4d7a8cda1ec3847668b797887dddcd7e986b4c166ae27619af7d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dri2proto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-dri3proto": {
+      "bytes": 1128,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-dri3proto",
+      "sha256": "64a579d1a0b3347301d87c94698a58ea7933d0ae6ca7e8fdd702fde2ea376301",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-dri3proto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-evieproto": {
+      "bytes": 1106,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-evieproto",
+      "sha256": "9936421f7516f7a17ae560b6989636b493e55c01128b543c7e72441568c3cba4",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-evieproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-fixesproto": {
+      "bytes": 2240,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-fixesproto",
+      "sha256": "fb361c7c4322e4919ae193c5a20055d5190c23aa50480fd0a41f4d439cae2bc6",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fixesproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-fontcacheproto": {
+      "bytes": 1386,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-fontcacheproto",
+      "sha256": "1ab381e978bff63d68be2e4f235d51935f3f16f3ba3bebf83afa99a70c0484a2",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fontcacheproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-fontsproto": {
+      "bytes": 4305,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-fontsproto",
+      "sha256": "f4af05774b02ae149357cc26f7bf5ef1116c2e09373c2492081a3a1892c58417",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-fontsproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-glproto": {
+      "bytes": 1483,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-glproto",
+      "sha256": "823deb4673d3f26aa8c90e704888299648f00be3262f9363eaeecedcd65b936d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-glproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-inputproto": {
+      "bytes": 3230,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-inputproto",
+      "sha256": "5e083a2ace0215a6084c877c023a6079952ba803d692488203ba4269196debe3",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-inputproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-kbproto": {
+      "bytes": 1164,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-kbproto",
+      "sha256": "883f26ebeffb29f955c1e2becdee284bce16c7139b1410f6f7331d3bd59bfc78",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-kbproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-lg3dproto": {
+      "bytes": 1149,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-lg3dproto",
+      "sha256": "2467132d97b75edba05d908604124be2f46ee113954f848c99bcd938055e8e4b",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-lg3dproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-pmproto": {
+      "bytes": 1136,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-pmproto",
+      "sha256": "8442b5f22f2fb13017a4302a906e7dedc899267b41f613558970941120170128",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-pmproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-presentproto": {
+      "bytes": 1128,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-presentproto",
+      "sha256": "64a579d1a0b3347301d87c94698a58ea7933d0ae6ca7e8fdd702fde2ea376301",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-presentproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-printproto": {
+      "bytes": 1550,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-printproto",
+      "sha256": "46f599055002bbf3e6ce244bde8d9ebe5ec24ae7906836db186773a9791d0b75",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-printproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-randrproto": {
+      "bytes": 1252,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-randrproto",
+      "sha256": "41c13dcd09147ed2440286f2fb8151df8ebee06deee4ed78ddf094601c216d3d",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-randrproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-recordproto": {
+      "bytes": 986,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-recordproto",
+      "sha256": "e37891ac36e827611d6e7ae51ddb14a9cc9ba56f6cc87c55b6ce3b6d76cd2bf4",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-recordproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-renderproto": {
+      "bytes": 1095,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-renderproto",
+      "sha256": "e0ca4f1d27a95ef7552ccdfce7e95ddf1e8b10ac713a05b49e8bd82713d7914b",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-renderproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-resourceproto": {
+      "bytes": 1280,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-resourceproto",
+      "sha256": "403e7be948674530ad40669b1e3a31adeddb656502f3b0ef810d5d3cc35d0b52",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-resourceproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-scrnsaverproto": {
+      "bytes": 1315,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-scrnsaverproto",
+      "sha256": "fcbd3c628bf4d28ee3e6032054bf44bbe58f3b1a944dad856a8d3eb6b37ea412",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-scrnsaverproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-trapproto": {
+      "bytes": 974,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-trapproto",
+      "sha256": "2c1807ecb78dddba1a9cd612a11bfdbc013b77144880ec3c268241495cb022dd",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-trapproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-videoproto": {
+      "bytes": 3430,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-videoproto",
+      "sha256": "f8f49bbad61967ebc890fb79fff5bfb7cfc1c341aa8f8dee13eb3fb534040b47",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-videoproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-windowswmproto": {
+      "bytes": 1125,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-windowswmproto",
+      "sha256": "eb183a00c61bb47992f096b6993ed7ec17518bea9c285fe87efff7f622cc6c12",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-windowswmproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-x11proto": {
+      "bytes": 5256,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-x11proto",
+      "sha256": "da835951edc6e3b8d168d6afe7447c65d0b9a99937293cf3f288bba8244a9f86",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-x11proto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xcmiscproto": {
+      "bytes": 1142,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xcmiscproto",
+      "sha256": "5531d18cfcc944dab39991f63f182cbbce3fe493ba0c7cf08a25c0d01ee84482",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xcmiscproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xextproto": {
+      "bytes": 9020,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xextproto",
+      "sha256": "9ce418e7d81cb230d8a53b07a7d9d705fc830dd095c104ba5d9405dc98be8357",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xextproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86bigfontproto": {
+      "bytes": 1247,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86bigfontproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86bigfontproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86dgaproto": {
+      "bytes": 1247,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86dgaproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86dgaproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86driproto": {
+      "bytes": 1187,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86driproto",
+      "sha256": "4a05d06752388d9db71ee1006f371d4fb2c316a821fc2fc272db90b3ef978334",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86driproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86miscproto": {
+      "bytes": 1247,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86miscproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86miscproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86rushproto": {
+      "bytes": 1247,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86rushproto",
+      "sha256": "3591964e01a9cdfc9cc4149a847a431a3f3d98328cc9e5864c7a7831b29c4058",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86rushproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xf86vidmodeproto": {
+      "bytes": 1275,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xf86vidmodeproto",
+      "sha256": "942bb46a3503a708948491699171b00b9e0dfb47818d9268b160bccc5f51a4b9",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xf86vidmodeproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xineramaproto": {
+      "bytes": 2455,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xineramaproto",
+      "sha256": "b2d8cda803e900915ce10f0ba735ff2c033b39c7cc5a8a436667ca583d4066fa",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xineramaproto"
+    },
+    "notices/xvfb/xorgproto-2026.1/COPYING-xwaylandproto": {
+      "bytes": 1125,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xorgproto-2026.1/COPYING-xwaylandproto",
+      "sha256": "309bd89bc2b30c6e3d3eb78f5377fa576475499e0ba936a9c3cba50ba5d6375c",
+      "source": "xorgproto-2026.1.tar.xz:xorgproto-2026.1/COPYING-xwaylandproto"
+    },
+    "notices/xvfb/xtrans-1.6.0/COPYING": {
+      "bytes": 6211,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/xtrans-1.6.0/COPYING",
+      "sha256": "3fe68a84ab89e82947e560316ab70cf2d02a8b978ae5cf4fbdfd53fc5b917308",
+      "source": "xtrans-1.6.0.tar.xz:xtrans-1.6.0/COPYING"
+    },
+    "notices/xvfb/zlib-1.4/LICENSE": {
+      "bytes": 1002,
+      "package": "xvfb-aether",
+      "path": "/usr/share/licenses/xvfb/zlib-1.4/LICENSE",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "source": "zlib-1.4.tar.xz:zlib-1.4/LICENSE"
+    }
+  },
+  "payload_sha256": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3"
+}

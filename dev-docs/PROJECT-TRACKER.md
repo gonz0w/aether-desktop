@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52, #11 and #13 · Personal Slate notice sources.** Codex leads
+`codex/52-notice-sources` from #724. Compare every notice in the
+retained #684 stage with its pinned payload and source bytes. Keep
+server, client, host tool and direct inputs distinct. Check archive
+identities before reading members and verify the Desktop and Aether
+source versions where available. Record discrepancies and limits.
+Require negative controls, independent comparison, repository checks
+and separate review. No package edits, launch, native job, legal
+determination, advisory review or distribution decision.
+
+The lead owns up to 96 KiB of new records under verification/slate-684
+through candidate review and 2 MiB of temporary controls until exit.
+Read retained inputs in place without unpacking trees. Stop on a pin
+mismatch or repeated unexplained failure.
+
+The [source comparison](verification/SLATE-NOTICES-2026-12-31.md)
+matched all 123 notices and 659,944 bytes, including the refreshed
+Desktop notice that differs from the older SDK copy. The independent
+comparison agreed. Ten controls and a repeat inventory passed.
+Keep source delivery, distribution review and installed checks open.
+
 **#226 and #52 · Personal Slate build reuse and file layout.** Codex
 leads `codex/226-slate-layout` from #723. Reuse the private #723
 cross-build before cleanup. Check an unchanged build, one timestamp

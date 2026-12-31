@@ -648,6 +648,13 @@ These totals exclude directory metadata, filesystem allocation and
 other system packages. They do not measure memory or incremental disk
 use after installation.
 
+For notice provenance, compare the staged files with the sources
+selected for the package. The client SDK can contain older notices.
+In the [personal #684 comparison](../../dev-docs/verification/SLATE-NOTICES-2026-12-31.md),
+the refreshed Desktop notice matched the selected revision while
+the SDK copy predated the Shopify/go-lua entry. Preserve the pinned
+SDK and verify the separate packaging inputs before staging.
+
 ### Verify the visible manager launch
 
 The Desktop-owned `tools/maintenance/aether-visible-manager.argv` is the

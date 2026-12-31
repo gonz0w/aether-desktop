@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#3 and #52 · Build the C2 descriptor probe.** Codex leads
+`codex/3-aether-module-probe` from #730. Expose the existing
+module-fd-probe as an explicit test target for x86_64 Aether process
+builds. Keep Linux behavior, installed files, package selection and
+the frozen C2 test unchanged. Require a host cross-link against the
+pinned process inputs, ELF and build graph checks, repository checks
+and separate review. No dispatch, native execution or installed claim.
+The lead owns /private/tmp/desktop3-probe up to 512 MiB, two jobs,
+15 minutes, until review and compact evidence export. 465 GiB free.
+Stop on pin drift or repeated unexplained failure.
+
+The [C2 probe](verification/C2-PROBE-2026-12-31.md) linked at
+91,568 bytes. All previous targets, test registrations and install
+entries were preserved. The pinned process client accepts FvwmMFL
+and rejects both probe invocations. Keep installed C2 open with
+#52 and Aether #246 for module launch, child exec and report access.
+
 **#3 and #5 · Configuration observations.** Codex leads
 `codex/3-compat-observations` from #729. Require complete C1–C6
 observations before marking a compatibility receipt passed. Separate

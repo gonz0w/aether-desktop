@@ -1754,6 +1754,19 @@ if linux_live_x
     )
 endif
 
+# Aether can cross-link the C2 module without registering host X tests
+# or adding it to the installed desktop.
+if linux_live_x or (host == 'aether' and meson.get_external_property('aether_process', false))
+    module_fd_probe = executable(
+        'module-fd-probe', 'module_fd_probe.c',
+        include_directories: includedirs,
+        dependencies: all_found_deps,
+        link_with: libfvwm3,
+        build_by_default: linux_live_x,
+        install: false,
+    )
+endif
+
 if linux_live_x
     property_probe = executable(
         'test-property-x', 'test_property_x.c',
@@ -1774,12 +1787,6 @@ if linux_live_x
         suite: 'live-x',
         is_parallel: false,
         timeout: 60,
-    )
-    module_fd_probe = executable(
-        'module-fd-probe', 'module_fd_probe.c',
-        include_directories: includedirs,
-        dependencies: all_found_deps,
-        link_with: libfvwm3,
     )
     test(
         'compatibility-xvfb', py,

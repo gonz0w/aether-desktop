@@ -80,3 +80,61 @@ and rejected the [partial Rosetta observations](LIVE-TEXT-2026-12-31/compatibili
 Those earlier runs predate the new markers. Exercise them with the
 next shared Linux compatibility checkpoint. Candidate and installed
 acceptance remain open.
+
+## Shared Linux checkpoint after #731
+
+The [new Xvfb receipt](CONFIG-CORPUS-2026-12-31.json) covers Desktop
+`a6346be1240d7f2e421cf90d41b884ec686a952d`. The 14 host controls
+and all six live rows passed on ARM64 Ubuntu 24.04.5. Meson reported
+0.11 seconds for compatibility-corpus and 0.48 seconds for
+compatibility-xvfb. Both test registrations that use the probe
+(compatibility-xvfb and hardening-xvfb) referenced the same default,
+uninstalled Linux target. Only the compatibility tests ran.
+
+The core log independently recorded the following final echo sequence.
+The first marker separates the two identical binding echoes.
+
+```text
+compat-reload-applied
+compat-binding
+compat-mouse-done
+compat-binding
+compat-key-done
+compat-final
+```
+
+Both Read and PipeRead orders matched, all four descriptor counts
+were zero and the function, geometry, reload and menu checks passed.
+The staged fixture hashes and the four input hashes matched before
+and after the exercise. A separate hash pass agreed. The observations
+and fixture digests matched the [earlier ARM64 run](LIVE-TEXT-2026-12-31.md).
+The driver and three executable hashes differ between runs. Each
+receipt identifies its own build.
+
+Use the offline image `fvwm-x-local/text-atspi:20261129-ready` at
+`sha256:4c888f9ecc8e74eb207a3f465c5c9f4a1f6ee83d10ab315a71bf182b7ff1f012`.
+Use two CPUs, 3 GiB RAM, a private 4 GiB tmpfs at /tmp/work and
+an unprivileged build user. Mounting scratch over all of /tmp hid
+the image tools in the initial preflight. That empty lab was retired.
+Use the image's Go 1.27.2 SDK, GCC 13.3 and Meson 1.9.1. From the
+committed source archive in /tmp/work/src, run
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off
+meson setup off --prefix=/tmp/work/stage --wrap-mode=nodownload \
+    -Dauto_features=disabled -Dlive-x-tests=true -Dsession-dbus=enabled \
+    -Dfreetype=enabled -Dxrender=enabled -Dxfixes=enabled -Dxcursor=enabled \
+    -Dbidi=enabled -Diconv=enabled -Dnls=enabled -Dpng=disabled
+ninja -C off -j2 fvwm3 modules/FvwmMFL/FvwmMFL tests/module-fd-probe
+meson test -C off --no-rebuild -j1 compatibility-corpus compatibility-xvfb --print-errorlogs
+```
+
+GCC reported missing field initializers and Xvfb reported unresolved
+extended keysyms. Docker copy could not read the tmpfs results.
+Streaming the named files from the running lab recovered the receipt
+and logs without repeating the tests.
+
+This completes the queued Linux marker check. The [Aether launch
+restriction](C2-PROBE-2026-12-31.md), installed observations and
+frozen release candidate remain open. The previous Rosetta failure
+is preserved.

@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#3 and #5 · Shared Linux compatibility checkpoint.** Codex leads
+`codex/3-linux-compat-checkpoint` on #731. Verify the #730 binding
+markers and observation gate together with #731's Linux module target.
+Require the corpus tests, the live X C1–C6 exercise, all four descriptor
+reports, unchanged file identities, build graph inspection and separate
+review. No installed Aether selection, native execution, package edits
+or new profile. The lead owns the offline ARM64 desktop3-compat lab
+with two CPUs, 3 GiB RAM and 4 GiB scratch for up to 20 minutes and
+/private/tmp/desktop3-compat up to 32 MiB through review. 481 GiB free.
+Keep compact results under verification. Retire the lab after export
+and review. Stop on unexplained recurrence or two diagnosed corrections.
+
+The [shared Linux run](verification/CONFIG-CORPUS-2026-12-29.md#shared-linux-checkpoint-after-731)
+passed 14 host controls and all six live X rows, including distinct
+mouse and key markers and four zero descriptor reports. This completes
+the Linux follow-up to #730 and #731. Keep installed acceptance open.
+
 **#3 and #52 · Build the C2 descriptor probe.** Codex leads
 `codex/3-aether-module-probe` from #730. Expose the existing
 module-fd-probe as an explicit test target for x86_64 Aether process

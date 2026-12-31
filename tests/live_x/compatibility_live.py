@@ -60,6 +60,45 @@ def inputs(options):
         ("module-fd-probe", options.module_probe), ("driver", Path(__file__)))}
 
 
+def check_observations(evidence):
+    phases = ("read_piperead_order", "theme_reload_order")
+    expected = {
+        **{phase: ORDER for phase in phases},
+        "descriptor_reports": {
+            phase: {"read-fds.txt": "0", "pipe-fds.txt": "0"} for phase in phases},
+        "read_piperead_descriptors_not_inherited": "passed",
+        "initial_frame_size": [206, 150],
+        "reload_preserved_geometry": True,
+        "resized_client": [280, 160],
+        "theme_and_function_geometry": [120, 90, 286, 190],
+        "mouse_binding": "compat-binding",
+        "key_binding": "compat-binding",
+        "server_generated_mouse_and_key_bindings": "passed",
+        "themed_menu_popup_and_dismissal": "passed",
+    }
+    for name, value in expected.items():
+        actual = evidence.get(name)
+        if type(actual) is not type(value) or actual != value:
+            raise ValueError(f"missing or incorrect observation {name}: {actual!r}")
+
+
+def binding_echo(connection, action):
+    # Both bindings emit the same text. Finish the current action's echo
+    # stream before injecting the next one, rejecting any queued duplicate.
+    connection.expect_echo("compat-binding")
+    marker = f"compat-{action}-done"
+    connection.send(f"Echo {marker}\n".encode())
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        message = connection.record().get("echo", {}).get("message")
+        if message is None:
+            continue
+        if message != marker:
+            raise ValueError(f"expected {marker}, got {message!r}")
+        return "compat-binding"
+    raise TimeoutError(f"missing {marker}")
+
+
 def run(options):
     artifact = options.artifacts_dir.resolve()
     artifact.mkdir(parents=True, exist_ok=True)
@@ -90,6 +129,7 @@ def run(options):
         evidence["final_input_sha256"] = inputs(options)
         if evidence["final_input_sha256"] != evidence["input_sha256"]:
             raise ValueError("compatibility inputs changed during the run")
+        check_observations(evidence)
         evidence["status"] = "passed"
     except BaseException as error:
         evidence["error"] = repr(error)
@@ -187,8 +227,7 @@ def exercise(options, runtime, evidence, artifact):
         pointer.motion(10, 10)
         pointer.button(True)
         pointer.button(False)
-        connection.expect_echo("compat-binding")
-        evidence["mouse_binding"] = "compat-binding"
+        evidence["mouse_binding"] = binding_echo(connection, "mouse")
         client.x.XStringToKeysym.argtypes = [C.c_char_p]
         client.x.XStringToKeysym.restype = C.c_ulong
         client.x.XKeysymToKeycode.argtypes = [C.c_void_p, C.c_ulong]
@@ -205,8 +244,7 @@ def exercise(options, runtime, evidence, artifact):
             client.x.XSync(client.display, 0)
 
         key(b"F8")
-        connection.expect_echo("compat-binding")
-        evidence["key_binding"] = "compat-binding"
+        evidence["key_binding"] = binding_echo(connection, "key")
         connection.send(b"Popup CompatMenu\n")
         wait_for_predicate("menu pointer grab", pointer.grabbed,
                            time.monotonic() + 5, process=process)

@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#3 and #5 · Configuration observations.** Codex leads
+`codex/3-compat-observations` from #729. Require complete C1–C6
+observations before marking a compatibility receipt passed. Separate
+mouse and key echoes in the MFL stream. Preserve the frozen fixture
+bytes and actions, production code and installed gates. Require host
+regressions, comparison with the retained Linux observations, repository
+checks and separate review. Queue fresh real X with the next shared
+compatibility checkpoint. No native or package change. The lead owns
+temporary host fixtures below 2 MiB each until test exit.
+
+Host controls reproduced incomplete success and duplicate echo reuse.
+All 14 [compatibility tests](verification/CONFIG-CORPUS-2026-12-29.md#observation-checks--december-31)
+passed after the fix. Retained ARM64 observations passed the new
+value checks and partial Rosetta observations failed as expected.
+The new binding markers still need live X at the shared checkpoint.
+
 **#11 and #13 · Aether system links.** Codex leads
 `codex/11-13-system-links` from #728. Test final static links of
 the 21 client archives against the pinned #684 startup files, libc,

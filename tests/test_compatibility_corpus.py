@@ -6,6 +6,7 @@
 import json
 from pathlib import Path
 import shutil
+import socket
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -97,8 +98,84 @@ class Corpus(unittest.TestCase):
                 driver.run(self.options)
         self.assertEqual(json.loads(self.receipt.read_text())["status"], "incomplete")
 
-    def test_unchanged_staged_configuration(self):
+    def observations(self):
+        return {
+            "read_piperead_order": list(driver.ORDER),
+            "theme_reload_order": list(driver.ORDER),
+            "descriptor_reports": {
+                phase: {"read-fds.txt": "0", "pipe-fds.txt": "0"}
+                for phase in ("read_piperead_order", "theme_reload_order")},
+            "read_piperead_descriptors_not_inherited": "passed",
+            "initial_frame_size": [206, 150],
+            "reload_preserved_geometry": True,
+            "resized_client": [280, 160],
+            "theme_and_function_geometry": [120, 90, 286, 190],
+            "mouse_binding": "compat-binding",
+            "key_binding": "compat-binding",
+            "server_generated_mouse_and_key_bindings": "passed",
+            "themed_menu_popup_and_dismissal": "passed",
+        }
+
+    def test_no_observations_cannot_pass(self):
         with patch.object(driver, "exercise"), patch("builtins.print"):
+            with self.assertRaisesRegex(ValueError, "observation"):
+                driver.run(self.options)
+        self.assertEqual(json.loads(self.receipt.read_text())["status"], "incomplete")
+
+    def test_partial_or_wrong_observations(self):
+        for name in self.observations():
+            data = self.observations()
+            del data[name]
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                driver.check_observations(data)
+        for name, value in [
+                ("theme_reload_order", driver.ORDER[::-1]),
+                ("reload_preserved_geometry", 1),
+                ("initial_frame_size", [206, 151]),
+                ("resized_client", [280, 159]),
+                ("key_binding", "different"),
+                ("themed_menu_popup_and_dismissal", "failed")]:
+            data = self.observations()
+            data[name] = value
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, name):
+                driver.check_observations(data)
+        data = self.observations()
+        data["descriptor_reports"]["theme_reload_order"]["pipe-fds.txt"] = "4"
+        with self.assertRaisesRegex(ValueError, "descriptor_reports"):
+            driver.check_observations(data)
+
+    def test_binding_boundary(self):
+        def echo(message):
+            return json.dumps({"echo": {"message": message}}).encode() + b"\n"
+
+        for duplicate in (True, False):
+            client, peer = socket.socketpair()
+            with self.subTest(duplicate=duplicate), client, peer:
+                client.settimeout(1)
+                peer.settimeout(1)
+                connection = driver.Connection.__new__(driver.Connection)
+                connection.socket = client
+                connection.pending = b""
+                binding = echo("compat-binding")
+                peer.sendall(binding * (2 if duplicate else 1) + b"{}\n" +
+                             echo("compat-mouse-done"))
+                if duplicate:
+                    with self.assertRaisesRegex(ValueError, "compat-mouse-done"):
+                        driver.binding_echo(connection, "mouse")
+                    continue
+                for action in ("mouse", "key"):
+                    if action == "key":
+                        peer.sendall(binding + echo("compat-key-done"))
+                    self.assertEqual(driver.binding_echo(connection, action),
+                                     "compat-binding")
+                    expected = f"Echo compat-{action}-done\n".encode()
+                    self.assertEqual(peer.recv(len(expected), socket.MSG_WAITALL), expected)
+                self.assertEqual(connection.pending, b"")
+
+    def test_unchanged_staged_configuration(self):
+        def complete(options, runtime, evidence, artifact):
+            evidence.update(self.observations())
+        with patch.object(driver, "exercise", complete), patch("builtins.print"):
             driver.run(self.options)
         result = json.loads(self.receipt.read_text())
         self.assertEqual(result["status"], "passed")

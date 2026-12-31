@@ -26,6 +26,12 @@ VALUES = ["אבג", "abc אבג xyz", "HEAD " + "abcdefghij " * 16 + "אבג TAI
           "Ae\u0301", "👩\u200d💻", "ABCDE"]
 
 
+def inputs(args):
+    return {name: hashlib.sha256(path.read_bytes()).hexdigest()
+            for name, path in (("fvwm3", args.fvwm), ("FvwmMFL", args.mfl),
+                               ("FvwmScript", args.script))}
+
+
 def run(args):
     out = args.artifacts_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -33,23 +39,50 @@ def run(args):
     out = Path(tempfile.mkdtemp(prefix="run-", dir=out))
     evidence = dict(status="failed", shaped_expectations=args.shaping,
         font=args.font, locale=args.locale, operations=[], carets=[], captures=[],
-        module_sha256=hashlib.sha256(args.script.read_bytes()).hexdigest(),
-        source_sha256={name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+        limits=dict(keys=256, width=800, height=600,
+                    installed_or_physical_qualified=False))
+    receipt = out / "evidence.json"
+    receipt.write_text(json.dumps(evidence) + "\n")
+    try:
+        if not __debug__:
+            raise RuntimeError("the Script checks require Python assertions")
+        evidence["input_sha256"] = inputs(args)
+        evidence["module_sha256"] = evidence["input_sha256"]["FvwmScript"]
+        evidence["source_sha256"] = {
+            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
             for name in ("tests/live_x/script_shaping_live.py",
                 "modules/FvwmScript/Widgets/TextField.c",
                 "modules/FvwmScript/Widgets/script_shaping.c",
-                "libs/shaped_run.c", "libs/shaped_xft.c", "libs/shaped_xft.h")},
-        limits=dict(keys=256, width=800, height=600,
-                    installed_or_physical_qualified=False))
+                "libs/shaped_run.c", "libs/shaped_xft.c", "libs/shaped_xft.h")}
+        exercise(args, out, evidence)
+        evidence["final_input_sha256"] = inputs(args)
+        if evidence["final_input_sha256"] != evidence["input_sha256"]:
+            raise ValueError("Script test binaries changed during the run")
+        if evidence["unexpected_x_errors"]:
+            raise RuntimeError(f"unexpected X errors: {evidence['unexpected_x_errors']}")
+        evidence["status"] = "passed"
+    except BaseException as error:
+        evidence["error"] = f"{type(error).__name__}: {error}"
+        raise
+    finally:
+        receipt.write_text(json.dumps(evidence, indent=2) + "\n")
+
+
+def exercise(args, out, evidence):
     with HarnessRuntime(prefix="fvwm-script-shaping-") as runtime:
         connection = client = None
         try:
+            # Resolve both module names only from the selected binaries.
+            modules = runtime.root / "modules"
+            modules.mkdir()
+            for name, path in (("FvwmScript", args.script), ("FvwmMFL", args.mfl)):
+                (modules / name).symlink_to(path.resolve(strict=True))
             _, display = start_display_server(runtime, "Xvfb",
                 ["Xvfb", "-screen", "0", "800x600x24", "-noreset"],
                 "xserver.log", time.monotonic() + 10)
             title = "ScriptShapingProbe"
             config = runtime.root / "config"
-            config.write_text(f"ModulePath {args.script.parent}:{args.mfl.parent}\n"
+            config.write_text(f"ModulePath {modules}\n"
                 "Style * TileCascadePlacement\n"
                 f'*FvwmScript: KeyboardFocus "{title}"\n'
                 "AddToFunc StartFunction I Module FvwmMFL\n")
@@ -351,11 +384,7 @@ def run(args):
             wait_for_predicate("Script shaping exit", lambda: named() is None,
                 time.monotonic() + 5, process=core)
             x.XSync(d, 0)
-            assert not unexpected_errors, unexpected_errors
-            evidence.update(status="passed", keys=key_count)
-        except BaseException as error:
-            evidence["error"] = repr(error)
-            raise
+            evidence["keys"] = key_count
         finally:
             if connection:
                 connection.close()
@@ -368,7 +397,6 @@ def run(args):
             for path in runtime.root.iterdir():
                 if path.is_file():
                     shutil.copy2(path, out / path.name)
-            (out / "evidence.json").write_text(json.dumps(evidence, indent=2) + "\n")
 
 
 if __name__ == "__main__":

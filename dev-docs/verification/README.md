@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Personal Slate static inputs](SLATE-STATIC-2026-12-31.md) compares the retained source archives, target libraries and two staged programs.
 - [Linux text and configuration checks](LIVE-TEXT-2026-12-31.md) records #54 visuals and the #3 and #5 corpus.
 
 - [Personal Slate dependency inputs](SLATE-INPUTS-2026-12-31.md) separates the #684 server and client versions for #11, #13 and #52.

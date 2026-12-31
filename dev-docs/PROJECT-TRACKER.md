@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#11, #13 and #52 · Personal Slate static inputs.** Codex leads
+`codex/11-13-static-inputs` from #720. Recheck the retained Desktop
+source archives against the #715 inventory and the client sysroot
+and staged programs against the #684 pair. Record target paths,
+versions, private dependencies and defined symbol matches separately
+for the manager and MFL. Check changed bytes, incomplete inputs and
+ambiguous names, compare the results independently, run repository
+checks and require separate review. No builds, guest access, package
+changes, advisory assessment or claims about exact linked objects.
+The lead owns up to 64 KiB of new evidence under verification/slate-684
+through candidate review and 1 MiB of temporary controls through exit.
+Keep existing inputs read-only. Stop on pin mismatch.
+
+The [host comparison](verification/SLATE-STATIC-2026-12-31.md)
+matched 21 source archives, the pinned sysroot and both staged programs.
+The first check refused shared source aliases. Resolving only source
+paths inside the build directory retained all hash checks. Six controls
+passed. A second symbol comparison agreed across all 21 target archives
+and both programs. Keep installed server and font behavior, exact object
+provenance and the release profiles open.
+
 **#54 · Linux live text and visual checks.** Cam requested this
 checkpoint independently of native qualification. Codex leads
 `codex/54-live-text` from #719. Link legacy and combined builds, run

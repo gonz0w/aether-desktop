@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Aether system links](SYSTEM-LINKS-2026-12-31.md) checks final static links of all 21 client libraries.
 - [Static SDK dependencies](STATIC-CLOSURE-2026-12-31.md) checks the private links for all 21 client libraries.
 - [Fontconfig paths](FONTCONFIG-PATHS-2026-12-31.md) compares generated SDK files and verifies font and cache search order.
 - [Xlib client data](XLIB-DATA-2026-12-31.md) checks generated locale tables and compares SDK paths with the personal Slate stage.

@@ -104,6 +104,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ### Settings feedback · #75
 
+Codex leads `codex/75-repeatable-form-check` from #738. Make the
+20 pt Settings check repeatable from shipped source without editing
+the checkout. Require the reviewed profile digest, refusal of changed
+or ambiguous font inputs, fixture tests, repository checks and separate
+review. Preserve the default and installed paths. Queue the new option
+for the next shared Linux Settings check with both notice captures,
+bounds, keyboard dismissal, active and saved values and visual review.
+No product changes, guest work or hardware qualification.
+
+The [fixture option](verification/LINUX-SESSION-2026-12-31.md#enlarged-opacity-notices)
+reproduces the reviewed desktop.fvwm digest. Three desktop asset tests
+passed and the CLI rejected all five conflicting options. The new
+invocation still needs its Linux run at the shared checkpoint.
+
 Codex leads `codex/75-enlarged-notices` from #735. Complete the
 [200% text check](THEME-STANDARDS.md) for both revised notices using
 the real Settings interaction and a private 20 pt Form profile. Verify

@@ -88,6 +88,13 @@ def run(options):
                 'xserver.log', time.monotonic() + 10)
         root = (options.installed_data.resolve() / 'default-config'
                 if options.installed_data else source / 'default-config')
+        if options.enlarged_settings:
+            import hashlib
+            from desktop_profile import enlarged_settings
+
+            root = enlarged_settings(root, runtime.root)
+            evidence['settings_20pt_sha256'] = hashlib.sha256(
+                (root / 'desktop.fvwm').read_bytes()).hexdigest()
         user = runtime.root / 'user'
         user.mkdir()
         data = runtime.root / 'data'
@@ -1053,4 +1060,12 @@ if __name__ == '__main__':
     parser.add_argument('--display')
     parser.add_argument('--settings-only', action='store_true')
     parser.add_argument('--settings-themes', action='store_true')
-    run(parser.parse_args())
+    parser.add_argument('--enlarged-settings', action='store_true',
+                        help='Run Settings with a private 20 pt Form profile.')
+    options = parser.parse_args()
+    if options.enlarged_settings:
+        if (options.settings_themes or options.installed_data or options.installed_core
+                or options.installed_modules or options.installed_desktop):
+            parser.error('--enlarged-settings requires the build-tree Settings fixture')
+        options.settings_only = True
+    run(options)

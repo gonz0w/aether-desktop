@@ -233,6 +233,12 @@ timeout 120 python3 -B src/tests/live_x/desktop_live.py --build "$PWD/off" \
   --settings-only --installed-data "$PWD/large" --artifacts-dir "$PWD/review"
 ```
 
+For the next build-tree run, replace `--settings-only --installed-data
+"$PWD/large"` with `--enlarged-settings`. The fixture creates the private
+copy and records the modified desktop.fvwm digest in `evidence.json`
+under `settings_20pt_sha256`. Compare it with the first row below and
+inspect all three captures. The original run used the manual copy.
+
 | Input or capture | SHA-256 |
 | --- | --- |
 | Private desktop.fvwm | `d7f52d4c7669662239eb3e6bdbb57570f4ce3c9fd117a54bd188de0fcf0aca74` |

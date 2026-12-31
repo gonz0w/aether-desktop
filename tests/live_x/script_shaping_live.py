@@ -6,66 +6,37 @@
 """Check actual Script TextField shaping and the disabled legacy control."""
 import argparse
 import ctypes as C
-import hashlib
-import json
 from pathlib import Path
 import shutil
 import time
-import tempfile
 
 from geometry_transition_live import Client
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
 from selection_live import Button, Event, Key
 from script_text_list_live import XError
+from text_evidence import attempt, text_receipt
 from theme_menu_live import capture
 
 
-ROOT = Path(__file__).resolve().parents[2]
 VALUES = ["אבג", "abc אבג xyz", "HEAD " + "abcdefghij " * 16 + "אבג TAIL",
           "Ae\u0301", "👩\u200d💻", "ABCDE"]
 
 
-def inputs(args):
-    return {name: hashlib.sha256(path.read_bytes()).hexdigest()
-            for name, path in (("fvwm3", args.fvwm), ("FvwmMFL", args.mfl),
-                               ("FvwmScript", args.script))}
-
-
 def run(args):
-    out = args.artifacts_dir.resolve()
-    out.mkdir(parents=True, exist_ok=True)
-    # Preserve prior attempts, including failure receipts.
-    out = Path(tempfile.mkdtemp(prefix="run-", dir=out))
-    evidence = dict(status="failed", shaped_expectations=args.shaping,
+    out = attempt(args.artifacts_dir.resolve())
+    evidence = dict(shaped_expectations=args.shaping,
         font=args.font, locale=args.locale, operations=[], carets=[], captures=[],
         limits=dict(keys=256, width=800, height=600,
                     installed_or_physical_qualified=False))
-    receipt = out / "evidence.json"
-    receipt.write_text(json.dumps(evidence) + "\n")
-    try:
-        if not __debug__:
-            raise RuntimeError("the Script checks require Python assertions")
-        evidence["input_sha256"] = inputs(args)
-        evidence["module_sha256"] = evidence["input_sha256"]["FvwmScript"]
-        evidence["source_sha256"] = {
-            name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
-            for name in ("tests/live_x/script_shaping_live.py",
-                "modules/FvwmScript/Widgets/TextField.c",
-                "modules/FvwmScript/Widgets/script_shaping.c",
-                "libs/shaped_run.c", "libs/shaped_xft.c", "libs/shaped_xft.h")}
+    binaries = {"fvwm3": args.fvwm, "FvwmMFL": args.mfl, "FvwmScript": args.script}
+    sources = ("tests/live_x/script_shaping_live.py",
+               "modules/FvwmScript/Widgets/TextField.c",
+               "modules/FvwmScript/Widgets/script_shaping.c")
+    with text_receipt(out, evidence, binaries, "FvwmScript", sources):
         exercise(args, out, evidence)
-        evidence["final_input_sha256"] = inputs(args)
-        if evidence["final_input_sha256"] != evidence["input_sha256"]:
-            raise ValueError("Script test binaries changed during the run")
         if evidence["unexpected_x_errors"]:
             raise RuntimeError(f"unexpected X errors: {evidence['unexpected_x_errors']}")
-        evidence["status"] = "passed"
-    except BaseException as error:
-        evidence["error"] = f"{type(error).__name__}: {error}"
-        raise
-    finally:
-        receipt.write_text(json.dumps(evidence, indent=2) + "\n")
 
 
 def exercise(args, out, evidence):

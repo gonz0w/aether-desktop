@@ -4,6 +4,7 @@
 # the Free Software Foundation; either version 2 of the License, or
 # (at your option) any later version.
 """Exercise Script receipt and launch boundaries without opening a display."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -63,6 +64,7 @@ class ScriptEvidence(unittest.TestCase):
 
     def test_changed_binary(self):
         def change(args, out, evidence):
+            evidence["unexpected_x_errors"] = []
             args.mfl.write_text("changed")
 
         with patch.object(driver, "exercise", change):
@@ -103,7 +105,10 @@ class ScriptEvidence(unittest.TestCase):
             driver.run(self.args)
         result = self.receipt()
         self.assertEqual(result["status"], "passed")
-        self.assertEqual(result["input_sha256"], driver.inputs(self.args))
+        for name, path in (("fvwm3", self.args.fvwm), ("FvwmMFL", self.args.mfl),
+                           ("FvwmScript", self.args.script)):
+            self.assertEqual(result["input_sha256"][name],
+                             hashlib.sha256(path.read_bytes()).hexdigest())
         self.assertEqual(result["input_sha256"], result["final_input_sha256"])
         self.assertEqual(result["module_sha256"], result["input_sha256"]["FvwmScript"])
         self.assertFalse(result["limits"]["installed_or_physical_qualified"])

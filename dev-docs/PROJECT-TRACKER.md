@@ -102,6 +102,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#54 · Form and Script evidence.** Codex leads
+`codex/54-form-bidi-checkpoint` from #718. Register the three existing
+[Form bidi profiles](verification/FORM-EDITING-2026-12-27.md#reproduction)
+for the combined Linux build. Preserve manual output paths and
+separate repeated Meson attempts. Reuse the Script assertion, input
+and cleanup checks. Test module exit, drift and failure receipts on
+the host, inspect disabled and enabled registrations, run repository
+checks and require independent review. Use the #718 temporary limits.
+Leave product behavior, build defaults, live X and installed work alone.
+
+Optimized Python reached the Form display stub before the fix. Both
+drivers now use [one receipt writer](../tests/live_x/text_evidence.py).
+The first combined check found a missing X error result in the Script
+drift test double. After correcting the fixture, all ten host tests
+passed. Isolated Meson graphs with stand-in targets checked each
+disabled gate, all three Form arguments and both Script profiles.
+Run form-bidi-slate-xvfb, form-bidi-dune-xvfb and form-bidi-large-xvfb
+with the next shared #54 Linux checkpoint. Check each run directory
+under live-x-artifacts for the receipt and captures. No visual pass yet.
+
 **#54 · Script text checkpoint.** Codex leads `codex/54-script-evidence`
 from #717. Require the selected manager, Script and MFL binaries,
 active assertions and successful cleanup before recording a pass.

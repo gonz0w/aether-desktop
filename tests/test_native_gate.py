@@ -12,6 +12,8 @@ import sys
 import tempfile
 import unittest
 
+from check_session_entry import check_entry
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -40,6 +42,8 @@ if name == 'go':
 if name == 'uname':
     print(os.environ['NATIVE_GATE_TEST_OS'])
 if name == 'python3':
+    if args[:2] == ['-B', 'tests/check_session_entry.py']:
+        os.execv(sys.executable, [sys.executable, *args])
     if args == ['--version']:
         print('Python contract stub')
     sys.exit(0)
@@ -56,7 +60,17 @@ if name == 'meson':
         program.chmod(0o755)
         session = stage / 'share/xsessions/fvwm3.desktop'
         session.parent.mkdir(parents=True)
-        session.touch()
+        template = pathlib.Path('contrib/xsession/fvwm3.desktop.in').read_text()
+        session.write_text(template.replace('@datadir@', '/usr/local/share')
+                           .replace('@bindir@', '/usr/local/bin'))
+        if os.environ.get('NATIVE_GATE_TEST_FAIL') == 'picker':
+            session.write_text(session.read_text() + 'Hidden=true\\n')
+        icon = stage / 'share/fvwm3/default-config/fvwm-x.png'
+        icon.parent.mkdir(parents=True)
+        icon.write_bytes(pathlib.Path('default-config/fvwm-x.png').read_bytes())
+        launcher = stage / 'bin/fvwm-session'
+        launcher.write_bytes(program.read_bytes())
+        launcher.chmod(0o755)
         for client in ('FvwmPrompt', 'FvwmCommand', 'fvwm-menu-xlock', 'fvwm-menu-directory', 'fvwm-menu-desktop'):
             exe = stage / 'bin' / client
             exe.write_text('#!/bin/sh\\nexit 0\\n')
@@ -92,6 +106,40 @@ if name == 'meson':
         self.assertIn(['offline-env', ['local', 'off', 'off']], calls)
         self.assertIn('-Dpkg_config_path=/private/test-libs', args)
         self.assertTrue((self.build / 'install-stage/usr/local/bin/fvwm3').exists())
+        self.assertIn(['python3', ['-B', 'tests/check_session_entry.py',
+                                   str(self.build / 'install-stage')]], calls)
+
+    def test_session_entry_and_references(self):
+        self.run_gate()
+        stage = self.build / 'install-stage'
+        prefix = stage / 'usr/local'
+        entry = prefix / 'share/xsessions/fvwm3.desktop'
+        original = entry.read_text()
+        for before, after in [('Aether Desktop', 'FVWM-X'), ('FVWM3;', ''),
+                              ('/usr/local/bin', '/tmp/stage/bin'),
+                              ('fvwm-x.png', 'missing.png'), ('Application', 'Link')]:
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                entry.write_text(original.replace(before, after))
+                check_entry(stage)
+        entry.write_text(original)
+        launcher = prefix / 'bin/fvwm-session'
+        launcher.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'non-executable'):
+            check_entry(stage)
+        launcher.chmod(0o755)
+        icon = prefix / 'share/fvwm3/default-config/fvwm-x.png'
+        icon.write_bytes(b'not the icon')
+        with self.assertRaisesRegex(ValueError, 'icon differs'):
+            check_entry(stage)
+        icon.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing regular'):
+            check_entry(stage)
+
+    def test_hidden_session_fails_the_gate(self):
+        self.env['NATIVE_GATE_TEST_FAIL'] = 'picker'
+        calls = self.run_gate(succeeds=False)
+        self.assertTrue(any(name == 'python3' and 'tests/check_session_entry.py' in args
+                            for name, args in calls))
 
     def test_go_profile_is_offline_and_stages_only_clients(self):
         calls = self.run_gate(flags=('--go-clients',))

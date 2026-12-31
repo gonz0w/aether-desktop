@@ -25,6 +25,7 @@ from geometry_transition_live import Pointer
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from mfl_stream_live import Connection
 from mfl_request_live import frame
+from native_capture import completed_screenshot
 from session_observer import SessionObserver, parse_stat
 from session_kernel import KernelObservation
 from session_gc import parse_gc
@@ -542,13 +543,14 @@ def run(options):
                 time.sleep(.5)
                 assert (outside / 'lock.log').read_text() == 'requested\n'
                 evidence['safe_power_and_locker_peers'] = 'passed'
-                connection.send(b'SendToModule FvwmDesktop screenshot\n')
                 pictures = outside / 'Pictures/Screenshots'
-                wait_for_predicate('installed screenshot', lambda: pictures.is_dir() and any(
-                    f.read_bytes().endswith(b'IEND\xaeB`\x82') for f in pictures.glob('*.png')),
+                previous = set(pictures.glob('*.png'))
+                connection.send(b'SendToModule FvwmDesktop screenshot\n')
+                screenshot = wait_for_predicate('installed screenshot',
+                    lambda: completed_screenshot(pictures, previous),
                     time.monotonic() + 10, process=process)
-                screenshot = next(pictures.glob('*.png'))
                 shutil.copy2(screenshot, artifact / 'installed-session.png')
+                evidence['screenshot_filename'] = screenshot.name
                 # Both offline checking and current command/menu utilities run in
                 # the same interpreter-free namespace as the installed desktop.
                 run_env = dict(env, DISPLAY=display)

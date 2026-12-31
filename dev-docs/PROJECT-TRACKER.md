@@ -5653,6 +5653,20 @@ The [board](https://github.com/users/gonz0w/projects/6) groups this intake
 after #79. It adds no prerequisite to #79, #259 or #260. Promote accepted
 delivery scope through the release manifest and gate at selection.
 
+## Maintenance — Temper e81d6ea
+
+Cam selected the maintenance update mirrored in
+[issue #737](https://github.com/gonz0w/aether-desktop/issues/737).
+Codex leads this temporary slot until integration or withdrawal.
+Review the slot on January 6, 2027 if still open. Preserve R1 work,
+runtime checkpoints and active investigations. Verify the ten-file
+bundle, local selection, checksums and links. Use isolated fixtures to
+check [two-cycle retention](../tools/temper/RETENTION.md), interruption,
+holds, drift and repeat migration. Require the existing checks, hooks,
+signed author sign-off, separate review and maintainer approval.
+Verify the integrated source before migrating idle stores under the
+runner lock. Keep compact reports. No runtime qualification follows.
+
 ## Maintenance — Temper 238c13e
 
 Cam selected the guidance refresh mirrored in

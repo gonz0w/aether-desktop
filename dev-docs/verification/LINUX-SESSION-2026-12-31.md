@@ -115,8 +115,8 @@ capture SHA-256 was
 Separate temper_product review saw 71 in both editors and 71% in the
 confirmation. The new Slate dark, Dune light and classic large Grove
 captures showed unobscured Effects fields and menu rows. Classic type
-was pixelated but legible. The earlier mid-word notice wrapping remains
-a separate observation. No display manager selection, native Aether,
+was pixelated but legible. See the [notice follow-up](#opacity-notices-for-75)
+for the mid-word wrapping. No display manager selection, native Aether,
 hardware, contrast compliance or release qualification is claimed.
 
 ## Reproduction and retention
@@ -161,3 +161,45 @@ tmpfs and 20,480 writable bytes. Shared host free space moved from
 736,091,700 to 736,119,520 KiB. The lead retained 2,244 KiB of receipts,
 the latest two cycles and distinct diagnostics in /private/tmp/desktop52-ui
 through separate review, for retirement after verification.
+
+## Opacity notices for #75
+
+On `b6f23d290`, the 72-character diagnostic rows broke “unobserved”
+after “uno” and “retrying” after “r”. Both checks below reproduced the
+breaks with the original controller. They passed after giving each
+sentence its own row in the [opacity result](../../bin/FvwmPrompt/internal/desktopcontroller/preview.go).
+The shared diagnostic formatter, timeout and save behavior are unchanged.
+
+Use the offline profile above with the desktop baseline dependencies,
+capture and SVG worker. Run from the source tree with the build in ../off.
+
+```sh
+(cd bin/FvwmPrompt && go test -mod=vendor -count=1 \
+  -run '^(TestPreviewKeepSaveAndDraftOwnership|TestScalarSavedOpacityFailureRetainsTypedOverlay)$' \
+  ./internal/desktopcontroller)
+meson test -C ../off --no-rebuild -j1 --print-errorlogs desktop-baseline-xvfb
+```
+
+The 1440×900 Linux Xvfb baseline passed in 34.49 seconds with no
+unexpected observer X errors. F2 saved 71% and the draft resumed.
+The locked write kept 85% active without changing the saved bytes.
+Restart restored 71%. This matches the [preview contract](../../doc/FvwmDesktop.adoc).
+The test measured each mapped client relative to the root and sent
+Escape to the Form. Both notices closed within the five-second check.
+
+| Outcome | Origin | Size | Captured PNG SHA-256 |
+| --- | --- | --- | --- |
+| Saved | 552, 401 | 344 × 106 | `93b17a439ed29a0f5d11ed3bdc5e77bf6bd73424786298f668f04cc08383ceae` |
+| Active but unsaved | 571, 411 | 306 × 85 | `21780b4b56687324f2a74b70cc7fba5a7afa7a6efdfe19e25d07f8a5191acd43` |
+
+Visual inspection confirmed the 71% prompt, three complete saved lines,
+two unsaved lines including the reload instruction, and visible Dismiss
+buttons. No clipping or mid-word breaks remained in either notice.
+The saved notice overlays part of the resumed editor until dismissal.
+This check covers the default notification size. Enlarged text, physical
+displays, assistive usability and installed Aether remain separate.
+
+The lead retired the offline lab with no mounts and only sleep running.
+Its tmpfs used 672,072 KiB and the writable layer used 20,480 bytes.
+Shared host free space moved from 731,523,720 to 731,499,792 KiB.
+Keep 136 KiB in /private/tmp/desktop75-feedback through review only.

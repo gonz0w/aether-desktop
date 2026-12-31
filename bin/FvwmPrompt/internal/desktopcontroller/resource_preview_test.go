@@ -713,6 +713,8 @@ func TestScalarSavedOpacityFailureRetainsTypedOverlay(t *testing.T) {
 	if !d.runtimeUnsaved("launcher_opacity") || d.runtimeHeld["launcher_opacity"].Value() != 63 || d.effective["launcher_opacity"] != 63 || d.saved["launcher_opacity"] != 94 {
 		t.Fatal("confirmed scalar choice lost on save failure")
 	}
+	checkOpacityNotice(t, *commands, "Launcher opacity is active but unsaved.",
+		"Reload settings before trying again.")
 	noThemeReplay(t, *commands)
 }
 

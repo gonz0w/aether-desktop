@@ -2,6 +2,7 @@
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
 """Direct static libX11 1.8.14 build for the pinned Aether musl SDK."""
+from graphlib import TopologicalSorter
 import re
 import shutil
 
@@ -112,3 +113,60 @@ def stage_xlib_data(source, usr, clang, run):
             plain = [re.sub(rb'^([^#\s][^\s:]*):', rb'\1', line) for line in lines]
             lines = [line for line in plain if not re.match(rb'^[^#].*\s.*:', line)] + lines
         dest.write_bytes(b''.join(line + b'\n' for line in lines))
+    check_locale_data(target)
+
+
+def _lookup_rows(index):
+    # libX11 1.8.14 emits the same ordered rows in two spellings.
+    # The alias table contains non-UTF-8 bytes, including in lookup keys.
+    rows = []
+    for line in index.read_bytes().split(b'\n'):
+        fields = line.partition(b'#')[0].split()
+        if not fields:
+            continue
+        if len(fields) != 2:
+            raise ValueError(f'invalid lookup in {index.name}')
+        rows.append(fields)
+    half = len(rows) // 2
+    plain = rows[:half]
+    if (not plain or any(key.endswith(b':') for key, _ in plain)
+            or rows[half:] != [[key + b':', value] for key, value in plain]):
+        raise ValueError(f'inconsistent lookup formats in {index.name}')
+    return plain
+
+
+def _locale_file(files, name, leaf):
+    if not name.endswith(b'/' + leaf) or name not in files:
+        raise ValueError(f'missing or invalid locale file {name!r}')
+    return files[name]
+
+
+def check_locale_data(target):
+    """Check the pinned SDK tables without resolving paths on the host."""
+    # Resolve the literal target spelling even on case-insensitive build hosts.
+    files = {}
+    for directory in target.iterdir():
+        if directory.is_symlink() or not directory.is_dir():
+            continue
+        for path in directory.iterdir():
+            if not path.is_symlink() and path.is_file():
+                files[path.relative_to(target).as_posix().encode()] = path
+
+    _lookup_rows(target / 'locale.alias')
+    for index, leaf in [('locale.dir', b'XLC_LOCALE'), ('compose.dir', b'Compose')]:
+        for name in sorted({key for key, _ in _lookup_rows(target / index)}):
+            path = _locale_file(files, name, leaf)
+            if leaf == b'XLC_LOCALE' and not path.stat().st_size:
+                raise ValueError(f'empty locale database {path}')
+    includes = TopologicalSorter()
+    for path in files.values():
+        if path.name != 'Compose':
+            continue
+        for line in path.read_bytes().split(b'\n'):
+            if not line.lstrip().startswith(b'include'):
+                continue
+            match = re.fullmatch(rb'\s*include\s+"/usr/share/X11/locale/([^"]+)"\s*', line)
+            if not match:
+                raise ValueError(f'invalid Compose include in {path}')
+            includes.add(path, _locale_file(files, match[1], b'Compose'))
+    includes.prepare()  # Reject cycles before publishing the SDK.

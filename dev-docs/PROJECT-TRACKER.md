@@ -102,6 +102,41 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#54 · Linux live text and visual checks.** Cam requested this
+checkpoint independently of native qualification. Codex leads
+`codex/54-live-text` from #719. Link legacy and combined builds, run
+the Script editing, list, fallback and enlarged cases, Form bidi
+profiles and shaped viewport. Inspect caret, selection and scrolling
+at both sizes against the manuals. Preserve failures, correct only
+diagnosed blockers and stop on unexplained recurrence or after two
+corrections per check. Require repository checks and separate review.
+No Aether guest, provider, installed or physical qualification.
+
+The lead owns /private/tmp/desktop54-live (512 MiB) and one isolated
+Linux lab at a time (2 CPUs, up to 3 GiB memory, 4 GiB scratch,
+45 minutes). Use the existing runtime. Keep logs, images and build
+inputs through review, export compact evidence and retire only this
+lab's scratch. The host had 420 GiB available before preparation.
+
+Cam approved running this capped lab alongside existing guests.
+Include the queued #3 and #5 Linux compatibility controls on the
+same legacy build with the real module descriptor probe. Match all
+six rows to the frozen inputs. This does not supply the installed
+probe, select a release profile or authorize a guest rerun.
+
+The AMD64 probe counted four failures on C2. A diagnostic recorded
+two executable descriptors and one Rosetta descriptor before the
+child check. Preserve the failure and use the retained ARM64 Linux
+image for the same unmodified corpus and probe without Rosetta.
+Keep the same limits and deadline, with the AMD64 lab stopped.
+
+[Linux results](verification/LIVE-TEXT-2026-12-31.md) cover both
+Script sizes and builds, fixed fallback, both list runs, three Form
+profiles and five viewport steps. Independent inspection covered
+25 captures. Small fixed text and some markers were difficult to see.
+The saved pixels confirm the markers. ARM64 Linux passed C1–C6 with
+the unchanged probe. Keep installed and physical acceptance open.
+
 **#54 · Form and Script evidence.** Codex leads
 `codex/54-form-bidi-checkpoint` from #718. Register the three existing
 [Form bidi profiles](verification/FORM-EDITING-2026-12-27.md#reproduction)

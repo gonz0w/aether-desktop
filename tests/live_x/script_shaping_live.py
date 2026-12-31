@@ -157,7 +157,7 @@ def exercise(args, out, evidence):
             # The report binding shares the X event stream with editing. A
             # module-pipe query alone can overtake pending synthetic X events.
             script.write_text(f"WindowTitle {{{title}}}\nWindowSize 360 90\n"
-                f"Font {{{args.font}}}\nForeColor {{white}}\nBackColor {{black}}\n"
+                f"Font \"{args.font}\"\nForeColor {{white}}\nBackColor {{black}}\n"
                 "HilightColor {gray}\nShadowColor {gray}\nInit\nBegin\n"
                 f" Set $file={{{report}}}\n Key F12 N 1 1 {{}}\n"
                 " WriteToFile $file {ready}\nEnd\nWidget 1\nProperty\n"
@@ -233,7 +233,11 @@ def exercise(args, out, evidence):
                 # Match the complete foreground V below the text baseline,
                 # without consulting font advances or candidate layout APIs.
                 rows = raster()
-                found = [(xx, yy) for yy in range(5, len(rows) - 2)
+                # A fixed-font A also contains this pattern. Require a unique
+                # first marker, then stay on its row in this unchanged field.
+                scan = ([evidence["carets"][0]["y"]] if evidence["carets"]
+                        else range(5, len(rows) - 2))
+                found = [(xx, yy) for yy in scan
                     for xx in range(2, len(rows[0]) - 2)
                     if all((rows[yy + dy][xx + dx] == 0xffffff) ==
                         (abs(dx) == dy) for dy in range(3)
@@ -323,6 +327,7 @@ def exercise(args, out, evidence):
             click(right, button=3)
             selected = observe("selection-copy")
             assert selected[:3] == ("ABCDE", 1, 4), selected
+            screenshot("selection-bcd", raster())
             length = C.c_int()
             cut = x.XFetchBuffer(d, C.byref(length), 0)
             assert cut

@@ -195,7 +195,7 @@ def run(options):
                 case_text = "".join(f"{n} :\nBegin\n{body}End\n" for n, body in cases.items())
                 case_text += (" SingleClic :\nBegin\n Set $events=(Add $events 1)\n"
                     " Set $seen=(GetValue 1)\nEnd\n")
-                script.write_text(f"WindowTitle {{{title}}}\nWindowSize 240 180\nFont {{fixed}}\n"
+                script.write_text(f"WindowTitle {{{title}}}\nWindowSize 240 180\nFont fixed/UTF-8\n"
                     "Init\nBegin\n Set $file={" + str(report) + "}\n"
                     " Set $events={0}\n Set $seen={0}\n Set $full={" + str(full_report) + "}\n"
                     " Set $lim={" + str(limit_report) + "}\n"
@@ -301,20 +301,34 @@ def run(options):
                     clipboard = x.XInternAtom(d, b"CLIPBOARD", 0)
                     x.XSetSelectionOwner(d, clipboard, client.window, 0)
                     x.XSync(d, 0)
-                    key(parent, field, ord('v'), 4)
-                    event = Event()
-                    wait_for_predicate("clipboard request", lambda: x.XCheckTypedEvent(d, 30, C.byref(event)),
-                        time.monotonic()+5, process=core)
-                    request = event.request
-                    payload = C.create_string_buffer(b"a\xe2")
-                    x.XChangeProperty(d, request.requestor, request.property, request.target,
-                        8, 0, payload, 2)
-                    reply = Event()
-                    reply.selection = SelectionNotify(type=31, display=d,
-                        requestor=request.requestor, selection=request.selection,
-                        target=request.target, property=request.property, time=request.time)
-                    x.XSendEvent(d, request.requestor, 0, 0, C.byref(reply))
-                    x.XSync(d, 0)
+                    targets = x.XInternAtom(d, b"TARGETS", 0)
+                    atom = x.XInternAtom(d, b"ATOM", 0)
+                    string = x.XInternAtom(d, b"STRING", 0)
+
+                    def reply_to(target, kind, bits, payload, count):
+                        event = Event()
+                        wait_for_predicate("clipboard request",
+                            lambda: x.XCheckTypedEvent(d, 30, C.byref(event)),
+                            time.monotonic()+5, process=core)
+                        request = event.request
+                        assert request.selection == clipboard and request.target == target
+                        x.XChangeProperty(d, request.requestor, request.property,
+                            kind, bits, 0, payload, count)
+                        reply = Event()
+                        reply.selection = SelectionNotify(type=31, display=d,
+                            requestor=request.requestor, selection=request.selection,
+                            target=request.target, property=request.property, time=request.time)
+                        assert x.XSendEvent(d, request.requestor, 0, 0, C.byref(reply))
+                        x.XSync(d, 0)
+
+                    def paste(data):
+                        key(parent, field, ord('v'), 4)
+                        # STRING carries arbitrary bytes, including an incomplete
+                        # final sequence that UTF8_STRING must reject.
+                        reply_to(targets, atom, 32, (C.c_ulong * 1)(string), 1)
+                        reply_to(string, string, 8, C.create_string_buffer(data), len(data))
+
+                    paste(b"a\xe2")
                     assert state()[:3] == (b"a\xe2", 2, 2)
                     key(parent, field, 0xff08)
                     assert state()[:3] == (b"a", 1, 1)
@@ -349,22 +363,6 @@ def run(options):
                     assert selected[1:3] == (0, 4), selected
                     if focused:
                         # Existing client window owns CLIPBOARD; answer whole edits.
-                        def paste(payload_bytes):
-                            key(parent, field, ord('v'), 4)
-                            event = Event()
-                            wait_for_predicate("limited clipboard request",
-                                lambda: x.XCheckTypedEvent(d, 30, C.byref(event)),
-                                time.monotonic()+5, process=core)
-                            request = event.request
-                            payload = C.create_string_buffer(payload_bytes)
-                            x.XChangeProperty(d, request.requestor, request.property,
-                                request.target, 8, 0, payload, len(payload_bytes))
-                            reply = Event()
-                            reply.selection = SelectionNotify(type=31, display=d,
-                                requestor=request.requestor, selection=request.selection,
-                                target=request.target, property=request.property, time=request.time)
-                            x.XSendEvent(d, request.requestor, 0, 0, C.byref(reply))
-                            x.XSync(d, 0)
                         paste(b"12345")  # 128 - 4 + 5: reject the complete paste.
                         assert limit_state() == selected
                         paste(b"1234")  # Credit the selected bytes: exact limit.

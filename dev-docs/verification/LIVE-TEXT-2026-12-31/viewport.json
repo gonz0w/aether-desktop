@@ -1,0 +1,171 @@
+{
+  "status": "passed",
+  "profile": "slate-dark",
+  "bidi": [
+    {
+      "scale": {
+        "alias": "ScaleBidi",
+        "raw": "FVWM_FORM_UI_SCALE sb3eb7185fdfe5104 1 ready 4 4 0000000000000001 0000000000000001 230 230 1 476 140 476 140",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 4,
+        "desired_q": 4,
+        "current_epoch": "0000000000000001",
+        "desired_epoch": "0000000000000001",
+        "current_atom": 230,
+        "desired_atom": 230,
+        "resource_gen": 1,
+        "min_w": 476,
+        "min_h": 140,
+        "required_w": 476,
+        "required_h": 140,
+        "root_rect": [
+          1046,
+          1010,
+          476,
+          203
+        ]
+      },
+      "field": [
+        10,
+        10,
+        164,
+        34
+      ],
+      "inserted": "\u05d0x\u05d1\u05d2",
+      "restored": "\u05d0\u05d1\u05d2"
+    },
+    {
+      "scale": {
+        "alias": "ScaleBidi",
+        "raw": "FVWM_FORM_UI_SCALE se43fff3b1bd9c107 1 ready 5 5 0000000000000001 0000000000000001 231 231 1 598 176 598 176",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 5,
+        "desired_q": 5,
+        "current_epoch": "0000000000000001",
+        "desired_epoch": "0000000000000001",
+        "current_atom": 231,
+        "desired_atom": 231,
+        "resource_gen": 1,
+        "min_w": 598,
+        "min_h": 176,
+        "required_w": 598,
+        "required_h": 176,
+        "root_rect": [
+          2665,
+          140,
+          598,
+          254
+        ]
+      },
+      "field": [
+        13,
+        12,
+        205,
+        43
+      ],
+      "inserted": "\u05d0x\u05d1\u05d2",
+      "restored": "\u05d0\u05d1\u05d2"
+    },
+    {
+      "scale": {
+        "alias": "ScaleBidi",
+        "raw": "FVWM_FORM_UI_SCALE s084f56708e768677 1 ready 6 6 0000000000000002 0000000000000002 231 231 1 728 220 728 220",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 6,
+        "desired_q": 6,
+        "current_epoch": "0000000000000002",
+        "desired_epoch": "0000000000000002",
+        "current_atom": 231,
+        "desired_atom": 231,
+        "resource_gen": 1,
+        "min_w": 728,
+        "min_h": 220,
+        "required_w": 728,
+        "required_h": 220,
+        "root_rect": [
+          2666,
+          148,
+          728,
+          254
+        ]
+      },
+      "field": [
+        15,
+        16,
+        246,
+        53
+      ],
+      "inserted": "\u05d0x\u05d1\u05d2",
+      "restored": "\u05d0\u05d1\u05d2"
+    },
+    {
+      "scale": {
+        "alias": "ScaleBidi",
+        "raw": "FVWM_FORM_UI_SCALE s79145e74b279a1f2 1 ready 8 8 0000000000000003 0000000000000003 231 231 1 953 280 953 280",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 8,
+        "desired_q": 8,
+        "current_epoch": "0000000000000003",
+        "desired_epoch": "0000000000000003",
+        "current_atom": 231,
+        "desired_atom": 231,
+        "resource_gen": 1,
+        "min_w": 953,
+        "min_h": 280,
+        "required_w": 953,
+        "required_h": 280,
+        "root_rect": [
+          2668,
+          164,
+          953,
+          280
+        ]
+      },
+      "field": [
+        20,
+        20,
+        328,
+        68
+      ],
+      "inserted": "\u05d0x\u05d1\u05d2",
+      "restored": "\u05d0\u05d1\u05d2"
+    },
+    {
+      "scale": {
+        "alias": "ScaleBidi",
+        "raw": "FVWM_FORM_UI_SCALE s675bac49e2d76119 1 ready 4 4 0000000000000003 0000000000000003 230 230 1 476 140 476 140",
+        "enabled": 1,
+        "state": "ready",
+        "current_q": 4,
+        "desired_q": 4,
+        "current_epoch": "0000000000000003",
+        "desired_epoch": "0000000000000003",
+        "current_atom": 230,
+        "desired_atom": 230,
+        "resource_gen": 1,
+        "min_w": 476,
+        "min_h": 140,
+        "required_w": 476,
+        "required_h": 140,
+        "root_rect": [
+          104,
+          132,
+          953,
+          280
+        ]
+      },
+      "field": [
+        10,
+        10,
+        164,
+        34
+      ],
+      "inserted": "\u05d0x\u05d1\u05d2",
+      "restored": "\u05d0\u05d1\u05d2"
+    }
+  ]
+}

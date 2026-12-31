@@ -499,6 +499,7 @@ class VisibleStageVerification(InstalledFixture):
         self.add_staged('aether-desktop', name, profile['path'][1:], fragment, '0644')
         self.seal()
         report = check()
+        self.check_static_cli(slate=True)
         self.assertEqual(report['decorations']['sha256'], profile['sha256'])
         self.assertEqual(report['staged_bytes']['by_kind']['configuration'],
                          len(fragment) + report['manager_argv']['bytes'])
@@ -517,6 +518,49 @@ class VisibleStageVerification(InstalledFixture):
         self.seal()
         with self.assertRaisesRegex(ValueError, 'unexpected Slate'):
             check()
+
+    STATIC = ' Type: EXEC (Executable file)\n LOAD 0x000000 0x001000\n'
+
+    def check_static_cli(self, slate=False):
+        args = self.cli() + ['--static-linkage']
+        if slate:
+            args.append('--slate')
+        with patch.object(sys, 'argv', args), patch.object(sys, 'stdout', io.StringIO()) as out, \
+                patch.object(package, 'tool', return_value=self.STATIC) as reader:
+            package.main()
+        report = json.loads(out.getvalue())
+        self.assertFalse(report['qualified'])
+        self.assertEqual(reader.call_count, 6)
+        self.assertEqual({Path(c.args[0][-1]) for c in reader.call_args_list},
+                         {self.paths[k] for k in report['programs']})
+        for call in reader.call_args_list:
+            self.assertEqual(call.args[0][:-1], ['readelf', '-W', '-h', '-l', '-d'])
+        for row in report['programs'].values():
+            self.assertEqual(row['linkage'], dict(load_segments=1, interpreter=None, needed=[]))
+
+    def test_static_linkage_each_visible_program(self):
+        self.check_static_cli()
+
+    def test_static_linkage_refuses_partial_report(self):
+        for bad in (' Type: EXEC\n', self.STATIC + ' INTERP 0x000100\n',
+                    self.STATIC + ' DYNAMIC 0x000100\n',
+                    self.STATIC + ' (NEEDED) Shared library: [libX11.so]\n',
+                    self.STATIC + ' (RUNPATH) [/usr/lib]\n',
+                    FileNotFoundError('readelf')):
+            with self.subTest(bad=bad), patch.object(sys, 'argv', self.cli() + ['--static-linkage']), \
+                    patch.object(package, 'tool', side_effect=[self.STATIC] * 5 + [bad]) as reader, \
+                    patch.object(sys, 'stdout', io.StringIO()) as out, \
+                    patch.object(sys, 'stderr', io.StringIO()), self.assertRaises(SystemExit):
+                package.main()
+            self.assertEqual(reader.call_count, 6)
+            self.assertEqual(out.getvalue(), '')
+
+    def test_static_linkage_checks_pins_before_reader(self):
+        self.paths['installed/Xvfb'].write_bytes(b'changed')
+        with patch.object(package, 'tool') as reader, self.assertRaisesRegex(ValueError, 'digest'):
+            package.verify_visible_stage(self.candidate, self.stage_root, self.manifest_sha,
+                                         self.payload_sha, static_linkage=True)
+        reader.assert_not_called()
 
     def test_exact_visible_programs_and_pair_without_execution(self):
         with patch.object(package, 'tool', side_effect=AssertionError('no execution')), patch.object(

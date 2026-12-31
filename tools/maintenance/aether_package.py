@@ -354,8 +354,15 @@ def go_info(path, package, system, arch):
     return dict(settings, version=version)
 
 
+def elf_metadata(path):
+    return tool(['readelf', '-W', '-h', '-l', '-d', str(path.absolute())])
+
+
 def linkage(path, system, library=None, static=False):
-    text = tool(['readelf', '-W', '-h', '-l', '-d', str(path)])
+    return parse_linkage(path, elf_metadata(path), system, library, static)
+
+
+def parse_linkage(path, text, system, library, static):
     image_type = re.search(r'^\s*Type:\s+(EXEC|DYN)\b', text, re.M)
     if not image_type or (static and image_type.group(1) != 'EXEC'):
         raise ValueError(f'{path}: expected executable ELF')
@@ -797,7 +804,17 @@ def verify_visible_argv(record, *, slate=False):
                 record_sha256=hashlib.sha256(data).hexdigest())
 
 
-def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256, *, slate=False):
+def visible_linkage(path):
+    text = elf_metadata(path)
+    result = parse_linkage(path, text, 'aether', library=None, static=True)
+    loads = re.findall(r'^\s*LOAD\s+0x[0-9a-fA-F]+\s', text, re.M)
+    if not loads or re.search(r'^\s*DYNAMIC\b', text, re.M):
+        raise ValueError(f'{path}: expected LOAD segments without DYNAMIC')
+    return dict(result, load_segments=len(loads))
+
+
+def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256, *,
+                         slate=False, static_linkage=False):
     """Check the visible selection without starting any staged program."""
     evidence = stage_root / 'desktop-evidence'
     if stage_root.is_symlink() or evidence.is_symlink():
@@ -866,6 +883,11 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         raise ValueError('missing visible manager launch input')
     if slate and fragment is None:
         raise ValueError('missing Slate decoration input')
+    if static_linkage:
+        # Inspect the stationary, verified stage only after all pins and roles match.
+        for entry in programs.values():
+            path = stage_root / 'stage' / entry['package'] / entry['path'].lstrip('/')
+            entry['linkage'] = visible_linkage(path)
     return dict(schema='aether-desktop-visible-stage-v3' if slate else 'aether-desktop-visible-stage-v2',
                 qualified=False, **({'decorations': fragment} if slate else {}),
                 launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
@@ -955,6 +977,8 @@ def main():
     visible.add_argument('--stage-root', type=Path, required=True)
     visible.add_argument('--manifest-sha256', required=True)
     visible.add_argument('--payload-sha256', required=True)
+    visible.add_argument('--static-linkage', action='store_true',
+                         help='check all visible programs with host readelf')
     launch = commands.add_parser('verify-visible-argv', help='verify a packed visible manager launch')
     launch.add_argument('--record', type=Path, required=True)
     for command in (visible, launch):
@@ -983,7 +1007,8 @@ def main():
                                  args.payload, args.payload_sha256)
         elif args.action == 'verify-visible-stage':
             result = verify_visible_stage(args.candidate, args.stage_root,
-                                          args.manifest_sha256, args.payload_sha256, slate=args.slate)
+                                          args.manifest_sha256, args.payload_sha256,
+                                          slate=args.slate, static_linkage=args.static_linkage)
         elif args.action == 'verify-visible-argv':
             result = verify_visible_argv(args.record, slate=args.slate)
         elif args.action == 'slate-plan':

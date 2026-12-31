@@ -815,13 +815,20 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
     argv_input = 'installed/aether-slate-manager.argv' if slate else 'installed/aether-visible-manager.argv'
     argv_hash = profile['argv_sha256'] if slate else VISIBLE_ARGV_SHA256
     programs = {}
+    by_package = {}
+    by_kind = dict(programs=0, configuration=0, notices=0)
     for entry in checked_stage_members(stage_root, members, hashes):
+        # Count target paths, including distinct copies of one notice input.
+        owner = entry['package']
+        size = entry['bytes']
+        by_package[owner] = by_package.get(owner, 0) + size
         source = entry['input']
         if slate and source == 'installed/aether-decorations.fvwm':
             if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
                     or entry['path'] != profile['path'] or entry['sha256'] != profile['sha256']):
                 raise ValueError('unexpected Slate decoration input')
             fragment = entry
+            by_kind['configuration'] += size
             continue
         if source == argv_input:
             if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
@@ -830,14 +837,17 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
                 raise ValueError('unexpected visible manager launch input')
             visible_manager_argv()
             launch = entry
+            by_kind['configuration'] += size
             continue
         if entry['mode'] == '0644':
             if entry['package'] not in owners or not source.startswith('notices/'):
                 raise ValueError(f'{source}: unexpected visible session data')
+            by_kind['notices'] += size
             continue
         if expected.get(source) != (entry['package'], entry['path']):
             raise ValueError(f'{source}: unexpected visible session program')
         programs[source] = entry
+        by_kind['programs'] += size
     if programs.keys() != expected.keys():
         raise ValueError('incomplete visible session program selection')
     if launch is None:
@@ -848,7 +858,9 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
                 qualified=False, **({'decorations': fragment} if slate else {}),
                 launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
                 payload_sha256=payload_sha256, verified=verified,
-                programs=programs, manager_argv=launch, file_count=len(members))
+                programs=programs, manager_argv=launch, file_count=len(members),
+                staged_bytes=dict(total=sum(by_package.values()), by_package=by_package,
+                                  by_kind=by_kind))
 
 
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),

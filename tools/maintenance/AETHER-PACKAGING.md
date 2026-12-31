@@ -621,6 +621,16 @@ session launches the terminal twice. A successful report has
 `qualified: false`. This inspection does not qualify a guest, endpoint
 behavior or Zsh.
 
+Both the v2 and Slate v3 reports include `staged_bytes`. Read `total`
+for the sum of file lengths. Use `by_package` for the owning packages
+or `by_kind` for programs, configuration and notices. Each breakdown
+sums to the same total. Two targets that install the same notice each
+consume its length. Launch arguments and the separate Slate fragment
+count as configuration. Embedded data counts within the program.
+These totals exclude directory metadata, filesystem allocation and
+other system packages. They do not measure memory or incremental disk
+use after installation.
+
 ### Verify the visible manager launch
 
 The Desktop-owned `tools/maintenance/aether-visible-manager.argv` is the

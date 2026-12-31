@@ -474,7 +474,12 @@ class VisibleStageVerification(InstalledFixture):
         name = 'installed/aether-decorations.fvwm'
         self.add_staged('aether-desktop', name, profile['path'][1:], fragment, '0644')
         self.seal()
-        self.assertEqual(check()['decorations']['sha256'], profile['sha256'])
+        report = check()
+        self.assertEqual(report['decorations']['sha256'], profile['sha256'])
+        self.assertEqual(report['staged_bytes']['by_kind']['configuration'],
+                         len(fragment) + report['manager_argv']['bytes'])
+        self.assertEqual(report['staged_bytes']['total'],
+                         sum(path.stat().st_size for path in self.paths.values()))
         for data in (b'', defaults[:-1] + b'!'):
             with self.subTest(defaults_bytes=len(data)):
                 set_manager(executable() + fragment + data)
@@ -507,6 +512,27 @@ class VisibleStageVerification(InstalledFixture):
                     sha256=self.payload['files'][source])
                     for source, (owner, target) in self.PROGRAMS.items()}
         self.assertEqual(report['programs'], expected)
+
+    def test_staged_sizes_count_each_target_once(self):
+        source = 'notices/aether/cJSON-LICENSE.txt'
+        notice = self.paths[source].read_bytes()
+        self.add_staged('fvwm-mfl', source, 'usr/share/licenses/fvwm-mfl/cJSON.txt',
+                        notice, '0644')
+        self.seal()
+        report = self.verify()
+        sizes = report['staged_bytes']
+        stage = self.stage_root / 'stage'
+        packages = {owner.name: sum(path.stat().st_size for path in owner.rglob('*')
+                                    if path.is_file()) for owner in stage.iterdir()}
+        self.assertEqual(sizes['by_package'], packages)
+        self.assertEqual(sizes['total'], sum(packages.values()))
+        self.assertEqual(sizes['by_kind'], {
+            'programs': sum(self.paths[name].stat().st_size for name in self.PROGRAMS),
+            'configuration': self.paths[self.LAUNCH].stat().st_size,
+            'notices': 2 * len(notice) + len(b'compiler notice\n'),
+        })
+        self.assertEqual(sizes['total'], sum(sizes['by_kind'].values()))
+        self.assertFalse(report['qualified'])
 
     def test_cli_success_and_bad_pin_without_report(self):
         with patch.object(sys, 'argv', self.cli()), patch.object(

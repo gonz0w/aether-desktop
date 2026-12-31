@@ -4,9 +4,11 @@
 # the Free Software Foundation; either version 2, or any later version.
 """Session failure teardown and bounded optional GC diagnostics, without X."""
 from pathlib import Path
+import struct
 import sys
 import tempfile
 import unittest
+import zlib
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -38,6 +40,62 @@ class ScreenshotTests(unittest.TestCase):
         (self.directory / 'extra.png').touch()
         with self.assertRaisesRegex(RuntimeError, 'multiple'):
             session.completed_screenshot(self.directory, previous)
+
+    def test_completion_after_size_sample_waits_for_next_poll(self):
+        self.path.touch(mode=0o600)
+        self.path.write_bytes(self.png[:-1])
+        partial = self.path.lstat()
+        self.path.write_bytes(self.png)
+        with patch.object(Path, 'lstat', return_value=partial):
+            self.assertIsNone(session.completed_screenshot(self.directory, set()))
+        self.assertEqual(session.completed_screenshot(self.directory, set()), self.path)
+
+    def test_no_image_data_between_header_and_end(self):
+        self.path.touch(mode=0o600)
+        self.path.write_bytes(self.png[:33] + self.png[-12:])
+        with self.assertRaises(RuntimeError):
+            session.completed_screenshot(self.directory, set())
+
+    def test_complete_rgb_rows_match_root(self):
+        def chunk(kind, data):
+            return (struct.pack('!I', len(data)) + kind + data +
+                    struct.pack('!I', zlib.crc32(kind + data)))
+
+        def header(width=1, height=1):
+            return self.png[:8] + chunk(b'IHDR', struct.pack(
+                '!IIBBBBB', width, height, 8, 2, 0, 0, 0))
+
+        end = self.png[-12:]
+        row = b'\x00abc'
+        pixels = zlib.compress(row)
+        valid = (header() + chunk(b'IDAT', pixels[:3]) +
+                 chunk(b'IDAT', pixels[3:]) + end)
+        self.path.touch(mode=0o600)
+        self.path.write_bytes(valid)
+        self.assertEqual(session.completed_screenshot(self.directory, set(), (1, 1)),
+                         self.path)
+        with self.assertRaisesRegex(RuntimeError, 'dimensions'):
+            session.completed_screenshot(self.directory, set(), (2, 1))
+        for name, data in {
+                'bad CRC': valid[:41] + bytes([valid[41] ^ 1]) + valid[42:],
+                'duplicate header': header() + valid[8:],
+                'early end': header() + end + valid[33:],
+                'oversized': header(4097, 4096) + valid[33:],
+                'empty': header(0, 1) + valid[33:],
+                'wrong depth': self.png[:8] + chunk(b'IHDR', struct.pack(
+                    '!IIBBBBB', 1, 1, 16, 2, 0, 0, 0)) + valid[33:],
+                'bad length': header() + b'\xff' * 12 + end,
+                'short chunk': header() + b'bad' + end,
+                'bad filter': header() + chunk(b'IDAT', zlib.compress(b'\x05abc')) + end,
+                'short row': header() + chunk(b'IDAT', zlib.compress(row[:-1])) + end,
+                'long row': header() + chunk(b'IDAT', zlib.compress(row * 2)) + end,
+                'truncated stream': header() + chunk(b'IDAT', pixels[:-1]) + end,
+                'extra stream': header() + chunk(b'IDAT', pixels * 2) + end,
+                'invalid stream': header() + chunk(b'IDAT', b'bad') + end,
+        }.items():
+            self.path.write_bytes(data)
+            with self.subTest(name=name), self.assertRaises(RuntimeError):
+                session.completed_screenshot(self.directory, set())
 
     def test_private_regular_png(self):
         self.path.symlink_to('missing')

@@ -16,11 +16,9 @@ import shutil
 import shlex
 import sys
 import time
-import struct
 import subprocess
-import zlib
 
-from native_capture import NativeCapture, completed_screenshot
+from native_capture import NativeCapture, capture_rows, completed_screenshot
 from geometry_transition_live import Client, Pointer
 from live_x_harness import (HarnessCancelled, HarnessError, HarnessRuntime,
                             start_display_server, wait_for_predicate)
@@ -57,13 +55,7 @@ def verify_capture_formats(runtime, capture_module, artifact):
             os.environ['DISPLAY'] = display
             filename = capture_module.screenshot(artifact).removeprefix('Screenshot saved: ')
             data = Path(filename).read_bytes()
-            offset, compressed = 8, bytearray()
-            while offset < len(data):
-                size = struct.unpack_from('!I', data, offset)[0]
-                if data[offset + 4:offset + 8] == b'IDAT':
-                    compressed.extend(data[offset + 8:offset + 8 + size])
-                offset += size + 12
-            row = zlib.decompress(compressed)
+            _, row = capture_rows(data, (64, 48))
             assert row[1:4] == expected, (depth, row[1:4], expected)
             Path(filename).unlink()
         finally:
@@ -903,6 +895,7 @@ def run(options):
 
         # Screenshot action is exercised while the core continues serving Echo.
         pictures = runtime.root / 'Pictures/Screenshots'
+        root_size = client.geometry(client.root)[2:]
         previous = set(pictures.glob('*.png'))
         connection.send(b'KillModule FvwmForm SlateNoticeForm\n')
         wait_for_predicate('previous notices retired',
@@ -914,9 +907,10 @@ def run(options):
             lambda: set(pictures.glob('*.png')) - previous,
             time.monotonic() + 60, process=process)
         captured_png = wait_for_predicate('complete PNG',
-            lambda: completed_screenshot(pictures, previous),
+            lambda: completed_screenshot(pictures, previous, root_size),
             time.monotonic() + 10, process=process)
         shutil.copy2(captured_png, artifact / 'baseline-capture.png')
+        evidence['screenshot_dimensions'] = root_size
         evidence['screenshot_filename'] = captured_png.name
         evidence['screenshot_and_core_responsiveness'] = 'passed'
         # The worker finishes writing before the controller opens its notice.

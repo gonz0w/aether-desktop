@@ -544,12 +544,14 @@ def run(options):
                 assert (outside / 'lock.log').read_text() == 'requested\n'
                 evidence['safe_power_and_locker_peers'] = 'passed'
                 pictures = outside / 'Pictures/Screenshots'
+                root_size = client.geometry(client.root)[2:]
                 previous = set(pictures.glob('*.png'))
                 connection.send(b'SendToModule FvwmDesktop screenshot\n')
                 screenshot = wait_for_predicate('installed screenshot',
-                    lambda: completed_screenshot(pictures, previous),
+                    lambda: completed_screenshot(pictures, previous, root_size),
                     time.monotonic() + 10, process=process)
                 shutil.copy2(screenshot, artifact / 'installed-session.png')
+                evidence['screenshot_dimensions'] = root_size
                 evidence['screenshot_filename'] = screenshot.name
                 # Both offline checking and current command/menu utilities run in
                 # the same interpreter-free namespace as the installed desktop.

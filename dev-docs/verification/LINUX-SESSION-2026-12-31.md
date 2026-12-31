@@ -1,8 +1,8 @@
 # Linux session checkpoint for #52 and #5
 
 **Partial.** Codex tested the #500 transition through #733 at
-`b863f3c416225477d0de23c100dfa789970ad34c`. Only the
-[desktop fixture](../../tests/live_x/desktop_live.py) changed between runs.
+`b863f3c416225477d0de23c100dfa789970ad34c`. The retained changes affect
+the [desktop fixture](../../tests/live_x/desktop_live.py) and records only.
 The [tracker](../PROJECT-TRACKER.md#linux-session-checkpoint--52-and-5)
 keeps this checkpoint open.
 
@@ -43,14 +43,49 @@ keeps this checkpoint open.
    `a493e19112286656f4054e28f872373150ab3c9729ac14554864df7d0e216842`.
    No unexpected X errors were recorded.
 
-Stop here. The [controller](../../bin/FvwmPrompt/internal/desktopcontroller/preview.go)
-uses that notice for a refused request. It does not identify the cause.
-Before resuming, plan a focused observation of the rejected operation,
-reply and appearance generation across launcher mapping and dismissal.
-Retain the original restoration requirement. The fixture update to use
-the current F5 effects chooser and schema 12 remains unexecuted, as do
-the later build-tree screenshot and theme checks. No display-manager
-selection, native Aether, hardware or release qualification is claimed.
+## Focused follow-up on #734
+
+One disposable build of `d4b91b250` traced appearance changes and
+Send_Preview replies. Start succeeded at generation 1049. Root pixmap
+publication, colorset update and preparation publication advanced it to
+1050, 1051 and 1052 before the launcher opened. Revert returned
+`preview_conflict`. The controller barrier confirms submission, while
+the wallpaper and tint finish asynchronously. The fixture now observes a
+new owned root and idle colorsets 20 and 10 after controller restarts.
+The core still refuses conflicting writes.
+
+Restored the uninstrumented sources, rebuilt affected targets and
+verified the PNG loaders. The core matched the original SHA-256
+`5a814070c8bba4130d56341cf59068856d0d3a1214ef0a70cc76688f73b973a5`.
+All three subsequent baseline runs restored 94% after 70%, kept 85%
+at runtime, recovered on owner loss and preserved preference bytes.
+
+1. Typing without explicitly focusing the Effects input left 94 in the
+   field. The saved preview dialog never opened.
+2. Clicking the numeric field after Motion yielded 71. The full baseline
+   passed in 31.69 seconds with no unexpected observer X errors. F5,
+   schema 12, draft resume, writer refusal, restart and helper loss
+   passed. The build-tree action saved
+   `Aether-Desktop-20261231-173806-nWVcpH.png` with SHA-256
+   `42ffae93ce269a4b377dcddc0cfb918f53c70442a78a23d9a6177790f70f070e`.
+   Fixture SHA-256 was
+   `3a5348092c10c964231141b56c66464b918e2cf338bf2c8c8c7d72dd4dd1c453`.
+   Separate visual review confirmed 71 in the editor and confirmation.
+   Two notices wrapped mid-word. The screenshot notice obscured three
+   settings panels and open submenus covered some parent rows.
+3. The fixture now waits for the screenshot notice before retiring it
+   and moves the pointer away from submenu rows. This run stopped before
+   those changes executed. F5 did not grab the pointer within five
+   seconds. Visual comparison showed 971 instead of 71 before F5.
+   The allowed range is 0–100. The point at which the extra digit arose
+   remains unknown. Fixture SHA-256 was
+   `616cb13b43c777021113e5c1043ba8404a8f8bf6dc3cf50de1233d6c579e111a`.
+
+Stop at the recorded limit. Codex should isolate the Motion-to-input
+focus transfer, observe the value after Ctrl+U and each digit and
+compare the actual F5 callback with the displayed draft. Require a
+corrected baseline and fresh visual review before merge. No display
+manager selection, native Aether, hardware or release qualification.
 
 ## Reproduction and retention
 
@@ -84,5 +119,11 @@ Only the baseline was repeated. Codex retired the isolated lab after
 checking its sole sleep process, empty mount list, 730,652 KiB tmpfs
 usage and 20,480-byte writable layer. Removed the duplicate verified
 tar. Shared host free space moved from 690,072,928 to 690,150,236 KiB.
-Codex holds 1,060 KiB in /private/tmp/desktop52-ui for refusal diagnosis
-and review. Reassess by 2027-01-06 and retire after diagnosis and review.
+The follow-up used the same limits and profile with just the desktop
+baseline dependencies, capture and SVG worker. Removed the second lab
+after verifying no mounts, only sleep running, 573,828 KiB tmpfs and
+20,480 bytes in the writable layer. Shared host free space changed from
+735,619,724 to 735,485,808 KiB. Codex retains 2,832 KiB under
+/private/tmp/desktop52-ui including the latest two baseline cycles,
+trace and earlier distinct diagnostics. Reassess by 2027-01-06 and
+retire after input diagnosis and review.

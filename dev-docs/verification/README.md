@@ -1,6 +1,6 @@
 # Verification reports
 
-- [Linux session checkpoint](LINUX-SESSION-2026-12-31.md) records staged entry and capture passes and the blocked desktop opacity rollback.
+- [Linux session checkpoint](LINUX-SESSION-2026-12-31.md) records staged entry, capture and rollback passes and the intermittent opacity input failure.
 
 - [Aether C2 probe](C2-PROBE-2026-12-31.md) records the cross-link and remaining module launch restrictions.
 - [Aether system links](SYSTEM-LINKS-2026-12-31.md) checks final static links of all 21 client libraries.

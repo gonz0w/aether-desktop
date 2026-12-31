@@ -113,13 +113,28 @@ at most 64 MiB in /private/tmp/desktop52-ui through review, then retire
 the lab and scratch after preserving a compact verification record under
 64 KiB. Preserve unresolved diagnostics.
 
-**Paused after two corrections.** The [Linux checkpoint](verification/LINUX-SESSION-2026-12-31.md)
+The [Linux checkpoint](verification/LINUX-SESSION-2026-12-31.md)
 passed staged entry, standalone capture and installed session. The
 desktop baseline passed the corrected appearance editor check, then
-twice failed explicit preview rollback. Codex must isolate the refused
-preview request before another baseline attempt. Keep the branch in
-draft and both issues open. No native checkpoint is needed to diagnose
-the refusal. Keep conflict protection and all existing deadlines.
+twice failed explicit preview rollback. Keep conflict protection and
+all existing deadlines.
+
+Cam reopened #734 for focused diagnosis. Codex owns one instrumented
+Linux reproduction on d4b91b250. Trace appearance changes, the rejected
+operation and reply across preview, launcher and rollback. Use the same
+lab limits above. If isolated, repair the responsible path and check
+the uninstrumented desktop baseline, allowing up to two evidence-led
+corrections for further fixture drift. Stop on repeated unexplained
+failure. Preserve original refusal coverage and require separate review.
+
+**#734 paused at the correction limit.** Root publication changed the
+appearance generation after the preview began. Waiting for the new
+wallpaper and idle colorsets restored 94% in all three clean runs.
+One full pass exposed obscured review images. The updated capture run
+stopped earlier with 971 in the 0–100 field. Keep the PR in draft.
+Codex needs a focused Form input observation before resuming. Verify
+focus, clear and draft delivery separately before testing the chooser
+and reviewing unobscured images. This requires Linux only.
 
 **#52 and #5 · Session identity checks.** Codex leads
 `codex/52-session-identity` from #732. For the

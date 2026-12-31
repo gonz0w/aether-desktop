@@ -12,42 +12,18 @@ import json
 import os
 from pathlib import Path
 import resource
-import struct
 import subprocess
 import time
-import zlib
 
 from desktop_live import connect_client
 from live_x_harness import HarnessRuntime, start_display_server
-from native_capture import completed_screenshot
+from native_capture import capture_rows, completed_screenshot
 
 
 def png_pixels(data):
-    assert data.startswith(b'\x89PNG\r\n\x1a\n')
-    offset, compressed, dimensions = 8, bytearray(), None
-    ended = False
-    while offset < len(data):
-        length = struct.unpack_from('!I', data, offset)[0]
-        kind = data[offset + 4:offset + 8]
-        payload = data[offset + 8:offset + 8 + length]
-        assert len(payload) == length
-        crc = struct.unpack_from('!I', data, offset + 8 + length)[0]
-        assert zlib.crc32(kind + payload) & 0xffffffff == crc
-        if kind == b'IHDR':
-            width, height, depth, color, compression, filtering, interlace = struct.unpack('!IIBBBBB', payload)
-            assert (depth, color, compression, filtering, interlace) == (8, 2, 0, 0, 0)
-            dimensions = (width, height)
-        elif kind == b'IDAT':
-            compressed.extend(payload)
-        elif kind == b'IEND':
-            assert length == 0
-            ended = True
-        offset += length + 12
-    assert ended and offset == len(data) and dimensions
+    dimensions, raw = capture_rows(data, (64, 48))
     width, height = dimensions
-    raw = zlib.decompress(compressed)
     stride = width * 3
-    assert len(raw) == (stride + 1) * height
     previous = bytes(stride)
     pixels = bytearray()
     for y in range(height):
@@ -100,7 +76,7 @@ def run(options):
                 result = subprocess.run([executable, str(directory)], env=env,
                     capture_output=True, text=True, timeout=10)
                 assert result.returncode == 0, result.stderr
-                filename = completed_screenshot(directory, previous)
+                filename = completed_screenshot(directory, previous, (64, 48))
                 assert filename and result.stdout == f'Screenshot saved: {filename}\n'
                 dimensions, pixels = png_pixels(filename.read_bytes())
                 assert dimensions == (64, 48) and pixels == expected * (64 * 48), (depth, pixels[:3])
@@ -108,7 +84,7 @@ def run(options):
                 again = subprocess.run([executable, str(directory)], env=env,
                     capture_output=True, text=True, timeout=10)
                 assert again.returncode == 0, again.stderr
-                second = completed_screenshot(directory, previous | {filename})
+                second = completed_screenshot(directory, previous | {filename}, (64, 48))
                 assert second and again.stdout == f'Screenshot saved: {second}\n'
                 assert filename.read_bytes() == original
                 evidence['rgb-' + str(depth)] = {'status': 'passed', 'dimensions': dimensions,

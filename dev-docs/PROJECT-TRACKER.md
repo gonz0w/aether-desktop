@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Session screenshot evidence · #52 and #5
+
+Codex leads `codex/52-capture-rows` from #740. A 45-byte file with
+the shipped icon's PNG header and end marker but no pixels passed the
+session observer. Require complete bounded RGB rows and the observed
+root size in the build-tree and installed checks. Share the standalone
+probe's format checks, preserve polling for partial files and keep its
+pixel comparisons. Require focused regressions, repository checks and
+separate review. Queue all three X fixtures for the next shared Linux
+session checkpoint. No changes to production capture or installed
+acceptance. The lead owns temporary host fixtures below 1 MiB each
+until test exit. Stop on unexplained recurrence.
+
+The missing-pixels regression failed on #740. A second regression
+caught the writer completing between the size sample and the end
+check. Both now pass with one sampled file length per poll. All 18
+session observation tests passed. The earlier Linux receipts predate
+these stricter checks. Keep runtime and installed acceptance open.
+
 ### Visible package costs · #226 and #52
 
 Codex leads `codex/226-package-costs` from #739. Report staged bytes

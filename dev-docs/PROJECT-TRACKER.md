@@ -102,6 +102,32 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Linux session checkpoint · #52 and #5
+
+Codex leads the shared Linux check of #500 through #733. Verify the staged
+session entry, capture, desktop and installed session under Xvfb. Require
+local checks and separate review. Exclude native qualification, login
+picker selection and release acceptance. Keep the offline desktop52-ui
+lab within two CPUs, 3 GiB memory, 4 GiB scratch and 30 minutes. Retain
+at most 64 MiB in /private/tmp/desktop52-ui through review, then retire
+the lab and scratch after preserving a compact verification record under
+64 KiB. Preserve unresolved diagnostics.
+
+The [Linux checkpoint](verification/LINUX-SESSION-2026-12-31.md)
+passed staged entry, standalone capture and installed session. Two
+bounded investigations on #734 followed failures in the build-tree
+desktop check. First, publishing the wallpaper and panel tint changed
+the appearance generation during preview. Waiting for the owned root
+and idle colorsets restored 94% without weakening conflict protection.
+
+Cam resumed the intermittent Effects input investigation. Codex traced
+one Form through F5 on e833eb8f1. Ctrl+U arrived before the input click,
+so the draft contained 9714. Ordered Tab navigation and edits now reach
+the same Form. Both clean baseline runs passed with a saved value of 71
+and fresh screenshot actions. Separate visual inspection confirmed
+unobscured fields and menus for all three profiles. Keep #52 and #5
+open for installed Aether and candidate qualification.
+
 **#52 and #5 · Session identity checks.** Codex leads
 `codex/52-session-identity` from #732. For the
 [Aether Desktop transition](#aether-desktop-transition), check the

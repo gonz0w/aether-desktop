@@ -482,7 +482,15 @@ def run(options):
         capture('settings-editor.png')
         choices = sorted((client.geometry(w)[1], client.geometry(w)[0], w)
             for w in children(window) if client.geometry(w)[2] == client.geometry(w)[3])
-        metadata = settings_query()
+        # The all-settings query includes separate Session, Tray, Application
+        # and Desktop pages. The initial Form owns only the appearance draft.
+        metadata = {key: item for key, item in settings_query().items()
+                    if item['group'] in ('appearance', 'schedule', 'effects', 'wallpaper')}
+        assert set(metadata) == {
+            'palette', 'appearance', 'keep_wallpaper', 'contrast', 'day', 'night',
+            'transparency', 'motion', 'launcher_opacity', 'wallpaper_palette',
+            'wallpaper_appearance',
+        }, metadata
         expected_choices = sum(2 if item['type'] == 'boolean' else
             len(item.get('choices', [])) for item in metadata.values())
         assert len(choices) == expected_choices, (choices, expected_choices)
@@ -555,6 +563,9 @@ def run(options):
             time.monotonic() + 10, process=process)
         assert settings_query('palette')['palette']['effective'] == 'grove'
         open_editor()
+        from settings_preview_live import PreviewWitness
+        witness = PreviewWitness(client)
+        old_root = witness.property('_XROOTPMAP_ID')
         connection.send(b'KillModule FvwmDesktop\nModuleSynchronous Timeout 15 FvwmDesktop\n')
         barrier()
         wait_for_predicate('restart retires predecessor Form', lambda: not editor_window(),
@@ -570,18 +581,36 @@ def run(options):
         rpc.socket.settimeout(10)
         rpc.record()
         preview_serial = 0
-        def preview_query(resource):
+        def preview_query(resource, **fields):
             nonlocal preview_serial
             preview_serial += 1
             token = 'ui-preview-' + str(preview_serial)
-            rpc.send(frame(token, resource=resource, limit=16)
-                     if resource == 'menu-styles' else frame(token, resource=resource))
+            rpc.send(frame(token, resource=resource, **fields))
             return reply(rpc, token)
+
+        def wait_for_wallpaper(previous):
+            # The controller barrier covers command submission. Publishing the
+            # new root and preparing the panel tint also advance appearance.
+            def settled():
+                root = witness.property('_XROOTPMAP_ID')
+                if not root or root == previous:
+                    return False
+                if not preview_query('appearance')['complete_bundle_preview']['root_owned']:
+                    return False
+                for role in ('20', '10'):
+                    row = preview_query('colorsets', target=role)['colorsets'][0]
+                    if row['update_state'] != 'idle':
+                        return False
+                return True
+            wait_for_predicate('published wallpaper and panel tint', settled,
+                time.monotonic() + 12, process=process)
+
         try:
+            wait_for_wallpaper(old_root)
             provider = preview_query('settings')['provider']
             def launcher_opacity():
                 return next(item['opacity_percent'] for item in
-                            preview_query('menu-styles')['menu_styles']
+                            preview_query('menu-styles', limit=16)['menu_styles']
                             if item['name'] == 'SlateLauncherStyle')
             baseline = launcher_opacity()
             saved = state.read_bytes()
@@ -607,8 +636,17 @@ def run(options):
                 time.monotonic() + 5, process=process)
             evidence['preview_control_geometry'] = dict(window=window, geometry=client.geometry(window), children=[(w, client.geometry(w)) for w in children(window)])
             form_key(window, b'Escape')
-            wait_for_predicate('explicit preview revert', lambda: launcher_opacity() == baseline,
-                time.monotonic() + 5, process=process)
+            def reverted():
+                current = launcher_opacity()
+                evidence['preview_revert'] = dict(expected=baseline, observed=current)
+                return current == baseline and 'Preview menu opacity' not in named_windows()
+            try:
+                wait_for_predicate('explicit preview revert', reverted,
+                    time.monotonic() + 5, process=process)
+            except HarnessError:
+                evidence['preview_dialog_remaining'] = 'Preview menu opacity' in named_windows()
+                capture('opacity-revert-timeout.png')
+                raise
             connection.send(b'KillModule FvwmForm SlateNoticeForm\n')
             window = open_preview(85)
             form_key(window, b'F1')
@@ -622,9 +660,11 @@ def run(options):
             connection.send(b'KillModule FvwmDesktop\n')
             wait_for_predicate('desktop owner loss restores opacity',
                 lambda: launcher_opacity() == 85, time.monotonic() + 5, process=process)
+            old_root = witness.property('_XROOTPMAP_ID')
             connection.send(('KillModule FvwmForm SlatePreview-' + provider + '\n' +
                 'ModuleSynchronous Timeout 15 FvwmDesktop\n').encode())
             barrier()
+            wait_for_wallpaper(old_root)
             assert state.read_bytes() == saved
             evidence['runtime_preview'] = dict(explicit_revert=True, keep_runtime_only=True,
                 helper_death_restores=True, preference_bytes_unchanged=True,
@@ -637,13 +677,24 @@ def run(options):
             choices = sorted((client.geometry(w)[1], client.geometry(w)[0], w)
                 for w in children(window) if client.geometry(w)[2] == client.geometry(w)[3])
             assert len(choices) == 4
-            choose(choices[3 if old_motion else 2][2])
-            # Effects has exactly one input. Ctrl+U replaces its numeric draft.
+            motion = 3 if old_motion else 2
+            choose(choices[motion][2])
+            # Motion On, Motion Off and the numeric input are consecutive
+            # Tab stops. Send focus and edits to the same Form in order.
+            # A pointer click may be replayed by the WM after Ctrl+U.
+            for _ in range(len(choices) - motion):
+                form_key(window, b'Tab')
             form_key(window, b'u', 4)
             form_key(window, b'7')
             form_key(window, b'1')
             capture('settings-opacity-editor.png')
-            form_key(window, b'F4')
+            # Effects offers Transparency followed by Launcher opacity.
+            form_key(window, b'F5')
+            wait_for_predicate('effects preview chooser', pointer.grabbed,
+                time.monotonic() + 5, process=process)
+            key(b'Home')
+            key(b'Down')
+            key(b'Return')
             preview_window = wait_for_predicate('saved opacity preview dialog',
                 lambda: named_windows().get('Preview menu opacity'),
                 time.monotonic() + 10, process=process)
@@ -656,7 +707,7 @@ def run(options):
                 lambda: json.loads(state.read_text())['launcher_opacity'] == 71,
                 time.monotonic() + 5, process=process)
             assert json.loads(state.read_text())['motion'] == old_motion
-            assert json.loads(state.read_text())['schema_version'] == 4
+            assert json.loads(state.read_text())['schema_version'] == 12
             window = wait_for_predicate('captured draft resumed', editor_window,
                 time.monotonic() + 5, process=process)
             capture('settings-opacity-resumed.png')
@@ -705,9 +756,11 @@ def run(options):
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
                 os.close(lock)
+            old_root = witness.property('_XROOTPMAP_ID')
             connection.send(b'KillModule FvwmForm SlateNoticeForm\n'
                             b'KillModule FvwmDesktop\nModuleSynchronous Timeout 15 FvwmDesktop\n')
             barrier()
+            wait_for_wallpaper(old_root)
             provider = preview_query('settings')['provider']
             assert launcher_opacity() == 71 and state.read_bytes() == saved
             saved_preview(70)
@@ -721,7 +774,7 @@ def run(options):
             connection.send(b'ModuleSynchronous Timeout 15 FvwmDesktop\n')
             barrier()
             assert launcher_opacity() == 71
-            evidence['saved_opacity_preview'] = dict(saved=71, schema=4,
+            evidence['saved_opacity_preview'] = dict(saved=71, schema=12,
                 scope_only=True, draft_transferred_and_resumed=True,
                 revert_no_write=True, writer_lock_refused=True,
                 partial_runtime_kept_file_unchanged=True, restart_persisted=True,
@@ -822,6 +875,10 @@ def run(options):
         # Screenshot action is exercised while the core continues serving Echo.
         pictures = runtime.root / 'Pictures/Screenshots'
         previous = set(pictures.glob('*.png'))
+        connection.send(b'KillModule FvwmForm SlateNoticeForm\n')
+        wait_for_predicate('previous notices retired',
+            lambda: 'Aether Desktop' not in named_windows(),
+            time.monotonic() + 5, process=process)
         connection.send(b'SendToModule FvwmDesktop screenshot\n')
         connection.echo('core-alive-during-screenshot')
         wait_for_predicate('bundled screenshot',
@@ -833,7 +890,15 @@ def run(options):
         shutil.copy2(captured_png, artifact / 'baseline-capture.png')
         evidence['screenshot_filename'] = captured_png.name
         evidence['screenshot_and_core_responsiveness'] = 'passed'
+        # The worker finishes writing before the controller opens its notice.
+        # Retiring it too early leaves the review images obscured.
+        wait_for_predicate('screenshot notice',
+            lambda: 'Aether Desktop' in named_windows(),
+            time.monotonic() + 10, process=process)
         connection.send(b'KillModule FvwmForm SlateNoticeForm\n')
+        wait_for_predicate('screenshot notice retired',
+            lambda: 'Aether Desktop' not in named_windows(),
+            time.monotonic() + 5, process=process)
 
         # Capture review images with a real terminal and the live native launcher.
         capture_module = NativeCapture(options.installed_desktop.resolve().with_name('fvwm-desktop-capture')
@@ -916,6 +981,8 @@ def run(options):
                     time.monotonic() + 10, process=process)
                 barrier()
                 assert state.read_bytes() == before
+                # Keep the pointer away from submenu rows in the root menu.
+                pointer.motion(5, 5)
                 connection.send(b'SendToModule FvwmDesktop settings\n')
                 wait_for_predicate(profile + ' settings menu', pointer.grabbed,
                     time.monotonic() + 10, process=process)

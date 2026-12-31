@@ -1,0 +1,31 @@
+{
+  "status": "incomplete",
+  "installed_qualified": false,
+  "display_source": "Xvfb",
+  "input_sha256": {
+    "manager": "fd7300295cf8e79bbd43bf17ca29eb36838fac0faa484985d7db349cefdb7cf8",
+    "FvwmMFL": "a97d7b7b4f468b62d8dbf12bc8bb2ff2ce356be82cae2e52bdb79a586ca80319",
+    "module-fd-probe": "72d67228e5cb38ec2bfe18b01f64282d19e68d8d6c9f24576fc94dba0c142cae",
+    "driver": "49597819ed52c0fc80de73b77f3ba8efeaf5a8d09e7b8c76cc60bb3cb3cf18f6"
+  },
+  "configuration_sha256": {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c"
+  },
+  "descriptor_reports": {
+    "read_piperead_order": {
+      "read-fds.txt": "4"
+    }
+  },
+  "read_piperead_order": [
+    "compat-read-begin",
+    "compat-nested-begin",
+    "compat-nested-end",
+    "compat-pipe-begin",
+    "compat-pipe-end",
+    "compat-read-end",
+    "compat-read-return"
+  ],
+  "error": "AssertionError('4')"
+}

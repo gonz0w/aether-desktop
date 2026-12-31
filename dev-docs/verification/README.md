@@ -1,5 +1,7 @@
 # Verification reports
 
+- [Linux text and configuration checks](LIVE-TEXT-2026-12-31.md) records #54 visuals and the #3 and #5 corpus.
+
 - [Personal Slate dependency inputs](SLATE-INPUTS-2026-12-31.md) separates the #684 server and client versions for #11, #13 and #52.
 - [R1 configuration corpus](CONFIG-CORPUS-2026-12-29.md) freezes the #3 inputs and expected observations.
 

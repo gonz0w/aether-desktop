@@ -1,0 +1,18 @@
+{
+  "legacy-insert-arrows-backspace-and-delete": "passed",
+  "legacy-mouse-selection-cut-buffer-and-middle-paste": "passed",
+  "list-viewport-clamping-page-navigation-and-row-selection": "passed",
+  "TextListLegacy-index-and-degenerate-list-recovery": "passed",
+  "opt-in-selection-replacement-home-end-and-forward-delete": "passed",
+  "truncated-multibyte-paste-and-bounded-backspace": "passed",
+  "TextListFocus-index-and-degenerate-list-recovery": "passed",
+  "TextListLegacy128-exact-refusal-selection-credit-and-recovery": "passed",
+  "TextListLegacy128-index-and-degenerate-list-recovery": "passed",
+  "TextListFocus128-exact-refusal-selection-credit-and-recovery": "passed",
+  "TextListFocus128-index-and-degenerate-list-recovery": "passed",
+  "TextListLegacy256-exact-refusal-selection-credit-and-recovery": "passed",
+  "TextListLegacy256-index-and-degenerate-list-recovery": "passed",
+  "TextListFocus256-exact-refusal-selection-credit-and-recovery": "passed",
+  "TextListFocus256-index-and-degenerate-list-recovery": "passed",
+  "partial-list-expose-and-core-recovery": "passed"
+}

@@ -3479,7 +3479,8 @@ if linux_live_x
         script_text_profiles = {
             'shaped': ['--shaping'],
             'shaped-large': ['--shaping'] + enlarged_font,
-            'fallback': ['--font', 'fixed'],
+            # Keep character offsets in UTF-8 while forcing non-Xft drawing.
+            'fallback': ['--font', 'fixed/UTF-8'],
         }
     endif
     foreach profile, options : script_text_profiles

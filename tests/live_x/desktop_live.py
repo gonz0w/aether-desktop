@@ -677,18 +677,13 @@ def run(options):
             choices = sorted((client.geometry(w)[1], client.geometry(w)[0], w)
                 for w in children(window) if client.geometry(w)[2] == client.geometry(w)[3])
             assert len(choices) == 4
-            choose(choices[3 if old_motion else 2][2])
-            # Choices own focus after a click. The rectangular input selects
-            # button presses only. Action buttons also select releases.
-            inputs = []
-            for child in children(window):
-                attrs = WindowAttributes()
-                assert client.x.XGetWindowAttributes(client.display, child, C.byref(attrs))
-                if (attrs.width != attrs.height and attrs.all_event_masks & (1 << 2)
-                        and not attrs.all_event_masks & (1 << 3)):
-                    inputs.append(child)
-            assert len(inputs) == 1, inputs
-            click_child(inputs[0])
+            motion = 3 if old_motion else 2
+            choose(choices[motion][2])
+            # Motion On, Motion Off and the numeric input are consecutive
+            # Tab stops. Send focus and edits to the same Form in order.
+            # A pointer click may be replayed by the WM after Ctrl+U.
+            for _ in range(len(choices) - motion):
+                form_key(window, b'Tab')
             form_key(window, b'u', 4)
             form_key(window, b'7')
             form_key(window, b'1')

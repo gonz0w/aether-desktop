@@ -1,10 +1,10 @@
 # Linux session checkpoint for #52 and #5
 
-**Partial.** Codex tested the #500 transition through #733 at
+**Linux checkpoint passed.** Codex tested the #500 transition through #733 at
 `b863f3c416225477d0de23c100dfa789970ad34c`. The retained changes affect
 the [desktop fixture](../../tests/live_x/desktop_live.py) and records only.
 The [tracker](../PROJECT-TRACKER.md#linux-session-checkpoint--52-and-5)
-keeps this checkpoint open.
+keeps installed Aether and candidate qualification open.
 
 ## Passed
 
@@ -27,7 +27,7 @@ keeps this checkpoint open.
   light and the classic large Grove view. The latter used more pixelated
   type. Stills establish neither focus behavior nor real locker protection.
 
-## Desktop baseline stopped
+## Initial desktop baseline failures
 
 1. The initial check saw 23 choices and expected 58. The all-settings
    query includes four separate pages. The [editor](../../bin/FvwmPrompt/internal/desktopsettings/ui.go)
@@ -81,11 +81,43 @@ at runtime, recovered on owner loss and preserved preference bytes.
    remains unknown. Fixture SHA-256 was
    `616cb13b43c777021113e5c1043ba8404a8f8bf6dc3cf50de1233d6c579e111a`.
 
-Stop at the recorded limit. Codex should isolate the Motion-to-input
-focus transfer, observe the value after Ctrl+U and each digit and
-compare the actual F5 callback with the displayed draft. Require a
-corrected baseline and fresh visual review before merge. No display
-manager selection, native Aether, hardware or release qualification.
+The investigation paused at its correction limit. The next focused
+trace distinguishes a displayed prefix from the actual callback value.
+
+## Form input and final results
+
+Cam resumed #734 on `e833eb8f1`. A temporary diagnostic in the isolated
+Form logged focus and the synthetic launcher opacity field at each edit,
+then stopped at the chooser callback. Ctrl+U arrived while the choice
+still owned focus. The pointer click reached the field afterwards and
+placed the caret between 9 and 4. Typing 7 and 1 produced 974 and 9714.
+F5 sent 9714 to the controller, which validates the range before opening
+the chooser. The three visible digits did not show the full draft.
+
+The [test](../../tests/live_x/desktop_live.py) now waits for Motion to
+repaint and uses the [Form Tab order](../../modules/FvwmForm/list_widget.c)
+from On or Off to the numeric field. It sends navigation, Ctrl+U, the two
+digits and F5 to the same Form. No new sleep, relaxed assertion or
+production change. Restored the original Form sources and rebuilt before
+rerunning the full baseline twice. Final fixture SHA-256 was
+`0ed9a874ce96afd9515581e2bd5ae1e3f6238960e5ae7ea91420f92ea0a5deb2`.
+
+| Run | Meson result | Newly saved private screenshot |
+| --- | --- | --- |
+| 1 | Pass in 31.74 s | `Aether-Desktop-20261231-174756-P2X4w5.png` |
+| 2 | Pass in 32.31 s | `Aether-Desktop-20261231-174835-MKaxIR.png` |
+
+Both runs restored 94%, saved 71 under schema 12, resumed the draft,
+refused a locked write, recovered on helper loss and passed restart
+persistence with zero unexpected observer X errors. The second baseline
+capture SHA-256 was
+`faba997ad6395f7fc0e5d47bf043057d391a01316eb9b2a2e93290829869c7f2`.
+Separate temper_product review saw 71 in both editors and 71% in the
+confirmation. The new Slate dark, Dune light and classic large Grove
+captures showed unobscured Effects fields and menu rows. Classic type
+was pixelated but legible. The earlier mid-word notice wrapping remains
+a separate observation. No display manager selection, native Aether,
+hardware, contrast compliance or release qualification is claimed.
 
 ## Reproduction and retention
 
@@ -123,7 +155,9 @@ The follow-up used the same limits and profile with just the desktop
 baseline dependencies, capture and SVG worker. Removed the second lab
 after verifying no mounts, only sleep running, 573,828 KiB tmpfs and
 20,480 bytes in the writable layer. Shared host free space changed from
-735,619,724 to 735,485,808 KiB. Codex retains 2,832 KiB under
-/private/tmp/desktop52-ui including the latest two baseline cycles,
-trace and earlier distinct diagnostics. Reassess by 2027-01-06 and
-retire after input diagnosis and review.
+735,619,724 to 735,485,808 KiB. The final lab used the same offline profile and
+limits. At retirement only sleep remained, with no mounts, 574,216 KiB
+tmpfs and 20,480 writable bytes. Shared host free space moved from
+736,091,700 to 736,119,520 KiB. The lead retained 2,244 KiB of receipts,
+the latest two cycles and distinct diagnostics in /private/tmp/desktop52-ui
+through separate review, for retirement after verification.

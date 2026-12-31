@@ -114,27 +114,19 @@ the lab and scratch after preserving a compact verification record under
 64 KiB. Preserve unresolved diagnostics.
 
 The [Linux checkpoint](verification/LINUX-SESSION-2026-12-31.md)
-passed staged entry, standalone capture and installed session. The
-desktop baseline passed the corrected appearance editor check, then
-twice failed explicit preview rollback. Keep conflict protection and
-all existing deadlines.
+passed staged entry, standalone capture and installed session. Two
+bounded investigations on #734 followed failures in the build-tree
+desktop check. First, publishing the wallpaper and panel tint changed
+the appearance generation during preview. Waiting for the owned root
+and idle colorsets restored 94% without weakening conflict protection.
 
-Cam reopened #734 for focused diagnosis. Codex owns one instrumented
-Linux reproduction on d4b91b250. Trace appearance changes, the rejected
-operation and reply across preview, launcher and rollback. Use the same
-lab limits above. If isolated, repair the responsible path and check
-the uninstrumented desktop baseline, allowing up to two evidence-led
-corrections for further fixture drift. Stop on repeated unexplained
-failure. Preserve original refusal coverage and require separate review.
-
-**#734 paused at the correction limit.** Root publication changed the
-appearance generation after the preview began. Waiting for the new
-wallpaper and idle colorsets restored 94% in all three clean runs.
-One full pass exposed obscured review images. The updated capture run
-stopped earlier with 971 in the 0–100 field. Keep the PR in draft.
-Codex needs a focused Form input observation before resuming. Verify
-focus, clear and draft delivery separately before testing the chooser
-and reviewing unobscured images. This requires Linux only.
+Cam resumed the intermittent Effects input investigation. Codex traced
+one Form through F5 on e833eb8f1. Ctrl+U arrived before the input click,
+so the draft contained 9714. Ordered Tab navigation and edits now reach
+the same Form. Both clean baseline runs passed with a saved value of 71
+and fresh screenshot actions. Separate visual inspection confirmed
+unobscured fields and menus for all three profiles. Keep #52 and #5
+open for installed Aether and candidate qualification.
 
 **#52 and #5 · Session identity checks.** Codex leads
 `codex/52-session-identity` from #732. For the

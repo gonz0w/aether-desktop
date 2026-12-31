@@ -196,10 +196,51 @@ Visual inspection confirmed the 71% prompt, three complete saved lines,
 two unsaved lines including the reload instruction, and visible Dismiss
 buttons. No clipping or mid-word breaks remained in either notice.
 The saved notice overlays part of the resumed editor until dismissal.
-This check covers the default notification size. Enlarged text, physical
-displays, assistive usability and installed Aether remain separate.
+This check covers the default notification size. See the enlarged
+Form check below for the same task at 20 pt.
 
 The lead retired the offline lab with no mounts and only sleep running.
 Its tmpfs used 672,072 KiB and the writable layer used 20,480 bytes.
 Shared host free space moved from 731,523,720 to 731,499,792 KiB.
-Keep 136 KiB in /private/tmp/desktop75-feedback through review only.
+The lead retired 136 KiB of review scratch after #735 merged.
+
+## Enlarged opacity notices
+
+On `09e819287`, the [#75 text check](../THEME-STANDARDS.md) doubled
+Form type from 10 to 20 pt. Display scale and panel type stayed fixed.
+The saved notice grew from 344 × 106 to 656 × 174 pixels and the
+unsaved notice from 306 × 85 to 589 × 136. Both fit the 1440 × 900
+Xvfb screen. Their client origins were (396, 367) and (429, 386).
+
+Separate visual inspection found all three confirmation buttons,
+the rendering caveat, the reload instruction and both Dismiss buttons
+fully visible. No word broke across rows. The success notice overlays
+the resumed editor until dismissed. Escape closed both notices.
+The fixture saved 71%, kept 85% active during a refused write without
+changing the file and restored 71% after restart. No unexpected X
+errors were observed. Physical displays, assistive usability and
+installed Aether remain separate.
+
+Use the offline profile above. In a private copy of `default-config`
+under `large/`, replace only the FvwmFormDefault Font, InputFont and
+ButtonFont values in `desktop.fvwm` with `"xft:Sans:size=20:antialias=True"`.
+Run from the parent of src, off and large.
+
+```sh
+export FVWM_IMAGE_SVG_WORKER="$PWD/off/bin/fvwm-image-svg-worker"
+export FVWM_IMAGE_EFFECT_WORKER="$FVWM_IMAGE_SVG_WORKER"
+timeout 120 python3 -B src/tests/live_x/desktop_live.py --build "$PWD/off" \
+  --settings-only --installed-data "$PWD/large" --artifacts-dir "$PWD/review"
+```
+
+| Input or capture | SHA-256 |
+| --- | --- |
+| Private desktop.fvwm | `d7f52d4c7669662239eb3e6bdbb57570f4ce3c9fd117a54bd188de0fcf0aca74` |
+| Confirmation | `4f83442a8b5016be22753777fbc88a8b3ed9e3ab2a7d26f2bb0cc0e456f44a10` |
+| Saved | `b3c72dfde1f8abb8db2d7f5017e9c84c70d4145ea8b4b115d38ef0d7476e5a11` |
+| Active but unsaved | `a28bc767eb7f605578709dc5744641743ccf03d9a622192ac5749499f9ca2326` |
+
+At retirement the isolated lab had no mounts and only sleep running.
+Tmpfs used 571,672 KiB and the writable layer used 20,480 bytes.
+Shared host free space moved from 731,792,724 to 731,781,712 KiB.
+The lead kept 196 KiB in /private/tmp/desktop75-large through review.

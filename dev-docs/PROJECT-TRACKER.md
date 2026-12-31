@@ -104,6 +104,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ### Settings feedback · #75
 
+Codex leads `codex/75-enlarged-notices` from #735. Complete the
+[200% text check](THEME-STANDARDS.md) for both revised notices using
+the real Settings interaction and a private 20 pt Form profile. Verify
+visible outcomes, bounds, Escape dismissal and saved versus active
+values. Require visual inspection and independent review. Keep shipped
+files, display scale, other controls and installed acceptance unchanged.
+Use the offline desktop75-large lab for up to 30 minutes with two CPUs,
+3 GiB memory, 4 GiB scratch and /private/tmp/desktop75-large under
+32 MiB until review. Retire after compact evidence export. Allow one
+diagnosed profile correction and stop on unexplained recurrence.
+
+The [20 pt Settings check](verification/LINUX-SESSION-2026-12-31.md#enlarged-opacity-notices)
+passed both save paths, keyboard dismissal and restart. Visual review
+confirmed complete instructions and visible controls in the prompt
+and both notices. This covers enlarged Form text for the opacity flow.
+Keep hardware, human assistive review and installed acceptance open.
+
 Codex leads `codex/75-opacity-feedback` from #734. The
 [Linux review](verification/LINUX-SESSION-2026-12-31.md) found breaks
 inside words in the opacity confirmation and write-refusal notices.

@@ -1,0 +1,377 @@
+{
+  "pkg_config": {
+    "expat": {
+      "archive": "/usr/lib/libexpat.a",
+      "bytes": 335204,
+      "requires_private": [],
+      "sha256": "c31743527500c96dd047a5c53291a0a76dde8171ed411e5e9e2f84357b0ffcb9",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 32
+      },
+      "version": "2.11.0"
+    },
+    "fontconfig": {
+      "archive": "/usr/lib/libfontconfig.a",
+      "bytes": 740326,
+      "requires_private": [
+        "freetype2",
+        "expat"
+      ],
+      "sha256": "17b60e4dbaa8a8bd278525358d4b40a3cfe4e111a51553960d3f67ea4a325011",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 151
+      },
+      "version": "2.18.4"
+    },
+    "freetype2": {
+      "archive": "/usr/lib/libfreetype.a",
+      "bytes": 1013044,
+      "requires_private": [
+        "libpng",
+        "zlib"
+      ],
+      "sha256": "e636427b4394414bd9a5e43862d3d3621acc8ff8ee7600bade3a5a2f232daa93",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 180
+      },
+      "version": "26.6.20"
+    },
+    "ice": {
+      "archive": "/usr/lib/libICE.a",
+      "bytes": 186078,
+      "requires_private": [
+        "xtrans"
+      ],
+      "sha256": "3d40097213826b1e0b0d8ac893111c583f7de6efd8fdf4e7d86ecc61850d1f0b",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.1.2"
+    },
+    "libevent": {
+      "archive": "/usr/lib/libevent.a",
+      "bytes": 452754,
+      "requires_private": [],
+      "sha256": "2b712874c1392f3fc41aa6315baed356f711ac3f06b11d506e9f08179f2bb9e6",
+      "text_matches": {
+        "FvwmMFL": 387,
+        "fvwm3": 0
+      },
+      "version": "2.1.13-stable"
+    },
+    "libpng": {
+      "archive": "/usr/lib/libpng16.a",
+      "bytes": 326678,
+      "requires_private": [
+        "zlib"
+      ],
+      "sha256": "1f8ebd41f34ee02ad2e1acc0c3a18afb863b1e97e307f4be2316a5dba039d20b",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 362
+      },
+      "version": "1.6.59"
+    },
+    "sm": {
+      "archive": "/usr/lib/libSM.a",
+      "bytes": 56466,
+      "requires_private": [
+        "ice"
+      ],
+      "sha256": "998192d9da6ff945aa8b3f1a7b6797a18bb94b7626f1c8c6269d5dfc88e652ea",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.2.6"
+    },
+    "x11": {
+      "archive": "/usr/lib/libX11.a",
+      "bytes": 2354592,
+      "requires_private": [
+        "xcb"
+      ],
+      "sha256": "7480e746b81b3f89e13f139047ac89c1b0a8a3c833aa2ef6a0b9e25e5dd18fb5",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 663
+      },
+      "version": "1.8.14"
+    },
+    "xau": {
+      "archive": "/usr/lib/libXau.a",
+      "bytes": 17324,
+      "requires_private": [],
+      "sha256": "ab2656c3ff397cee7ed169f832baa611f074be4ee236de7c9d34ab8f268d9674",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 4
+      },
+      "version": "1.0.12"
+    },
+    "xcb": {
+      "archive": "/usr/lib/libxcb.a",
+      "bytes": 234112,
+      "requires_private": [
+        "xau"
+      ],
+      "sha256": "c37fa4d0c27f3298dbb2c3639c70a319c4d834da266253260b16c0e0dd145057",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 698
+      },
+      "version": "1.17.0"
+    },
+    "xcb-randr": {
+      "archive": "/usr/lib/libxcb-randr.a",
+      "bytes": 83930,
+      "requires_private": [
+        "xcb-render",
+        "xcb"
+      ],
+      "sha256": "8493d7771f7de8a54dd33b0f5ab39be189f8a4ca45af306486f87debca8da9ab",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.17.0"
+    },
+    "xcb-render": {
+      "archive": "/usr/lib/libxcb-render.a",
+      "bytes": 68150,
+      "requires_private": [
+        "xcb"
+      ],
+      "sha256": "0473320286133ffe0af8cecb3ad7a5c17f84dd9bc9fdc727e2f73904d2677bae",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.17.0"
+    },
+    "xcb-xkb": {
+      "archive": "/usr/lib/libxcb-xkb.a",
+      "bytes": 137080,
+      "requires_private": [
+        "xcb"
+      ],
+      "sha256": "2d825bb28b0c0eef1fc74339808b0e5a09d66dee212cb28ecb0cbf13f2be589c",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.17.0"
+    },
+    "xcursor": {
+      "archive": "/usr/lib/libXcursor.a",
+      "bytes": 71848,
+      "requires_private": [
+        "xfixes",
+        "xrender",
+        "x11"
+      ],
+      "sha256": "1169cf290e3f98b75464fbbbe2a341ffe4da2275f8749af285686c48544eb1ff",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 21
+      },
+      "version": "1.2.3"
+    },
+    "xext": {
+      "archive": "/usr/lib/libXext.a",
+      "bytes": 145970,
+      "requires_private": [
+        "x11"
+      ],
+      "sha256": "f95adb69903648c2f8ab91d194c075ff80a9243beb9e609e6610efcecbf21819",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 17
+      },
+      "version": "1.3.7"
+    },
+    "xfixes": {
+      "archive": "/usr/lib/libXfixes.a",
+      "bytes": 33270,
+      "requires_private": [
+        "x11"
+      ],
+      "sha256": "2d9ffad0b611ce3a812624bdf4770ee8220a764285b4f3203185a8e6fcf7edbe",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 4
+      },
+      "version": "6.0.2"
+    },
+    "xft": {
+      "archive": "/usr/lib/libXft.a",
+      "bytes": 157240,
+      "requires_private": [
+        "fontconfig",
+        "freetype2",
+        "xrender",
+        "x11"
+      ],
+      "sha256": "5c947e8cc613772293a02aa1173d4246b9522e23a5b7a9e002929aeb1cdc8337",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 26
+      },
+      "version": "2.3.9"
+    },
+    "xrandr": {
+      "archive": "/usr/lib/libXrandr.a",
+      "bytes": 72596,
+      "requires_private": [
+        "xext",
+        "xrender",
+        "x11"
+      ],
+      "sha256": "190b9c167af516158a032d3e51bc22cf4c7894551b7e470d2af7b0cb75563e52",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 11
+      },
+      "version": "1.5.5"
+    },
+    "xrender": {
+      "archive": "/usr/lib/libXrender.a",
+      "bytes": 63352,
+      "requires_private": [
+        "x11"
+      ],
+      "sha256": "8dc97910ec065c63cf0a801f23f8d1fc3c273ebffff023e4d1e2fe31abb2ce2e",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 26
+      },
+      "version": "0.9.13"
+    },
+    "xt": {
+      "archive": "/usr/lib/libXt.a",
+      "bytes": 779842,
+      "requires_private": [
+        "sm",
+        "ice",
+        "x11"
+      ],
+      "sha256": "7a137cd038815076a3ac6ba5000ed30f591d045194457a0b8ce9b086eaade271",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 0
+      },
+      "version": "1.3.1"
+    },
+    "xtrans": {
+      "requires_private": [],
+      "version": "1.6.0"
+    },
+    "zlib": {
+      "archive": "/usr/lib/libz.a",
+      "bytes": 124902,
+      "requires_private": [],
+      "sha256": "b916cac3018ad70868c9fc551fa32a590a52d931ea2eb6b3bf9dcf2c9f42e1f9",
+      "text_matches": {
+        "FvwmMFL": 0,
+        "fvwm3": 61
+      },
+      "version": "1.3.2"
+    }
+  },
+  "programs": {
+    "/usr/local/bin/fvwm3": "141d033e36dce8c7028551136bc42877e175be80fe631f9f745b56bd8739bf01",
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c"
+  },
+  "source_archives": {
+    "expat-2.11.0.tar.xz": {
+      "bytes": 559812,
+      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
+    },
+    "fontconfig-2.18.4.tar.gz": {
+      "bytes": 676378,
+      "sha256": "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112"
+    },
+    "freetype-2.14.3.tar.xz": {
+      "bytes": 2670220,
+      "sha256": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f"
+    },
+    "libICE-1.1.2.tar.xz": {
+      "bytes": 342900,
+      "sha256": "974e4ed414225eb3c716985df9709f4da8d22a67a2890066bc6dfc89ad298625"
+    },
+    "libSM-1.2.6.tar.xz": {
+      "bytes": 314040,
+      "sha256": "be7c0abdb15cbfd29ac62573c1c82e877f9d4047ad15321e7ea97d1e43d835be"
+    },
+    "libX11-1.8.14.tar.gz": {
+      "bytes": 3223041,
+      "sha256": "ebb8a58549ddde50aa2e742b3b256557f451053d173be8dbfc2e8ac078eee1d6"
+    },
+    "libXau-1.0.12.tar.xz": {
+      "bytes": 282624,
+      "sha256": "74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb"
+    },
+    "libXcursor-1.2.3.tar.xz": {
+      "bytes": 292764,
+      "sha256": "fde9402dd4cfe79da71e2d96bb980afc5e6ff4f8a7d74c159e1966afb2b2c2c0"
+    },
+    "libXext-1.3.7.tar.gz": {
+      "bytes": 526087,
+      "sha256": "6564608dc3b816b0cfddf0c7ddc62bc579055dd70b2f28113a618df2acb64189"
+    },
+    "libXfixes-6.0.2.tar.xz": {
+      "bytes": 270896,
+      "sha256": "39f115d72d9c5f8111e4684164d3d68cc1fd21f9b27ff2401b08fddfc0f409ba"
+    },
+    "libXft-2.3.9.tar.xz": {
+      "bytes": 313852,
+      "sha256": "60a25b78945ed6932635b3bb1899a517d31df7456e69867ffba27f89ff3976f5"
+    },
+    "libXrandr-1.5.5.tar.xz": {
+      "bytes": 288912,
+      "sha256": "72b922c2e765434e9e9f0960148070bd4504b288263e2868a4ccce1b7cf2767a"
+    },
+    "libXrender-0.9.13.tar.gz": {
+      "bytes": 460608,
+      "sha256": "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205"
+    },
+    "libXt-1.3.1.tar.xz": {
+      "bytes": 691200,
+      "sha256": "e0a774b33324f4d4c05b199ea45050f87206586d81655f8bef4dba434d931288"
+    },
+    "libevent-2.1.13-stable.tar.gz": {
+      "bytes": 1126525,
+      "sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
+    },
+    "libpng-1.6.59.tar.xz": {
+      "bytes": 1074540,
+      "sha256": "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389"
+    },
+    "libxcb-1.17.0.tar.xz": {
+      "bytes": 455208,
+      "sha256": "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55"
+    },
+    "xcb-proto-1.17.0.tar.xz": {
+      "bytes": 151748,
+      "sha256": "2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c"
+    },
+    "xorgproto-2026.1.tar.xz": {
+      "bytes": 771720,
+      "sha256": "f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290"
+    },
+    "xtrans-1.6.0.tar.xz": {
+      "bytes": 177156,
+      "sha256": "faafea166bf2451a173d9d593352940ec6404145c5d1da5c213423ce4d359e92"
+    },
+    "zlib-1.3.2.tar.gz": {
+      "bytes": 1502830,
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    }
+  },
+  "sysroot_sha256": "491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411",
+  "target": "x86_64-aether"
+}

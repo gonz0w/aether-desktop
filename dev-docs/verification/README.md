@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Personal Slate file layout and build reuse](SLATE-LAYOUT-2026-12-31.md) covers the six staged programs and incremental builds of the manager and MFL.
 - [Personal Slate archive contributions](SLATE-MAPS-2026-12-31.md) identifies client archive members in the reproduced manager and FvwmMFL links.
 - [Visible Slate program linkage](SLATE-LINKAGE-2026-12-31.md) records the six staged ELF checks for #52, #11 and #13.
 - [Personal Slate static inputs](SLATE-STATIC-2026-12-31.md) compares the retained source archives, target libraries and two staged programs.

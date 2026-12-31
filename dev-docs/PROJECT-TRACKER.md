@@ -102,6 +102,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#226 and #52 · Personal Slate build reuse and file layout.** Codex
+leads `codex/226-slate-layout` from #723. Reuse the private #723
+cross-build before cleanup. Check an unchanged build, one timestamp
+change in each program's private source and final unchanged build.
+Verify rebuilt files against #684. Reconcile six pinned ELF file
+sizes with executable and other load ranges, bytes outside those
+ranges and zero fill. Compare headers independently. Require
+repository checks and separate review. No target execution, retained
+source changes, runtime memory claims, cost caps or profile freeze.
+Use the same scratch, limits and retention trigger as #723. Keep
+up to 32 KiB of new evidence under verification/slate-684 through
+candidate review. Stop on a changed binary or unexpected rebuild.
+
+The [host results](verification/SLATE-LAYOUT-2026-12-31.md)
+account for 5,670,299 program bytes and 804,197 additional zero-fill
+bytes in the segment descriptions. No-change builds did no work.
+Each source timestamp change rebuilt one object and relinked one
+program. Both programs retained their hashes after all four checks.
+Keep installed profile differences, measured memory and budgets open.
+
 **#11, #13 and #52 · Static archive contributions.** Codex leads
 `codex/11-13-link-maps` from #722. Reproduce the two #684 personal
 Slate programs from the pinned Desktop tree and retained inputs.

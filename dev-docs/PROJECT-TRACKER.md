@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#11 and #13 · Static SDK dependencies.** Codex leads
+`codex/11-13-static-closure` from #727. Check the pinned #684
+client SDK's 22 private pkg-config closures. For each of 21 libraries,
+link all its members into a temporary relocatable object using the
+reported libraries in order. Require no unresolved reference to a
+provider in this SDK, an independent symbol comparison, negative
+controls, repository checks and separate review. Keep system imports,
+installed qualification, package selection and target execution out.
+The lead owns one temporary object at a time under the host temporary
+directory, up to 32 MiB until check exit, and up to 32 KiB of records
+under verification/slate-684 through candidate review. 473 GiB free.
+Stop on pin drift or unexplained recurrence.
+
+The [static dependency checks](verification/STATIC-CLOSURE-2026-12-31.md)
+passed all 21 links and the header-only query. The independent scan
+confirmed 27 provider relationships. Omitting zlib left ten unresolved
+libpng references. System libraries and installed behavior remain open.
+
 **#13 and #52 · Fontconfig search paths.** Codex leads
 `codex/13-fontconfig-paths` from #726. Check the generated fontconfig
 2.18.4 XML before staging. Freeze font and cache search order, user

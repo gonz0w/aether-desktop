@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Linux capture and enlarged Settings · #5, #52 and #75
+
+Codex leads the shared Linux checkpoint of #735, #736, #739 and #741
+on 0c64a8616. Require the PNG loader and stage checks, standalone
+capture, build-tree desktop, staged session and the private enlarged
+Settings invocation. Check root dimensions, prompt and both notices,
+Escape, save and refusal, recovery and visual review. Require local
+checks and separate final review. Exclude physical, human assistive,
+installed Aether and candidate qualification. The lead owns the offline
+desktop52-rows lab for 30 minutes with two CPUs, 3 GiB RAM, 4 GiB
+tmpfs and /private/tmp/desktop52-rows up to 32 MiB through review.
+Retire after compact evidence export. Allow two diagnosed corrections
+and stop on unexplained recurrence.
+
+The [integrated check](verification/LINUX-SESSION-2026-12-31.md#integrated-capture-and-settings)
+passed all four Linux flows. Both screenshots matched the 1440 × 900
+root. The generated profile matched the reviewed digest. Separate
+inspection found visible controls and complete text. This clears
+the #739 and #741 Linux queue below. Keep #5, #52 and #75 open for
+their candidate, installed and physical or assistive requirements.
+
 ### Session screenshot evidence · #52 and #5
 
 Codex leads `codex/52-capture-rows` from #740. A 45-byte file with

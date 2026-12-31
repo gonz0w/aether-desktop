@@ -2,6 +2,12 @@
 
 ## Current checkpoint status
 
+### Installed package and native checks · #52
+
+The offline package passed a serial capacity check. Both Slate profiles
+have notice evidence from saved receipts. The separate files and drawing
+images still need [native results](#execution-order). Aether owns dispatch.
+
 ### Pinned replacement monitor selection · #18, #52 and gonz0w/Aether#246
 
 Cam selected one offline F9 check under the original 1,500-tick limit.
@@ -95,6 +101,33 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 · [Verification reports](verification/README.md)
 
 ## Execution order
+
+**#52 · Package evidence and native handoff.** Codex leads
+`codex/52-checkpoint-handoff` from #711. Reconcile the package checks
+with Aether #29 and the pending run with Aether #246. Check the source
+links, repository and diff, then require separate review. Keep both
+installed selections, stock, grants and limits unchanged.
+
+* [Offline capacity](https://github.com/gonz0w/Aether/pull/642) passed
+  through serial Zsh on one installation and five cold sessions.
+  Refusing a ninth local package preserved all eight. Removing one
+  freed space for the ninth, which ran again after reboot. Each boot
+  preserved the 65,536-byte file through EOF and rejected one extra
+  byte. Graphical startup and crash recovery remain outside this result.
+* [Notice verification](https://github.com/gonz0w/Aether/pull/646)
+  checked the saved report and 12 notices against the recorded digest.
+  [Receipt comparison](https://github.com/gonz0w/Aether/pull/647)
+  matched the package and payload records for both Slate profiles.
+  The original ISO bytes were unavailable for rehashing. Keep source
+  delivery, distribution notices and independent reproduction open
+  under [Aether #29](https://github.com/gonz0w/Aether/issues/29).
+* [Aether #246](https://github.com/gonz0w/Aether/issues/246#issuecomment-8221890044)
+  records one conditional offline run of each frozen #641 image,
+  files first. Require exclusive handoff, AC power, fresh NewLang park
+  confirmation, identity and quiet checks before dispatch. Stop on a
+  failed gate or unexpected result. No retries. Record serial evidence
+  separately for each image, verify teardown and resume NewLang
+  immediately. Keep #52 and #246 open pending evidence.
 
 **#52 and Aether #246 · Separate native candidate.** Cam selected
 host integration and independent review for #411, #415, #247 and #249

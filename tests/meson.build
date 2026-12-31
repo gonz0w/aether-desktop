@@ -3440,6 +3440,7 @@ script_text_test = executable(
 )
 test('script-text', script_text_test)
 test('script-text-evidence', py, args: [files('test_script_shaping_evidence.py')])
+test('form-bidi-evidence', py, args: [files('test_form_bidi_evidence.py')])
 
 script_widget_math_test = executable(
     'test-script-widget-math',
@@ -3448,6 +3449,28 @@ script_widget_math_test = executable(
     c_args: ['-UNDEBUG'],
 )
 test('script-widget-math', script_widget_math_test)
+
+if linux_live_x and form_shaping and form_grapheme_codeset
+    foreach profile, options : {
+        'slate': ['--foreground', '#e5edf3', '--background', '#202a34'],
+        'dune': ['--foreground', '#29241f', '--background', '#f7f1df'],
+        'large': ['--foreground', 'white', '--background', '#222222',
+                  '--font', 'xft:DejaVu Sans:pixelsize=28'],
+    }
+        test(
+            'form-bidi-' + profile + '-xvfb', py,
+            args: [
+                files('live_x/form_bidi_live.py'),
+                '--module', fvwm_form.full_path(),
+                '--artifacts-parent', meson.current_build_dir() /
+                    'live-x-artifacts' / ('form-bidi-' + profile),
+            ] + options,
+            depends: [fvwm_form],
+            suite: 'live-x',
+            timeout: 90, is_parallel: false,
+        )
+    endforeach
+endif
 
 if linux_live_x
     enlarged_font = ['--font', 'xft:DejaVu Sans:pixelsize=24']

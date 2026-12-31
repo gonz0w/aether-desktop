@@ -5,8 +5,6 @@
 import argparse
 import base64
 import ctypes as C
-import hashlib
-import json
 import os
 from pathlib import Path
 import resource
@@ -18,28 +16,34 @@ from form_ime_isolation_live import FormPipe, find_frame, xlib
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from script_transport_live import packet
 from selection_live import Event
+from text_evidence import attempt, text_receipt
 from theme_menu_live import capture
 
 
-ROOT = Path(__file__).resolve().parents[2]
 VALUES = ['אבג', 'abc אבג xyz', 'HEAD ' + 'abcdefghij ' * 16 + 'אבג TAIL']
 
 
 def run(args):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    out = args.artifacts_dir.resolve()
-    out.mkdir(parents=True, exist_ok=False)
-    evidence = dict(status='failed', font=args.font, locale=args.locale,
+    if args.artifacts_dir is None:
+        out = attempt(args.artifacts_parent.resolve())
+    else:
+        out = args.artifacts_dir.resolve()
+        out.mkdir(parents=True, exist_ok=False)
+    evidence = dict(font=args.font, locale=args.locale,
         foreground=args.foreground, background=args.background,
-        module_sha256=hashlib.sha256(args.module.read_bytes()).hexdigest(),
-        source_sha256={name: hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
-            for name in ('tests/live_x/form_bidi_live.py',
-                'modules/FvwmForm/FvwmForm.c', 'modules/FvwmForm/ReadXServer.c',
-                'modules/FvwmForm/form_shaping.c', 'libs/shaped_run.c',
-                'libs/shaped_xft.c', 'libs/shaped_xft.h')},
         operations=[], samples=[], captures=[],
         limits=dict(keys=512, width=1200, height=900,
                     installed_or_physical_qualified=False))
+    sources = ('tests/live_x/form_bidi_live.py', 'modules/FvwmForm/FvwmForm.c',
+               'modules/FvwmForm/ReadXServer.c', 'modules/FvwmForm/form_shaping.c')
+    with text_receipt(out, evidence, {'FvwmForm': args.module}, 'FvwmForm', sources):
+        exercise(args, out, evidence)
+        if evidence.get('module_exit') != 0:
+            raise RuntimeError('Form did not exit cleanly')
+
+
+def exercise(args, out, evidence):
     with HarnessRuntime(prefix='fvwm-form-bidi-') as runtime:
         process = connection = None
         descriptors = []
@@ -270,10 +274,7 @@ def run(args):
                 lambda: raster(fields[1]) == before, time.monotonic()+3,
                 process=process)
             observe(VALUES, 'expose-preserves-bytes')
-            evidence.update(status='passed', keys=key_count)
-        except BaseException as error:
-            evidence['error'] = repr(error)
-            raise
+            evidence['keys'] = key_count
         finally:
             if connection:
                 x.XCloseDisplay(connection)
@@ -285,18 +286,14 @@ def run(args):
                     shutil.copyfile(child.log_path, out/child.log_path.name)
             for fd in descriptors:
                 os.close(fd)
-            bad_exit = evidence['status'] == 'passed' and evidence.get('module_exit') != 0
-            if bad_exit:
-                evidence.update(status='failed', error='Form did not exit cleanly')
-            (out/'evidence.json').write_text(json.dumps(evidence, indent=2)+'\n')
-            if bad_exit:
-                raise RuntimeError(evidence['error'])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--module', type=Path, required=True)
-    parser.add_argument('--artifacts-dir', type=Path, required=True)
+    output = parser.add_mutually_exclusive_group(required=True)
+    output.add_argument('--artifacts-dir', type=Path)
+    output.add_argument('--artifacts-parent', type=Path)
     parser.add_argument('--locale', default='C.UTF-8')
     parser.add_argument('--font', default='xft:DejaVu Sans:pixelsize=16')
     parser.add_argument('--foreground', default='black')

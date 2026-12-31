@@ -1,0 +1,133 @@
+{
+  "file_count": 131,
+  "manifest_sha256": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "package_costs": {
+    "aether-desktop": {
+      "additional_bytes_after": {
+        "aether-desktop": 0,
+        "aether-display": 4127694,
+        "aether-terminal": 4127694,
+        "fvwm-mfl": 0,
+        "go-command-client": 0,
+        "xvfb-aether": 4127694
+      },
+      "bytes": 5775277,
+      "depends": [
+        "xvfb-aether"
+      ],
+      "includes": [
+        "aether-desktop",
+        "xvfb-aether"
+      ]
+    },
+    "aether-display": {
+      "additional_bytes_after": {
+        "aether-desktop": 6544,
+        "aether-display": 0,
+        "aether-terminal": 6544,
+        "fvwm-mfl": 6544,
+        "go-command-client": 6544,
+        "xvfb-aether": 6544
+      },
+      "bytes": 1654127,
+      "depends": [
+        "xvfb-aether"
+      ],
+      "includes": [
+        "aether-display",
+        "xvfb-aether"
+      ]
+    },
+    "aether-terminal": {
+      "additional_bytes_after": {
+        "aether-desktop": 156176,
+        "aether-display": 156176,
+        "aether-terminal": 0,
+        "fvwm-mfl": 156176,
+        "go-command-client": 156176,
+        "xvfb-aether": 156176
+      },
+      "bytes": 1803759,
+      "depends": [
+        "xvfb-aether"
+      ],
+      "includes": [
+        "aether-terminal",
+        "xvfb-aether"
+      ]
+    },
+    "fvwm-mfl": {
+      "additional_bytes_after": {
+        "aether-desktop": 328656,
+        "aether-display": 4456350,
+        "aether-terminal": 4456350,
+        "fvwm-mfl": 0,
+        "go-command-client": 0,
+        "xvfb-aether": 4456350
+      },
+      "bytes": 6103933,
+      "depends": [
+        "aether-desktop"
+      ],
+      "includes": [
+        "aether-desktop",
+        "fvwm-mfl",
+        "xvfb-aether"
+      ]
+    },
+    "go-command-client": {
+      "additional_bytes_after": {
+        "aether-desktop": 393791,
+        "aether-display": 4521485,
+        "aether-terminal": 4521485,
+        "fvwm-mfl": 65135,
+        "go-command-client": 0,
+        "xvfb-aether": 4521485
+      },
+      "bytes": 6169068,
+      "depends": [
+        "fvwm-mfl"
+      ],
+      "includes": [
+        "aether-desktop",
+        "fvwm-mfl",
+        "go-command-client",
+        "xvfb-aether"
+      ]
+    },
+    "xvfb-aether": {
+      "additional_bytes_after": {
+        "aether-desktop": 0,
+        "aether-display": 0,
+        "aether-terminal": 0,
+        "fvwm-mfl": 0,
+        "go-command-client": 0,
+        "xvfb-aether": 0
+      },
+      "bytes": 1647583,
+      "depends": [],
+      "includes": [
+        "xvfb-aether"
+      ]
+    }
+  },
+  "payload_sha256": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3",
+  "qualified": false,
+  "schema": "aether-desktop-visible-stage-v3",
+  "staged_bytes": {
+    "by_kind": {
+      "configuration": 1545,
+      "notices": 659944,
+      "programs": 5670299
+    },
+    "by_package": {
+      "aether-desktop": 4127694,
+      "aether-display": 6544,
+      "aether-terminal": 156176,
+      "fvwm-mfl": 328656,
+      "go-command-client": 65135,
+      "xvfb-aether": 1647583
+    },
+    "total": 6331788
+  }
+}

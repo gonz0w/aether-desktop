@@ -554,7 +554,7 @@ def stage_members(packages, hashes):
         raise ValueError('file and directory conflict across packages')
     if inputs != hashes.keys():
         raise ValueError('payload inputs differ from package manifest')
-    return members
+    return members, dependencies
 
 
 def checked_stage_members(stage_root, members, hashes, *, installed=False):
@@ -593,7 +593,7 @@ def compare_stage(stage_root, manifest_sha256, payload_sha256):
     if not isinstance(commit, str) or not re.fullmatch('[0-9a-f]{40}', commit):
         raise ValueError('invalid development source commit')
     hashes = payload.get('files')
-    members = stage_members(manifest.get('packages'), hashes)
+    members, _ = stage_members(manifest.get('packages'), hashes)
     planned = inventory['files']
     matched, additional = {}, {}
     for entry in checked_stage_members(stage_root, members, hashes):
@@ -629,7 +629,7 @@ def installed_inputs(candidate, manifest_path, manifest_sha256, payload_path, pa
     if payload.get('manifest_sha256') != manifest_sha256:
         raise ValueError('payload belongs to another manifest')
     hashes = payload.get('files')
-    members = stage_members(manifest.get('packages'), hashes)
+    members, dependencies = stage_members(manifest.get('packages'), hashes)
     inventory = plan()
     binaries = {name: inventory['files'][name] for name in inventory['headless_probe']
                 if inventory['files'][name]['kind'] == 'c'}
@@ -663,12 +663,12 @@ def installed_inputs(candidate, manifest_path, manifest_sha256, payload_path, pa
         if mode == '0755':
             check_stage_program(path, installed=True)
         verified[source] = dict(selected, **identity)
-    return verified, members, hashes
+    return verified, members, hashes, dependencies
 
 
 def verify_pair(candidate, manifest_path, manifest_sha256, payload_path, payload_sha256):
-    verified, _, _ = installed_inputs(candidate, manifest_path, manifest_sha256,
-                                      payload_path, payload_sha256)
+    verified, _, _, _ = installed_inputs(
+        candidate, manifest_path, manifest_sha256, payload_path, payload_sha256)
     return dict(schema='aether-desktop-pair-v1', qualified=False,
                 launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
                 payload_sha256=payload_sha256, verified=verified)
@@ -813,13 +813,34 @@ def visible_linkage(path):
     return dict(result, load_segments=len(loads))
 
 
+def package_costs(dependencies, sizes):
+    """Compare the file lengths of dependency-complete package selections."""
+    selections = {}
+    for name in TopologicalSorter(dependencies).static_order():
+        included = {name}
+        for dependency in dependencies[name]:
+            included.update(selections[dependency])
+        selections[name] = included
+
+    def total(names):
+        return sum(sizes[name] for name in names)
+
+    return {
+        name: dict(depends=sorted(dependencies[name]), includes=sorted(included),
+                   bytes=total(included),
+                   additional_bytes_after={base: total(included - present)
+                                           for base, present in selections.items()})
+        for name, included in selections.items()
+    }
+
+
 def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256, *,
-                         slate=False, static_linkage=False):
+                         slate=False, static_linkage=False, costs=False):
     """Check the visible selection without starting any staged program."""
     evidence = stage_root / 'desktop-evidence'
     if stage_root.is_symlink() or evidence.is_symlink():
         raise ValueError('expected private installed stage directories')
-    verified, members, hashes = installed_inputs(
+    verified, members, hashes, dependencies = installed_inputs(
         candidate, evidence / 'origins.json', manifest_sha256,
         evidence / 'payloads.json', payload_sha256)
     expected = {
@@ -888,13 +909,17 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         for entry in programs.values():
             path = stage_root / 'stage' / entry['package'] / entry['path'].lstrip('/')
             entry['linkage'] = visible_linkage(path)
-    return dict(schema='aether-desktop-visible-stage-v3' if slate else 'aether-desktop-visible-stage-v2',
-                qualified=False, **({'decorations': fragment} if slate else {}),
-                launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
-                payload_sha256=payload_sha256, verified=verified,
-                programs=programs, manager_argv=launch, file_count=len(members),
-                staged_bytes=dict(total=sum(by_package.values()), by_package=by_package,
-                                  by_kind=by_kind))
+    result = dict(
+        schema='aether-desktop-visible-stage-v3' if slate else 'aether-desktop-visible-stage-v2',
+        qualified=False, **({'decorations': fragment} if slate else {}),
+        launch_abi=INSTALLED_ABI, manifest_sha256=manifest_sha256,
+        payload_sha256=payload_sha256, verified=verified,
+        programs=programs, manager_argv=launch, file_count=len(members),
+        staged_bytes=dict(total=sum(by_package.values()), by_package=by_package,
+                          by_kind=by_kind))
+    if costs:
+        result['package_costs'] = package_costs(dependencies, by_package)
+    return result
 
 
 def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),
@@ -977,6 +1002,8 @@ def main():
     visible.add_argument('--stage-root', type=Path, required=True)
     visible.add_argument('--manifest-sha256', required=True)
     visible.add_argument('--payload-sha256', required=True)
+    visible.add_argument('--package-costs', action='store_true',
+                         help='include package dependencies and incremental staged bytes')
     visible.add_argument('--static-linkage', action='store_true',
                          help='check all visible programs with host readelf')
     launch = commands.add_parser('verify-visible-argv', help='verify a packed visible manager launch')
@@ -1008,7 +1035,8 @@ def main():
         elif args.action == 'verify-visible-stage':
             result = verify_visible_stage(args.candidate, args.stage_root,
                                           args.manifest_sha256, args.payload_sha256,
-                                          slate=args.slate, static_linkage=args.static_linkage)
+                                          slate=args.slate, static_linkage=args.static_linkage,
+                                          costs=args.package_costs)
         elif args.action == 'verify-visible-argv':
             result = verify_visible_argv(args.record, slate=args.slate)
         elif args.action == 'slate-plan':

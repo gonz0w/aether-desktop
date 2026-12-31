@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Visible package costs · #226 and #52
+
+Codex leads `codex/226-package-costs` from #739. Report staged bytes
+for each visible package with its declared dependencies and the cost
+of adding it to another package selection. Count shared requirements
+once and repeated notice targets separately. Keep existing output by
+default. Require host tests for both layouts, a shared dependency,
+invalid graphs and failed pins, an independent file and graph comparison
+on the retained #684 stage, repository checks and separate review.
+No program execution, package selection, runtime or release claims.
+The lead owns temporary host fixtures under 2 MiB each through test
+exit and up to 16 KiB of compact evidence under verification through
+candidate review. Stop on pin drift or unexplained recurrence.
+
+The [#684 cost comparison](verification/SLATE-COSTS-2026-12-31.md)
+matched all six dependency selections and 36 increments across 131
+files. The full stage remains 6,331,788 bytes. Keep #226 and #52 open
+for release profiles, runtime costs and installed qualification.
+
 ### Settings feedback · #75
 
 Codex leads `codex/75-repeatable-form-check` from #738. Make the

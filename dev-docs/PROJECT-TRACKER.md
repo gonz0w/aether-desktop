@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Linux session checkpoint · #52 and #5
+
+Codex leads the shared Linux check of #500 through #733. Verify the staged
+session entry, capture, desktop and installed session under Xvfb. Require
+local checks and separate review. Exclude native qualification, login
+picker selection and release acceptance. Keep the offline desktop52-ui
+lab within two CPUs, 3 GiB memory, 4 GiB scratch and 30 minutes. Retain
+at most 64 MiB in /private/tmp/desktop52-ui through review, then retire
+the lab and scratch after preserving a compact verification record under
+64 KiB. Preserve unresolved diagnostics.
+
+**Paused after two corrections.** The [Linux checkpoint](verification/LINUX-SESSION-2026-12-31.md)
+passed staged entry, standalone capture and installed session. The
+desktop baseline passed the corrected appearance editor check, then
+twice failed explicit preview rollback. Codex must isolate the refused
+preview request before another baseline attempt. Keep the branch in
+draft and both issues open. No native checkpoint is needed to diagnose
+the refusal. Keep conflict protection and all existing deadlines.
+
 **#52 and #5 · Session identity checks.** Codex leads
 `codex/52-session-identity` from #732. For the
 [Aether Desktop transition](#aether-desktop-transition), check the

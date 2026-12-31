@@ -102,6 +102,32 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#11, #13 and #52 · Static archive contributions.** Codex leads
+`codex/11-13-link-maps` from #722. Reproduce the two #684 personal
+Slate programs from the pinned Desktop tree and retained inputs.
+The original temporary link directory is gone. Use a private host
+cross-build and LLD maps to identify contributing client archive
+members beyond #721's name matches. Require the complete pair receipt
+and both ordinary and mapped executables to match the retained stage.
+Compare map results independently, check evidence and links, run
+repository checks and require separate review. No target execution,
+guest, service, input change, distribution or release selection.
+
+The lead owns /private/tmp/desktop721-maps up to 1 GiB, two build
+jobs for up to 20 minutes and 128 KiB of compact records under
+verification/slate-684 through candidate review. The host had
+423 GiB free. Keep failures through diagnosis and review, retire only
+this temporary workspace after evidence export. Stop on mismatched
+pins, unexplained recurrence or two diagnosed corrections per check.
+
+The [reproduced links](verification/SLATE-MAPS-2026-12-31.md)
+matched the complete serialized receipt and both staged files before
+and after adding linker diagnostics. Of 402 extracted client archive
+members for the manager, 397 had named nonzero sections. All 16 for
+MFL had text. A second scan confirmed the 418 classifications.
+Keep original build provenance, other programs, installed capabilities
+and release qualification open.
+
 **#52, #11 and #13 · Visible program linkage.** Codex leads
 `codex/52-stage-linkage` from #721. Add an opt-in host check of all
 six pinned programs in both visible layouts using the existing ELF

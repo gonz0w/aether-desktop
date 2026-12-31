@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#11, #13 and #52 · Offline dependency inputs.** Codex leads
+`codex/11-13-slate-inputs` from #714. Match the retained #684 stage
+to the personal plan and build pair. Separate Origins inputs, client
+and graphics recipes and host tools. Compare shared archive identities
+and document different versions. Require pin, link, repository and
+whitespace checks and independent review. Retain the compact record
+under verification/slate-684 with the candidate through release review
+(32 KiB limit). No new selection, build, guest or advisory assessment.
+
+The [dependency comparison](verification/SLATE-INPUTS-2026-12-31.md)
+matched 131 staged members, eight plan entries and both program
+identities. Five common archives have identical size and digest pins.
+Keep the two libX11 and zlib versions distinct at candidate review.
+The personal profile omits the image worker. Static dependency closure,
+installed server and font behavior and release provenance remain open.
+
 **#52 · Verify embedded Slate inputs.** Codex leads
 `codex/52-slate-defaults-check` from #713. Check whether a fully
 pinned stage can pass with the decoration fragment alone. Require

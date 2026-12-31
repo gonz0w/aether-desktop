@@ -1,0 +1,205 @@
+{
+  "client_recipe": {
+    "libICE-1.1.2.tar.xz": {
+      "bytes": 342900,
+      "sha256": "974e4ed414225eb3c716985df9709f4da8d22a67a2890066bc6dfc89ad298625"
+    },
+    "libSM-1.2.6.tar.xz": {
+      "bytes": 314040,
+      "sha256": "be7c0abdb15cbfd29ac62573c1c82e877f9d4047ad15321e7ea97d1e43d835be"
+    },
+    "libX11-1.8.14.tar.gz": {
+      "bytes": 3223041,
+      "sha256": "ebb8a58549ddde50aa2e742b3b256557f451053d173be8dbfc2e8ac078eee1d6"
+    },
+    "libXau-1.0.12.tar.xz": {
+      "bytes": 282624,
+      "sha256": "74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb"
+    },
+    "libXcursor-1.2.3.tar.xz": {
+      "bytes": 292764,
+      "sha256": "fde9402dd4cfe79da71e2d96bb980afc5e6ff4f8a7d74c159e1966afb2b2c2c0"
+    },
+    "libXext-1.3.7.tar.gz": {
+      "bytes": 526087,
+      "sha256": "6564608dc3b816b0cfddf0c7ddc62bc579055dd70b2f28113a618df2acb64189"
+    },
+    "libXfixes-6.0.2.tar.xz": {
+      "bytes": 270896,
+      "sha256": "39f115d72d9c5f8111e4684164d3d68cc1fd21f9b27ff2401b08fddfc0f409ba"
+    },
+    "libXft-2.3.9.tar.xz": {
+      "bytes": 313852,
+      "sha256": "60a25b78945ed6932635b3bb1899a517d31df7456e69867ffba27f89ff3976f5"
+    },
+    "libXrandr-1.5.5.tar.xz": {
+      "bytes": 288912,
+      "sha256": "72b922c2e765434e9e9f0960148070bd4504b288263e2868a4ccce1b7cf2767a"
+    },
+    "libXrender-0.9.13.tar.gz": {
+      "bytes": 460608,
+      "sha256": "bf264b683d1e49ff9a6bc03af13baa430a556d943731a2b1ac2439dae4fea205"
+    },
+    "libXt-1.3.1.tar.xz": {
+      "bytes": 691200,
+      "sha256": "e0a774b33324f4d4c05b199ea45050f87206586d81655f8bef4dba434d931288"
+    },
+    "libxcb-1.17.0.tar.xz": {
+      "bytes": 455208,
+      "sha256": "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55"
+    },
+    "xcb-proto-1.17.0.tar.xz": {
+      "bytes": 151748,
+      "sha256": "2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c"
+    },
+    "xorgproto-2026.1.tar.xz": {
+      "bytes": 771720,
+      "sha256": "f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290"
+    },
+    "xtrans-1.6.0.tar.xz": {
+      "bytes": 177156,
+      "sha256": "faafea166bf2451a173d9d593352940ec6404145c5d1da5c213423ce4d359e92"
+    }
+  },
+  "desktop": {
+    "commit": "08e239042b8877de7c508edef0785f48858a0e5c",
+    "plan_sha256": "9d4cc15282a9a12fa932cd069bd0cf9c023db14f850b68f3e5424c6da92ab60d"
+  },
+  "graphics_and_desktop_recipe": {
+    "expat-2.11.0.tar.xz": {
+      "bytes": 559812,
+      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa"
+    },
+    "fontconfig-2.18.4.tar.gz": {
+      "bytes": 676378,
+      "sha256": "cecf4125622ed674d5630b6deaeff43e3695afe197bdcc560363a1820d858112"
+    },
+    "freetype-2.14.3.tar.xz": {
+      "bytes": 2670220,
+      "sha256": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f"
+    },
+    "libevent-2.1.13-stable.tar.gz": {
+      "bytes": 1126525,
+      "sha256": "f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
+    },
+    "libpng-1.6.59.tar.xz": {
+      "bytes": 1074540,
+      "sha256": "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389"
+    },
+    "zlib-1.3.2.tar.gz": {
+      "bytes": 1502830,
+      "sha256": "bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+    }
+  },
+  "host_compiler": {
+    "archive": "go1.27.2.darwin-arm64.tar.gz",
+    "bytes": 68195916,
+    "sha256": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5"
+  },
+  "origins_inputs": {
+    "libX11-1.8.12.tar.xz": {
+      "bytes": 1895256,
+      "sha256": "fa026f9bb0124f4d6c808f9aef4057aad65e7b35d8ff43951cef0abe06bb9a9a"
+    },
+    "libXau-1.0.12.tar.xz": {
+      "bytes": 282624,
+      "sha256": "74d0e4dfa3d39ad8939e99bda37f5967aba528211076828464d2777d477fc0fb"
+    },
+    "libXfont2-2.0.10.tar.xz": {
+      "bytes": 479120,
+      "sha256": "cef1f4ad9cd69f439bb1ac484bdc8f9d7f8e70215b92d8ca86b96e31513e5f9c"
+    },
+    "libfontenc-1.1.10.tar.xz": {
+      "bytes": 288648,
+      "sha256": "daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6"
+    },
+    "libmd-1.1.0.tar.xz": {
+      "bytes": 271228,
+      "sha256": "1bd6aa42275313af3141c7cf2e5b964e8b1fd488025caf2f971f43b00776b332"
+    },
+    "libxcb-1.17.0.tar.xz": {
+      "bytes": 455208,
+      "sha256": "599ebf9996710fea71622e6e184f3a8ad5b43d0e5fa8c4e407123c88a59a6d55"
+    },
+    "libxkbfile-1.2.0.tar.xz": {
+      "bytes": 57856,
+      "sha256": "7f71884e5faf56fb0e823f3848599cf9b5a9afce51c90982baeb64f635233ebf"
+    },
+    "pixman-0.46.4.tar.xz": {
+      "bytes": 660536,
+      "sha256": "a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239"
+    },
+    "xcb-proto-1.17.0.tar.xz": {
+      "bytes": 151748,
+      "sha256": "2c1bacd2110f4799f74de6ebb714b94cf6f80fb112316b1219480fd22562148c"
+    },
+    "xkbcomp-1.4.7.tar.xz": {
+      "bytes": 239324,
+      "sha256": "0a288114e5f44e31987042c79aecff1ffad53a8154b8ec971c24a69a80f81f77"
+    },
+    "xkeyboard-config-2.44.tar.xz": {
+      "bytes": 906060,
+      "sha256": "54d2c33eeebb031d48fa590c543e54c9bcbd0f00386ebc6489b2f47a0da4342a"
+    },
+    "xorg-server-21.1.26.tar.xz": {
+      "bytes": 5091024,
+      "sha256": "c8609f9cdafde14de7ec7cb406dac9507add1d536df8d3c3e3d3d9c1cd864066"
+    },
+    "xorgproto-2026.1.tar.xz": {
+      "bytes": 771720,
+      "sha256": "f9bfe4a9ed8c8ab9d2a3b0d49797f046052dadd06b7a8b45dbffaffb137e8290"
+    },
+    "xtrans-1.6.0.tar.xz": {
+      "bytes": 177156,
+      "sha256": "faafea166bf2451a173d9d593352940ec6404145c5d1da5c213423ce4d359e92"
+    },
+    "zlib-1.4.tar.xz": {
+      "bytes": 1320316,
+      "sha256": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c"
+    }
+  },
+  "origins_sha256": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "packages": {
+    "aether-desktop": {
+      "depends": [
+        "xvfb-aether"
+      ],
+      "members": 70,
+      "version": "1.1.6-installed"
+    },
+    "aether-display": {
+      "depends": [
+        "xvfb-aether"
+      ],
+      "members": 1,
+      "version": "1-installed"
+    },
+    "aether-terminal": {
+      "depends": [
+        "xvfb-aether"
+      ],
+      "members": 1,
+      "version": "1-installed"
+    },
+    "fvwm-mfl": {
+      "depends": [
+        "aether-desktop"
+      ],
+      "members": 1,
+      "version": "1.1.6-installed"
+    },
+    "go-command-client": {
+      "depends": [
+        "fvwm-mfl"
+      ],
+      "members": 3,
+      "version": "1.1.6-installed"
+    },
+    "xvfb-aether": {
+      "depends": [],
+      "members": 55,
+      "version": "21.1.26-installed"
+    }
+  },
+  "payload_sha256": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3"
+}

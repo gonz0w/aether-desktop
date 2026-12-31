@@ -500,6 +500,9 @@ class VisibleStageVerification(InstalledFixture):
         self.seal()
         report = check()
         self.check_static_cli(slate=True)
+        costs = self.costs('--slate').pop('package_costs')
+        self.assertEqual(costs['aether-desktop']['bytes'],
+                         report['staged_bytes']['by_package']['aether-desktop'])
         self.assertEqual(report['decorations']['sha256'], profile['sha256'])
         self.assertEqual(report['staged_bytes']['by_kind']['configuration'],
                          len(fragment) + report['manager_argv']['bytes'])
@@ -581,6 +584,48 @@ class VisibleStageVerification(InstalledFixture):
                     for source, (owner, target) in self.PROGRAMS.items()}
         self.assertEqual(report['programs'], expected)
 
+    def costs(self, *options):
+        with patch.object(sys, 'argv', self.cli() + ['--package-costs', *options]), \
+                patch.object(sys, 'stdout', io.StringIO()) as output:
+            package.main()
+        return json.loads(output.getvalue())
+
+    def test_costs_count_shared_dependencies_once(self):
+        packages = {p['name']: p for p in self.manifest['packages']}
+        packages['go-command-client']['depends'] = ['fvwm-mfl', 'aether-display']
+        packages['fvwm-mfl']['depends'] = ['aether-desktop']
+        for name in ('aether-desktop', 'aether-display'):
+            packages[name]['depends'] = ['xvfb-aether']
+        self.manifest['packages'].reverse()
+        self.seal()
+        result = self.costs()
+        costs = result.pop('package_costs')
+        self.assertEqual(result, self.verify())
+        sizes = result['staged_bytes']['by_package']
+        self.assertEqual(costs.keys(), sizes.keys())
+        client = costs['go-command-client']
+        self.assertEqual(client['depends'], ['aether-display', 'fvwm-mfl'])
+        self.assertEqual(client['includes'], sorted(sizes.keys() - {'aether-terminal'}))
+        self.assertEqual(client['bytes'], sum(sizes.values()) - sizes['aether-terminal'])
+        self.assertEqual(client['additional_bytes_after']['fvwm-mfl'],
+                         sizes['go-command-client'] + sizes['aether-display'])
+        self.assertEqual(costs['xvfb-aether']['additional_bytes_after']['go-command-client'], 0)
+        self.assertEqual(client['additional_bytes_after']['aether-terminal'], client['bytes'])
+
+    def test_costs_refuse_bad_graph_or_pin_without_output(self):
+        for dependencies in (['missing'], ['fvwm-mfl'], []):
+            with self.subTest(dependencies=dependencies):
+                owner = next(p for p in self.manifest['packages'] if p['name'] == 'fvwm-mfl')
+                owner['depends'] = dependencies
+                self.seal()
+                args = self.cli(None if dependencies else '0' * 64) + ['--package-costs']
+                with patch.object(sys, 'argv', args), patch.object(
+                        sys, 'stdout', io.StringIO()) as output, patch.object(
+                        sys, 'stderr', io.StringIO()), self.assertRaises(SystemExit) as error:
+                    package.main()
+                self.assertEqual(error.exception.code, 1)
+                self.assertEqual(output.getvalue(), '')
+
     def test_staged_sizes_count_each_target_once(self):
         source = 'notices/aether/cJSON-LICENSE.txt'
         notice = self.paths[source].read_bytes()
@@ -592,6 +637,8 @@ class VisibleStageVerification(InstalledFixture):
         stage = self.stage_root / 'stage'
         packages = {owner.name: sum(path.stat().st_size for path in owner.rglob('*')
                                     if path.is_file()) for owner in stage.iterdir()}
+        costs = self.costs()['package_costs']
+        self.assertEqual({k: v['bytes'] for k, v in costs.items()}, packages)
         self.assertEqual(sizes['by_package'], packages)
         self.assertEqual(sizes['total'], sum(packages.values()))
         self.assertEqual(sizes['by_kind'], {

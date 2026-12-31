@@ -670,6 +670,17 @@ These totals exclude directory metadata, filesystem allocation and
 other system packages. They do not measure memory or incremental disk
 use after installation.
 
+Add `--package-costs` to either visible stage check to compare selections.
+For each package, `package_costs` lists its direct requirements in
+`depends` and the complete selection including itself in `includes`.
+The `bytes` field counts all target files in that selection. To measure
+the increment over an existing selection, look up the existing package
+in the new package's `additional_bytes_after` table. For example,
+`package_costs.go-command-client.additional_bytes_after.aether-desktop`
+includes FvwmMFL on the [personal Slate stage](../../dev-docs/verification/SLATE-COSTS-2026-12-31.md).
+Shared packages count once. Do not sum the rows, which can overlap.
+The graph describes declared package requirements only.
+
 For notice provenance, compare the staged files with the sources
 selected for the package. The client SDK can contain older notices.
 In the [personal #684 comparison](../../dev-docs/verification/SLATE-NOTICES-2026-12-31.md),

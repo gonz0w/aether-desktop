@@ -1,0 +1,93 @@
+{
+  "source": "08e239042b8877de7c508edef0785f48858a0e5c",
+  "manifest_sha256": "9004a7cd533348b6fb97c7000ac779139c9e98b7e5ac7e7cf495addab8888025",
+  "payload_sha256": "9504a4d3d116a56ea19ff8a4d17a917acd2b3602d5ca014acdc86acb8ba55fb3",
+  "ninja_steps": [
+    {
+      "touched": null,
+      "outputs": []
+    },
+    {
+      "touched": "fvwm/add_window.c",
+      "outputs": [
+        "fvwm3.p/fvwm_add_window.c.o",
+        "fvwm3"
+      ]
+    },
+    {
+      "touched": "modules/FvwmMFL/request.c",
+      "outputs": [
+        "modules/FvwmMFL/FvwmMFL.p/request.c.o",
+        "modules/FvwmMFL/FvwmMFL"
+      ]
+    },
+    {
+      "touched": null,
+      "outputs": []
+    }
+  ],
+  "files": {
+    "/usr/local/bin/FvwmCommand": {
+      "sha256": "5e507933885d7719aa3fe4baa0898cc9269216caac4cdc43a8b5e7d272f9e150",
+      "file_bytes": 45555,
+      "executable_file_bytes": 18801,
+      "read_only_file_bytes": 12368,
+      "writable_file_bytes": 1280,
+      "outside_load_bytes": 13106,
+      "zero_fill_bytes": 132448
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": {
+      "sha256": "f408c1c22c39baace374a59e5547dbbf044d663dd15a0f880d5821c9b5ca879c",
+      "file_bytes": 328656,
+      "executable_file_bytes": 251420,
+      "read_only_file_bytes": 34316,
+      "writable_file_bytes": 1968,
+      "outside_load_bytes": 40952,
+      "zero_fill_bytes": 20932
+    },
+    "/usr/libexec/aether/Xvfb": {
+      "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd",
+      "file_bytes": 1361552,
+      "executable_file_bytes": 1199907,
+      "read_only_file_bytes": 124380,
+      "writable_file_bytes": 36196,
+      "outside_load_bytes": 1069,
+      "zero_fill_bytes": 129800
+    },
+    "/usr/libexec/aether/aether-display": {
+      "sha256": "fb5431c57c0ccc13917151b9096ebea09ee994bcdf21808e689995235e7e0e7d",
+      "file_bytes": 6544,
+      "executable_file_bytes": 2095,
+      "read_only_file_bytes": 377,
+      "writable_file_bytes": 0,
+      "outside_load_bytes": 4072,
+      "zero_fill_bytes": 0
+    },
+    "/usr/local/bin/aether-terminal": {
+      "sha256": "3dc6fe3762cac7a9268d82edfd254557884a79d8ed9c123b09ee50e4acc20f19",
+      "file_bytes": 156176,
+      "executable_file_bytes": 121018,
+      "read_only_file_bytes": 33596,
+      "writable_file_bytes": 492,
+      "outside_load_bytes": 1070,
+      "zero_fill_bytes": 27936
+    },
+    "/usr/local/bin/fvwm3": {
+      "sha256": "141d033e36dce8c7028551136bc42877e175be80fe631f9f745b56bd8739bf01",
+      "file_bytes": 3771816,
+      "executable_file_bytes": 2190716,
+      "read_only_file_bytes": 1229772,
+      "writable_file_bytes": 110955,
+      "outside_load_bytes": 240373,
+      "zero_fill_bytes": 493081
+    }
+  },
+  "total": {
+    "file_bytes": 5670299,
+    "executable_file_bytes": 3783957,
+    "read_only_file_bytes": 1434809,
+    "writable_file_bytes": 150891,
+    "outside_load_bytes": 300642,
+    "zero_fill_bytes": 804197
+  }
+}

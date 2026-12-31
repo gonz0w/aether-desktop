@@ -1,0 +1,187 @@
+{
+  "inventory_sha256": "c4a13ada0221fc1c50f1890f1bff05052c9bcc474934dd0c6162bc1eda7e8c11",
+  "lld": "Homebrew LLD 21.1.8 (compatible with GNU linkers)",
+  "packages": {
+    "expat": {
+      "order": [
+        "expat"
+      ],
+      "other_import_names": 20
+    },
+    "fontconfig": {
+      "order": [
+        "fontconfig",
+        "freetype2",
+        "libpng",
+        "zlib",
+        "expat"
+      ],
+      "other_import_names": 102
+    },
+    "freetype2": {
+      "order": [
+        "freetype2",
+        "libpng",
+        "zlib"
+      ],
+      "other_import_names": 43
+    },
+    "ice": {
+      "order": [
+        "ice"
+      ],
+      "other_import_names": 84
+    },
+    "libevent": {
+      "order": [
+        "libevent"
+      ],
+      "other_import_names": 86
+    },
+    "libpng": {
+      "order": [
+        "libpng",
+        "zlib"
+      ],
+      "other_import_names": 28
+    },
+    "sm": {
+      "order": [
+        "sm",
+        "ice"
+      ],
+      "other_import_names": 84
+    },
+    "x11": {
+      "order": [
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 109
+    },
+    "xau": {
+      "order": [
+        "xau"
+      ],
+      "other_import_names": 26
+    },
+    "xcb": {
+      "order": [
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 53
+    },
+    "xcb-randr": {
+      "order": [
+        "xcb-randr",
+        "xcb-render",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 29
+    },
+    "xcb-render": {
+      "order": [
+        "xcb-render",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 29
+    },
+    "xcb-xkb": {
+      "order": [
+        "xcb-xkb",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 53
+    },
+    "xcursor": {
+      "order": [
+        "xcursor",
+        "xfixes",
+        "xrender",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 110
+    },
+    "xext": {
+      "order": [
+        "xext",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 104
+    },
+    "xfixes": {
+      "order": [
+        "xfixes",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 102
+    },
+    "xft": {
+      "order": [
+        "xft",
+        "fontconfig",
+        "expat",
+        "freetype2",
+        "libpng",
+        "zlib",
+        "xrender",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 158
+    },
+    "xrandr": {
+      "order": [
+        "xrandr",
+        "xext",
+        "xrender",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 102
+    },
+    "xrender": {
+      "order": [
+        "xrender",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 104
+    },
+    "xt": {
+      "order": [
+        "xt",
+        "sm",
+        "ice",
+        "x11",
+        "xcb",
+        "xau"
+      ],
+      "other_import_names": 136
+    },
+    "xtrans": {
+      "order": []
+    },
+    "zlib": {
+      "order": [
+        "zlib"
+      ],
+      "other_import_names": 18
+    }
+  },
+  "pkg_config": "3.0.7"
+}

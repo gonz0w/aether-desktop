@@ -1,0 +1,194 @@
+{
+  "baseline": {
+    "observer_unexpected_x_errors": [],
+    "opacity_notice_bounds": {
+      "saved": [
+        552,
+        401,
+        344,
+        106
+      ],
+      "unsaved": [
+        571,
+        411,
+        306,
+        85
+      ]
+    },
+    "review_sha256": {
+      "baseline-capture.png": "3a151c0b0d8eae8ec88c1eb26673c4d61bd878f9229c83d20468fafc205e2927"
+    },
+    "saved_opacity_preview": {
+      "draft_transferred_and_resumed": true,
+      "helper_death_restored": true,
+      "orphan_dialog_retired": true,
+      "partial_runtime_kept_file_unchanged": true,
+      "restart_persisted": true,
+      "revert_no_write": true,
+      "saved": 71,
+      "schema": 12,
+      "scope_only": true,
+      "screenshots": [
+        "settings-opacity-editor.png",
+        "settings-opacity-confirm.png",
+        "settings-opacity-resumed.png",
+        "settings-opacity-write-refused.png"
+      ],
+      "writer_lock_refused": true
+    },
+    "screenshot_and_core_responsiveness": "passed",
+    "screenshot_dimensions": [
+      1440,
+      900
+    ],
+    "screenshot_filename": "Aether-Desktop-20261231-231837-p615qs.png"
+  },
+  "capture": {
+    "argument_display_and_indexed_refusals": "passed",
+    "executable_sha256": "5275c3720886a15cec8e1cc2626d3700de001473eff0044cb247ec82e4159def",
+    "rgb-16": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "filenames": [
+        "Aether-Desktop-20261231-231844-F3GF8q.png",
+        "Aether-Desktop-20261231-231844-c6nneX.png"
+      ],
+      "rgb": [
+        255,
+        0,
+        0
+      ],
+      "status": "passed",
+      "unique_private_files": true
+    },
+    "rgb-24": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "filenames": [
+        "Aether-Desktop-20261231-231844-G06UVB.png",
+        "Aether-Desktop-20261231-231844-I9SY9t.png"
+      ],
+      "rgb": [
+        34,
+        68,
+        102
+      ],
+      "status": "passed",
+      "unique_private_files": true
+    },
+    "rgb-30": {
+      "dimensions": [
+        64,
+        48
+      ],
+      "filenames": [
+        "Aether-Desktop-20261231-231844-konscP.png",
+        "Aether-Desktop-20261231-231844-ok8FLh.png"
+      ],
+      "rgb": [
+        255,
+        127,
+        0
+      ],
+      "status": "passed",
+      "unique_private_files": true
+    },
+    "write_refusal_cleans_partial_and_preserves_existing": "passed"
+  },
+  "enlarged": {
+    "observer_unexpected_x_errors": [],
+    "opacity_notice_bounds": {
+      "saved": [
+        396,
+        367,
+        656,
+        174
+      ],
+      "unsaved": [
+        429,
+        386,
+        589,
+        136
+      ]
+    },
+    "review_sha256": {
+      "settings-opacity-confirm.png": "da8e33ef2138cc532cb34e6baf444bdd1e898b5b79aa06883ae11c130773314a",
+      "settings-opacity-resumed.png": "a5259d6f102b16eff9495be227b18f39466c1c3202352f7d68fbd1a7b8eb7ca8",
+      "settings-opacity-write-refused.png": "5ac2e1779b041d218faaef5275b1bbc1e060848bb4e918710a202e9e5f2dd2b1"
+    },
+    "saved_opacity_preview": {
+      "draft_transferred_and_resumed": true,
+      "helper_death_restored": true,
+      "orphan_dialog_retired": true,
+      "partial_runtime_kept_file_unchanged": true,
+      "restart_persisted": true,
+      "revert_no_write": true,
+      "saved": 71,
+      "schema": 12,
+      "scope_only": true,
+      "screenshots": [
+        "settings-opacity-editor.png",
+        "settings-opacity-confirm.png",
+        "settings-opacity-resumed.png",
+        "settings-opacity-write-refused.png"
+      ],
+      "writer_lock_refused": true
+    },
+    "settings_20pt_sha256": "d7f52d4c7669662239eb3e6bdbb57570f4ce3c9fd117a54bd188de0fcf0aca74"
+  },
+  "image": "sha256:4c888f9ecc8e74eb207a3f465c5c9f4a1f6ee83d10ab315a71bf182b7ff1f012",
+  "platform": "Linux-6.12.76-linuxkit-aarch64-with-glibc2.39",
+  "png_loaders": {
+    "/tmp/work/off/bin/fvwm-image-svg-worker": {
+      "loaded_png": {
+        "/tmp/work/png/prefix/lib/libpng16.so.16": "9ac14fc3afdbf8a90ecb9e41fd20d5c390bfc2b300aae8015365c1ddcdb03d97"
+      },
+      "sha256": "599588a8fe19f1b8524f771ea3badd1a177297d4ae462140b0bb5a50d15be189"
+    },
+    "/tmp/work/off/fvwm3": {
+      "loaded_png": {
+        "/tmp/work/png/prefix/lib/libpng16.so.16": "9ac14fc3afdbf8a90ecb9e41fd20d5c390bfc2b300aae8015365c1ddcdb03d97"
+      },
+      "sha256": "5a814070c8bba4130d56341cf59068856d0d3a1214ef0a70cc76688f73b973a5"
+    },
+    "/tmp/work/off/install-stage/usr/local/bin/fvwm3": {
+      "loaded_png": {
+        "/tmp/work/png/prefix/lib/libpng16.so.16": "9ac14fc3afdbf8a90ecb9e41fd20d5c390bfc2b300aae8015365c1ddcdb03d97"
+      },
+      "sha256": "1198c060377cc5ecc0b4a62d2c644e2d467638bcca563087775a31ea4ef0bfd8"
+    },
+    "/tmp/work/off/install-stage/usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": {
+      "loaded_png": {
+        "/tmp/work/png/prefix/lib/libpng16.so.16": "9ac14fc3afdbf8a90ecb9e41fd20d5c390bfc2b300aae8015365c1ddcdb03d97"
+      },
+      "sha256": "7c1d16353bdc8cc9ab1adfc43545719bc1f2ca24385b6f09ceac4ee263f2be83"
+    }
+  },
+  "png_source": {
+    "name": "libpng-1.6.59.tar.xz",
+    "sha256": "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389",
+    "size": 1074540,
+    "url": "https://download.sourceforge.net/libpng/libpng-1.6.59.tar.xz"
+  },
+  "session": {
+    "core_exit": 0,
+    "existing_logout_core_quit": "passed",
+    "fixture_locker_reaped": 0,
+    "observation_cleanup_errors": [],
+    "observer_unexpected_x_errors": [],
+    "review_sha256": {
+      "installed-session.png": "76fe217136086a851be0199ae424154bc330d1bf4907220f2153bf109ad8cd2d"
+    },
+    "safe_power_and_locker_peers": "passed",
+    "screenshot_dimensions": [
+      1440,
+      900
+    ],
+    "screenshot_filename": "Aether-Desktop-20261231-231845-KAOWBM.png"
+  },
+  "source": "0c64a8616abac6de6b9cf0dcb423acb9a82ef6e6"
+}

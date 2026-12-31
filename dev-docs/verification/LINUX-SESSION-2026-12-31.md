@@ -250,3 +250,48 @@ At retirement the isolated lab had no mounts and only sleep running.
 Tmpfs used 571,672 KiB and the writable layer used 20,480 bytes.
 Shared host free space moved from 731,792,724 to 731,781,712 KiB.
 The lead kept 196 KiB in /private/tmp/desktop75-large through review.
+
+## Integrated capture and Settings
+
+On `0c64a8616`, the [four Linux results](SESSION-CAPTURE-2026-12-31.json)
+cover #5, #52 and #75. Both desktop screenshot actions produced a
+new private RGB8 file with valid chunk checksums, a complete compressed
+stream, valid row filters and dimensions matching the 1440 × 900 root.
+The earlier observer accepted a header and end marker without pixels.
+The host regression now rejects that file. A second control checks
+completion during a poll. All 18 session observation tests, 30 observer
+tests and eight native gate tests passed on the host.
+
+| Linux check | Result |
+| --- | --- |
+| desktop-capture-xvfb | Passed in 0.37 s. Two private files at each of 16, 24 and 30 bits. RGB pixels and refusal cases passed. |
+| desktop-baseline-xvfb | Passed in 32.44 s. The core answered during capture. |
+| Staged session | Screenshot, simulated locker and power peers and logout passed. Core exit was zero with no cleanup errors. |
+| Enlarged Settings | The private Form profile matched the earlier SHA-256. Both notices fit, Escape dismissed each and restart restored 71% after the refused write kept 85% active. |
+
+The desktop, staged session and enlarged run reported no unexpected
+observer X errors. Separate visual review found complete panels and
+wallpaper in both desktop captures. The 20 pt prompt showed 71% and
+all three actions. Both notices showed complete words and Dismiss.
+The saved notice retained its rendering caveat and covered part of
+the resumed form. The refusal included the reload instruction.
+
+### Repeat this checkpoint
+
+Use the [offline recipe](#reproduction-and-retention) above on the ARM64
+image in the receipt. The image entrypoint is sleep. Pass only `1800`
+as its argument. An initial duplicate sleep argument exited before setup.
+Run offline with two CPUs, 3 GiB RAM and 4 GiB of private tmpfs at
+/tmp/work. Use the image's Go 1.27.2 SDK and extract the
+[pinned Meson 1.9.1 wheel](R1-OFFLINE-2026-12-27.json) on PYTHONPATH
+ahead of the image's 1.7.0. Use GCC 13.3 and Ninja 1.11.1.
+Run the build and tests as UID 1000. All 36 upstream libpng tests,
+the four loader checks and the staged entry check passed.
+
+After the three standard checks, run the [20 pt command](#enlarged-opacity-notices)
+with `--enlarged-settings` instead of the two manual profile arguments.
+The receipt retains the five reviewed PNG hashes. The lab had no mounts
+and only sleep running at retirement. Scratch used 722,232 KiB and
+the writable layer used 69,632 bytes. Shared host free space changed
+from 728,000,000 to 729,272,952 KiB. Keep physical and human assistive
+review, native Aether and frozen release qualification open.

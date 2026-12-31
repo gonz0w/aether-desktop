@@ -102,6 +102,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and #226 · Visible package sizes.** Codex leads
+`codex/52-226-stage-costs` from #715. Count the verified file bytes
+by package and kind in both visible stage reports. Count each target
+once, even when two paths share an input. Preserve the existing pins,
+failure behavior and qualification status. Check both layouts, shared
+inputs and rejected stages with host fixtures. Compare the retained
+#684 stage with an independent file count. Require repository checks
+and separate review. No guest, rebuild, release profile or timing run.
+For accounting only, the lead may use a temporary copy of the four
+pair inputs from the retained stage under the system temporary
+directory, below 5 MiB, removed at check exit.
+
+All 30 host stage tests passed. The [offline #684 stage](verification/SLATE-OFFLINE-684-2026-12-29.md)
+contained 6,331,788 bytes in 131 files. Programs accounted for
+5,670,299 bytes, configuration for 1,545 and notices for 659,944.
+A separate filesystem walk matched both breakdowns. The four temporary
+inputs matched the [pair receipt](verification/slate-684/pair.json)
+and came from the same stage. This checks accounting only. Keep the
+installed profile comparisons and incremental costs open under #226.
+
 **#11, #13 and #52 · Offline dependency inputs.** Codex leads
 `codex/11-13-slate-inputs` from #714. Match the retained #684 stage
 to the personal plan and build pair. Separate Origins inputs, client

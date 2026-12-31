@@ -102,6 +102,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#54 · Script text checkpoint.** Codex leads `codex/54-script-evidence`
+from #717. Require the selected manager, Script and MFL binaries,
+active assertions and successful cleanup before recording a pass.
+Keep failed attempts. Register enlarged legacy and shaped cases for
+the same editing, selection, scrolling and repaint observations as
+ordinary text. Preserve the fixed-font fallback and product behavior.
+Check receipt failures on the host, inspect the Meson registrations
+and require repository checks and independent review. Lead owns
+temporary host fixtures below 16 MiB in the system temporary directory
+until check exit. No VM. Keep live X and visual acceptance queued.
+
+Optimized Python reached a stub display launcher with the assertions
+disabled. The [driver](../tests/live_x/script_shaping_live.py) now
+refuses that mode, isolates module lookup and records success only
+after teardown and a second binary hash comparison. An initial host
+case exposed a missing filename in the failure record. The corrected
+[seven controls](../tests/test_script_shaping_evidence.py) passed.
+Focused Meson 1.9.1 graphs with stand-in targets confirmed legacy and
+shaped profiles at 16 and 24 pixels plus the fixed-font fallback.
+Include script-text-legacy-large-xvfb and script-text-shaped-large-xvfb
+in the shared Linux checks below. No linking or rendering result here.
+
 **#52 · Program file types.** Codex leads `codex/52-program-types`
 from #716. Check that a matching digest and machine cannot admit a
 relocatable object as a program. Match the current installed profile's

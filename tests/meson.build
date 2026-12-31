@@ -3439,6 +3439,7 @@ script_text_test = executable(
     c_args: ['-UNDEBUG'],
 )
 test('script-text', script_text_test)
+test('script-text-evidence', py, args: [files('test_script_shaping_evidence.py')])
 
 script_widget_math_test = executable(
     'test-script-widget-math',
@@ -3449,10 +3450,12 @@ script_widget_math_test = executable(
 test('script-widget-math', script_widget_math_test)
 
 if linux_live_x
-    script_text_profiles = {'legacy': []}
+    enlarged_font = ['--font', 'xft:DejaVu Sans:pixelsize=24']
+    script_text_profiles = {'legacy': [], 'legacy-large': enlarged_font}
     if script_shaping
         script_text_profiles = {
             'shaped': ['--shaping'],
+            'shaped-large': ['--shaping'] + enlarged_font,
             'fallback': ['--font', 'fixed'],
         }
     endif

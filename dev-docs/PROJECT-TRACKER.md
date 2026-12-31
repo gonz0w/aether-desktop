@@ -102,6 +102,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#13 and #52 · Fontconfig search paths.** Codex leads
+`codex/13-fontconfig-paths` from #726. Check the generated fontconfig
+2.18.4 XML before staging. Freeze font and cache search order, user
+prefixes and optional system include. Require negative controls and
+byte comparison against the pinned client sysroot, independent XML
+inspection, repository checks and separate review. No installed font,
+cache, server or native claims. Keep package choices and pins unchanged.
+The lead owns temporary fixtures under 2 MiB each until test exit.
+Stop on a pin mismatch or unexplained recurrence.
+
+The [three generated files](verification/FONTCONFIG-PATHS-2026-12-31.md)
+matched the client SDK. All 11 dependency tests and the independent
+offline DTD and path checks passed. Installed font selection and cache
+behavior remain open.
+
 **#13 and #52 · Xlib client data.** Codex leads
 `codex/13-xlib-data` from #725. Check the generated libX11 1.8.14
 lookup tables, locale database paths and installed Compose include

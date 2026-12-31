@@ -126,7 +126,7 @@ class DependencyTests(unittest.TestCase):
         self.assertNotIn('HAVE_EPOLL', config)
         self.assertFalse((include / 'evconfig-private.h').exists())
 
-    def test_font_templates_use_guest_paths(self):
+    def font_template(self):
         public = self.root / 'fontconfig'
         public.mkdir()
         (public / 'fontconfig.h.in').write_text('@CACHE_VERSION@')
@@ -134,14 +134,57 @@ class DependencyTests(unittest.TestCase):
         (self.root / 'src/fcstdint.h.in').write_text('#include <stdint.h>\n')
         (self.root / 'fonts.dtd').write_text('DTD')
         template = self.root / 'fonts.conf.in'
-        template.write_text('@FC_DEFAULT_FONTS@ @FC_CACHEDIR@ @CONFIGDIR@')
+        template.write_text("""<fontconfig>
+@FC_DEFAULT_FONTS@
+@FC_FONTPATH@
+<dir prefix="xdg">fonts</dir>
+<dir>~/.fonts</dir>
+<include ignore_missing="yes">@CONFIGDIR@</include>
+<cachedir>@FC_CACHEDIR@</cachedir>
+<cachedir prefix="xdg">fontconfig</cachedir>
+<cachedir>~/.fontconfig</cachedir>
+</fontconfig>""")
+        return template
+
+    def test_font_templates_use_guest_paths(self):
+        template = self.font_template()
+        public = self.root / 'fontconfig'
         out = self.root / 'sysroot'
         aether_fontconfig.configure(self.root, out)
         self.assertEqual((public / 'fontconfig.h').read_text(), '12')
         fonts = (out / 'etc/fonts/fonts.conf').read_text()
         self.assertIn('<dir>/usr/share/fonts</dir>', fonts)
-        self.assertIn('/var/cache/fontconfig /etc/fonts/conf.d', fonts)
+        self.assertIn('<cachedir>/var/cache/fontconfig</cachedir>', fonts)
+        self.assertIn('/etc/fonts/conf.d</include>', fonts)
         self.assertNotIn(str(self.root), fonts)
         template.write_text('@UNKNOWN_FIELD@')
         with self.assertRaisesRegex(ValueError, 'unresolved'):
             aether_fontconfig.configure(self.root, self.root / 'bad')
+
+    def test_font_template_rejects_path_drift_before_staging(self):
+        template = self.font_template()
+        original = template.read_text()
+        for index, (before, after) in enumerate([
+                ('</fontconfig>', ''),
+                ('@FC_FONTPATH@', '<dir>/opt/homebrew/share/fonts</dir>'),
+                ('@FC_DEFAULT_FONTS@', ''),
+                ('<cachedir>@FC_CACHEDIR@</cachedir>\n'
+                 '<cachedir prefix="xdg">fontconfig</cachedir>',
+                 '<cachedir prefix="xdg">fontconfig</cachedir>\n'
+                 '<cachedir>@FC_CACHEDIR@</cachedir>'),
+                ('@FC_DEFAULT_FONTS@', '<config>@FC_DEFAULT_FONTS@</config>'),
+                ('prefix="xdg"', 'prefix="relative"'),
+                ('ignore_missing="yes"', 'ignore_missing="no"'),
+                ('@CONFIGDIR@', '/tmp/conf.d'),
+                ('@FC_CACHEDIR@', '/tmp/cache'),
+                ('~/.fontconfig', '~/.fonts'),
+                ('@FC_FONTPATH@', '<cache>/tmp/cache</cache>'),
+                ('@FC_FONTPATH@', '<reset-dirs/>'),
+                ('@FC_FONTPATH@', '<remap-dir as-path="/x">/y</remap-dir>'),
+        ]):
+            with self.subTest(before=before, after=after):
+                template.write_text(original.replace(before, after))
+                out = self.root / str(index)
+                with self.assertRaisesRegex(ValueError, 'fonts.conf'):
+                    aether_fontconfig.configure(self.root, out)
+                self.assertFalse((out / 'etc/fonts/fonts.conf').exists())

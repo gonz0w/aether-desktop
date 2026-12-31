@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "installed_qualified": false,
+  "display_source": "Xvfb",
+  "input_sha256": {
+    "manager": "ace0301e955ae73755d198e9f63551d61ab4e27b0c4cff3fadc86f7e0cde44ca",
+    "FvwmMFL": "01ced2ed257ab36aff0938f9ce2ce2631fab5879d1a88541afcc8d698e6922d3",
+    "module-fd-probe": "9e938db016a6bbe2458998975b314064c267c136b275f829b7172a6ef8c5dc8f",
+    "driver": "32c77ad3f9774f5b65d2a4a0513d4e42193db6ccfde2fc120ea7bfed151dfafa"
+  },
+  "configuration_sha256": {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c"
+  },
+  "descriptor_reports": {
+    "read_piperead_order": {
+      "read-fds.txt": "0",
+      "pipe-fds.txt": "0"
+    },
+    "theme_reload_order": {
+      "read-fds.txt": "0",
+      "pipe-fds.txt": "0"
+    }
+  },
+  "read_piperead_order": [
+    "compat-read-begin",
+    "compat-nested-begin",
+    "compat-nested-end",
+    "compat-pipe-begin",
+    "compat-pipe-end",
+    "compat-read-end",
+    "compat-read-return"
+  ],
+  "initial_frame_size": [
+    206,
+    150
+  ],
+  "resized_client": [
+    280,
+    160
+  ],
+  "theme_and_function_geometry": [
+    120,
+    90,
+    286,
+    190
+  ],
+  "theme_reload_order": [
+    "compat-read-begin",
+    "compat-nested-begin",
+    "compat-nested-end",
+    "compat-pipe-begin",
+    "compat-pipe-end",
+    "compat-read-end",
+    "compat-read-return"
+  ],
+  "reload_preserved_geometry": true,
+  "mouse_binding": "compat-binding",
+  "key_binding": "compat-binding",
+  "themed_menu_popup_and_dismissal": "passed",
+  "server_generated_mouse_and_key_bindings": "passed",
+  "read_piperead_descriptors_not_inherited": "passed",
+  "final_configuration_sha256": {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c"
+  },
+  "final_input_sha256": {
+    "manager": "ace0301e955ae73755d198e9f63551d61ab4e27b0c4cff3fadc86f7e0cde44ca",
+    "FvwmMFL": "01ced2ed257ab36aff0938f9ce2ce2631fab5879d1a88541afcc8d698e6922d3",
+    "module-fd-probe": "9e938db016a6bbe2458998975b314064c267c136b275f829b7172a6ef8c5dc8f",
+    "driver": "32c77ad3f9774f5b65d2a4a0513d4e42193db6ccfde2fc120ea7bfed151dfafa"
+  }
+}

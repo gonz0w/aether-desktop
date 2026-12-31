@@ -15,6 +15,54 @@ import desktop_session_live as session
 from live_x_harness import HarnessCancelled
 
 
+class ScreenshotTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.png = (Path(__file__).resolve().parents[1] /
+                    'default-config/fvwm-x.png').read_bytes()
+        self.path = self.directory / 'Aether-Desktop-20261231-235959-a1B2c3.png'
+
+    def test_only_new_complete_output(self):
+        old = self.directory / 'old.png'
+        old.write_bytes(self.png)
+        previous = {old}
+        self.assertIsNone(session.completed_screenshot(self.directory, previous))
+        self.path.touch(mode=0o600)
+        for partial in (b'', self.png[:-1]):
+            self.path.write_bytes(partial)
+            self.assertIsNone(session.completed_screenshot(self.directory, previous))
+        self.path.write_bytes(self.png)
+        self.assertEqual(session.completed_screenshot(self.directory, previous), self.path)
+        (self.directory / 'extra.png').touch()
+        with self.assertRaisesRegex(RuntimeError, 'multiple'):
+            session.completed_screenshot(self.directory, previous)
+
+    def test_private_regular_png(self):
+        self.path.symlink_to('missing')
+        with self.assertRaisesRegex(RuntimeError, 'private'):
+            session.completed_screenshot(self.directory, set())
+        self.path.unlink()
+        self.path.write_bytes(self.png)
+        self.path.chmod(0o644)
+        with self.assertRaisesRegex(RuntimeError, 'private'):
+            session.completed_screenshot(self.directory, set())
+        self.path.chmod(0o600)
+        self.path.write_bytes(b'bad data' + self.png[8:])
+        with self.assertRaisesRegex(RuntimeError, 'PNG data'):
+            session.completed_screenshot(self.directory, set())
+
+    def test_capture_name(self):
+        for name in ('FVWM-X-20261231-235959-a1B2c3.png',
+                     'Aether-Desktop-20261231-235959.png', 'other.png'):
+            path = self.directory / name
+            path.touch(mode=0o600)
+            with self.subTest(name=name), self.assertRaisesRegex(RuntimeError, 'name'):
+                session.completed_screenshot(self.directory, set())
+            path.unlink()
+
+
 class ObservationOwnershipTests(unittest.TestCase):
     def test_worker_uses_staged_prefix_or_installed_namespace(self):
         key = 'FVWM_IMAGE_SVG_WORKER'

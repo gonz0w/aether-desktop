@@ -102,6 +102,31 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#52 and #5 · Session identity checks.** Codex leads
+`codex/52-session-identity` from #732. For the
+[Aether Desktop transition](#aether-desktop-transition), check the
+staged Linux session name, IDs, launcher and icon and require the
+newly saved private Aether Desktop PNG for each screenshot action.
+Keep production names, paths, controls, package selection and release
+checks unchanged. Require host controls for stale and incomplete files,
+entry drift and successful selection, repository checks and separate
+review. Queue live capture and installed-session checks at the shared
+UI checkpoint. No guest, human picker or native qualification.
+The lead owns temporary host fixtures below 2 MiB each until exit.
+
+The old installed screenshot predicate accepted a pre-existing PNG
+without a capture. The [new check](../tests/live_x/native_capture.py)
+requires one new private file with the expected name, PNG signature
+and end marker. Both session fixtures copy that exact file. The
+[stage check](../tests/check_session_entry.py) rejects a hidden entry
+or changed identity, paths, launcher permissions or icon bytes.
+All 15 session observation tests, eight gate tests and one profile
+test passed on the host. The configured entry and icon hashes matched
+all three [prior Linux profiles](verification/R1-OFFLINE-2026-12-27.json).
+The host used a simulated install. Run desktop-capture-xvfb, desktop
+and installed session actions and the standard Linux stage gate at
+the shared UI checkpoint. Keep actual picker and Aether checks open.
+
 **#3 and #5 · Shared Linux compatibility checkpoint.** Codex leads
 `codex/3-linux-compat-checkpoint` on #731. Verify the #730 binding
 markers and observation gate together with #731's Linux module target.

@@ -20,7 +20,7 @@ import struct
 import subprocess
 import zlib
 
-from native_capture import NativeCapture
+from native_capture import NativeCapture, completed_screenshot
 from geometry_transition_live import Client, Pointer
 from live_x_harness import (HarnessCancelled, HarnessError, HarnessRuntime,
                             start_display_server, wait_for_predicate)
@@ -820,16 +820,18 @@ def run(options):
         evidence['search_and_calendar'] = 'passed'
 
         # Screenshot action is exercised while the core continues serving Echo.
+        pictures = runtime.root / 'Pictures/Screenshots'
+        previous = set(pictures.glob('*.png'))
         connection.send(b'SendToModule FvwmDesktop screenshot\n')
         connection.echo('core-alive-during-screenshot')
-        pictures = runtime.root / 'Pictures/Screenshots'
-        wait_for_predicate('bundled screenshot', lambda: pictures.is_dir() and any(pictures.glob('*.png')),
-                           time.monotonic() + 60, process=process)
-        captured_png = next(pictures.glob('*.png'))
-        wait_for_predicate('complete PNG', lambda: captured_png.stat().st_size > 32 and
-                           captured_png.read_bytes().endswith(b'IEND\xaeB`\x82'),
-                           time.monotonic() + 10, process=process)
+        wait_for_predicate('bundled screenshot',
+            lambda: set(pictures.glob('*.png')) - previous,
+            time.monotonic() + 60, process=process)
+        captured_png = wait_for_predicate('complete PNG',
+            lambda: completed_screenshot(pictures, previous),
+            time.monotonic() + 10, process=process)
         shutil.copy2(captured_png, artifact / 'baseline-capture.png')
+        evidence['screenshot_filename'] = captured_png.name
         evidence['screenshot_and_core_responsiveness'] = 'passed'
         connection.send(b'KillModule FvwmForm SlateNoticeForm\n')
 

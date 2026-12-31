@@ -12,7 +12,6 @@ import json
 import os
 from pathlib import Path
 import resource
-import stat
 import struct
 import subprocess
 import time
@@ -20,6 +19,7 @@ import zlib
 
 from desktop_live import connect_client
 from live_x_harness import HarnessRuntime, start_display_server
+from native_capture import completed_screenshot
 
 
 def png_pixels(data):
@@ -96,21 +96,24 @@ def run(options):
                 client.x.XClearWindow(client.display, client.root)
                 client.x.XSync(client.display, 0)
                 directory = artifact / ('depth-' + str(depth)) / "nested output's space"
+                previous = set(directory.glob('*.png'))
                 result = subprocess.run([executable, str(directory)], env=env,
                     capture_output=True, text=True, timeout=10)
                 assert result.returncode == 0, result.stderr
-                filename = Path(result.stdout.rstrip('\n').removeprefix('Screenshot saved: '))
-                assert filename.parent == directory and filename.suffix == '.png'
-                assert stat.S_IMODE(filename.stat().st_mode) == 0o600
+                filename = completed_screenshot(directory, previous)
+                assert filename and result.stdout == f'Screenshot saved: {filename}\n'
                 dimensions, pixels = png_pixels(filename.read_bytes())
                 assert dimensions == (64, 48) and pixels == expected * (64 * 48), (depth, pixels[:3])
                 original = filename.read_bytes()
                 again = subprocess.run([executable, str(directory)], env=env,
                     capture_output=True, text=True, timeout=10)
-                assert again.returncode == 0 and again.stdout != result.stdout
-                assert filename.read_bytes() == original and len(list(directory.glob('*.png'))) == 2
+                assert again.returncode == 0, again.stderr
+                second = completed_screenshot(directory, previous | {filename})
+                assert second and again.stdout == f'Screenshot saved: {second}\n'
+                assert filename.read_bytes() == original
                 evidence['rgb-' + str(depth)] = {'status': 'passed', 'dimensions': dimensions,
-                    'rgb': list(expected), 'unique_private_files': True}
+                    'rgb': list(expected), 'unique_private_files': True,
+                    'filenames': [filename.name, second.name]}
                 if depth == 24:
                     failed = artifact / 'failed-write'
                     def quota():

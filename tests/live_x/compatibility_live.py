@@ -38,15 +38,18 @@ def digest(path):
     return result.hexdigest()
 
 
+def regular_configuration(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"expected regular configuration {path.name}")
+    return path
+
+
 def stage(fixtures, root):
     if {path.name for path in fixtures.iterdir()} != set(FROZEN):
         raise ValueError("configuration corpus membership changed")
     for name, expected in FROZEN.items():
-        source = fixtures / name
-        if source.is_symlink() or not source.is_file():
-            raise ValueError(f"expected regular configuration {name}")
         target = root / name
-        shutil.copyfile(source, target)
+        shutil.copyfile(regular_configuration(fixtures / name), target)
         if digest(target) != expected:
             raise ValueError(f"configuration changed: {name}")
 
@@ -78,6 +81,12 @@ def run(options):
                                  ("module-fd-probe", options.module_probe)):
                 (runtime.root / name).symlink_to(binary.resolve(strict=True))
             exercise(options, runtime, evidence, artifact)
+            # The runtime removes the staged files on context exit.
+            final = {name: digest(regular_configuration(runtime.root / name))
+                     for name in FROZEN}
+            evidence["final_configuration_sha256"] = final
+            if final != FROZEN:
+                raise ValueError("configuration changed during the exercise")
         evidence["final_input_sha256"] = inputs(options)
         if evidence["final_input_sha256"] != evidence["input_sha256"]:
             raise ValueError("compatibility inputs changed during the run")

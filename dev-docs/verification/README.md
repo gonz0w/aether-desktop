@@ -1,5 +1,6 @@
 # Verification reports
 
+- [Fontconfig paths](FONTCONFIG-PATHS-2026-12-31.md) compares generated SDK files and verifies font and cache search order.
 - [Xlib client data](XLIB-DATA-2026-12-31.md) checks generated locale tables and compares SDK paths with the personal Slate stage.
 - [Personal Slate notice sources](SLATE-NOTICES-2026-12-31.md) compares all 123 selected notices with their pinned sources.
 - [Personal Slate file layout and build reuse](SLATE-LAYOUT-2026-12-31.md) covers the six staged programs and incremental builds of the manager and MFL.

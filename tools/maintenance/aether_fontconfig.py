@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import shutil
 import sys
+import xml.etree.ElementTree as ET
 
 GPERF = Path('/Library/Developer/CommandLineTools/usr/bin/gperf')
 # Leave each function and datum independently discardable by package links.
@@ -26,6 +27,35 @@ def build_expat(source, include, archive):
     archive('libexpat.a', [src / name for name in (
         'xcs.c', 'xmlparse.c', 'xmlrole.c', 'xmltok.c', 'random_getrandom.c')],
         *SIZE_FLAGS)
+
+
+def _check_font_paths(fonts):
+    """Match the pinned Unix search order without consulting the host."""
+    try:
+        root = ET.fromstring(fonts)
+    except ET.ParseError as error:
+        raise ValueError(f'invalid fonts.conf: {error}') from error
+
+    expected = [
+        ('dir', {}, '/usr/share/fonts'),
+        ('dir', {}, '/usr/local/share/fonts'),
+        ('dir', {'prefix': 'xdg'}, 'fonts'),
+        ('dir', {}, '~/.fonts'),
+        ('include', {'ignore_missing': 'yes'}, '/etc/fonts/conf.d'),
+        ('cachedir', {}, '/var/cache/fontconfig'),
+        ('cachedir', {'prefix': 'xdg'}, 'fontconfig'),
+        ('cachedir', {}, '~/.fontconfig'),
+    ]
+    # A reset or remap changes the lookup even with identical dir entries.
+    directives = {'dir', 'include', 'cache', 'cachedir', 'reset-dirs', 'remap-dir'}
+    actual = []
+    for node in root.iter():
+        if node.tag in directives:
+            if node not in root or len(node):
+                raise ValueError('nested path directive in fonts.conf')
+            actual.append((node.tag, node.attrib, node.text))
+    if root.tag != 'fontconfig' or actual != expected:
+        raise ValueError('unexpected fonts.conf search paths')
 
 
 def configure(source, sysroot):
@@ -50,6 +80,7 @@ def configure(source, sysroot):
         fonts = fonts.replace('@' + key + '@', value)
     if re.search(r'@[A-Z_]+@', fonts + header):
         raise ValueError('unresolved fontconfig template field')
+    _check_font_paths(fonts)
     etc = sysroot / 'etc/fonts'
     etc.mkdir(parents=True)
     (etc / 'fonts.conf').write_text(fonts)

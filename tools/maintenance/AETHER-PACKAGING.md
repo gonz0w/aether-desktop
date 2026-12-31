@@ -268,6 +268,14 @@ and FreeType. The overlay includes their headers, notices and pkg-config
 entries, plus `/etc/fonts/fonts.conf` and its DTD. Query the static
 dependencies using only the staged metadata.
 
+Before staging, the builder checks the generated `fonts.conf` search order.
+Font directories are `/usr/share/fonts`, `/usr/local/share/fonts`, the XDG
+`fonts` directory and `~/.fonts`, in that order. Cache directories are
+`/var/cache/fontconfig`, the XDG `fontconfig` directory and `~/.fontconfig`.
+The system include `/etc/fonts/conf.d` is optional. A changed order, prefix
+or include fails the check. Installed delivery and font behavior still need
+their own evidence under #13 and #52.
+
 ```sh
 PKG_CONFIG_LIBDIR="$out/sysroot/usr/lib/pkgconfig" \
 PKG_CONFIG_SYSROOT_DIR="$out/sysroot" PKG_CONFIG_PATH= \

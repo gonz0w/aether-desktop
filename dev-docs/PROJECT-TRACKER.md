@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#11 and #13 · Aether system links.** Codex leads
+`codex/11-13-system-links` from #728. Test final static links of
+the 21 client archives against the pinned #684 startup files, libc,
+desktop runtime and compiler builtins. Keep every primary member,
+use the recorded dependency order and disable section collection.
+Require independent ELF inspection, a missing-provider control,
+repository checks and separate review. Report any unresolved names.
+No target execution, package changes, loader or installed claims.
+The lead owns a private temporary directory up to 64 MiB until
+check exit and up to 32 KiB of compact evidence under verification
+through candidate review. 469 GiB free. Stop on pin mismatch or
+unexplained recurrence.
+
+All [21 final links](verification/SYSTEM-LINKS-2026-12-31.md) passed
+with 703 primary members. Independent ELF checks agreed. Omitting
+libc failed as expected. Three synthetic probes exceeded the dependency
+probe size limit. No installation or runtime qualification follows.
+
 **#11 and #13 · Static SDK dependencies.** Codex leads
 `codex/11-13-static-closure` from #727. Check the pinned #684
 client SDK's 22 private pkg-config closures. For each of 21 libraries,

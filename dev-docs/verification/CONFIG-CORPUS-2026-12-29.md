@@ -31,6 +31,16 @@ retains its original scope. Seven [host tests](../../tests/test_compatibility_co
 checked exact staging, edits, membership, symlink substitution, missing
 input, binary drift and failed teardown. No X display was used.
 
+After #712, a host regression changed the staged nested configuration
+during a simulated exercise. The driver still returned success. It now
+records `final_configuration_sha256` immediately after the exercise,
+before temporary files are removed. Compare all three hashes with
+`configuration_sha256`. Changed bytes, a missing file or a symlink
+leave the receipt incomplete. This checks the files at two points and
+cannot detect a temporary edit restored between them. The eleven host
+tests include an unchanged control. The [installed applicability
+record](SLATE-CHECKPOINT-2026-12-30.md) still applies to C1–C6.
+
 At the shared Linux checkpoint use the existing Meson live-X build
 and run `meson test -C builddir compatibility-corpus compatibility-xvfb
 --print-errorlogs`. Preserve the receipt and logs from

@@ -102,6 +102,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+**#3 and #52 · Compatibility receipt integrity.** Codex leads
+`codex/3-installed-corpus-map` from #712. Check whether changes to the
+three staged files can escape detection during the exercise. Require
+unchanged inputs for success and an incomplete receipt on drift.
+Use the focused host tests and temporary limits from #697, repository
+checks and separate review. Preserve all six observations, the package
+and the [installed gaps](verification/SLATE-CHECKPOINT-2026-12-30.md).
+Queue live X with #5 and installed qualification with #52 and #79.
+
+The [host regression](verification/CONFIG-CORPUS-2026-12-29.md#checkpoint-and-limits)
+reproduced a false pass after editing the staged nested configuration.
+The driver now rechecks all three files before cleanup. Eleven host
+checks passed. The personal stage lacks the C2 descriptor probe.
+Keep all six candidate rows open.
+
 **#52 · Package evidence and native handoff.** Codex leads
 `codex/52-checkpoint-handoff` from #711. Reconcile the package checks
 with Aether #29 and the pending run with Aether #246. Check the source

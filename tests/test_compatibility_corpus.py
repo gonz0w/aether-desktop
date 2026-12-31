@@ -66,6 +66,45 @@ class Corpus(unittest.TestCase):
             driver.run(self.options)
         self.assertEqual(json.loads(self.receipt.read_text())["status"], "incomplete")
 
+    def test_staged_configuration_changed(self):
+        def change(options, runtime, evidence, artifact):
+            (runtime.root / "nested config.fvwm").write_text("Echo changed")
+
+        with patch.object(driver, "exercise", change):
+            with self.assertRaisesRegex(ValueError, "configuration changed"):
+                driver.run(self.options)
+        result = json.loads(self.receipt.read_text())
+        self.assertEqual(result["status"], "incomplete")
+        self.assertNotEqual(result["final_configuration_sha256"], driver.FROZEN)
+
+    def test_staged_configuration_replaced_by_link(self):
+        def replace(options, runtime, evidence, artifact):
+            path = runtime.root / "pipe config.fvwm"
+            path.unlink()
+            path.symlink_to(driver.FIXTURES / path.name)
+
+        with patch.object(driver, "exercise", replace):
+            with self.assertRaisesRegex(ValueError, "regular"):
+                driver.run(self.options)
+        self.assertEqual(json.loads(self.receipt.read_text())["status"], "incomplete")
+
+    def test_staged_configuration_removed(self):
+        def remove(options, runtime, evidence, artifact):
+            (runtime.root / "theme.fvwm").unlink()
+
+        with patch.object(driver, "exercise", remove):
+            with self.assertRaisesRegex(ValueError, "regular"):
+                driver.run(self.options)
+        self.assertEqual(json.loads(self.receipt.read_text())["status"], "incomplete")
+
+    def test_unchanged_staged_configuration(self):
+        with patch.object(driver, "exercise"), patch("builtins.print"):
+            driver.run(self.options)
+        result = json.loads(self.receipt.read_text())
+        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["final_configuration_sha256"], driver.FROZEN)
+        self.assertFalse(result["installed_qualified"])
+
     def test_module_changed(self):
         def change(options, runtime, evidence, artifact):
             self.assertEqual((runtime.root / "module-fd-probe").resolve(),

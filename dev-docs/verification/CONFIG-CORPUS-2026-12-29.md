@@ -57,3 +57,26 @@ X input, module launch, shell or file capability with its owner. Passing
 an external display to this Linux driver does not establish installed
 qualification. A configuration break still requires a fix or explicit
 owner decision and migration. No exception has been granted here.
+
+## Observation checks · December 31
+
+The host controls reproduced two ways incomplete observations could
+pass. A simulated exercise returning without any observations left a
+passed receipt. Two queued copies of the same mouse echo satisfied
+both binding expectations without a keyboard response. These were
+simulated failures. No duplicate was observed in a real session.
+
+The driver now checks the recorded C1–C6 values before marking the run
+passed. After each binding echo, it requests a distinct MFL echo and
+requires that marker to be the next echo before continuing. Unrelated
+non-echo records may intervene. This separates queued echoes in the
+ordered stream. It does not identify which physical device sent input.
+
+Run `python3 -B tests/test_compatibility_corpus.py` from the source
+root. All 14 host tests passed, including the socket pair control,
+missing fields, changed observations and incomplete receipt handling.
+The observation check accepted the [ARM64 observations](LIVE-TEXT-2026-12-31/compatibility-arm64.json)
+and rejected the [partial Rosetta observations](LIVE-TEXT-2026-12-31/compatibility-rosetta.json).
+Those earlier runs predate the new markers. Exercise them with the
+next shared Linux compatibility checkpoint. Candidate and installed
+acceptance remain open.

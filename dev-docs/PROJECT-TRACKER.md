@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Panel and worker session pipes · #52 and Aether #411
+
+Cam prioritized installed panel launch and worker communication.
+Codex leads `codex/52-go-session` from #765 against Aether 5c007dd8.
+Check both directions with the real desktop pipe owner on the host,
+a separate worker, EOF, reaping, stale references, malformed replies,
+amd64 dependencies, repository checks and separate review. No OS edits,
+grants, guest or selection changes in this batch. Lead owns temporary
+builds up to 1.5 GiB through review and export. Stop on input drift,
+unexplained recurrence or two diagnosed corrections.
+
+The [host exchange](verification/GO-SESSION-2027-01-01.md) passed
+twice. The current module path selects FvwmMFL, occupies both pipes
+and retires the child's pipe factory. Cam approved separate public
+Aether development profile preparation for the pair. Preserve installed
+profiles and leave guest launches for separate approval.
+
 ### Offline Go status worker · #52 and Aether #411
 
 Cam authorized one isolated offline boot. Codex leads

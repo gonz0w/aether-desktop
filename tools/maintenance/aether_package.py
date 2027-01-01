@@ -853,18 +853,23 @@ def package_costs(dependencies, sizes, breakdown, counts):
             included.update(selections[dependency])
         selections[name] = included
 
-    def total(names):
-        return sum(sizes[name] for name in names)
+    def detail(names):
+        return dict(file_count=sum(counts[owner] for owner in names),
+                    by_kind=selection_bytes(names, breakdown))
 
-    return {
-        name: dict(depends=sorted(dependencies[name]), includes=sorted(included),
-                   bytes=total(included),
-                   file_count=sum(counts[owner] for owner in included),
-                   by_kind=selection_bytes(included, breakdown),
-                   additional_bytes_after={base: total(included - present)
-                                           for base, present in selections.items()})
-        for name, included in selections.items()
-    }
+    results = {}
+    for name, included in selections.items():
+        additional = {}
+        totals = {}
+        for base, present in selections.items():
+            added = included - present
+            additional[base] = dict(packages=sorted(added), **detail(added))
+            totals[base] = sum(sizes[owner] for owner in added)
+        results[name] = dict(
+            depends=sorted(dependencies[name]), includes=sorted(included),
+            bytes=sum(sizes[owner] for owner in included), **detail(included),
+            additional_bytes_after=totals, additional_after=additional)
+    return results
 
 
 def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256, *,

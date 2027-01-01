@@ -222,6 +222,41 @@ the desktop ELF loader and prints their hashes, entries and backing
 page counts. It does not execute or install the files. See the
 [manager link result](../../dev-docs/verification/PANEL-MANAGER-2027-01-01.md).
 
+### Check the ordinary four-image supervisor
+
+Use the reviewed manager from [#770](https://github.com/gonz0w/aether-desktop/pull/770)
+and the matching socket files from [#769](https://github.com/gonz0w/aether-desktop/pull/769).
+Set `xserver` to the ordinary installed `Xvfb.elf` and `server_receipt`
+to its original server build JSON. The display-service build requires
+seat mappings that this profile lacks. Use stationary absolute paths.
+Run from the Desktop root with a fresh private scratch directory and
+the [Aether #684 host tools](https://github.com/gonz0w/Aether/blob/af22cf6c8b37b1a0ac94a6b89b4a2cc296cd8805/docs/NATIVE-DESKTOP.md#native-stock-launch-development-profile).
+
+```sh
+set -e
+manager="$manager_out/stage/usr/local/bin/fvwm3"
+check_layout() {
+    python3 -B tools/maintenance/aether_go_layout.py --aether "$os_src" \
+        --manager "$manager_out" --pair "$pair_out" --xserver "$xserver" \
+        --server-receipt "$server_receipt" "$@"
+}
+check_layout
+(
+    cd "$os_src"
+    set -- --desktop-manager "$manager" --desktop-xserver "$xserver" \
+        --stock-pair "$pair_out/FvwmDesktop" "$pair_out/fvwm-desktop-worker"
+    python3 -B sys-init/scripts/check-desktop-program.py "$@"
+    python3 -B sys-init/scripts/measure-desktop-owner.py --desktop-entry joint \
+        "$@" > "$scratch/owner.json"
+)
+check_layout --owner-measurement "$scratch/owner.json"
+```
+
+The final comparison requires matching role hashes, byte counts and
+successful supervisor size and stack checks. Keep both command exit
+statuses and the [host result](../../dev-docs/verification/ORDINARY-XVFB-2027-01-01.md).
+These checks neither install the files nor execute the target programs.
+
 ### Exercise the Go session pipes
 
 Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)

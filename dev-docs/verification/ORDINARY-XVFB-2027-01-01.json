@@ -1,0 +1,30 @@
+{
+  "aether": "af22cf6c8b37b1a0ac94a6b89b4a2cc296cd8805",
+  "desktop": "1b17e521a8ad16216e77d7d5dccf2ba84e01f1a1",
+  "display_service": false,
+  "guest": "not-run",
+  "host_test_counts": [
+    9,
+    4,
+    1,
+    6,
+    2
+  ],
+  "images": {
+    "FvwmDesktop": "2f1c23a2083d76466869b5642ca0e1f63f7e32148f7740e0da1c84854d07f68e",
+    "Xvfb": "c10b48ffd6130c7822caae13abbbf9661519e48985a0682b7a05802b5961fb9f",
+    "fvwm-desktop-worker": "03af0e5465a59d337e6e8115fcdcecb57665425fec7fb124ce8c1ef455b147a9",
+    "fvwm3": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+  },
+  "layout": "1/1 layout.test.stock desktop programs fit their individual slots...\nfvwm3 entry=0x3b34c4 pages=999\n\nFvwmDesktop entry=0x2011c0 pages=22\n\nfvwm-desktop-worker entry=0x2011c0 pages=22\n\nXvfb entry=0x21f4a0 pages=382\nOK\nAll 1 tests passed.",
+  "qualified": false,
+  "server_receipt_sha256": "2c8e4dbe2f5a9fe2650ec18a2795b2ec49f18da45d29fd712f2cef4bc6880ca3",
+  "supervisor": {
+    "code_bytes": 62000,
+    "entry": "stock-pair",
+    "entry_stack_bytes": 11992,
+    "native_executed": false,
+    "raw_sha256": "c497cf1245ab102daa6bd4a0107e58e4c92e258b3fd40dd6780606974efa64fb",
+    "runtime_bytes": 4080
+  }
+}

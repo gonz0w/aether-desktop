@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Ordinary installed Xvfb · #52 and Aether #411
+
+Codex leads `codex/52-ordinary-xvfb` from #770 against Aether #684.
+Verify the ordinary server receipt and exact four image identities,
+reject the visible control, check individual layouts, replay the stock
+supervisor tests, measure the link and obtain separate review. No guest,
+installation or profile changes. Lead owns private temporary host
+scratch up to 1 GiB through evidence export and review. Stop on input
+drift, unexplained recurrence or two diagnosed corrections.
+
+The [ordinary server replay](verification/ORDINARY-XVFB-2027-01-01.md)
+passed all four layouts and 22 stock supervisor checks. The #770 visible
+control was rejected. Next provide the verified basenames and notices
+in a separate development bundle. Preserve existing installed selections.
+Native observation needs separate approval. The one-shot programs do
+not yet provide a persistent visible session.
+
 ### Development manager link · #52 and Aether #411
 
 Codex leads `codex/52-link-panel-pair` from #769 with Aether #684.

@@ -186,6 +186,53 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     package.scan(Path(dest), {name: files[name]}, 'linux', 'x86_64')
 
+    def test_compatibility_file_drift(self):
+        configured = {
+            'fvwm-perllib': ('bin/fvwm-perllib', b'#!/usr/bin/perl'),
+            'FvwmPerl': ('modules/FvwmPerl/FvwmPerl', b'#!/usr/bin/perl -w'),
+            'FvwmTalk': ('modules/FvwmForm/FvwmTalk', b'#!/bin/sh'),
+            'Module.pm': ('perllib/Module.pm', b'package FVWM::Module;'),
+        }
+        files = {k: v for k, v in self.plan['files'].items()
+                 if v['kind'] in ('perl', 'shell', 'perl-data')}
+        self.assertEqual(len(files), 20)
+        stage = self.root / 'compat'
+        for name, row in files.items():
+            leaf = Path(name).name
+            if leaf in configured:
+                relative, header = configured[leaf]
+                source = self.root / relative
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_bytes(header + b'\n# configured\n')
+            elif leaf == 'fvwm-menu-desktop-config.fpl':
+                source = package.ROOT / 'bin/fvwm-menu-desktop-config.fpl.in'
+            else:
+                source = package.ROOT / name.split('/share/fvwm3/')[1]
+            path = stage / name[1:]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(source.read_bytes())
+            path.chmod(int(row['mode'], 8))
+
+        def scan():
+            return package.scan(stage, files, 'linux', 'x86_64', build=self.root)
+
+        self.assertEqual(scan().keys(), files.keys())
+        for name in files:
+            with self.subTest(name=name):
+                path = stage / name[1:]
+                original = path.read_bytes()
+                path.write_bytes(original[:-1] + b'!')
+                with self.assertRaisesRegex(ValueError, 'differs from'):
+                    scan()
+                path.write_bytes(original)
+        module = self.root / 'perllib/Module.pm'
+        module.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing source'):
+            scan()
+        module.symlink_to(stage / 'usr/local/share/fvwm3/perllib/FVWM/Module.pm')
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            scan()
+
     def test_configuration_and_launcher_drift(self):
         files = self.plan['files']
         for name, row in files.items():
@@ -296,6 +343,9 @@ class StageTests(unittest.TestCase):
                              else b'#!/usr/bin/perl\n')
             path.chmod(int(row['mode'], 8))
 
+        (self.root / 'bin').mkdir()
+        (self.root / 'bin/fvwm-perllib').write_bytes(b'#!/usr/bin/perl\n')
+
     def test_measurement_runtime_exact_files_and_observed_options(self):
         before = package.render(package.plan())
         self.measurement_metadata()
@@ -304,6 +354,11 @@ class StageTests(unittest.TestCase):
         self.assertFalse(receipt['qualified'])
         self.assertTrue(receipt['observed']['runtime_only'])
         self.assertTrue(receipt['observed']['measurement_runtime'])
+        built = self.root / 'bin/fvwm-perllib'
+        built.write_bytes(b'#!/usr/bin/perl\n# different build\n')
+        with patch.object(package, 'tool', return_value=' Type: EXEC\n'):
+            with self.assertRaisesRegex(ValueError, 'differs from'):
+                package.inspect(self.root, self.stage, False, measurement_runtime=True)
         self.assertFalse(receipt['options']['mandoc'])
         self.assertTrue(receipt['options']['prefer_static'])
         self.assertEqual(receipt['options']['default_library'], 'static')

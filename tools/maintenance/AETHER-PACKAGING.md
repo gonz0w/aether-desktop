@@ -42,6 +42,15 @@ shipped defaults. Full inspection also compares the 30 configuration
 files and two desktop entries with the source snapshot. The session
 launcher and communication example must use the configured paths under
 `/usr/local`. Inspect the package before applying local customizations.
+Full inspection also checks 20 compatibility files. Keep the source and
+build directories used for installation available. The inspector compares
+15 Perl library files and the desktop menu adapter to their source bytes.
+It compares `Module.pm`, `fvwm-perllib`, `FvwmPerl` and `FvwmTalk` to
+their configured Meson outputs because substitutions depend on the build.
+Both runtime subsets include only `fvwm-perllib` from this group. These
+comparisons establish file identity, without running the installed scripts
+or validating the configured interpreter on the target.
+
 The report includes SHA-256, byte counts, ELF dependencies,
 interpreters and Go build identities. On failure read stderr, correct the
 inputs and repeat with a fresh stage. Do not install an unchecked tree.

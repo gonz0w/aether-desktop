@@ -102,6 +102,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Compatibility file identity · #52
+
+Codex leads `codex/52-compatibility-files` from #746. Verify the three
+compatibility scripts and 17 Perl data files during package inspection.
+Use source bytes for direct copies and fixed Meson build paths for
+configured files. Preserve interpreter checks, plan identity and both
+runtime subsets. Require drift controls, retained profile comparison,
+repository checks and separate review. Queue live staging with the
+next shared package checkpoint. No script execution, packaging changes,
+Perl retirement or installed qualification. The lead owns temporary
+host fixtures below 2 MiB each through test exit.
+
+On #746 the measurement inspector accepted a changed `fvwm-perllib`
+body with the same interpreter. All 26 package tests now pass,
+including changes at each path and missing or linked build output.
+The [inspector](../tools/maintenance/AETHER-PACKAGING.md) matched all
+20 file digests in each of the [three Linux records](verification/R1-OFFLINE-2026-12-27.json).
+This host comparison reconstructed the four generated files from
+templates using /usr/local, version 1.1.6, released, /usr/bin/perl
+and /usr/bin/sed. No fresh install or script execution. The plan digest
+remained `fcf353eadc8540be40ff56a5e23c673cd833ea8c484a58882ebff6e0af5a5bdf`.
+
 ### Shared Linux install checkpoint · #52 and #5
 
 Codex leads `codex/52-linux-stage-checkpoint` from #745. Exercise the

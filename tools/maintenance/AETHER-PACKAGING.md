@@ -141,6 +141,23 @@ with Aether's test I/O and admits the target image with the kernel
 ELF parser. It never executes the ELF. See the [runtime result](../../dev-docs/verification/NATIVE-GO-2027-01-01.md)
 for the remaining work before either stock executable can start.
 
+### Build the one-shot status worker
+
+Use the same pinned inputs and a different fresh output directory.
+
+```sh
+python3 -B tools/maintenance/aether_go.py --status-worker --aether "$os_src" \
+    --sdk "$go_sdk" --output "$status_out"
+```
+
+This development ELF needs Aether's [supervised byte streams](https://github.com/gonz0w/Aether/blob/3b8e45488014aec6c6dad99d33346695bfc3f4fe/docs/NATIVE-IO.md).
+Feed the exact stock Aether status request on stream 0 without a newline
+and seal input. Stream 1 returns the stock unavailable metrics record
+with a newline. A rejected request or failed transfer exits nonzero.
+The fixed input buffer and bounded retries apply only to this operation.
+Keep the ordinary stdout profile and installed worker selection unchanged.
+See the [status result](../../dev-docs/verification/GO-STREAM-2027-01-01.md).
+
 ### Cross-build the stock Slate C programs and data
 
 Follow [the process client instructions](#link-the-native-module-process-client)

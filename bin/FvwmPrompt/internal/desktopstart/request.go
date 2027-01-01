@@ -46,3 +46,7 @@ func Recognize(data []byte) (operation, system string) {
 	}
 	return "", ""
 }
+
+// AetherStatusReply is the stock worker's one-shot unavailable status,
+// including the record terminator. Keep in sync with the JSON encoder.
+const AetherStatusReply = `{"version":1,"result":{"cpu":null,"memory":null,"network":"Unavailable","battery":null}}` + "\n"

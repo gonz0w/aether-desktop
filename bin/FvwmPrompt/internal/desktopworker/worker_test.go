@@ -18,6 +18,8 @@ import (
 	"syscall"
 	"testing"
 	"time"
+
+	"github.com/fvwmorg/FvwmPrompt/internal/desktopstart"
 )
 
 func TestRequestOwnership(t *testing.T) {
@@ -156,6 +158,10 @@ func TestAetherStatusOnly(t *testing.T) {
 		got, err := Run(context.Background(), request, Environment{})
 		if err != nil || got != (Status{Network: "Unavailable"}) {
 			t.Fatal(got, err)
+		}
+		encoded, err := json.Marshal(Response{Version: 1, Result: got})
+		if err != nil || string(encoded)+"\n" != desktopstart.AetherStatusReply {
+			t.Fatal(string(encoded), err)
 		}
 	}
 	for _, data := range []string{

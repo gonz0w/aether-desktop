@@ -44,6 +44,34 @@ class NativeGo(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'TLS'):
                 native.inspect_image(SYMBOLS.replace(name, 'other'), CODE)
 
+    def test_stream_is_separate(self):
+        stream = CODE.replace('0x10001', '0x21001').replace(
+            'TEXT aether/desktopstart.Request(SB)', '').replace(
+            'CALL aether/desktopstart.Request(SB)', """CALL runtime.Receive(SB)
+CALL runtime.Yield(SB)
+CALL main.reply(SB)""").replace('TEXT go:textfipsstart(SB)', """TEXT main.reply(SB)
+CALL runtime.Send(SB)
+TEXT runtime.Send(SB)
+CALL runtime.write1.abi0(SB)
+TEXT runtime.Receive(SB)
+CALL runtime.read1.abi0(SB)
+TEXT runtime.Yield(SB)
+CALL runtime.yield.abi0(SB)
+TEXT runtime.read1.abi0(SB)
+MOVL $0x21000, AX
+INT $0x81
+TEXT runtime.yield.abi0(SB)
+MOVL $0x1fffe, AX
+INT $0x81
+TEXT go:textfipsstart(SB)""")
+        self.assertEqual(native.inspect_image(SYMBOLS, stream, True), (0x2034d0, 0x2010c0))
+        with self.assertRaises(ValueError):
+            native.inspect_image(SYMBOLS, stream)
+        for change in ('0x21000', '0x21001', '0x1fffe', 'CALL runtime.Send(SB)',
+                       'CALL runtime.Yield(SB)', 'CALL runtime.Receive(SB)'):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                native.inspect_image(SYMBOLS, stream.replace(change, '0x10001'), True)
+
     def test_closed_call_set(self):
         for bad in ('TEXT extra(SB)', 'SYSCALL', 'CALL runtime.morestack(SB)',
                     'SUBQ $0x2000, SP', 'INT $0x81'):

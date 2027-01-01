@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Native Go status worker · #52 and Aether #411
+
+Cam prioritized native Go for installed startup. Codex leads
+`codex/52-go-stream` from #762. Require one status request on
+supervised v1 streams, exact stock reply, bounded short transfers,
+EOF and rejection tests, loader and instruction checks, repository
+checks and separate review. Keep OS, grants, guest and installation
+unchanged. Lead owns up to 1.5 GiB of private temporary build storage
+through review and compact export. Stop on drift, unexplained recurrence
+or two diagnosed corrections.
+
+The [status worker](verification/GO-STREAM-2027-01-01.md) passed host
+I/O, stock reply comparison and target image admission. Queue actual
+stream execution and installed process integration under #411 and #246.
+Keep apps, timers, module pipes and child lifetime open.
+
 ### Native Go runtime linkage · #52 and Aether #411
 
 Cam prioritized the native Go runtime for the installed desktop.

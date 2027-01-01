@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Link the Desktop startup codec to Aether's ordinary Go runtime, offline."""
+"""Link the Desktop startup codec to Aether's freestanding Go runtime, offline."""
 import argparse
 import hashlib
 import json
@@ -19,10 +19,11 @@ from source import file_identity
 PORT = Path('userland/experiments/go-runtime')
 RUNTIME = ('runtime.go', 'native.go', 'stream.go', 'heap.go', 'bytes.go', 'sched.go')
 PIN = '751fb00e594bb4335a276cdc22fa3f4fe7d6e03ef90f7d14b90ed22fce64f52d'
+STREAM = 'da283f912282d605d3ed58d9e66e91078c96e69c6bdc38cf82e9161dd4be7e63'
 SDK = '76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5'
 
 
-def stage_port(root, work):
+def stage_port(root, work, status=False):
     # Pin the copied build helper before loading any Python from the port.
     files = {PORT / 'fit.py': 'fit.py', Path('kernel/native_elf.zig'): 'native_elf.zig'}
     for name in ('entry.s', 'sys.s', 'admission.zig'):
@@ -39,34 +40,59 @@ def stage_port(root, work):
         (work / name).write_bytes(data)
     if seal.hexdigest() != PIN:
         raise ValueError('unexpected Aether runtime or loader inputs')
+    if status:
+        with source_file(root, PORT / 'sys_aether_amd64.s').open('rb') as src:
+            data = src.read(1024 * 1024 + 1)
+        if hashlib.sha256(data).hexdigest() != STREAM:
+            raise ValueError('unexpected byte-stream assembly')
+        (work / 'sys.s').write_bytes(data)
 
 
-def inspect_image(symbols, code):
-    # Keep the ordinary profile's three operations and fixed stack.
+def inspect_image(symbols, code, status=False):
+    # Check each profile against its own operations and the fixed stack.
     names = set(re.findall(r'^TEXT (\S+)\(SB\)', code, re.M))
     required = {'_aether_start', 'main.main', 'main.exchange',
-                'aether/desktopstart.Request', 'aether/desktopstart.Recognize',
+                'aether/desktopstart.Recognize',
                 'runtime.memequal', 'runtime.write1.abi0', 'runtime.exit.abi0'}
+    if status:
+        required.update({'main.reply', 'runtime.read1.abi0', 'runtime.yield.abi0',
+                         'runtime.Receive', 'runtime.Send', 'runtime.Yield'})
+    else:
+        required.add('aether/desktopstart.Request')
     allowed = required | {'runtime.Write', 'runtime.Exit', 'runtime.panicBounds',
                           'go:textfipsstart', 'go:textfipsend'}
     if not required <= names <= allowed:
         raise ValueError(f'unexpected Go closure: {sorted(names ^ required)}')
     if re.search(r'SYSCALL|SYSENTER|morestack|R12|runtime.grant|runtime.newproc', code):
         raise ValueError('unexpected native runtime dependency')
-    if re.findall(r'\bINT (\S+)', code) != ['$0x81'] * 3 + ['$0x3'] * 2:
+    if re.findall(r'\bINT (\S+)', code) != ['$0x81'] * (5 if status else 3) + ['$0x3'] * 2:
         raise ValueError('unexpected native traps')
     functions = {}
     for block in re.split(r'^TEXT ', code, flags=re.M)[1:]:
         name, _, body = block.partition('(SB)')
         functions[name] = body
+    io_checks = (
+        ('main.exchange', 'CALL runtime.Receive(SB)'),
+        ('main.exchange', 'CALL runtime.Yield(SB)'),
+        ('main.exchange', 'CALL main.reply(SB)'),
+        ('main.reply', 'CALL runtime.Send(SB)'),
+        ('runtime.Receive', 'CALL runtime.read1.abi0(SB)'),
+        ('runtime.Send', 'CALL runtime.write1.abi0(SB)'),
+        ('runtime.Yield', 'CALL runtime.yield.abi0(SB)'),
+        ('runtime.read1.abi0', 'MOVL $0x21000, AX'),
+        ('runtime.write1.abi0', 'MOVL $0x21001, AX'),
+        ('runtime.yield.abi0', 'MOVL $0x1fffe, AX'),
+    ) if status else (
+        ('runtime.write1.abi0', 'MOVL $0x10001, AX'),
+        ('main.exchange', 'CALL aether/desktopstart.Request(SB)'),
+    )
     for caller, instruction in (
+            *io_checks,
             ('_aether_start', 'CMPQ SP, $0x800c000'),
             ('_aether_start', 'MOVL $0x1009e, AX'),
             ('_aether_start', 'CALL main.main(SB)'),
-            ('runtime.write1.abi0', 'MOVL $0x10001, AX'),
             ('runtime.exit.abi0', 'MOVL $0x100e7, AX'),
             ('main.main', 'CALL main.exchange(SB)'),
-            ('main.exchange', 'CALL aether/desktopstart.Request(SB)'),
             ('main.exchange', 'CALL aether/desktopstart.Recognize(SB)')):
         if instruction not in functions[caller]:
             raise ValueError(f'{caller}: missing {instruction}')
@@ -80,8 +106,8 @@ def inspect_image(symbols, code):
     return int(tls[1], 16), int(entry[1], 16)
 
 
-def build(work, out):
-    env = dict(PATH=os.environ['PATH'], HOME=str(work), GOROOT=str(work / 'go'),
+def build(work, out, status=False):
+    env = dict(GOMAXPROCS='1', PATH=os.environ['PATH'], HOME=str(work), GOROOT=str(work / 'go'),
                GOENV='off', GOAMD64='v1', CGO_ENABLED='0', GOTOOLCHAIN='local',
                GOPROXY='off', GOSUMDB='off', GOWORK='off', GOTELEMETRY='off',
                GOCACHE=str(work / 'cache'), ZIG_GLOBAL_CACHE_DIR=str(work / 'zig-global'),
@@ -104,13 +130,17 @@ def build(work, out):
     (host / 'desktopstart').mkdir(parents=True)
     (host / 'runtime').mkdir()
     (host / 'go.mod').write_text('module aether\n\ngo 1.27.2\n')
+    program = Path('tools/maintenance/native_go')
+    if status:
+        program /= 'status'
     for name in ('main.go', 'main_test.go'):
-        shutil.copyfile(source_file(ROOT, 'tools/maintenance/native_go/' + name), host / name)
+        shutil.copyfile(source_file(ROOT, program / name), host / name)
     codec = host / 'desktopstart/request.go'
     shutil.copyfile(source_file(ROOT, 'bin/FvwmPrompt/internal/desktopstart/request.go'), codec)
     shutil.copyfile(work / 'runtime.go', host / 'runtime/runtime.go')
     shutil.copyfile(work / 'host.go.in', host / 'runtime/host.go')
-    if '--- PASS: TestExchange' not in run(go, '-C', 'host', 'test', '-p', '2', '-v', '.'):
+    tests = run(go, '-C', 'host', 'test', '-p', '1', '-v', '.')
+    if '--- PASS: TestExchange' not in tests or (status and '--- PASS: TestRefusedReply' not in tests):
         raise ValueError('missing host exchange result')
 
     # Linux selects the amd64 ELF writer only. All linked runtime code and
@@ -135,7 +165,7 @@ def build(work, out):
 
     def inspect(name):
         return inspect_image(run(go, 'tool', 'nm', '-size', name),
-                             run(go, 'tool', 'objdump', name))
+                             run(go, 'tool', 'objdump', name), status)
 
     tls, entry = inspect('raw')
     bind = runpy.run_path(str(work / 'fit.py'))['bind_tls']
@@ -148,7 +178,9 @@ def build(work, out):
     if 'Go: ordinary file=' not in loader:
         raise ValueError('missing loader result')
     shutil.copyfile(image, out / image.name)
-    return dict(profile='ordinary-desktop-startup', qualified=False, guest='not-run',
+    profile = 'stream-v1-desktop-status' if status else 'ordinary-desktop-startup'
+    return dict(profile=profile, qualified=False, guest='not-run',
+                stream_assembly=STREAM if status else None,
                 sdk=SDK, runtime_inputs=PIN, zig=run('zig', 'version').strip(),
                 entry=hex(entry), tls=hex(tls), host='passed', loader=loader.strip(),
                 codec=file_identity(codec), program=file_identity(host / 'main.go'),
@@ -159,6 +191,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('aether', 'sdk', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
+    parser.add_argument('--status-worker', action='store_true',
+                        help='build the supervised byte-stream v1 status worker')
     args = parser.parse_args()
     try:
         if args.output.resolve().is_relative_to(args.aether.resolve()):
@@ -166,14 +200,14 @@ def main():
         with fresh_output(args.output, ROOT) as out:
             with tempfile.TemporaryDirectory(dir=out.parent) as directory:
                 work = Path(directory).resolve()
-                stage_port(args.aether, work)
+                stage_port(args.aether, work, args.status_worker)
                 with args.sdk.open('rb') as archive:
                     if hashlib.file_digest(archive, 'sha256').hexdigest() != SDK:
                         raise ValueError('unexpected Go SDK archive')
                     archive.seek(0)
                     with tarfile.open(fileobj=archive, mode='r:gz') as sdk:
                         sdk.extractall(work, filter='data')
-                result = build(work, out)
+                result = build(work, out, args.status_worker)
             (out / 'receipt.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     except (OSError, ValueError, tarfile.TarError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'Aether Go: {exc}\n')

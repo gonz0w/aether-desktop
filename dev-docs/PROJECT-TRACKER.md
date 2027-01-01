@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Native Go socket exchange · #52 and Aether #411
+
+Cam prioritizes panel and worker communication. Codex leads
+`codex/52-go-sockets` from #768 with public Aether #684. Check the
+one-shot status request, exact response and acknowledgement with the
+stock socket owner on the host. Require distinct startup validation,
+bounded partial I/O, malformed input checks, both freestanding amd64
+images, repository checks and separate review. Preserve existing
+profiles. No installation, visible desktop or guest. Lead owns private
+temporary host scratch up to 1.5 GiB through compact export and review.
+Stop on drift, unexplained recurrence or two diagnosed corrections.
+
+The [socket exchange](verification/GO-SOCKETS-2027-01-01.md) passed
+with ordinary and shortened transfers on the host. Both development
+images passed the target loader. Queue the matched manager link and
+four-image supervisor check. No native run or desktop qualification.
+
 ### Development panel manager · #52 and Aether #411
 
 Codex leads `codex/52-panel-manager` from #767 against Aether #684.

@@ -521,6 +521,27 @@ class VisibleStageVerification(InstalledFixture):
         self.seal()
         with self.assertRaisesRegex(ValueError, 'unexpected Slate'):
             check()
+        self.paths[name].write_bytes(fragment)
+        self.payload['files'][name] = digest(fragment)
+        self.check_misplaced_notice('usr/local/share/fvwm3/extra.fvwm', '--slate')
+
+    def check_misplaced_notice(self, target, *options):
+        self.add_staged('aether-terminal', 'notices/aether-terminal/COPYING',
+                        target, b'notice\n', '0644')
+        self.seal()
+        args = self.cli() + ['--package-costs', *options]
+        with patch.object(sys, 'argv', args), patch.object(sys, 'stdout', io.StringIO()) as out, \
+                patch.object(sys, 'stderr', io.StringIO()) as err, self.assertRaises(SystemExit):
+            package.main()
+        self.assertEqual(out.getvalue(), '')
+        self.assertIn(target, err.getvalue())
+        self.assertIn('notice destination', err.getvalue())
+
+    def test_notice_outside_license_tree(self):
+        self.check_misplaced_notice('usr/share/licenses-old/COPYING')
+
+    def test_notice_in_program_directory(self):
+        self.check_misplaced_notice('usr/local/bin/COPYING')
 
     STATIC = ' Type: EXEC (Executable file)\n LOAD 0x000000 0x001000\n'
 

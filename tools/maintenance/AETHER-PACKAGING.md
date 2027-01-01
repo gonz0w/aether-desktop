@@ -670,6 +670,12 @@ session launches the terminal twice. A successful report has
 `qualified: false`. This inspection does not qualify a guest, endpoint
 behavior or Zsh.
 
+Both visible layouts require notice inputs under `notices/` and their
+installed copies under `/usr/share/licenses/` with mode `0644`.
+A matching digest alone cannot establish that a notice went to the
+right directory. The check covers placement and file identity. Review
+notice sources and distribution requirements separately.
+
 To inspect static linkage as well, add `--static-linkage` to the command.
 The option works with the v2 selection and with `--slate` for v3. Keep the
 private stage stationary during verification and put a trusted host `readelf`

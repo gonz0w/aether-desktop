@@ -57,6 +57,12 @@ Keep the original build outputs until inspection finishes. This catches
 substituted pages but cannot assess the rendered text. Neither runtime
 subset stages manuals.
 
+Inspect the full stage before stripping or repackaging binaries. Each
+of the 12 Go executables must match its output under `b/bin/FvwmPrompt/`.
+An older executable can have the same Go package and target settings.
+The inspector compares file digests as well as checking those settings.
+Neither runtime subset includes Go programs.
+
 The report includes SHA-256, byte counts, ELF dependencies,
 interpreters and Go build identities. On failure read stderr, correct the
 inputs and repeat with a fresh stage. Do not install an unchecked tree.

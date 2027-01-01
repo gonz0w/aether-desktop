@@ -457,7 +457,7 @@ def shipped_config_hash(name):
 
 
 def package_input(name, kind, build):
-    """Locate the exact copy installed by Meson for data and scripts."""
+    """Locate files that Meson installs unchanged from source or build."""
     leaf = Path(name).name
     configured = {
         'fvwm-perllib': 'bin/fvwm-perllib',
@@ -465,11 +465,12 @@ def package_input(name, kind, build):
         'FvwmTalk': 'modules/FvwmForm/FvwmTalk',
         'Module.pm': 'perllib/Module.pm',
     }
-    if kind == 'manual' or leaf in configured:
+    directories = {'manual': 'doc', 'go': 'bin/FvwmPrompt'}
+    if kind in directories or leaf in configured:
         if build is None:
             raise ValueError(f'{name}: expected a configured build directory')
-        if kind == 'manual':
-            return source_file(build, Path('doc') / leaf)
+        if kind in directories:
+            return source_file(build, Path(directories[kind]) / leaf)
         return source_file(build, configured[leaf])
     if leaf == 'fvwm-menu-desktop-config.fpl':
         return source_file(ROOT, 'bin/fvwm-menu-desktop-config.fpl.in')
@@ -503,7 +504,7 @@ def scan(stage, files, system, cpu, static=False, *, build=None):
             source = name.split('/share/fvwm3/', 1)[1]
             if entry['sha256'] != file_identity(source_file(ROOT, source))['sha256']:
                 raise ValueError(f'{name}: differs from shipped default')
-        if kind in ('perl', 'shell', 'perl-data', 'manual'):
+        if kind in ('perl', 'shell', 'perl-data', 'manual', 'go'):
             source = package_input(name, kind, build)
             if entry['sha256'] != file_identity(source)['sha256']:
                 raise ValueError(f'{name}: differs from {source}')

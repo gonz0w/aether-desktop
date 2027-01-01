@@ -288,6 +288,39 @@ changed or extra staged files fail the read-back before publication.
 This tree is for host verification only. It does not select an OS
 package, make an installation image or authorize execution.
 
+### Stage the four stock programs
+
+Use the [collector output](#collect-the-host-only-stock-payloads) and
+the same Aether #684 sources. Keep the inputs stationary. Choose fresh
+absolute paths `records` and `pkg_root` in a private workspace outside
+the bundle with no symlink ancestors. Check the printed digests against
+the two pins below before staging.
+
+```sh
+python3 -B tools/maintenance/aether_stock_stage.py \
+    --bundle "$stock_out" --output "$records"
+python3 -B "$os_src/pkg-mgr/tools/desktop-development.py" \
+    --manifest "$records/origins.json" \
+    --manifest-sha256 8c2d1587f10aa282c044c5fd5a8d7befdced99c291a19534851d5f1e4d57beb8 \
+    --payload-receipt "$records/payloads.json" \
+    --payload-sha256 57dd193327fab120b0a343796f5b3e14ce4a67350e40d704a274afd5c9f4ce0e \
+    --bundle "$stock_out/payloads" --root "$pkg_root"
+python3 -B tools/maintenance/aether_stock_stage.py \
+    --bundle "$stock_out" --verify-root "$pkg_root"
+```
+
+The local advisory manifest gives each executable its own package.
+All four depend on a shared package containing 122 notices. The
+manager requires the server and panel. The panel requires the adjacent
+worker. These are package dependencies only. Aether checks registered
+owners and dependencies during staging. Desktop regenerates both records
+from the pinned collector receipt and checks every staged path, mode,
+digest and executable header without running the programs.
+
+This private stage supplies neither Origins provenance nor an installed
+image. The #684 installed reader and seed still select different programs.
+Do not substitute these records into an existing installed profile.
+
 ### Exercise the Go session pipes
 
 Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)

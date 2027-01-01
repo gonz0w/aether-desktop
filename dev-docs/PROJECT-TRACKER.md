@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Private stock package stage · #52 and Aether #411
+
+Codex leads `codex/52-stock-stage` from #772. Require the pinned bundle,
+Aether #684 host registration and independent path, mode and byte
+checks, rejection controls, repository checks and separate review.
+Keep temporary host work under 1 GiB through compact export and review.
+Stop on input drift, unexplained recurrence or two diagnosed corrections.
+Exclude deployment, guest runs and changes to installed selections.
+
+The [host stage](../tools/maintenance/AETHER-PACKAGING.md#stage-the-four-stock-programs)
+passed registration, dependency and ownership checks for five local
+packages. Read-back matched 126 leaves including four executables.
+Twelve collector and staging tests passed. Next, Aether needs separate
+stock program selection and seed handling before a native observation.
+The one-shot status exchange still lacks a persistent graphical panel.
+
 ### Separate development payloads · #52 and Aether #411
 
 Codex leads `codex/52-stock-payloads` from #771. Collect only the
@@ -117,7 +133,9 @@ Six fixture checks passed for exact roles, changed pins, altered payloads,
 extra files and output isolation. With the real four reviewed images and
 71 matching notices, the missing-input control stopped at
 `libX11-1.8.12/COPYING` and left no output. A complete read-back
-requires all 51 X.Org notices. No package or guest acceptance is claimed.
+required all 51 X.Org notices. The subsequent read-only check matched
+all 51 (261841 bytes). The #772 bundle matched all 126 digests
+(5818071 bytes). No guest acceptance is claimed.
 
 ### Ordinary installed Xvfb · #52 and Aether #411
 

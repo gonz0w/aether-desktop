@@ -14,8 +14,8 @@ from common import ROOT, fresh_output, source_file
 # and origins manifest belong to a different launch profile.
 NOTICES = 'pkg-mgr/fixtures/desktop-development/installed.json'
 NOTICE_PIN = 'b632962ee5fadda8a0ed811641e98185a0837c99f53fbf1aba569487cf36cda7'
-STOCK = 'dev-docs/verification/ORDINARY-XVFB-2027-01-01.json'
-STOCK_PIN = '3163ce223e14786469aa47afc903dfcaedc8e739cc478885954ff2311a307078'
+STOCK = 'dev-docs/verification/CORRECTED-XVFB-2027-01-01.json'
+STOCK_PIN = '40c5f83d7c919962b5e07f22c83e7a17198e2b735f1304bb567eddadb5231a77'
 
 
 def notice_inputs(args):

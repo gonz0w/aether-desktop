@@ -71,13 +71,15 @@ class DesktopLayoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'symlink'):
             self.stage()
 
-    def server(self, *, display=False, modified=False, mismatch=False, drift=False):
+    def server(self, *, display=False, modified=False, mismatch=False, drift=False, checks=None):
         server = self.root / 'Xvfb.elf'
         server.write_bytes(b'visible' if modified else b'ordinary')
         expected = identity(b'ordinary')
         record = dict(display_service=display, five_worker_server=False,
                       launch_abi='aether-installed-af-unix-v1', compile_failures=[],
                       runtime=dict(profile='desktop-runtime-v1'), outputs={'Xvfb.elf': expected})
+        record['checks'] = ([dict(command=['ld.lld', '--wrap=sysconf'], status=0)]
+                            if checks is None else checks)
         receipt = self.root / 'server.json'
         receipt.write_text(json.dumps(record))
         digest = identity(receipt.read_bytes())['sha256']
@@ -94,6 +96,12 @@ class DesktopLayoutTests(unittest.TestCase):
     def test_ordinary_server(self):
         self.assertEqual(self.server(), identity(b'ordinary')['sha256'])
         self.assertEqual((self.work / 'Xvfb').read_bytes(), b'ordinary')
+
+    def test_missing_installed_listener_support(self):
+        for checks in ([], [dict(command=['ld.lld'], status=0)],
+                       [dict(command=['ld.lld', '--wrap=sysconf'], status=1)]):
+            with self.subTest(checks=checks), self.assertRaisesRegex(ValueError, 'descriptor limit'):
+                self.server(checks=checks)
 
     def test_display_service_requires_seat(self):
         with self.assertRaisesRegex(ValueError, 'ordinary installed'):

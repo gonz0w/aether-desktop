@@ -18,8 +18,8 @@ PAIR = 'dev-docs/verification/GO-SOCKETS-2027-01-01.json'
 MANAGER = '/usr/local/bin/fvwm3'
 LINK = 'dev-docs/verification/PANEL-MANAGER-2027-01-01.json'
 # The installed display producer needs seat mappings absent from --stock-pair.
-SERVER_RECEIPT = '2c8e4dbe2f5a9fe2650ec18a2795b2ec49f18da45d29fd712f2cef4bc6880ca3'
-SERVER = dict(bytes=1358576, sha256='c10b48ffd6130c7822caae13abbbf9661519e48985a0682b7a05802b5961fb9f')
+SERVER_RECEIPT = '4949acb622e550182dae920718b8485c3315d86da85106d5870d72f27138764b'
+SERVER = dict(bytes=1359520, sha256='f0a82fb4b0e5ab085307323873caaef1f626c10baa1e63b26e15a3b6452c8542')
 
 
 def stage_image(source, dest, expected):
@@ -59,6 +59,11 @@ def stage_server(server, receipt, work, images):
             record['runtime']['profile'] != 'desktop-runtime-v1' or
             record['compile_failures'] != [] or record['outputs']['Xvfb.elf'] != SERVER):
         raise ValueError('expected ordinary installed Xvfb')
+    # Xtrans checks _SC_OPEN_MAX before it binds the installed listener.
+    checks = record['checks']
+    if (any(step['status'] != 0 for step in checks) or
+            sum('--wrap=sysconf' in step['command'] for step in checks) != 1):
+        raise ValueError('expected verified Xvfb descriptor limit wrapper')
     reviewed = json.loads(source_file(ROOT, LINK).read_bytes())['desktop_loader']['images']
     if images != reviewed:
         raise ValueError('unexpected Desktop images for stock supervisor')

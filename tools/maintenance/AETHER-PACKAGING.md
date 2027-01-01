@@ -227,10 +227,11 @@ page counts. It does not execute or install the files. See the
 Use the reviewed manager from [#770](https://github.com/gonz0w/aether-desktop/pull/770)
 and the matching socket files from [#769](https://github.com/gonz0w/aether-desktop/pull/769).
 Set `xserver` to the ordinary installed `Xvfb.elf` and `server_receipt`
-to its original server build JSON. The display-service build requires
+to the [reviewed #449 build receipt](../../dev-docs/verification/CORRECTED-XVFB-2027-01-01.md).
+Use the matching corrected binary. The display-service build requires
 seat mappings that this profile lacks. Use stationary absolute paths.
 Run from the Desktop root with a fresh private scratch directory and
-the [Aether #684 host tools](https://github.com/gonz0w/Aether/blob/af22cf6c8b37b1a0ac94a6b89b4a2cc296cd8805/docs/NATIVE-DESKTOP.md#native-stock-launch-development-profile).
+the [Aether #701 host tools](https://github.com/gonz0w/Aether/blob/1a23f90b63b49ec8d759ce1f5eeb001eb8c5f58c/docs/NATIVE-DESKTOP.md#native-stock-launch-development-profile).
 
 ```sh
 set -e
@@ -254,14 +255,14 @@ check_layout --owner-measurement "$scratch/owner.json"
 
 The final comparison requires matching role hashes, byte counts and
 successful supervisor size and stack checks. Keep both command exit
-statuses and the [host result](../../dev-docs/verification/ORDINARY-XVFB-2027-01-01.md).
+statuses and the [host result](../../dev-docs/verification/CORRECTED-XVFB-2027-01-01.md).
 These checks neither install the files nor execute the target programs.
 
 ### Collect the host-only stock payloads
 
 Start with the [four-image check](#check-the-ordinary-four-image-supervisor).
 Keep the same stationary manager, pair, server and original server
-receipt. Use the public Aether #684 checkout. Set `licenses` to the
+receipt. Use the public Aether #701 checkout. Set `licenses` to the
 matching client overlay's `sysroot/usr/share/licenses` directory.
 Set `x_notices` to the reviewed X.Org notice tree with versioned
 subdirectories such as `libX11-1.8.12/COPYING`. Use `COPYRIGHT.musl`
@@ -291,7 +292,7 @@ package, make an installation image or authorize execution.
 ### Stage the four stock programs
 
 Use the [collector output](#collect-the-host-only-stock-payloads) and
-the same Aether #684 sources. Keep the inputs stationary. Choose fresh
+the same Aether #701 sources. Keep the inputs stationary. Choose fresh
 absolute paths `records` and `pkg_root` in a private workspace outside
 the bundle with no symlink ancestors. Check the printed digests against
 the two pins below before staging.
@@ -303,7 +304,7 @@ python3 -B "$os_src/pkg-mgr/tools/desktop-development.py" \
     --manifest "$records/origins.json" \
     --manifest-sha256 8c2d1587f10aa282c044c5fd5a8d7befdced99c291a19534851d5f1e4d57beb8 \
     --payload-receipt "$records/payloads.json" \
-    --payload-sha256 57dd193327fab120b0a343796f5b3e14ce4a67350e40d704a274afd5c9f4ce0e \
+    --payload-sha256 1cba5f5fc23054fd0f4d5bb1786990b3ae8af2c9b52c283481e4ef83d3280cdb \
     --bundle "$stock_out/payloads" --root "$pkg_root"
 python3 -B tools/maintenance/aether_stock_stage.py \
     --bundle "$stock_out" --verify-root "$pkg_root"
@@ -318,7 +319,7 @@ from the pinned collector receipt and checks every staged path, mode,
 digest and executable header without running the programs.
 
 This private stage supplies neither Origins provenance nor an installed
-image. The #684 installed reader and seed still select different programs.
+image. The #701 stock reader and seed still pin the previous server.
 Do not substitute these records into an existing installed profile.
 
 ### Exercise the Go session pipes

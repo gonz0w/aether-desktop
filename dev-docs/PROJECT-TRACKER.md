@@ -102,6 +102,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Corrected stock Xvfb · #52 and Aether #411
+
+Codex leads `codex/52-corrected-xvfb` from #776. Reproduce the public
+Aether #449 server from pinned inputs. Require matching binary and
+descriptor hashes, listener and four-image controls, notice and package
+read-back, rejection of stale inputs and independent review. Host only.
+Keep existing installed selections and the consumed pair unchanged.
+
+The [corrected server](verification/CORRECTED-XVFB-2027-01-01.md)
+passed the host checks. Aether owns the new development snapshot and
+payload pins. Native X11 setup and the panel and worker exchange
+still need a fresh approved pair.
+
 ### Stock installation and cold boot · #52 and Aether #411
 
 Codex leads `codex/52-stock-observation` from #775. Cam approved

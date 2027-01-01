@@ -119,6 +119,29 @@ and Desktop source pin unchanged until their owners select a replacement.
 The plan does not test execution, qualify an installed session, or select
 the OS grants and external display, fonts and terminal needed to run it.
 
+### Stage stock Slate configuration and artwork
+
+Save the exact `slate-plan` output, including the final newline, and
+review its paths and hashes. Set `plan_sha256` to the SHA-256 of that
+file and `data_out` to a fresh output directory name.
+
+```sh
+python3 -B tools/maintenance/aether_package.py stage-slate-data \
+    --plan-sha256 "$plan_sha256" --output "$data_out"
+```
+
+Use `$data_out/stage/usr/local/share/fvwm3` for the package data.
+It contains `ConfigFvwmDefaults`, the two stock configuration files,
+the palette definitions, logo and eight wallpapers. Directories below
+the private output root use 0755 and the data files use 0644.
+The command checks the current plan and the copied bytes before
+publishing the stage. It prints the same JSON it saves to
+`$data_out/receipt.json`. Keep that receipt outside the package tree.
+
+The stage supplies data only. The manager, modules, Go worker,
+notices and installed launch selection still require integration
+with [Aether #246](https://github.com/gonz0w/Aether/issues/246).
+
 ## Compare an Aether development stage
 
 For the installed desktop work in [Aether #246](https://github.com/gonz0w/Aether/issues/246),

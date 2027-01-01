@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Offline desktop inventory and stage rejection cases."""
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -38,6 +39,51 @@ class InventoryTests(unittest.TestCase):
                 self.assertEqual(path, '/usr/local/share/fvwm3/' + data['source'])
                 self.assertEqual(data, dict(entry, source=data['source'],
                                             **package.file_identity(source)))
+
+    def test_stock_data_stage(self):
+        plan = package.slate_plan()
+        pin = hashlib.sha256(package.render(plan).encode()).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'data'
+            args = ['inventory', 'stage-slate-data', '--output', str(out),
+                    '--plan-sha256', pin]
+            with patch.object(sys, 'argv', args), patch.object(
+                    sys, 'stdout', io.StringIO()) as output:
+                package.main()
+            receipt = json.loads(output.getvalue())
+            self.assertEqual(json.loads((out / 'receipt.json').read_bytes()), receipt)
+            self.assertEqual(receipt['plan_sha256'], pin)
+            self.assertFalse(receipt['qualified'])
+            stage = out / 'stage'
+            files = {'/' + str(p.relative_to(stage)): p for p in stage.rglob('*')
+                     if p.is_file()}
+            self.assertEqual(len(files), 13)
+            for directory in [stage, *stage.rglob('*')]:
+                if directory.is_dir():
+                    self.assertEqual(directory.stat().st_mode & 0o7777, 0o755)
+            self.assertEqual(receipt['files'], {
+                n: e for n, e in plan['files'].items() if 'source' in e})
+            self.assertEqual(files.keys(), receipt['files'].keys())
+            for name, path in files.items():
+                source = package.ROOT / plan['files'][name]['source']
+                self.assertEqual(path.read_bytes(), source.read_bytes())
+                self.assertEqual(path.stat().st_mode & 0o7777, 0o644)
+            with self.assertRaisesRegex(ValueError, 'already exists'):
+                package.stage_slate_data(out, pin)
+
+    def test_stock_data_rejects_drift_without_publishing(self):
+        plan = package.slate_plan()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'data'
+            with self.assertRaisesRegex(ValueError, 'plan'):
+                package.stage_slate_data(out, '0' * 64)
+            self.assertFalse(out.exists())
+            plan['files']['/usr/local/share/fvwm3/ConfigFvwmDefaults']['sha256'] = '0' * 64
+            pin = hashlib.sha256(package.render(plan).encode()).hexdigest()
+            with patch.object(package, 'slate_plan', return_value=plan), self.assertRaisesRegex(
+                    ValueError, 'changed'):
+                package.stage_slate_data(out, pin)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
 
     def test_slate_stock_startup(self):
         slate = package.slate_plan()

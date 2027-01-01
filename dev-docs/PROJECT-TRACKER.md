@@ -102,6 +102,36 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Installed desktop first · #52 and Aether #246
+
+Cam prioritized the complete installed desktop. On #758 the pinned
+8e58516 process build linked fvwm3, FvwmMFL, FvwmBacker, FvwmButtons
+and FvwmEvent. Checking the new modules first assumed the manager and
+MFL IPC marker, then a socket close in FvwmEvent. After two corrections
+the direct write reference in FvwmEvent failed. The source uses a transfer
+helper. No stage published. Preserve `codex/52-stock-modules` locally.
+Resume only after a new scoped investigation of the linked write path
+and a renewed build budget. The lead owns that handoff.
+
+Codex leads independent `codex/52-stock-data` from #758. Produce the
+thirteen stock configuration and artwork files for packaging. Require
+a pinned Slate plan, exact content and modes, refusal of existing output
+and input drift, local checks and separate review. Keep executable
+builds, the registered selection, OS grants and guest launch separate.
+Use temporary host fixtures below 2 MiB per case until exit. Keep
+compact results here. Stop on unexplained failure.
+
+Both new tests failed before implementation. All 30 package tests
+passed. With umask 077 the [staging command](../tools/maintenance/AETHER-PACKAGING.md#stage-stock-slate-configuration-and-artwork)
+produced 13 files totaling 155,487 bytes. Independently matched every
+source, destination, mode and hash, and compared stdout with the saved
+receipt. The #758 Slate plan digest was
+`b31e73554b0cba153d74366b221d5aa0027473dcff6810fb5ae3ff669ae07c5d`.
+The receipt digest was
+`a1c5f586e56c6e34ab038c63917ceb750207e5b859228265211b5c733f5f10fa`.
+The C module handoff, Go panel and worker, installed launch and
+graphical session remain open.
+
 ### Incremental package costs · #226 and #52
 
 Codex leads `codex/226-increment-breakdown` from #757 for #226 and #52. Show

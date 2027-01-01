@@ -48,6 +48,11 @@ def run(binary):
                     str(root).encode(), b'<ROOT>').decode('utf-8', 'surrogateescape').replace(
                     '(integer number expected)', '(number expected)')
             expected = dict(case)
+            # The captured Perl CLI predates the explicit icon options in #263.
+            if args in (['--i'], ['--icon']):
+                expected['stderr'] = expected['stderr'].replace(
+                    'icon-file, icon-title', 'icon-file, icon-scale, icon-size, '
+                    'icon-theme, icon-title', 1)
             # Only directory st_size is filesystem-specific. Preserve the
             # frozen layout while checking its value against independent stat.
             if args in (['--item=%n:%s:%t:%T'], ['--item=%8n:%-8s']):

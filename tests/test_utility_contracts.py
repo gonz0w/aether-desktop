@@ -66,10 +66,6 @@ def observe(xlock_binary=None, xlock_version=None, directory_binary=None, direct
                 if label.endswith('-version'):
                     assert result.stdout == (directory_version + '\n').encode()
                     result.stdout = b'fixture-version\n'
-                elif label.endswith('-help'):
-                    result.stdout = result.stdout.replace(
-                        b'A utility that builds directory listing for fvwm.',
-                        b'A perl script that builds directory listing for fvwm.', 1)
             observations[label] = {'status': result.returncode,
                                    'stdout': normalize(result.stdout), 'stderr': normalize(result.stderr)}
             return result
@@ -121,5 +117,18 @@ if __name__ == '__main__':
     selected = {key: value for key, value in expected.items() if
                 key.startswith(('fvwm-menu-xlock', 'xlock-') if args.xlock else
                                ('fvwm-menu-directory', 'directory-'))}
+    if args.directory:
+        # Require the native wording and #263 additions without rewriting the
+        # original Perl fixture or filtering any lines out of actual output.
+        help_entry = selected['fvwm-menu-directory-help']
+        help_entry['stdout'] = help_entry['stdout'].replace(
+            'A perl script that builds directory listing for fvwm.',
+            'A utility that builds directory listing for fvwm.', 1).replace(
+            '\t--wm-icons',
+            '\t--icon-theme=NAME  resolve named icons in an isolated worker\n'
+            '\t--icon-size=NUM    nominal icon size (1..4096), default 24\n'
+            '\t--icon-scale=NUM   scale (1..4 in quarter steps), default 1\n'
+            '\t--mini-icon-dir=DIR private resolved-icon cache\n'
+            '\t--wm-icons', 1)
     assert observed == selected, [key for key in observed if observed[key] != selected.get(key)]
     print(json.dumps({'utility_contracts': len(observed), 'status': 'passed'}))

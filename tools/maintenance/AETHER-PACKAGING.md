@@ -257,6 +257,37 @@ successful supervisor size and stack checks. Keep both command exit
 statuses and the [host result](../../dev-docs/verification/ORDINARY-XVFB-2027-01-01.md).
 These checks neither install the files nor execute the target programs.
 
+### Collect the host-only stock payloads
+
+Start with the [four-image check](#check-the-ordinary-four-image-supervisor).
+Keep the same stationary manager, pair, server and original server
+receipt. Use the public Aether #684 checkout. Set `licenses` to the
+matching client overlay's `sysroot/usr/share/licenses` directory.
+Set `x_notices` to the reviewed X.Org notice tree with versioned
+subdirectories such as `libX11-1.8.12/COPYING`. Use `COPYRIGHT.musl`
+from the SDK and `go/LICENSE` from the pinned Go archive.
+Choose an absent output directory outside the input trees.
+
+```sh
+python3 -B tools/maintenance/aether_stock_payloads.py \
+    --aether "$os_src" --manager "$manager_out" --pair "$pair_out" \
+    --xserver "$xserver" --server-receipt "$server_receipt" \
+    --licenses "$licenses" --x-notices "$x_notices" \
+    --musl-notice "$musl_notice" --go-notice "$go_notice" \
+    --output "$stock_out"
+```
+
+The collector uses the reviewed ordinary server selection for all
+four programs. It takes only notice hashes from Aether's pinned
+`installed.json`. Both Go programs share `notices/go-desktop/LICENSE.go`
+and the Desktop license in `notices/fvwm/aether-desktop/COPYING`.
+The output contains `receipt.json` and a `payloads` tree. Its
+`installed` directory holds the four non-executable host inputs by
+basename. Its `notices` directory holds 122 verified files. Missing,
+changed or extra staged files fail the read-back before publication.
+This tree is for host verification only. It does not select an OS
+package, make an installation image or authorize execution.
+
 ### Exercise the Go session pipes
 
 Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)

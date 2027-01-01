@@ -186,6 +186,39 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     package.scan(Path(dest), {name: files[name]}, 'linux', 'x86_64')
 
+    def test_staged_manual_identity(self):
+        files = {k: v for k, v in self.plan['files'].items()
+                 if v['kind'] == 'manual'}
+        self.assertEqual(len(files), 34)
+        self.assertTrue(files.keys().isdisjoint(package.runtime_files(self.plan)))
+        stage = self.root / 'manuals'
+        doc = self.root / 'doc'
+        doc.mkdir()
+        for name in files:
+            output = doc / Path(name).name
+            output.write_text(name)
+            page = stage / name[1:]
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_bytes(output.read_bytes())
+            page.chmod(0o644)
+
+        def scan():
+            return package.scan(stage, files, 'linux', 'x86_64', build=self.root)
+
+        self.assertEqual(scan().keys(), files.keys())
+        output = doc / 'fvwm3commands.1'
+        page = stage / 'usr/local/share/man/man1/fvwm3commands.1'
+        page.write_bytes((doc / 'FvwmAnimate.1').read_bytes())
+        with self.assertRaisesRegex(ValueError, 'differs from'):
+            scan()
+        page.write_bytes(output.read_bytes())
+        output.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing source'):
+            scan()
+        output.symlink_to(page)
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            scan()
+
     def test_compatibility_file_drift(self):
         configured = {
             'fvwm-perllib': ('bin/fvwm-perllib', b'#!/usr/bin/perl'),

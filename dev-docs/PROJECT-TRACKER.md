@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Staged manual identity · #52
+
+Codex leads `codex/52-manual-identity` from #747. Compare all staged
+section 1 manuals with this build's direct and split page outputs.
+Require substitution and missing output controls, unchanged runtime
+subsets, repository checks and separate review. Queue live staging at
+the shared package checkpoint. Exclude manual content edits, rendering
+and installed qualification. Lead-owned temporary host fixtures stay
+below 2 MiB through test exit.
+
+The #747 inspector accepted a different manual in place of a split
+page. The [package check](../tools/maintenance/AETHER-PACKAGING.md)
+now compares all 34 files to Meson's `doc/` outputs. All 27 package
+and 38 stage tests passed, including substitution, missing output and
+symlink controls. Repository checks passed. Fresh staging remains queued.
+
 ### Compatibility file identity · #52
 
 Codex leads `codex/52-compatibility-files` from #746. Verify the three

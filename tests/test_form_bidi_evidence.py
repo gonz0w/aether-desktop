@@ -3,6 +3,7 @@
 # it under the terms of the GNU General Public License, version 2 or later.
 """Check Form receipts and shared text evidence without starting X."""
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -64,14 +65,42 @@ class FormEvidence(unittest.TestCase):
         limit.start()
         self.addCleanup(limit.stop)
 
-    def run_module(self, code=0, change=False):
+    def run_module(self, code=0, change=False, alter=None):
         def exercise(args, out, evidence):
             evidence["module_exit"] = code
             if change:
                 args.module.write_text("replacement")
+            for name in ("rtl-left", "mixed-left", "field-home", "field-scrolled",
+                         "long-scrolled"):
+                path = out / (name + ".png")
+                evidence["captures"].append(dict(name=path.name,
+                    sha256=driver.capture(path, [[0xffffff]])))
+            if alter:
+                alter(path, evidence["captures"])
 
         with patch.object(driver, "exercise", exercise):
             driver.run(self.args)
+
+    def test_failed_capture_checks_preserve_receipts(self):
+        def link(path, rows):
+            path.unlink()
+            path.symlink_to(path.with_name("field-home.png"))
+
+        changes = (lambda path, rows: path.unlink(),
+                   lambda path, rows: path.write_bytes(b"changed"),
+                   lambda path, rows: path.write_bytes(b""),
+                   lambda path, rows: os.link(path, path.with_name("copy.png")),
+                   lambda path, rows: rows.pop(),
+                   lambda path, rows: rows.append(rows[0]), link)
+        for alter in changes:
+            with self.subTest(alter=alter), self.assertRaises((OSError, ValueError)):
+                self.run_module(alter=alter)
+        receipts = list(self.args.artifacts_parent.glob("run-*/evidence.json"))
+        self.assertEqual(len(receipts), len(changes))
+        for path in receipts:
+            result = json.loads(path.read_text())
+            self.assertEqual(result["status"], "failed")
+            self.assertIn("error", result)
 
     def test_failed_attempt_survives_next_run(self):
         with self.assertRaisesRegex(RuntimeError, "exit cleanly"):

@@ -95,11 +95,38 @@ class ScriptEvidence(unittest.TestCase):
                 driver.run(self.args)
         self.assertEqual(self.receipt()["status"], "failed")
 
+    def test_shaped_run_requires_mixed_captures(self):
+        def incomplete(args, out, evidence):
+            evidence["unexpected_x_errors"] = []
+            self.captures(out, evidence, False)
+
+        with patch.object(driver, "exercise", incomplete), self.assertRaisesRegex(
+                ValueError, "capture set"):
+            driver.run(self.args)
+        self.assertEqual(self.receipt()["status"], "failed")
+
+    def captures(self, out, evidence, shaped):
+        names = ["selection-bcd", "long-home", "long-scrolled"]
+        if shaped:
+            names.extend(["rtl-left", "mixed-65361", "mixed-65363"])
+        for name in names:
+            path = out / (name + ".png")
+            evidence["captures"].append(dict(name=path.name,
+                sha256=driver.capture(path, [[0xffffff]])))
+
+    def test_completed_legacy_run(self):
+        self.args.shaping = False
+        self.check_completed_run()
+
     def test_completed_run(self):
+        self.check_completed_run()
+
+    def check_completed_run(self):
         def complete(args, out, evidence):
             self.assertEqual(json.loads((out / "evidence.json").read_text())["status"],
                              "failed")
             evidence["unexpected_x_errors"] = []
+            self.captures(out, evidence, args.shaping)
 
         with patch.object(driver, "exercise", complete):
             driver.run(self.args)

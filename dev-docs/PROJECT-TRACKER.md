@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Offline Go status worker · #52 and Aether #411
+
+Cam authorized one isolated offline boot. Codex leads
+`codex/52-go-boot` from #764 with public Aether 3b8e4548 and the
+[reviewed supervisor](verification/GO-SUPERVISOR-2027-01-01.md).
+Require verified inputs, media read-back, independent review, shared Mac
+handoff, AC, quiet preflight and one diskless 30-second io_smoke with
+one CPU, 256 MiB and no NIC. Require supervisor 100, two reclaims,
+one ordered IO pass, no panic, unchanged inputs and confirmed teardown.
+Stop on drift or unexpected results. No retries, new grants, OS edits
+or installation. Lead owns private temporary output up to 2 GiB through
+review and compact export. Limit build corrections to two diagnosed fixes.
+
+The [offline run](verification/GO-BOOT-2027-01-01.md) passed on
+emulated Aether. The exact request exited 0 and the suffixed request
+exited 65. The supervisor returned 100 after two reclaims. The kernel
+reported IO pass and the VM was reaped. The one authorization is spent.
+Continue #411 with installed descriptor and child-process support for
+the panel and file access for application discovery. Keep the full pair
+and installed boot with #246 open.
+
 ### Supervised Go worker handoff · #52 and Aether #411
 
 Cam prioritized native Go for installed startup. Codex leads
@@ -114,7 +135,7 @@ Lead owns private temporary builds up to 1.5 GiB until export and
 review. Stop on drift, unexplained recurrence or two diagnosed corrections.
 
 The [handoff](verification/GO-SUPERVISOR-2027-01-01.md) passed the host
-model and target layout checks. Queue native execution with Aether #411.
+model and target layout checks. The offline result above covers this exact pair.
 Keep installed process support and the complete desktop with #246 open.
 
 ### Native Go status worker · #52 and Aether #411
@@ -129,8 +150,8 @@ through review and compact export. Stop on drift, unexplained recurrence
 or two diagnosed corrections.
 
 The [status worker](verification/GO-STREAM-2027-01-01.md) passed host
-I/O, stock reply comparison and target image admission. Queue actual
-stream execution and installed process integration under #411 and #246.
+I/O, stock reply comparison and target image admission. The offline run above
+covers supervised streams. Installed process integration remains open.
 Keep apps, timers, module pipes and child lifetime open.
 
 ### Native Go runtime linkage · #52 and Aether #411

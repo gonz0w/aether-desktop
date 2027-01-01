@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Full Linux package checkpoint · #52
+
+Codex leads `codex/52-full-stage-checkpoint` on #749. Exercise #747
+through #749 in a fresh offline Linux build. Require two identical
+134-file inspections, the runtime install tag, changed file controls,
+repository checks and separate review. Keep installed Aether and
+release qualification separate. The lead owns desktop52-full for
+30 minutes, two CPUs, 3 GiB RAM and 4 GiB tmpfs in /tmp/work. Export
+up to 4 MiB of compact evidence before retirement. Stop on input
+drift or repeated unexplained failure. Allow two diagnosed corrections.
+
+The [Linux inventory](verification/LINUX-PACKAGE-2027-01-01.md)
+matched all 134 full and 16 runtime files. Both full inspections were
+identical. Nine changes were rejected and both restored copies matched.
+This clears the #747–749 Linux staging queue below. Keep native
+packaging, recovery, installed session and release acceptance open.
+
 ### Full package Go identity · #52
 
 Codex leads `codex/52-go-package-identity` from #748. Verify all 12

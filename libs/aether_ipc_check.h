@@ -1,6 +1,10 @@
 #ifndef FVWM_AETHER_IPC_CHECK_H
 #define FVWM_AETHER_IPC_CHECK_H
 
+#if defined(AETHER_PANEL_MANAGER) && !defined(AETHER_DESKTOP_IPC)
+#error "The development panel manager requires the desktop process client"
+#endif
+
 /* The supervisor can observe exit status without collecting stderr.
  * Keep ordinary and packaged manager exits unchanged outside the probe. */
 static inline int fvwm_startup_failure_status(int stage)
@@ -29,6 +33,12 @@ void aether_ipc_mark(unsigned char mark);
 #define AETHER_IPC_INHERITED "inherited-444"
 #define AETHER_IPC_MODULE_DIR "/usr/local/libexec/fvwm3/1.1.6"
 #define AETHER_IPC_MODULE AETHER_IPC_MODULE_DIR "/FvwmMFL"
+#ifdef AETHER_PANEL_MANAGER
+#define AETHER_START_NAME "FvwmDesktop"
+#else
+#define AETHER_START_NAME "FvwmMFL"
+#endif
+#define AETHER_START_MODULE AETHER_IPC_MODULE_DIR "/" AETHER_START_NAME
 #define AETHER_IPC_SERVICE "/tmp/f"
 #define AETHER_IPC_REQUEST \
 	"{\"version\":1,\"id\":\"joint-439\",\"method\":\"barrier\"}\n"
@@ -41,9 +51,9 @@ void aether_ipc_mark(unsigned char mark);
 static inline int aether_ipc_module_selected(
 	const char *path, const char *name)
 {
-	return !strcmp(name, AETHER_IPC_MODULE) ||
+	return !strcmp(name, AETHER_START_MODULE) ||
 		(path && !strcmp(path, AETHER_IPC_MODULE_DIR) &&
-		 !strcmp(name, "FvwmMFL"));
+		 !strcmp(name, AETHER_START_NAME));
 }
 
 /* The installed Owner binds a single endpoint to the committed module.

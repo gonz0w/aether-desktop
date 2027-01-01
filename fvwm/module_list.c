@@ -186,13 +186,18 @@ static fmodule *do_execute_module(
 #ifdef AETHER_DESKTOP_IPC
 	if (aether_ipc_module_selected(ModulePath, cptr))
 	{
-		arg1 = fxstrdup(AETHER_IPC_MODULE);
+		arg1 = fxstrdup(AETHER_START_MODULE);
 	}
 	else
 #endif
 	{
+#ifdef AETHER_PANEL_MANAGER
+		/* This development Owner grants no application path lookup. */
+		goto err_exit;
+#else
 		arg1 = searchPath(
 			ModulePath, cptr, EXECUTABLE_EXTENSION, X_OK);
+#endif
 	}
 	if (arg1 == NULL)
 	{

@@ -1307,7 +1307,9 @@ static void SetRCDefaults(void)
 		{ "ImagePath "FVWM_DATADIR"/default-config/wallpapers", "", "" },
 		{ "SetEnv FVWM_DATADIR "FVWM_DATADIR"", "", "" },
 		{ "SetEnv FVWM_IS_FVWM3 1", "", "" },
+#ifndef AETHER_PANEL_MANAGER
 		{ "Module FvwmMFL", "", "" },
+#endif
 		/* The below is historical -- before we had a default
 		 * configuration which defines these and more.
 		 */

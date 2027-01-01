@@ -67,7 +67,7 @@ def extract_runtime(archive, support, notice):
         raise ValueError('missing compiler-rt inputs')
 
 
-def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False, pinned_restart=False):
+def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_diagnostics=False, slate=False, personal=False, pinned_restart=False, panel_manager=False):
     support = work / 'support'
     stage = sdk / 'stage'
     # SDK first even on a case-insensitive host where the source directory
@@ -85,6 +85,8 @@ def cross_file(work, tools, sdk, runtime, clients, run, extra=(), *, startup_dia
     if extra:
         flags += ['-DAETHER_DESKTOP_IPC',
                   '-I' + str(support / 'process' / process.SERVICE)]
+        if panel_manager:
+            flags.append('-DAETHER_PANEL_MANAGER')
         if slate:
             fragment = visible_decorations()
             header = support / 'process/aether_slate.h'
@@ -160,7 +162,10 @@ debug = false
 
 def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
           startup_diagnostics=False, slate=False, personal=False, pinned_restart=False,
-          stock=False):
+          stock=False, panel_manager=False):
+    if panel_manager and (not process_sources or stock or slate or personal or
+                          pinned_restart or startup_diagnostics):
+        raise ValueError('--panel-manager requires only the development process profile')
     if stock and (not process_sources or slate or personal or pinned_restart
                   or startup_diagnostics):
         raise ValueError('--stock requires --process-sources without visible or diagnostic options')
@@ -196,11 +201,13 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                               text=True).stdout
 
     process_options = {'pinned_restart': True} if pinned_restart else {}
+    if panel_manager:
+        process_options['panel_manager'] = True
     extra = (process.compile_client(process_sources, support, sdk, tools, run,
                                     **process_options) if process_sources else [])
     cross = cross_file(work, tools, sdk, runtime, sysroot, run, extra,
                        startup_diagnostics=startup_diagnostics, slate=slate, personal=personal,
-                       pinned_restart=pinned_restart)
+                       pinned_restart=pinned_restart, panel_manager=panel_manager)
     options = ['prefix', 'libexecdir', 'wrap_mode', 'auto_features', 'png',
                'freetype', 'xrender', 'xfixes', 'xcursor']
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
@@ -208,6 +215,8 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
          '-Dmandoc=false', '-Dhtmldoc=false', '-Dimage-gzip=/usr/bin/gzip'])
     package = slate_plan() if stock else plan()
     targets = stock_targets(package) if stock else TARGETS
+    if panel_manager:
+        targets = {'fvwm3': TARGETS['fvwm3']}
     run(['ninja', '-C', work, '-j2', *targets])
     files = {}
     destinations = package['files'] if stock else package['headless_probe']
@@ -264,6 +273,8 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
         dest.chmod(int(mode, 8))
         files[path] = dict(mode=mode, **file_identity(dest))
     selection = {}
+    if panel_manager:
+        selection = dict(panel_manager=True, qualified=False)
     if stock:
         data = copy_slate_data(package, out)
         for path, entry in data.items():
@@ -273,8 +284,8 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
         selection = dict(stock_c_and_data=True, qualified=False, pending_go=pending,
                          plan_sha256=hashlib.sha256(render(package).encode()).hexdigest())
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
-            **({'process_client': process.RESTART_CLIENT, 'restart_transport': process.RESTART}
-               if pinned_restart else {'process_client': process.CLIENT} if process_sources else {}),
+            **({'process_client': process.client_pin(**process_options)} if process_sources else {}),
+            **({'restart_transport': process.RESTART} if pinned_restart else {}),
             **selection,
             **({'personal_config': '/home/fvwm/config'} if personal else {}),
             **({'slate_sha256': visible_decorations()['sha256'],
@@ -293,6 +304,8 @@ def main():
         parser.add_argument('--' + option, required=True, type=Path)
     parser.add_argument('--process-sources', type=Path,
                         help='opt in to the pinned Aether desktop process client')
+    parser.add_argument('--panel-manager', action='store_true',
+                        help='build only the development manager for the Aether stock pair')
     parser.add_argument('--stock', action='store_true',
                         help='stage stock Slate C programs and data without Go helpers')
     parser.add_argument('--personal-config', action='store_true',
@@ -303,6 +316,9 @@ def main():
     parser.add_argument('--pinned-restart', action='store_true',
                         help='build the separate one-shot same-PID Restart diagnostic')
     args = parser.parse_args()
+    if args.panel_manager and (not args.process_sources or args.stock or args.slate or
+                               args.personal_config or args.pinned_restart or args.startup_diagnostics):
+        parser.error('--panel-manager requires only the development process profile')
     if args.pinned_restart and not (args.slate and args.process_sources):
         parser.error('--pinned-restart requires --slate and --process-sources')
     if args.personal_config and not args.slate:
@@ -316,6 +332,8 @@ def main():
                                         args.compiler_rt)]
         protected = [*inputs, inputs[1].parent]
         selected = {'stock': True} if args.stock else {}
+        if args.panel_manager:
+            selected['panel_manager'] = True
         if args.process_sources:
             selected['process_sources'] = args.process_sources.resolve()
             protected.append(selected['process_sources'])

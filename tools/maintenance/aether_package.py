@@ -456,7 +456,26 @@ def shipped_config_hash(name):
     return file_identity(source_file(ROOT, source))['sha256']
 
 
-def scan(stage, files, system, cpu, static=False):
+def compatibility_input(name, build):
+    """Use the configured outputs for files with build-specific substitutions."""
+    leaf = Path(name).name
+    configured = {
+        'fvwm-perllib': 'bin/fvwm-perllib',
+        'FvwmPerl': 'modules/FvwmPerl/FvwmPerl',
+        'FvwmTalk': 'modules/FvwmForm/FvwmTalk',
+        'Module.pm': 'perllib/Module.pm',
+    }
+    if leaf in configured:
+        if build is None:
+            raise ValueError(f'{name}: expected a configured build directory')
+        return source_file(build, configured[leaf])
+    if leaf == 'fvwm-menu-desktop-config.fpl':
+        return source_file(ROOT, 'bin/fvwm-menu-desktop-config.fpl.in')
+    relative = Path(name).relative_to('/usr/local/share/fvwm3/perllib')
+    return source_file(ROOT, Path('perllib') / relative)
+
+
+def scan(stage, files, system, cpu, static=False, *, build=None):
     found = staged_paths(stage, files)
     arch = CPUS[cpu][1]
     result = {}
@@ -482,6 +501,10 @@ def scan(stage, files, system, cpu, static=False):
             source = name.split('/share/fvwm3/', 1)[1]
             if entry['sha256'] != file_identity(source_file(ROOT, source))['sha256']:
                 raise ValueError(f'{name}: differs from shipped default')
+        if kind in ('perl', 'shell', 'perl-data'):
+            source = compatibility_input(name, build)
+            if entry['sha256'] != file_identity(source)['sha256']:
+                raise ValueError(f'{name}: differs from {source}')
         result[name] = entry
     return result
 
@@ -968,7 +991,8 @@ def inspect(build, stage, linux, runtime_only=False, sysroot=None, libdirs=(),
     files = runtime_files(receipt) if runtime_only or measurement_runtime else receipt['files']
     if measurement_runtime:
         receipt['observed']['measurement_runtime'] = True
-    receipt['files'] = scan(stage.absolute(), files, system, cpu, static=measurement_runtime)
+    receipt['files'] = scan(stage.absolute(), files, system, cpu,
+                            static=measurement_runtime, build=build)
     if sysroot is not None:
         receipt['observed']['library_dirs'] = list(libdirs)
         receipt['libraries'] = libraries(receipt['files'], system, cpu, sysroot, libdirs)

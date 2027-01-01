@@ -122,6 +122,19 @@ class ResidentController(unittest.TestCase):
         self.assertEqual(result['error']['code'], 'invalid_request')
         self.assertFalse((self.root / 'desktop-state.json').exists())
 
+    def test_startup_publishes_both_worker_results(self):
+        apps = self.root / 'applications'
+        apps.mkdir()
+        (apps / 'panel-test.desktop').write_text(
+            '[Desktop Entry]\nType=Application\nName=StartupWitness\nExec=/bin/sh\n')
+        self.env.update(XDG_DATA_HOME=str(self.root), XDG_DATA_DIRS=str(self.root))
+        self.start()
+        self.ready()
+        self.receive(lambda commands: any('StartupWitness' in c for c in commands)
+                     and any('ChangeButton status Title' in c and 'CPU ' in c
+                             and 'RAM ' in c for c in commands))
+        self.assertEqual(self.commands.count('NOP FINISHED STARTUP'), 1)
+
     def test_inherited_ignored_sigchld_preserves_worker_wait_ownership(self):
         self.env.update(XDG_DATA_HOME=str(self.root), XDG_DATA_DIRS=str(self.root))
         self.start(ignore_children=True)

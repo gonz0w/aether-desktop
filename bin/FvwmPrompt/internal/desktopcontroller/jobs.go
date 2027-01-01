@@ -19,6 +19,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopsettings"
+	"github.com/fvwmorg/FvwmPrompt/internal/desktopstart"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopworker"
 	"github.com/fvwmorg/FvwmPrompt/internal/viewbinding"
 	"golang.org/x/sys/unix"
@@ -140,12 +141,25 @@ func childWithEnv(ctx context.Context, argv []string, input []byte, limit int, d
 		return result, nil
 	}
 }
-func worker(ctx context.Context, helper, operation string, args values) (any, error) {
+
+func workerRequest(operation string, args values) ([]byte, error) {
+	if operation == "apps" && len(args) == 0 {
+		return []byte(desktopstart.Request(operation, "")), nil
+	}
+	if system, ok := args["system"].(string); operation == "status" && ok && len(args) == 1 {
+		if wire := desktopstart.Request(operation, system); wire != "" {
+			return []byte(wire), nil
+		}
+	}
 	request := values{"version": 1, "operation": operation}
 	for k, v := range args {
 		request[k] = v
 	}
-	input, err := json.Marshal(request)
+	return json.Marshal(request)
+}
+
+func worker(ctx context.Context, helper, operation string, args values) (any, error) {
+	input, err := workerRequest(operation, args)
 	if err != nil {
 		return nil, err
 	}

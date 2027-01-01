@@ -7,6 +7,7 @@ package desktopcontroller
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -16,6 +17,33 @@ import (
 	"testing"
 	"time"
 )
+
+func TestWorkerRequestPreservesArguments(t *testing.T) {
+	for _, test := range []struct {
+		op   string
+		args values
+	}{
+		{"apps", nil},
+		{"apps", values{"directories": []string{"/usr/share/applications"}}},
+		{"status", values{"system": "Aether"}},
+		{"status", values{"system": "Linux"}},
+		{"status", values{"system": "Aether", "action": "mute"}},
+		{"status", values{"system": nil}},
+	} {
+		fields := values{"operation": test.op, "version": 1}
+		for key, value := range test.args {
+			fields[key] = value
+		}
+		want, err := json.Marshal(fields)
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := workerRequest(test.op, test.args)
+		if err != nil || string(got) != string(want) {
+			t.Fatal(test, string(got), err)
+		}
+	}
+}
 
 func TestChildPeer(t *testing.T) {
 	mode := os.Getenv("FVWM_TEST_CHILD")

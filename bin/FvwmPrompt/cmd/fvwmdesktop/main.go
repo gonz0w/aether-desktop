@@ -144,8 +144,11 @@ func run(ctx context.Context, args []string) error {
 	home, _ := os.UserHomeDir()
 	data := environment("FVWM_DATADIR", dataDirectory)
 	var system string
-	if runtime.GOOS == "linux" {
+	switch runtime.GOOS {
+	case "linux":
 		system = "Linux"
+	case "aether":
+		system = "Aether"
 	}
 	worker, err := adjacent("fvwm-desktop-worker", "FVWM_DESKTOP_WORKER")
 	if err != nil {

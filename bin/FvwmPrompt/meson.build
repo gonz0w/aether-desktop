@@ -8,6 +8,8 @@ fvwmprompt_files = r.stdout().strip().split()
 # Explicit service inputs make source additions visible to existing
 # incremental builds when this build definition changes.
 foreach filemanager_source : [
+    'internal/desktopstart/request.go',
+    'internal/desktopstart/request_test.go',
     'internal/desktopcontroller/settings_echo.go',
     'internal/desktopcontroller/settings_echo_test.go',
     'internal/desktopcontroller/preview_focus_test.go',
@@ -87,7 +89,7 @@ fvwmprompt_test_binaries = custom_target(
     'FvwmPrompt-test-binaries',
     output: [
         'FvwmPrompt.test', 'fvwmcommand.test', 'fvwmdesktopworker.test',
-        'desktopworker.test', 'desktopsettings.test', 'desktopcheck.test',
+        'desktopstart.test', 'desktopworker.test', 'desktopsettings.test', 'desktopcheck.test',
         'configsource.test', 'desktopcontroller.test', 'fvwmdesktop.test',
         'runtimepath.test',
         'fvwmmenudesktop.test', 'fvwmmenudirectory.test',
@@ -411,7 +413,7 @@ desktop_worker_env = environment()
 desktop_worker_env.set('FVWM_DESKTOP_WORKER', fvwm_desktop_worker.full_path())
 test('desktop-worker-policy', golang,
     args: ['test', '-C', fvwmprompt_build, '-mod=vendor',
-        './internal/desktopworker', './cmd/fvwmdesktopworker',
+        './internal/desktopstart', './internal/desktopworker', './cmd/fvwmdesktopworker',
         './internal/desktopsettings', './internal/desktopcheck',
         './internal/desktopcontroller', './cmd/fvwmdesktop'],
     env: prompt_test_env,

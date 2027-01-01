@@ -102,6 +102,32 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Go panel and worker startup · #52 and Aether #411
+
+Cam prioritizes running FvwmDesktop and fvwm-desktop-worker on Aether.
+Codex leads `codex/52-go-startup` from #760. Share the stock apps and
+status request encoding and recognition in import-free Go. Require
+independent byte and malformed request controls, amd64 object inspection,
+the real pair on offline Linux with staged data, repository checks and
+separate review. Preserve extended requests, validation, process ownership
+and OS grants. No guest, OS changes or installed qualification.
+Lead owns one offline Linux lab with two CPUs, 3 GiB RAM and a 4 GiB
+private tmpfs for 20 minutes, and temporary host objects under 8 MiB.
+Retire after compact export to verification. Stop on input drift,
+unexplained failure or two diagnosed corrections.
+
+Aether users need to distinguish a responsive status worker from
+available hardware metrics. The #760 worker rejected Aether status.
+Check the existing unavailable display and manual, and keep direct
+power and volume disabled. No new controls or Linux backend access.
+
+The [Go startup exercise](verification/GO-STARTUP-2027-01-01.md)
+passed seven Go packages, eight pipe tests, both Meson tests, focused
+vet and manual rendering. The real pair on Linux with the Aether
+selector published an application and unavailable metrics from the
+staged data. The shared request object needs no stack growth. Neither
+native Go executable is qualified. Preserve #411 and #246 dependencies.
+
 ### Stock startup programs · #52 and Aether #246
 
 Codex leads `codex/52-stock-route` from #759 for the installed desktop.

@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Separate development payloads · #52 and Aether #411
+
+Codex leads `codex/52-stock-payloads` from #771. Collect only the
+four host-verified program identities and all reviewed notices in a
+fresh host-only tree. Check receipt pins, rejection controls, staged
+read-back, repository checks and separate review. No deployment,
+installed profile edits, guest or release selection. Lead owns private
+host scratch up to 1 GiB through compact export and review. Stop on
+input drift, unexplained recurrence or two diagnosed corrections.
+
+[Collector instructions](../tools/maintenance/AETHER-PACKAGING.md#collect-the-host-only-stock-payloads).
+Six fixture checks passed for exact roles, changed pins, altered payloads,
+extra files and output isolation. With the real four reviewed images and
+71 matching notices, the missing-input control stopped at
+`libX11-1.8.12/COPYING` and left no output. A complete read-back
+requires all 51 X.Org notices. No package or guest acceptance is claimed.
+
 ### Ordinary installed Xvfb · #52 and Aether #411
 
 Codex leads `codex/52-ordinary-xvfb` from #770 against Aether #684.

@@ -1,0 +1,24 @@
+{
+  "codec": {
+    "bytes": 1376,
+    "sha256": "0e28b95efa2120c1b299792fe66f22ecafabcf1a6d31c1a985b0eee83c94ff18"
+  },
+  "entry": "0x2010c0",
+  "guest": "not-run",
+  "host": "passed",
+  "image": {
+    "bytes": 18899,
+    "sha256": "71c515fb8dade63837e6faa200fd0293dcbc822ab857b084ec31b4ac73c655cf"
+  },
+  "loader": "1/1 admission.test.ordinary Go image uses existing admission and rejects invalid TLS...Go: ordinary file=18899 pages=20 entry=0x2010c0\nOK\nAll 1 tests passed.",
+  "profile": "ordinary-desktop-startup",
+  "program": {
+    "bytes": 1250,
+    "sha256": "ceb4fff678b260f32d51e278bf0be90879c7b9b131535884b35862f048ac197a"
+  },
+  "qualified": false,
+  "runtime_inputs": "751fb00e594bb4335a276cdc22fa3f4fe7d6e03ef90f7d14b90ed22fce64f52d",
+  "sdk": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5",
+  "tls": "0x2034d0",
+  "zig": "0.16.0"
+}

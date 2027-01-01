@@ -108,6 +108,22 @@ commands and current qualification gaps are documented in
 [R1 reference profiles](../../dev-docs/decisions/R1-REFERENCE-PROFILES-2026-10-26.md).
 It starts no processes and changes no build, baseline, default or installed CLI.
 
+For the [frozen R1 budgets](../../dev-docs/verification/R1-BUDGETS-2026-12-13.json),
+use the following command from the verification checkout. Keep the four
+original receipts beside the manifest. The distribution omits these files.
+
+```sh
+python3 tools/maintenance/profile_report.py candidate-receipt.json \
+    --r1-budget dev-docs/verification/R1-BUDGETS-2026-12-13.json
+```
+
+This option replaces `--baseline` for that invocation. The tool verifies
+the manifest digest, selects the candidate workload, verifies its baseline
+digest and recomputes the frozen limits. It refuses drift or a mismatched
+context with exit status 2 and no report. The `reference` object records
+both digests. Inspect each comparison even on exit 0. Missing coverage
+stays unavailable and an above-limit result still requires review.
+
 `package_costs.compare(packages, baseline_roots, candidate_roots)` calculates
 nominal package sizes for complete dependency closures. Package keys are exact
 names. Each value contains `version`, nonnegative integer `flat_bytes` and

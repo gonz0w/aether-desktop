@@ -12,11 +12,13 @@ Missing/null values are unavailable. Only complete coverage of every repetition
 produces an envelope. A baseline is a frozen raw receipt, never candidate data.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
 import sys
 
+R1_SHA256 = '9d76b4edd5542548dbb40a51ad56d168095227c573f9c768fcfda6731eb24b62'
 MAX_BYTES = 1024 * 1024
 CONTEXT = {'profile', 'workload', 'workload_version', 'config', 'source_scope',
            'artifact_scope', 'platform', 'compiler', 'instrumentation',
@@ -148,26 +150,57 @@ def unique_members(pairs):
     return result
 
 
-def load_receipt(path):
+def load_json(path, expected_sha256=None):
     with Path(path).open('rb') as stream:
         data = stream.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise ValueError('receipt too large (maximum 1 MiB)')
-    receipt = json.loads(data, object_pairs_hook=unique_members)
+    if expected_sha256 is not None and hashlib.sha256(data).hexdigest() != expected_sha256:
+        raise ValueError(f'{path}: frozen reference digest mismatch')
+    return json.loads(data, object_pairs_hook=unique_members)
+
+
+def load_receipt(path, expected_sha256=None):
+    receipt = load_json(path, expected_sha256)
     validate(receipt)
     return receipt
+
+
+def r1_report(candidate, budget):
+    manifest = load_json(budget, R1_SHA256)
+    workload = candidate['context']['workload']
+    row = manifest['profiles'].get(workload)
+    if row is None:
+        raise ValueError(f'no frozen R1 reference for workload {workload!r}')
+    baseline = load_receipt(budget.parent / row['receipt'], row['sha256'])
+    result = report(candidate, baseline)
+    # A change to the summary formula must not silently revise a frozen limit.
+    limits = {name: metric['proposed_envelope']
+              for name, metric in result['baseline']['metrics'].items()}
+    if limits != row['limits']:
+        raise ValueError(f'{workload}: computed limits differ from the R1 budget')
+    result['reference'] = dict(workload=workload, manifest_sha256=R1_SHA256,
+                               receipt=row['receipt'], receipt_sha256=row['sha256'])
+    return result
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('receipt', type=Path)
-    parser.add_argument('--baseline', type=Path,
-                        help='frozen normalized raw receipt with matching context')
+    references = parser.add_mutually_exclusive_group()
+    references.add_argument('--baseline', type=Path,
+                            help='frozen normalized raw receipt with matching context')
+    references.add_argument('--r1-budget', type=Path,
+                            help='use the pinned R1 reference for this workload')
     args = parser.parse_args(argv)
     try:
         candidate = load_receipt(args.receipt)
-        baseline = load_receipt(args.baseline) if args.baseline else None
-        print(json.dumps(report(candidate, baseline), indent=2, allow_nan=False))
+        if args.r1_budget:
+            result = r1_report(candidate, args.r1_budget)
+        else:
+            baseline = load_receipt(args.baseline) if args.baseline else None
+            result = report(candidate, baseline)
+        print(json.dumps(result, indent=2, allow_nan=False))
     except (OSError, ValueError, RecursionError) as error:
         print('profile_report: ' + str(error), file=sys.stderr)
         return 2

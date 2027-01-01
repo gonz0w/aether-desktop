@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Frozen performance references · #29 and #226
+
+Codex leads `codex/29-frozen-reference` from #744. Bind comparisons
+to the [four accepted references](verification/R1-BUDGETS-2026-12-13.json)
+by workload, manifest and receipt digest. Reproduce all 48 numeric
+limits and five unavailable entries. Require refusal of drift and
+context changes, no candidate influence on the reference, existing
+report modes, focused host tests, repository checks and separate
+review. Keep the original policy, inputs and limits. No timing runs,
+new budgets or candidate acceptance. The lead owns temporary host
+receipts below 2 MiB each until test exit.
+
+The [pinned comparison](../tools/maintenance/README.md) reproduced
+3 desktop, 15 minimal, 9 colorset and 21 repaint limits using each
+original receipt as its own control. All five desktop gaps remained
+unavailable. The 11 report tests passed both in the checkout and with
+only the script and tests present. No performance measurements were
+taken. Keep #29 and #226 open for matching candidate profiles and costs.
+
 ### Linux Go client stage · #52 and #5
 
 Codex leads `codex/52-go-stage-identity` from #743. Before the first

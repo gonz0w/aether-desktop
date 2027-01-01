@@ -839,7 +839,12 @@ def visible_linkage(path):
     return dict(result, load_segments=len(loads))
 
 
-def package_costs(dependencies, sizes):
+def selection_bytes(packages, breakdown):
+    return {kind: sum(breakdown[name][kind] for name in packages)
+            for kind in ('programs', 'configuration', 'notices')}
+
+
+def package_costs(dependencies, sizes, breakdown, counts):
     """Compare the file lengths of dependency-complete package selections."""
     selections = {}
     for name in TopologicalSorter(dependencies).static_order():
@@ -854,6 +859,8 @@ def package_costs(dependencies, sizes):
     return {
         name: dict(depends=sorted(dependencies[name]), includes=sorted(included),
                    bytes=total(included),
+                   file_count=sum(counts[owner] for owner in included),
+                   by_kind=selection_bytes(included, breakdown),
                    additional_bytes_after={base: total(included - present)
                                            for base, present in selections.items()})
         for name, included in selections.items()
@@ -891,13 +898,15 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
     argv_input = 'installed/aether-slate-manager.argv' if slate else 'installed/aether-visible-manager.argv'
     argv_hash = profile['argv_sha256'] if slate else VISIBLE_ARGV_SHA256
     programs = {}
-    by_package = {}
-    by_kind = dict(programs=0, configuration=0, notices=0)
+    breakdown = {name: dict(programs=0, configuration=0, notices=0)
+                 for name in dependencies}
+    counts = dict.fromkeys(dependencies, 0)
     for entry in checked_stage_members(stage_root, members, hashes, installed=True):
         # Count target paths, including distinct copies of one notice input.
         owner = entry['package']
         size = entry['bytes']
-        by_package[owner] = by_package.get(owner, 0) + size
+        counts[owner] += 1
+        by_kind = breakdown[owner]
         source = entry['input']
         if slate and source == 'installed/aether-decorations.fvwm':
             if (entry['package'] != 'aether-desktop' or entry['mode'] != '0644'
@@ -937,6 +946,7 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         for entry in programs.values():
             path = stage_root / 'stage' / entry['package'] / entry['path'].lstrip('/')
             entry['linkage'] = visible_linkage(path)
+    by_package = {name: sum(row.values()) for name, row in breakdown.items()}
     result = dict(
         schema='aether-desktop-visible-stage-v3' if slate else 'aether-desktop-visible-stage-v2',
         qualified=False, **({'decorations': fragment} if slate else {}),
@@ -944,9 +954,9 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         payload_sha256=payload_sha256, verified=verified,
         programs=programs, manager_argv=launch, file_count=len(members),
         staged_bytes=dict(total=sum(by_package.values()), by_package=by_package,
-                          by_kind=by_kind))
+                          by_kind=selection_bytes(dependencies, breakdown)))
     if costs:
-        result['package_costs'] = package_costs(dependencies, by_package)
+        result['package_costs'] = package_costs(dependencies, by_package, breakdown, counts)
     return result
 
 

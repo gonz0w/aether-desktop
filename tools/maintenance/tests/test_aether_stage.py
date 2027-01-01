@@ -501,6 +501,9 @@ class VisibleStageVerification(InstalledFixture):
         report = check()
         self.check_static_cli(slate=True)
         costs = self.costs('--slate').pop('package_costs')
+        self.assertEqual(costs['aether-desktop']['file_count'], 4)
+        self.assertEqual(costs['aether-desktop']['by_kind']['configuration'],
+                         len(fragment) + report['manager_argv']['bytes'])
         self.assertEqual(costs['aether-desktop']['bytes'],
                          report['staged_bytes']['by_package']['aether-desktop'])
         self.assertEqual(report['decorations']['sha256'], profile['sha256'])
@@ -625,6 +628,12 @@ class VisibleStageVerification(InstalledFixture):
         sizes = result['staged_bytes']['by_package']
         self.assertEqual(costs.keys(), sizes.keys())
         client = costs['go-command-client']
+        self.assertEqual(client['file_count'], result['file_count'] - 1)
+        expected = result['staged_bytes']['by_kind'].copy()
+        expected['programs'] -= sizes['aether-terminal']
+        self.assertEqual(client['by_kind'], expected)
+        for row in costs.values():
+            self.assertEqual(sum(row['by_kind'].values()), row['bytes'])
         self.assertEqual(client['depends'], ['aether-display', 'fvwm-mfl'])
         self.assertEqual(client['includes'], sorted(sizes.keys() - {'aether-terminal'}))
         self.assertEqual(client['bytes'], sum(sizes.values()) - sizes['aether-terminal'])
@@ -660,6 +669,10 @@ class VisibleStageVerification(InstalledFixture):
                                     if path.is_file()) for owner in stage.iterdir()}
         costs = self.costs()['package_costs']
         self.assertEqual({k: v['bytes'] for k, v in costs.items()}, packages)
+        self.assertEqual(sum(row['file_count'] for row in costs.values()), report['file_count'])
+        for owner in ('fvwm-mfl', 'aether-desktop'):
+            self.assertEqual(costs[owner]['by_kind']['notices'], len(notice))
+        self.assertEqual(costs['aether-terminal']['by_kind']['notices'], 0)
         self.assertEqual(sizes['by_package'], packages)
         self.assertEqual(sizes['total'], sum(packages.values()))
         self.assertEqual(sizes['by_kind'], {

@@ -102,6 +102,23 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Visible package cost attribution · #226 and #52
+
+Codex leads `codex/226-selection-breakdown` from #751. Attribute the
+file count and program, configuration and notice bytes to each complete
+selection in `--package-costs`. Preserve default reports and all existing
+totals and increments. Require both visible layouts, shared dependencies,
+repeated targets, comparison with saved #684 records, local checks and
+separate review. No package or dependency changes, guest, runtime cost
+or release claims. Lead-owned temporary fixtures stay below 2 MiB per
+test until exit. Keep the comparison in the existing cost report.
+
+All 68 package and stage tests passed after three tests first exposed
+the missing count. The [saved cost comparison](verification/SLATE-COSTS-2026-12-31.md#attribution-from-saved-records--january-1)
+reproduced all six counts and totals and 36 increments from #684
+records. The original stage was unavailable for a new inspection.
+Keep release profile measurements and installed checks open.
+
 ### Visible notice destinations · #52
 
 Codex leads `codex/52-visible-notice-destinations` from #750.

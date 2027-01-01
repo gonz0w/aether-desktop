@@ -55,9 +55,41 @@ func TestSessionStatus(t *testing.T) {
 		_, err := io.ReadFull(from, reply[:])
 		return reply, err
 	}
+	stock := os.Getenv("FVWM_SESSION_STOCK") == "1"
+	if stock {
+		var panel desktopstart.Startup
+		if _, err := io.ReadFull(from, panel[:]); err != nil {
+			t.Fatal(err)
+		}
+		_, output, ok := panel.Decode(desktopstart.Panel, 1)
+		if !ok {
+			t.Fatal("panel startup")
+		}
+		f, ok := output.Write([]byte{'P'})
+		if !ok {
+			t.Fatal("panel output")
+		}
+		if _, err := to.Write(f[:]); err != nil {
+			t.Fatal(err)
+		}
+		var ack desktopstart.Frame
+		if _, err := io.ReadFull(from, ack[:]); err != nil {
+			t.Fatal(err)
+		}
+		if n, ok := output.Complete(&ack, nil); !ok || n != 1 {
+			t.Fatal("manager acknowledgement")
+		}
+		t.Log("panel reply received by manager")
+	}
 	parent := func(f desktopstart.Frame) (desktopstart.Frame, error) { return exchange(0, f) }
 	var stale desktopstart.Frame
 	for epoch := 1; epoch <= 2; epoch++ {
+		var child desktopstart.Startup
+		if stock {
+			if _, err := io.ReadFull(from, child[:]); err != nil {
+				t.Fatal(err)
+			}
+		}
 		var sources [64]byte
 		if _, err := io.ReadFull(from, sources[:]); err != nil {
 			t.Fatal(err)
@@ -88,7 +120,12 @@ func TestSessionStatus(t *testing.T) {
 		if err = ends[1].Close(); err != nil {
 			t.Fatal(err)
 		}
-		relayWorker(t, ctx, workerPath, sources, func(f desktopstart.Frame) (desktopstart.Frame, error) {
+		startup := append(sources[:16:16], sources[48:]...)
+		if stock {
+			// The expected generation belongs to the relay, outside the record.
+			startup = append([]byte{byte(epoch)}, child[:]...)
+		}
+		relayWorker(t, ctx, workerPath, startup, func(f desktopstart.Frame) (desktopstart.Frame, error) {
 			if epoch == 1 && f[0] == 1 {
 				stale = f
 			}
@@ -115,7 +152,7 @@ func TestSessionStatus(t *testing.T) {
 	}
 }
 
-func relayWorker(t *testing.T, ctx context.Context, path string, sources [64]byte, exchange sessiontest.Exchange) {
+func relayWorker(t *testing.T, ctx context.Context, path string, startup []byte, exchange sessiontest.Exchange) {
 	t.Helper()
 	ctx, cancel := context.WithTimeout(ctx, 6*time.Second)
 	defer cancel()
@@ -147,7 +184,7 @@ func relayWorker(t *testing.T, ctx context.Context, path string, sources [64]byt
 	}()
 	in.Close()
 	out.Close()
-	if _, err = to.Write(append(sources[:16:16], sources[48:]...)); err != nil {
+	if _, err = to.Write(startup); err != nil {
 		t.Fatal(err)
 	}
 	for {

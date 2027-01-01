@@ -21,6 +21,14 @@ type Stream struct {
 	exchange Exchange
 }
 
+func Worker(record *desktopstart.Startup, epoch uint32, exchange Exchange) (*Stream, *Stream, error) {
+	in, out, ok := record.Decode(desktopstart.Worker, epoch)
+	if !ok {
+		return nil, nil, errors.New("invalid worker startup")
+	}
+	return &Stream{in, exchange}, &Stream{out, exchange}, nil
+}
+
 func Bind(source []byte, selector uint32, exchange Exchange) (*Stream, error) {
 	if len(source) != 16 || binary.LittleEndian.Uint32(source[4:]) != selector {
 		return nil, errors.New("wrong source")

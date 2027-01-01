@@ -102,6 +102,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Text captures after teardown · #54
+
+Codex leads `codex/54-text-capture-integrity` from #753. Require
+the expected Form and Script PNG records and matching saved bytes
+after teardown before marking a run passed. Preserve failed attempts
+and earlier module or X failures. Require host controls for both
+Script modes, Form, missing and changed files, duplicate records and
+link rejection, comparison with retained capture hashes, repository
+checks and separate review. Queue live checks alongside #753. No
+product, font or rendering change, pixel interpretation or installed
+claim. The lead owns temporary test directories under 2 MiB until exit.
+
+On #753 a missing, changed or symlinked image, omitted or duplicate
+record and incomplete shaped run each allowed a passing receipt.
+All 16 evidence tests now pass, including empty and hard-linked
+file controls. The [25 archived PNGs](verification/LIVE-TEXT-2026-12-31.md)
+matched their original capture sets and hashes across eight profiles.
+Those sets predate #753. Require five Form, six shaped Script and three
+legacy or fallback Script captures per run at the shared checkpoint.
+
 ### Long text scrolling evidence · #54
 
 Codex leads `codex/54-scroll-evidence` from #752. For users editing

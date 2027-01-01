@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
+import stat
 import tempfile
 
 
@@ -39,8 +40,22 @@ def hashes(paths):
             for name, path in paths.items()}
 
 
+def check_captures(out, records, expected):
+    if len(records) != len(expected) or {r["name"] for r in records} != expected:
+        raise ValueError("unexpected or incomplete text capture set")
+    for row in records:
+        path = out / row["name"]
+        info = path.lstat()
+        # The largest Form frame is 1200 x 900 with three bytes per pixel.
+        if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+                or not 0 < info.st_size <= 4 * 1024 * 1024):
+            raise ValueError(f"invalid text capture: {path.name}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+            raise ValueError(f"text capture changed: {path.name}")
+
+
 @contextmanager
-def text_receipt(out, evidence, binaries, module, sources):
+def text_receipt(out, evidence, binaries, module, sources, expected_captures):
     receipt = out / "evidence.json"
     evidence["status"] = "failed"
     receipt.write_text(json.dumps(evidence) + "\n")
@@ -57,6 +72,7 @@ def text_receipt(out, evidence, binaries, module, sources):
         evidence["final_input_sha256"] = hashes(binaries)
         if evidence["final_input_sha256"] != evidence["input_sha256"]:
             raise ValueError(f"{module} test binaries changed during the run")
+        check_captures(out, evidence["captures"], expected_captures)
         evidence["status"] = "passed"
     except BaseException as error:
         evidence["error"] = f"{type(error).__name__}: {error}"

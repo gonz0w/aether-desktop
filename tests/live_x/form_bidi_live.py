@@ -37,7 +37,10 @@ def run(args):
                     installed_or_physical_qualified=False))
     sources = ('tests/live_x/form_bidi_live.py', 'modules/FvwmForm/FvwmForm.c',
                'modules/FvwmForm/ReadXServer.c', 'modules/FvwmForm/form_shaping.c')
-    with text_receipt(out, evidence, {'FvwmForm': args.module}, 'FvwmForm', sources):
+    captures = {'rtl-left.png', 'mixed-left.png', 'field-home.png',
+                'field-scrolled.png', 'long-scrolled.png'}
+    with text_receipt(out, evidence, {'FvwmForm': args.module}, 'FvwmForm', sources,
+                      captures):
         exercise(args, out, evidence)
         if evidence.get('module_exit') != 0:
             raise RuntimeError('Form did not exit cleanly')

@@ -33,7 +33,10 @@ def run(args):
     sources = ("tests/live_x/script_shaping_live.py",
                "modules/FvwmScript/Widgets/TextField.c",
                "modules/FvwmScript/Widgets/script_shaping.c")
-    with text_receipt(out, evidence, binaries, "FvwmScript", sources):
+    captures = {"selection-bcd.png", "long-home.png", "long-scrolled.png"}
+    if args.shaping:
+        captures.update({"rtl-left.png", "mixed-65361.png", "mixed-65363.png"})
+    with text_receipt(out, evidence, binaries, "FvwmScript", sources, captures):
         exercise(args, out, evidence)
         if evidence["unexpected_x_errors"]:
             raise RuntimeError(f"unexpected X errors: {evidence['unexpected_x_errors']}")

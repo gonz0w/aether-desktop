@@ -49,6 +49,14 @@ Without `--build`, the checker still requires a nonempty executable launcher
 but cannot establish that it came from the current build. Actual login
 picker selection remains a separate check.
 
+The Go client gate checks all six programs, the configured Script
+example and the desktop menu adapter before it runs any installed
+client. It prints one `go_stage_sha256` record only after all eight
+staged files match their build outputs. To repeat the comparison, run
+`python3 -B tests/check_go_stage.py "$build" "$build/install-stage"`.
+Use the Go client build directory. The comparison covers the selected
+tags and leaves unrelated files outside this check.
+
 The PNG consumer verifier keeps built-only and installed observations in
 separate fresh evidence directories. It records the transitive loader paths and
 installed consumers. See `python3 tools/maintenance/ci_png.py --help` and the

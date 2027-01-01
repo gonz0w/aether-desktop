@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 
+from check_go_stage import check_clients
 from check_session_entry import check_entry, check_fields
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,7 +43,7 @@ if name == 'go':
 if name == 'uname':
     print(os.environ['NATIVE_GATE_TEST_OS'])
 if name == 'python3':
-    if args[:2] == ['-B', 'tests/check_session_entry.py']:
+    if args[:2] in (['-B', 'tests/check_session_entry.py'], ['-B', 'tests/check_go_stage.py']):
         os.execv(sys.executable, [sys.executable, *args])
     if args == ['--version']:
         print('Python contract stub')
@@ -76,10 +77,24 @@ if name == 'meson':
         if os.environ.get('NATIVE_GATE_TEST_FAIL') == 'stale':
             launcher.write_bytes(b'#!/bin/sh\\nexit 1\\n')
         launcher.chmod(0o755)
-        for client in ('FvwmPrompt', 'FvwmCommand', 'fvwm-menu-xlock', 'fvwm-menu-directory', 'fvwm-menu-desktop'):
-            exe = stage / 'bin' / client
-            exe.write_text('#!/bin/sh\\nexit 0\\n')
-            exe.chmod(0o755)
+        if '--tags' in args:
+            build = pathlib.Path(args[args.index('-C')+1])
+            for client in ('FvwmPrompt', 'FvwmCommand', 'fvwm-menu-xlock',
+                           'fvwm-menu-directory', 'fvwm-menu-desktop',
+                           'fvwm-script-ComExample', 'FvwmScript-ComExample',
+                           'fvwm-menu-desktop-config.fpl'):
+                data = client in ('FvwmScript-ComExample', 'fvwm-menu-desktop-config.fpl')
+                folder = {'FvwmScript-ComExample': 'modules/FvwmScript',
+                          'fvwm-menu-desktop-config.fpl': 'bin'}.get(client, 'bin/FvwmPrompt')
+                source = build / folder / client
+                source.parent.mkdir(parents=True, exist_ok=True)
+                source.write_text('#!/bin/sh\\n# ' + client + '\\nexit 0\\n')
+                dest = stage / ('share/fvwm3' if data or client == 'fvwm-script-ComExample'
+                                else 'bin') / client
+                dest.write_bytes(source.read_bytes())
+                dest.chmod(0o644 if data else 0o755)
+                if client == os.environ.get('NATIVE_GATE_TEST_FAIL'):
+                    dest.write_bytes(source.read_bytes().replace(b'exit 0', b'exit 1'))
 '''
         for name in ('uname', 'meson', 'cc', 'readelf', 'file', 'go',
                      'python3'):
@@ -201,6 +216,35 @@ if name == 'meson':
             in args and '--provider' in args for name, args in calls))
         self.assertTrue(any(name == 'go' and '-race' in args
             for name, args in calls))
+
+    def test_go_gate_rejects_stale_helper_before_installed_tests(self):
+        self.env['NATIVE_GATE_TEST_FAIL'] = 'fvwm-script-ComExample'
+        calls = self.run_gate(flags=('--go-clients',), succeeds=False)
+        self.assertFalse(any('tests/test_prompt_client.py' in args for _, args in calls))
+
+    def test_all_go_stage_files_must_match(self):
+        self.run_gate(flags=('--go-clients',))
+        stage = self.build / 'install-stage'
+        hashes = check_clients(self.build, stage)
+        self.assertEqual(len(hashes), 8)
+        for target in hashes:
+            path = stage / target.lstrip('/')
+            original = path.read_bytes()
+            with self.subTest(target=target):
+                path.write_bytes(original[:-1] + b'!')
+                with self.assertRaisesRegex(ValueError, 'current build'):
+                    check_clients(self.build, stage)
+                path.write_bytes(original)
+        helper = stage / 'usr/local/share/fvwm3/fvwm-script-ComExample'
+        helper.chmod(0o644)
+        with self.assertRaisesRegex(ValueError, 'non-executable'):
+            check_clients(self.build, stage)
+        helper.unlink()
+        with self.assertRaisesRegex(ValueError, 'regular file'):
+            check_clients(self.build, stage)
+        helper.symlink_to(self.build / 'bin/FvwmPrompt/fvwm-script-ComExample')
+        with self.assertRaisesRegex(ValueError, 'regular file'):
+            check_clients(self.build, stage)
 
     def test_sanitizer_profile_does_not_stage(self):
         calls = self.run_gate(flags=('--sanitizers',))

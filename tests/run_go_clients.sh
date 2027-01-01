@@ -18,6 +18,7 @@ meson test -C "$build_dir" --no-rebuild --print-errorlogs \
 stage_dir=$(cd "$build_dir" && pwd)/install-stage
 meson install -C "$build_dir" --no-rebuild \
     --tags prompt-client,command-client,xlock-menu,directory-menu,script-com-example,desktop-menu --destdir "$stage_dir"
+"$python_bin" -B tests/check_go_stage.py "$build_dir" "$stage_dir"
 "$python_bin" tests/test_prompt_client.py \
     --prompt "$stage_dir/usr/local/bin/FvwmPrompt"
 "$python_bin" tests/test_command_client.py \

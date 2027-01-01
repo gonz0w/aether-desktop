@@ -51,6 +51,12 @@ Both runtime subsets include only `fvwm-perllib` from this group. These
 comparisons establish file identity, without running the installed scripts
 or validating the configured interpreter on the target.
 
+Full inspection compares each of the 34 installed section 1 manuals
+with the matching file under `b/doc/`, including the three split pages.
+Keep the original build outputs until inspection finishes. This catches
+substituted pages but cannot assess the rendered text. Neither runtime
+subset stages manuals.
+
 The report includes SHA-256, byte counts, ELF dependencies,
 interpreters and Go build identities. On failure read stderr, correct the
 inputs and repeat with a fresh stage. Do not install an unchecked tree.

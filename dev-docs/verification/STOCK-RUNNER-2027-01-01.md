@@ -1,0 +1,53 @@
+# Installed stock runner host checkpoint
+
+[Desktop #52](https://github.com/gonz0w/aether-desktop/issues/52) and
+[Aether #411](https://github.com/gonz0w/Aether/issues/411) remain open.
+The [private stage](../../tools/maintenance/AETHER-PACKAGING.md#stage-the-four-stock-programs)
+from Desktop `838bc17e7ba495f2671c80a9dea2930748d5cd66` supplies the
+[ordinary Xvfb, manager and Go pair](ORDINARY-XVFB-2027-01-01.md).
+The installed profiles still select their existing programs.
+
+## From packages to boot inputs
+
+The four programs and 122 notices matched the collector receipt.
+Aether reconstructed 150 files including package state. Both tables
+contained 218 entries with launch indices 70, 71, 69 and 72 for the
+manager, panel, X server and worker respectively. All 114 distinct
+writer chunks round-tripped. The reader held none of those compressed
+chunks or complete program images.
+
+| Host check | Installation | Cold session |
+| --- | ---: | ---: |
+| Filesystem ELF bytes | 7,856,144 | 5,221,448 |
+| Structural loader pages | 1,978 | 1,337 |
+| Supervisor bytes | 2,288 | 62,000 |
+| Complete payload bytes | 7,870,886 | 5,295,902 |
+
+The cold Owner used 4,080 of 4,096 runtime bytes and 11,992 of 65,528
+stack bytes. Check the complete envelopes against the
+[reviewed pins](https://github.com/gonz0w/Aether/blob/c342c840e529ea021de5304d77b0613c5569e8e6/tests/desktop_vm/stock.py).
+Both hashes matched after assembly and read-back.
+
+## Runner checks
+
+[Aether #699](https://github.com/gonz0w/Aether/pull/699) merged at
+`c342c840e529ea021de5304d77b0613c5569e8e6`. From the public Aether
+source root the following command passed 63 host tests.
+
+```sh
+PYTHONPATH=tests python3 -B -m unittest test_desktop_pool test_desktop_vm \
+    test_desktop_seed test_desktop_package_tree
+```
+
+Zig 0.16.0 `kernel-check` passed for both installed probe configurations,
+with the extended seed budget only on the writer. This compiles the
+kernel without consuming the payload. Mocked calls verified both command
+selections, changed payload refusal, one-attempt custody and handoff
+of the stopped disk. The stock trace requires successful panel and
+worker exits, controlled manager and X server stops, five reclaims
+and clean filesystem shutdown.
+
+Follow the [separate runner instructions](https://github.com/gonz0w/Aether/blob/c342c840e529ea021de5304d77b0613c5569e8e6/docs/NATIVE-DESKTOP.md#separate-stock-runner).
+No guest ran in these checks. The [Go socket probe](GO-SOCKETS-2027-01-01.md)
+ends after a single acknowledged status exchange. Persistent drawing,
+input and a complete interactive desktop remain unverified.

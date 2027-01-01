@@ -102,6 +102,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Separate stock runner · #52 and Aether #411
+
+Codex leads `codex/52-stock-runner` from #773. Reconcile package,
+supervisor and runner evidence through Aether #699. Require exact
+payload read-back, both kernel configurations, focused host controls,
+repository checks and separate review. Preserve the existing installed
+profiles. Exclude guest execution and release selection.
+
+The [runner checkpoint](verification/STOCK-RUNNER-2027-01-01.md)
+passed host checks. The next acceptance requires a sealed offline
+pair, reviewed installation and cold boot with a successful Go
+exchange and complete cleanup. Guest execution needs separate
+approval. A one-shot pass still leaves persistent graphical operation
+and full installed desktop acceptance open.
+
 ### Private stock package stage · #52 and Aether #411
 
 Codex leads `codex/52-stock-stage` from #772. Require the pinned bundle,
@@ -114,8 +129,8 @@ Exclude deployment, guest runs and changes to installed selections.
 The [host stage](../tools/maintenance/AETHER-PACKAGING.md#stage-the-four-stock-programs)
 passed registration, dependency and ownership checks for five local
 packages. Read-back matched 126 leaves including four executables.
-Twelve collector and staging tests passed. Next, Aether needs separate
-stock program selection and seed handling before a native observation.
+Twelve collector and staging tests passed. Aether #692 through #699 added
+separate stock selection, seed handling and runner support.
 The one-shot status exchange still lacks a persistent graphical panel.
 
 ### Separate development payloads · #52 and Aether #411

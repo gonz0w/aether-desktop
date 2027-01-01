@@ -175,6 +175,21 @@ fixture separate from installed packages. It uses fixed development
 bootstrap bytes and needs no entropy. The [handoff](../../dev-docs/verification/GO-SUPERVISOR-2027-01-01.md)
 records the expected two generations and native acceptance still owed.
 
+### Exercise the Go session pipes
+
+Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)
+with Python 3.12+, Go 1.27.2 and Rust 1.98.0 on the host. The Rust
+compiler is used only to run the existing Aether owner implementation
+for this check. No additional application dependency is installed.
+
+```sh
+python3 -B tools/maintenance/aether_go_session.py --aether "$os_src"
+```
+
+The [session result](../../dev-docs/verification/GO-SESSION-2027-01-01.md)
+covers a status request through the two available pipes, with a
+separate worker process. It does not replace installed boot checks.
+
 ### Cross-build the stock Slate C programs and data
 
 Follow [the process client instructions](#link-the-native-module-process-client)

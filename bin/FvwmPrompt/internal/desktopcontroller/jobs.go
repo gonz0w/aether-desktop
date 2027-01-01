@@ -170,6 +170,10 @@ func worker(ctx context.Context, helper, operation string, args values) (any, er
 	if err != nil {
 		return nil, err
 	}
+	return workerResult(data)
+}
+
+func workerResult(data []byte) (any, error) {
 	if !utf8.Valid(data) {
 		return nil, errors.New("Invalid desktop worker encoding")
 	}

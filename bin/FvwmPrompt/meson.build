@@ -8,6 +8,11 @@ fvwmprompt_files = r.stdout().strip().split()
 # Explicit service inputs make source additions visible to existing
 # incremental builds when this build definition changes.
 foreach filemanager_source : [
+    'cmd/fvwmdesktopworker/session_test.go',
+    'internal/desktopcontroller/aether_session_test.go',
+    'internal/desktopstart/pipe.go',
+    'internal/desktopstart/pipe_test.go',
+    'internal/desktopstart/sessiontest/stream.go',
     'internal/desktopstart/request.go',
     'internal/desktopstart/request_test.go',
     'internal/desktopcontroller/settings_echo.go',

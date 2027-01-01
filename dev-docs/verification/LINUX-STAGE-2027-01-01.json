@@ -1,0 +1,37 @@
+{
+  "corrected_pass_counts": {
+    "command": 27,
+    "desktop": 18,
+    "directory": 52,
+    "directory_contracts": 6,
+    "prompt": 10,
+    "script": 18,
+    "xlock": 27,
+    "xlock_contracts": 5
+  },
+  "corrected_tests_sha256": {
+    "tests/test_directory_menu.py": "108d19b3d5032b0a4ba2926cc0124e57dcf8bde17d3870650792ce46dd8ee8fb",
+    "tests/test_utility_contracts.py": "d5018f9ddc0e1807511d48b7106addd026fc21908975bf48851a994a07fb4a52"
+  },
+  "first_run_failures": [
+    "fvwm-menu-directory-help",
+    "--i ambiguity list"
+  ],
+  "go_stage_sha256": {
+    "/usr/local/bin/FvwmCommand": "11806a0862b31b2724bacfc906a8ef2c557780bb0eeee9f83862b8aad73dc5f6",
+    "/usr/local/bin/FvwmPrompt": "dec1edb51df765e2701d6652af88412f4ea58fcaece98a5d78b39e16dbd50a2b",
+    "/usr/local/bin/fvwm-menu-desktop": "d2c84624c5fba06d166ee4f9824b230e0a72413fa7ecc396e4be029648e434de",
+    "/usr/local/bin/fvwm-menu-directory": "1add968d63d144ab46901ddc8cfe5131655ec7bf50e8aa1e1e03d084c7b97047",
+    "/usr/local/bin/fvwm-menu-xlock": "d3b214eb4eb79b0cad1e0e83802417eee7e6dca5542492a851cb019a5ee7fda0",
+    "/usr/local/share/fvwm3/FvwmScript-ComExample": "7d10b58db134058c7c8a87f331e7dfcc1fcbe53fa847600049a4d74d9e661571",
+    "/usr/local/share/fvwm3/fvwm-menu-desktop-config.fpl": "663bb6cdf80b88557de738d193d094aeaf303c0b1697043ef87bbde81fba6f71",
+    "/usr/local/share/fvwm3/fvwm-script-ComExample": "cbaff0d8425b618004b5c03414cae76aa63d3490449507017932c406f022d7a7"
+  },
+  "image": "sha256:4c888f9ecc8e74eb207a3f465c5c9f4a1f6ee83d10ab315a71bf182b7ff1f012",
+  "session_sha256": {
+    "/usr/local/bin/fvwm-session": "b5de4237daf6d32544f4eb102618c85dfc3c0b243cd4f15f327df43379eb6401",
+    "/usr/local/share/fvwm3/default-config/fvwm-x.png": "3046077cb00db0a262ce3e3afd13559c4075bb52164dad7a296fb4288568a322",
+    "/usr/local/share/xsessions/fvwm3.desktop": "9747607a56226fc680785df661b4796f1cd17a38bcf7cac9e9ecb0891cdab810"
+  },
+  "source": "5a9e8aa68f2132e4c366dbeaed49e78e543408e8"
+}

@@ -102,6 +102,30 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Shared Linux install checkpoint · #52 and #5
+
+Codex leads `codex/52-linux-stage-checkpoint` from #745. Exercise the
+#743 standard and #744 tagged comparisons on distinct fresh stages in
+one offline Linux build. Require the standard entry and launcher,
+six Go programs, two companion files, installed client checks, negative
+controls on private copies, local checks and separate review. Preserve
+the baseline and exclude login picker, race and Aether qualification.
+The lead owns desktop52-stage with two CPUs, 3 GiB RAM and 4 GiB tmpfs
+for 30 minutes and up to 4 MiB of compact receipts through review.
+Retire the lab after export. Allow two diagnosed corrections and stop
+on unexplained recurrence or input drift.
+
+The first installed run exposed outdated directory menu expectations
+for #263. Repair only the exact help and ambiguity checks. Preserve
+the captured Perl fixtures, shipped commands and all legacy cases.
+Require the two failed checks and the full installed client sequence
+to pass with immediate failure propagation.
+
+Both [real stages](verification/LINUX-STAGE-2027-01-01.md) passed.
+The corrected installed sequence passed all 163 cases. Eleven private
+file changes were refused. This clears the #743 and #744 Linux staging
+queue below. Retain picker, native and candidate checks under #52 and #5.
+
 ### Frozen performance references · #29 and #226
 
 Codex leads `codex/29-frozen-reference` from #744. Bind comparisons

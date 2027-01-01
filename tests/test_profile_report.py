@@ -6,12 +6,14 @@
 """Normalized empirical reports never substitute missing data or accept a build."""
 import copy
 from contextlib import redirect_stderr, redirect_stdout
+import hashlib
 import importlib.util
 import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / 'tools/maintenance/profile_report.py'
 SPEC = importlib.util.spec_from_file_location('profile_report', SCRIPT)
@@ -41,6 +43,53 @@ def receipt(values=(10, 12, 11)):
 
 
 class ProfileReportTests(unittest.TestCase):
+    def test_pinned_budget_comparison(self):
+        # Distribution archives omit the development receipts.
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            path = folder / 'budget.json'
+            baseline = folder / 'baseline.json'
+            sample = folder / 'candidate.json'
+            baseline.write_text(json.dumps(receipt()))
+            digest = hashlib.sha256(baseline.read_bytes()).hexdigest()
+            row = dict(receipt=baseline.name, sha256=digest, limits={'rss': 14})
+            manifest = {'profiles': {'session': row}}
+            path.write_text(json.dumps(manifest))
+            pin = hashlib.sha256(path.read_bytes()).hexdigest()
+
+            def compare(candidate, error=None, expected_pin=pin):
+                sample.write_text(json.dumps(candidate))
+                output, errors = io.StringIO(), io.StringIO()
+                with patch.object(profile_report, 'R1_SHA256', expected_pin), \
+                        redirect_stdout(output), redirect_stderr(errors):
+                    code = profile_report.main([str(sample), '--r1-budget', str(path)])
+                if error:
+                    self.assertEqual(code, 2)
+                    self.assertEqual(output.getvalue(), '')
+                    self.assertIn(error, errors.getvalue())
+                else:
+                    self.assertEqual(code, 0, errors.getvalue())
+                    return json.loads(output.getvalue())
+
+            result = compare(receipt((10, 15, 11)))
+            self.assertEqual(result['comparison']['rss'], 'above_proposed_envelope')
+            self.assertEqual(result['reference'], dict(workload='session',
+                receipt=baseline.name, receipt_sha256=digest, manifest_sha256=pin))
+            self.assertEqual(compare(receipt((10, None, 11)))['comparison']['rss'],
+                             'unavailable')
+            changed = receipt()
+            changed['context']['platform'] = 'different'
+            compare(changed, 'context mismatch')
+            changed['context']['workload'] = 'unknown'
+            compare(changed, 'no frozen R1 reference')
+            row['limits']['rss'] = 15
+            path.write_text(json.dumps(manifest))
+            compare(receipt(), 'budget.json')
+            changed_pin = hashlib.sha256(path.read_bytes()).hexdigest()
+            compare(receipt(), 'computed limits differ', changed_pin)
+            baseline.write_bytes(baseline.read_bytes() + b' ')
+            compare(receipt(), 'baseline.json', changed_pin)
+
     def test_envelope_range_and_quantum(self):
         result = profile_report.report(receipt())
         self.assertEqual(result['candidate']['metrics']['rss'][

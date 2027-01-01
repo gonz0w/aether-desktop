@@ -1,0 +1,77 @@
+{
+  "desktop_loader": {
+    "guest": "not-run",
+    "images": {
+      "FvwmDesktop": "2f1c23a2083d76466869b5642ca0e1f63f7e32148f7740e0da1c84854d07f68e",
+      "fvwm-desktop-worker": "03af0e5465a59d337e6e8115fcdcecb57665425fec7fb124ce8c1ef455b147a9",
+      "fvwm3": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+    },
+    "layout": "1/1 layout.test.stock desktop programs fit their individual slots...\nfvwm3 entry=0x3b34c4 pages=999\n\nFvwmDesktop entry=0x2011c0 pages=22\n\nfvwm-desktop-worker entry=0x2011c0 pages=22\nOK\nAll 1 tests passed.",
+    "qualified": false
+  },
+  "manager": {
+    "builtins": [
+      "udivti3",
+      "udivmodti4",
+      "ashlti3"
+    ],
+    "cjson": {
+      "bytes": 1121,
+      "sha256": "3384d75264549cd04a5c00538a15871785f3f6ba60a779781df747d591655892"
+    },
+    "clients": "491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411",
+    "compiler_rt": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+    "config": {
+      "bytes": 4297,
+      "sha256": "f32f3a02ae20578e9b104634ca6ab9ed2452ef6660f362aff1aa68eb1f177d51"
+    },
+    "files": {
+      "/usr/local/bin/fvwm3": {
+        "bytes": 3762264,
+        "mode": "0755",
+        "sha256": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+      }
+    },
+    "meson": "1.9.1",
+    "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+    "notice": {
+      "bytes": 16708,
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+    },
+    "panel_manager": true,
+    "process_client": "584ca188c7e820c5f53c9a282fd1a20c421f1a346dd9e72b72b26fca0514fcd6",
+    "qualified": false,
+    "runtime": "bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286",
+    "sdk": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+    "target": "x86_64-aether"
+  },
+  "visible_server_host_control": {
+    "code_budget": 65536,
+    "code_bytes": 62000,
+    "display_service_required": true,
+    "entry": "stock-pair",
+    "entry_stack_bytes": 11992,
+    "host_tests_passed": 22,
+    "installed": {
+      "manager": {
+        "bytes": 3762264,
+        "sha256": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+      },
+      "panel": {
+        "bytes": 27837,
+        "sha256": "2f1c23a2083d76466869b5642ca0e1f63f7e32148f7740e0da1c84854d07f68e"
+      },
+      "worker": {
+        "bytes": 27837,
+        "sha256": "03af0e5465a59d337e6e8115fcdcecb57665425fec7fb124ce8c1ef455b147a9"
+      },
+      "xserver": {
+        "bytes": 1361552,
+        "sha256": "a33d708aa38e4bf23bab7573f6ca7f526facbc059aa11f41597a1c0bc259abbd"
+      }
+    },
+    "native_executed": false,
+    "raw_sha256": "0a99a23a996a9915a3061c59dc7d71c871b815c3bc1826142ebd3db312fa33b0",
+    "runtime_bytes": 4080
+  }
+}

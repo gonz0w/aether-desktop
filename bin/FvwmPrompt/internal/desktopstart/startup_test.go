@@ -34,12 +34,12 @@ func TestStartup(t *testing.T) {
 			put(288+4*j, tc.epoch)
 		}
 		epoch := uint32(tc.epoch)
-		in, out, ok := record.Decode(tc.role, epoch)
+		in, out, ok := record.Decode(tc.role, epoch, 1)
 		if !ok || in.selector != 3 || out.selector != 6 {
 			t.Fatal(tc)
 		}
 		reject := func(role Role, g uint32, at int) {
-			a, b, ok := record.Decode(role, g)
+			a, b, ok := record.Decode(role, g, 1)
 			if ok || a != (Endpoint{}) || b != (Endpoint{}) {
 				t.Fatalf("%v accepted role %d epoch %d at %d", tc, role, g, at)
 			}
@@ -53,6 +53,16 @@ func TestStartup(t *testing.T) {
 				reject(tc.role, epoch, i)
 				record[i] ^= bit
 			}
+		}
+		const advanced = uint64(1)<<32 | 1
+		binary.LittleEndian.PutUint64(record[56:], advanced)
+		reject(tc.role, epoch, 56)
+		if _, _, ok := record.Decode(tc.role, epoch, advanced); !ok {
+			t.Fatal("advanced descriptor generation")
+		}
+		binary.LittleEndian.PutUint64(record[56:], 0)
+		if _, _, ok := record.Decode(tc.role, epoch, 0); ok {
+			t.Fatal("zero descriptor generation")
 		}
 	}
 }

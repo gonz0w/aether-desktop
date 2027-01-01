@@ -61,7 +61,7 @@ func TestSessionStatus(t *testing.T) {
 		if _, err := io.ReadFull(from, panel[:]); err != nil {
 			t.Fatal(err)
 		}
-		_, output, ok := panel.Decode(desktopstart.Panel, 1)
+		_, output, ok := panel.Decode(desktopstart.Panel, 1, 1)
 		if !ok {
 			t.Fatal("panel startup")
 		}

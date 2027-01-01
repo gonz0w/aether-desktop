@@ -22,7 +22,11 @@ bounded output on error. The next run passed.
   The original two-pipe control also passed both generations.
 - The startup unit test rejected all 7,296 individual bit flips across
   three records and wrong role and generation inputs. No endpoint was
-  returned on failure. Go tests passed for desktopstart, desktopcontroller
+  returned on failure. The stock fixture uses descriptor generation 1.
+  The [installed owner](https://github.com/gonz0w/Aether/blob/28cd6e57ddad25cc46383e9434afc32a7750b231/sys-init/prototypes/native-filesystem-session/visible_owner.rs)
+  advances that field on exec. The decoder requires an independently
+  supplied nonzero 64-bit value. Tests checked an upper-word mismatch,
+  an advanced generation and zero. Go tests passed for desktopstart, desktopcontroller
   and the worker command. Tagged vet passed including sessiontest.
   The combined amd64 framing and startup object called only the existing
   endpoint helper and runtime.panicBounds.

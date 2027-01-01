@@ -3,7 +3,7 @@
 package desktopstart
 
 // Startup is the fixed AEFDB001 record for the stock pair experiment.
-// The supervisor supplies the expected role and generation independently.
+// The supervisor supplies the expected role, epoch and channel independently.
 // Matching bytes alone never authorize a route.
 type Startup [304]byte
 
@@ -23,8 +23,12 @@ func (s *Startup) word(i int) uint32 {
 // returning either endpoint. The module uses fd 3/4, the worker fd 0/1.
 //
 //go:nosplit
-func (s *Startup) Decode(role Role, generation uint32) (Endpoint, Endpoint, bool) {
+func (s *Startup) Decode(role Role, generation uint32, channel uint64) (Endpoint, Endpoint, bool) {
 	var none Endpoint
+	// Exec advances the descriptor map independently of the process epoch.
+	if channel == 0 {
+		return none, none, false
+	}
 	fd := 0
 	switch role {
 	case Panel:
@@ -48,7 +52,11 @@ func (s *Startup) Decode(role Role, generation uint32) (Endpoint, Endpoint, bool
 		switch i {
 		case 16, 20, 48, 52:
 			continue
-		case 8, 44, 56:
+		case 56:
+			want = uint32(channel)
+		case 60:
+			want = uint32(channel >> 32)
+		case 8, 44:
 			want = 1
 		case 12:
 			want = 304

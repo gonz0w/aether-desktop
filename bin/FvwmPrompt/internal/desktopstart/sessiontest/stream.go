@@ -22,7 +22,7 @@ type Stream struct {
 }
 
 func Worker(record *desktopstart.Startup, epoch uint32, exchange Exchange) (*Stream, *Stream, error) {
-	in, out, ok := record.Decode(desktopstart.Worker, epoch)
+	in, out, ok := record.Decode(desktopstart.Worker, epoch, 1)
 	if !ok {
 		return nil, nil, errors.New("invalid worker startup")
 	}

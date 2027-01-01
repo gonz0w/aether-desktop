@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Go startup descriptors · #52 and Aether #411
+
+Cam prioritized installed Go panel launch and worker communication.
+Codex leads `codex/52-go-descriptors` from #766 with Aether #681.
+Decode the complete panel and worker descriptor records in import-free
+Go. Require exact role, generation, direction, history and rights,
+malformed input controls, two host exchanges with the actual stream
+owner, amd64 object inspection, repository checks and separate review.
+No native authority, OS changes, installed selection or guest. Lead owns
+private temporary host scratch up to 1.5 GiB through compact export and review.
+Stop on drift, unexplained recurrence or two diagnosed corrections.
+
+[Aether #681](https://github.com/gonz0w/Aether/pull/681) merged.
+The [descriptor check](verification/GO-DESCRIPTORS-2027-01-01.md) passed
+a host panel reply to the manager and two complete worker exchanges.
+Native routing, executable admission, application discovery and the
+installed boot remain open. The host supplies identities and lifetimes.
+
 ### Panel and worker session pipes · #52 and Aether #411
 
 Cam prioritized installed panel launch and worker communication.

@@ -190,6 +190,13 @@ The [session result](../../dev-docs/verification/GO-SESSION-2027-01-01.md)
 covers a status request through the two available pipes, with a
 separate worker process. It does not replace installed boot checks.
 
+For the stock pair use [Aether #681](https://github.com/gonz0w/Aether/tree/28cd6e57ddad25cc46383e9434afc32a7750b231)
+and add `--stock` to the command above. The driver instruments a pinned
+private copy of the host fixture to expose each full startup record.
+Require the manager acknowledgement followed by two worker generations.
+The [descriptor check](../../dev-docs/verification/GO-DESCRIPTORS-2027-01-01.md)
+explains which parts of startup remain simulated.
+
 ### Cross-build the stock Slate C programs and data
 
 Follow [the process client instructions](#link-the-native-module-process-client)

@@ -119,6 +119,28 @@ and Desktop source pin unchanged until their owners select a replacement.
 The plan does not test execution, qualify an installed session, or select
 the OS grants and external display, fonts and terminal needed to run it.
 
+### Link the stock Go startup exchange
+
+Use Python 3.12 or later on macOS arm64 with Zig 0.16.0. Set
+`os_src` to a stationary public [Aether source tree](https://github.com/gonz0w/Aether/tree/3b8e45488014aec6c6dad99d33346695bfc3f4fe),
+`go_sdk` to the official go1.27.2.darwin-arm64.tar.gz archive and
+`go_out` to a fresh directory outside both source trees. The builder
+checks the compiler archive and copied runtime and loader inputs.
+It uses only local files. Allow 1 GiB for temporary builds and caches.
+
+```sh
+python3 -B tools/maintenance/aether_go.py --aether "$os_src" \
+    --sdk "$go_sdk" --output "$go_out"
+```
+
+The two outputs are `aether.elf` and `receipt.json`. Keep this
+development image separate from the installed selection. It links
+the shared Go request code into one ordinary application with a
+single bounded stdout write and exit. The host checks the application
+with Aether's test I/O and admits the target image with the kernel
+ELF parser. It never executes the ELF. See the [runtime result](../../dev-docs/verification/NATIVE-GO-2027-01-01.md)
+for the remaining work before either stock executable can start.
+
 ### Cross-build the stock Slate C programs and data
 
 Follow [the process client instructions](#link-the-native-module-process-client)

@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Native Go runtime linkage · #52 and Aether #411
+
+Cam prioritized the native Go runtime for the installed desktop.
+Codex leads `codex/52-native-go` from #761. Link the panel and worker
+startup requests with the pinned Aether freestanding runtime for the
+ordinary x86_64 loader. Require host execution of the same exchange,
+linked code and TLS checks, loader admission and refusal controls,
+repository checks and separate review. No OS edits, grants, guest,
+installation or full runtime claim. Lead owns private temporary SDK,
+cache and image storage below 1.5 GiB until compact export and review.
+Stop on drift, unexplained recurrence or two diagnosed corrections.
+
+The [native link](verification/NATIVE-GO-2027-01-01.md) passed host
+exchange and write controls, disassembly checks and Aether loader
+admission with 20 pages. Two builds matched all 18,899 bytes. This is
+one ordinary executable. Neither full Go program nor a guest ran.
+Keep module pipes, file access, timers and child lifecycle open.
+
 ### Go panel and worker startup · #52 and Aether #411
 
 Cam prioritizes running FvwmDesktop and fvwm-desktop-worker on Aether.

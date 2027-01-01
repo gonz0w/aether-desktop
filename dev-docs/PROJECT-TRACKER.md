@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Live long field checkpoint · #54
+
+Codex leads `codex/54-live-scroll-checkpoint` from #754. Users editing
+long mixed-direction text must see the viewport move beyond the caret.
+Run all eight Form and Script profiles on offline Linux ARM64. Require
+paired pixel comparisons, capture and teardown checks, visual inspection,
+repository checks and separate review. Preserve earlier observations.
+No rendering changes, native Aether or physical readability claims.
+The lead owns desktop54-scroll for 35 minutes with two CPUs, 3 GiB RAM
+and 4 GiB tmpfs at /tmp/work. Keep up to 16 MiB of compact receipts
+and captures under verification/LIVE-SCROLL-2027-01-01 through review.
+Retire scratch after export. Allow two diagnosed corrections and stop
+on input drift or unexplained recurrence.
+
+The [Linux checkpoint](verification/LIVE-SCROLL-2027-01-01.md) clears
+the #753 and #754 live queue. Eight runs and all 36 PNGs passed the
+capture checks. Independent pixel counts agreed with every receipt.
+Visual review confirmed HEAD to TAIL in all eight pairs. The fixed
+Script fallback still shows indistinct or substituted Hebrew glyphs.
+Keep that limitation with #54 alongside physical and installed checks.
+
 ### Text captures after teardown · #54
 
 Codex leads `codex/54-text-capture-integrity` from #753. Require

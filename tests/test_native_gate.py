@@ -12,7 +12,7 @@ import sys
 import tempfile
 import unittest
 
-from check_session_entry import check_entry
+from check_session_entry import check_entry, check_fields
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,7 +69,12 @@ if name == 'meson':
         icon.parent.mkdir(parents=True)
         icon.write_bytes(pathlib.Path('default-config/fvwm-x.png').read_bytes())
         launcher = stage / 'bin/fvwm-session'
-        launcher.write_bytes(program.read_bytes())
+        built = pathlib.Path(args[args.index('-C')+1]) / 'bin/FvwmPrompt/fvwm-session'
+        built.parent.mkdir(parents=True, exist_ok=True)
+        built.write_bytes(program.read_bytes())
+        launcher.write_bytes(built.read_bytes())
+        if os.environ.get('NATIVE_GATE_TEST_FAIL') == 'stale':
+            launcher.write_bytes(b'#!/bin/sh\\nexit 1\\n')
         launcher.chmod(0o755)
         for client in ('FvwmPrompt', 'FvwmCommand', 'fvwm-menu-xlock', 'fvwm-menu-directory', 'fvwm-menu-desktop'):
             exe = stage / 'bin' / client
@@ -107,7 +112,8 @@ if name == 'meson':
         self.assertIn('-Dpkg_config_path=/private/test-libs', args)
         self.assertTrue((self.build / 'install-stage/usr/local/bin/fvwm3').exists())
         self.assertIn(['python3', ['-B', 'tests/check_session_entry.py',
-                                   str(self.build / 'install-stage')]], calls)
+                                   str(self.build / 'install-stage'),
+                                   '--build', str(self.build)]], calls)
 
     def test_session_entry_and_references(self):
         self.run_gate()
@@ -133,6 +139,32 @@ if name == 'meson':
             check_entry(stage)
         icon.unlink()
         with self.assertRaisesRegex(ValueError, 'missing regular'):
+            check_entry(stage)
+
+    def test_stale_executable_launcher_fails_the_gate(self):
+        self.env['NATIVE_GATE_TEST_FAIL'] = 'stale'
+        self.run_gate(succeeds=False)
+        with self.assertRaisesRegex(ValueError, 'current build'):
+            check_entry(self.build / 'install-stage', self.build)
+
+    def test_picker_restrictions_and_empty_launcher(self):
+        self.run_gate()
+        stage = self.build / 'install-stage'
+        prefix = stage / 'usr/local'
+        entry = prefix / 'share/xsessions/fvwm3.desktop'
+        original = entry.read_text()
+        check_entry(stage)
+        for key in ('Hidden=true', 'NoDisplay=true', 'OnlyShowIn=Other;', 'NotShowIn=FVWM;',
+                    'TryExec=/missing', 'DBusActivatable=true'):
+            entry.write_text(original + key + '\n')
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, 'configured template'):
+                    check_entry(stage)
+                with self.assertRaisesRegex(ValueError, 'selection override'):
+                    check_fields(entry.read_bytes())
+        entry.write_text(original)
+        (prefix / 'bin/fvwm-session').write_bytes(b'')
+        with self.assertRaises(ValueError):
             check_entry(stage)
 
     def test_hidden_session_fails_the_gate(self):

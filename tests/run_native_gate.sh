@@ -79,5 +79,5 @@ fi
 stage_dir=$(cd "$build_dir" && pwd)/install-stage
 meson install -C "$build_dir" --destdir "$stage_dir"
 "$stage_dir/usr/local/bin/fvwm3" --version
-"$python_bin" -B tests/check_session_entry.py "$stage_dir"
+"$python_bin" -B tests/check_session_entry.py "$stage_dir" --build "$build_dir"
 echo "$system build, tests, and staged installation passed: $stage_dir"

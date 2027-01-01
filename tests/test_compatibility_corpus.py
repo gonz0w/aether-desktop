@@ -108,6 +108,7 @@ class Corpus(unittest.TestCase):
             "read_piperead_descriptors_not_inherited": "passed",
             "initial_frame_size": [206, 150],
             "reload_preserved_geometry": True,
+            "function_order": ["compat-function-begin", "compat-function-end"],
             "resized_client": [280, 160],
             "theme_and_function_geometry": [120, 90, 286, 190],
             "mouse_binding": "compat-binding",
@@ -130,6 +131,7 @@ class Corpus(unittest.TestCase):
                 driver.check_observations(data)
         for name, value in [
                 ("theme_reload_order", driver.ORDER[::-1]),
+                ("function_order", driver.FUNCTION_ORDER[::-1]),
                 ("reload_preserved_geometry", 1),
                 ("initial_frame_size", [206, 151]),
                 ("resized_client", [280, 159]),
@@ -143,6 +145,50 @@ class Corpus(unittest.TestCase):
         data["descriptor_reports"]["theme_reload_order"]["pipe-fds.txt"] = "4"
         with self.assertRaisesRegex(ValueError, "descriptor_reports"):
             driver.check_observations(data)
+
+    def test_descriptor_bytes(self):
+        report = self.root / "report"
+        report.write_bytes(b"0\n")
+        self.assertEqual(driver.descriptor_report(report), "0")
+        link = self.root / "link"
+        link.symlink_to(report)
+        with self.assertRaisesRegex(ValueError, "regular"):
+            driver.descriptor_report(link)
+        for raw in (b"", b"0", b" 0\n", b"0\r\n", b"0\n\n", b"1\n", b"0\n" * 100):
+            report.write_bytes(raw)
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                driver.descriptor_report(report)
+
+    def test_ordered_stream(self):
+        begin, end = driver.FUNCTION_ORDER
+        for messages in ([begin, end], [end, begin, end], [begin, begin, end],
+                         [begin, "extra", end], ["compat-mouse-done", "compat-binding"]):
+            client, peer = socket.socketpair()
+            with self.subTest(messages=messages), client, peer:
+                client.settimeout(1)
+                connection = driver.Connection.__new__(driver.Connection)
+                connection.socket = client
+                connection.pending = b""
+                for message in messages:
+                    peer.sendall(b"{}\n" + json.dumps(
+                        {"echo": {"message": message}}).encode() + b"\n")
+                observed = []
+                if messages == [begin, end]:
+                    driver.expect_sequence(connection, driver.FUNCTION_ORDER, observed)
+                    self.assertEqual(observed, messages)
+                elif messages[0] == "compat-mouse-done":
+                    with self.assertRaisesRegex(ValueError, "compat-binding"):
+                        driver.binding_echo(connection, "mouse")
+                else:
+                    with self.assertRaises(ValueError):
+                        driver.expect_sequence(connection, driver.FUNCTION_ORDER, observed)
+                    self.assertEqual(observed, messages[:2 if messages[0] == begin else 1])
+
+    def test_record_limit(self):
+        records = iter([{}] * 256 + [{"echo": {"message": "late"}}])
+        connection = SimpleNamespace(record=lambda: next(records))
+        with self.assertRaisesRegex(TimeoutError, "late"):
+            driver.expect_sequence(connection, ["late"], [])
 
     def test_binding_boundary(self):
         def echo(message):

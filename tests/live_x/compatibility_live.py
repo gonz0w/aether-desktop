@@ -25,6 +25,7 @@ FROZEN = {
     "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
     "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c",
 }
+FUNCTION_ORDER = ["compat-function-begin", "compat-function-end"]
 ORDER = ["compat-read-begin", "compat-nested-begin", "compat-nested-end",
          "compat-pipe-begin", "compat-pipe-end", "compat-read-end",
          "compat-read-return"]
@@ -69,6 +70,7 @@ def check_observations(evidence):
         "read_piperead_descriptors_not_inherited": "passed",
         "initial_frame_size": [206, 150],
         "reload_preserved_geometry": True,
+        "function_order": FUNCTION_ORDER,
         "resized_client": [280, 160],
         "theme_and_function_geometry": [120, 90, 286, 190],
         "mouse_binding": "compat-binding",
@@ -82,21 +84,45 @@ def check_observations(evidence):
             raise ValueError(f"missing or incorrect observation {name}: {actual!r}")
 
 
+def expect_sequence(connection, expected, observed):
+    deadline = time.monotonic() + 5
+    for _ in range(256):
+        if time.monotonic() >= deadline:
+            break
+        record = connection.record()
+        if "echo" not in record:
+            continue
+        message = record["echo"].get("message")
+        wanted = expected[len(observed)]
+        observed.append(message)
+        if message != wanted:
+            raise ValueError(f"expected {wanted}, got {message!r}")
+        if len(observed) == len(expected):
+            return
+    raise TimeoutError(f"missing {expected[len(observed)]}")
+
+
+def echo_marker(connection, marker):
+    connection.send(f"Echo {marker}\n".encode())
+    expect_sequence(connection, [marker], [])
+
+
 def binding_echo(connection, action):
     # Both bindings emit the same text. Finish the current action's echo
     # stream before injecting the next one, rejecting any queued duplicate.
-    connection.expect_echo("compat-binding")
-    marker = f"compat-{action}-done"
-    connection.send(f"Echo {marker}\n".encode())
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline:
-        message = connection.record().get("echo", {}).get("message")
-        if message is None:
-            continue
-        if message != marker:
-            raise ValueError(f"expected {marker}, got {message!r}")
-        return "compat-binding"
-    raise TimeoutError(f"missing {marker}")
+    expect_sequence(connection, ["compat-binding"], [])
+    echo_marker(connection, f"compat-{action}-done")
+    return "compat-binding"
+
+
+def descriptor_report(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"expected regular report {path.name}")
+    with path.open("rb") as stream:
+        raw = stream.read(17)
+    if raw != b"0\n":
+        raise ValueError(f"unexpected descriptor report {path.name}: {raw!r}")
+    return "0"
 
 
 def run(options):
@@ -172,21 +198,13 @@ def exercise(options, runtime, evidence, artifact):
             reports = {}
             evidence.setdefault("descriptor_reports", {})[key] = reports
             evidence[key] = observed
-            for _ in range(256):
-                message = connection.record().get("echo", {}).get("message")
-                if message is not None:
-                    observed.append(message)
-                if message == "compat-read-return":
-                    break
-            assert observed == ORDER, observed
+            expect_sequence(connection, ORDER, observed)
             for name in ("read-fds.txt", "pipe-fds.txt"):
                 report = runtime.root / name
                 wait_for_predicate("config module descriptor report",
                                    lambda: report.exists() and report.stat().st_size > 0,
                                    time.monotonic() + 5, process=process)
-                value = report.read_text().strip()
-                reports[name] = value
-                assert value == "0", value
+                reports[name] = descriptor_report(report)
 
         load_theme("read_piperead_order")
         client = Client(display)
@@ -203,8 +221,8 @@ def exercise(options, runtime, evidence, artifact):
         wait_for_predicate("theme extents", initial_size,
                            time.monotonic() + 5, process=process)
         connection.send(f"WindowId {client.window} CompatResize\n".encode())
-        connection.expect_echo("compat-function-begin")
-        connection.expect_echo("compat-function-end")
+        evidence["function_order"] = []
+        expect_sequence(connection, FUNCTION_ORDER, evidence["function_order"])
 
         def resized():
             size = client.geometry(client.window)[2:]
@@ -217,7 +235,7 @@ def exercise(options, runtime, evidence, artifact):
                            time.monotonic() + 5, process=process)
         before = tuple(evidence["theme_and_function_geometry"])
         load_theme("theme_reload_order")
-        connection.echo("compat-reload-applied")
+        echo_marker(connection, "compat-reload-applied")
         wait_for_predicate("theme reload geometry",
                            lambda: client.geometry(frame) == before,
                            time.monotonic() + 5, process=process)
@@ -251,7 +269,7 @@ def exercise(options, runtime, evidence, artifact):
         key(b"Escape")
         wait_for_predicate("menu pointer release", lambda: not pointer.grabbed(),
                            time.monotonic() + 5, process=process)
-        connection.echo("compat-final")
+        echo_marker(connection, "compat-final")
         evidence["themed_menu_popup_and_dismissal"] = "passed"
         evidence["server_generated_mouse_and_key_bindings"] = "passed"
         evidence["read_piperead_descriptors_not_inherited"] = "passed"

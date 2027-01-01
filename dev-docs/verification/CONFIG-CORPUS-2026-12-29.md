@@ -138,3 +138,33 @@ This completes the queued Linux marker check. The [Aether launch
 restriction](C2-PROBE-2026-12-31.md), installed observations and
 frozen release candidate remain open. The previous Rosetta failure
 is preserved.
+
+## Ordered function observations, 2027-01-01 · #3 and #5
+
+Before this change a socket pair could deliver end, begin, begin,
+end and still satisfy the two function waits. An early mouse marker
+could also be skipped before the binding. Stripping the C2 result
+accepted a bare zero, leading space or an extra newline. The driver
+now checks each echo after readiness in order, records the observed
+C4 sequence and accepts only the probe's zero plus LF. Unrelated
+non-echo packets remain legal.
+
+All 17 host tests passed with
+`python3 -B tests/test_compatibility_corpus.py`. Repeated the offline
+ARM64 recipe above on d622e4b9f with the two Python files in this
+change, running setup from /tmp/work with explicit source directory
+src. Both Meson tests passed. GCC initializer and Xvfb extended
+keysym warnings persisted. The 23 CMD_Echo records showed readiness,
+seven load echoes, function begin then end, seven reload echoes,
+reload applied, binding then mouse done, binding then key done and
+the final marker in that order.
+
+The [receipt](CONFIG-CORPUS-2027-01-01.json) matched the lab copy
+(`bbb0d250118d0183a91f76b78735f5467de64df761e5f68dd91f4c99584e484e`).
+Independent hashes matched both Python files locally and all recorded
+inputs and fixtures. Compared with December 31, only the executable
+and driver hashes changed and function_order was added. Retired
+desktop3-order (f5be03c81db0, 435312 KiB scratch, 65536 bytes writable
+layer, no mounts from the host) after export. Host free space went
+from 798520868 to 798562856 KiB. Installed Aether checks and the
+frozen candidate remain outstanding.

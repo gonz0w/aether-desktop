@@ -1,0 +1,79 @@
+{
+  "status": "passed",
+  "installed_qualified": false,
+  "display_source": "Xvfb",
+  "input_sha256": {
+    "manager": "ccd5bc19002908d8954f2098b5cc7a426b6597951cbac9523fcdd77b7a8181d2",
+    "FvwmMFL": "25e798e792f7e1e2a3e9fa8ae082549fbb8da6bb7f633d198623378f561bb79a",
+    "module-fd-probe": "7b176ce1bc954ec1e1f16aa637b58b8446a1e34aaa521af2b12d0b5b1a254fef",
+    "driver": "e2daa127fab53c7bfeb6ff930d6a674b7d5236fc413f1bfceb5dde3be7912d60"
+  },
+  "configuration_sha256": {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c"
+  },
+  "descriptor_reports": {
+    "read_piperead_order": {
+      "read-fds.txt": "0",
+      "pipe-fds.txt": "0"
+    },
+    "theme_reload_order": {
+      "read-fds.txt": "0",
+      "pipe-fds.txt": "0"
+    }
+  },
+  "read_piperead_order": [
+    "compat-read-begin",
+    "compat-nested-begin",
+    "compat-nested-end",
+    "compat-pipe-begin",
+    "compat-pipe-end",
+    "compat-read-end",
+    "compat-read-return"
+  ],
+  "initial_frame_size": [
+    206,
+    150
+  ],
+  "function_order": [
+    "compat-function-begin",
+    "compat-function-end"
+  ],
+  "resized_client": [
+    280,
+    160
+  ],
+  "theme_and_function_geometry": [
+    120,
+    90,
+    286,
+    190
+  ],
+  "theme_reload_order": [
+    "compat-read-begin",
+    "compat-nested-begin",
+    "compat-nested-end",
+    "compat-pipe-begin",
+    "compat-pipe-end",
+    "compat-read-end",
+    "compat-read-return"
+  ],
+  "reload_preserved_geometry": true,
+  "mouse_binding": "compat-binding",
+  "key_binding": "compat-binding",
+  "themed_menu_popup_and_dismissal": "passed",
+  "server_generated_mouse_and_key_bindings": "passed",
+  "read_piperead_descriptors_not_inherited": "passed",
+  "final_configuration_sha256": {
+    "theme.fvwm": "4e17dba89c5c5822c57b9775e4c1d88e2d344682ddde68df68f395302323cd33",
+    "nested config.fvwm": "d0bc81a562c38e65ce4907749ddaf3c03fd384a4ef9dcf409c1951449e7f8798",
+    "pipe config.fvwm": "8f30fec898c92fa6e59f3af2d391fd8d70ffe3d35e054f4404de7fc40d56158c"
+  },
+  "final_input_sha256": {
+    "manager": "ccd5bc19002908d8954f2098b5cc7a426b6597951cbac9523fcdd77b7a8181d2",
+    "FvwmMFL": "25e798e792f7e1e2a3e9fa8ae082549fbb8da6bb7f633d198623378f561bb79a",
+    "module-fd-probe": "7b176ce1bc954ec1e1f16aa637b58b8446a1e34aaa521af2b12d0b5b1a254fef",
+    "driver": "e2daa127fab53c7bfeb6ff930d6a674b7d5236fc413f1bfceb5dde3be7912d60"
+  }
+}

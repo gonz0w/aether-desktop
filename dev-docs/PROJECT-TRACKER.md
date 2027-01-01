@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Ordered configuration observations · #3 and #5
+
+Codex leads `codex/3-ordered-function-evidence` from #756. Verify
+the C1–C6 echo sequence, exact C2 reports and recorded C4 function
+order without changing the corpus, manager or probe. Require host
+regressions, a focused Linux ARM64 Xvfb replay, independent receipt
+and log checks, repository checks and separate review. No installed
+or release qualification. The lead owns desktop3-order offline for
+20 minutes with two CPUs, 3 GiB RAM and 4 GiB tmpfs at /tmp/work.
+Export compact results below 128 KiB under verification before retiring
+scratch. Stop on input drift, unexplained recurrence or two diagnosed
+corrections.
+
+The [January 1 replay](verification/CONFIG-CORPUS-2026-12-29.md)
+passed 17 host tests and both Linux tests. All 23 manager echoes
+matched and the new receipt preserves function order. Scratch retired.
+The Aether launch restriction and installed and candidate checks remain.
+
 ### Script core font fallback · #54
 
 Codex leads `codex/54-core-font` from #755. For users editing mixed

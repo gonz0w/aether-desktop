@@ -700,7 +700,10 @@ use after installation.
 Add `--package-costs` to either visible stage check to compare selections.
 For each package, `package_costs` lists its direct requirements in
 `depends` and the complete selection including itself in `includes`.
-The `bytes` field counts all target files in that selection. To measure
+The `file_count` field counts installed paths in that selection. The
+`by_kind` fields give program, configuration and notice bytes, including
+dependencies. They sum to `bytes`. Count shared requirements once per
+selection and distinct copies of a notice once per target. To measure
 the increment over an existing selection, look up the existing package
 in the new package's `additional_bytes_after` table. For example,
 `package_costs.go-command-client.additional_bytes_after.aether-desktop`

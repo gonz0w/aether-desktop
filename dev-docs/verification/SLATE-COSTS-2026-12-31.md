@@ -19,6 +19,32 @@ Adding the display and terminal after that brings in the last two files.
 | aether-display | 56 | 1,654,127 | 6,544 |
 | aether-terminal | 56 | 1,803,759 | 156,176 |
 
+## Attribution from saved records · January 1
+
+For #226 and #52, the expanded `--package-costs` report gives the
+following byte counts for each selection including dependencies.
+
+| Selection | Programs | Configuration | Notices |
+| --- | ---: | ---: | ---: |
+| xvfb-aether | 1,361,552 | 0 | 286,031 |
+| aether-desktop | 5,133,368 | 1,545 | 640,364 |
+| fvwm-mfl | 5,462,024 | 1,545 | 640,364 |
+| go-command-client | 5,507,579 | 1,545 | 659,944 |
+| aether-display | 1,368,096 | 0 | 286,031 |
+| aether-terminal | 1,517,728 | 0 | 286,031 |
+
+The original stage was unavailable. To reproduce this calculation,
+match the manifest and payload digests on the [programs](slate-684/visible-linkage.json)
+and [notices](slate-684/notice-sources.json) to the host receipt.
+Group their six and 123 records by owner. Assign both configuration
+files to aether-desktop. The decoration fragment contributes 1,372 bytes
+and the [launch arguments](slate-684/checkpoint.json) contribute 173
+bytes with one LF per argument. The current `visible-decorations`
+output matched the saved argument list. Use the saved direct dependencies
+to recompute each selection with `aether_package.package_costs`.
+All six file counts matched the table above. Removing the two new fields
+reproduced the six original cost records, including all 36 increments.
+
 ## Reproduce the comparison
 
 Run the [pinned command](SLATE-LINKAGE-2026-12-31.md#repeat-the-comparison)

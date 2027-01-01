@@ -18,6 +18,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "live_x"))
 import script_shaping_live as driver
 
 
+class CoreFontCells(unittest.TestCase):
+    def test_nonblank_distinct_cells(self):
+        rows = [[0] * 48 for _ in range(23)]
+        for x in (5, 12, 19):
+            rows[10][x] = 0xffffff
+        driver.check_core_cells(5, 23, rows)
+        with self.assertRaisesRegex(ValueError, "six-pixel"):
+            driver.check_core_cells(5, 41, rows)
+        rows[10][19] = 0
+        rows[16][17] = 0xffffff  # A caret is not glyph ink.
+        with self.assertRaisesRegex(ValueError, "nonblank"):
+            driver.check_core_cells(5, 23, rows)
+        rows[10][17] = 0xffffff
+        with self.assertRaisesRegex(ValueError, "distinct"):
+            driver.check_core_cells(5, 23, rows)
+
+
 class ScriptEvidence(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

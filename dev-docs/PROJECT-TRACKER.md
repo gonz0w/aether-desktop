@@ -102,6 +102,29 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Development panel manager · #52 and Aether #411
+
+Codex leads `codex/52-panel-manager` from #767 against Aether #684.
+Select FvwmDesktop through the separate development manager and
+the exact stock process adapter. Suppress the built-in MFL launch only
+in this build. Check both name selectors, C adapter, build flags,
+source pins, rejection of mixed profiles, repository checks and
+separate review. Preserve existing builds and installed profiles.
+No guest or installation. Queue full manager linkage with the two
+native Go clients. Lead retires temporary test inputs after compact
+export and review.
+Keep host scratch below 64 MiB and stop on input drift or unexplained recurrence.
+
+Host checks against signed Aether `af22cf6c8` passed. Clang 21.1.8
+with C11 and warnings as errors ran both `test_aether_ipc_check.c`
+variants and the stock `fd-desktop-exec-tests.c` adapter. Staging
+accepted all 49 inputs at SHA-256
+`584ca188c7e820c5f53c9a282fd1a20c421f1a346dd9e72b72b26fca0514fcd6`.
+The ordinary pin refused that tree and the development pin refused
+a one-byte change. All 21 manager maintenance tests and `make check`
+passed. [Build instructions](../tools/maintenance/AETHER-PACKAGING.md#link-the-native-module-process-client).
+The SK socket exchange, four real images and guest boot remain open.
+
 ### Go startup descriptors · #52 and Aether #411
 
 Cam prioritized installed Go panel launch and worker communication.

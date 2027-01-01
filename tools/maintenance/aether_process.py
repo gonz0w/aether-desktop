@@ -29,11 +29,24 @@ WRAPS = ('main', '_exit', '__aether_io', 'read', 'write', 'close',
 
 
 # Public Aether 254a86ff includes the terminal and X server adapters.
-# Keep the accepted process client for every non-diagnostic build.
+# Keep the accepted process client for ordinary builds.
 RESTART_CLIENT = '751b7daa43cdfb72f66e2cfdb595c5f7ef17332bf38f672fbf1b395fb177514d'
 
 
-def stage_client(root, dest, *, pinned_restart=False):
+# Aether #684 provides the separate FvwmDesktop exec adapter.
+PANEL_CLIENT = '584ca188c7e820c5f53c9a282fd1a20c421f1a346dd9e72b72b26fca0514fcd6'
+
+
+def client_pin(*, pinned_restart=False, panel_manager=False):
+    if panel_manager and pinned_restart:
+        raise ValueError('panel manager excludes restart transport')
+    if panel_manager:
+        return PANEL_CLIENT
+    return RESTART_CLIENT if pinned_restart else CLIENT
+
+
+def stage_client(root, dest, *, pinned_restart=False, panel_manager=False):
+    expected = client_pin(pinned_restart=pinned_restart, panel_manager=panel_manager)
     # Compile only these inputs, including headers. Never search another tree
     # for quoted includes or run a build script from the supplied checkout.
     seal = hashlib.sha256()
@@ -50,7 +63,7 @@ def stage_client(root, dest, *, pinned_restart=False):
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open('xb') as output:
             output.write(data)
-    if seal.hexdigest() != (RESTART_CLIENT if pinned_restart else CLIENT):
+    if seal.hexdigest() != expected:
         raise ValueError(f'unexpected native process client: {seal.hexdigest()}')
 
 
@@ -70,9 +83,9 @@ def stage_restart(root, work):
         output.write(data)
 
 
-def compile_client(root, support, sdk, tools, run, *, pinned_restart=False):
+def compile_client(root, support, sdk, tools, run, *, pinned_restart=False, panel_manager=False):
     work = support / 'process'
-    stage_client(root, work, pinned_restart=pinned_restart)
+    stage_client(root, work, pinned_restart=pinned_restart, panel_manager=panel_manager)
     musl = deps.unpack(sdk, 'musl-1.2.6.tar.gz', work,
                        {'musl-1.2.6.tar.gz': (1082499, MUSL)})
     # As in Aether's r1-zsh-source.py, keep musl's child TID/list repair
@@ -97,6 +110,8 @@ def compile_client(root, support, sdk, tools, run, *, pinned_restart=False):
                 musl / 'arch/generic', '-D_GNU_SOURCE', '-DREBIND_LIBC_REPAIR']
     flags = [*inc, '-Wextra', '-Werror', '-DAEFD_FORK_BINDINGS',
              '-DAEFD_EXEC_BINDINGS', '-DAEFD_DESKTOP']
+    if panel_manager:
+        flags.append('-DAEFD_DESKTOP_STOCK')
     objects = []
     if pinned_restart:
         stage_restart(root, work)

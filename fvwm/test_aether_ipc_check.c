@@ -89,8 +89,21 @@ static void test_installed_module(void)
 {
 	const char *dir = "/usr/local/libexec/fvwm3/1.1.6";
 
+#ifdef AETHER_PANEL_MANAGER
+	assert(aether_ipc_module_selected(dir, "FvwmDesktop"));
+	assert(aether_ipc_module_selected(
+		NULL, "/usr/local/libexec/fvwm3/1.1.6/FvwmDesktop"));
+	assert(!aether_ipc_module_selected(dir, "FvwmMFL"));
+	assert(!aether_ipc_module_selected(dir, AETHER_IPC_MODULE));
+	assert(!aether_ipc_module_selected(NULL, "FvwmDesktop"));
+	assert(!aether_ipc_module_selected("/tmp", "FvwmDesktop"));
+	assert(!aether_ipc_module_selected(dir, "./FvwmDesktop"));
+	assert(!aether_ipc_module_selected(dir, "FvwmDesktop.extra"));
+#else
+	assert(!aether_ipc_module_selected(dir, "FvwmDesktop"));
 	assert(aether_ipc_module_selected(dir, "FvwmMFL"));
 	assert(aether_ipc_module_selected(NULL, AETHER_IPC_MODULE));
+#endif
 	assert(!aether_ipc_module_selected(NULL, "FvwmMFL"));
 	assert(!aether_ipc_module_selected("", "FvwmMFL"));
 	assert(!aether_ipc_module_selected("/tmp", "FvwmMFL"));

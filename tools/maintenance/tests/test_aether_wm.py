@@ -20,6 +20,41 @@ class NativeManagerTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
 
+    def test_panel_manager_requires_separate_process_build(self):
+        args = ['build', '--sdk', 'sdk', '--runtime', 'runtime/rt.a',
+                '--clients', 'clients', '--compiler-rt', 'rt.tar.xz',
+                '--output', str(self.root / 'out'), '--panel-manager']
+        sources = ['--process-sources', str(self.root / 'os')]
+        for option in (None, '--slate', '--stock', '--personal-config',
+                       '--pinned-restart', '--startup-diagnostics'):
+            extra = sources + [option] if option else []
+            with self.subTest(option=option), patch.object(sys, 'argv', args + extra), \
+                    patch.object(sys, 'stderr'), patch.object(wm, 'build') as build:
+                with self.assertRaises(SystemExit):
+                    wm.main()
+                build.assert_not_called()
+        with patch.object(sys, 'argv', args + sources), patch.object(wm, 'build', return_value={}) as build:
+            wm.main()
+            self.assertIs(build.call_args.kwargs['panel_manager'], True)
+
+    def test_panel_manager_flags_and_client_pin(self):
+        work = self.root / 'build'
+        (work / 'support/process').mkdir(parents=True)
+        tools = {k: self.root / k for k in ['clang', 'ar', 'lld']}
+        for selected in (False, True):
+            with patch.object(wm.shutil, 'which', return_value='/usr/bin/pkg-config'):
+                path = wm.cross_file(work, tools, self.root, self.root / 'rt.a',
+                                     self.root, Mock(), ['process.o'], panel_manager=selected)
+            cross = ConfigParser(interpolation=None)
+            cross.read(path)
+            flags = ast.literal_eval(cross['built-in options']['c_args'])
+            self.assertIn('-DAETHER_DESKTOP_IPC', flags)
+            self.assertEqual('-DAETHER_PANEL_MANAGER' in flags, selected)
+            self.assertEqual(wm.process.client_pin(panel_manager=selected),
+                             wm.process.PANEL_CLIENT if selected else wm.process.CLIENT)
+        with self.assertRaises(ValueError):
+            wm.process.client_pin(panel_manager=True, pinned_restart=True)
+
     def test_slate_embeds_shipped_core_defaults(self):
         work = self.root / 'build'
         support = work / 'support'

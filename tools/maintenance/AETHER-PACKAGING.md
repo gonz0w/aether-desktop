@@ -587,6 +587,18 @@ The recorded loader check used the Aether test fixture with the missing
 `total_ticks` constant set to zero. If the unmodified loader fails to compile,
 report that separately from a failure to admit either image.
 
+For the separate development manager, use the same `aether_wm.py`
+command with `--panel-manager`, a fresh output directory and
+`--process-sources` pointing to public Aether
+[af22cf6](https://github.com/gonz0w/Aether/commit/af22cf6c8b37b1a0ac94a6b89b4a2cc296cd8805).
+This stages only `/usr/local/bin/fvwm3`. Keep the pinned runtime and overlay
+inputs. The two-image loader command above does not apply here.
+The development supervisor supplies the module directory and starts
+`FvwmDesktop` through StartFunction. This manager omits the built-in
+MFL launch and refuses other module paths. Use a separate output for
+the existing `--stock` C and data build. Neither output is a complete
+installed desktop.
+
 For startup diagnostics, use a separate fresh output directory and add
 `--startup-diagnostics` to the `aether_wm.py` command above. The option
 requires `--process-sources`. Keep this diagnostic output separate from the

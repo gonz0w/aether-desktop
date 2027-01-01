@@ -175,6 +175,34 @@ fixture separate from installed packages. It uses fixed development
 bootstrap bytes and needs no entropy. The [handoff](../../dev-docs/verification/GO-SUPERVISOR-2027-01-01.md)
 records the expected two generations and native acceptance still owed.
 
+### Build the Go socket pair
+
+Use the [stock Go toolchain](#link-the-stock-go-startup-exchange),
+Rust 1.98.0 and a stationary public
+[Aether #684 tree](https://github.com/gonz0w/Aether/tree/af22cf6c8b37b1a0ac94a6b89b4a2cc296cd8805).
+Choose a fresh `pair_out` outside both trees.
+
+```sh
+python3 -B tools/maintenance/aether_go_sockets.py --aether "$os_src" \
+    --sdk "$go_sdk" --output "$pair_out"
+```
+
+This produces two development executables, `FvwmDesktop` and
+`fvwm-desktop-worker`, plus `receipt.json`. Only the separate
+[panel manager](#link-the-native-module-process-client) and Aether
+`--stock-pair` supervisor supply the matching launch contract.
+The panel listens on the session-local `/tmp/w`. The worker connects
+after launch. Both use fixed newline-terminated records. The panel
+sends the Aether status request and acknowledges an exact reply with
+`OK` and a newline before closing. The worker requires that confirmation
+and EOF before it exits. The supervisor then drains the session.
+
+The host test runs separate Go processes against the pinned Rust
+socket implementation. The kernel loader checks both target images
+without executing them. These one-shot programs do not draw the panel,
+discover applications or replace the installed desktop.
+See the [socket verification](../../dev-docs/verification/GO-SOCKETS-2027-01-01.md).
+
 ### Exercise the Go session pipes
 
 Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)

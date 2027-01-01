@@ -106,7 +106,7 @@ def inspect_image(symbols, code, status=False):
     return int(tls[1], 16), int(entry[1], 16)
 
 
-def build(work, out, status=False):
+def toolchain(work):
     env = dict(GOMAXPROCS='1', PATH=os.environ['PATH'], HOME=str(work), GOROOT=str(work / 'go'),
                GOENV='off', GOAMD64='v1', CGO_ENABLED='0', GOTOOLCHAIN='local',
                GOPROXY='off', GOSUMDB='off', GOWORK='off', GOTELEMETRY='off',
@@ -126,6 +126,11 @@ def build(work, out, status=False):
         raise ValueError('expected Zig 0.16.0')
     if run(go, 'env', 'GOVERSION').strip() != 'go1.27.2':
         raise ValueError('unexpected compiler')
+    return env, run, go
+
+
+def build(work, out, status=False):
+    env, run, go = toolchain(work)
     host = work / 'host'
     (host / 'desktopstart').mkdir(parents=True)
     (host / 'runtime').mkdir()
@@ -143,29 +148,43 @@ def build(work, out, status=False):
     if '--- PASS: TestExchange' not in tests or (status and '--- PASS: TestRefusedReply' not in tests):
         raise ValueError('missing host exchange result')
 
+    image, tls, entry, loader = link_image(
+        work, env, run, go, ('entry', 'sys', 'sched', 'command'),
+        ['host/desktopstart/request.go'], ['host/main.go'],
+        lambda symbols, code: inspect_image(symbols, code, status))
+    shutil.copyfile(image, out / image.name)
+    profile = 'stream-v1-desktop-status' if status else 'ordinary-desktop-startup'
+    return dict(profile=profile, qualified=False, guest='not-run',
+                stream_assembly=STREAM if status else None,
+                sdk=SDK, runtime_inputs=PIN, zig=run('zig', 'version').strip(),
+                entry=hex(entry), tls=hex(tls), host='passed', loader=loader.strip(),
+                codec=file_identity(codec), program=file_identity(host / 'main.go'),
+                image=file_identity(image))
+
+
+def link_image(work, env, run, go, units, codecs, program, inspector):
     # Linux selects the amd64 ELF writer only. All linked runtime code and
     # entry assembly come from the sealed Aether inputs, with no host stdlib.
     env.update(GOOS='linux', GOARCH='amd64')
     trim = ['-trimpath', str(work) + '=>aether']
     asm = [go, 'tool', 'asm', '-p', 'runtime', *trim, '-I', 'go/pkg/include']
-    units = ('entry', 'sys', 'sched', 'command')
     run(*asm, '-gensymabis', '-o', 'symabis', *(name + '.s' for name in units))
     compile_go = [go, 'tool', 'compile', *trim, '-wb=false']
     run(*compile_go, '-p', 'runtime', '-+', '-symabis', 'symabis', '-o', 'runtime.a', *RUNTIME)
     for name in units:
         run(*asm, '-o', name + '.o', name + '.s')
     run(go, 'tool', 'pack', 'r', 'runtime.a', *(name + '.o' for name in units))
-    run(*compile_go, '-p', 'aether/desktopstart', '-o', 'startup.a', 'host/desktopstart/request.go')
+    run(*compile_go, '-p', 'aether/desktopstart', '-o', 'startup.a', *codecs)
     imports = 'packagefile runtime=runtime.a\npackagefile aether/desktopstart=startup.a\n'
     (work / 'imports').write_text(imports + 'importmap aether/runtime=runtime\n')
     (work / 'linkimports').write_text(imports)
-    run(*compile_go, '-p', 'main', '-l', '-importcfg', 'imports', '-o', 'main.a', 'host/main.go')
+    run(*compile_go, '-p', 'main', '-l', '-importcfg', 'imports', '-o', 'main.a', *program)
     run(go, 'tool', 'link', '-importcfg', 'linkimports', '-E', '_aether_start',
         '-T', '0x201000', '-B', 'none', '-buildid=', '-w', '-o', 'raw', 'main.a')
 
     def inspect(name):
-        return inspect_image(run(go, 'tool', 'nm', '-size', name),
-                             run(go, 'tool', 'objdump', name), status)
+        return inspector(run(go, 'tool', 'nm', '-size', name),
+                         run(go, 'tool', 'objdump', name))
 
     tls, entry = inspect('raw')
     bind = runpy.run_path(str(work / 'fit.py'))['bind_tls']
@@ -177,22 +196,16 @@ def build(work, out, status=False):
                  '-Mnative_elf=native_elf.zig')
     if 'Go: ordinary file=' not in loader:
         raise ValueError('missing loader result')
-    shutil.copyfile(image, out / image.name)
-    profile = 'stream-v1-desktop-status' if status else 'ordinary-desktop-startup'
-    return dict(profile=profile, qualified=False, guest='not-run',
-                stream_assembly=STREAM if status else None,
-                sdk=SDK, runtime_inputs=PIN, zig=run('zig', 'version').strip(),
-                entry=hex(entry), tls=hex(tls), host='passed', loader=loader.strip(),
-                codec=file_identity(codec), program=file_identity(host / 'main.go'),
-                image=file_identity(image))
+    return image, tls, entry, loader
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def build_cli(description, prepare, compile_images, *, streams=False):
+    parser = argparse.ArgumentParser(description=description)
     for name in ('aether', 'sdk', 'output'):
         parser.add_argument('--' + name, required=True, type=Path)
-    parser.add_argument('--status-worker', action='store_true',
-                        help='build the supervised byte-stream v1 status worker')
+    if streams:
+        parser.add_argument('--status-worker', action='store_true',
+                            help='build the supervised byte-stream v1 status worker')
     args = parser.parse_args()
     try:
         if args.output.resolve().is_relative_to(args.aether.resolve()):
@@ -200,17 +213,22 @@ def main():
         with fresh_output(args.output, ROOT) as out:
             with tempfile.TemporaryDirectory(dir=out.parent) as directory:
                 work = Path(directory).resolve()
-                stage_port(args.aether, work, args.status_worker)
+                options = [args.status_worker] if streams else []
+                prepare(args.aether, work, *options)
                 with args.sdk.open('rb') as archive:
                     if hashlib.file_digest(archive, 'sha256').hexdigest() != SDK:
                         raise ValueError('unexpected Go SDK archive')
                     archive.seek(0)
                     with tarfile.open(fileobj=archive, mode='r:gz') as sdk:
                         sdk.extractall(work, filter='data')
-                result = build(work, out, args.status_worker)
+                result = compile_images(work, out, *options)
             (out / 'receipt.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     except (OSError, ValueError, tarfile.TarError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, f'Aether Go: {exc}\n')
+
+
+def main():
+    build_cli(__doc__, stage_port, build, streams=True)
 
 
 if __name__ == '__main__':

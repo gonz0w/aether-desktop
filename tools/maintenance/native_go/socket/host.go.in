@@ -1,0 +1,68 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+
+// Host-only descriptor transport. The Rust parent owns both identities.
+package runtime
+
+import (
+	"os"
+	"runtime"
+)
+
+var Panel, Ready bool
+var stall = true
+
+func Channels(r, w uintptr) {
+	want := uintptr(0x200000005)
+	if Panel {
+		want = 0x100000003
+	}
+	if r != want || w != want+1 {
+		panic("wrong channels")
+	}
+}
+func Call(op, a, b, c, d uintptr) int64 {
+	if a|b|c|d != 0 {
+		panic("arguments")
+	}
+	switch op {
+	case 0x10027:
+		if Panel {
+			return 10
+		}
+		return 12
+	case 0x1006e:
+		return 9
+	case 0x20004:
+		if !Ready {
+			Ready = true
+			return 0
+		}
+	}
+	panic("unexpected trap")
+}
+func RawRead(p *byte, n int32) int32 {
+	if stall {
+		stall = false
+		return -11
+	}
+	var b [1]byte
+	if n < 1 {
+		panic("read")
+	}
+	if _, err := os.Stdin.Read(b[:]); err != nil {
+		return 0
+	}
+	*p = b[0]
+	return 1
+}
+func RawWrite(p *byte, n int32) int32 {
+	if !Ready || n < 1 {
+		panic("write before ready")
+	}
+	if _, err := os.Stdout.Write([]byte{*p}); err != nil {
+		return -32
+	}
+	return 1
+}
+func Yield()       { runtime.Gosched() }
+func Exit(n int32) { os.Exit(int(n)) }

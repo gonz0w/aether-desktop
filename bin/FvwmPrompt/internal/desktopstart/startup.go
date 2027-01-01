@@ -12,6 +12,8 @@ type Role byte
 const (
 	Panel Role = iota + 1
 	Worker
+	SocketPanel
+	SocketWorker
 )
 
 //go:nosplit
@@ -20,7 +22,9 @@ func (s *Startup) word(i int) uint32 {
 }
 
 // Decode checks the complete closed profile, including unused slots, before
-// returning either endpoint. The module uses fd 3/4, the worker fd 0/1.
+// returning either endpoint. The pipe fixture
+// uses 3/4 and 0/1. The native manager opens two pairs before the fork,
+// leaving 3/6 after exec. Its separately launched worker inherits no pipes.
 //
 //go:nosplit
 func (s *Startup) Decode(role Role, generation uint32, channel uint64) (Endpoint, Endpoint, bool) {
@@ -29,13 +33,21 @@ func (s *Startup) Decode(role Role, generation uint32, channel uint64) (Endpoint
 	if channel == 0 {
 		return none, none, false
 	}
-	fd := 0
+	fd, write, slot := 0, 1, uint32(2)
 	switch role {
-	case Panel:
+	case Panel, SocketPanel:
 		if generation != 1 {
 			return none, none, false
 		}
-		fd = 3
+		fd, write = 3, 4
+		if role == SocketPanel {
+			write = 6
+		}
+	case SocketWorker:
+		if generation != 1 {
+			return none, none, false
+		}
+		slot = 4
 	case Worker:
 		if generation != 1 && generation != 2 {
 			return none, none, false
@@ -65,7 +77,7 @@ func (s *Startup) Decode(role Role, generation uint32, channel uint64) (Endpoint
 		case 28:
 			want = 7
 		case 32:
-			want = 2
+			want = slot
 		case 36, 288, 292:
 			want = generation
 		case 40:
@@ -74,14 +86,22 @@ func (s *Startup) Decode(role Role, generation uint32, channel uint64) (Endpoint
 			want = 16
 		case 112 + 4*fd:
 			want = 2 | 3<<8
-		case 116 + 4*fd:
+		case 112 + 4*write:
 			want = 2 | 6<<8
 		case 224, 228, 232, 236, 272, 276, 280, 284:
-			continue
+			if role != SocketWorker {
+				continue
+			}
+		}
+		if role == SocketWorker && i >= 112 {
+			want = 0
 		}
 		if s.word(i) != want {
 			return none, none, false
 		}
+	}
+	if role == SocketWorker {
+		return none, none, true
 	}
 	if s.word(228) != 3 || s.word(276) != 6 || s.word(224)>>8&255 != generation || s.word(272)>>8&255 != generation {
 		return none, none, false

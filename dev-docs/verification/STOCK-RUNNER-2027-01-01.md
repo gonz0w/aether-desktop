@@ -76,3 +76,41 @@ The private pair manifest binds the two candidate digests and pristine
 disk identity. Keep that manifest with the original prepared files.
 Preparation did not install the packages or launch a guest. A separately
 approved run must verify the stopped writer disk before cold dispatch.
+
+## Offline installation and cold boot
+
+Cam approved one run of the prepared pair on January 1. QEMU 11.1.1
+used x86_64 TCG on arm64 macOS with one CPU, 512 MiB RAM, no display
+and no network. The pair is consumed.
+
+| Stage | Wall time | Result |
+| --- | ---: | --- |
+| Installation | 1,054.47 s | Passed through marker 218, one reclaim and native block pass |
+| Cold boot | 98.28 s | Xvfb exited with status 1 at tick 9,418 |
+
+The writer installed the 218 entries and the supervisor checked the
+four program lookups. The runner verified the stopped disk against
+the seed export before cold dispatch. Cold admission reached the
+manager and Xvfb. The first server accept marker (221) was absent.
+The runner stopped and reaped QEMU after the following terminal record.
+
+```
+NATIVE terminal slot=3 generation=1 kind=1 detail=1
+NATIVE desktop exit slot=3 ticks=9418
+```
+
+Host read-back verified both candidate records, attempts and serial
+hashes. Replaying the serial observations passed the seed check and
+reproduced `missing X11 setup or first reply` on cold boot. The disk
+digest changed during cold boot. There was no clean cold export.
+Neither Go process was admitted. The exchange, cleanup and interactive
+desktop remain unverified.
+
+The [earlier installed run](https://github.com/gonz0w/Aether/issues/247#issuecomment-8035411858)
+reported the same exit status with the same ordinary server digest.
+Its build receipt identifies an older startup source than
+[Aether #449](https://github.com/gonz0w/Aether/pull/449), which includes
+the descriptor limit wrapper and X11 progress markers. This older
+binary cannot establish which listener or setup step failed. Verify
+the corrected ordinary server and repeat host checks before considering
+any fresh pair.

@@ -102,6 +102,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Stock installation and cold boot · #52 and Aether #411
+
+Codex leads `codex/52-stock-observation` from #775. Cam approved
+one offline installation and cold boot of the reviewed pair. Require
+the stopped seed identity, Go exchange, orderly cleanup and export.
+Stop at the first failure and retain diagnostics. No retry, installed
+profile changes or release selection.
+
+The [installation passed](verification/STOCK-RUNNER-2027-01-01.md#offline-installation-and-cold-boot).
+Cold boot stopped at Xvfb exit 1 before panel or worker admission.
+The pair is consumed. Check the ordinary server against Aether #449
+before another host handoff. Persistent drawing remains open.
+
 ### Prepared stock pair · #52 and Aether #411
 
 Codex leads `codex/52-prepared-stock` from #774. Cam approved one
@@ -112,10 +125,6 @@ installed selection changes and release qualification.
 
 The [prepared pair](verification/STOCK-RUNNER-2027-01-01.md#offline-pair-preparation)
 passed those host read-back checks and independent candidate review.
-Next, obtain separate approval for the exact pair before the one-shot
-installation and cold boot. Require the stopped seed disk identity,
-the Go exchange, orderly cleanup and export. Leave persistent panel
-drawing and interactive desktop acceptance open.
 
 ### Separate stock runner · #52 and Aether #411
 

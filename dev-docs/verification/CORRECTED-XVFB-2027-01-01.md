@@ -36,3 +36,35 @@ passed read-back for four executables and 122 notices. The payload
 receipt changed while the advisory manifest stayed identical.
 No disk or guest ran. These results leave cold launch, persistent
 drawing, input and the installed Go exchange unverified.
+
+## Fresh offline pair preparation
+
+[Aether #703](https://github.com/gonz0w/Aether/pull/703) binds the
+corrected stock package snapshot and both complete payloads. The writer
+contains all 114 distinct compressed chunks. Reassembling the five
+server chunks reproduced the exact #449 Xvfb. The cold reader must
+load programs from the installed package tree.
+
+On January 1, Cam authorized one fresh disposable offline fixture and
+both boot candidates. Using the [merged runner](https://github.com/gonz0w/Aether/blob/90811440d073e0f691da17563f7cc3c545e7bf7f/docs/NATIVE-DESKTOP.md#separate-stock-runner),
+40 disk-free controls passed before preparation. The new OpenZFS file
+has a 1 GiB filesystem region and two 4 KiB guards. The pristine bytes
+matched the expected fixture. The [earlier failed pair](STOCK-RUNNER-2027-01-01.md#offline-installation-and-cold-boot)
+remains consumed and separate.
+
+| Candidate | Payload bytes | Purpose |
+| --- | ---: | --- |
+| `package-seed` | 7,871,654 | Write the package tree and check four program lookups |
+| `stock-services` | 5,295,902 | Load the installed programs and check the Go exchange |
+
+Both 512 MiB installed probes matched the same 5,331 source records,
+tools and firmware. ISO read-back matched the kernels, bootloaders and
+complete payloads. Both configurations select `/boot/native-c.bin`.
+The checks passed again after removing the temporary compiler caches.
+
+Keep the exact pair digest with the private preparation record. No
+claim, installation or guest run occurred. Execution requires separate
+approval for this pair. Only a verified stopped writer export can
+proceed to cold boot. X11 setup, the panel and worker exchange, and
+orderly shutdown remain unverified. This one-shot check cannot qualify
+persistent drawing or interactive use.

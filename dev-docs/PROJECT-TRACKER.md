@@ -102,6 +102,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Fresh corrected stock pair · #52 and Aether #411
+
+Codex leads `codex/52-prepared-corrected-pair` from #777. Cam approved
+one new offline OpenZFS fixture and both corrected candidates. Require
+signed Aether #703, pristine media, exact payloads, ISO read-back,
+repository checks and independent review. Exclude guest starts,
+installed selection changes and release qualification.
+
+The [fresh pair](verification/CORRECTED-XVFB-2027-01-01.md#fresh-offline-pair-preparation)
+passed host preparation and read-back. Keep it unclaimed pending
+separate execution approval. The next native check requires a stopped
+seed export before cold launch, X11 setup, the Go status exchange,
+controlled cleanup and a clean cold export.
+
 ### Corrected stock Xvfb · #52 and Aether #411
 
 Codex leads `codex/52-corrected-xvfb` from #776. Reproduce the public
@@ -111,9 +125,8 @@ read-back, rejection of stale inputs and independent review. Host only.
 Keep existing installed selections and the consumed pair unchanged.
 
 The [corrected server](verification/CORRECTED-XVFB-2027-01-01.md)
-passed the host checks. Aether owns the new development snapshot and
-payload pins. Native X11 setup and the panel and worker exchange
-still need a fresh approved pair.
+passed the host checks. Aether #703 integrated the development
+snapshot and payload pins. Native checks remain open.
 
 ### Stock installation and cold boot · #52 and Aether #411
 

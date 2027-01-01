@@ -211,29 +211,35 @@ def stage_slate_data(output, plan_sha256):
     stock = slate_plan()
     if hashlib.sha256(render(stock).encode()).hexdigest() != plan_sha256:
         raise ValueError('Slate plan differs from the requested digest')
-    files = {}
     with fresh_output(output, ROOT) as out:
-        stage = out / 'stage'
-        for path, entry in stock['files'].items():
-            if entry['kind'] in ('go', 'c'):
-                continue
-            source = source_file(ROOT, entry['source'])
-            dest = stage / path.lstrip('/')
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, dest)
-            dest.chmod(int(entry['mode'], 8))
-            identity = file_identity(dest)
-            if any(entry[key] != value for key, value in identity.items()):
-                raise ValueError(f'changed Slate input: {path}')
-            files[path] = entry
-        for directory in stage.rglob('*'):
-            if directory.is_dir():
-                directory.chmod(0o755)
-        stage.chmod(0o755)
+        files = copy_slate_data(stock, out)
         result = dict(schema='aether-desktop-slate-data-v1', qualified=False,
                       plan_sha256=plan_sha256, files=files)
         (out / 'receipt.json').write_text(render(result))
     return result
+
+
+def copy_slate_data(stock, out):
+    """Copy the planned data into a private stage before publication."""
+    files = {}
+    stage = out / 'stage'
+    for path, entry in stock['files'].items():
+        if entry['kind'] in ('go', 'c'):
+            continue
+        source = source_file(ROOT, entry['source'])
+        dest = stage / path.lstrip('/')
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, dest)
+        dest.chmod(int(entry['mode'], 8))
+        identity = file_identity(dest)
+        if any(entry[key] != value for key, value in identity.items()):
+            raise ValueError(f'changed Slate input: {path}')
+        files[path] = entry
+    for directory in stage.rglob('*'):
+        if directory.is_dir():
+            directory.chmod(0o755)
+    stage.chmod(0o755)
+    return files
 
 
 def c_targets(receipt):

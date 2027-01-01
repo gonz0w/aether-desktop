@@ -102,6 +102,27 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Stock startup programs · #52 and Aether #246
+
+Codex leads `codex/52-stock-route` from #759 for the installed desktop.
+Resolve the previous FvwmEvent stop by inspecting pinned object and
+linked calls before requiring the actual write path. Keep the linked
+output through inspection. Require negative controls, unchanged pair
+checks, five Aether x86_64 programs and the thirteen #759 data files,
+independent content and mode comparison, host checks and separate review.
+Budget one isolated process inspection and one stock cross-build with
+one diagnosed correction. Stop on input drift or unexplained failure.
+Lead owns private temporary build space below 1 GiB through review,
+then retire after compact export to verification. No OS, grant, launch
+or Go runtime changes. No guest.
+
+The [stock cross-build](verification/STOCK-SLATE-2027-01-01.md)
+resolved the FvwmEvent stop below. Both pipe wrappers jump to the
+same transfer helper. Five static programs and thirteen data files
+passed staging and independent comparison. All 89 focused tests passed.
+Keep the native Go panel and worker, OS module selection and launch,
+notices and installed session open.
+
 ### Installed desktop first · #52 and Aether #246
 
 Cam prioritized the complete installed desktop. On #758 the pinned

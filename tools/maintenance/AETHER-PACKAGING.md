@@ -119,6 +119,30 @@ and Desktop source pin unchanged until their owners select a replacement.
 The plan does not test execution, qualify an installed session, or select
 the OS grants and external display, fonts and terminal needed to run it.
 
+### Cross-build the stock Slate C programs and data
+
+Follow [the process client instructions](#link-the-native-module-process-client)
+through the desktop runtime build. Use the same SDK, client overlay,
+compiler runtime and pinned Aether source. Choose a fresh output path.
+
+```sh
+python3 -B tools/maintenance/aether_wm.py --stock \
+    --sdk "$AETHER/.deps/native-current/sdk" \
+    --runtime "$rt/libaether_runtime.a" \
+    --clients "$stage" --compiler-rt "$compiler_rt" \
+    --process-sources "$os_src" --output "$stock_stage"
+```
+
+Use `$stock_stage/stage` for the five C programs and thirteen stock
+data files. Both event instances share one executable. Compare
+`plan_sha256` in `$stock_stage/receipt.json` with the digest of the
+exact `slate-plan` output. The two paths in `pending_go` still need
+native Go programs. Keep this partial stage separate from the registered
+manager pair. Do not combine `--stock` with the visible decoration
+option `--slate`, personal configuration or either diagnostic option.
+The [cross-build report](../../dev-docs/verification/STOCK-SLATE-2027-01-01.md)
+records the remaining launch requirements.
+
 ### Stage stock Slate configuration and artwork
 
 Save the exact `slate-plan` output, including the final newline, and

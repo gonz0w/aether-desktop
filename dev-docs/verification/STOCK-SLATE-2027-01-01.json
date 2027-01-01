@@ -1,0 +1,126 @@
+{
+  "builtins": [
+    "udivti3",
+    "udivmodti4",
+    "ashlti3"
+  ],
+  "cjson": {
+    "bytes": 1121,
+    "sha256": "3384d75264549cd04a5c00538a15871785f3f6ba60a779781df747d591655892"
+  },
+  "clients": "491ce492e97ca3e2b697bb151958190eb090827517660350a8505e09a6378411",
+  "compiler_rt": "dd54ae21aee1780fac59445b51ebff601ad016b31ac3a7de3b21126fd3ccb229",
+  "config": {
+    "bytes": 4297,
+    "sha256": "5cc6001588fad80a9c82818f22f142ee5b78d750c98d065b07d59c1a16962195"
+  },
+  "files": {
+    "/usr/local/bin/fvwm3": {
+      "bytes": 3762296,
+      "mode": "0755",
+      "sha256": "8130bfbfadf5011f060f2bec83a4dd2dce4d420bf611cab2aea7768157f7bafb"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmBacker": {
+      "bytes": 1245920,
+      "mode": "0755",
+      "sha256": "168103f47c0e65939d621c978d5438a6c7f1ba39e4393f5d9e7a45e25ca89d7c"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+      "bytes": 2888176,
+      "mode": "0755",
+      "sha256": "67ed11d94d02e0d368439e0466132742e5065be168e3267936d3012d8c0b6f7b"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmEvent": {
+      "bytes": 92824,
+      "mode": "0755",
+      "sha256": "4d5778c8ee57cd2bcdd9b69c832ca8e5c7d01694bb3b5599d291a5841d82642d"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": {
+      "bytes": 328672,
+      "mode": "0755",
+      "sha256": "d52c6dceb4285c90513b3a03f8ea401cdc6241445bff668a1717bc2acae86f11"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmDefaults": {
+      "bytes": 6141,
+      "mode": "0644",
+      "sha256": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce"
+    },
+    "/usr/local/share/fvwm3/default-config/config": {
+      "bytes": 2087,
+      "mode": "0644",
+      "sha256": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558"
+    },
+    "/usr/local/share/fvwm3/default-config/desktop.fvwm": {
+      "bytes": 10501,
+      "mode": "0644",
+      "sha256": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3"
+    },
+    "/usr/local/share/fvwm3/default-config/fvwm-x.png": {
+      "bytes": 277,
+      "mode": "0644",
+      "sha256": "3046077cb00db0a262ce3e3afd13559c4075bb52164dad7a296fb4288568a322"
+    },
+    "/usr/local/share/fvwm3/default-config/palettes.json": {
+      "bytes": 1504,
+      "mode": "0644",
+      "sha256": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/dune-dark.png": {
+      "bytes": 16845,
+      "mode": "0644",
+      "sha256": "731d2ff23975ec4f2eedb5d4c39b9549703782f1cd419f2ea238e0191eacbda1"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/dune-light.png": {
+      "bytes": 16847,
+      "mode": "0644",
+      "sha256": "3bdc776292b00122746304285ac11356866675dcccd787029aea6e30adb9163a"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/grove-dark.png": {
+      "bytes": 16880,
+      "mode": "0644",
+      "sha256": "d9ca2fa1c1589c4243a25b7f324f2f8e22e3dc0f91b551dc81c12dc04d11fa1b"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/grove-light.png": {
+      "bytes": 16881,
+      "mode": "0644",
+      "sha256": "b6971b15450a89c8ab4148784a039fd7471b9e2f73b37c7c1e5bfcd16470c4b2"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/ink-dark.png": {
+      "bytes": 16883,
+      "mode": "0644",
+      "sha256": "9b0820261bf4a04beeb35cf3aeee7688772db19da283d39c3d63b92411115f4b"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/ink-light.png": {
+      "bytes": 16882,
+      "mode": "0644",
+      "sha256": "ea82f72c1782e3f3ce36cc5f2f0a10e573a0ca00078c30d5163be0c17d8cea66"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/slate-dark.png": {
+      "bytes": 16880,
+      "mode": "0644",
+      "sha256": "662a472394348a9a0c717035e770109a784991d7149a03146a7e76aa2a59ff87"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/slate-light.png": {
+      "bytes": 16879,
+      "mode": "0644",
+      "sha256": "7760289ba08357ecfef329ca6fd5ebec56c2bcc826361be1af644bbdbfd8e9bf"
+    }
+  },
+  "meson": "1.9.1",
+  "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+  "notice": {
+    "bytes": 16708,
+    "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d"
+  },
+  "pending_go": [
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmDesktop",
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-worker"
+  ],
+  "plan_sha256": "b31e73554b0cba153d74366b221d5aa0027473dcff6810fb5ae3ff669ae07c5d",
+  "process_client": "970c40af2e1cb4e3b33f7b9d47bad1649573174ef7917bad14ca929df16a3f70",
+  "qualified": false,
+  "runtime": "bec00c5d0567052061f8e05372dea5119b9dd7f21fbde2c5fddf5a7b62d13286",
+  "sdk": "f6bc6d6da3b051e1e4617e60ae256cbd35d193b608631ac29f7c42dbe73b13dc",
+  "stock_c_and_data": true,
+  "target": "x86_64-aether"
+}

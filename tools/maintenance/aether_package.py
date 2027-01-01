@@ -10,12 +10,13 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import struct
 import subprocess
 import sys
 
-from common import ROOT, source_file
+from common import ROOT, fresh_output, source_file
 from docs import manual_manifest
 from go_version import REQUIREMENT, supported_version
 from source import file_identity, go_metadata
@@ -203,6 +204,36 @@ def slate_plan():
         'files': selected, 'excluded_go': excluded,
         'source_notices': inventory['source_notices'],
     }
+
+
+def stage_slate_data(output, plan_sha256):
+    """Publish the stock configuration and artwork without any executables."""
+    stock = slate_plan()
+    if hashlib.sha256(render(stock).encode()).hexdigest() != plan_sha256:
+        raise ValueError('Slate plan differs from the requested digest')
+    files = {}
+    with fresh_output(output, ROOT) as out:
+        stage = out / 'stage'
+        for path, entry in stock['files'].items():
+            if entry['kind'] in ('go', 'c'):
+                continue
+            source = source_file(ROOT, entry['source'])
+            dest = stage / path.lstrip('/')
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, dest)
+            dest.chmod(int(entry['mode'], 8))
+            identity = file_identity(dest)
+            if any(entry[key] != value for key, value in identity.items()):
+                raise ValueError(f'changed Slate input: {path}')
+            files[path] = entry
+        for directory in stage.rglob('*'):
+            if directory.is_dir():
+                directory.chmod(0o755)
+        stage.chmod(0o755)
+        result = dict(schema='aether-desktop-slate-data-v1', qualified=False,
+                      plan_sha256=plan_sha256, files=files)
+        (out / 'receipt.json').write_text(render(result))
+    return result
 
 
 def c_targets(receipt):
@@ -1028,6 +1059,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('slate-plan', help='select stock Slate startup inputs')
+    data = commands.add_parser('stage-slate-data', help='stage stock configuration and artwork')
+    data.add_argument('--output', type=Path, required=True)
+    data.add_argument('--plan-sha256', required=True)
     commands.add_parser('visible-decorations', help='propose stock visible window decorations')
     commands.add_parser('plan', help='print the expected inventory without a build')
     commands.add_parser('c-targets', help='print Meson executable selectors for C programs')
@@ -1083,6 +1117,8 @@ def main():
                                           costs=args.package_costs)
         elif args.action == 'verify-visible-argv':
             result = verify_visible_argv(args.record, slate=args.slate)
+        elif args.action == 'stage-slate-data':
+            result = stage_slate_data(args.output, args.plan_sha256)
         elif args.action == 'slate-plan':
             result = slate_plan()
         elif args.action == 'visible-decorations':

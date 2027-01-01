@@ -135,8 +135,38 @@ func TestUnavailablePlatformDoesNotRunBackend(t *testing.T) {
 		if volume(context.Background(), system, "mute", env) != "" {
 			t.Fatal("unsupported volume backend")
 		}
+		if system == "Aether" {
+			continue
+		}
 		if _, err := Decode([]byte(fmt.Sprintf(`{"version":1,"operation":"status","system":%q}`, system))); err == nil {
 			t.Fatal("unsupported platform accepted")
+		}
+	}
+}
+
+func TestAetherStatusOnly(t *testing.T) {
+	for _, data := range []string{
+		`{"operation":"status","system":"Aether","version":1}`,
+		`{"version":1, "operation":"status","system":"Aether"}`,
+	} {
+		request, err := Decode([]byte(data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := Run(context.Background(), request, Environment{})
+		if err != nil || got != (Status{Network: "Unavailable"}) {
+			t.Fatal(got, err)
+		}
+	}
+	for _, data := range []string{
+		`{"operation":"status","system":"Aether","version":1,"system":"Linux"}`,
+		`{"operation":"status","system":"Aether","version":1,"action":"mute"}`,
+		`{"operation":"status","system":"Aether","version":1,"directories":["/"]}`,
+		`{"operation":"volume","system":"Aether","version":1,"action":"mute"}`,
+		`{"operation":"power","system":"Aether","version":1,"action":"reboot"}`,
+	} {
+		if _, err := Decode([]byte(data)); err == nil {
+			t.Fatal(data)
 		}
 	}
 }

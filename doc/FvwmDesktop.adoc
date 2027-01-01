@@ -960,9 +960,10 @@ menu reports unavailable status and disables worker-backed sound and power
 controls for direct/external sessions. Last working status remains available as
 explicitly old data. The owned session provider, Lock, logout and other
 independent actions retain their own availability checks.
-A fresh status result restores the worker-backed controls; it does not establish
-that a later sound or power action succeeded. The existing shared five-second
-status sampler remains active; bindings add no polling timer or settings service.
+A fresh status result restores worker-backed controls where their platform
+providers are available. It does not establish that a later sound or power
+action succeeded. The existing shared five-second status sampler remains active.
+Bindings add no polling timer or settings service.
 
 The installed helper is next to FvwmDesktop; build-tree consumers use the sibling
 Go output. Developers may set FVWM_FILE_BROWSER to an explicit browser
@@ -976,6 +977,11 @@ Linux CPU/RAM counters come from /proc, and battery/link state from /sys.
 Linux RAM accounting excludes available and reclaimable RAM. Network status
 reports active interfaces, not a guarantee of Internet access. Missing sensors show as not
 reported; no battery is fabricated for a desktop machine.
+
+On Aether, the initial read-only status response reports the network as
+unavailable and leaves CPU, memory and battery values absent. It does not
+read Linux status files. Sound and direct power controls remain unavailable
+when the worker responds. The owned session provider has separate checks.
 
 Sound keys and menu actions use an already installed amixer on Linux. If the
 backend is absent, the sound menu is disabled. Aether metrics, audio and power

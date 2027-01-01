@@ -24,6 +24,7 @@ import (
 
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopcheck"
 	"github.com/fvwmorg/FvwmPrompt/internal/desktopinspect"
+	"github.com/fvwmorg/FvwmPrompt/internal/desktopstart"
 	"github.com/fvwmorg/FvwmPrompt/internal/sessionprovider"
 	"github.com/fvwmorg/FvwmPrompt/transport"
 )
@@ -55,6 +56,9 @@ func Decode(data []byte) (Request, error) {
 	var request Request
 	if len(data) > RequestLimit || !utf8.Valid(data) {
 		return request, errors.New("invalid desktop worker request size or encoding")
+	}
+	if operation, system := desktopstart.Recognize(data); operation != "" {
+		return validateRequest(Request{Version: 1, Operation: operation, System: system})
 	}
 	// encoding/json normally accepts duplicate fields. Refuse ambiguous operation
 	// or action ownership before decoding the typed request.
@@ -145,7 +149,9 @@ func validateRequest(request Request) (Request, error) {
 	if request.System == "" && runtime.GOOS == "linux" {
 		request.System = "Linux"
 	}
-	if request.Operation != "apps" && request.Operation != "check" && request.Operation != "files" && request.System != "Linux" {
+	// Aether reports unavailable metrics without selecting a Linux backend.
+	aetherStatus := request.Operation == "status" && request.System == "Aether"
+	if !aetherStatus && request.Operation != "apps" && request.Operation != "check" && request.Operation != "files" && request.System != "Linux" {
 		return request, errors.New("unsupported system")
 	}
 

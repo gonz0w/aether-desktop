@@ -1,0 +1,23 @@
+{
+  "check.py": "f257080b674ec28b54ea4ba5fb141c9e609cb6b53ace362a95227087af97d8e8",
+  "image/aether.iso": "aa78bfd030104cf8fa2e8a7cf564d9fd80395248a965dcce5ea7cb70808ab7d4",
+  "image/bin/aether": "661c143b06a8cf576766272b0bc27b99e6429b58ae1b327faa532f49c662ad42",
+  "image/boot/display.bin": "c53ebf395a76ad2979d30d06cacaf698d83b0c4e93ca34ac76d8de7201e1abcd",
+  "image/boot/lifecycle.bin": "2bf873b77959effb452c004256a2fee2565b81686adcdca79cef6c2159a73cec",
+  "image/boot/protection.bin": "0073853d028bc4cba3d7a7ddeb6690ed990923f5ccfc78359c85c9f2f8a3806d",
+  "image/boot/smp-supervisor.bin": "3ba1c57856b447c2af959c82322abc231b29eb687485ecd233959b62ad815d0d",
+  "os/.deps/firmware/code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+  "os/.deps/firmware/vars.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+  "os/.deps/manifest.json": "bcc67d340ea17ece4ea3bec9f9aacc27bfbbfad891ee17bf4d5cba2c5251ceb2",
+  "os/boot/dependencies.json": "481b05dcdb512027d14406eeef7c3f026270b03d1dab82bee6051f01a203246c",
+  "os/boot/limine.conf": "39f655803ca8acfb2b59fb3efb4a3396bdc3dc7d4ee3e176434fd9b3a34cf08d",
+  "os/build.zig": "de0cbeb6c7a9e1df4d57176670b3338575547476f24c76ed10c4ba5be800e112",
+  "os/kernel/arch/x86_64/native_c.zig": "90cb8a42a3efd8ac7f0da166c08e2e3b462f769ad10dff80f3c482f882237bc5",
+  "os/scripts/deps.py": "2ac0522da346042dc5af7a71a45bf473ad93dcc821a81fd392af594e25346571",
+  "os/scripts/emulator.py": "f4579b40121445ceb48dd8b36f84dab9b6034f8a8ebce9218dab49833d78833f",
+  "os/scripts/io_smoke.py": "ae3779ce8c1ac09ddb83c2d542ba8199dda66fd1fdbed3bc599e6d5e17a519bc",
+  "os/userland/experiments/go-runtime/fit.py": "fcf5b710166634fb85108f3d9910f09bdcba6ccf1a91d178a78896f53c5e49f6",
+  "os/userland/experiments/go-runtime/guest.py": "2390b6e1897cd333732b2ca5e6c6e0ebe3e0465d6c821e2d93924e03aa4e1c55",
+  "qemu": "25afcb2986e4a0f2c567de17273f55de3c99792b78a07c99e923bb62024c088f",
+  "supervised.bin": "e19046d2fdab74e267c8befe99d188cc94c023bd8c5cde86d89ec3fa3e016373"
+}

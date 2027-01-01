@@ -45,6 +45,36 @@ to recompute each selection with `aether_package.package_costs`.
 All six file counts matched the table above. Removing the two new fields
 reproduced the six original cost records, including all 36 increments.
 
+## Incremental costs from saved records · January 1
+
+In the optional `--package-costs` report, look up the desired package
+under `package_costs`, then the installed baseline under `additional_after`.
+The sorted `packages` list names the missing packages. The `file_count`
+and `by_kind` amounts apply only to those additions. The existing
+`additional_bytes_after` totals and default report are unchanged.
+
+For example, adding go-command-client over aether-desktop also needs
+fvwm-mfl. The four new files contribute 374,211 program bytes and
+19,580 notice bytes, with no new configuration. That gives the 393,791
+bytes above. Adding xvfb-aether to that same baseline requires no files.
+
+For #226 and #52, used the same saved records and configuration lengths
+as above on Desktop 8024301e9 with this inspector change. Reconstructed
+131 entries, using one distinct entry for the launch arguments.
+The manifest and payload pins agreed across all three receipts.
+Independently followed the saved direct dependencies for each package,
+subtracted baseline file sets and grouped remaining entries by owner
+and kind. All 36 package lists, file counts, category amounts and byte
+totals matched. All prior fields in the six saved cost rows agreed.
+
+Three controls first failed on the missing `additional_after` field.
+From tools/maintenance, ran `python3 -B tests/test_aether_stage.py`
+and `python3 -B -m unittest discover -s tests -p test_aether_package.py`.
+All 40 stage and 28 package tests passed. The tests cover both visible
+layouts, a shared dependency, empty differences and separate copies of
+one notice. The saved-record check does not replace fresh staging or
+installed candidate measurements.
+
 ## Reproduce the comparison
 
 Run the [pinned command](SLATE-LINKAGE-2026-12-31.md#repeat-the-comparison)

@@ -102,6 +102,22 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Incremental package costs · #226 and #52
+
+Codex leads `codex/226-increment-breakdown` from #757 for #226 and #52. Show
+added packages, file count and program, configuration and notice bytes for
+each `--package-costs` baseline. Preserve all totals, existing fields and
+default output. Require both layout controls, shared dependencies, repeated
+notices, independent comparison of 36 increments from saved #684 records,
+repository checks and separate review. No new staging, guest, layout change
+or release qualification. Lead owns temporary host fixtures below 2 MiB per
+case until test exit. Stop on input drift or unexplained recurrence.
+
+Three controls first failed on the missing breakdown. All 40 stage and
+28 package tests now pass. The [saved Slate comparison](verification/SLATE-COSTS-2026-12-31.md)
+matched all 36 differences by package, count, category and total.
+Fresh staging and installed release profile measurements remain open.
+
 ### Ordered configuration observations · #3 and #5
 
 Codex leads `codex/3-ordered-function-evidence` from #756. Verify

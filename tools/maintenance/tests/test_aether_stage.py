@@ -501,6 +501,11 @@ class VisibleStageVerification(InstalledFixture):
         report = check()
         self.check_static_cli(slate=True)
         costs = self.costs('--slate').pop('package_costs')
+        desktop = costs['aether-desktop']
+        delta = desktop['additional_after']['aether-terminal']
+        self.assertEqual(delta['packages'], ['aether-desktop'])
+        self.assertEqual(delta['by_kind'], desktop['by_kind'])
+        self.assertEqual(delta['file_count'], 4)
         self.assertEqual(costs['aether-desktop']['file_count'], 4)
         self.assertEqual(costs['aether-desktop']['by_kind']['configuration'],
                          len(fragment) + report['manager_argv']['bytes'])
@@ -634,6 +639,23 @@ class VisibleStageVerification(InstalledFixture):
         self.assertEqual(client['by_kind'], expected)
         for row in costs.values():
             self.assertEqual(sum(row['by_kind'].values()), row['bytes'])
+            self.assertEqual(row['additional_after'].keys(), costs.keys())
+            for base, added in row['additional_after'].items():
+                owners = set(row['includes']) - set(costs[base]['includes'])
+                self.assertEqual(added['packages'], sorted(owners))
+                self.assertEqual(sum(added['by_kind'].values()),
+                                 row['additional_bytes_after'][base])
+                files = [path for owner in owners
+                         for path in (self.stage_root / 'stage' / owner).rglob('*')
+                         if path.is_file()]
+                self.assertEqual(added['file_count'], len(files))
+                self.assertEqual(sum(path.stat().st_size for path in files),
+                                 row['additional_bytes_after'][base])
+        self.assertEqual(client['additional_after']['fvwm-mfl']['packages'],
+                         ['aether-display', 'go-command-client'])
+        self.assertEqual(costs['xvfb-aether']['additional_after']['go-command-client'], {
+            'packages': [], 'file_count': 0,
+            'by_kind': {'programs': 0, 'configuration': 0, 'notices': 0}})
         self.assertEqual(client['depends'], ['aether-display', 'fvwm-mfl'])
         self.assertEqual(client['includes'], sorted(sizes.keys() - {'aether-terminal'}))
         self.assertEqual(client['bytes'], sum(sizes.values()) - sizes['aether-terminal'])
@@ -672,6 +694,9 @@ class VisibleStageVerification(InstalledFixture):
         self.assertEqual(sum(row['file_count'] for row in costs.values()), report['file_count'])
         for owner in ('fvwm-mfl', 'aether-desktop'):
             self.assertEqual(costs[owner]['by_kind']['notices'], len(notice))
+        added = costs['fvwm-mfl']['additional_after']['aether-desktop']
+        self.assertEqual(added['by_kind']['notices'], len(notice))
+        self.assertEqual(added['by_kind']['configuration'], 0)
         self.assertEqual(costs['aether-terminal']['by_kind']['notices'], 0)
         self.assertEqual(sizes['by_package'], packages)
         self.assertEqual(sizes['total'], sum(packages.values()))

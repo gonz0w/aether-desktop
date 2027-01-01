@@ -102,6 +102,24 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Full package Go identity · #52
+
+Codex leads `codex/52-go-package-identity` from #748. Verify all 12
+Go files against this build before accepting the unmodified full stage.
+Require stale binary controls with unchanged package and target metadata,
+missing and linked output controls, existing ELF and Go checks, unchanged
+runtime subsets and plan, repository checks and separate review. Queue
+live staging with #747 and #748. Exclude packaging changes, transformed
+distributions, C linkage changes and native acceptance. The lead owns
+temporary host fixtures below 2 MiB until test exit.
+
+On #748, all 12 single-byte changes passed with fixed host reader
+responses. The [inspector](../tools/maintenance/AETHER-PACKAGING.md)
+now rejects each change and missing or linked outputs. All 28 package
+and 38 stage tests and repository checks passed. The plan digest
+matches #747. These fixtures simulate reader output. Live inspection
+and installed Aether acceptance remain open.
+
 ### Staged manual identity · #52
 
 Codex leads `codex/52-manual-identity` from #747. Compare all staged

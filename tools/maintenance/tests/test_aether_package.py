@@ -186,6 +186,52 @@ class StageTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, message):
                     package.scan(Path(dest), {name: files[name]}, 'linux', 'x86_64')
 
+    def test_full_stage_go_identity(self):
+        files = {k: v for k, v in self.plan['files'].items() if v['kind'] == 'go'}
+        self.assertEqual(len(files), 12)
+        self.assertTrue(files.keys().isdisjoint(package.runtime_files(self.plan)))
+        stage = self.root / 'clients'
+        outputs = self.root / 'bin/FvwmPrompt'
+        outputs.mkdir(parents=True)
+        for name in files:
+            path = stage / name[1:]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(self.f.read_bytes() + path.name.encode())
+            path.chmod(0o755)
+            (outputs / path.name).write_bytes(path.read_bytes())
+
+        def reader(command):
+            if command[0] == 'readelf':
+                return 'Type: EXEC\n'
+            name = '/' + Path(command[-1]).relative_to(stage).as_posix()
+            module = package.GO_MODULE + files[name]['go_package'][1:]
+            return (f'client: go1.27.2\n\tpath\t{module}\n'
+                    '\tbuild\tGOOS=linux\n\tbuild\tGOARCH=amd64\n')
+
+        def scan():
+            with patch.object(package, 'tool', side_effect=reader):
+                return package.scan(stage, files, 'linux', 'x86_64', build=self.root)
+
+        result = scan()
+        self.assertEqual(result.keys(), files.keys())
+        for name in files:
+            with self.subTest(name=name):
+                self.assertEqual(result[name]['go']['GOARCH'], 'amd64')
+                self.assertEqual(result[name]['needed'], [])
+                path = stage / name[1:]
+                original = path.read_bytes()
+                path.write_bytes(original[:-1] + b'!')
+                with self.assertRaisesRegex(ValueError, 'differs from'):
+                    scan()
+                path.write_bytes(original)
+        output = outputs / 'fvwm-session'
+        output.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing source'):
+            scan()
+        output.symlink_to(stage / 'usr/local/bin/fvwm-session')
+        with self.assertRaisesRegex(ValueError, 'symlink'):
+            scan()
+
     def test_staged_manual_identity(self):
         files = {k: v for k, v in self.plan['files'].items()
                  if v['kind'] == 'manual'}

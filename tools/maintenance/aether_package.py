@@ -918,6 +918,8 @@ def verify_visible_stage(candidate, stage_root, manifest_sha256, payload_sha256,
         if entry['mode'] == '0644':
             if entry['package'] not in owners or not source.startswith('notices/'):
                 raise ValueError(f'{source}: unexpected visible session data')
+            if not entry['path'].startswith('/usr/share/licenses/'):
+                raise ValueError(f"{source}: unexpected notice destination {entry['path']}")
             by_kind['notices'] += size
             continue
         if expected.get(source) != (entry['package'], entry['path']):

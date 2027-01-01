@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Visible notice destinations · #52
+
+Codex leads `codex/52-visible-notice-destinations` from #750.
+Check the visible v2 and Slate v3 notice destinations against the
+installed license tree. Require misplaced notice controls with valid
+pins, no partial report, agreement with the saved #684 paths, unchanged
+cost accounting, repository checks and separate review. Keep generic
+development stages, package layout and source selection unchanged.
+No guest, distribution decision or license assessment. The lead owns
+temporary host fixtures below 2 MiB through test exit.
+
+On #750, valid pins let notices pass in a program directory, a
+lookalike license directory and Slate configuration. All three now
+fail without JSON. All 40 stage and 28 package tests passed. A v2
+host fixture reused the [123 saved notice paths](verification/slate-684/notice-sources.json)
+and owners with synthetic data of the recorded lengths. The inspector
+counted 659,944 notice bytes. The original #684 stage was unavailable
+for replay. Keep actual source and installed acceptance separate.
+
 ### Full Linux package checkpoint · #52
 
 Codex leads `codex/52-full-stage-checkpoint` on #749. Exercise #747

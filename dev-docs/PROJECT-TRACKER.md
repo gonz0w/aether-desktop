@@ -102,6 +102,26 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Long text scrolling evidence · #54
+
+Codex leads `codex/54-scroll-evidence` from #752. For users editing
+long mixed-direction fields, distinguish scrolling from caret movement
+alone in Form and Script. Require a stable field size, changed text
+pixels away from both markers and paired field captures. Preserve the
+existing pointer, editing and full Form checks. Require host controls,
+repository checks and separate review. Queue both live drivers at the
+next shared text checkpoint. No rendering or input changes, physical
+readability claims or native acceptance. The lead owns temporary host
+fixtures below 2 MiB each through test exit.
+
+Both former comparisons accepted synthetic caret movement over unchanged
+text. All 13 evidence tests now pass. The [eight Linux profiles](verification/LIVE-TEXT-2026-12-31.md)
+have matching scrolled PNG hashes and both markers outside the sampled
+middle half. They lack paired field captures and cannot establish the
+new comparison. At the next live checkpoint check `scroll_changed_columns`
+against Script's long-home and long-scrolled images and Form's field-home
+and field-scrolled images. Keep the full Form image for context.
+
 ### Visible package cost attribution · #226 and #52
 
 Codex leads `codex/226-selection-breakdown` from #751. Attribute the

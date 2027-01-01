@@ -16,7 +16,7 @@ from form_ime_isolation_live import FormPipe, find_frame, xlib
 from live_x_harness import HarnessRuntime, start_display_server, wait_for_predicate
 from script_transport_live import packet
 from selection_live import Event
-from text_evidence import attempt, text_receipt
+from text_evidence import attempt, scroll_columns, text_receipt
 from theme_menu_live import capture
 
 
@@ -188,10 +188,10 @@ def exercise(args, out, evidence):
                     scanline=scanline, width=width, height=height))
                 return result, rows
 
-            def screenshot(label):
+            def screenshot(label, rows=None):
                 path = out/(label+'.png')
                 evidence['captures'].append(dict(name=path.name,
-                    sha256=capture(path, raster(shown))))
+                    sha256=capture(path, raster(shown) if rows is None else rows)))
 
             def marker(index, offset, label):
                 key(ord('x'))
@@ -245,13 +245,16 @@ def exercise(args, out, evidence):
                 else:
                     reset(index)
                     key(0xff50)
-                    _, home_rows = caret(fields[index], 'long-home')
+                    home_x, home_rows = caret(fields[index], 'long-home')
+                    screenshot('field-home', home_rows)
                     key(0xff57)
                     for _ in range(3):
                         key(ord('b'), control=True)
                 edge, rows = caret(fields[index], 'pointer-%d-before' % index)
                 if index == 2:
-                    assert rows != home_rows, 'long viewport did not scroll'
+                    screenshot('field-scrolled', rows)
+                    evidence['scroll_changed_columns'] = scroll_columns(
+                        home_rows, rows, home_x, edge)
                     screenshot('long-scrolled')
                 event = Event()
                 event.button.type, event.button.display = 4, connection

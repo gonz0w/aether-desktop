@@ -1,0 +1,1361 @@
+{
+  "external_runtime": [
+    "X.Org",
+    "fonts",
+    "keymaps",
+    "terminal",
+    "Zsh",
+    "sh",
+    "Perl for compatibility helpers",
+    "gzip for compressed images when configured"
+  ],
+  "files": {
+    "/usr/local/bin/FvwmCommand": {
+      "bytes": 4691600,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmcommand",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "11806a0862b31b2724bacfc906a8ef2c557780bb0eeee9f83862b8aad73dc5f6"
+    },
+    "/usr/local/bin/FvwmPrompt": {
+      "bytes": 5071705,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": ".",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "dec1edb51df765e2701d6652af88412f4ea58fcaece98a5d78b39e16dbd50a2b"
+    },
+    "/usr/local/bin/fvwm-clipboard": {
+      "bytes": 4944771,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmclipboard",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "6e01246b3c70dabafc1a300895fabe629ada907a714182102694613dd8cb489c"
+    },
+    "/usr/local/bin/fvwm-file-browser": {
+      "bytes": 6703256,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmfilebrowser",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "1b39411a0e2e341f7f61afc0a011a2e7b6d0c9ff72fcf65451ee286f5e860d13"
+    },
+    "/usr/local/bin/fvwm-menu-desktop": {
+      "bytes": 5551524,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmmenudesktop",
+      "interpreter": null,
+      "kind": "go",
+      "mode": "0755",
+      "needed": [],
+      "sha256": "b638c776b58dd4127e46b072df9ce3517e6fa2594aa33aaac8a4ed481b6c8803"
+    },
+    "/usr/local/bin/fvwm-menu-directory": {
+      "bytes": 5516779,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmmenudirectory",
+      "interpreter": null,
+      "kind": "go",
+      "mode": "0755",
+      "needed": [],
+      "sha256": "d23da847b3705f5a54a9c223bc3dbad5498be83b1506bd9cb6344e46aef6cd53"
+    },
+    "/usr/local/bin/fvwm-menu-xlock": {
+      "bytes": 3395078,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmmenuxlock",
+      "interpreter": null,
+      "kind": "go",
+      "mode": "0755",
+      "needed": [],
+      "sha256": "d3b214eb4eb79b0cad1e0e83802417eee7e6dca5542492a851cb019a5ee7fda0"
+    },
+    "/usr/local/bin/fvwm-perllib": {
+      "bytes": 15953,
+      "kind": "perl",
+      "mode": "0755",
+      "sha256": "b0ecd4f57a5498ee90d4472c2d105c35ff72545a75f8eefc0a2dbd51f119b101",
+      "shebang": "#!/usr/bin/perl"
+    },
+    "/usr/local/bin/fvwm-pinboard": {
+      "bytes": 6190462,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmpinboard",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "b782efc6db64a0a77983e4b79e15855d689b32c4566fae2149e0e6d8536c9a37"
+    },
+    "/usr/local/bin/fvwm-root": {
+      "bytes": 685272,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "2bb7d0c4e5de54ecd23530f56f34e90f86279da56361230fc211423d52d5d1e6"
+    },
+    "/usr/local/bin/fvwm-session": {
+      "bytes": 5436027,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmsession",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "b5de4237daf6d32544f4eb102618c85dfc3c0b243cd4f15f327df43379eb6401"
+    },
+    "/usr/local/bin/fvwm3": {
+      "bytes": 4647248,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXfixes.so.3",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "c184186d029a26b81bfa24e1166d079cd28f224ec73d36140891d857d9d72c1f"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmAnimate": {
+      "bytes": 602688,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "68e0c70c7c854ac257029b95d7aab11d5c220f92effb2645de16bcb7c1064a3c"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmAuto": {
+      "bytes": 122512,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "4796ceb9730ba06815f8f0846598053632d923b3fa7fc418a25274e8562b700e"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmBacker": {
+      "bytes": 706408,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "b42a5c9c314bd255c7609f8805aacc6d38ff0df11de11b90979f108e4e14f4f0"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmButtons": {
+      "bytes": 1302040,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXfixes.so.3",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "626d8a067e3ca21daabc96b472503f4b76b04e054a58374527f12a93122b4b97"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmDesktop": {
+      "bytes": 7084116,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmdesktop",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "1d85d09397a78d2699694634335e4c5e43133a2cc647539e2f0863d6ca6c7f7f"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmEvent": {
+      "bytes": 124704,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "bf52382f182c3a3858bc3ce74697e5ae6d44799c333d046ffc18a7480526c591"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmForm": {
+      "bytes": 1433128,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libevent-2.1.so.7",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "9875f70936739e6f8fcbeba703ca4f99224de968b7bd8a4927503ceafe9ab0c9"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmIconMan": {
+      "bytes": 1258704,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "cfd245e82d27ad3cd550a844978d26f1a776a9e34f185eadff0f0f20471b6ec7"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmIdent": {
+      "bytes": 956128,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "1553fb3acf7374144ea7aefa82991e61dc99ccdf2d35e7275aa0c81c2219d222"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL": {
+      "bytes": 348584,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6",
+        "libevent-2.1.so.7"
+      ],
+      "sha256": "4f1aac8ac9c5a4a8840f279fc00f4d4b0d540de1f675205e5b97a111a55bc377"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmPager": {
+      "bytes": 1116752,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "f42ec51d2d4ddfe6e62d539940ecb552e274024acde8f6e2cadf3565d2afefdc"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmPerl": {
+      "bytes": 27741,
+      "kind": "perl",
+      "mode": "0755",
+      "sha256": "1b944645e48e7fa435feb1eb3bab00b5a6a8c3aac13167e69513210e0cfdb226",
+      "shebang": "#!/usr/bin/perl -w"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmPinboard": {
+      "bytes": 960376,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "3b770cc7b488462a8d64493e17d93b4148e176a52d8448eaeaeeb34cb76d636b"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmRearrange": {
+      "bytes": 382872,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXrandr.so.2",
+        "libc.so.6"
+      ],
+      "sha256": "c22229ad8b290e8d24cfc603a6aea2c17bd7c70cee71e4f6e4b2dddef02a3187"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmScript": {
+      "bytes": 1644872,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "96ee0be354a17a1cf8932e0339fabb19d2e95b921ed8b8db31a0b86e12284059"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmTalk": {
+      "bytes": 154,
+      "kind": "shell",
+      "mode": "0755",
+      "sha256": "0d0c831a216b809c8206f163d69c2ad2b6e183d560fb3d332ae4c1c28fa0ad91",
+      "shebang": "#!/bin/sh"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmTray": {
+      "bytes": 1158456,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXcursor.so.1",
+        "libXext.so.6",
+        "libXfixes.so.3",
+        "libXft.so.2",
+        "libXrandr.so.2",
+        "libXrender.so.1",
+        "libc.so.6",
+        "libfontconfig.so.1",
+        "libm.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "d8eb154688a46169235db67a0523ec14fbe4ebe2568c92e871dcf13b1d1890f4"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-clipboard-capture": {
+      "bytes": 285808,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libXfixes.so.3",
+        "libc.so.6"
+      ],
+      "sha256": "18f0877d3ca7e49d2f8eb8bb404377eab4d0a420efa10b59cc2bdaa3b3006bd0"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-capture": {
+      "bytes": 89488,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "ee9505f616ac041d952940f918d961ac49f2dd566aec4f994dba5247c573a693"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-desktop-worker": {
+      "bytes": 6565042,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmdesktopworker",
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "go",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "f041479597e0d5d90d1b28a5a7138c25a339cfedc5d4f928d69d4453a9b1bdb9"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-file-transfer": {
+      "bytes": 243696,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "92f4a42e521fd5ddfc6e42931141d95d5912a452bcae876c7856a46a5cb4d5ce"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-image-svg-worker": {
+      "bytes": 120288,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6",
+        "libpng16.so.16"
+      ],
+      "sha256": "e67b3d63d4eb0bd6c60fdd3c39e68c292d99801fea1785b6fd253223c3d9c0b6"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-native-settings": {
+      "bytes": 130128,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "f3d8c3254a630cdecb383876b3054d1bfdb0509d16fe65aa3136a2470683a1a6"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-session-bus": {
+      "bytes": 74752,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libc.so.6"
+      ],
+      "sha256": "ff1ec354ae013b2209eacccfaa6c401cc62cc1ce0291b901498888d804a0d4c2"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-settings-portal": {
+      "bytes": 72984,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "libc.so.6"
+      ],
+      "sha256": "01e7fa1302aabaed99c2747edd0fcea8611e2c4910e6c8dc13cc3b33223f1143"
+    },
+    "/usr/local/libexec/fvwm3/1.1.6/fvwm-startup-launch": {
+      "bytes": 99304,
+      "interpreter": "/lib/ld-linux-aarch64.so.1",
+      "kind": "c",
+      "mode": "0755",
+      "needed": [
+        "ld-linux-aarch64.so.1",
+        "libX11.so.6",
+        "libc.so.6"
+      ],
+      "sha256": "d976a6b6592e7256b690e7c83c1c053180467822e0d2f31c254404d49fea4409"
+    },
+    "/usr/local/share/applications/fvwm-file-browser.desktop": {
+      "bytes": 343,
+      "kind": "entry",
+      "mode": "0644",
+      "sha256": "ca6f325ece4bd31a541d172c4db9214ada8ad31e486465776ddf7a4c5d55f214"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmBacker": {
+      "bytes": 281,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "b8c8bc8a07f1f5b32ccfbe7290f1339fca21bfd091623f13c4c6239dc3a0412d"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmButtons": {
+      "bytes": 1873,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "24e20a6cb135d5e8005bab8f9ad8e1987789a4c2de043f112b40bf107d5491d1"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmDefaults": {
+      "bytes": 6141,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "5da2867485f5a185061ce79edd84f28966fc0fd3df9c44ed1d184348b26782ce"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmIconMan": {
+      "bytes": 1056,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "c514a86b4c0156a2c3a5694323f677b428f3827fe0f64de92c9278f73281563d"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmIdent": {
+      "bytes": 259,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "af59f8df02a4d150e5aa65deb279c58ee4f30d026c94f5c1daf246669cd3232f"
+    },
+    "/usr/local/share/fvwm3/ConfigFvwmPager": {
+      "bytes": 772,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "450b0cd942d007040b805e48e32b3857fbaafd38a8d4749b2f07df0156b7ebcb"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-Capture": {
+      "bytes": 1690,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "44330abe13640f1e3cae083e2e9009e71c86c1cb7b77c54b9891165aaf754914"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-Desktop": {
+      "bytes": 2526,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "a12909ba5c27088da021ab50cdb4f60697ff04bfa5bc8618be245de23a5a9d94"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-Form": {
+      "bytes": 4772,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "da3cba4d2713a15d9a0012bf85b07f5e3e521c8aa0deb49a8ea8a2e47866273c"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-QuitVerify": {
+      "bytes": 757,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "aef9c9b0630cae725494ce0c7564b004c486fe35eb0508b7e22a888c441ab118"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-Rlogin": {
+      "bytes": 1868,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "f3997e356c2d01692a2173a67f9e0ed4bafc71e268ee81fc3a53f842b1a30643"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-RootCursor": {
+      "bytes": 10280,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "8293c74ab95be1ec7be44bbaddc47267185f1c8c04fb98e5a7cdcd46196b088f"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-Talk": {
+      "bytes": 1002,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "c1bc797fe12e5603d8099c119a2fc4948872f7a83d700d0788873d20f9edcd51"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-TalkHelp": {
+      "bytes": 1233,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "aa29075262343f5e97ddccc6c47e6b8793a3a306767180f66fd7995a1d3b0c28"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-XDGMenuHelp": {
+      "bytes": 4178,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "7c4ec35c5751fc46ddc66308cf9e8724057612563bcdcbf18d4ddf81b7ec6231"
+    },
+    "/usr/local/share/fvwm3/FvwmForm-XDGOptionsHelp": {
+      "bytes": 8544,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "41af4c236e52bb7360508e85abc0bb725b22dd7f89eaa4189989dd28e59dd1a6"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-BaseConfig": {
+      "bytes": 26943,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "13b46bd93eee8dd71aefa62b07a769e5d623a4be8076753c572087e2662d805d"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-BellSetup": {
+      "bytes": 3267,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "2215f3fad7670667560434a77d719994290f61288ba34a0d9046990badcbe622"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-Buttons": {
+      "bytes": 4911,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "ded19e25c9298a1e828b30a16d3b15adec93e1214b043cd1fe574b0ecffc2ee0"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-Colorset": {
+      "bytes": 6249,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "25659d8a915c58edbaead229fc51997c69f837f4fa811a9b1411c5825e6fb86d"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-ComExample": {
+      "bytes": 3392,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "7d10b58db134058c7c8a87f331e7dfcc1fcbe53fa847600049a4d74d9e661571"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-Date": {
+      "bytes": 6269,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "cdf93562c3ac36e912021a4250ea4399d13e466865e78eaee0a34afc60b8940e"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-FileBrowser": {
+      "bytes": 4269,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "2b3d10b39788898045d1643d5f19e4cb9debdb650680668eedd7975568c8cb3a"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-Find": {
+      "bytes": 3222,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "3efc4987e43b02d2e8193f7e43c629b5fd0c6746fc241fb170a1953fdb831bfd"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-KeyboardSetup": {
+      "bytes": 3233,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "720a0ac1b869310726bace64a9e8abdf27efeaceba271276986a76622f7d2752"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-PointerSetup": {
+      "bytes": 3258,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "c3810b0403161826305a40ebc783ab52ea4cd6ab03757cbf7d266ad1882a8c6a"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-Quit": {
+      "bytes": 3162,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "8d75ed624e625c8dfc619bc6c7b1a13c4b9c69dd1bffc8a7c44476681049c10e"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-ScreenDump": {
+      "bytes": 4131,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "8962dd291df5abeb315ed07311a964ab3c6bf9e17d505e51e00f8f793bd12939"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-ScreenSetup": {
+      "bytes": 12633,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "e11df9b6d1ea8ae1339007f0e3225ac504a7c9512f967b44a2bfc6986af5a351"
+    },
+    "/usr/local/share/fvwm3/FvwmScript-WidgetDemo": {
+      "bytes": 3908,
+      "kind": "config",
+      "mode": "0644",
+      "sha256": "7b67ad8f2d029ad883c525a7e03545ff16849e7baecb17393d1505a59cfcc410"
+    },
+    "/usr/local/share/fvwm3/default-config/config": {
+      "bytes": 2087,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "94c9edf7a4523c0ead7588f7da9ca3aaefa76310e19a389ec376d107468f0558"
+    },
+    "/usr/local/share/fvwm3/default-config/desktop.fvwm": {
+      "bytes": 10501,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "993968cbd913657ad0e30e7b7ac2310209fc3aaf570fa44def44bd1a678a08e3"
+    },
+    "/usr/local/share/fvwm3/default-config/fvwm-x.png": {
+      "bytes": 277,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "3046077cb00db0a262ce3e3afd13559c4075bb52164dad7a296fb4288568a322"
+    },
+    "/usr/local/share/fvwm3/default-config/palettes.json": {
+      "bytes": 1504,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "a4b2fa4cd4697accf9b736322b12896f4ea6ed99dcd1752bf5c7ea19b1482270"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/dune-dark.png": {
+      "bytes": 16845,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "731d2ff23975ec4f2eedb5d4c39b9549703782f1cd419f2ea238e0191eacbda1"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/dune-light.png": {
+      "bytes": 16847,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "3bdc776292b00122746304285ac11356866675dcccd787029aea6e30adb9163a"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/grove-dark.png": {
+      "bytes": 16880,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "d9ca2fa1c1589c4243a25b7f324f2f8e22e3dc0f91b551dc81c12dc04d11fa1b"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/grove-light.png": {
+      "bytes": 16881,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "b6971b15450a89c8ab4148784a039fd7471b9e2f73b37c7c1e5bfcd16470c4b2"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/ink-dark.png": {
+      "bytes": 16883,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "9b0820261bf4a04beeb35cf3aeee7688772db19da283d39c3d63b92411115f4b"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/ink-light.png": {
+      "bytes": 16882,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "ea82f72c1782e3f3ce36cc5f2f0a10e573a0ca00078c30d5163be0c17d8cea66"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/slate-dark.png": {
+      "bytes": 16880,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "662a472394348a9a0c717035e770109a784991d7149a03146a7e76aa2a59ff87"
+    },
+    "/usr/local/share/fvwm3/default-config/wallpapers/slate-light.png": {
+      "bytes": 16879,
+      "kind": "defaults",
+      "mode": "0644",
+      "sha256": "7760289ba08357ecfef329ca6fd5ebec56c2bcc826361be1af644bbdbfd8e9bf"
+    },
+    "/usr/local/share/fvwm3/fvwm-menu-desktop-config.fpl": {
+      "bytes": 481,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "663bb6cdf80b88557de738d193d094aeaf303c0b1697043ef87bbde81fba6f71"
+    },
+    "/usr/local/share/fvwm3/fvwm-script-ComExample": {
+      "bytes": 2758854,
+      "go": {
+        "CGO_ENABLED": "1",
+        "GOARCH": "arm64",
+        "GOOS": "linux",
+        "version": "1.27.2"
+      },
+      "go_package": "./cmd/fvwmscriptcom",
+      "interpreter": null,
+      "kind": "go",
+      "mode": "0755",
+      "needed": [],
+      "sha256": "cbaff0d8425b618004b5c03414cae76aa63d3490449507017932c406f022d7a7"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Commands.pm": {
+      "bytes": 21853,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "497ee5c3ffa358a1e629c5f45b11b945fada5406f4bc3806d1300d698fa4ae15"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Constants.pm": {
+      "bytes": 4760,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "29a11aa52c4a50b0f595317a78fba974a2494577e9ada01ba97d04bcbd0c5b8e"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Event.pm": {
+      "bytes": 8101,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "972112e51a206aa8012e12d4f20aca7a0093af026eeb862c1eaef2ef7b74f090"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/EventNames.pm": {
+      "bytes": 19518,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "fde1a1febaf2a63b180203c7a42db58fc156b782c30e7814abf6ed3a8107c358"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Module.pm": {
+      "bytes": 35793,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "13781efbd0d24a38f5cb2b082c7588da218925d5bc6d2f959b57d56a42e7dd00"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Module/Terminal.pm": {
+      "bytes": 5876,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "3b9f869ada6154b44cd7cd527aa7f376ce0774f4093ddedc5526264975b788e9"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Module/Toolkit.pm": {
+      "bytes": 7843,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "8c766650d9f67dc8b282aa0af9f1027cadf7fd31e0fd3a59dafe7c1574fa738f"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker.pm": {
+      "bytes": 11587,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "af975b89d3f52e471c972f31a5c424092a3be2f9a3af7956563990636c6c73b1"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/Colorsets.pm": {
+      "bytes": 4859,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "e4f751c393a4db52eee4da79d08aec35ced7e7a68f79d42324e335cad9b1d05a"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/GlobalConfig.pm": {
+      "bytes": 3018,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "fbed356dc39eead66fdf32672ed7f43baeb6f49fdd72cee84ee555719b3673cd"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/ModuleConfig.pm": {
+      "bytes": 5341,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "33c3f2a8923b9a85c1edd6657f2a3d0f99fc4baaa7e13fb3c00b9973f3b6abd9"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/PageInfo.pm": {
+      "bytes": 3563,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "1d5af52fdd3887e5121654d105d5d54be5080c322e8359fdc1f85582728a4384"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/Scheduler.pm": {
+      "bytes": 7192,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "b54bf8a89faeea2109f6b8c71f1fe4fa3f7d21c000d15aa63b0003adde0d4e9c"
+    },
+    "/usr/local/share/fvwm3/perllib/FVWM/Tracker/WindowList.pm": {
+      "bytes": 9989,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "241dd4b1515fbb4c08ffc5738f1080d5dfce920ebe3c66896055aa520a98fc5f"
+    },
+    "/usr/local/share/fvwm3/perllib/General/FileSystem.pm": {
+      "bytes": 24370,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "ddce93c5fb8cd9183ecf869cd4b6f5eeddaf588286fc3e7cf90d9ecb6b1c4d1d"
+    },
+    "/usr/local/share/fvwm3/perllib/General/Parse.pm": {
+      "bytes": 5299,
+      "kind": "perl-data",
+      "mode": "0644",
+      "sha256": "bd8654c8929cdb269ccd99cfc4fcfda2f561c336bc26d0cf3c8e9c847d8ae7f1"
+    },
+    "/usr/local/share/man/man1/FvwmAnimate.1": {
+      "bytes": 7172,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "f9a42ef9b4f13fb467dcb46060bb30edec0dc0da5dd4269e15033d466e31c3f0"
+    },
+    "/usr/local/share/man/man1/FvwmAuto.1": {
+      "bytes": 5702,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "ab3a92840c6ea5c78d960a457ca48a72f459b649cf928dd7399c0e050f4fe0dd"
+    },
+    "/usr/local/share/man/man1/FvwmBacker.1": {
+      "bytes": 6986,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "cb8e764efabc5dcff80b4b5c7c8ac14fa4c9cb4f0fa832681b3140e3c64ae30c"
+    },
+    "/usr/local/share/man/man1/FvwmButtons.1": {
+      "bytes": 65344,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "7432fa16254e538ffe9a2bb83ae8098da97865e82dd9d31bb4416ad9bd20dfb2"
+    },
+    "/usr/local/share/man/man1/FvwmCommand.1": {
+      "bytes": 5773,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "1e1f92554b228840df60e92eb18715892addf325862810e10d0540fc3086f63e"
+    },
+    "/usr/local/share/man/man1/FvwmDesktop.1": {
+      "bytes": 98489,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "26a413ba56a405987e635b3398cef2845832a1538a63d69aa2438cf230b3e22f"
+    },
+    "/usr/local/share/man/man1/FvwmEvent.1": {
+      "bytes": 10125,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "4c5785ccb89e01bec793bba8f9e4f18865000e9a5e86769d343fdd1e2a97f29a"
+    },
+    "/usr/local/share/man/man1/FvwmForm.1": {
+      "bytes": 72819,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "125138a5f8473946b9abbc99876dd1124f13195366fe82edf6ed44c94eb14aa6"
+    },
+    "/usr/local/share/man/man1/FvwmIconMan.1": {
+      "bytes": 40239,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "bfe910bf7031399364da34daebe9b710d47e99acde446c767b6bea5502ff651c"
+    },
+    "/usr/local/share/man/man1/FvwmIdent.1": {
+      "bytes": 3581,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "2fecd01bb9db80c8cd57372606c04af4b74dea18faa863ad587298e2feec0514"
+    },
+    "/usr/local/share/man/man1/FvwmMFL.1": {
+      "bytes": 116711,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "012f4b15ac08b0a04392d70843cabf957f25cadf8358f2da0e699fb86290c618"
+    },
+    "/usr/local/share/man/man1/FvwmNotify.1": {
+      "bytes": 8919,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "f5bfd9431aedafb610bc6418e5c51f5011662c2fb0a3659d7c48129e9fa4a98e"
+    },
+    "/usr/local/share/man/man1/FvwmPager.1": {
+      "bytes": 33309,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "76c8f6060adad26ac887061b7fd18897ddbaaf25463117baa837f4a0a3c259e2"
+    },
+    "/usr/local/share/man/man1/FvwmPerl.1": {
+      "bytes": 17872,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "43f7716ccd838296917d9c8a2d140f1f4c75b2c620d0beecf83cd64c8b37b8a1"
+    },
+    "/usr/local/share/man/man1/FvwmPrompt.1": {
+      "bytes": 3673,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "ab12a7f9bccfbe9d5674cc2a8c75c6ed60c6cd0b64afab1087a717c28cd079f1"
+    },
+    "/usr/local/share/man/man1/FvwmRearrange.1": {
+      "bytes": 17067,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "20209316802c84065bfbbccdc42108dbbdbc6eb648ca15ad7e1d11a5352fe5d8"
+    },
+    "/usr/local/share/man/man1/FvwmScript.1": {
+      "bytes": 52503,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "2c22470376ea8912a80d7bbfd2da56f8b8a984e482087fd64df86a2a29fe005a"
+    },
+    "/usr/local/share/man/man1/FvwmTray.1": {
+      "bytes": 19626,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "9d84d267b3f2f7f001dc72925df75a001b5efdb1e92653e58b771ff766a48186"
+    },
+    "/usr/local/share/man/man1/fvwm-clipboard.1": {
+      "bytes": 13403,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "f88583705aaed368e2fdbd4025876fdccc8d601cfaa2b7fd6570d3aee1a298bb"
+    },
+    "/usr/local/share/man/man1/fvwm-file-browser.1": {
+      "bytes": 61410,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "558090d71b080995ed736e47346ce70219f2a37e7de520dd2aa00835fa3eb017"
+    },
+    "/usr/local/share/man/man1/fvwm-menu-desktop.1": {
+      "bytes": 23667,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "856b08b9a4fe0a4f4c8991d0ba3ac53ec33b02633a269dd79b1948b1ef41a56a"
+    },
+    "/usr/local/share/man/man1/fvwm-menu-directory.1": {
+      "bytes": 16391,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "60b90208cf926da43d025463f6a41c307b580cec4470eed58d22dcabf019b838"
+    },
+    "/usr/local/share/man/man1/fvwm-menu-xlock.1": {
+      "bytes": 5229,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "5775de29cca6c7857a1b5be1edadc2765f270aaf4402bbc07415de2a37fca054"
+    },
+    "/usr/local/share/man/man1/fvwm-native-settings.1": {
+      "bytes": 5780,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "7529579201319d7ecb35fdb67bc8f0813e4d8789e7e68b16a62a257f6798e3f6"
+    },
+    "/usr/local/share/man/man1/fvwm-perllib.1": {
+      "bytes": 2363,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "091a8f7af39ca77920b83f7dd353d75634d0d82bdb7bdf2e1b42713be79ee0d4"
+    },
+    "/usr/local/share/man/man1/fvwm-pinboard.1": {
+      "bytes": 8974,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "16b62708db02af942e488c623954d6d102ea123cb360c965755f175ccdec8b4c"
+    },
+    "/usr/local/share/man/man1/fvwm-root.1": {
+      "bytes": 4188,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "1ebe30eca780c0ab512a31a08dff9bfb26597307c16cb902b147eaad330cc2ac"
+    },
+    "/usr/local/share/man/man1/fvwm-session.1": {
+      "bytes": 26926,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "f7ab235b1164d7a294b29bb7b61b32509d44011e585d331fbe36df9c40633610"
+    },
+    "/usr/local/share/man/man1/fvwm-settings-portal.1": {
+      "bytes": 7408,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "37d7fdf5f61af995e4b7cc465eca8929bd35201e4ff042703b9dde702af31ee4"
+    },
+    "/usr/local/share/man/man1/fvwm3.1": {
+      "bytes": 90247,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "6bb92657f5ae0e151f031d6502b4b1e6970c47f472e0ab27672eaf481db43f93"
+    },
+    "/usr/local/share/man/man1/fvwm3all.1": {
+      "bytes": 453545,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "d2aed2231b7b9c71a0bbb4c3e1c38310393c2cf3f2018d42d0f9744ea3761321"
+    },
+    "/usr/local/share/man/man1/fvwm3commands.1": {
+      "bytes": 194505,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "a8e0478de78357f8b87b8977ba36bdf0a26a362263ae96a5613a4d9a93dae844"
+    },
+    "/usr/local/share/man/man1/fvwm3menus.1": {
+      "bytes": 55746,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "a53ba96886a01a702771a6590a6b851ab7f134599f7999e831878992bb2b9b88"
+    },
+    "/usr/local/share/man/man1/fvwm3styles.1": {
+      "bytes": 115769,
+      "kind": "manual",
+      "mode": "0644",
+      "sha256": "92f354326c5c29bac266f4d1e1ef46b7bbc1da8af7ce3adf92c098ede1f39547"
+    },
+    "/usr/local/share/xsessions/fvwm3.desktop": {
+      "bytes": 248,
+      "kind": "entry",
+      "mode": "0644",
+      "sha256": "9747607a56226fc680785df661b4796f1cd17a38bcf7cac9e9ecb0891cdab810"
+    }
+  },
+  "go_inputs": {
+    "bytes": 315,
+    "companions": [
+      {
+        "bytes": 1407,
+        "path": "bin/FvwmPrompt/go.sum",
+        "sha256": "2e7ddc025a143b92d14dee5db0a464101cb6f8763638d75c55fa8d7a7ff22a4a"
+      },
+      {
+        "bytes": 781,
+        "path": "bin/FvwmPrompt/vendor/modules.txt",
+        "sha256": "317cbb12073362e60c4e9a7eca91015a693db191455452df0a82c5b8329ae246"
+      }
+    ],
+    "directives": [
+      {
+        "kind": "module",
+        "line": 1,
+        "text": "github.com/fvwmorg/FvwmPrompt"
+      },
+      {
+        "kind": "go",
+        "line": 3,
+        "text": "1.21"
+      },
+      {
+        "kind": "require",
+        "line": 6,
+        "text": "github.com/ergochat/readline v0.1.3"
+      },
+      {
+        "kind": "require",
+        "line": 7,
+        "text": "github.com/fatih/color v1.13.0"
+      },
+      {
+        "kind": "require",
+        "line": 11,
+        "text": "github.com/mattn/go-colorable v0.1.9 // indirect"
+      },
+      {
+        "kind": "require",
+        "line": 12,
+        "text": "github.com/mattn/go-isatty v0.0.14 // indirect"
+      },
+      {
+        "kind": "require",
+        "line": 13,
+        "text": "golang.org/x/sys v0.15.0 // indirect"
+      },
+      {
+        "kind": "require",
+        "line": 14,
+        "text": "golang.org/x/text v0.9.0 // indirect"
+      }
+    ],
+    "note": "Text observation, not a resolved module graph or Go validation.",
+    "path": "bin/FvwmPrompt/go.mod",
+    "sha256": "b7ab090a82e84684a6d95b78241823c36214f72034535d69612f46611c0dac31"
+  },
+  "headless_probe": [
+    "/usr/local/bin/fvwm3",
+    "/usr/local/libexec/fvwm3/1.1.6/FvwmMFL",
+    "/usr/local/bin/FvwmCommand"
+  ],
+  "host_tools": [
+    "C11 compiler for target",
+    "Meson >=1.5.1",
+    "Ninja",
+    "pkg-config",
+    "Python 3",
+    "Perl",
+    "sed",
+    "Asciidoctor",
+    "stable Go 1.26.9 in the 1.26 series, or Go 1.27.2 or newer"
+  ],
+  "observed": {
+    "c_versions": {
+      "fontconfig": "2.15.0",
+      "freetype2": "26.1.20",
+      "ice": "1.0.10",
+      "libevent": "2.1.12-stable",
+      "libpng": "1.6.59",
+      "x11": "1.8.7",
+      "xcursor": "1.2.1",
+      "xext": "1.3.4",
+      "xfixes": "6.0.0",
+      "xft": "2.3.6",
+      "xrandr": "1.5.2",
+      "xrender": "0.9.10",
+      "xt": "1.2.1",
+      "xtrans": "1.4.0"
+    },
+    "cpu": "aarch64",
+    "development_only": true,
+    "runtime_only": false,
+    "system": "linux"
+  },
+  "options": {
+    "auto_features": "disabled",
+    "bidi": "auto",
+    "bindir": "bin",
+    "datadir": "share",
+    "freetype": "enabled",
+    "htmldoc": false,
+    "iconv": "auto",
+    "libexecdir": "libexec",
+    "lucide-menu-icons": false,
+    "mandir": "share/man",
+    "mandoc": true,
+    "nls": "auto",
+    "png": "enabled",
+    "png-security-backport": false,
+    "prefix": "/usr/local",
+    "session-dbus": "disabled",
+    "settings-portal": false,
+    "sm": "auto",
+    "svg": "auto",
+    "text-graphemes": "disabled",
+    "wrap_mode": "nodownload",
+    "xcursor": "enabled",
+    "xfixes": "enabled",
+    "xpm": "auto",
+    "xrender": "enabled"
+  },
+  "qualified": false,
+  "schema": "aether-desktop-inventory-v1",
+  "source_notices": {
+    "COPYING": {
+      "bytes": 18127,
+      "sha256": "4568329b7439a9bd860862c1668fbf7f0d690c031e56ee8336ed92f4d383ab02"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 1304,
+      "sha256": "15bcd5786241a33f5ceaf285c20cb9fc4b99fe928304f40ead7ea1b24f34b69b"
+    },
+    "bin/FvwmPrompt/vendor/github.com/ergochat/readline/LICENSE": {
+      "bytes": 1074,
+      "sha256": "3e07c02046bf3c2a73f060636997e0323dbe92a2d4ba43ef9e6b05a1031ae4c4"
+    },
+    "bin/FvwmPrompt/vendor/github.com/fatih/color/LICENSE.md": {
+      "bytes": 1079,
+      "sha256": "de95ed802d2f90e3c72cb3c9a927cca5f2aec234a3ef1250232db0f8178b2d93"
+    },
+    "bin/FvwmPrompt/vendor/github.com/mattn/go-colorable/LICENSE": {
+      "bytes": 1085,
+      "sha256": "88a2379b3ca34bf5c57127aff9dcb802bbb60ece0805cdbda65b3bd115f971d9"
+    },
+    "bin/FvwmPrompt/vendor/github.com/mattn/go-isatty/LICENSE": {
+      "bytes": 1099,
+      "sha256": "08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1"
+    },
+    "bin/FvwmPrompt/vendor/golang.org/x/sys/LICENSE": {
+      "bytes": 1479,
+      "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+    },
+    "bin/FvwmPrompt/vendor/golang.org/x/text/LICENSE": {
+      "bytes": 1479,
+      "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+    }
+  },
+  "target": "x86_64-aether",
+  "target_development": [
+    "fontconfig",
+    "ice",
+    "libevent >=2.0",
+    "x11 with XKB",
+    "xft",
+    "xrandr >=1.5",
+    "xt",
+    "xtrans",
+    "xext",
+    "libpng >=1.6.59",
+    "freetype2",
+    "xcursor",
+    "xrender",
+    "xfixes"
+  ],
+  "total_bytes": 84657174,
+  "version": "1.1.6"
+}

@@ -102,6 +102,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Development manager link · #52 and Aether #411
+
+Codex leads `codex/52-link-panel-pair` from #769 with Aether #684.
+Verify the pinned runtime, overlay, manager link and required routes.
+Check the matched Go images and inventory the native X server for the
+four-image supervisor. No guest, new server port or installed change.
+Keep the lead's temporary host scratch within the existing 1.5 GiB
+until compact export and review. Stop on pin drift, unexplained failure
+or two diagnosed corrections.
+
+The [manager link and individual loader checks](verification/PANEL-MANAGER-2027-01-01.md)
+passed for all three Desktop programs. The native X server and supervisor
+remain separate integration inputs. Installed acceptance stays open.
+
 ### Native Go socket exchange · #52 and Aether #411
 
 Cam prioritizes panel and worker communication. Codex leads

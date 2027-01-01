@@ -203,6 +203,25 @@ without executing them. These one-shot programs do not draw the panel,
 discover applications or replace the installed desktop.
 See the [socket verification](../../dev-docs/verification/GO-SOCKETS-2027-01-01.md).
 
+### Check the development desktop images
+
+Build the [socket pair](#build-the-go-socket-pair) and
+[development manager](#link-the-native-module-process-client) above.
+Keep both build directories stationary. Set `manager_out` to the
+manager output containing `receipt.json` and `stage`.
+
+```sh
+python3 -B tools/maintenance/aether_go_layout.py --aether "$os_src" \
+    --manager "$manager_out" --pair "$pair_out"
+```
+
+The check compares the local manager against its own build receipt,
+requires the development adapter and module selection, and pins the
+Go files to the reviewed socket receipt. It checks all three with
+the desktop ELF loader and prints their hashes, entries and backing
+page counts. It does not execute or install the files. See the
+[manager link result](../../dev-docs/verification/PANEL-MANAGER-2027-01-01.md).
+
 ### Exercise the Go session pipes
 
 Use a stationary [public Aether tree](https://github.com/gonz0w/Aether/tree/5c007dd835926bd4557694ee1f5f540bb3d14e82)

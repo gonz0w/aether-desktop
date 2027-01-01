@@ -15,7 +15,7 @@ from live_x_harness import HarnessRuntime, start_display_server, wait_for_predic
 from mfl_stream_live import Connection
 from selection_live import Button, Event, Key
 from script_text_list_live import XError
-from text_evidence import attempt, text_receipt
+from text_evidence import attempt, scroll_columns, text_receipt
 from theme_menu_live import capture
 
 
@@ -339,13 +339,15 @@ def exercise(args, out, evidence):
             assert observe("selection-replacement")[:3] == ("AxE", 2, 2)
 
             reset(2)
-            _, _, initial = caret("long-home")
+            home_x, _, initial = caret("long-home")
+            screenshot("long-home", initial)
             key(0xff57)
             result = observe("long-end")
             assert result[:3] == (VALUES[2], len(VALUES[2]), len(VALUES[2]))
             edge, baseline, rows = caret("long-end")
-            assert rows != initial, "long field did not scroll"
             screenshot("long-scrolled", rows)
+            evidence["scroll_changed_columns"] = scroll_columns(
+                initial, rows, home_x, edge)
             if args.shaping:
                 click(edge)
                 assert observe("scrolled-pointer")[:3] == result[:3]

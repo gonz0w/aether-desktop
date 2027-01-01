@@ -11,6 +11,24 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def scroll_columns(before, after, home, edge):
+    """Count changed interior columns between the two long-field carets."""
+    height, width = len(before), len(before[0])
+    if len(after) != height or any(len(row) != width for row in (*before, *after)):
+        raise ValueError("long field changed dimensions")
+    # These HEAD ... TAIL fixtures start and finish near opposite edges.
+    # Keep the five-pixel Script V and Form's vertical stroke outside the
+    # sampled middle half, even if the cursor moves without any scrolling.
+    start, stop = width // 4, 3 * width // 4
+    if home + 2 >= start or edge - 2 < stop:
+        raise ValueError("long field carets do not bracket the sample")
+    changed = sum(any(before[y][x] != after[y][x] for y in range(3, height - 3))
+                  for x in range(start, stop))
+    if not changed:
+        raise ValueError("long field unchanged away from carets")
+    return changed
+
+
 def attempt(parent):
     parent.mkdir(parents=True, exist_ok=True)
     return Path(tempfile.mkdtemp(prefix="run-", dir=parent))

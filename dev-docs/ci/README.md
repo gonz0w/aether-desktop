@@ -41,6 +41,14 @@ binaries without staging an install. Record the compiler, SDK, dependency,
 execution mode and binary identities. Emulated results do not establish native
 CPU or physical hardware coverage. Keep failed logs and identify skipped checks.
 
+The normal Linux gate compares the installed session entry with the
+configured template and the staged `fvwm-session` with the Go build output.
+To repeat this check on a standard stage, run
+`python3 -B tests/check_session_entry.py "$build/install-stage" --build "$build"`.
+Without `--build`, the checker still requires a nonempty executable launcher
+but cannot establish that it came from the current build. Actual login
+picker selection remains a separate check.
+
 The PNG consumer verifier keeps built-only and installed observations in
 separate fresh evidence directories. It records the transitive loader paths and
 installed consumers. See `python3 tools/maintenance/ci_png.py --help` and the

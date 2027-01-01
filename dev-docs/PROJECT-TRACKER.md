@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Linux session stage identity · #52 and #5
+
+Codex leads `codex/52-session-stage-identity` from #742. Check the
+standard Linux stage against the current Go launcher and configured
+session template. Require host regressions for a stale or empty
+launcher and picker restrictions, the positive gate, repository
+checks and separate review. Keep manual stage checks usable without
+a build tree. Queue the real install for the next shared Linux session
+checkpoint. No product, sanitizer, Go-only or Aether profile changes.
+The lead owns temporary simulated stages below 2 MiB through test exit.
+
+On #742 the simulated gate accepted a same-size replacement launcher.
+The stage checker also accepted an empty executable and five selection
+overrides. All ten [gate tests](../tests/test_native_gate.py) now pass.
+The [standard check](ci/README.md) compares launcher digests, matches
+the rendered entry byte for byte and checks selection fields independently.
+The template renders to the same entry hash as the three retained Linux
+profiles. Real staging and login picker selection remain open.
+
 ### Linux capture and enlarged Settings · #5, #52 and #75
 
 Codex leads the shared Linux checkpoint of #735, #736, #739 and #741

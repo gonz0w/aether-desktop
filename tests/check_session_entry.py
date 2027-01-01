@@ -4,19 +4,10 @@
 """Verify the standard /usr/local session entry inside the Linux stage."""
 import argparse
 import configparser
-import hashlib
 import os
 from pathlib import Path
 
-
-def launcher_digest(path):
-    if path.is_symlink() or not path.is_file() or not path.stat().st_size:
-        raise ValueError(f'missing or empty session launcher: {path}')
-    digest = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(65536), b''):
-            digest.update(block)
-    return digest.hexdigest()
+from check_go_stage import file_digest
 
 
 def check_entry(stage, build=None):
@@ -29,8 +20,8 @@ def check_entry(stage, build=None):
             raise ValueError(f'missing regular session file: {path}')
     if not os.access(launcher, os.X_OK):
         raise ValueError(f'non-executable session launcher: {launcher}')
-    digest = launcher_digest(launcher)
-    if build is not None and launcher_digest(build / 'bin/FvwmPrompt/fvwm-session') != digest:
+    digest = file_digest(launcher)
+    if build is not None and file_digest(build / 'bin/FvwmPrompt/fvwm-session') != digest:
         raise ValueError('staged session launcher differs from the current build')
     source = Path(__file__).resolve().parents[1]
     if icon.read_bytes() != (source / 'default-config/fvwm-x.png').read_bytes():

@@ -102,6 +102,25 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Linux Go client stage · #52 and #5
+
+Codex leads `codex/52-go-stage-identity` from #743. Before the first
+installed client test, verify all six tagged Go programs and both
+companion files against the current build. Record their hashes together.
+Require host regressions for stale, missing and unusable files, positive
+profile checks, shell and repository checks and separate review.
+Keep existing install tags, client behavior, race checks and sanitizer
+scope unchanged. Queue real staging with the next shared Linux install
+checkpoint. No Aether or release qualification. The lead owns temporary
+host fixtures below 2 MiB each until test exit.
+
+The simulated gate on #743 passed with a same-size replacement
+Script helper. The [Go stage check](../tests/check_go_stage.py) now
+stops before the first installed test. All 12 host tests passed,
+including changed bytes at each of eight paths, missing and linked
+files and a non-executable helper. Keep real Linux staging queued
+with #743 and installed Aether qualification open.
+
 ### Linux session stage identity · #52 and #5
 
 Codex leads `codex/52-session-stage-identity` from #742. Check the

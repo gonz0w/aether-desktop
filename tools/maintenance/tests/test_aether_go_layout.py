@@ -70,3 +70,76 @@ class DesktopLayoutTests(unittest.TestCase):
         worker.symlink_to('copy')
         with self.assertRaisesRegex(ValueError, 'symlink'):
             self.stage()
+
+    def server(self, *, display=False, modified=False, mismatch=False, drift=False):
+        server = self.root / 'Xvfb.elf'
+        server.write_bytes(b'visible' if modified else b'ordinary')
+        expected = identity(b'ordinary')
+        record = dict(display_service=display, five_worker_server=False,
+                      launch_abi='aether-installed-af-unix-v1', compile_failures=[],
+                      runtime=dict(profile='desktop-runtime-v1'), outputs={'Xvfb.elf': expected})
+        receipt = self.root / 'server.json'
+        receipt.write_text(json.dumps(record))
+        digest = identity(receipt.read_bytes())['sha256']
+        if drift:
+            receipt.write_text('{}')
+        images = self.stage()
+        (self.root / layout.LINK).write_text(json.dumps(dict(desktop_loader=dict(images=images))))
+        if mismatch:
+            images['fvwm3'] = 'other'
+        with patch.object(layout, 'ROOT', self.root), patch.object(layout, 'SERVER', expected), \
+                patch.object(layout, 'SERVER_RECEIPT', digest):
+            return layout.stage_server(server, receipt, self.work, images)
+
+    def test_ordinary_server(self):
+        self.assertEqual(self.server(), identity(b'ordinary')['sha256'])
+        self.assertEqual((self.work / 'Xvfb').read_bytes(), b'ordinary')
+
+    def test_display_service_requires_seat(self):
+        with self.assertRaisesRegex(ValueError, 'ordinary installed'):
+            self.server(display=True)
+
+    def test_changed_receipt(self):
+        with self.assertRaisesRegex(ValueError, 'unexpected input'):
+            self.server(drift=True)
+
+    def test_substituted_server(self):
+        with self.assertRaisesRegex(ValueError, 'unexpected image'):
+            self.server(modified=True)
+
+    def test_substituted_manager(self):
+        with self.assertRaisesRegex(ValueError, 'unexpected Desktop images'):
+            self.server(mismatch=True)
+
+    def test_incomplete_inputs(self):
+        for keyword in ('server', 'receipt'):
+            with self.assertRaisesRegex(ValueError, 'used together'):
+                layout.check(self.root, self.root, self.root, self.work, **{keyword: self.root})
+
+    def test_measurement_requires_same_roles_and_bounded_link(self):
+        names = {'manager': 'fvwm3', 'panel': 'FvwmDesktop',
+                 'worker': 'fvwm-desktop-worker', 'xserver': 'Xvfb'}
+        images = {name: identity(name.encode())['sha256'] for name in names.values()}
+        for name in names.values():
+            (self.work / name).write_bytes(name.encode())
+        record = dict(entry='stock-pair', native_executed=False, code_budget=65536,
+                      code_bytes=62000, runtime_bytes=4080,
+                      stack=dict(entry_stack_bytes=11992, usable_stack_bytes=65528, status='pass'),
+                      installed={key: identity(name.encode()) for key, name in names.items()})
+        path = self.root / 'measurement.json'
+
+        def verify():
+            path.write_text(json.dumps(record))
+            return layout.check_measurement(path, images, self.work)
+
+        self.assertEqual(verify()['code_bytes'], 62000)
+        for key, value in [('entry', 'joint'), ('native_executed', True),
+                           ('code_bytes', 65537), ('runtime_bytes', 4097),
+                           ('stack', dict(record['stack'], entry_stack_bytes=65529)),
+                           ('stack', dict(record['stack'], status='blocked'))]:
+            with self.subTest(key=key), patch.dict(record, {key: value}), self.assertRaises(ValueError):
+                verify()
+        for name in names.values():
+            with self.subTest(name=name), patch.dict(images, {name: 'stale'}), \
+                    self.assertRaisesRegex(ValueError, 'selection differs'):
+                verify()

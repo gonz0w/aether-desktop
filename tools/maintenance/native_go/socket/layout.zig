@@ -4,7 +4,9 @@ const elf = @import("native_elf.zig");
 const launch = @import("native_launch.zig");
 
 test "stock desktop programs fit their individual slots" {
-    inline for (.{ "fvwm3", "FvwmDesktop", "fvwm-desktop-worker" }) |name| {
+    const programs = .{ "fvwm3", "FvwmDesktop", "fvwm-desktop-worker" };
+    const selected = if (@import("selection.zig").server) programs ++ .{"Xvfb"} else programs;
+    inline for (selected) |name| {
         const allocator = std.testing.allocator;
         const data = try std.Io.Dir.cwd().readFileAlloc(
             std.testing.io,

@@ -102,6 +102,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Prepared stock pair · #52 and Aether #411
+
+Codex leads `codex/52-prepared-stock` from #774. Cam approved one
+disposable offline OpenZFS fixture and both candidates. Require the
+pinned #699 inputs, pristine media, candidate and ISO read-back,
+independent review and repository checks. Exclude guest execution,
+installed selection changes and release qualification.
+
+The [prepared pair](verification/STOCK-RUNNER-2027-01-01.md#offline-pair-preparation)
+passed those host read-back checks and independent candidate review.
+Next, obtain separate approval for the exact pair before the one-shot
+installation and cold boot. Require the stopped seed disk identity,
+the Go exchange, orderly cleanup and export. Leave persistent panel
+drawing and interactive desktop acceptance open.
+
 ### Separate stock runner · #52 and Aether #411
 
 Codex leads `codex/52-stock-runner` from #773. Reconcile package,
@@ -111,10 +126,9 @@ repository checks and separate review. Preserve the existing installed
 profiles. Exclude guest execution and release selection.
 
 The [runner checkpoint](verification/STOCK-RUNNER-2027-01-01.md)
-passed host checks. The next acceptance requires a sealed offline
-pair, reviewed installation and cold boot with a successful Go
-exchange and complete cleanup. Guest execution needs separate
-approval. A one-shot pass still leaves persistent graphical operation
+passed host checks. Offline pair preparation is recorded above.
+Guest execution needs separate approval. A one-shot pass still leaves
+persistent graphical operation
 and full installed desktop acceptance open.
 
 ### Private stock package stage · #52 and Aether #411

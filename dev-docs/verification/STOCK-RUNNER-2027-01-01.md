@@ -51,3 +51,28 @@ Follow the [separate runner instructions](https://github.com/gonz0w/Aether/blob/
 No guest ran in these checks. The [Go socket probe](GO-SOCKETS-2027-01-01.md)
 ends after a single acknowledged status exchange. Persistent drawing,
 input and a complete interactive desktop remain unverified.
+
+## Offline pair preparation
+
+Using the merged Aether #699 tree, the stock runner prepared one
+guarded 1 GiB OpenZFS fixture and two 512 MiB installed-probe candidates.
+The first preflight rejected a dependency directory symlink as a
+nonregular source input. Using a real dependency directory with the
+pinned boot files resolved that check before any fixture was created.
+
+| Candidate | Payload bytes | Verified role |
+| --- | ---: | --- |
+| `package-seed` | 7,870,886 | Filesystem writer and stock lookup supervisor |
+| `stock-services` | 5,295,902 | Cold reader and one-shot socket Owner |
+
+Both candidate records matched the same 5,329 source files, tool versions
+and firmware pins. Reading both ISOs back confirmed the embedded kernels,
+bootloader files and exact payloads. The boot configuration selects
+`/boot/native-c.bin`. Both guard regions and the pristine filesystem
+region matched the expected bytes. Independent review confirmed the
+pair and artifact hashes and found no claim or execution records.
+
+The private pair manifest binds the two candidate digests and pristine
+disk identity. Keep that manifest with the original prepared files.
+Preparation did not install the packages or launch a guest. A separately
+approved run must verify the stopped writer disk before cold dispatch.

@@ -11,7 +11,7 @@ from aether_package import checked_stage_members, stage_members
 from aether_stock_payloads import read_back
 from common import ROOT, fresh_output, source_file
 
-BUNDLE_PIN = '259a6b70f4da80be36be2297147814bb1d5295a658132e8fda45dd5868d28f3f'
+BUNDLE_PIN = '70e484d4fb53b238191fe69e4eecb339f66883ceb0de15a9245ad8db362525de'
 MODULES = 'usr/local/libexec/fvwm3/1.1.6/'
 NOTICES = 'stock-notices'
 PROGRAMS = {

@@ -102,6 +102,28 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Script core font fallback · #54
+
+Codex leads `codex/54-core-font` from #755. For users editing mixed
+Hebrew and Latin text, check the Script fallback fixture against the
+server's Unicode core glyphs and preserve character positions. Require
+the original alias control, Latin and Hebrew advances, selection and
+scroll checks, independent glyph comparison, visual inspection, host
+checks and separate review. Keep the list control and product defaults
+unchanged. No native or physical qualification. The lead owns one
+offline desktop54-corefont lab for 30 minutes with two CPUs, 3 GiB RAM
+and 4 GiB tmpfs under /tmp/work. Keep up to 2 MiB of compact evidence
+under verification through review. Retire scratch after export.
+Stop on input drift, unexplained recurrence or two diagnosed corrections.
+
+The [Script comparison](verification/SCRIPT-CORE-FONT-2027-01-01.md)
+reproduced the #755 glyph problem with the fixed alias. After two
+diagnosed font selection failures, a mixed X11 font set passed the
+fallback and matched three independently drawn Hebrew glyphs. Both
+shaped profiles and all 17 host tests passed. This corrects the test
+fixture only. Keep physical readability, user font coverage, input
+methods and installed Aether acceptance open.
+
 ### Live long field checkpoint · #54
 
 Codex leads `codex/54-live-scroll-checkpoint` from #754. Users editing

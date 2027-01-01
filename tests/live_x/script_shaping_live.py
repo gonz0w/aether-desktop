@@ -21,6 +21,20 @@ from theme_menu_live import capture
 
 VALUES = ["אבג", "abc אבג xyz", "HEAD " + "abcdefghij " * 16 + "אבג TAIL",
           "Ae\u0301", "👩\u200d💻", "ABCDE"]
+# Xlib uses the fixed alias for Latin and the matching Unicode face for
+# Hebrew. The encoding hint controls Script's character indexing.
+CORE_FONT = "fixed,-misc-fixed-medium-r-semicondensed--13-120-75-75-c-60-iso10646-1/UTF-8"
+
+
+def check_core_cells(home, end, rows):
+    """Reject byte-wise advances and repeated missing-glyph boxes."""
+    if end - home != 3 * 6:
+        raise ValueError("expected three six-pixel Hebrew cells")
+    # The 6x13 core font has ascent 11. Stop before the caret at y=16.
+    cells = {tuple(pixel for row in rows[5:16] for pixel in row[x:x+6])
+             for x in range(home, end, 6)}
+    if len(cells) != 3 or not all(any(cell) for cell in cells):
+        raise ValueError("expected three distinct nonblank Hebrew cells")
 
 
 def run(args):
@@ -278,7 +292,9 @@ def exercise(args, out, evidence):
                 screenshot("rtl-left", rows)
             key(0xff57)
             observe("rtl-end")
-            end, _, _ = caret("rtl-end")
+            end, _, rtl_rows = caret("rtl-end")
+            if args.font == CORE_FONT:
+                check_core_cells(home, end, rtl_rows)
             key(0xff53)
             position = 2 if args.shaping else 3
             assert observe("rtl-right")[:3] == (VALUES[0], position, position)
@@ -325,6 +341,8 @@ def exercise(args, out, evidence):
                 key(0xff53)
             assert observe("selection-end")[:3] == ("ABCDE", 4, 4)
             right, _, _ = caret("selection-end")
+            if args.font == CORE_FONT:
+                assert right - left == 18, "expected three six-pixel Latin cells"
             click(left)
             assert observe("selection-anchor")[:3] == ("ABCDE", 1, 1)
             click(right, button=3)
@@ -385,7 +403,10 @@ if __name__ == "__main__":
     for name in ("fvwm", "mfl", "script", "artifacts-dir"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--shaping", action="store_true")
-    parser.add_argument("--font", default="xft:DejaVu Sans:pixelsize=16")
+    fonts = parser.add_mutually_exclusive_group()
+    fonts.add_argument("--font", default="xft:DejaVu Sans:pixelsize=16")
+    fonts.add_argument("--core-fallback", dest="font", action="store_const",
+                       const=CORE_FONT, help="check the mixed 6x13 X11 font set")
     parser.add_argument("--locale", default="C.UTF-8")
     options = parser.parse_args()
     for name in ("fvwm", "mfl", "script", "artifacts_dir"):

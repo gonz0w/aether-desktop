@@ -158,6 +158,23 @@ The fixed input buffer and bounded retries apply only to this operation.
 Keep the ordinary stdout profile and installed worker selection unchanged.
 See the [status result](../../dev-docs/verification/GO-STREAM-2027-01-01.md).
 
+### Pair the status worker with a supervisor
+
+Use the status output above, a host C11 compiler and a fresh directory
+outside both inputs. The builder pins the worker ELF, Aether kernel
+layout sources and supervisor linker script. It runs host controls
+before publishing `supervised.bin` and `receipt.json`.
+
+```sh
+python3 -B tools/maintenance/aether_go_supervisor.py --aether "$os_src" \
+    --worker "$status_out" --output "$pair_out"
+```
+
+Keep this [supervised stream](https://github.com/gonz0w/Aether/blob/3b8e45488014aec6c6dad99d33346695bfc3f4fe/docs/NATIVE-IO.md)
+fixture separate from installed packages. It uses fixed development
+bootstrap bytes and needs no entropy. The [handoff](../../dev-docs/verification/GO-SUPERVISOR-2027-01-01.md)
+records the expected two generations and native acceptance still owed.
+
 ### Cross-build the stock Slate C programs and data
 
 Follow [the process client instructions](#link-the-native-module-process-client)

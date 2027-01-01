@@ -1,0 +1,38 @@
+{
+  "guest": "not-run",
+  "host_cc": "Apple clang version 21.0.0 (clang-2100.3.20.102)",
+  "host_model": "passed",
+  "image": {
+    "bytes": 20090,
+    "sha256": "e19046d2fdab74e267c8befe99d188cc94c023bd8c5cde86d89ec3fa3e016373"
+  },
+  "inputs": {
+    "kernel/arch/x86_64/native_fs_roles.zig": "69b63f8f16c84e4f6f0f4db6630dd35f04d317316cbc5b69c3862c377d83279e",
+    "kernel/arch/x86_64/native_import_roles.zig": "649c1a70b4407380ca1df789ed719ee430fb4c6ccaa09f0180f2a8b698f09594",
+    "kernel/native_elf.zig": "10e0f9ca72a21e874e671da3c1a91e2da039324b113a74970c66a3eac328d3cf",
+    "kernel/native_launch.zig": "7e5101bbfefafe3677e78eb375ab29b5f8a25f5716bdec7dff92635b32627549",
+    "sys-init/prototypes/native-supervisor/linker.ld": "31de78fba6ee9a2d4e041337f83d1499392503871dd8f3b40fc30071d4a3f841"
+  },
+  "layout": "passed",
+  "qualified": false,
+  "sources": {
+    "layout.zig": {
+      "bytes": 355,
+      "sha256": "c0b708b725d4ed6b7c9d0e25fecaf61b6695fd7edb3c75f826e3149de2db1cac"
+    },
+    "supervisor.c": {
+      "bytes": 3347,
+      "sha256": "75e68f3689ae16169eda298bc5b8e20b6ed6caedb237d7b885073a9f16a70d6f"
+    },
+    "supervisor_test.c": {
+      "bytes": 2691,
+      "sha256": "db0f233963a0e1ad35663b5b7575e2ac9c3c8c69eb57f85f5b11f6d5d27440d8"
+    }
+  },
+  "supervisor": {
+    "bytes": 954,
+    "sha256": "9ed802e717613e86e375f4e694150df7dfddce6caca1d0a58e8104ec9a0757c1"
+  },
+  "worker": "47759cef5898ca030b3ea14e64453b8495ec35a612531d544c868440df1b928e",
+  "zig": "0.16.0"
+}

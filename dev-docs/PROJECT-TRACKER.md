@@ -102,6 +102,21 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Supervised Go worker handoff · #52 and Aether #411
+
+Cam prioritized native Go for installed startup. Codex leads
+`codex/52-go-supervisor` from #763. Pair the reviewed worker with an
+ABI 2 supervisor for one sealed status request and one invalid suffix.
+Require bounded waits, exact output and exit, two reclaims, stale handle
+checks, host controls, kernel layout, envelope read-back, repository
+checks and separate review. No OS edits, guest, grants or installation.
+Lead owns private temporary builds up to 1.5 GiB until export and
+review. Stop on drift, unexplained recurrence or two diagnosed corrections.
+
+The [handoff](verification/GO-SUPERVISOR-2027-01-01.md) passed the host
+model and target layout checks. Queue native execution with Aether #411.
+Keep installed process support and the complete desktop with #246 open.
+
 ### Native Go status worker · #52 and Aether #411
 
 Cam prioritized native Go for installed startup. Codex leads

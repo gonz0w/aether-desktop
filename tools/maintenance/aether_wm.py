@@ -2,7 +2,7 @@
 # This program is free software; you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
 # the Free Software Foundation; either version 2, or any later version.
-"""Cross-build the two C programs in the Aether headless probe, offline."""
+"""Cross-build the Aether manager pair or stock Slate C programs offline."""
 import argparse
 import hashlib
 import io
@@ -17,7 +17,8 @@ import tempfile
 import aether_c_deps as deps
 import aether_process as process
 from aether_clients import verify_overlay
-from aether_package import OPTIONS, check_slate_manager, core_defaults, plan, visible_decorations
+from aether_package import (OPTIONS, check_slate_manager, copy_slate_data, core_defaults,
+                            plan, render, slate_plan, visible_decorations)
 from common import ROOT, fresh_output
 from source import file_identity
 
@@ -34,6 +35,17 @@ TARGETS = {
     'modules/FvwmMFL/FvwmMFL': {'ParseModuleArgs', 'mfl_request_parse',
                                 'event_base_dispatch', 'evconnlistener_new_bind'},
 }
+
+
+def stock_targets(stock):
+    targets = dict(TARGETS)
+    for name in ('FvwmBacker', 'FvwmButtons', 'FvwmEvent'):
+        targets[f'modules/{name}/{name}'] = {'ParseModuleArgs', 'GetConfigLine'}
+    names = sorted(Path(path).name for path, entry in stock['files'].items()
+                   if entry['kind'] == 'c')
+    if sorted(Path(target).name for target in targets) != names:
+        raise ValueError('stock C targets differ from the Slate plan')
+    return targets
 
 
 def extract_runtime(archive, support, notice):
@@ -147,7 +159,11 @@ debug = false
 
 
 def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
-          startup_diagnostics=False, slate=False, personal=False, pinned_restart=False):
+          startup_diagnostics=False, slate=False, personal=False, pinned_restart=False,
+          stock=False):
+    if stock and (not process_sources or slate or personal or pinned_restart
+                  or startup_diagnostics):
+        raise ValueError('--stock requires --process-sources without visible or diagnostic options')
     if pinned_restart and not (slate and process_sources):
         raise ValueError('--pinned-restart requires --slate and --process-sources')
     if personal and not slate:
@@ -190,21 +206,28 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
     args = [f'-D{k}={OPTIONS[k]}' for k in options]
     run(['meson', 'setup', work, ROOT, '--cross-file', cross, *args,
          '-Dmandoc=false', '-Dhtmldoc=false', '-Dimage-gzip=/usr/bin/gzip'])
-    run(['ninja', '-C', work, '-j2', *TARGETS])
-    package = plan()
+    package = slate_plan() if stock else plan()
+    targets = stock_targets(package) if stock else TARGETS
+    run(['ninja', '-C', work, '-j2', *targets])
     files = {}
-    for target, required in TARGETS.items():
+    destinations = package['files'] if stock else package['headless_probe']
+    for target, required in targets.items():
         binary = work / target
         elf = run([tools['readelf'], '-h', '-l', '-d', '-r', '-W', binary], True)
         symbols = run([tools['nm'], binary], True)
         needed = deps.COMMON_SYMBOLS | required | {'__stack_chk_fail'}
         if process_sources:
             process.inspect_client(sdk, binary, run)
-            needed.update({'__wrap_socket', 'aether_desktop_socket_read',
-                           'aether_desktop_socket_write', 'aether_desktop_socket_close',
-                           'aether_ipc_mark', 'aether_desktop_socket_restore',
+            # Only the manager and MFL emit the IPC probe markers.
+            if target in TARGETS:
+                needed.add('aether_ipc_mark')
+            if binary.name != 'FvwmEvent':
+                needed.update({'__wrap_socket', '__wrap_close', 'aether_desktop_socket_close'})
+            needed.update({'aether_desktop_socket_read',
+                           'aether_desktop_socket_write',
+                           'aether_desktop_socket_restore',
                            '__wrap_main', 'aefd_startup_native', '__wrap___aether_io',
-                           '__wrap_read', '__wrap_write', '__wrap_close'})
+                           '__wrap_read', '__wrap_write'})
             if target == 'fvwm3':
                 if pinned_restart:
                     needed.update({'aether_restart_reserve', 'aether_restart_write',
@@ -221,7 +244,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                                '__aether_waitpid', 'pipe', 'aefd_context_pipe', 'fork', '_Fork',
                                '__aether_fork_stage', 'copy_rebind', 'execvp',
                                'aefd_exec', 'aefd_desktop_arguments'})
-            else:
+            elif binary.name == 'FvwmMFL':
                 needed.update({'__wrap_chmod', '__wrap_unlink',
                                '__wrap_listen', '__wrap_bind', '__wrap_accept',
                                '__wrap_socketpair', '__wrap_gettimeofday',
@@ -229,7 +252,7 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
                                'event_base_new_with_config', 'event_base_get_method',
                                'aether_event_pair_ready'})
         deps.check_static(elf, symbols, needed)
-        paths = [p for p in package['headless_probe'] if Path(p).name == binary.name
+        paths = [p for p in destinations if Path(p).name == binary.name
                  and package['files'][p]['kind'] == 'c']
         if len(paths) != 1:
             raise ValueError(f'expected one package destination for {target}')
@@ -240,9 +263,19 @@ def build(sdk, runtime, clients, compiler_rt, out, work, process_sources=None,
         mode = package['files'][path]['mode']
         dest.chmod(int(mode, 8))
         files[path] = dict(mode=mode, **file_identity(dest))
+    selection = {}
+    if stock:
+        data = copy_slate_data(package, out)
+        for path, entry in data.items():
+            files[path] = {key: entry[key] for key in ('bytes', 'sha256', 'mode')}
+        pending = sorted(path for path, entry in package['files'].items()
+                         if entry['kind'] == 'go')
+        selection = dict(stock_c_and_data=True, qualified=False, pending_go=pending,
+                         plan_sha256=hashlib.sha256(render(package).encode()).hexdigest())
     return {'target': 'x86_64-aether', 'sdk': deps.SDK, 'runtime': runtime_pin,
             **({'process_client': process.RESTART_CLIENT, 'restart_transport': process.RESTART}
                if pinned_restart else {'process_client': process.CLIENT} if process_sources else {}),
+            **selection,
             **({'personal_config': '/home/fvwm/config'} if personal else {}),
             **({'slate_sha256': visible_decorations()['sha256'],
                 'defaults_sha256': hashlib.sha256(core_defaults()).hexdigest()} if slate else {}),
@@ -260,6 +293,8 @@ def main():
         parser.add_argument('--' + option, required=True, type=Path)
     parser.add_argument('--process-sources', type=Path,
                         help='opt in to the pinned Aether desktop process client')
+    parser.add_argument('--stock', action='store_true',
+                        help='stage stock Slate C programs and data without Go helpers')
     parser.add_argument('--personal-config', action='store_true',
                         help='read the supervisor-provided FVWM config after Slate')
     parser.add_argument('--slate', action='store_true', help='embed reviewed visible decorations')
@@ -280,7 +315,7 @@ def main():
         inputs = [p.resolve() for p in (args.sdk, args.runtime, args.clients,
                                         args.compiler_rt)]
         protected = [*inputs, inputs[1].parent]
-        selected = {}
+        selected = {'stock': True} if args.stock else {}
         if args.process_sources:
             selected['process_sources'] = args.process_sources.resolve()
             protected.append(selected['process_sources'])

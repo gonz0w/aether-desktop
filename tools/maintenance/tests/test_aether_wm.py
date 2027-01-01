@@ -63,6 +63,26 @@ class NativeManagerTests(unittest.TestCase):
             flags = ast.literal_eval(cross['built-in options']['c_args'])
             self.assertEqual('-DAETHER_PINNED_RESTART' in flags, selected)
 
+    def test_stock_requires_separate_process_build(self):
+        args = [self.root] * 6
+        for options in ({}, {'slate': True}, {'personal': True},
+                        {'startup_diagnostics': True}, {'pinned_restart': True}):
+            if options:
+                options['process_sources'] = self.root
+            with self.subTest(options=options), self.assertRaisesRegex(ValueError, 'stock'):
+                wm.build(*args, stock=True, **options)
+
+    def test_stock_destinations(self):
+        stock = package.slate_plan()
+        destinations = wm.stock_targets(stock)
+        self.assertEqual(set(destinations), set(wm.TARGETS) | {
+            'modules/FvwmEvent/FvwmEvent', 'modules/FvwmBacker/FvwmBacker',
+            'modules/FvwmButtons/FvwmButtons'})
+        self.assertEqual(len(wm.TARGETS), 2)
+        stock['files'].pop(stock['manager'])
+        with self.assertRaisesRegex(ValueError, 'stock'):
+            wm.stock_targets(stock)
+
     def test_bad_core_defaults_are_refused(self):
         path = self.root / 'fvwm/ConfigFvwmDefaults'
         path.parent.mkdir()
@@ -195,6 +215,22 @@ class NativeManagerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'missing native process source'):
             wm.process.stage_client(source, self.root / 'redirected')
 
+    def test_event_pipe_transfer(self):
+        assembly = ('00001000 <__wrap_read>:\n'
+                    '  1022: jmp 0x1027 <__wrap_read+0x27>\n'
+                    '  1086: callq 0x800 <__wrap___aether_io>\n'
+                    '000010bf <__wrap_write>:\n'
+                    '  10e9: jmp 0x1027 <__wrap_read+0x27>\n'
+                    '00000800 <__wrap___aether_io>:\n')
+        wm.process.check_event_transfer(assembly)
+        for before, after in [('1022: jmp', '1022: jne'),
+                              ('10e9: jmp 0x1027', '10e9: jmp 0x1028'),
+                              ('1086: callq', '1087: callq'),
+                              ('callq 0x800', 'callq 0x801'),
+                              ('<__wrap_write>', '<other>')]:
+            with self.subTest(change=after), self.assertRaisesRegex(ValueError, 'transfer'):
+                wm.process.check_event_transfer(assembly.replace(before, after))
+
     def test_session_socket_and_dispatch_routes(self):
         self.assertTrue({'stat', 'lstat', 'chmod', 'unlink', 'socketpair', 'ioctl'}
                         <= set(wm.process.WRAPS))
@@ -231,6 +267,14 @@ class NativeManagerTests(unittest.TestCase):
                            ('module_destroy', '__wrap_close'),
                            ('fvwm_aether_ipc_check', '__wrap_stat'),
                            ('fvwm_aether_ipc_check', '__wrap_socketpair')}),
+                ('FvwmEvent', {('main', 'ParseModuleArgs'),
+                               ('main', 'ReadFvwmPacket'),
+                               ('main', 'SendFinishedStartupNotification'),
+                               ('__wrap_write', 'aether_desktop_socket_write')}),
+                ('FvwmButtons', {('main', 'ParseModuleArgs'),
+                                 ('main', 'XOpenDisplay')}),
+                ('FvwmBacker', {('main', 'ParseModuleArgs'),
+                                ('main', 'XOpenDisplay')}),
                 ('FvwmMFL', {('evbuffer_read', '__wrap_ioctl'),
                              ('main', 'bufferevent_free'),
                              ('main', 'evconnlistener_free'),
@@ -240,9 +284,13 @@ class NativeManagerTests(unittest.TestCase):
                              ('main', '__wrap_chmod'),
                              ('main', '__wrap_unlink')}),
             ]:
-                wm.process.inspect_client(sdk, self.root / app, Mock())
+                with patch.object(wm.process, 'check_event_transfer') as transfer:
+                    wm.process.inspect_client(sdk, self.root / app, Mock())
+                    self.assertEqual(transfer.call_count, int(app == 'FvwmEvent'))
                 routes = set(check.call_args.args[1])
                 self.assertTrue(expected <= routes)
+                self.assertEqual(('__wrap_close', '__wrap___aether_io') in routes,
+                                 app != 'FvwmEvent')
                 self.assertIn(('__wrap_main', 'aether_desktop_socket_restore'),
                               routes)
 

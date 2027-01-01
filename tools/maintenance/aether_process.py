@@ -130,6 +130,27 @@ def check_routes(assembly, routes):
         raise ValueError(f'missing native client references: {sorted(missing)}')
 
 
+def check_event_transfer(assembly):
+    # --discard-all removes the local transfer label. In the pinned
+    # fd-desktop-io.o both pipe branches tail-jump to this helper just
+    # after __wrap_read. Its call at +0x5f must reach the I/O entry.
+    labels = {name: int(addr, 16) for addr, name in re.findall(
+        r'^([0-9a-f]+) <([^>]+)>:$', assembly, re.M)}
+    edges = {int(addr, 16): (op, int(dest, 16)) for addr, op, dest in re.findall(
+        r'^\s*([0-9a-f]+):\s+(jmp|callq)\s+0x([0-9a-f]+) ', assembly, re.M)}
+    try:
+        read = labels['__wrap_read']
+        write = labels['__wrap_write']
+        io = labels['__wrap___aether_io']
+    except KeyError as exc:
+        raise ValueError('missing FvwmEvent transfer symbol') from exc
+    helper = read + 0x27
+    if (edges.get(read + 0x22) != ('jmp', helper) or
+            edges.get(write + 0x2a) != ('jmp', helper) or
+            edges.get(helper + 0x5f) != ('callq', io)):
+        raise ValueError('unexpected FvwmEvent pipe transfer')
+
+
 def inspect_client(sdk, binary, run):
     # Both libc and the runtime supply I/O paths. Check what the application
     # actually references, including cancellation-point calls and libevent.
@@ -141,9 +162,15 @@ def inspect_client(sdk, binary, run):
               ('__wrap_main', 'aefd_shell_start'),
               ('__wrap_main', 'aefd_shell_ready'), ('__wrap_main', 'main'),
               ('__wrap_main', 'aether_desktop_socket_restore'),
-              ('__wrap_close', '__wrap___aether_io'),
               ('__wrap_read', '__wrap___aether_io'),
               ('__wrap___aether_io', 'aefd_libc_io')]
+    # FvwmEvent uses inherited module pipes and never closes a socket.
+    if binary.name == 'FvwmEvent':
+        routes.extend([('main', 'ReadFvwmPacket'),
+                       ('main', 'SendFinishedStartupNotification'),
+                       ('__wrap_write', 'aether_desktop_socket_write')])
+    else:
+        routes.append(('__wrap_close', '__wrap___aether_io'))
     if binary.name == 'fvwm3':
         # RandR initialization gates startup. XKB linkage alone cannot
         # establish which keyboard mapping path the server supplied.
@@ -214,6 +241,10 @@ def inspect_client(sdk, binary, run):
                        ('module_destroy', '__wrap_close'),
                        ('fvwm_aether_ipc_check', '__wrap_socket'),
                        ('fvwm_aether_ipc_check', '__wrap_connect')])
+    elif binary.name in ('FvwmButtons', 'FvwmBacker', 'FvwmEvent'):
+        routes.append(('main', 'ParseModuleArgs'))
+        if binary.name != 'FvwmEvent':
+            routes.append(('main', 'XOpenDisplay'))
     else:
         routes.extend([('evbuffer_read', '__wrap_ioctl'),
                        ('evbuffer_read', '__wrap_readv'),
@@ -234,3 +265,5 @@ def inspect_client(sdk, binary, run):
     assembly = run([tool, '-d', '--no-show-raw-insn',
                     '--disassemble-symbols=' + callers, binary], True)
     check_routes(assembly, routes)
+    if binary.name == 'FvwmEvent':
+        check_event_transfer(assembly)

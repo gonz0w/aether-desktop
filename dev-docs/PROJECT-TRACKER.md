@@ -102,6 +102,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Installed panel drawing · #52 and Aether #411
+
+Codex leads `codex/52-awake-readback` from #784. Cam authorized
+one fresh offline installation and cold boot with temporary sleep
+prevention. Require the same #715 payloads, time limits, pixel checks,
+worker exchanges, controlled cleanup and verified exports. No retry.
+
+[Both stages passed](verification/PANEL-READBACK-2027-01-02.md#installed-drawing-and-worker-exchange).
+FVWM launched the installed Go panel. It verified the arrow on Xvfb
+and acknowledged the worker again. Keep #52 open for a persistent
+session, interactive input, full panel behavior and visible output.
+No installed profile selection changed.
+
 ### Installed panel readback attempt · #52 and Aether #411
 
 Codex leads `codex/52-readback-observation` from #783. Cam authorized

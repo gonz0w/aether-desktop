@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Host-only transport. Each child gets its own stdin/stdout and fixed role.
 mod desktop_socket;
+#[cfg(live_panel)]
+mod module;
 use abi29_dispatch_core::startup::Identity;
 use desktop_socket::{GO_CLIENT, Socket};
 use fd_startup::{Binding, Plan, Source};
@@ -60,12 +62,20 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
     let mut started = started;
     let short = std::env::args().nth(1).as_deref() == Some("--short");
     let mut count = 0;
+    #[cfg(live_panel)]
+    let mut manager = module::Manager::new();
     let mut sent = 0;
     let mut raw = [0; 32];
     while rx.read(&mut raw[..1]).unwrap() != 0 {
         count += 1;
         assert!(count <= 8192);
         rx.read_exact(&mut raw[1..]).unwrap();
+        #[cfg(live_panel)]
+        if raw[0] == 1 || raw[0] == 2 {
+            assert!(panel);
+            tx.write_all(&manager.request(&raw, short, sent)).unwrap();
+            continue;
+        }
         let mut socket = owner.lock().unwrap();
         let mut request = raw;
         // Force short transfers in addition to the single-byte host transport.
@@ -87,7 +97,12 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
         tx.write_all(&reply).unwrap();
     }
     assert!(child.wait().unwrap().success());
-    assert_eq!(sent, if panel { 56 } else { 89 });
+    #[cfg(live_panel)]
+    if panel {
+        manager.finish();
+    }
+    let sessions = if cfg!(live_panel) { 3 } else { 1 };
+    assert_eq!(sent, sessions * if panel { 56 } else { 89 });
     owner.lock().unwrap().retire(role);
     println!("role {role} sent {} bytes", sent);
 }

@@ -198,7 +198,7 @@ func run(memory, reader, writer uintptr) int32 {
 	if runtime.Call(0x20004, 0, 0, 0, 0) != 0 {
 		return 73
 	}
-	if !exchange() {
+	if persistent && !session(generation) || !persistent && !exchange() {
 		return 74
 	}
 	return 0

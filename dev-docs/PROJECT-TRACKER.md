@@ -102,6 +102,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Persistent FVWM module and worker · #52 and Aether #411
+
+Codex leads `codex/52-live-module` from #779. Require framed module
+startup, repeated acknowledged requests, idle and shutdown controls,
+freestanding link, loader admission and independent review. Keep the
+installed profiles and one-shot images unchanged. No guest or media.
+
+The [host session](verification/LIVE-MODULE-2027-01-02.md) passed
+with a simulated manager. Keep #52 open for real FVWM startup, idle
+scheduling, drawing, input and installed qualification. Queue nested-X
+and representative theme checks at the interactive checkpoint.
+
 ### Installed stock socket exchange · #52 and Aether #411
 
 Codex leads `codex/52-corrected-observation` from #778. Cam authorized

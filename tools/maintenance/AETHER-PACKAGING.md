@@ -203,6 +203,25 @@ without executing them. These one-shot programs do not draw the panel,
 discover applications or replace the installed desktop.
 See the [socket verification](../../dev-docs/verification/GO-SOCKETS-2027-01-01.md).
 
+### Build the persistent module pair
+
+Use the same toolchain with public
+[Aether #703](https://github.com/gonz0w/Aether/tree/90811440d073e0f691da17563f7cc3c545e7bf7f)
+and a separate empty destination.
+
+```sh
+python3 -B tools/maintenance/aether_go_live.py --aether "$os_src" \
+    --sdk "$go_sdk" --output "$live_out"
+```
+
+This development build keeps the worker connection open across FVWM
+module messages. After configuration ends, the panel requests status,
+acknowledges the reply and signals startup once. Each subsequent
+`SendToModule FvwmDesktop status` requests another exchange. Clean
+manager EOF ends the session. The [host fixture](../../dev-docs/verification/LIVE-MODULE-2027-01-02.md)
+supplies the manager traffic. Keep using the one-shot pair for the
+stock image check below.
+
 ### Check the development desktop images
 
 Build the [socket pair](#build-the-go-socket-pair) and

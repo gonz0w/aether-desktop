@@ -102,6 +102,18 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Installed panel readback attempt · #52 and Aether #411
+
+Codex leads `codex/52-readback-observation` from #783. Cam authorized
+one offline installation and cold boot of the reviewed #715 pair.
+Require verified stopped writer handoff, X setup, successful Go exits,
+controlled cleanup and export. Stop on first failure without retry.
+
+[Installation passed and cold boot timed out](verification/PANEL-READBACK-2027-01-02.md#installation-and-interrupted-cold-boot)
+during host sleep. The pair is consumed. Keep #52 open. A new attempt
+needs fresh media, separate approval and an awake host window. Preserve
+the limits and the outstanding persistent desktop and input checks.
+
 ### Prepared readback candidates · #52 and Aether #411
 
 Codex leads `codex/52-prepared-readback` from #782. Require signed

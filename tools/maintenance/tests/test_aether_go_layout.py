@@ -86,7 +86,9 @@ class DesktopLayoutTests(unittest.TestCase):
         if drift:
             receipt.write_text('{}')
         images = self.stage()
-        (self.root / layout.LINK).write_text(json.dumps(dict(desktop_loader=dict(images=images))))
+        pins = json.loads(self.pins.read_bytes())
+        pins['desktop_loader'] = dict(images=images)
+        self.pins.write_text(json.dumps(pins))
         if mismatch:
             images['fvwm3'] = 'other'
         with patch.object(layout, 'ROOT', self.root), patch.object(layout, 'SERVER', expected), \

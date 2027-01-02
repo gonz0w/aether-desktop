@@ -7,7 +7,7 @@ package main
 import "aether/runtime"
 
 var display int32
-var window, gc uint32
+var window, gc, rootVisual uint32
 var xbuf [64]byte
 
 //go:nosplit
@@ -118,10 +118,17 @@ func openDisplay() bool {
 		xword(16)>>16 < 16 || skip > left-72 || !skipSetup(skip) || !xio(40, false) {
 		return false
 	}
+	xwordRoot := xword(32)
 	root, fg, bg := xword(0), xword(8), xword(12)
 	if root == 0 || fg == bg || xword(20)&65535 < 32 || xword(20)>>16 < 24 ||
 		!skipSetup(left-72-skip) {
 		return false
+	}
+	if readback {
+		rootVisual = xwordRoot
+		if rootVisual == 0 || fg != 0xffffff || bg != 0 {
+			return false
+		}
 	}
 	window, gc = base|1, base|2
 	// A small override-redirect control. Inherit the root visual and depth.
@@ -192,4 +199,27 @@ func displayEvent(peer int32) bool {
 		return false // error, unexpected reply or variable-size GenericEvent
 	}
 	return xbuf[0]&127 != 35
+}
+
+// The offline observation has no seat. Check two opposite pixels in
+// request order, then allow the final worker exchange and shutdown.
+//
+//go:nosplit
+func samplePixel(y, sequence, expected uint32) bool {
+	xheader(73, 5) // GetImage, one ZPixmap pixel in the 24-bit Xvfb window
+	xbuf[1] = 2
+	xput(8, 15|y<<16)
+	xput(12, 1|1<<16)
+	xput(16, 0xffffff)
+	return xio(20, true) && xio(32, false) && xword(0) == 1|24<<8|sequence<<16 &&
+		xword(4) == 1 && xword(8) == rootVisual && xio(4, false) && xword(0)&0xffffff == expected
+}
+
+//go:nosplit
+func observeWindow(peer int32) bool {
+	if !xio(32, false) || xbuf[0] != 12 || xword(4) != window || xword(16)&65535 != 0 ||
+		!drawRefresh() || !samplePixel(6, 5, 0xffffff) || !samplePixel(12, 6, 0) {
+		return false
+	}
+	return refresh(peer) && rpc(closeSocket, display, 0, "") == 0
 }

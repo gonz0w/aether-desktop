@@ -88,6 +88,16 @@ func TestLive(t *testing.T) {
 	}
 	replay(t, []frame{{5}, {}, {12}, {8, 16: 1, 18: 11, 22: 18},
 		{16, 20: 4, 24: 3}, {16, 16: 255, 18: 255, 20: 1}}, openDisplay)
+	if readback {
+		rootVisual = 44
+		for _, bad := range []frame{{4}, {4, 16: 255, 17: 255, 18: 254}} {
+			replay(t, []frame{{16}, {4}, {16, 16: 1, 17: 24, 18: 5, 20: 1, 24: 44}, {16}, bad},
+				func() bool { return samplePixel(6, 5, 0xffffff) })
+		}
+		for _, bad := range []frame{{16}, {16, 16: 1, 17: 24, 18: 4, 20: 1, 24: 44}, {16, 16: 1, 17: 24, 18: 5, 20: 2, 24: 44}, {16, 16: 1, 17: 24, 18: 5, 20: 1, 24: 43}} {
+			replay(t, []frame{{16}, {4}, bad, {16}}, func() bool { return samplePixel(6, 5, 0xffffff) })
+		}
+	}
 	var setup []frame
 	for _, s := range []string{"SET_MASK 4980736", "Send_ConfigInfo *FvwmDesktop"} {
 		for n := len(s) + 24; n > 0; n -= 16 {

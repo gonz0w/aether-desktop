@@ -1,0 +1,84 @@
+{
+  "desktop_loader": {
+    "images": {
+      "FvwmDesktop": "dd1b586abd46e1539a05ecebb79f0cd37d724a6086ab3aa2eb78fbb3d4664c4f",
+      "fvwm-desktop-worker": "a705a20442436b17a467b9b6a57bcecf654b4dcd4ac1aaa34c51fb08b0f7619c",
+      "fvwm3": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+    }
+  },
+  "exchange": {
+    "ordinary": [
+      "role 1 sent 112 bytes",
+      "role 3 sent 178 bytes"
+    ],
+    "short": [
+      "role 1 sent 112 bytes",
+      "role 3 sent 178 bytes"
+    ]
+  },
+  "guest": "not-run",
+  "images": {
+    "FvwmDesktop": {
+      "bytes": 37163,
+      "entry": "0x2011c0",
+      "loader": "1/1 admission.test.ordinary Go image uses existing admission and rejects invalid TLS...Go: ordinary file=37163 pages=24 entry=0x2011c0\nOK\nAll 1 tests passed.",
+      "role": {
+        "bytes": 78,
+        "sha256": "ccd4720c481e04a57091932180ca9ea745a8dccd18e04a9afdfc2b9c8401bbbd"
+      },
+      "sha256": "dd1b586abd46e1539a05ecebb79f0cd37d724a6086ab3aa2eb78fbb3d4664c4f",
+      "tls": "0x2074d0"
+    },
+    "fvwm-desktop-worker": {
+      "bytes": 27876,
+      "entry": "0x2011c0",
+      "loader": "1/1 admission.test.ordinary Go image uses existing admission and rejects invalid TLS...Go: ordinary file=27876 pages=22 entry=0x2011c0\nOK\nAll 1 tests passed.",
+      "role": {
+        "bytes": 79,
+        "sha256": "5c07df6a0ec62cb5da17c67dfbb4ee002b9d6d3e972a226ec31a2493c469d6bc"
+      },
+      "sha256": "a705a20442436b17a467b9b6a57bcecf654b4dcd4ac1aaa34c51fb08b0f7619c",
+      "tls": "0x2054d0"
+    }
+  },
+  "installed_inputs": {
+    "desktop_socket.rs": "1d88411c43e5291367154d9593bf19b43b7763431bc74f2503f4e1fc35b7c1ef",
+    "entry.s": "e7a33544542160846425959df3329c210af1c1153da5134cd488c313e8651582",
+    "fd_startup.rs": "2081d57c3d09edb4fe72a1e4ec79e5ae27eade50c9208b4efb2a952bebd45294",
+    "startup.rs": "c01ffe7a469a71b3bc75111c2ccf8f05dca1b0f5fe456f8f2d3382494b5f607e",
+    "stream.go": "4d4834cbe42d0094c080e8965cca28c3f3d7836e837f19fd0a68a576ef0b103d",
+    "sys.s": "d3dd724106b24e556cff17d7a94083a3de615278267a1daaa1633d8c90fd0771"
+  },
+  "profile": "development-panel-readback",
+  "qualified": false,
+  "runtime_inputs": "751fb00e594bb4335a276cdc22fa3f4fe7d6e03ef90f7d14b90ed22fce64f52d",
+  "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+  "sdk": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5",
+  "sources": {
+    "display.go": {
+      "bytes": 5113,
+      "sha256": "31f969193679c324ba1b1036a5c4a74b42764bf37c45870292517eda551ba05e"
+    },
+    "host/desktopstart/pipe.go": {
+      "bytes": 3154,
+      "sha256": "2cb47fb90411b20f95722975a83b0d667903deb70d3c674885ac6a0ecb60271d"
+    },
+    "host/desktopstart/request.go": {
+      "bytes": 1768,
+      "sha256": "2a126f83b5f99da388688cd918c9488da8c51e79d00e1b87e42925f890c5b987"
+    },
+    "live.go": {
+      "bytes": 4866,
+      "sha256": "056e41111ff5f4d86109c80efbb7e1925b6abd82b0a91a477e00d33b3825bc51"
+    },
+    "main.go": {
+      "bytes": 5200,
+      "sha256": "b5f37933854c0d0d6881252f758c78d1d6e4c276e68b56b250558828e5eeae99"
+    },
+    "startup.go": {
+      "bytes": 2677,
+      "sha256": "2c5463acfde171ecaafde40ee31b934c70cddfed5b494987fdcf91bd07239c92"
+    }
+  },
+  "zig": "0.16.0"
+}

@@ -14,9 +14,8 @@ from aether_go_sockets import PROGRAM, ROLES
 from aether_process import PANEL_CLIENT
 from common import ROOT, source_file
 
-PAIR = 'dev-docs/verification/GO-SOCKETS-2027-01-01.json'
+PAIR = 'dev-docs/verification/PANEL-READBACK-2027-01-02.json'
 MANAGER = '/usr/local/bin/fvwm3'
-LINK = 'dev-docs/verification/PANEL-MANAGER-2027-01-01.json'
 # The installed display producer needs seat mappings absent from --stock-pair.
 SERVER_RECEIPT = '4949acb622e550182dae920718b8485c3315d86da85106d5870d72f27138764b'
 SERVER = dict(bytes=1359520, sha256='f0a82fb4b0e5ab085307323873caaef1f626c10baa1e63b26e15a3b6452c8542')
@@ -64,7 +63,7 @@ def stage_server(server, receipt, work, images):
     if (any(step['status'] != 0 for step in checks) or
             sum('--wrap=sysconf' in step['command'] for step in checks) != 1):
         raise ValueError('expected verified Xvfb descriptor limit wrapper')
-    reviewed = json.loads(source_file(ROOT, LINK).read_bytes())['desktop_loader']['images']
+    reviewed = json.loads(source_file(ROOT, PAIR).read_bytes())['desktop_loader']['images']
     if images != reviewed:
         raise ValueError('unexpected Desktop images for stock supervisor')
     return stage_image(server, work / 'Xvfb', SERVER)

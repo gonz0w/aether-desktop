@@ -102,6 +102,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Bounded panel readback · #52 and Aether #411
+
+Codex leads `codex/52-panel-readback` from #781. Cam approved a
+separate bounded check, one fresh offline fixture and both candidates.
+First require two pixel samples after exposure, two worker exchanges,
+controlled shutdown, negative cases, host fit and private stage read-back.
+Preserve the persistent build and require independent review.
+
+[Host checks](verification/PANEL-READBACK-2027-01-02.md) passed with
+scripted peers. Next bind the verified package and both envelopes in
+Aether, then check the fresh fixture and both ISO images. Guest starts
+need separate approval. Real rendering and interaction remain open.
+
 ### Go panel display connection · #52 and Aether #411
 
 Codex leads `codex/52-panel-display` from #780. Cam approved a

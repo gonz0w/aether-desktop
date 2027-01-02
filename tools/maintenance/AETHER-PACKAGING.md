@@ -223,12 +223,28 @@ manager EOF ends the session.
 
 The [display fixture](../../dev-docs/verification/PANEL-DISPLAY-2027-01-02.md)
 checks protocol traffic with scripted peers. Real display and input
-checks remain open. Keep using the one-shot pair for the stock image
-check below.
+checks remain open.
+
+### Build the bounded panel readback
+
+For the offline development check, use the same Aether #708 sources
+and Go archive as the persistent pair. Choose a fresh `pair_out`.
+
+```sh
+python3 -B tools/maintenance/aether_go_readback.py --aether "$os_src" \
+    --sdk "$go_sdk" --output "$pair_out"
+```
+
+This build requests two pixel samples after the first exposure and
+drawing. It requires the expected foreground and background before
+a second acknowledged status request and clean shutdown. The worker
+requires exactly two exchanges. See the [host evidence](../../dev-docs/verification/PANEL-READBACK-2027-01-02.md).
+Keep these executables separate from the persistent session and
+historical one-shot socket pair.
 
 ### Check the development desktop images
 
-Build the [socket pair](#build-the-go-socket-pair) and
+Build the [readback pair](#build-the-bounded-panel-readback) and
 [development manager](#link-the-native-module-process-client) above.
 Keep both build directories stationary. Set `manager_out` to the
 manager output containing `receipt.json` and `stage`.
@@ -240,7 +256,7 @@ python3 -B tools/maintenance/aether_go_layout.py --aether "$os_src" \
 
 The check compares the local manager against its own build receipt,
 requires the development adapter and module selection, and pins the
-Go files to the reviewed socket receipt. It checks all three with
+Go files to the reviewed readback receipt. It checks all three with
 the desktop ELF loader and prints their hashes, entries and backing
 page counts. It does not execute or install the files. See the
 [manager link result](../../dev-docs/verification/PANEL-MANAGER-2027-01-01.md).
@@ -248,13 +264,13 @@ page counts. It does not execute or install the files. See the
 ### Check the ordinary four-image supervisor
 
 Use the reviewed manager from [#770](https://github.com/gonz0w/aether-desktop/pull/770)
-and the matching socket files from [#769](https://github.com/gonz0w/aether-desktop/pull/769).
+and the [readback pair](#build-the-bounded-panel-readback).
 Set `xserver` to the ordinary installed `Xvfb.elf` and `server_receipt`
 to the [reviewed #449 build receipt](../../dev-docs/verification/CORRECTED-XVFB-2027-01-01.md).
 Use the matching corrected binary. The display-service build requires
 seat mappings that this profile lacks. Use stationary absolute paths.
 Run from the Desktop root with a fresh private scratch directory and
-the [Aether #701 host tools](https://github.com/gonz0w/Aether/blob/1a23f90b63b49ec8d759ce1f5eeb001eb8c5f58c/docs/NATIVE-DESKTOP.md#native-stock-launch-development-profile).
+the [Aether #708 host tools](https://github.com/gonz0w/Aether/blob/c30f4e3e4123a56da51668ae917e09f18245d311/docs/NATIVE-DESKTOP.md#native-stock-launch-development-profile).
 
 ```sh
 set -e
@@ -285,7 +301,7 @@ These checks neither install the files nor execute the target programs.
 
 Start with the [four-image check](#check-the-ordinary-four-image-supervisor).
 Keep the same stationary manager, pair, server and original server
-receipt. Use the public Aether #701 checkout. Set `licenses` to the
+receipt. Use the public Aether #708 checkout. Set `licenses` to the
 matching client overlay's `sysroot/usr/share/licenses` directory.
 Set `x_notices` to the reviewed X.Org notice tree with versioned
 subdirectories such as `libX11-1.8.12/COPYING`. Use `COPYRIGHT.musl`
@@ -315,7 +331,7 @@ package, make an installation image or authorize execution.
 ### Stage the four stock programs
 
 Use the [collector output](#collect-the-host-only-stock-payloads) and
-the same Aether #701 sources. Keep the inputs stationary. Choose fresh
+the same Aether #708 sources. Keep the inputs stationary. Choose fresh
 absolute paths `records` and `pkg_root` in a private workspace outside
 the bundle with no symlink ancestors. Check the printed digests against
 the two pins below before staging.
@@ -327,7 +343,7 @@ python3 -B "$os_src/pkg-mgr/tools/desktop-development.py" \
     --manifest "$records/origins.json" \
     --manifest-sha256 8c2d1587f10aa282c044c5fd5a8d7befdced99c291a19534851d5f1e4d57beb8 \
     --payload-receipt "$records/payloads.json" \
-    --payload-sha256 1cba5f5fc23054fd0f4d5bb1786990b3ae8af2c9b52c283481e4ef83d3280cdb \
+    --payload-sha256 79add265435de024b4233f6571645d8580ee312420158f7ca9a3beb42f0196b1 \
     --bundle "$stock_out/payloads" --root "$pkg_root"
 python3 -B tools/maintenance/aether_stock_stage.py \
     --bundle "$stock_out" --verify-root "$pkg_root"
@@ -342,7 +358,7 @@ from the pinned collector receipt and checks every staged path, mode,
 digest and executable header without running the programs.
 
 This private stage supplies neither Origins provenance nor an installed
-image. The #701 stock reader and seed still pin the previous server.
+image. Use only a stock runner pinned to this exact stage.
 Do not substitute these records into an existing installed profile.
 
 ### Exercise the Go session pipes

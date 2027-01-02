@@ -111,7 +111,7 @@ func events(peer int32) bool {
 	ready := false
 	at, limit := 0, 32
 	for {
-		if ready && !displayEvent(peer) {
+		if !readback && ready && !displayEvent(peer) {
 			return false
 		}
 		n := pipeIO(packet[at:limit], false)
@@ -147,10 +147,13 @@ func events(peer int32) bool {
 				if !refresh(peer) || !openDisplay() || !emit("NOP FINISHED STARTUP") {
 					return false
 				}
+				if readback {
+					return observeWindow(peer)
+				}
 				ready = true
 			}
 		case message:
-			if ready && statusMessage(limit) && !refresh(peer) {
+			if !readback && ready && statusMessage(limit) && !refresh(peer) {
 				return false
 			}
 		}
@@ -165,6 +168,7 @@ func events(peer int32) bool {
 func workerLoop(fd int32) bool {
 	const query = desktopstart.AetherStatusRequest
 	served := false
+	servedTwice := false
 	for {
 		for i := range request {
 			request[i] = 0
@@ -182,12 +186,13 @@ func workerLoop(fd int32) bool {
 			continue
 		}
 		if n == 0 {
-			return served
+			return served && (!readback || servedTwice)
 		}
-		if n != 1 || reply[16] != query[0] || !transfer(fd, query[1:], false) ||
+		if (readback && servedTwice) || n != 1 || reply[16] != query[0] || !transfer(fd, query[1:], false) ||
 			!transfer(fd, desktopstart.AetherStatusReply, true) || !transfer(fd, "OK\n", false) {
 			return false
 		}
+		servedTwice = served
 		served = true
 	}
 }

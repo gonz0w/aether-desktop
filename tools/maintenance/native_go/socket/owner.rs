@@ -2,6 +2,8 @@
 // Host-only transport. Each child gets its own stdin/stdout and fixed role.
 mod desktop_socket;
 #[cfg(live_panel)]
+mod display;
+#[cfg(live_panel)]
 mod module;
 use abi29_dispatch_core::startup::Identity;
 use desktop_socket::{GO_CLIENT, Socket};
@@ -64,6 +66,8 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
     let mut count = 0;
     #[cfg(live_panel)]
     let mut manager = module::Manager::new();
+    #[cfg(live_panel)]
+    let mut x = display::Display::default();
     let mut sent = 0;
     let mut raw = [0; 32];
     while rx.read(&mut raw[..1]).unwrap() != 0 {
@@ -85,7 +89,22 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
         }
         let reply = socket.request(role, &request);
         let n = i32::from_le_bytes(reply[..4].try_into().unwrap());
-        if raw[4] == 6 && n > 0 {
+        #[cfg(live_panel)]
+        let is_x = {
+            let handle = u32::from_le_bytes(raw[8..12].try_into().unwrap());
+            if panel && raw[4] == 4 && &raw[16..23] == b"/tmp/X0" {
+                assert_eq!(n, 0);
+                x.accept(&mut socket, handle);
+            }
+            let active = panel && x.client != 0 && handle == x.client;
+            if active && raw[4] != 8 {
+                x.pump(&mut socket);
+            }
+            active
+        };
+        #[cfg(not(live_panel))]
+        let is_x = false;
+        if raw[4] == 6 && n > 0 && !is_x {
             sent += n;
         }
         if socket.listening(1) {
@@ -100,8 +119,9 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
     #[cfg(live_panel)]
     if panel {
         manager.finish();
+        x.finish(&mut owner.lock().unwrap());
     }
-    let sessions = if cfg!(live_panel) { 3 } else { 1 };
+    let sessions = if cfg!(live_panel) { 4 } else { 1 };
     assert_eq!(sent, sessions * if panel { 56 } else { 89 });
     owner.lock().unwrap().retire(role);
     println!("role {role} sent {} bytes", sent);
@@ -109,6 +129,8 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
 
 fn main() {
     let owner = Arc::new(Mutex::new(Socket::default()));
+    #[cfg(live_panel)]
+    assert_eq!(display::setup(&mut owner.lock().unwrap()), 1);
     owner.lock().unwrap().inherit();
     owner.lock().unwrap().exec();
     let (tx, rx) = mpsc::channel();

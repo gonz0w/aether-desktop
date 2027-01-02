@@ -206,7 +206,7 @@ See the [socket verification](../../dev-docs/verification/GO-SOCKETS-2027-01-01.
 ### Build the persistent module pair
 
 Use the same toolchain with public
-[Aether #703](https://github.com/gonz0w/Aether/tree/90811440d073e0f691da17563f7cc3c545e7bf7f)
+[Aether #708](https://github.com/gonz0w/Aether/tree/c30f4e3e4123a56da51668ae917e09f18245d311)
 and a separate empty destination.
 
 ```sh
@@ -214,13 +214,17 @@ python3 -B tools/maintenance/aether_go_live.py --aether "$os_src" \
     --sdk "$go_sdk" --output "$live_out"
 ```
 
-This development build keeps the worker connection open across FVWM
-module messages. After configuration ends, the panel requests status,
-acknowledges the reply and signals startup once. Each subsequent
-`SendToModule FvwmDesktop status` requests another exchange. Clean
-manager EOF ends the session. The [host fixture](../../dev-docs/verification/LIVE-MODULE-2027-01-02.md)
-supplies the manager traffic. Keep using the one-shot pair for the
-stock image check below.
+The panel accepts the worker and closes its listener. At the end of
+FVWM configuration it requests status, acknowledges the reply, connects
+to the private X server and requests a small refresh window before
+signalling startup. A primary button press inside the control or
+`SendToModule FvwmDesktop status` repeats the worker exchange. Clean
+manager EOF ends the session.
+
+The [display fixture](../../dev-docs/verification/PANEL-DISPLAY-2027-01-02.md)
+checks protocol traffic with scripted peers. Real display and input
+checks remain open. Keep using the one-shot pair for the stock image
+check below.
 
 ### Check the development desktop images
 

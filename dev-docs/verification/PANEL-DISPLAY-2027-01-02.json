@@ -1,0 +1,112 @@
+{
+  "exchange": {
+    "ordinary": [
+      "role 1 sent 224 bytes",
+      "role 3 sent 356 bytes"
+    ],
+    "short": [
+      "role 1 sent 224 bytes",
+      "role 3 sent 356 bytes"
+    ]
+  },
+  "guest": "not-run",
+  "images": {
+    "FvwmDesktop": {
+      "bytes": 37124,
+      "entry": "0x2011c0",
+      "loader": "1/1 admission.test.ordinary Go image uses existing admission and rejects invalid TLS...Go: ordinary file=37124 pages=24 entry=0x2011c0\nOK\nAll 1 tests passed.",
+      "role": {
+        "bytes": 56,
+        "sha256": "fc21167cdb4eb140c6147e1c4f5a0a96a27362f119667200eb515ea452468d8c"
+      },
+      "sha256": "fb6e3d71d3d3c1f2922ee7ce389a293f4f5a584b0f4fe962ca2bae0328573299",
+      "tls": "0x2074d0"
+    },
+    "fvwm-desktop-worker": {
+      "bytes": 27876,
+      "entry": "0x2011c0",
+      "loader": "1/1 admission.test.ordinary Go image uses existing admission and rejects invalid TLS...Go: ordinary file=27876 pages=22 entry=0x2011c0\nOK\nAll 1 tests passed.",
+      "role": {
+        "bytes": 57,
+        "sha256": "2f40fb4a0d1d8989df873e56b25682f508ce4d6d1ed0e4b1c4c5ac6c0687f123"
+      },
+      "sha256": "7a4138117f02f93646cc8f5dde48ad81121ac3046cebb0d23a9e67544f6fe65d",
+      "tls": "0x2054d0"
+    }
+  },
+  "installed_inputs": {
+    "desktop_socket.rs": "1d88411c43e5291367154d9593bf19b43b7763431bc74f2503f4e1fc35b7c1ef",
+    "entry.s": "e7a33544542160846425959df3329c210af1c1153da5134cd488c313e8651582",
+    "fd_startup.rs": "2081d57c3d09edb4fe72a1e4ec79e5ae27eade50c9208b4efb2a952bebd45294",
+    "startup.rs": "c01ffe7a469a71b3bc75111c2ccf8f05dca1b0f5fe456f8f2d3382494b5f607e",
+    "stream.go": "4d4834cbe42d0094c080e8965cca28c3f3d7836e837f19fd0a68a576ef0b103d",
+    "sys.s": "d3dd724106b24e556cff17d7a94083a3de615278267a1daaa1633d8c90fd0771"
+  },
+  "owner": {
+    "code_budget": 65536,
+    "code_bytes": 61840,
+    "entry": "stock-pair",
+    "installed": {
+      "manager": {
+        "bytes": 3762264,
+        "sha256": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+      },
+      "panel": {
+        "bytes": 37124,
+        "sha256": "fb6e3d71d3d3c1f2922ee7ce389a293f4f5a584b0f4fe962ca2bae0328573299"
+      },
+      "worker": {
+        "bytes": 27876,
+        "sha256": "7a4138117f02f93646cc8f5dde48ad81121ac3046cebb0d23a9e67544f6fe65d"
+      },
+      "xserver": {
+        "bytes": 1359520,
+        "sha256": "f0a82fb4b0e5ab085307323873caaef1f626c10baa1e63b26e15a3b6452c8542"
+      }
+    },
+    "native_executed": false,
+    "raw_sha256": "3a147710c678ddef7f030642843975e9c30d42d792ef28b3aeb85279162f6ad7",
+    "runtime_bytes": 4000,
+    "stack": {
+      "entry_stack_bytes": 11992,
+      "method": "sum static pushes/subtractions plus128 redzone per function and direct call/tail graph",
+      "reachable_functions": 235,
+      "readonly_constant_edges": 13,
+      "scope": "compiled matched ELF/raw; overestimates alternative prologues; not formal peak/interrupt proof",
+      "status": "pass",
+      "usable_stack_bytes": 65528
+    }
+  },
+  "profile": "development-live-module",
+  "qualified": false,
+  "runtime_inputs": "751fb00e594bb4335a276cdc22fa3f4fe7d6e03ef90f7d14b90ed22fce64f52d",
+  "rust": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+  "sdk": "76812b213b1b2302c978d28fa52fa92d541704b9e7d9d5db8002c50e4018c4c5",
+  "sources": {
+    "display.go": {
+      "bytes": 4138,
+      "sha256": "2a2d52bca77bc1874a0f391bc4cec9c0b77df38eae69db0a8ce0f8344028fe46"
+    },
+    "host/desktopstart/pipe.go": {
+      "bytes": 3154,
+      "sha256": "2cb47fb90411b20f95722975a83b0d667903deb70d3c674885ac6a0ecb60271d"
+    },
+    "host/desktopstart/request.go": {
+      "bytes": 1768,
+      "sha256": "2a126f83b5f99da388688cd918c9488da8c51e79d00e1b87e42925f890c5b987"
+    },
+    "live.go": {
+      "bytes": 4680,
+      "sha256": "d74ce0d934f0b60cd404181019550af7db7259c517c879e1f557acd341a166fb"
+    },
+    "main.go": {
+      "bytes": 5200,
+      "sha256": "b5f37933854c0d0d6881252f758c78d1d6e4c276e68b56b250558828e5eeae99"
+    },
+    "startup.go": {
+      "bytes": 2677,
+      "sha256": "2c5463acfde171ecaafde40ee31b934c70cddfed5b494987fdcf91bd07239c92"
+    }
+  },
+  "zig": "0.16.0"
+}

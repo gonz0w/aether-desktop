@@ -1,0 +1,118 @@
+{
+  "artifacts": {
+    "package-seed": {
+      "files": {
+        "code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+        "install/aether.iso": "ba0d90e16885f593d0fc5b09e67145dd32546c9cbf86b6f53ff87a839df575a7",
+        "install/bin/aether": "274493c015fb8b54a728c71f7591255a8ab7a42aee3ee0d5fe8f5265d82d0a6b",
+        "native-c.bin": "015147c6f12db5172e51fa90e70f589b9b43b4880117e3d4e66cbd05e921dd75",
+        "vars-seed.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+      },
+      "installed_probe": true,
+      "iso_files": {
+        "EFI/BOOT/BOOTX64.EFI": "17cf42c781afd2d631ca4a06a4f9f6e82af61fc03938180cd1b1d004ecdc7ad2",
+        "boot.catalog": "c0f702690af3ec72f9090a2dae506e6233e6e052aa0245302b17a294e9560e5f",
+        "boot/LICENSE-Aether.txt": "904f4df177e4f135c1c39893a81db4c5199909a3bd9a2f5ad7c449fab7e92c1c",
+        "boot/LICENSE-Limine.txt": "f174b8ff78f6f8982a1fc992668f8486eb8cf598f6938923c22e9bb50f8338a8",
+        "boot/aether": "274493c015fb8b54a728c71f7591255a8ab7a42aee3ee0d5fe8f5265d82d0a6b",
+        "boot/display.bin": "c53ebf395a76ad2979d30d06cacaf698d83b0c4e93ca34ac76d8de7201e1abcd",
+        "boot/lifecycle.bin": "2bf873b77959effb452c004256a2fee2565b81686adcdca79cef6c2159a73cec",
+        "boot/limine-uefi-cd.bin": "f2177e5c9fe4fbcbe0ea1e74f14b49c3f7b0fbbc3c50d8d4c2d278ca280de6d6",
+        "boot/native-c.bin": "015147c6f12db5172e51fa90e70f589b9b43b4880117e3d4e66cbd05e921dd75",
+        "boot/protection.bin": "0073853d028bc4cba3d7a7ddeb6690ed990923f5ccfc78359c85c9f2f8a3806d",
+        "boot/smp-supervisor.bin": "3ba1c57856b447c2af959c82322abc231b29eb687485ecd233959b62ad815d0d",
+        "limine.conf": "ed64c6cb38f465c7091ad46f4b692504a89aef05a463612139f52a3c5c6ef1bd"
+      },
+      "payload_bytes": 7876774,
+      "ram_mib": 512,
+      "role": "package-seed",
+      "runtime": false,
+      "source_count": 5332,
+      "tools": {
+        "qemu": "QEMU emulator version 11.1.1",
+        "xorriso": "GNU xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.",
+        "zig": "0.16.0"
+      },
+      "version": 2
+    },
+    "stock-services": {
+      "files": {
+        "code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+        "install/aether.iso": "a60771cde9cceca577555d226c9765a61904348ec63ec963b9b963b6b3ecdd35",
+        "install/bin/aether": "1fd058b6c81dc6ff98967fbcbbbf0093daf9059e3aaaeac67a2e680281fe5baa",
+        "native-c.bin": "4112c38c220fbf0154e26dd6cb7f82c0eda95a4a196e6f5e662f5f7307ff4c6c",
+        "vars-seed.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+      },
+      "installed_probe": true,
+      "iso_files": {
+        "EFI/BOOT/BOOTX64.EFI": "17cf42c781afd2d631ca4a06a4f9f6e82af61fc03938180cd1b1d004ecdc7ad2",
+        "boot.catalog": "c0f702690af3ec72f9090a2dae506e6233e6e052aa0245302b17a294e9560e5f",
+        "boot/LICENSE-Aether.txt": "904f4df177e4f135c1c39893a81db4c5199909a3bd9a2f5ad7c449fab7e92c1c",
+        "boot/LICENSE-Limine.txt": "f174b8ff78f6f8982a1fc992668f8486eb8cf598f6938923c22e9bb50f8338a8",
+        "boot/aether": "1fd058b6c81dc6ff98967fbcbbbf0093daf9059e3aaaeac67a2e680281fe5baa",
+        "boot/display.bin": "c53ebf395a76ad2979d30d06cacaf698d83b0c4e93ca34ac76d8de7201e1abcd",
+        "boot/lifecycle.bin": "2bf873b77959effb452c004256a2fee2565b81686adcdca79cef6c2159a73cec",
+        "boot/limine-uefi-cd.bin": "f2177e5c9fe4fbcbe0ea1e74f14b49c3f7b0fbbc3c50d8d4c2d278ca280de6d6",
+        "boot/native-c.bin": "4112c38c220fbf0154e26dd6cb7f82c0eda95a4a196e6f5e662f5f7307ff4c6c",
+        "boot/protection.bin": "0073853d028bc4cba3d7a7ddeb6690ed990923f5ccfc78359c85c9f2f8a3806d",
+        "boot/smp-supervisor.bin": "3ba1c57856b447c2af959c82322abc231b29eb687485ecd233959b62ad815d0d",
+        "limine.conf": "ed64c6cb38f465c7091ad46f4b692504a89aef05a463612139f52a3c5c6ef1bd"
+      },
+      "payload_bytes": 5295742,
+      "ram_mib": 512,
+      "role": "stock-services",
+      "runtime": false,
+      "source_count": 5332,
+      "tools": {
+        "qemu": "QEMU emulator version 11.1.1",
+        "xorriso": "GNU xorriso 1.5.8.pl02 : RockRidge filesystem manipulator, libburnia project.",
+        "zig": "0.16.0"
+      },
+      "version": 2
+    }
+  },
+  "guest": "not-run",
+  "links": {
+    "reader": {
+      "elf_bytes": 5221448,
+      "elf_sha256": "1effe05d31c7ba61ae49662d32a1f70ac3b4a501fd14f8ab81cca130d1e7e60e",
+      "engine": {
+        "bytes": 5221448,
+        "sha256": "1effe05d31c7ba61ae49662d32a1f70ac3b4a501fd14f8ab81cca130d1e7e60e"
+      },
+      "owner": {
+        "bytes": 61840,
+        "sha256": "7307b4268ba658bf2dc760e61719426f204331be7b5bfca3b5bec39637ff45a2"
+      },
+      "status": "pass",
+      "structural_loader": "ELF structural pages=1337 segments=4 entry=2df840"
+    },
+    "writer": {
+      "elf_bytes": 7862032,
+      "elf_sha256": "38751dbe09a584062b19639ea180f54537274cd31e6a0622f6fa620f428294c8",
+      "engine": {
+        "bytes": 7862032,
+        "sha256": "38751dbe09a584062b19639ea180f54537274cd31e6a0622f6fa620f428294c8"
+      },
+      "owner": {
+        "bytes": 2288,
+        "sha256": "f3a204aaf57de9731b77ea71c07b5e56186d896b5df800e91c70a66fa7a21977"
+      },
+      "status": "pass",
+      "structural_loader": "ELF structural pages=1980 segments=4 entry=560d40"
+    }
+  },
+  "pair": {
+    "installed": "stock-pair-v1",
+    "package-seed": "ae92f0fea10a55c1129ff0866a66f74599e462cf595cd0ab1ad2a276177e7adb",
+    "payloads": {
+      "package-seed": "015147c6f12db5172e51fa90e70f589b9b43b4880117e3d4e66cbd05e921dd75",
+      "stock-services": "4112c38c220fbf0154e26dd6cb7f82c0eda95a4a196e6f5e662f5f7307ff4c6c"
+    },
+    "pristine": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+    "stock-services": "177ade4aa05c0ea6f34fd7d5292f3e1bcfad9fb3c2c23d59e4334fa64a855a14"
+  },
+  "pair_sha256": "dc7dca47e8e64dd400f5e46bd6001b35740505aedda86c83de9b988ae7bc727b",
+  "prepared": "2027-01-02",
+  "source": "945444db77eaa8e98bca82bde5c003e83280f68a"
+}

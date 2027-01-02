@@ -64,17 +64,17 @@ def stage(root, work, *, live=False):
         path.write_text(text.replace('//go:nosplit\n', ''))
 
 
-def select(work, role, persistent=False):
+def select(work, role, persistent=False, readback=False):
     (work / 'host/role.go').write_text('package main\nconst panel = ' +
                                       ('true' if role == 'panel' else 'false') + '\n' +
-                                      ('const persistent = true\n' if persistent else
+                                      ('const persistent = true\nconst readback = ' + str(readback).lower() + '\n' if persistent else
                                        'const persistent = false\nfunc session(uint64) bool { return false }\n'))
 
 
-def exercise(work, run, go, live=False):
+def exercise(work, run, go, live=False, readback=False):
     run(go, '-C', 'host', 'test', '-p', '1', './desktopstart')
     for role in ROLES:
-        select(work, role, live)
+        select(work, role, live, readback)
         run(go, '-C', 'host', 'test', '-c', '-o', work / (role + '.test'),
             'main.go', 'role.go', 'main_test.go', *([*LIVE_SOURCES, 'live_test.go'] if live else []))
         run('./' + role + '.test', '-test.run=^TestRefusal$')
@@ -86,6 +86,8 @@ def exercise(work, run, go, live=False):
             '--cfg', 'native_desktop_stock', '--cfg', 'native_desktop_services']
     if live:
         rust += ['--cfg', 'live_panel']
+    if readback:
+        rust += ['--cfg', 'readback']
     if not run('rustc', '--version').startswith('rustc 1.98.0 '):
         raise ValueError('unexpected Rust compiler')
     (work / 'identity.rs').write_text('pub mod startup;\n')
@@ -97,14 +99,14 @@ def exercise(work, run, go, live=False):
     results = {}
     for name, args in [('ordinary', []), ('short', ['--short'])]:
         log = run('./owner', *args)
-        rounds = 4 if live else 1
+        rounds = 2 if readback else 4 if live else 1
         if sorted(log.splitlines()) != [f'role 1 sent {56 * rounds} bytes', f'role 3 sent {89 * rounds} bytes']:
             raise ValueError(f'missing socket exchange: {name}')
         results[name] = sorted(log.splitlines())
     return results
 
 
-def inspect_image(symbols, code, live_role=None):
+def inspect_image(symbols, code, live_role=None, readback=False):
     decoder = 'aether/desktopstart.(*Startup).Decode'
     required = {'_aether_start', decoder, 'go:textfipsstart', 'go:textfipsend'}
     required.update('main.' + name for name in
@@ -120,6 +122,10 @@ def inspect_image(symbols, code, live_role=None):
                             ('pipeIO', 'emit', 'word64', 'refresh', 'statusMessage', 'events',
                              'xword', 'xput', 'xio', 'skipSetup', 'xheader', 'openDisplay',
                              'drawRefresh', 'displayEvent'))
+            if readback:
+                required.remove('main.displayEvent')
+                required.remove('main.statusMessage')
+                required.update(('main.observeWindow', 'main.samplePixel'))
             required.update('aether/desktopstart.(*Endpoint).' + n
                             for n in ('begin', 'Read', 'Write', 'Complete'))
         else:
@@ -131,7 +137,8 @@ def inspect_image(symbols, code, live_role=None):
         name, _, body = block.partition('(SB)')
         functions[name] = body
     if not required <= functions.keys() <= allowed or re.search(r'SYSCALL|SYSENTER|morestack', code):
-        raise ValueError('unexpected installed socket closure')
+        raise ValueError(f'unexpected installed socket closure: missing {required - functions.keys()}, '
+                         f'extra {functions.keys() - allowed}')
     if re.findall(r'\bINT (\S+)', code) != ['$0x81'] * 6 + ['$0x3'] * 2:
         raise ValueError('unexpected installed socket traps')
     for caller, instruction in (
@@ -156,6 +163,9 @@ def inspect_image(symbols, code, live_role=None):
                  ('events', 'openDisplay'), ('events', 'displayEvent'),
                  ('displayEvent', 'drawRefresh'), ('displayEvent', 'refresh')] \
             if live_role == 'panel' else [('session', 'workerLoop')]
+        if readback and live_role == 'panel':
+            calls = calls[:4] + [('events', 'observeWindow'), ('observeWindow', 'drawRefresh'),
+                                 ('observeWindow', 'samplePixel'), ('observeWindow', 'refresh')]
         for caller, callee in calls:
             if f'CALL main.{callee}(SB)' not in functions['main.' + caller]:
                 raise ValueError(f'{caller}: missing {callee}')
@@ -174,18 +184,18 @@ def inspect_image(symbols, code, live_role=None):
     return int(tls[1], 16), int(entry[1], 16)
 
 
-def build(work, out, *, live=False):
+def build(work, out, *, live=False, readback=False):
     env, run, go = native.toolchain(work)
     env['RUSTUP_HOME'] = os.environ.get('RUSTUP_HOME', str(Path.home() / '.rustup'))
-    exchange = exercise(work, run, go, live)
+    exchange = exercise(work, run, go, live, readback)
     images = {}
     codecs = ['host/desktopstart/request.go', 'host/desktopstart/pipe.go', 'startup.go']
     for role, name in ROLES.items():
-        select(work, role, live)
+        select(work, role, live, readback)
         image, tls, entry, loader = native.link_image(
             work, env, run, go, ('entry', 'sys', 'sched'), codecs,
             ['main.go', 'host/role.go'] + (LIVE_SOURCES if live else []),
-            lambda symbols, code: inspect_image(symbols, code, role if live else None))
+            lambda symbols, code: inspect_image(symbols, code, role if live else None, readback))
         shutil.copyfile(image, out / name)
         (out / name).chmod(0o755)
         images[name] = dict(**file_identity(image), tls=hex(tls), entry=hex(entry),
@@ -193,6 +203,8 @@ def build(work, out, *, live=False):
     if len({image['sha256'] for image in images.values()}) != 2:
         raise ValueError('identical socket images')
     profile = 'development-live-module' if live else 'development-stock-sockets'
+    if readback:
+        profile = 'development-panel-readback'
     sources = [*codecs, 'main.go'] + (LIVE_SOURCES if live else [])
     return dict(profile=profile, qualified=False, guest='not-run',
                 sdk=native.SDK, runtime_inputs=native.PIN, installed_inputs=LIVE_INPUTS if live else INPUTS,

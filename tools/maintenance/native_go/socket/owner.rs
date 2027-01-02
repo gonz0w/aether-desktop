@@ -121,7 +121,13 @@ fn serve(owner: Arc<Mutex<Socket>>, role: usize, started: Option<mpsc::Sender<()
         manager.finish();
         x.finish(&mut owner.lock().unwrap());
     }
-    let sessions = if cfg!(live_panel) { 4 } else { 1 };
+    let sessions = if cfg!(readback) {
+        2
+    } else if cfg!(live_panel) {
+        4
+    } else {
+        1
+    };
     assert_eq!(sent, sessions * if panel { 56 } else { 89 });
     owner.lock().unwrap().retire(role);
     println!("role {role} sent {} bytes", sent);

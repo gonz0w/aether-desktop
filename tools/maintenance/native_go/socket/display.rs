@@ -99,19 +99,30 @@ impl Display {
                     &mut self.response,
                     &[12, WINDOW, 0, 32 | 24 << 16, 0, 0, 0, 0],
                 );
-                for (kind, w, x) in [
-                    (0x304, WINDOW, 4),
-                    (0x104, WINDOW, 32),
-                    (0x104, 42, 4),
-                    (0x184, WINDOW, 4),
-                    (0x104, WINDOW, 4),
-                ] {
-                    words(
-                        &mut self.response,
-                        &[kind, 0, 42, w, 0, 0, x | 5 << 16, 1 << 16],
-                    );
+                if !cfg!(readback) {
+                    for (kind, w, x) in [
+                        (0x304, WINDOW, 4),
+                        (0x104, WINDOW, 32),
+                        (0x104, 42, 4),
+                        (0x184, WINDOW, 4),
+                        (0x104, WINDOW, 4),
+                    ] {
+                        words(
+                            &mut self.response,
+                            &[kind, 0, 42, w, 0, 0, x | 5 << 16, 1 << 16],
+                        );
+                    }
                 }
             }
+        }
+        if cfg!(readback) && self.requests.len() == 160 && self.response.len() == 156 {
+            words(
+                &mut self.response,
+                &[0x51801, 1, 44, 0, 0, 0, 0, 0, 0xffffff],
+            );
+        }
+        if cfg!(readback) && self.requests.len() == 180 && self.response.len() == 192 {
+            words(&mut self.response, &[0x61801, 1, 44, 0, 0, 0, 0, 0, 0]);
         }
         if self.requests.len() >= 12 && self.consumed < self.response.len() {
             let bytes = &self.response[self.consumed..];
@@ -125,7 +136,10 @@ impl Display {
     }
 
     pub fn finish(&self, s: &mut Socket) {
-        assert_eq!(self.consumed, 124 + 6 * 32);
+        assert_eq!(
+            self.consumed,
+            if cfg!(readback) { 228 } else { 124 + 6 * 32 }
+        );
         let mut expected = Vec::new();
         words(
             &mut expected,
@@ -153,7 +167,7 @@ impl Display {
                 WINDOW,
             ],
         );
-        for _ in 0..2 {
+        for _ in 0..if cfg!(readback) { 1 } else { 2 } {
             words(&mut expected, &[0xe0041, WINDOW, GC]);
             for (x, y) in [
                 (22, 15),
@@ -169,6 +183,14 @@ impl Display {
                 (23, 4),
             ] {
                 words(&mut expected, &[x | y << 16]);
+            }
+        }
+        if cfg!(readback) {
+            for y in [6, 12] {
+                words(
+                    &mut expected,
+                    &[0x50249, WINDOW, 15 | y << 16, 0x10001, 0xffffff],
+                );
             }
         }
         assert_eq!(self.requests, expected);

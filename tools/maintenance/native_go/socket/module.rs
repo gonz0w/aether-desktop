@@ -92,7 +92,14 @@ impl Manager {
     }
 
     pub fn finish(self) {
-        assert_eq!(self.at, self.packets.len());
+        assert_eq!(
+            self.at,
+            if cfg!(readback) {
+                2080
+            } else {
+                self.packets.len()
+            }
+        );
         assert_eq!(self.written, self.expected.len());
     }
 }

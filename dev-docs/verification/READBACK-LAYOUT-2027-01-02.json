@@ -1,0 +1,16 @@
+{
+  "guest": "not-run",
+  "images": {
+    "FvwmDesktop": "dd1b586abd46e1539a05ecebb79f0cd37d724a6086ab3aa2eb78fbb3d4664c4f",
+    "Xvfb": "f0a82fb4b0e5ab085307323873caaef1f626c10baa1e63b26e15a3b6452c8542",
+    "fvwm-desktop-worker": "a705a20442436b17a467b9b6a57bcecf654b4dcd4ac1aaa34c51fb08b0f7619c",
+    "fvwm3": "2c8e79651b114b1a3c745ab3059e1b55984179927975aa68493e57b3c7187c53"
+  },
+  "layout": "1/1 layout.test.stock desktop programs fit their individual slots...\nfvwm3 entry=0x3b34c4 pages=999\n\nFvwmDesktop entry=0x2011c0 pages=24\n\nfvwm-desktop-worker entry=0x2011c0 pages=22\n\nXvfb entry=0x21f4c0 pages=383\nOK\nAll 1 tests passed.",
+  "qualified": false,
+  "supervisor": {
+    "code_bytes": 61840,
+    "entry_stack_bytes": 11992,
+    "runtime_bytes": 4000
+  }
+}

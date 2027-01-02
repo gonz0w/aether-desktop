@@ -5,11 +5,10 @@ preserving FVWM 3.x configurations and commands.
 
 **Status:** Targeting x86_64 Aether OS only. [Linux testing](INSTALL.md) continues.
 Go required. [Offline R1 builds](dev-docs/verification/R1-OFFLINE-2026-12-27.md) verified.
-[Go](https://github.com/gonz0w/Aether/issues/411) and
-[X.Org](https://github.com/gonz0w/Aether/issues/247) ports continue.
 [Headless](https://github.com/gonz0w/Aether/issues/415) and
 [personal Slate](dev-docs/verification/SLATE-RESTORE-2026-12-27.md)
-guest trials passed.
+trials passed. The installed [Go panel and worker](dev-docs/verification/CORRECTED-XVFB-2027-01-01.md#installed-socket-exchange-on-january-2)
+exchanged status once.
 [Graphical session](https://github.com/gonz0w/Aether/issues/244) and
 release qualification remain open.
 

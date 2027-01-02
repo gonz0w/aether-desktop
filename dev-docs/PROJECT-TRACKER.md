@@ -102,6 +102,19 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Installed stock socket exchange · #52 and Aether #411
+
+Codex leads `codex/52-corrected-observation` from #778. Cam authorized
+one offline installation and cold boot of the reviewed #703 pair.
+Require exact inputs, verified stopped writer handoff, X11 setup,
+Go exchange, controlled stops, cleanup and cold export. No retry,
+visible session or release selection.
+
+The [installed exchange](verification/CORRECTED-XVFB-2027-01-01.md#installed-socket-exchange-on-january-2)
+passed. Both Go programs exited zero and all five slots were reclaimed.
+Keep #52 open for FVWM module startup, a persistent panel and worker,
+drawing, input and installed session qualification.
+
 ### Fresh corrected stock pair · #52 and Aether #411
 
 Codex leads `codex/52-prepared-corrected-pair` from #777. Cam approved
@@ -111,10 +124,7 @@ repository checks and independent review. Exclude guest starts,
 installed selection changes and release qualification.
 
 The [fresh pair](verification/CORRECTED-XVFB-2027-01-01.md#fresh-offline-pair-preparation)
-passed host preparation and read-back. Keep it unclaimed pending
-separate execution approval. The next native check requires a stopped
-seed export before cold launch, X11 setup, the Go status exchange,
-controlled cleanup and a clean cold export.
+passed host preparation and read-back. The January 2 run consumed it.
 
 ### Corrected stock Xvfb · #52 and Aether #411
 

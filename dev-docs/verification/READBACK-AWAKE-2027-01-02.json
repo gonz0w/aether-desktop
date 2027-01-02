@@ -1,0 +1,64 @@
+{
+  "pair": "f163aaa7b57d90e51b1cfa9f6bfbb819a72b4fddf18d33812e70ea88b5117dfa",
+  "source": "945444db77eaa8e98bca82bde5c003e83280f68a",
+  "owner": "Codex #52 #411",
+  "date": "2027-01-02",
+  "package-seed": {
+    "result": {
+      "elapsed_monotonic_ns": 907989880583,
+      "elapsed_wall_ns": 907992198000,
+      "finished_unix_ns": 1798905682835265000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "00d246f2e31bb3468d010a54346a45d3b1e7fbe491e180d653fe4c29614b575d",
+      "sha256": "15bdeae5d2c75edcabaf7ca423c893bc945ff737afd3b288e610fc9e32c6afe8"
+    },
+    "attempt": {
+      "sha256": "15bdeae5d2c75edcabaf7ca423c893bc945ff737afd3b288e610fc9e32c6afe8",
+      "started_unix_ns": 1798904774843067000
+    },
+    "command_sha256": "53131716466fb92bebde07f65428208c8ac53c685f35550e13118dd70b5c9155",
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "f163aaa7b57d90e51b1cfa9f6bfbb819a72b4fddf18d33812e70ea88b5117dfa",
+      "result": "8e1dd39685a15fe2899092d6d81e0fc7062ffa8b35bc86f53d1809d9929f462b",
+      "stopped": "2ab8d132a8def899307952715e6f20bfd6f00d3bae9eae6eb5cc491997a3a06b"
+    },
+    "files": {
+      "code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+      "install/aether.iso": "d4a4163d39e902dd1f0b3ed1f01a86432a19158f364b81ad96e99e718dc3eec4",
+      "install/bin/aether": "274493c015fb8b54a728c71f7591255a8ab7a42aee3ee0d5fe8f5265d82d0a6b",
+      "native-c.bin": "015147c6f12db5172e51fa90e70f589b9b43b4880117e3d4e66cbd05e921dd75",
+      "vars-seed.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+    }
+  },
+  "stock-services": {
+    "result": {
+      "elapsed_monotonic_ns": 101314575583,
+      "elapsed_wall_ns": 101314368000,
+      "finished_unix_ns": 1798905785772965000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "73cc512c7d0952a35de1b2e6fc240de7e98011a1e4ec2e5db9de644519b3b996",
+      "sha256": "f0ebbf98729ebd3ab746ba66e843747bf892c665cb38804f69937fd4e0ae280d"
+    },
+    "attempt": {
+      "sha256": "f0ebbf98729ebd3ab746ba66e843747bf892c665cb38804f69937fd4e0ae280d",
+      "started_unix_ns": 1798905684458597000
+    },
+    "command_sha256": "874b3103726a5b9ac9de921f72517bb00859f7e863472420bab420ca82fa2567",
+    "export": {
+      "before": "2ab8d132a8def899307952715e6f20bfd6f00d3bae9eae6eb5cc491997a3a06b",
+      "pair": "f163aaa7b57d90e51b1cfa9f6bfbb819a72b4fddf18d33812e70ea88b5117dfa",
+      "result": "128d05847b02c0c932a814a15b8ff8bed3665911b1b5e90cf48106bf8df07137",
+      "stopped": "877d6bd0d0b5217d59e86cf3c27d4f4fabb1e377ca4341850deb765aa81cde7a"
+    },
+    "files": {
+      "code.fd": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+      "install/aether.iso": "926bff52e5da0ea1050185520c7c616f8361beb306da87e692af1fcfefeb1604",
+      "install/bin/aether": "1fd058b6c81dc6ff98967fbcbbbf0093daf9059e3aaaeac67a2e680281fe5baa",
+      "native-c.bin": "4112c38c220fbf0154e26dd6cb7f82c0eda95a4a196e6f5e662f5f7307ff4c6c",
+      "vars-seed.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+    }
+  }
+}

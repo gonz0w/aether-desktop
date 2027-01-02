@@ -96,3 +96,33 @@ The trace ended before manager or X server admission. It supplies no
 result for panel startup, drawing, input or worker exchange. The pair
 is consumed. Keep both deadlines unchanged and use a confirmed awake
 host window for any separately approved fresh attempt.
+
+## Installed drawing and worker exchange
+
+Cam authorized one fresh offline pair and one run with temporary
+sleep prevention. The [new receipt](READBACK-AWAKE-2027-01-02.json)
+identifies both candidates. All 40 disk-free checks passed. Independent
+review confirmed the same 5,332 source hashes and the same files
+inside both fresh ISOs as in the original pair. The pristine OpenZFS
+hash matched. The runner used the same Aether commit, one emulated
+x86_64 CPU, 512 MiB per guest, no network and no visible display.
+
+On AC power the host confirmed both idle and system sleep assertions
+before launch. Installation took 907.99 seconds of the allowed 1,500.
+All package lookups passed and the exported disk hash matched the
+cold reader's starting hash. Cold boot took 101.31 seconds of 180.
+Both wall times agreed with monotonic time within three milliseconds.
+
+FVWM launched the panel. The installed diagnostic can exit successfully
+only after startup, the first worker exchange, drawing, both Xvfb pixel
+checks described above and the second exchange. The serial trace
+records exits, not pixel data. Panel slot 2 returned zero at tick 9,311
+and worker slot 4 returned zero at 9,312. The supervisor stopped FVWM
+and Xvfb, reclaimed all five slots and halted at tick 9,723.
+
+Both serial traces passed complete host replay. The final disk matched
+the cold export receipt. QEMU exited, no media handles remained and
+the temporary sleep assertions were released. The pair is consumed.
+There was no retry. This checks the two specified pixels and bounded
+exchange only. Persistent idle, interactive input, full panel services
+and visible output remain unverified on the installed desktop.

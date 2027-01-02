@@ -66,3 +66,33 @@ region and two 4 KiB guards passed validation.
 Pair SHA-256 is
 `dc7dca47e8e64dd400f5e46bd6001b35740505aedda86c83de9b988ae7bc727b`.
 Neither candidate ran. A separate decision is required for that pair.
+
+## Installation and interrupted cold boot
+
+Cam authorized one offline installation and cold boot of the pair
+above. The pinned Aether #715 runner used one x86_64 TCG CPU, 512 MiB
+RAM and no network or visible display. The [attempt record](READBACK-ATTEMPT-2027-01-02.json)
+contains the candidate, command and serial digests and both clocks.
+
+| Stage | Wall seconds | Monotonic seconds | Limit in seconds | Result |
+| --- | ---: | ---: | ---: | --- |
+| Installation | 1363.06 | 926.82 | 1500 | Passed |
+| Cold boot | 284.86 | 46.35 | 180 | Timed out |
+
+Installation reached the final package marker, all four lookups and
+clean export. The writer halted with one reclaim. The stopped disk
+passed the cold handoff check. Host replay verified the complete
+writer trace, both serial hashes, candidate identities and export
+receipt against the reviewed pair.
+
+Cold boot started at 14:45:11 UTC and admitted the filesystem in slot
+0 with 1,337 pages. The Mac power log recorded maintenance sleep at
+14:45:55 UTC for 241 seconds. This interval alone exceeded the wall
+limit. The last guest clock sample was about 42.79 seconds. The runner
+reported timeout at 14:49:55 UTC. QEMU stopped and no media handles
+remained open. There was no verified cold export.
+
+The trace ended before manager or X server admission. It supplies no
+result for panel startup, drawing, input or worker exchange. The pair
+is consumed. Keep both deadlines unchanged and use a confirmed awake
+host window for any separately approved fresh attempt.

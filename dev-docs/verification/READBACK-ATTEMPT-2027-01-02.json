@@ -1,0 +1,48 @@
+{
+  "cold_export_verified": false,
+  "cold_failure": "wall deadline exceeded before manager admission",
+  "date": "2027-01-02",
+  "host_sleep_seconds": 241,
+  "host_sleep_utc": "2027-01-02T14:45:55Z",
+  "owner": "Codex #52 #411",
+  "package-seed": {
+    "attempt": {
+      "sha256": "ae92f0fea10a55c1129ff0866a66f74599e462cf595cd0ab1ad2a276177e7adb",
+      "started_unix_ns": 1798898800704973000
+    },
+    "command_sha256": "75e176f5bbe13a980d6e93748a73f766e5c7e068bb2aaf9bd932666b2974137c",
+    "export": {
+      "before": "51d81033f4f9f411f80049a4a3c90f4648c36708fdfc7845fb83763c5234f5d2",
+      "pair": "dc7dca47e8e64dd400f5e46bd6001b35740505aedda86c83de9b988ae7bc727b",
+      "result": "9380fcf2ee8025fadebcfa40ca2bf346e0d2a2f4f0858b9f1f3f82c10e3a1b70",
+      "stopped": "d00bd535cccd95f0983bc406853d9d790f1cc817929ee5807d4b0290f139f207"
+    },
+    "result": {
+      "elapsed_monotonic_ns": 926817244917,
+      "elapsed_wall_ns": 1363061920000,
+      "finished_unix_ns": 1798900163766893000,
+      "outcome": "pass",
+      "ram_mib": 512,
+      "serial_sha256": "1b83347df3976551c38b942590531a43eb9735f36fa82245d028e1c08349bb82",
+      "sha256": "ae92f0fea10a55c1129ff0866a66f74599e462cf595cd0ab1ad2a276177e7adb"
+    }
+  },
+  "pair": "dc7dca47e8e64dd400f5e46bd6001b35740505aedda86c83de9b988ae7bc727b",
+  "source": "945444db77eaa8e98bca82bde5c003e83280f68a",
+  "stock-services": {
+    "attempt": {
+      "sha256": "177ade4aa05c0ea6f34fd7d5292f3e1bcfad9fb3c2c23d59e4334fa64a855a14",
+      "started_unix_ns": 1798901111050688000
+    },
+    "command_sha256": "31b915ff51bd89ffc6a817599823791f563ab7d15bc7123cf03fe8c51cc8e2d4",
+    "result": {
+      "elapsed_monotonic_ns": 46352020917,
+      "elapsed_wall_ns": 284859605000,
+      "finished_unix_ns": 1798901395910293000,
+      "outcome": "failed",
+      "ram_mib": 512,
+      "serial_sha256": "8e03ca82704cab906f0cf16679996e70e02a1e90f360a4bf45e567ef4485f8b6",
+      "sha256": "177ade4aa05c0ea6f34fd7d5292f3e1bcfad9fb3c2c23d59e4334fa64a855a14"
+    }
+  }
+}

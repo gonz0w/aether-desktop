@@ -102,6 +102,17 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Prepared readback candidates · #52 and Aether #411
+
+Codex leads `codex/52-prepared-readback` from #782. Require signed
+Aether #715, exact development payloads, pristine guards, both
+candidate manifests, ISO read-back and independent review. No guest.
+
+[Offline preparation](verification/PANEL-READBACK-2027-01-02.md#offline-candidates)
+passed. Keep the single unused pair separate from the consumed #703
+pair. A guest decision remains open. Keep #52 open for real installed
+results, persistent idle operation, full panel behavior and input.
+
 ### Bounded panel readback · #52 and Aether #411
 
 Codex leads `codex/52-panel-readback` from #781. Cam approved a

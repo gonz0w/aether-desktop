@@ -36,3 +36,33 @@ These host checks used scripted pixel replies. They cannot establish
 what a running X server drew. The bounded build does not exercise
 physical input, keyboard operation, sustained idle or the full panel.
 No installed selection changed.
+
+## Offline candidates
+
+[Aether #715](https://github.com/gonz0w/Aether/pull/715) pins the
+150-file reconstruction and both complete filesystem payloads.
+The writer contained all 114 compressed chunks. Decompressing the
+two Go entries reproduced both reviewed executables. The cold reader
+contains none of the four complete application images. The runner
+rejected both #703 envelopes and a one-byte change to each new one.
+
+The host passed 14 package, 16 package-tree, 8 seed and 40 disk-free
+pool and VM controls. The last 40 and the envelope checks passed again
+at signed Aether commit `945444db77eaa8e98bca82bde5c003e83280f68a`.
+With Cam's approval the [separate stock runner](https://github.com/gonz0w/Aether/blob/945444db77eaa8e98bca82bde5c003e83280f68a/docs/NATIVE-DESKTOP.md#separate-stock-runner)
+prepared one new offline OpenZFS fixture and both installed candidates.
+
+| 512 MiB candidate | Payload bytes | Required observation |
+| --- | ---: | --- |
+| `package-seed` | 7,876,774 | Installed package lookups and clean export |
+| `stock-services` | 5,295,742 | FVWM startup, pixel checks, second worker exchange and clean drain |
+
+The [pair receipt](READBACK-PAIR-2027-01-02.json) records the manifest
+and image hashes. Both candidates matched the same 5,332 source files,
+tools and firmware. ISO extraction confirmed the kernels, complete
+payloads, bootloaders and configuration. The pristine 1 GiB filesystem
+region and two 4 KiB guards passed validation.
+
+Pair SHA-256 is
+`dc7dca47e8e64dd400f5e46bd6001b35740505aedda86c83de9b988ae7bc727b`.
+Neither candidate ran. A separate decision is required for that pair.

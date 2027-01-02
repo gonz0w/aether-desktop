@@ -68,3 +68,41 @@ approval for this pair. Only a verified stopped writer export can
 proceed to cold boot. X11 setup, the panel and worker exchange, and
 orderly shutdown remain unverified. This one-shot check cannot qualify
 persistent drawing or interactive use.
+
+## Installed socket exchange on January 2
+
+The [prepared pair](#fresh-offline-pair-preparation) passed one approved
+offline installation and cold boot. QEMU 11.1.1 used x86_64 TCG on arm64
+macOS with one CPU, 512 MiB RAM, no network and no visible display.
+The [earlier Xvfb failure](STOCK-RUNNER-2027-01-01.md#offline-installation-and-cold-boot)
+did not recur. Its precise cause remains unknown.
+
+| Stage | Wall time | Limit | Observed result |
+| --- | ---: | ---: | --- |
+| Package installation | 1,037.98 s | 1,500 s | All 218 entries verified, four program lookups, one reclaim and clean export |
+| Cold boot | 121.69 s | 180 s | X11 setup, Go exchange, five reclaims and clean export |
+
+The stopped writer disk matched the cold input. Cold admission reached
+the filesystem, manager and corrected Xvfb in slots 0, 1 and 3. Xvfb
+used 383 pages and reported markers 221 through 237, including the
+first accept, completed setup and first reply.
+
+The installed Go panel and worker each used 22 pages. Slot 2 exited
+zero at tick 11,065 and slot 4 exited zero at tick 11,066. In the
+[pinned programs](../../tools/maintenance/native_go/socket/main.go),
+success requires a request, the exact status reply, the panel's
+acknowledgement and EOF at the worker. The evidence comes from those
+exit conditions and the [runner's lifecycle checks](https://github.com/gonz0w/Aether/blob/90811440d073e0f691da17563f7cc3c545e7bf7f/tests/desktop_vm/persistent.py).
+No socket contents were logged.
+
+The manager and X server received controlled stops. Reclamation
+completed in slot order 2, 3, 4, 1, 0. Init halted at tick 11,592
+with the native block pass. QEMU stopped and was reaped after each
+stage. Host read-back verified both candidate and serial hashes,
+replayed both complete traces and matched both result digests to
+the export chain and final disk. The pair is consumed.
+
+This is a one-shot installed status check. The panel still needs to
+send FVWM startup packets, draw its interface and process events
+while the worker stays available. The complete interactive desktop
+and release qualification remain open.

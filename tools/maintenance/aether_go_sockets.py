@@ -22,12 +22,15 @@ INPUTS = {
     'startup.rs': 'c01ffe7a469a71b3bc75111c2ccf8f05dca1b0f5fe456f8f2d3382494b5f607e',
     'fd_startup.rs': '2081d57c3d09edb4fe72a1e4ec79e5ae27eade50c9208b4efb2a952bebd45294',
 }
+LIVE_INPUTS = {**INPUTS, 'desktop_socket.rs':
+               '1d88411c43e5291367154d9593bf19b43b7763431bc74f2503f4e1fc35b7c1ef'}
+LIVE_SOURCES = ['live.go', 'display.go']
 ROLES = {'panel': 'FvwmDesktop', 'worker': 'fvwm-desktop-worker'}
 
 
 def stage(root, work, *, live=False):
     native.stage_port(root, work)
-    for name, digest in INPUTS.items():
+    for name, digest in (LIVE_INPUTS if live else INPUTS).items():
         parent = OWNER if name.endswith('.rs') else native.PORT / 'installed'
         with source_file(root, parent / name).open('rb') as stream:
             data = stream.read(1024 * 1024 + 1)
@@ -46,9 +49,11 @@ def stage(root, work, *, live=False):
     if live:
         shutil.copyfile(source_file(ROOT, PROGRAM / 'module.rs'), work / 'module.rs')
         shutil.copyfile(source_file(ROOT, PROGRAM / 'live_test.go'), host / 'live_test.go')
-        text = source_file(ROOT, PROGRAM / 'live.go').read_text()
-        (work / 'live.go').write_text(text)
-        (host / 'live.go').write_text(text.replace('//go:nosplit\n', ''))
+        shutil.copyfile(source_file(ROOT, PROGRAM / 'display.rs'), work / 'display.rs')
+        for name in LIVE_SOURCES:
+            text = source_file(ROOT, PROGRAM / name).read_text()
+            (work / name).write_text(text)
+            (host / name).write_text(text.replace('//go:nosplit\n', ''))
     client = source_file(ROOT, PROGRAM / 'main.go').read_text()
     (work / 'main.go').write_text(client)
     # Only the freestanding target has a fixed stack without GC barriers.
@@ -71,7 +76,7 @@ def exercise(work, run, go, live=False):
     for role in ROLES:
         select(work, role, live)
         run(go, '-C', 'host', 'test', '-c', '-o', work / (role + '.test'),
-            'main.go', 'role.go', 'main_test.go', *(['live.go', 'live_test.go'] if live else []))
+            'main.go', 'role.go', 'main_test.go', *([*LIVE_SOURCES, 'live_test.go'] if live else []))
         run('./' + role + '.test', '-test.run=^TestRefusal$')
         if live:
             log = run('./' + role + '.test', '-test.run=^TestLive$', '-test.v')
@@ -92,7 +97,7 @@ def exercise(work, run, go, live=False):
     results = {}
     for name, args in [('ordinary', []), ('short', ['--short'])]:
         log = run('./owner', *args)
-        rounds = 3 if live else 1
+        rounds = 4 if live else 1
         if sorted(log.splitlines()) != [f'role 1 sent {56 * rounds} bytes', f'role 3 sent {89 * rounds} bytes']:
             raise ValueError(f'missing socket exchange: {name}')
         results[name] = sorted(log.splitlines())
@@ -112,7 +117,9 @@ def inspect_image(symbols, code, live_role=None):
         required.add('main.session')
         if live_role == 'panel':
             required.update('main.' + n for n in
-                            ('pipeIO', 'emit', 'word64', 'refresh', 'statusMessage', 'events'))
+                            ('pipeIO', 'emit', 'word64', 'refresh', 'statusMessage', 'events',
+                             'xword', 'xput', 'xio', 'skipSetup', 'xheader', 'openDisplay',
+                             'drawRefresh', 'displayEvent'))
             required.update('aether/desktopstart.(*Endpoint).' + n
                             for n in ('begin', 'Read', 'Write', 'Complete'))
         else:
@@ -145,7 +152,9 @@ def inspect_image(symbols, code, live_role=None):
         if instruction not in functions[caller]:
             raise ValueError(f'{caller}: missing {instruction}')
     if live_role:
-        calls = [('session', 'events'), ('events', 'emit'), ('events', 'refresh')] \
+        calls = [('session', 'events'), ('events', 'emit'), ('events', 'refresh'),
+                 ('events', 'openDisplay'), ('events', 'displayEvent'),
+                 ('displayEvent', 'drawRefresh'), ('displayEvent', 'refresh')] \
             if live_role == 'panel' else [('session', 'workerLoop')]
         for caller, callee in calls:
             if f'CALL main.{callee}(SB)' not in functions['main.' + caller]:
@@ -175,7 +184,7 @@ def build(work, out, *, live=False):
         select(work, role, live)
         image, tls, entry, loader = native.link_image(
             work, env, run, go, ('entry', 'sys', 'sched'), codecs,
-            ['main.go', 'host/role.go'] + (['live.go'] if live else []),
+            ['main.go', 'host/role.go'] + (LIVE_SOURCES if live else []),
             lambda symbols, code: inspect_image(symbols, code, role if live else None))
         shutil.copyfile(image, out / name)
         (out / name).chmod(0o755)
@@ -184,9 +193,9 @@ def build(work, out, *, live=False):
     if len({image['sha256'] for image in images.values()}) != 2:
         raise ValueError('identical socket images')
     profile = 'development-live-module' if live else 'development-stock-sockets'
-    sources = [*codecs, 'main.go'] + (['live.go'] if live else [])
+    sources = [*codecs, 'main.go'] + (LIVE_SOURCES if live else [])
     return dict(profile=profile, qualified=False, guest='not-run',
-                sdk=native.SDK, runtime_inputs=native.PIN, installed_inputs=INPUTS,
+                sdk=native.SDK, runtime_inputs=native.PIN, installed_inputs=LIVE_INPUTS if live else INPUTS,
                 sources={path: file_identity(work / path) for path in sources},
                 rust=run('rustc', '--version').strip(), zig=run('zig', 'version').strip(),
                 exchange=exchange, images=images)

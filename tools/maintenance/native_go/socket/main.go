@@ -65,7 +65,7 @@ func result(op, count int) int32 {
 			return -5
 		}
 	}
-	if n < 0 {
+	if n < 0 || (persistent && op == 9) {
 		return n
 	}
 	switch op {

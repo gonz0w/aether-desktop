@@ -111,13 +111,16 @@ func events(peer int32) bool {
 	ready := false
 	at, limit := 0, 32
 	for {
+		if ready && !displayEvent(peer) {
+			return false
+		}
 		n := pipeIO(packet[at:limit], false)
 		if n == -11 {
 			runtime.Yield()
 			continue
 		}
 		if n <= 0 {
-			return n == 0 && ready && at == 0
+			return n == 0 && ready && at == 0 && rpc(closeSocket, display, 0, "") == 0
 		}
 		at += int(n)
 		if at < limit {
@@ -141,7 +144,7 @@ func events(peer int32) bool {
 		switch word64(8) {
 		case endConfig:
 			if !ready {
-				if !refresh(peer) || !emit("NOP FINISHED STARTUP") {
+				if !refresh(peer) || !openDisplay() || !emit("NOP FINISHED STARTUP") {
 					return false
 				}
 				ready = true

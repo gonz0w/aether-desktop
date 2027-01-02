@@ -102,6 +102,20 @@ original pair `cec2abd9`. Historical pins below describe those trials.
 
 ## Execution order
 
+### Go panel display connection · #52 and Aether #411
+
+Codex leads `codex/52-panel-display` from #780. Cam approved a
+committed panel connection to the session X server in the separate
+development profile. [Aether #708](https://github.com/gonz0w/Aether/pull/708)
+preserves worker isolation. Require bounded X11 setup, drawing,
+primary click refresh, fragmented transfers, refusal controls,
+target admission and independent review. Host only.
+
+The [display protocol](verification/PANEL-DISPLAY-2027-01-02.md)
+passed with scripted peers. Keep #52 open for FVWM and X server
+integration, idle scheduling, the full panel and worker, real input,
+visual and theme checks, and installed qualification.
+
 ### Persistent FVWM module and worker · #52 and Aether #411
 
 Codex leads `codex/52-live-module` from #779. Require framed module

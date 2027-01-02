@@ -12,7 +12,7 @@ import (
 
 // Replay complete supervisor responses and check that the client stops at
 // the offending frame, before another request can be issued.
-func refuse(t *testing.T, frames []desktopstart.Frame) {
+func replay(t *testing.T, frames []desktopstart.Frame, check func() bool) {
 	t.Helper()
 	dir := t.TempDir()
 	in, err := os.CreateTemp(dir, "responses")
@@ -36,14 +36,8 @@ func refuse(t *testing.T, frames []desktopstart.Frame) {
 	stdin, stdout, ready := os.Stdin, os.Stdout, runtime.Ready
 	defer func() { os.Stdin, os.Stdout, runtime.Ready = stdin, stdout, ready }()
 	os.Stdin, os.Stdout, runtime.Ready = in, out, true
-	if panel {
-		input, _ = desktopstart.BindPipe(0x79000101, 3, 1, 16)
-		output, _ = desktopstart.BindPipe(0x79010102, 6, 2, 16)
-		if events(9) {
-			t.Fatal("accepted malformed module stream")
-		}
-	} else if workerLoop(9) {
-		t.Fatal("accepted malformed query")
+	if check() {
+		t.Fatal("accepted invalid data")
 	}
 	info, err := out.Stat()
 	if err != nil {
@@ -52,6 +46,18 @@ func refuse(t *testing.T, frames []desktopstart.Frame) {
 	if info.Size() != int64(len(frames)*32) {
 		t.Fatalf("sent %d bytes for %d frames", info.Size(), len(frames))
 	}
+}
+
+func refuse(t *testing.T, frames []desktopstart.Frame) {
+	t.Helper()
+	replay(t, frames, func() bool {
+		if !panel {
+			return workerLoop(9)
+		}
+		input, _ = desktopstart.BindPipe(0x79000101, 3, 1, 16)
+		output, _ = desktopstart.BindPipe(0x79010102, 6, 2, 16)
+		return events(9)
+	})
 }
 
 func TestLive(t *testing.T) {
@@ -68,6 +74,20 @@ func TestLive(t *testing.T) {
 		refuse(t, append(wait, frame{}))
 		return
 	}
+	// Poll is a scalar mask. Reject errors, hangup, damaged padding,
+	// incomplete events, protocol errors and variable-sized events.
+	for _, bad := range []frame{{16}, {8}, {1, 31: 1}} {
+		replay(t, []frame{bad}, func() bool { return displayEvent(9) })
+	}
+	for _, kind := range []byte{0, 1, 35, 163} {
+		replay(t, []frame{{5}, {16, 16: kind}, {16}}, func() bool { return displayEvent(9) })
+	}
+	replay(t, []frame{{1}, {3}, {}}, func() bool { return displayEvent(9) })
+	for _, prefix := range []frame{{8}, {8, 16: 1, 18: 10}, {8, 16: 1, 18: 11, 22: 17}} {
+		replay(t, []frame{{5}, {}, {12}, prefix}, openDisplay)
+	}
+	replay(t, []frame{{5}, {}, {12}, {8, 16: 1, 18: 11, 22: 18},
+		{16, 20: 4, 24: 3}, {16, 16: 255, 18: 255, 20: 1}}, openDisplay)
 	var setup []frame
 	for _, s := range []string{"SET_MASK 4980736", "Send_ConfigInfo *FvwmDesktop"} {
 		for n := len(s) + 24; n > 0; n -= 16 {

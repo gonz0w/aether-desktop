@@ -25,7 +25,7 @@ INPUTS = {
 ROLES = {'panel': 'FvwmDesktop', 'worker': 'fvwm-desktop-worker'}
 
 
-def stage(root, work):
+def stage(root, work, *, live=False):
     native.stage_port(root, work)
     for name, digest in INPUTS.items():
         parent = OWNER if name.endswith('.rs') else native.PORT / 'installed'
@@ -43,6 +43,12 @@ def stage(root, work):
     shutil.copyfile(source_file(ROOT, PROGRAM / 'owner.rs'), work / 'owner.rs')
     shutil.copyfile(source_file(ROOT, PROGRAM / 'host.go.in'), host / 'runtime/host.go')
     shutil.copyfile(source_file(ROOT, PROGRAM / 'main_test.go'), host / 'main_test.go')
+    if live:
+        shutil.copyfile(source_file(ROOT, PROGRAM / 'module.rs'), work / 'module.rs')
+        shutil.copyfile(source_file(ROOT, PROGRAM / 'live_test.go'), host / 'live_test.go')
+        text = source_file(ROOT, PROGRAM / 'live.go').read_text()
+        (work / 'live.go').write_text(text)
+        (host / 'live.go').write_text(text.replace('//go:nosplit\n', ''))
     client = source_file(ROOT, PROGRAM / 'main.go').read_text()
     (work / 'main.go').write_text(client)
     # Only the freestanding target has a fixed stack without GC barriers.
@@ -53,20 +59,28 @@ def stage(root, work):
         path.write_text(text.replace('//go:nosplit\n', ''))
 
 
-def select(work, role):
+def select(work, role, persistent=False):
     (work / 'host/role.go').write_text('package main\nconst panel = ' +
-                                      ('true' if role == 'panel' else 'false') + '\n')
+                                      ('true' if role == 'panel' else 'false') + '\n' +
+                                      ('const persistent = true\n' if persistent else
+                                       'const persistent = false\nfunc session(uint64) bool { return false }\n'))
 
 
-def exercise(work, run, go):
+def exercise(work, run, go, live=False):
     run(go, '-C', 'host', 'test', '-p', '1', './desktopstart')
     for role in ROLES:
-        select(work, role)
+        select(work, role, live)
         run(go, '-C', 'host', 'test', '-c', '-o', work / (role + '.test'),
-            'main.go', 'role.go', 'main_test.go')
+            'main.go', 'role.go', 'main_test.go', *(['live.go', 'live_test.go'] if live else []))
         run('./' + role + '.test', '-test.run=^TestRefusal$')
+        if live:
+            log = run('./' + role + '.test', '-test.run=^TestLive$', '-test.v')
+            if '--- PASS: TestLive ' not in log:
+                raise ValueError('missing live session controls')
     rust = ['rustc', '--edition=2024', '--cfg', 'native_package_hash',
             '--cfg', 'native_desktop_stock', '--cfg', 'native_desktop_services']
+    if live:
+        rust += ['--cfg', 'live_panel']
     if not run('rustc', '--version').startswith('rustc 1.98.0 '):
         raise ValueError('unexpected Rust compiler')
     (work / 'identity.rs').write_text('pub mod startup;\n')
@@ -78,13 +92,14 @@ def exercise(work, run, go):
     results = {}
     for name, args in [('ordinary', []), ('short', ['--short'])]:
         log = run('./owner', *args)
-        if sorted(log.splitlines()) != ['role 1 sent 56 bytes', 'role 3 sent 89 bytes']:
+        rounds = 3 if live else 1
+        if sorted(log.splitlines()) != [f'role 1 sent {56 * rounds} bytes', f'role 3 sent {89 * rounds} bytes']:
             raise ValueError(f'missing socket exchange: {name}')
         results[name] = sorted(log.splitlines())
     return results
 
 
-def inspect_image(symbols, code):
+def inspect_image(symbols, code, live_role=None):
     decoder = 'aether/desktopstart.(*Startup).Decode'
     required = {'_aether_start', decoder, 'go:textfipsstart', 'go:textfipsend'}
     required.update('main.' + name for name in
@@ -92,6 +107,16 @@ def inspect_image(symbols, code):
     required.update('runtime.' + name for name in
                     ('Exit', 'Call', 'Channels', 'RawRead', 'RawWrite', 'Yield',
                      'read1.abi0', 'write1.abi0', 'yield.abi0', 'exit.abi0', 'call.abi0'))
+    if live_role:
+        required.remove('main.exchange')
+        required.add('main.session')
+        if live_role == 'panel':
+            required.update('main.' + n for n in
+                            ('pipeIO', 'emit', 'word64', 'refresh', 'statusMessage', 'events'))
+            required.update('aether/desktopstart.(*Endpoint).' + n
+                            for n in ('begin', 'Read', 'Write', 'Complete'))
+        else:
+            required.add('main.workerLoop')
     allowed = required | {'runtime.panicBounds', 'runtime.panicunsafeslicelen',
                           'runtime.panicunsafeslicenilptr'}
     functions = {}
@@ -110,7 +135,7 @@ def inspect_image(symbols, code):
             ('main.start', 'CALL main.run(SB)'),
             ('main.run', 'CALL ' + decoder + '(SB)'),
             ('main.run', 'MOVL $0x20004, AX'),
-            ('main.run', 'CALL main.exchange(SB)'),
+            ('main.run', 'CALL main.session(SB)' if live_role else 'CALL main.exchange(SB)'),
             ('main.move', 'CALL runtime.RawRead(SB)'),
             ('main.move', 'CALL runtime.RawWrite(SB)'),
             ('runtime.read1.abi0', 'MOVL $0x24001, AX'),
@@ -119,6 +144,12 @@ def inspect_image(symbols, code):
             ('runtime.exit.abi0', 'MOVL $0x100e7, AX')):
         if instruction not in functions[caller]:
             raise ValueError(f'{caller}: missing {instruction}')
+    if live_role:
+        calls = [('session', 'events'), ('events', 'emit'), ('events', 'refresh')] \
+            if live_role == 'panel' else [('session', 'workerLoop')]
+        for caller, callee in calls:
+            if f'CALL main.{callee}(SB)' not in functions['main.' + caller]:
+                raise ValueError(f'{caller}: missing {callee}')
     instructions = re.findall(r'0x[0-9a-f]+\s+[0-9a-f]+\s+([^\n]+)', functions['runtime.call.abi0'])
     ops = [line.strip() for line in instructions]
     trap = ops.index('INT $0x81')
@@ -134,26 +165,29 @@ def inspect_image(symbols, code):
     return int(tls[1], 16), int(entry[1], 16)
 
 
-def build(work, out):
+def build(work, out, *, live=False):
     env, run, go = native.toolchain(work)
     env['RUSTUP_HOME'] = os.environ.get('RUSTUP_HOME', str(Path.home() / '.rustup'))
-    exchange = exercise(work, run, go)
+    exchange = exercise(work, run, go, live)
     images = {}
     codecs = ['host/desktopstart/request.go', 'host/desktopstart/pipe.go', 'startup.go']
     for role, name in ROLES.items():
-        select(work, role)
+        select(work, role, live)
         image, tls, entry, loader = native.link_image(
             work, env, run, go, ('entry', 'sys', 'sched'), codecs,
-            ['main.go', 'host/role.go'], inspect_image)
+            ['main.go', 'host/role.go'] + (['live.go'] if live else []),
+            lambda symbols, code: inspect_image(symbols, code, role if live else None))
         shutil.copyfile(image, out / name)
         (out / name).chmod(0o755)
         images[name] = dict(**file_identity(image), tls=hex(tls), entry=hex(entry),
                             role=file_identity(work / 'host/role.go'), loader=loader.strip())
     if len({image['sha256'] for image in images.values()}) != 2:
         raise ValueError('identical socket images')
-    return dict(profile='development-stock-sockets', qualified=False, guest='not-run',
+    profile = 'development-live-module' if live else 'development-stock-sockets'
+    sources = [*codecs, 'main.go'] + (['live.go'] if live else [])
+    return dict(profile=profile, qualified=False, guest='not-run',
                 sdk=native.SDK, runtime_inputs=native.PIN, installed_inputs=INPUTS,
-                sources={path: file_identity(work / path) for path in [*codecs, 'main.go']},
+                sources={path: file_identity(work / path) for path in sources},
                 rust=run('rustc', '--version').strip(), zig=run('zig', 'version').strip(),
                 exchange=exchange, images=images)
 
